@@ -95,7 +95,12 @@ fs.unlinkSync('/tmp/progress_notifier_state');
 - **ID:** `afd63570-5b31-4722-91c0-89ea652d709b`
 - **Frequency:** Every 60 seconds
 - **Session:** Isolated (doesn't clutter main session)
-- **Delivery:** Announce to main session
+- **Delivery:** Silent by default — only sends messages when task is active
+
+**Behavior:**
+- ✅ **Task active** (`/tmp/progress_notifier_state` exists) → Sends progress update
+- ✅ **No task** (file doesn't exist) → Completely silent, no messages
+- ✅ **Dormant** → Cron runs but produces no output
 
 ## Best Practices
 
