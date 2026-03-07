@@ -1,0 +1,14 @@
+[
+    {
+        "filename": "diffraction-pattern.png",
+        "prompt": "Educational physics diffraction pattern diagram. 16:9 wide landscape format.\n\nLAYOUT:\n- Single slit on left side showing narrow opening\n- Wave pattern emerging from slit\n- Intensity pattern on right side showing central maximum and side minima\n\nLABELS:\n- \"Single Slit\" pointing to the slit\n- \"Central Maximum\" at brightest center\n- \"First Minimum\" at dark bands\n- \"Wavelength λ\" showing wave crests\n\nClean physics diagram style with clear labels. Crop tightly to content - minimal whitespace."
+    },
+    {
+        "filename": "interference-pattern.png",
+        "prompt": "Educational physics double-slit interference diagram. 16:9 wide landscape format.\n\nLAYOUT:\n- Two parallel slits on left\n- Overlapping circular wave patterns in center\n- Bright and dark fringes on right screen\n\nLABELS:\n- \"Slit 1\" and \"Slit 2\"\n- \"Constructive Interference\" at bright fringes\n- \"Destructive Interference\" at dark fringes\n- \"Path Difference = nλ\" formula\n\nClean physics diagram style with clear labels. Crop tightly to content - minimal whitespace."
+    },
+    {
+        "filename": "doppler-effect.png",
+        "prompt": "Educational physics Doppler effect diagram. 16:9 wide landscape format.\n\nLAYOUT:\n- Moving source (ambulance) in center\n- Compressed wavefronts ahead (blue-shifted)\n- Stretched wavefronts behind (red-shifted)\n- Observer on left and right\n\nLABELS:\n- \"Source Moving →\"\n- \"λ shorter\" (ahead)\n- \"λ longer\" (behind)\n- \"Higher frequency\" (left observer)\n- \"Lower frequency\" (right observer)\n\nClean physics diagram style with clear labels. Crop tightly to content - minimal whitespace."
+    }
+]

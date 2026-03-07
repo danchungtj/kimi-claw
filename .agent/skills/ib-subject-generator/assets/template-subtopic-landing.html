@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topic 1: Biomolecules - IB Biology</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            background: white;
+            color: #1e3a5f;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background: #1e3a5f;
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #2c5282;
+            margin-bottom: 1rem;
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .subtopics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .subtopic-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subtopic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3a5f 0%, #c9a227 100%);
+        }
+
+        .subtopic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            border: 2px solid #c9a227;
+        }
+
+        .subtopic-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #c9a227;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtopic-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtopic-title {
+            font-size: 1.5rem;
+            color: #1e3a5f;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .subtopic-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtopic-topics {
+            list-style: none;
+            padding: 0;
+        }
+
+        .subtopic-topics li {
+            color: #2c5282;
+            padding: 0.3rem 0;
+            font-size: 0.9rem;
+        }
+
+        .subtopic-topics li::before {
+            content: "✓ ";
+            color: #38a169;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .back-button {
+                position: static;
+                display: inline-block;
+                margin-bottom: 2rem;
+            }
+
+            .subtopics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-button">← Back to Syllabus</a>
+
+    <div class="container">
+        <header class="header">
+            <h1>🧬 Topic 1: Biomolecules</h1>
+            <p>The chemical building blocks of life</p>
+            <span class="topic-badge">IB Biology SL Topic</span>
+        </header>
+
+        <main>
+            <div class="subtopics-grid">
+                <!-- 1.1 Water -->
+                <a href="1-1-water.html" class="subtopic-card">
+                    <div class="subtopic-number">1.1</div>
+                    <div class="subtopic-icon">💧</div>
+                    <h3 class="subtopic-title">Water</h3>
+                    <p class="subtopic-description">Properties and biological importance of water</p>
+                    <ul class="subtopic-topics">
+                        <li>Hydrogen bonding</li>
+                        <li>Thermal properties</li>
+                        <li>Cohesion and adhesion</li>
+                        <li>Solvent properties</li>
+                    </ul>
+                </a>
+
+                <!-- 1.2 Organic Compounds -->
+                <a href="1-2-organic-compounds.html" class="subtopic-card">
+                    <div class="subtopic-number">1.2</div>
+                    <div class="subtopic-icon">⚛️</div>
+                    <h3 class="subtopic-title">Organic Compounds</h3>
+                    <p class="subtopic-description">Carbon-based molecules and functional groups</p>
+                    <ul class="subtopic-topics">
+                        <li>Carbon chemistry</li>
+                        <li>Functional groups</li>
+                        <li>Macromolecules</li>
+                        <li>Condensation & hydrolysis</li>
+                    </ul>
+                </a>
+
+                <!-- 1.3 Nucleic Acids -->
+                <a href="1-3-nucleic-acids.html" class="subtopic-card">
+                    <div class="subtopic-number">1.3</div>
+                    <div class="subtopic-icon">🧬</div>
+                    <h3 class="subtopic-title">Nucleic Acids</h3>
+                    <p class="subtopic-description">DNA and RNA structure and function</p>
+                    <ul class="subtopic-topics">
+                        <li>Nucleotide structure</li>
+                        <li>DNA double helix</li>
+                        <li>RNA types</li>
+                        <li>Base pairing rules</li>
+                    </ul>
+                </a>
+
+                <!-- 1.4 Carbohydrates and Lipids -->
+                <a href="1-4-carbohydrates-lipids.html" class="subtopic-card">
+                    <div class="subtopic-number">1.4</div>
+                    <div class="subtopic-icon">🍞</div>
+                    <h3 class="subtopic-title">Carbohydrates and Lipids</h3>
+                    <p class="subtopic-description">Energy storage and structural molecules</p>
+                    <ul class="subtopic-topics">
+                        <li>Monosaccharides</li>
+                        <li>Polysaccharides</li>
+                        <li>Triglycerides</li>
+                        <li>Phospholipids</li>
+                    </ul>
+                </a>
+
+                <!-- 1.5 Lipids -->
+                <a href="1-5-lipids.html" class="subtopic-card">
+                    <div class="subtopic-number">1.5</div>
+                    <div class="subtopic-icon">🥑</div>
+                    <h3 class="subtopic-title">Lipids</h3>
+                    <p class="subtopic-description">Fats, oils, and membrane components</p>
+                    <ul class="subtopic-topics">
+                        <li>Fatty acids</li>
+                        <li>Saturated vs unsaturated</li>
+                        <li>Steroids</li>
+                        <li>Biological roles</li>
+                    </ul>
+                </a>
+
+                <!-- 1.6 Proteins -->
+                <a href="1-6-proteins.html" class="subtopic-card">
+                    <div class="subtopic-number">1.6</div>
+                    <div class="subtopic-icon">🥩</div>
+                    <h3 class="subtopic-title">Proteins</h3>
+                    <p class="subtopic-description">Amino acids and protein structure</p>
+                    <ul class="subtopic-topics">
+                        <li>Amino acid structure</li>
+                        <li>Peptide bonds</li>
+                        <li>Protein levels (1°-4°)</li>
+                        <li>Denaturation</li>
+                    </ul>
+                </a>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
