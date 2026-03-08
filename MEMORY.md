@@ -63,15 +63,10 @@ See [USER.md](USER.md) for complete profile.
   - Cron job for daily checks ✓ (ID: 6b081ea4-f805-4577-8b0e-720c1e1e6476)
   - Daisy-chain architecture ✓
 
-### 3. Progress Notifier System ✅ COMPLETE
-- **Status:** Active
-- **Purpose:** Send periodic status updates during long tasks (mobile visibility)
-- **Components:**
-  - Skill: `.agent/skills/progress-notifier/SKILL.md`
-  - Workflow: `.agent/workflows/progress-notify.md`
-  - Script: `.agent/scripts/progress-watchdog.sh`
-  - Cron job: `progress-notifier` (every 60 seconds)
-- **Usage:** Create `/tmp/progress_notifier_state` with task name when starting long task
+### 3. Progress Notifier System ✅ DISABLED
+- **Status:** Removed (cron job deleted)
+- **Previous purpose:** Send periodic status updates during long tasks
+- **New approach:** I will manually send updates every 5 minutes only when actively working on long tasks (>5 min). No automated polling.
 
 ---
 

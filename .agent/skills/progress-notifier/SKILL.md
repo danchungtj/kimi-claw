@@ -1,58 +1,45 @@
 ---
 name: progress-notifier
-description: Send periodic status updates during long-running tasks. Use when the user is on mobile and needs visibility into ongoing work.
+description: Send periodic status updates during long-running tasks. Use when a task will take >5 minutes and the user needs visibility.
 trigger: manual
 priority: P1
 ---
 
 # Progress Notifier
 
-> Sends periodic "in progress" messages to keep the user informed during long tasks, especially useful when accessing via mobile app.
+> Sends periodic "still working" messages during long tasks. Only active when explicitly started for a specific task.
 
 ## Usage
 
-Activate when starting a long task (est. >2 minutes):
+**I will activate this myself** when starting a long task (estimated >5 minutes). You don't need to do anything.
 
-```bash
-# Start progress notifications
-echo "TASK_START:$(date +%s):[task-name]"
+When active, you'll receive updates every 5 minutes:
+- "⏳ Still working on [task]... (5 minutes)"
+- "⏳ Still working on [task]... (10 minutes)"
+- etc.
 
-# Every minute, this will send:
-# "⏳ Still working on [task-name]... (X minutes elapsed)"
-```
+**No notifications when:**
+- No task is running
+- Cron jobs are executing
+- Short tasks (<5 minutes)
 
-Deactivate when done:
+## How It Works
 
-```bash
-# Stop progress notifications
-echo "TASK_END:$(date +%s):[task-name]"
-```
+1. I detect a long-running task starting
+2. I set a timer for 5 minutes
+3. At 5 min intervals, I send you a brief update
+4. When the task completes, updates stop automatically
 
-## Cron Pattern
+## Example Messages
 
-**Job:** `progress-check`
-- **Frequency:** Every 60 seconds while task is active
-- **Condition:** Check for active task marker
-- **Action:** Send progress message if task running >60s
+| Elapsed | Message |
+|---------|---------|
+| 5 min | ⏳ Still working on [analyzing codebase]... (5 minutes elapsed) |
+| 10 min | ⏳ Still working on [analyzing codebase]... (10 minutes elapsed) |
+| 15+ min | ⏳ Still working on [analyzing codebase]... (15 minutes elapsed) |
 
-## Messages
+## Design Principle
 
-| Time | Message |
-|------|---------|
-| 1 min | ⏳ Still working on [task]... (1 minute) |
-| 2 min | ⏳ Still working on [task]... (2 minutes) |
-| 5 min | ⏳ Still working on [task]... (5 minutes) - taking longer than expected |
-| 10 min | ⏳ Still working on [task]... (10 minutes) - may want to check status |
+**Silent by default, vocal when working.**
 
-## Implementation
-
-Store active task in `/tmp/active_task`:
-```json
-{
-  "task": "name-of-task",
-  "start_time": 1772888888,
-  "last_update": 1772888948
-}
-```
-
-Cron reads this file and sends updates based on elapsed time.
+No polling. No spam. Only updates when there's actual work in progress that you should know about.
