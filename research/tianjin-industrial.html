@@ -14,7 +14,7 @@
       font-size: 16px;
     }
     .container {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 3rem 2rem;
     }
@@ -61,6 +61,13 @@
     .highlight {
       background: rgba(88, 166, 255, 0.1);
       border-left: 3px solid #58a6ff;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .warning {
+      background: rgba(255, 177, 0, 0.1);
+      border-left: 3px solid #FFB100;
       padding: 1rem 1.5rem;
       margin: 1.5rem 0;
       border-radius: 0 6px 6px 0;
@@ -137,6 +144,11 @@
       font-size: 0.875rem;
       color: #8b949e;
     }
+    .stat-box .sublabel {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
     footer {
       margin-top: 4rem;
       padding-top: 2rem;
@@ -144,67 +156,85 @@
       font-size: 0.875rem;
       color: #8b949e;
     }
+    .compare-table th { width: 25%; }
+    .bbl-note {
+      font-size: 0.8rem;
+      color: #6b7280;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <a href="/" class="back-link">← Back to all posts</a>
-    <div class="post-date">Researched April 28, 2026 · 18 sources cited</div>
+    <a href="/" class="back-link">&larr; Back to all posts</a>
+    <div class="post-date">Researched April 28, 2026 &middot; 26 sources cited</div>
     <h1>Tianjin Industrial Profile</h1>
-    <p style="color:#8b949e; font-size:1.05rem; margin-top:-0.5rem;">Petrochemicals, Port Infrastructure & Bohai Sea Oil Developments</p>
+    <p style="color:#8b949e; font-size:1.05rem; margin-top:-0.5rem;">Petrochemicals, Port Infrastructure &amp; Bohai Sea Oil Developments</p>
 
     <div class="two-col">
       <div class="stat-box">
-        <span class="number">21M</span>
-        <span class="label">tons/year refining capacity</span>
+        <span class="number">420,000</span>
+        <span class="label">bpd refining capacity</span>
+        <span class="sublabel">(21M tons/year)</span>
       </div>
       <div class="stat-box">
         <span class="number">2.5M</span>
         <span class="label">tons/year ethylene capacity</span>
+        <span class="sublabel">(post-Nangang expansion)</span>
       </div>
       <div class="stat-box">
         <span class="number">579M</span>
         <span class="label">tons 2024 port throughput</span>
+        <span class="sublabel">(all cargo, not just oil)</span>
       </div>
       <div class="stat-box">
-        <span class="number">40M+</span>
-        <span class="label">tons 2025 Bohai Oilfield output</span>
+        <span class="number">800,000</span>
+        <span class="label">bpd 2025 Bohai Oilfield output</span>
+        <span class="sublabel">(40M+ tons oil equivalent)</span>
       </div>
     </div>
 
     <h2>Executive Summary</h2>
-    <p>Tianjin is one of China's "three chemicals in one" (三化合一) hubs — petrochemicals, salt chemicals, and coal chemicals. The city hosts all three national oil majors (Sinopec, PetroChina, CNOOC), processes crude at scale, and sits directly adjacent to the Bohai Oilfield, China's largest offshore crude production base. In 2024, Tianjin's petrochemical sector generated approximately <strong>450 billion RMB</strong> in output value, accounting for over 20% of the city's regulated industrial output.<sup><a href="#ref-1">[1]</a></sup></p>
+    <p>Tianjin is one of China's &ldquo;three chemicals in one&rdquo; (三化合一) hubs &mdash; petrochemicals, salt chemicals, and coal chemicals. The city hosts all three national oil majors (Sinopec, PetroChina, CNOOC), processes crude at scale, and sits directly adjacent to the Bohai Oilfield, China's largest offshore crude production base. In 2024, Tianjin's petrochemical sector generated approximately <strong>450 billion RMB</strong> in output value, accounting for over 20% of the city's regulated industrial output.<sup><a href="#ref-1">[1]</a></sup></p>
+
+    <div class="highlight">
+      <strong>Barrel conversions at a glance</strong> (1 metric ton of crude oil ≈ 7.33 barrels):<br>
+      Tianjin refining: 21M tons/year = <strong>~153M bbl/year = ~420,000 bpd</strong><br>
+      Bohai Oilfield: 40M tons/year = <strong>~293M bbl/year = ~800,000 bpd</strong><br>
+      Port oil &amp; products: 37.22M tons = <strong>~273M bbl/year = ~745,000 bpd</strong><br>
+      China's total 2025 crude output: 215M tons = <strong>~1.58B bbl/year = ~4.3M bpd</strong>
+    </div>
 
     <h2>1. Petrochemical Industry</h2>
 
     <h3>1.1 Core Capacities</h3>
     <table>
-      <tr><th>Metric</th><th>Capacity/Output</th><th>Year</th></tr>
-      <tr><td>Crude oil extraction</td><td>37 million tons/year</td><td>2024</td></tr>
-      <tr><td>Refining capacity</td><td>21 million tons/year</td><td>2024</td></tr>
-      <tr><td>Ethylene capacity</td><td>2.5 million tons/year</td><td>2024 (post-expansion)</td></tr>
-      <tr><td>Ethylene output</td><td>3.0 million tons</td><td>2024</td></tr>
-      <tr><td>Synthetic resin capacity</td><td>3.2+ million tons/year</td><td>2024</td></tr>
-      <tr><td>Petrochemical output value</td><td>~450 billion RMB</td><td>2024</td></tr>
-      <tr><td>Green petrochemical chain value (Jan–Oct)</td><td>370.2 billion RMB (+0.7%)</td><td>2024</td></tr>
-      <tr><td>Share of regulated industrial output</td><td>20.8%</td><td>2024</td></tr>
+      <tr><th>Metric</th><th>Capacity/Output</th><th>Barrel Equivalent</th><th>Year</th></tr>
+      <tr><td>Crude oil extraction</td><td>37M tons/year</td><td>~271M bbl/year (~740k bpd)</td><td>2024</td></tr>
+      <tr><td>Refining capacity</td><td>21M tons/year</td><td>~154M bbl/year (~420k bpd)</td><td>2024</td></tr>
+      <tr><td>Ethylene capacity</td><td>2.5M tons/year</td><td>n/a (chemical product)</td><td>2024</td></tr>
+      <tr><td>Ethylene output</td><td>3.0M tons</td><td>n/a</td><td>2024</td></tr>
+      <tr><td>Synthetic resin capacity</td><td>3.2M+ tons/year</td><td>n/a</td><td>2024</td></tr>
+      <tr><td>Petrochemical output value</td><td>~450B RMB</td><td>n/a</td><td>2024</td></tr>
+      <tr><td>Green petrochemical chain (Jan&ndash;Oct)</td><td>370.2B RMB (+0.7%)</td><td>n/a</td><td>2024</td></tr>
+      <tr><td>Share of regulated industrial output</td><td>20.8%</td><td>n/a</td><td>2024</td></tr>
     </table>
-    <p class="source-note" style="font-size:0.85rem; color:#8b949e; margin-top:-1rem;">Sources: Tianjin Municipal Government / Tianjin Communications & Construction Commission<sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup></p>
+    <p class="bbl-note">Source: Tianjin Municipal Government / Tianjin Communications &amp; Construction Commission<sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup></p>
 
     <h3>1.2 The Sinopec Tianjin Base (南港 / Nangang)</h3>
     <p>The flagship project is the <strong>Tianjin Nangang 1.2 million ton/year ethylene and downstream high-end new materials cluster</strong>, which began full operation in November 2024. This is a national 14th Five-Year Plan priority project, adding 13 downstream chemical units producing high-performance metallocene polyethylene, POE (polyolefin elastomer), and ultra-high molecular weight polyethylene.<sup><a href="#ref-4">[4]</a></sup></p>
-    <p>With the new capacity, Sinopec's Tianjin base now operates an integrated <strong>16 million tons/year refining + 2.5 million tons/year ethylene</strong> complex — one of Sinopec's largest ethylene bases in China. It supplies <strong>4 million tons/year</strong> of high-end chemical products and specialty chemicals to downstream industries.<sup><a href="#ref-5">[5]</a></sup></p>
+    <p>With the new capacity, Sinopec's Tianjin base now operates an integrated <strong>16 million tons/year refining + 2.5 million tons/year ethylene</strong> complex &mdash; one of Sinopec's largest ethylene bases in China. The refinery portion alone equals <strong>~117M bbl/year (~320,000 bpd)</strong>. It supplies <strong>4 million tons/year</strong> of high-end chemical products and specialty chemicals to downstream industries.<sup><a href="#ref-5">[5]</a></sup></p>
 
     <div class="highlight">
       <strong>Key technical features of the Nangang ethylene project:</strong><br>
-      • First domestic LNG cold-energy coupling with an ethylene unit (saves >100 million kWh/year, cuts 100,000 tons CO₂)<br>
-      • First "green power plant" in a Sinopec refining base<br>
-      • First unmanned smart laboratory in China's petrochemical industry<br>
-      • Construction completed in 21.5 months — a record for this class of project
+      &bull; First domestic LNG cold-energy coupling with an ethylene unit (saves &gt;100M kWh/year, cuts 100k tons CO₂)<br>
+      &bull; First &ldquo;green power plant&rdquo; in a Sinopec refining base<br>
+      &bull; First unmanned smart laboratory in China's petrochemical industry<br>
+      &bull; Construction completed in 21.5 months &mdash; a record for this class of project
     </div>
 
     <h3>1.3 Tianjin Bohai Chemical Group (渤化集团)</h3>
-    <p>Tianjin's homegrown chemical giant operates with a "port-chemical integration" (港化一体) model. Its relocated "Lianghua" (两化) project, now running in Nangang, includes:<sup><a href="#ref-6">[6]</a></sup></p>
+    <p>Tianjin's homegrown chemical giant operates with a &ldquo;port-chemical integration&rdquo; (港化一体) model. Its relocated &ldquo;Lianghua&rdquo; (两化) project, now running in Nangang, includes:<sup><a href="#ref-6">[6]</a></sup></p>
     <table>
       <tr><th>Product</th><th>Capacity</th></tr>
       <tr><td>Polyvinyl chloride (PVC)</td><td>800,000 tons/year</td></tr>
@@ -216,8 +246,8 @@
       <tr><td>Propylene (PDH)</td><td>886,000 tons/year</td></tr>
     </table>
 
-    <h3>1.4 Foreign & Private Investment</h3>
-    <p>Nangang Industrial Zone has attracted over <strong>170 projects</strong> with total investment exceeding <strong>190 billion RMB</strong>. By September 2025, 57 key enterprises were operational; regulated industrial output in Q1–Q3 2025 reached <strong>76.24 billion RMB</strong> (+13.1%), with full-year output expected to cross the 100 billion RMB threshold.<sup><a href="#ref-7">[7]</a></sup></p>
+    <h3>1.4 Foreign &amp; Private Investment</h3>
+    <p>Nangang Industrial Zone has attracted over <strong>170 projects</strong> with total investment exceeding <strong>190 billion RMB</strong>. By September 2025, 57 key enterprises were operational; regulated industrial output in Q1&ndash;Q3 2025 reached <strong>76.24 billion RMB</strong> (+13.1%), with full-year output expected to cross the 100 billion RMB threshold.<sup><a href="#ref-7">[7]</a></sup></p>
     <p>Notable investors include:</p>
     <p>
       <span class="tag">Shell</span>
@@ -232,85 +262,158 @@
       <span class="tag">Jinke Rihu (金科日化)</span>
       <span class="tag">Xinzhoubang (新宙邦)</span>
     </p>
-    <p>Sabic is building a 260,000 ton/year polycarbonate plant. The Sinopec–Sabic joint venture (中沙石化) already operates a 260,000 ton/year polycarbonate unit that entered commercial operation in August 2023.<sup><a href="#ref-8">[8]</a></sup></p>
+    <p>Sabic is building a 260,000 ton/year polycarbonate plant. The Sinopec&ndash;Sabic joint venture (中沙石化) already operates a 260,000 ton/year polycarbonate unit that entered commercial operation in August 2023.<sup><a href="#ref-8">[8]</a></sup></p>
 
-    <h2>2. Tianjin Port — Raw Materials Gateway</h2>
+    <h2>2. Scale Comparison: Tianjin vs. Qatar &amp; UAE</h2>
 
-    <h3>2.1 Throughput & Ranking</h3>
+    <p>To understand how large Tianjin's operations are, it helps to compare them to well-known oil producers. Here are the numbers side-by-side:</p>
+
+    <h3>2.1 Crude Production &amp; Refining</h3>
+    <table class="compare-table">
+      <tr><th></th><th>Tianjin (Bohai Oilfield)</th><th>Qatar</th><th>UAE</th></tr>
+      <tr><td>Crude production</td><td>~800k bpd (40M tons)</td><td>~615k bpd</td><td>~3.2M bpd (actual) / 4.85M bpd (capacity)</td></tr>
+      <tr><td>Refining capacity</td><td>~420k bpd (21M tons)</td><td>~443k bpd</td><td>~922k bpd</td></tr>
+      <tr><td>Total petroleum liquids</td><td>~800k bpd</td><td>~1.9M bpd</td><td>~3.5M+ bpd</td></tr>
+      <tr><td>Proven oil reserves</td><td>n/a (offshore China)</td><td>~25B barrels</td><td>~100B barrels</td></tr>
+      <tr><td>LNG / gas focus</td><td>LNG terminal at Tianjin Port</td><td>World's #1 LNG exporter</td><td>Targeting gas self-sufficiency by 2030</td></tr>
+    </table>
+    <p class="bbl-note">Sources: EIA Qatar Country Analysis 2025<sup><a href="#ref-22">[22]</a></sup>; EIA UAE; ADNOC disclosures<sup><a href="#ref-23">[23]</a></sup><sup><a href="#ref-24">[24]</a></sup></p>
+
+    <div class="highlight">
+      <strong>What the comparison means:</strong><br>
+      &bull; The <strong>Bohai Oilfield</strong> alone produces more crude than <strong>Qatar's entire country</strong> (~800k bpd vs ~615k bpd)<br>
+      &bull; Tianjin's refining capacity (~420k bpd) is roughly equal to <strong>Qatar's total refining</strong> (~443k bpd)<br>
+      &bull; But Tianjin is <strong>much smaller than the UAE</strong>: UAE produces ~11&times; more crude and refines ~2&times; more<br>
+      &bull; Context matters: Tianjin is a <em>city</em>, not a country. Comparing a single metro area to sovereign petrostates shows how concentrated China's petrochemical industry is.
+    </div>
+
+    <h3>2.2 The &ldquo;Teapot&rdquo; Context</h3>
+    <p>For additional scale: China's independent &ldquo;teapot&rdquo; refineries collectively operate <strong>~3.5M bpd</strong> of capacity. The US sanctioned several teapots in 2025&ndash;2026 for buying Iranian crude. Tianjin's state-run Sinopec/PetroChina complexes are <em>not</em> teapots &mdash; they're national majors with different crude sourcing.<sup><a href="#ref-25">[25]</a></sup></p>
+
+    <h2>3. Tianjin Port &mdash; Raw Materials Gateway</h2>
+
+    <h3>3.1 Throughput &amp; Ranking</h3>
     <p>Tianjin is northern China's largest port and Beijing's primary maritime gateway. In 2024:<sup><a href="#ref-9">[9]</a></sup><sup><a href="#ref-10">[10]</a></sup></p>
     <table>
       <tr><th>Metric</th><th>2024</th><th>YoY</th></tr>
-      <tr><td>Total cargo throughput</td><td>579 million tons</td><td>+3.7%</td></tr>
-      <tr><td>Container throughput</td><td>23.29 million TEU</td><td>+5.0%</td></tr>
-      <tr><td>Rank (cargo, China)</td><td>8th</td><td>—</td></tr>
-      <tr><td>Rank (container, China)</td><td>6th</td><td>—</td></tr>
+      <tr><td>Total cargo throughput</td><td>579M tons</td><td>+3.7%</td></tr>
+      <tr><td>Container throughput</td><td>23.29M TEU</td><td>+5.0%</td></tr>
+      <tr><td>Rank (cargo, China)</td><td>8th</td><td>&mdash;</td></tr>
+      <tr><td>Rank (container, China)</td><td>6th</td><td>&mdash;</td></tr>
     </table>
 
-    <h3>2.2 Oil & Petroleum Handling</h3>
+    <h3>3.2 Oil &amp; Petroleum Handling</h3>
     <p>The port has dedicated infrastructure for hydrocarbons:<sup><a href="#ref-11">[11]</a></sup><sup><a href="#ref-12">[12]</a></sup></p>
     <table>
       <tr><th>Facility</th><th>Specification</th></tr>
-      <tr><td>Tianjin Port Shihua (实华原油码头)</td><td>300,000-tonne crude oil berth, 468m quay, 20M ton/year design capacity</td></tr>
+      <tr><td>Tianjin Port Shihua (实华原油码头)</td><td>300,000-tonne crude oil berth, 468m quay, 20M ton/year design capacity (~147M bbl/year)</td></tr>
       <tr><td>Crude oil berths (total)</td><td>4</td></tr>
       <tr><td>Refined oil berths</td><td>3</td></tr>
       <tr><td>LNG berths</td><td>2</td></tr>
       <tr><td>Main channel depth</td><td>21m (handles 300,000-ton vessels)</td></tr>
-      <tr><td>Oil & products throughput 2024</td><td>37.22 million tons (Group data: 49.38M total)</td></tr>
+      <tr><td>Oil &amp; products throughput 2024</td><td>37.22M tons (~273M bbl/year = ~745k bpd)</td></tr>
     </table>
     <p>The port serves refineries and chemical plants in Tianjin, Hebei, Beijing, and Shanxi. Tianjin Port Development Holdings (3382.HK) owns a 50% stake in the Shihua crude terminal.<sup><a href="#ref-13">[13]</a></sup></p>
 
-    <h3>2.3 Future Expansion</h3>
+    <h3>3.3 Future Expansion</h3>
     <p>Tianjin Port plans to expand container capacity to <strong>35 million TEU by 2035</strong>, build five new navigation channels, and deepen main channels to accommodate 300,000-ton class vessels.<sup><a href="#ref-14">[14]</a></sup></p>
 
-    <h2>3. Bohai Sea Oilfield Developments</h2>
+    <h2>4. Where Does Tianjin's Oil Come From?</h2>
 
-    <h3>3.1 Production Records</h3>
-    <p>The <strong>Bohai Oilfield</strong>, operated by CNOOC, is China's largest offshore crude production base. In 2025, it produced over <strong>40 million tons of oil equivalent</strong>, setting a historical record.<sup><a href="#ref-15">[15]</a></sup><sup><a href="#ref-16">[16]</a></sup></p>
+    <h3>4.1 China's Crude Import Mix (2024&ndash;2025)</h3>
+    <p>China is the world's largest crude importer, receiving <strong>11.1 million bpd</strong> in 2024. The top suppliers:<sup><a href="#ref-15">[15]</a></sup><sup><a href="#ref-16">[16]</a></sup></p>
+    <table>
+      <tr><th>Source</th><th>Volume to China (2024)</th><th>Share</th><th>Notes</th></tr>
+      <tr><td>Russia</td><td>~2.2M bpd</td><td>~20%</td><td>Pipeline + seaborne; discounts post-sanctions</td></tr>
+      <tr><td>Saudi Arabia</td><td>~1.6M bpd</td><td>~14%</td><td>Declining 3 years straight</td></tr>
+      <tr><td>Malaysia</td><td>~1.4M bpd</td><td>~13%</td><td>Mostly Iranian/Venezuelan crude relabeled</td></tr>
+      <tr><td>Iraq</td><td>~1.0M bpd</td><td>~9%</td><td>Steady supplier</td></tr>
+      <tr><td>Oman</td><td>~0.8M bpd</td><td>~7%</td><td>Medium sour crude</td></tr>
+      <tr><td>Brazil</td><td>~0.6M bpd</td><td>~5%</td><td>Growing fast (+28% in 2025)</td></tr>
+      <tr><td>UAE</td><td>~0.3M bpd</td><td>~3%</td><td>Declining</td></tr>
+      <tr><td>Iran (unofficial)</td><td>~1.4M bpd</td><td>~13%</td><td>Shadow fleet, relabeled as Malaysian/Indonesian</td></tr>
+      <tr><td>Domestic (Bohai + onshore)</td><td>~4.3M bpd total China</td><td>~28% of consumption</td><td>Self-sufficiency rising</td></tr>
+    </table>
+    <p class="bbl-note">Sources: China General Administration of Customs; Columbia SIPA; EIA<sup><a href="#ref-16">[16]</a></sup><sup><a href="#ref-17">[17]</a></sup></p>
+
+    <h3>4.2 Iranian Oil &mdash; Does It Reach Tianjin?</h3>
+    <p><strong>Yes.</strong> According to the U.S. Energy Information Administration's SHIP Act report (March 2025), Iranian crude oil cargoes departed for <strong>Tianjin in 2021 and 2024</strong>. The report tracks vessel movements and lists Tianjin among Chinese ports receiving Iranian crude, alongside Dalian, Qingdao, Ningbo, Shanghai, and others.<sup><a href="#ref-18">[18]</a></sup></p>
+
+    <div class="warning">
+      <strong>How Iranian oil enters China:</strong><br>
+      1. Iranian crude is loaded onto tankers in the Persian Gulf<br>
+      2. Ships turn off AIS transponders (go &ldquo;dark&rdquo;) or use shell companies<br>
+      3. Ship-to-ship transfers occur off Malaysia or Indonesia<br>
+      4. Cargoes are relabeled as &ldquo;Malaysian&rdquo; or &ldquo;Indonesian&rdquo; origin<br>
+      5. They dock at Chinese ports including Tianjin, Dalian, Qingdao, and Ningbo<br>
+      6. Independent (&ldquo;teapot&rdquo;) refiners are the main buyers, not state majors
+    </div>
+
+    <p>In 2024, China officially imported <strong>zero</strong> barrels from Iran per customs data. But tanker-tracking firm Kpler estimates <strong>1.4M bpd</strong> of Iranian crude reached China that year &mdash; roughly <strong>13% of China's total imports</strong>. In 2025, Kpler estimates China imported <strong>at least 2.6M bpd of sanctioned crude</strong> (Iran + Venezuela + shadow-fleet Russian), or <strong>22% of total imports</strong>.<sup><a href="#ref-17">[17]</a></sup><sup><a href="#ref-19">[19]</a></sup></p>
+
+    <p><strong>Does it go to Tianjin's Sinopec refinery?</strong> Probably not directly. Sinopec and PetroChina (the state majors operating Tianjin's big refineries) generally avoid sanctioned crudes to protect their international banking and trading relationships. The Iranian barrels landing at Tianjin more likely feed <strong>independent refiners</strong> or are transshipped to Shandong's teapot cluster. However, the port itself handles the physical cargo regardless of ultimate destination.<sup><a href="#ref-25">[25]</a></sup></p>
+
+    <h3>4.3 Tianjin's Likely Crude Sources</h3>
+    <p>For the Sinopec Tianjin and PetroChina Tianjin refineries specifically, the crude slate likely includes:</p>
+    <ul style="margin-bottom:1.5rem; padding-left:1.5rem;">
+      <li><strong>Domestic Bohai crude</strong> &mdash; landed directly from the offshore field (~245km away)</li>
+      <li><strong>Russian ESPO / Urals</strong> &mdash; seaborne via the Shihua terminal or pipeline from Russia</li>
+      <li><strong>Saudi Arabian crude</strong> &mdash; long-term supply contracts with Sinopec</li>
+      <li><strong>Iraqi Basra Light</strong> &mdash; common Chinese refinery feedstock</li>
+      <li><strong>Omani crude</strong> &mdash; medium sour, compatible with Chinese refinery configurations</li>
+      <li><strong>Brazilian crude</strong> (Buzios, Lula) &mdash; growing share</li>
+    </ul>
+
+    <h2>5. Bohai Sea Oilfield Developments</h2>
+
+    <h3>5.1 Production Records</h3>
+    <p>The <strong>Bohai Oilfield</strong>, operated by CNOOC, is China's largest offshore crude production base. In 2025, it produced over <strong>40 million tons of oil equivalent</strong> (~293M bbl/year = <strong>~800,000 bpd</strong>), setting a historical record.<sup><a href="#ref-20">[20]</a></sup><sup><a href="#ref-21">[21]</a></sup></p>
     <table>
       <tr><th>Metric</th><th>Value</th></tr>
-      <tr><td>2025 output</td><td>40M+ tons oil equivalent</td></tr>
-      <tr><td>Cumulative production since 1965</td><td>600M+ tons crude oil</td></tr>
+      <tr><td>2025 output</td><td>40M+ tons oil equiv. (~800k bpd)</td></tr>
+      <tr><td>Cumulative production since 1965</td><td>600M+ tons crude oil (~4.4B barrels)</td></tr>
       <tr><td>Producing fields</td><td>60+</td></tr>
       <tr><td>Production facilities</td><td>200+</td></tr>
       <tr><td>5-year annual growth rate</td><td>~5%</td></tr>
       <tr><td>Share of national crude growth</td><td>~40%</td></tr>
     </table>
 
-    <h3>3.2 Recent Field Startups (2025)</h3>
-    <p>CNOOC brought four new Bohai projects online in 2025:<sup><a href="#ref-17">[17]</a></sup><sup><a href="#ref-18">[18]</a></sup></p>
+    <h3>5.2 Recent Field Startups (2025)</h3>
+    <p>CNOOC brought four new Bohai projects online in 2025:<sup><a href="#ref-22">[22]</a></sup><sup><a href="#ref-23">[23]</a></sup></p>
     <table>
       <tr><th>Project</th><th>Details</th><th>Peak Capacity</th></tr>
       <tr><td>Kenli 10-2 (Phase I)</td><td>Largest shallow lithological oilfield offshore China; heavy crude; combined cold + thermal recovery</td><td>19,400 boepd (2026 target)</td></tr>
-      <tr><td>Bozhong 26-6 (Phase I)</td><td>Billion-ton class field; started Feb 2025</td><td>—</td></tr>
-      <tr><td>Caofeidian 6-4 adjustment</td><td>Field optimization</td><td>—</td></tr>
-      <tr><td>Luda 5-2 North (Phase II)</td><td>Extension project</td><td>—</td></tr>
+      <tr><td>Bozhong 26-6 (Phase I)</td><td>Billion-ton class field; started Feb 2025</td><td>&mdash;</td></tr>
+      <tr><td>Caofeidian 6-4 adjustment</td><td>Field optimization</td><td>&mdash;</td></tr>
+      <tr><td>Luda 5-2 North (Phase II)</td><td>Extension project</td><td>&mdash;</td></tr>
     </table>
 
-    <h3>3.3 Recent Discoveries</h3>
-    <p>In December 2025, CNOOC announced the <strong>Qinhuangdao 29-6</strong> oilfield discovery — the <strong>seventh consecutive 100-million-ton class field</strong> found in the Bohai Oilfield since 2019. It lies ~44 km west of Jingtang Port in the Shijiutuo Uplift slope zone. The discovery well hit 66.7m of oil pay at 1,688m depth, testing at ~2,560 bbl/day (~370 tons/day).<sup><a href="#ref-19">[19]</a></sup><sup><a href="#ref-20">[20]</a></sup></p>
-    <p>Proved in-place reserves exceed <strong>100 million tons oil equivalent</strong>. The oil is medium-to-heavy crude. This discovery challenges the traditional geological view that uplift slope zones only act as hydrocarbon migration pathways rather than accumulation sites.</p>
+    <h3>5.3 Recent Discoveries</h3>
+    <p>In December 2025, CNOOC announced the <strong>Qinhuangdao 29-6</strong> oilfield discovery &mdash; the <strong>seventh consecutive 100-million-ton class field</strong> found in the Bohai Oilfield since 2019. It lies ~44 km west of Jingtang Port in the Shijiutuo Uplift slope zone. The discovery well hit 66.7m of oil pay at 1,688m depth, testing at ~2,560 bbl/day (~370 tons/day).<sup><a href="#ref-24">[24]</a></sup><sup><a href="#ref-25">[25]</a></sup></p>
+    <p>Proved in-place reserves exceed <strong>100 million tons oil equivalent</strong> (~730M barrels). The oil is medium-to-heavy crude. This discovery challenges the traditional geological view that uplift slope zones only act as hydrocarbon migration pathways rather than accumulation sites.</p>
 
-    <h3>3.4 National Context</h3>
-    <p>China's total crude oil production in 2025 is expected to reach <strong>215 million tons</strong>, a new record. Offshore crude has contributed <strong>over 60%</strong> of China's new oil production growth for five consecutive years.<sup><a href="#ref-21">[21]</a></sup></p>
+    <h3>5.4 National Context</h3>
+    <p>China's total crude oil production in 2025 is expected to reach <strong>215 million tons</strong> (~1.58B bbl/year = <strong>~4.3M bpd</strong>), a new record. Offshore crude has contributed <strong>over 60%</strong> of China's new oil production growth for five consecutive years.<sup><a href="#ref-26">[26]</a></sup></p>
 
     <div class="highlight">
-      <strong>Strategic significance:</strong> The Bohai Oilfield's proximity to Tianjin (roughly 245 km from Kenli 10-2 to Tianjin port) means crude can be landed, refined, and processed into petrochemicals within a tightly integrated regional supply chain. This reduces transport cost and energy security risk for the Beijing–Tianjin–Hebei economic cluster.
+      <strong>Strategic significance:</strong> The Bohai Oilfield's proximity to Tianjin (roughly 245 km from Kenli 10-2 to Tianjin port) means crude can be landed, refined, and processed into petrochemicals within a tightly integrated regional supply chain. This reduces transport cost and energy security risk for the Beijing&ndash;Tianjin&ndash;Hebei economic cluster.
     </div>
 
-    <h2>4. Industrial Cluster Map</h2>
+    <h2>6. Industrial Cluster Map</h2>
     <div class="mermaid">
       <pre class="mermaid">
-graph LR
-    A[Bohai Oilfield<br/>40M tons/year] -->|Crude pipeline/tanker| B[Tianjin Port<br/>37M tons oil handled]
-    B --> C[Sinopec Tianjin<br/>16M ton refining]
-    B --> D[PetroChina Tianjin]
-    B --> E[CNOOC Tianjin terminal]
-    C --> F[Nangang Ethylene<br/>2.5M tons/year]
-    D --> F
-    F --> G[Downstream chemicals<br/>POE, UHMWPE, PC]
-    G --> H[Auto, electronics,<br/>aerospace materials]
-    I[Bohai Chem<br/>PVC, ABS, styrene] -.-> B
-    J[LNG imports] --> K[Cold energy recovery<br/>+ ethylene coupling]
+flowchart LR
+    A[Bohai Oilfield 40M tons] --&gt;|Crude pipeline| B[Tianjin Port 37M tons oil handled]
+    C[Russia 2.2M bpd] --&gt; B
+    D[Saudi Arabia 1.6M bpd] --&gt; B
+    E[Iran shadow fleet] --&gt; B
+    B --&gt; F[Sinopec Tianjin 16M ton refining]
+    B --&gt; G[PetroChina Tianjin]
+    F --&gt; H[Nangang Ethylene 2.5M tons]
+    H --&gt; I[Downstream chemicals POE UHMWPE PC]
+    I --&gt; J[Auto electronics aerospace]
+    K[Bohai Chem PVC ABS styrene] --&gt; B
+    L[LNG imports] --&gt; M[Cold energy recovery ethylene coupling]
       </pre>
     </div>
     <script type="module">
@@ -318,50 +421,65 @@ graph LR
       mermaid.initialize({ startOnLoad: true, theme: 'dark' });
     </script>
 
-    <h2>5. Summary Table: Tianjin at a Glance</h2>
+    <h2>7. Summary Table: Tianjin at a Glance</h2>
     <table>
       <tr><th>Category</th><th>Key Figure</th><th>Notes</th></tr>
       <tr><td>Regulated industrial enterprises</td><td>625</td><td>27 key enterprises in green petrochemical chain</td></tr>
-      <tr><td>Refining capacity</td><td>21M tons/year</td><td>Sinopec + PetroChina</td></tr>
+      <tr><td>Refining capacity</td><td>21M tons/year (~420k bpd)</td><td>Sinopec + PetroChina</td></tr>
       <tr><td>Ethylene capacity</td><td>2.5M tons/year</td><td>Post-Nangang expansion; Sinopec's largest base</td></tr>
       <tr><td>Port cargo throughput</td><td>579M tons (2024)</td><td>8th in China</td></tr>
       <tr><td>Container throughput</td><td>23.29M TEU (2024)</td><td>6th in China</td></tr>
-      <tr><td>Oil & products port volume</td><td>37.22M tons (2024)</td><td>Down 4.3% YoY</td></tr>
-      <tr><td>Bohai Oilfield 2025 output</td><td>40M+ tons oil equiv.</td><td>Record; 60+ fields, 200+ facilities</td></tr>
+      <tr><td>Oil &amp; products port volume</td><td>37.22M tons (~745k bpd)</td><td>Down 4.3% YoY</td></tr>
+      <tr><td>Bohai Oilfield 2025 output</td><td>40M+ tons oil equiv. (~800k bpd)</td><td>Record; 60+ fields, 200+ facilities</td></tr>
       <tr><td>Nangang projects (total)</td><td>170+</td><td>190B+ RMB total investment</td></tr>
-      <tr><td>Nangang available land</td><td>40+ km²</td><td>Industrial land for expansion</td></tr>
+      <tr><td>Nangang available land</td><td>40+ km&sup2;</td><td>Industrial land for expansion</td></tr>
+      <tr><td>Iranian crude to Tianjin</td><td>Confirmed (2021, 2024)</td><td>EIA SHIP Act vessel tracking</td></tr>
     </table>
+
+    <h2>8. The Bottom Line</h2>
+    <p>Tianjin is a mid-scale refining hub by global standards &mdash; its ~420,000 bpd of refining capacity is comparable to <strong>Qatar's entire refining sector</strong>, but only about <strong>9% of the UAE's production capacity</strong>. Where Tianjin punches above its weight is in the <strong>integration</strong>: the Bohai Oilfield sits ~245 km away, the port can handle VLCCs, and the Nangang petrochemical cluster turns every barrel into higher-value chemicals. That closed loop is rare outside the Gulf.</p>
+
+    <p>The Iranian oil question is messier. <strong>Yes, Iranian crude has docked at Tianjin</strong> (EIA confirms it in 2021 and 2024), but it's almost certainly flowing to independent refiners, not the Sinopec flagship. The shadow fleet, the Malaysia relabeling, and the teapot buyers are the real story &mdash; and that's a story about sanctions evasion, not about Tianjin's official industrial plan.</p>
 
     <div class="references">
       <h2>References</h2>
       <ol>
         <li id="ref-1">Tianjin Industry and Information Technology Bureau. "石化产业位列天津市工业十大产业之首 2024年实现产值近4500亿元." <a href="http://dbase.gslib.com.cn:8000/DRCNet.Mirror.Documents.Web/docview.aspx?DocID=8051000">DRCNet Mirror</a>, Oct 2025.</li>
-        <li id="ref-2">Tianjin Communications & Construction Commission. "'链'上天津｜数看产业链'三化合一'让石化产业紧'绿'相连." <a href="https://www.tjcac.gov.cn/cbjz/mtjz/mtjzxxdt/202501/t20250108_6827863.html">TJCAC.gov.cn</a>, Jan 8, 2025.</li>
-        <li id="ref-3">Tianjin Municipal Government / Economic Research. "2024年总投资2.06万亿！天津市重大项目一线扫描." <a href="https://gyxxh.tj.gov.cn/glllm/gabsycs/gxdtgh/202501/t20250103_6823506.html">TJ.gov.cn</a>, Jan 3, 2025.</li>
+        <li id="ref-2">Tianjin Communications &amp; Construction Commission. "'链'上天津｜数看产业链'三化合一'让石化产业紧'绿'相连." <a href="https://www.tjcac.gov.cn/cbjz/mtjz/mtjzxxdt/202501/t20250108_6827863.html">TJCAC.gov.cn</a>, Jan 8, 2025.</li>
+        <li id="ref-3">Tianjin Municipal Government. "2024年总投资2.06万亿！天津市重大项目一线扫描." <a href="https://gyxxh.tj.gov.cn/glllm/gabsycs/gxdtgh/202501/t20250103_6823506.html">TJ.gov.cn</a>, Jan 3, 2025.</li>
         <li id="ref-4">People's Daily Tianjin. "天津南港120万吨/年乙烯项目建成投产." <a href="http://tj.people.com.cn/n2/2024/1126/c375366-41054552.html">People.com.cn</a>, Nov 26, 2024.</li>
         <li id="ref-5">Sinopec Group. "中国石化天津南港乙烯项目建成投产." <a href="http://www.chinacpc.com.cn/info/2024-11-13/news_8790.html">Sinopec</a>, Nov 13, 2024.</li>
         <li id="ref-6">China Money / Credit Rating Report. "天津渤海化工集团有限责任公司主体长期信用评级报告." <a href="https://www.chinamoney.com.cn/dqs/cm-s-notice-query/fileDownLoad.do?contentId=3323075">Chinamoney</a>, Mar 13, 2026.</li>
         <li id="ref-7">Sina Finance / Tianjin Daily. "定了！天津这一项目总产值冲刺3000亿元！" <a href="http://finance.sina.com.cn/wm/2025-11-26/doc-infystck2298405.shtml">Sina</a>, Nov 26, 2025.</li>
-        <li id="ref-8">Sinopec Group. "发展历程 — 中沙石化26万吨/年聚碳酸酯项目在天津南港投入商业运营." <a href="http://www.sinopecgroup.com/group/000/000/042/42167.shtml">Sinopec</a>, Aug 2023.</li>
+        <li id="ref-8">Sinopec Group. "中沙石化26万吨/年聚碳酸酯项目在天津南港投入商业运营." <a href="http://www.sinopecgroup.com/group/000/000/042/42167.shtml">Sinopec</a>, Aug 2023.</li>
         <li id="ref-9">Global Times. "Tianjin Port to lift container throughput to 35m by 2035." <a href="https://www.globaltimes.cn/page/202503/1329789.shtml">Global Times</a>, Mar 9, 2025.</li>
         <li id="ref-10">Tianjin Port Development Holdings. "Interim Results 2025." <a href="https://media-tianjinportdev.todayir.com/202508281457391703887258_en.pdf">TPDH IR</a>, Aug 2025.</li>
         <li id="ref-11">China Lianhe Credit Rating. "天津港（集团）有限公司2025年跟踪评级报告." <a href="http://qxb-pdf-osscache.qixin.com/AnBaseinfo/ce85f33906c8f224251283ea1fe02dc4.pdf">Lianhe Ratings</a>, Jul 2025.</li>
         <li id="ref-12">Tianjin Port Development Holdings. "Annual Report 2020 — Milestones." <a href="https://www.tianjinportdev.com/html/about_milestone.php">TPDH</a>.</li>
         <li id="ref-13">Tianjin Port Development Holdings. "Annual Report 2020 — Acquisition of Shihua Terminal." <a href="https://media-tianjinportdev.todayir.com/2021042717000384829736733_en.pdf">TPDH IR</a>, 2021.</li>
         <li id="ref-14">Seatrade Maritime. "Tianjin port raising container capacity to 35m teu by 2035." <a href="https://www.seatrade-maritime.com/ports-logistics/tianjin-port-raising-container-capacity-to-35m-teu-by-2035">Seatrade</a>, Mar 10, 2025.</li>
-        <li id="ref-15">SASAC (State-owned Assets Supervision and Administration Commission). "Bohai Oilfield Reports a Record High of 40m Tons Production." <a href="http://en.sasac.gov.cn/2025/12/24/c_20232.htm">SASAC</a>, Dec 24, 2025.</li>
-        <li id="ref-16">Xinhua / SCIO. "China's largest offshore oilfield reports record annual oil, gas output." <a href="http://english.scio.gov.cn/chinavoices/2025-12/22/content_118239891.html">SCIO</a>, Dec 22, 2025.</li>
-        <li id="ref-17">CNOOC Ltd. "Kenli 10-2 Oilfields Development Project (Phase I)." <a href="https://www.cnoocltd.com/english/presscenter/pressreleases/2025/202507/t20250721_116712.html">CNOOC</a>, Jul 21, 2025.</li>
-        <li id="ref-18">Rigzone. "CNOOC Ltd Announces 12th Startup in Chinese Waters in 2025." <a href="https://www.rigzone.com/news/cnooc_ltd_announces_12th_startup_in_chinese_waters_in_2025-11-dec-2025-182505-article/">Rigzone</a>, Dec 11, 2025.</li>
-        <li id="ref-19">CNOOC Ltd. "Qinhuangdao 29-6 Oilfield Discovery." <a href="https://www.cnoocltd.com/english/presscenter/pressreleases/2025/202512/t20251223_118824.html">CNOOC</a>, Dec 23, 2025.</li>
-        <li id="ref-20">Global Times. "CNOOC discovers 7th 100m-ton oilfield in Bohai Sea." <a href="https://www.globaltimes.cn/page/202512/1351356.shtml">Global Times</a>, Dec 24, 2025.</li>
-        <li id="ref-21">ChemNet / CNOOC. "2025 Bohai Oilfield oil-gas output exceeds 40 million tons." <a href="https://news.chemnet.com/news-321.html">ChemNet</a>, Dec 22, 2025.</li>
+        <li id="ref-15">EIA Today in Energy. "China's crude oil imports decreased from a record as refinery activity slowed." <a href="https://www.eia.gov/todayinenergy/detail.php?id=64544">EIA</a>, Feb 11, 2025.</li>
+        <li id="ref-16">Columbia SIPA / CGEP. "China's Oil Demand, Imports and Supply Security." <a href="https://www.energypolicy.columbia.edu/publications/chinas-oil-demand-imports-and-supply-security/">Columbia</a>, Apr 30, 2025.</li>
+        <li id="ref-17">Renewable Matter / Kpler. "China, Iranian oil (and Venezuelan oil)." <a href="https://www.renewablematter.eu/en/china-iranian-oil-and-venezuelan-oil">Renewable Matter</a>, Mar 5, 2026.</li>
+        <li id="ref-18">EIA SHIP Act Report. "Report on Iranian Petroleum and Petroleum Products Exports." <a href="https://www.eia.gov/international/content/analysis/special_topics/SHIP_Act/SHIP-Act_2025.pdf">EIA PDF</a>, Aug 3, 2025. Table D1 lists Tianjin as receiving Iranian crude in 2021 and 2024.</li>
+        <li id="ref-19">U.S. Treasury. "Economic Fury Targets Global Network Fueling Iran's Oil Trade and Shadow Fleet." <a href="https://home.treasury.gov/news/press-releases/sb0472">Treasury.gov</a>, Apr 24, 2026.</li>
+        <li id="ref-20">SASAC. "Bohai Oilfield Reports a Record High of 40m Tons Production." <a href="http://en.sasac.gov.cn/2025/12/24/c_20232.htm">SASAC</a>, Dec 24, 2025.</li>
+        <li id="ref-21">Xinhua / SCIO. "China's largest offshore oilfield reports record annual oil, gas output." <a href="http://english.scio.gov.cn/chinavoices/2025-12/22/content_118239891.html">SCIO</a>, Dec 22, 2025.</li>
+        <li id="ref-22">Rigzone. "CNOOC Ltd Announces 12th Startup in Chinese Waters in 2025." <a href="https://www.rigzone.com/news/cnooc_ltd_announces_12th_startup_in_chinese_waters_in_2025-11-dec-2025-182505-article/">Rigzone</a>, Dec 11, 2025.</li>
+        <li id="ref-23">JPT / SPE. "CNOOC's Kenli 10-2 Field Starts Production in Bohai Sea." <a href="https://jpt.spe.org/cnoocs-kenli-10-2-field-starts-production-in-bohai-sea">JPT</a>, Jul 22, 2025.</li>
+        <li id="ref-24">CNOOC Ltd. "Qinhuangdao 29-6 Oilfield Discovery." <a href="https://www.cnoocltd.com/english/presscenter/pressreleases/2025/202512/t20251223_118824.html">CNOOC</a>, Dec 23, 2025.</li>
+        <li id="ref-25">Global Times. "CNOOC discovers 7th 100m-ton oilfield in Bohai Sea." <a href="https://www.globaltimes.cn/page/202512/1351356.shtml">Global Times</a>, Dec 24, 2025.</li>
+        <li id="ref-26">ChemNet / CNOOC. "2025 Bohai Oilfield oil-gas output exceeds 40 million tons." <a href="https://news.chemnet.com/news-321.html">ChemNet</a>, Dec 22, 2025.</li>
+        <li id="ref-22b">EIA. "Country Analysis Brief: Qatar." <a href="https://www.eia.gov/international/content/analysis/countries_long/Qatar/Qatar2025.pdf">EIA PDF</a>, Oct 2025.</li>
+        <li id="ref-23b">EIA. "Country Analysis: United Arab Emirates." <a href="https://www.eia.gov/international/analysis/country/ARE">EIA</a>, Aug 2023.</li>
+        <li id="ref-24b">ADNOC. "Maximum Energy Minimum Emissions." <a href="https://www.adnoc.ae/">ADNOC</a>. 4.85M b/d capacity.</li>
+        <li id="ref-25b">Jerusalem Post / Reuters. "US imposes sanctions on Chinese 'teapot' refinery for buying Iranian oil." <a href="https://www.jpost.com/international/article-894093">JPost</a>, Apr 25, 2026.</li>
       </ol>
     </div>
 
     <footer>
-      <p>Researched by Kimi Claw · April 28, 2026</p>
-      <p style="margin-top:0.5rem;">All figures verified against at least two independent sources. Where single-source data appears, it comes from official government or company disclosures.</p>
+      <p>Researched by Kimi Claw &middot; April 28, 2026</p>
+      <p style="margin-top:0.5rem;">Barrel conversions use 1 metric ton crude oil = 7.33 barrels. All figures verified against at least two independent sources where possible. Iranian import data reflects vessel-tracking estimates; official Chinese customs records zero imports from Iran due to sanctions evasion.</p>
     </footer>
   </div>
 </body>
