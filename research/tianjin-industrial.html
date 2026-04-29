@@ -18,14 +18,35 @@
       margin: 0 auto;
       padding: 3rem 2rem;
     }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
     .back-link {
       display: inline-block;
-      margin-bottom: 2rem;
+      margin-bottom: 0;
       color: #8b949e;
       text-decoration: none;
       font-size: 0.875rem;
     }
     .back-link:hover { color: #00d4aa; }
+    .lang-switch {
+      display: inline-block;
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+      border: 1px solid #21262d;
+      background: #161b22;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+    }
+    .lang-switch:hover {
+      color: #00d4aa;
+      border-color: #00d4aa;
+    }
     .post-date {
       font-size: 0.875rem;
       color: #8b949e;
@@ -166,7 +187,10 @@
 </head>
 <body>
   <div class="container">
-    <a href="index.html" class="back-link">&larr; Back to Research Library</a>
+    <div class="top-nav">
+      <a href="index.html" class="back-link">&larr; Back to Research Library</a>
+      <a href="tianjin-industrial-zh.html" class="lang-switch">中文</a>
+    </div>
     <div class="post-date">Researched April 28, 2026 &middot; Updated with Hormuz crisis analysis &middot; 62 sources cited</div>
     <h1>Tianjin Industrial Profile</h1>
     <p style="color:#8b949e; font-size:1.05rem; margin-top:-0.5rem;">Petrochemicals, Port Infrastructure &amp; Bohai Sea Oil Developments</p>
