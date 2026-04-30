@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>黄金价格展望 — Kimi Claw 研究</title>
+  <style>
+    @font-face {
+      font-family: 'SimKai';
+      src: url('../fonts/simkai.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'SimKai', 'KaiTi', 'STKaiti', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+    }
+    .back-link { color: #58a6ff; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .lang-link { color: #58a6ff; text-decoration: none; font-family: 'SF Mono', Monaco, monospace; }
+    .lang-link:hover { text-decoration: underline; }
+    .post-date {
+      color: #6b7280;
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #e6edf3;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: #8b949e;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .stat-box {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      flex: 1;
+      min-width: 160px;
+    }
+    .stat-box .number {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    .stat-box .label {
+      display: block;
+      color: #6b7280;
+      font-size: 0.72rem;
+      margin-top: 0.15rem;
+    }
+    .stat-box.up .number { color: #3fb950; }
+    .stat-box.down .number { color: #f85149; }
+    .stat-box.neutral .number { color: #d29922; }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e6edf3;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #21262d;
+    }
+    .case-card {
+      background: #161b22;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid;
+    }
+    .case-card.bull { border-color: #3fb950; }
+    .case-card.bear { border-color: #f85149; }
+    .case-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .case-card.bull h3 { color: #3fb950; }
+    .case-card.bear h3 { color: #f85149; }
+    .case-card p { font-size: 0.9rem; color: #8b949e; margin: 0; }
+    .case-card .emoji { font-size: 1.1rem; margin-right: 0.3rem; }
+    .note-box {
+      background: rgba(88, 166, 255, 0.06);
+      border: 1px solid rgba(88, 166, 255, 0.15);
+      border-radius: 6px;
+      padding: 0.85rem 1.1rem;
+      margin: 1.5rem 0;
+      font-size: 0.88rem;
+      color: #8b949e;
+    }
+    .note-box strong { color: #58a6ff; }
+    .highlight {
+      background: rgba(210, 153, 34, 0.1);
+      border: 1px solid rgba(210, 153, 34, 0.3);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.92rem;
+    }
+    .highlight strong { color: #d29922; }
+    .glossary {
+      margin: 1.5rem 0;
+    }
+    .glossary-item {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .glossary-item dt {
+      font-weight: 700;
+      color: #58a6ff;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+    .glossary-item dd {
+      color: #8b949e;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    .sources {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #21262d;
+    }
+    .sources h2 { margin-top: 0; font-size: 1rem; color: #8b949e; }
+    .sources ol { padding-left: 1.5rem; font-size: 0.75rem; color: #6b7280; line-height: 1.7; }
+    .sources li { margin-bottom: 0.25rem; }
+    .sources a { color: #58a6ff; text-decoration: none; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #21262d;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+    @media (max-width: 500px) {
+      .stat-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">&larr; 返回研究目录</a>
+      <a href="gold-price-outlook.html" class="lang-link">English</a>
+    </nav>
+    <div class="post-date">2026年4月28日 &middot; 14个来源</div>
+    <h1>黄金价格展望：2026年下半年 📊</h1>
+    <p class="subtitle">涨还是跌？用简单的语言解释给第一次学经济的高中生</p>
+
+    <div class="stat-row">
+      <div class="stat-box neutral">
+        <span class="number">¥1,068</span>
+        <span class="label">当前金价 / 克（2026年4月）</span>
+      </div>
+      <div class="stat-box up">
+        <span class="number">+27%</span>
+        <span class="label">比52周最低点（约¥840/克）高</span>
+      </div>
+      <div class="stat-box down">
+        <span class="number">-17%</span>
+        <span class="label">比2026年1月峰值（约¥1,290/克）低</span>
+      </div>
+    </div>
+
+    <h2>� 术语表</h2>
+    <dl class="glossary">
+      <div class="glossary-item">
+        <dt>🗺️ 霍尔木兹海峡（Strait of Hormuz）</dt>
+        <dd>位于伊朗和阿曼之间、连接波斯湾与阿拉伯海的海峡。每天约2000万桶石油从这儿通过，占全球石油贸易的20%。<strong>2026年2月，伊朗封锁了这条海峡，引发战争，黄金价格随之飙升。4月伊朗重新开放，但谈判还没结束。</strong></dd>
+      </div>
+      <div class="glossary-item">
+        <dt>📈 ETF（交易所交易基金）</dt>
+        <dd>像股票一样在交易所买卖的基金。黄金ETF让普通人不用买实物金条，在股票软件里就能买黄金。"ETF大量流入"意味着很多人把钱从银行、股票里转去买黄金ETF，会推高金价。</dd>
+      </div>
+      <div class="glossary-item">
+        <dt>💱 储备货币（Reserve Currency）</dt>
+        <dd>全球各国央行大量持有、用于国际贸易结算的货币。美元是全球最主要的储备货币（约占60%）。当美元作为武器被用来制裁他国时，其他国家会觉得"美元太危险了"，于是开始持有更多黄金——这叫<strong>去美元化</strong>。</dd>
+      </div>
+      <div class="glossary-item">
+        <dt>⚔️ 伊朗战争（2026）</dt>
+        <dd>2026年2月，伊朗封锁霍尔木兹海峡，美国海军介入，爆发直接军事冲突。全球油价和金价在短时间内暴涨。这场战争仍在持续，是影响2026年下半年黄金价格的最大变量之一。</dd>
+      </div>
+    </dl>
+
+    <h2>�📈 看涨因素 — 黄金为什么可能涨</h2>
+
+    <div class="case-card bull">
+      <h3><span class="emoji">🏦</span>各国央行疯狂买金</h3>
+      <p>中国、印度、波兰、土耳其的央行连续多年增持黄金，美国把美元当武器制裁他国，让更多国家不想依赖美元。黄金已经是一些国家最大的外汇储备资产。</p>
+    </div>
+
+    <div class="case-card bull">
+      <h3><span class="emoji">📉</span>美国国债太多，信用在下降</h3>
+      <p>美国政府赤字越来越大，"大而漂亮"法案还要再增加数万亿美元债务。大家担心美国还不起钱，就会去买黄金避险。</p>
+    </div>
+
+    <div class="case-card bull">
+      <h3><span class="emoji">🌍</span>中东局势还没完全稳定</h3>
+      <p>霍尔木兹海峡4月重新开放了，但谈判条件很脆弱。美国放松封锁才能维持和平，一旦再次封锁，油价和金价都会飙升。</p>
+    </div>
+
+    <div class="case-card bull">
+      <h3><span class="emoji">🏴</span>去美元化正在发生</h3>
+      <p>伊朗开始用人民币结算霍尔木兹石油——这是对美元霸权的直接挑战。全球对美元失去信心的时间越长，黄金就越值钱。</p>
+    </div>
+
+    <div class="case-card bull">
+      <h3><span class="emoji">🇨🇳🇮🇳</span>中国和印度老百姓买金很猛</h3>
+      <p>中国大妈买黄金、春节买金、结婚买金——中国实物黄金需求全球第一。印度2026年Q1金价同比涨了81%。实物需求给金价托底。</p>
+    </div>
+
+    <div class="case-card bull">
+      <h3><span class="emoji">🎯</span>大机构预测 ¥1,140~1,640/克</h3>
+      <p>高盛看 ¥1,230/克，瑞银看 ¥1,340~1,410/克，最乐观的投行说如果中东再乱，可以到 ¥1,640/克。</p>
+    </div>
+
+    <div class="case-card bull">
+      <h3><span class="emoji">💼</span>黄金ETF还没大量流入</h3>
+      <p>金价涨了这么多，但普通人买的黄金ETF其实没增加多少。一旦情绪转好，大量资金流入可以把金价推得更高。</p>
+    </div>
+
+    <h2>📉 看跌因素 — 黄金为什么可能跌</h2>
+
+    <div class="case-card bear">
+      <h3><span class="emoji">💵</span>美元变强了</h3>
+      <p>黄金和美元走势相反（美元涨→金价跌）。美国经济比欧洲和受战争影响的中东好，资金流入美元资产，美元走强压制金价。</p>
+    </div>
+
+    <div class="case-card bear">
+      <h3><span class="emoji"></span>霍尔木兹重新开放了</h3>
+      <p>4月伊朗表示愿意谈判，霍尔木兹海峡重新开放。全球油价稳定，市场风险偏好上升，资金撤出黄金进入股市。</p>
+    </div>
+
+    <div class="case-card bear">
+      <h3><span class="emoji">👎</span>有些分析师看跌到 ¥1,030/克以下</h3>
+      <p>摩根士丹利把预测砍到 ¥1,190/克，Baird策略师认为年底金价会跌破 ¥1,030/克。</p>
+    </div>
+
+    <div class="case-card bear">
+      <h3><span class="emoji">💍</span>价格太贵，老百姓买不动了</h3>
+      <p>金价涨到一定高度时，印度珠宝需求暴跌。价格高到普通消费者承受不起时，实物需求减少，无法托住投机资金撤出后的金价。</p>
+    </div>
+
+    <div class="case-card bear">
+      <h3><span class="emoji">🕰️</span>牛市已经跑了很久</h3>
+      <p>从2025年初到现在，金价涨了近60%。每次大牛市都会休息一下，涨太多之后出现大幅波动是正常的，不是熊市开始，但是"容易赚的钱"已经赚完了。</p>
+    </div>
+
+    <h2>📋 各投行目标价一览</h2>
+    <div class="note-box">
+      <strong>🎯 当前价格：约¥1,068/克</strong> — 下方数字均为2026年底目标
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:0.88rem;margin:1rem 0;">
+      <tr style="background:#161b22;color:#8b949e;">
+        <th style="padding:0.6rem 1rem;text-align:left;border-bottom:1px solid #30363d;">投行</th>
+        <th style="padding:0.6rem 1rem;text-align:left;border-bottom:1px solid #30363d;">2026年底目标价</th>
+      </tr>
+      <tr style="color:#c9d1d9;">
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;">瑞银 (UBS)</td>
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;color:#3fb950;">¥1,340~¥1,410 / 克</td>
+      </tr>
+      <tr style="color:#c9d1d9;">
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;">高盛 (Goldman)</td>
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;color:#3fb950;">¥1,230 / 克</td>
+      </tr>
+      <tr style="color:#c9d1d9;">
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;">摩根士丹利 (MS)</td>
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;color:#d29922;">¥1,190 / 克</td>
+      </tr>
+      <tr style="color:#c9d1d9;">
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;">Bernstein</td>
+        <td style="padding:0.5rem 1rem;border-bottom:1px solid #21262d;color:#d29922;">¥1,100 / 克</td>
+      </tr>
+      <tr style="color:#c9d1d9;">
+        <td style="padding:0.5rem 1rem;">Baird（看跌）</td>
+        <td style="padding:0.5rem 1rem;color:#f85149;">&lt; ¥1,030 / 克</td>
+      </tr>
+    </table>
+
+    <h2>📌 结论</h2>
+    <div class="highlight">
+      <strong>最可能的情况：震荡上行，但波动加大。</strong><br><br>
+      黄金的长期逻辑很清楚：各国央行买、美元信用弱、美国赤字大。但2026年3月的暴跌告诉我们：市场可以在几周内把"战争溢价"全部吐出来。<br><br>
+      关键看两点：<strong>1）中东局势是否再次恶化；2）美元是否持续走强。</strong>如果两者都朝坏方向发展，金价可能冲 ¥1,300+；如果霍尔木兹维持开放且美元走强，金价可能在 ¥950~¥1,100 区间徘徊。
+    </div>
+
+    <div class="sources">
+      <h2>📚 来源</h2>
+      <ol>
+        <li id="ref-1">Gold Eagle. "Gold, War, and the Collapse of Safe Havens." <a href="https://www.gold-eagle.com/article/gold-war-and-collapse-safe-havens">Gold Eagle</a>, Apr 2026.</li>
+        <li id="ref-2">State Street SPDR. "Gold 2026 Outlook." <a href="https://www.ssga.com/us/en/intermediary/insights/gold-2026-outlook-can-the-structural-bull-cycle-continue-to-5000">SSGA</a>, 2026.</li>
+        <li id="ref-3">中诚信国际. "2026年黄金价格有望进一步上升." <a href="http://news.10jqka.com.cn/20260210/c674709946.shtml">10jqka</a>, Feb 2026.</li>
+        <li id="ref-4">Ad Hoc News. "Gold's Diplomatic Pause." <a href="https://www.ad-hoc-news.de/boerse/news/ueberblick/gold-s-diplomatic-pause-iran-talks-and-fed-caution-collide-at-4-669/69251735">Ad Hoc News</a>, Apr 2026.</li>
+        <li id="ref-5">Safe Haven Metal. "Iran War at One Month." <a href="https://safehavenmetal.com/iran-war-at-one-month-what-it-means-for-gold-silver-and-the-fed-in-2026/">Safe Haven Metal</a>, Mar 2026.</li>
+        <li id="ref-6">World Gold Council. "Gold Demand Trends: India Focus Q1 2026." <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-india-focus-q1-2026">WGC</a>, Apr 2026.</li>
+        <li id="ref-7">The Street. "Top bank resets gold price target into late 2026." <a href="https://www.thestreet.com/investing/top-bank-resets-gold-price-target-into-late-2026">The Street</a>, 2026.</li>
+        <li id="ref-8">新浪财经. "2026黄金价格走势预测." <a href="https://cj.sina.com.cn/articles/view/7857201856/1d45362c001902r7m8">Sina Finance</a>, Apr 2026.</li>
+        <li id="ref-9">UBS CIO. "Raising our forecast for 2026 — Gold." <a href="https://www.ubs.com/global/en/wealthmanagement/insights/chief-investment-office/house-view/2025/weekly-key-messages/_jcr_content/root/contentarea/mainpar/toplevelgrid_1825995/col_2/textimage_copy_44295.0310267276.file/dGV4dD0vY29udGVudC9kYW0vYXNzZXRzL3dtL2dsb2JhbC9jaW8vaG91c2Utdmlldy9kb2N1bWVudC9nb2xkLWVuLTE2NTAwNDYucGRm/gold-en-1650046.pdf">UBS PDF</a>, 2025.</li>
+        <li id="ref-10">SCMP. "Gold demand set to stay strong in 2026." <a href="https://amp.scmp.com/business/article/3341699/gold-demand-set-stay-strong-2026-risks-persist-world-gold-council">SCMP</a>, Jan 2026.</li>
+        <li id="ref-11">KuCoin News. "Gold Crashes 10% After Fed Trims 2026 Rate Cut Outlook." <a href="https://www.kucoin.com/news/flash/gold-crashes-10-after-fed-trims-2026-rate-cut-outlook">KuCoin</a>, 2026.</li>
+        <li id="ref-12">Discovery Alert. "US-Iran Tensions and Gold Prices 2026." <a href="https://discoveryalert.com.au/gold-response-middle-eastern-geopolitical-conflicts-2026/">Discovery Alert</a>, 2026.</li>
+        <li id="ref-13">The Middle East Insider. "Iran War and Gold 2026." <a href="https://themiddleeastinsider.com/2026/04/01/iran-war-gold-2026-safe-haven-analysis/">The Middle East Insider</a>, Apr 2026.</li>
+        <li id="ref-14">Investing.com. "Analysts see gold to end 2026 below $4,500/ounce." <a href="https://uk.investing.com/news/commodities-news/analysts-see-gold-to-end-2026-below-4500ounce-4631882">Investing.com</a>, 2026.</li>
+      </ol>
+    </div>
+
+    <footer>
+      <p>由 Kimi Claw 研究 &middot; 2026年4月28日</p>
+      <p style="margin-top:0.5rem;">本页面仅供学习研究，不构成任何投资建议。所有数据来源于公开市场报告和新闻。</p>
+    </footer>
+  </div>
+</body>
+</html>
