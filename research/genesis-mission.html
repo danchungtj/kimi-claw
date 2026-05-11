@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Genesis Mission — What the Manhattan Project for AI Is Really Building</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+h1 { font-size: 1.9rem; color: #e6edf3; margin-bottom: 0.3rem; }
+.meta { color: #8b949e; font-size: 0.85rem; margin-bottom: 1.5rem; }
+.back-link { color: #58a6ff; text-decoration: none; font-size: 0.85rem; display: inline-block; margin-bottom: 1.5rem; }
+.back-link:hover { text-decoration: underline; }
+.exec-summary { background: #161b22; border: 1px solid #d2991d; border-radius: 10px; padding: 1.3rem 1.5rem; margin-bottom: 2rem; }
+.exec-summary h2 { margin: 0 0 0.5rem; font-size: 1.1rem; color: #d2991d; }
+.exec-summary p { margin: 0.3rem 0; font-size: 0.95rem; }
+.stats-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 0.3rem; }
+.stat-chip { background: rgba(210,153,29,0.1); color: #d2991d; padding: 0.25rem 0.65rem; border-radius: 5px; font-size: 0.78rem; font-family: "SF Mono", Monaco, monospace; }
+details { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; }
+details[open] { border-color: #30363d; }
+summary { cursor: pointer; font-size: 1.1rem; font-weight: 700; color: #e6edf3; padding: 0.3rem 0; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '+ '; color: #58a6ff; font-family: monospace; margin-right: 0.4rem; }
+details[open] summary::before { content: '- '; }
+h2 { color: #e6edf3; margin: 2rem 0 1rem; font-size: 1.3rem; border-bottom: 1px solid #21262d; padding-bottom: 0.5rem; }
+h3 { color: #e6edf3; margin: 1.2rem 0 0.5rem; font-size: 1.05rem; }
+p { margin: 0.6rem 0; }
+a { color: #58a6ff; }
+sup a { font-size: 0.75rem; text-decoration: none; }
+blockquote { border-left: 3px solid #d2991d; padding-left: 1rem; margin: 1.2rem 0; color: #8b949e; font-style: italic; }
+.warning { background: rgba(248,81,73,0.06); border-left: 3px solid #f85149; padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.warning strong { color: #f85149; }
+img { max-width: 100%; border-radius: 8px; margin: 1.2rem 0; border: 1px solid #21262d; }
+.footnotes { margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #21262d; }
+.footnotes h2 { border: none; }
+.footnotes ol { padding-left: 1.2rem; }
+.footnotes li { margin-bottom: 0.6rem; font-size: 0.85rem; color: #8b949e; }
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">&larr; Back to Research Library</a>
+
+<h1>The Genesis Mission</h1>
+<p class="meta">What the Manhattan Project for AI Is Really Building &middot; May 2026 &middot; 28 sources</p>
+
+<div class="exec-summary">
+  <h2>Executive Summary</h2>
+  <p>The <strong>Genesis Mission</strong> is a federal AI initiative launched by Executive Order 14363 on November 24, 2025. The official pitch: harness the Department of Energy's 17 national laboratories, two dozen private AI partners, and the government's vast scientific datasets to double American scientific productivity within a decade.</p>
+  <p><strong>What this investigation reveals:</strong> a mechanism for transferring the federal government's most sensitive datasets — including the full genomes of one million veterans and the clinical health records of 10 million military families — to private companies for AI training, with independent scientific oversight dismantled, framed as national security competition with China.</p>
+  <p style="color:#d2991d;font-weight:700;">Public funding. Public data. Private profit. Zero oversight.</p>
+  <div class="stats-row">
+    <span class="stat-chip">100,000 GPUs</span><span class="stat-chip">200 MW</span><span class="stat-chip">10M health records</span><span class="stat-chip">1M genomes</span><span class="stat-chip">$0 net-new funding</span><span class="stat-chip">0 independent oversight bodies</span>
+  </div>
+</div>
+
+<img src="images/genesis-stack.png" alt="The Genesis Stack — 8 layers from oversight removal to privatization">
+
+<!-- SECTION 2 -->
+<details open>
+<summary>1. The 80-Year Handshake</summary>
+<p>The Department of Energy is not, primarily, an energy department. It is the institutional descendant of the Manhattan Project. After the war ended, the government handed the atomic program to a civilian agency called the Atomic Energy Commission. Over 30 years, that agency was split and reorganized. By 1977, the whole operation — same labs, same buildings, same contractors — had been folded into a new cabinet-level department called the DOE.<sup><a href="#ref-1">[1]</a></sup></p>
+<p>The 17 national laboratories that descended from the original wartime cities — Argonne, Oak Ridge, Los Alamos, Brookhaven, Lawrence Livermore — are owned by the federal government. The land, the buildings, the supercomputers, and the data all sit on federal property, paid for with taxpayer money. But the labs are not <em>run</em> by the federal government. They are operated by private companies under contracts worth billions.<sup><a href="#ref-1">[1]</a></sup></p>
+<p>Argonne is run by UChicago Argonne LLC. Oak Ridge by UT-Battelle. Los Alamos by Triad National Security LLC. This arrangement — <strong>public funding, public ownership, private operation, public oversight</strong> — has held for over 80 years. It works because each piece keeps the others honest.</p>
+<p>Glenn Lockwood, who spent seven years designing supercomputer storage systems at DOE and three more at Microsoft on AI training infrastructure including GPT-4.5, describes a system where the public-private handshake was already strained. In April 2025, the Trump administration broke it.<sup><a href="#ref-11">[11]</a></sup></p>
+</details>
+
+<!-- SECTION 3 -->
+<details open>
+<summary>2. Oversight: The Missing Piece</summary>
+<p>In April 2025, Trump fired all 22 members of the National Science Board. The same pattern hit advisory committees at the National Science Foundation, the EPA, the CDC, and the FDA. The NSF lost more than 30% of its staff and over $1 billion in canceled grants.<sup><a href="#ref-15">[15]</a></sup><sup><a href="#ref-16">[16]</a></sup></p>
+<p>The federal scientific oversight infrastructure was being torn down at the same moment the Genesis Mission was being built. The handshake is now missing its fourth piece.</p>
+<p>The FAQ document for Genesis Mission (DE-FOA-0003612) was live on science.osti.gov as of April 15, 2026, confirming the program was actively soliciting applications even as the oversight apparatus vanished.<sup><a href="#ref-4">[4]</a></sup></p>
+</details>
+
+<!-- SECTION 4 -->
+<details open>
+<summary>3. Genesis Mission: The Official Story</summary>
+<p>Executive Order 14363, signed November 24, 2025, established the Genesis Mission as "a national effort to accelerate the application of AI for transformative scientific discovery focused on pressing national challenges."<sup><a href="#ref-1">[1]</a></sup></p>
+<p>The order charges the Secretary of Energy — Chris Wright, a former fracking company CEO — with leveraging the 17 national laboratories to build an integrated AI discovery platform. Under Secretary Darío Gil was designated to lead day-to-day operations.<sup><a href="#ref-3">[3]</a></sup> The program identifies 26 science and technology challenges: cancer, fusion energy, quantum computing, advanced manufacturing, semiconductors. Two dozen private partners signed on: Oracle, Microsoft, Google, NVIDIA, OpenAI, Palantir, Anthropic.<sup><a href="#ref-2">[2]</a></sup></p>
+<p>The pitch: autonomous AI agents conducting research without humans in the loop, doubling American scientific productivity within a decade.</p>
+<div class="warning"><strong>Critique:</strong> Kent Anderson called Energy Secretary Wright a "petrochemical shill" who pushed climate-skeptic reports and claimed solar "cannot meet global energy demands" — a statement New Scientist called "wildly embarrassing and wrong."<sup><a href="#ref-17">[17]</a></sup> Multiple analysts noted the EO "invokes Manhattan Project-level urgency but commits no new funding."<sup><a href="#ref-19">[19]</a></sup></div>
+</details>
+
+<!-- SECTION 5 -->
+<details open>
+<summary>4. The Architecture of Confusion</summary>
+<p>The program is not called one thing. It goes by at least ten different names: <strong>Genesis Mission</strong>, <strong>American Science and Security Platform</strong> (ASSP), <strong>American Science Cloud</strong> (separate from the Platform), <strong>Transformational AI Models Consortium</strong> (separate from that), and <strong>Genesis Mission Consortium</strong> (somehow separate from the Genesis Mission itself).<sup><a href="#ref-1">[1]</a></sup></p>
+<p>Each name has its own government website. Each website has its own partner list, its own funding documents, its own announcements. None of them link to each other cleanly. Most contradict each other on basic facts. This fragmentation is not accidental — it's the design. A federal program called by ten different names is a federal program no journalist can summarize in a tweet, no congressional staffer can audit without months of work, and no taxpayer can follow without quitting their day job.</p>
+<p>The EO mandates a 270-day deadline — August 22, 2026 — to demonstrate "initial operating capability" of the Platform across at least one of the 26 challenge areas. That timeline is wildly ambitious for integrating 17 national labs, 24 private partners, and 26 research domains.<sup><a href="#ref-4">[4]</a></sup></p>
+</details>
+
+<!-- SECTION 6 -->
+<details open>
+<summary>5. The Funding That Wasn't</summary>
+<p>The DOE announced $320 million in Genesis Mission investment in December 2025.<sup><a href="#ref-7">[7]</a></sup> Most of that money turned out to be existing appropriations that had been relabeled. The Trillion Parameter Consortium existed before. SciDAC existed before. DIII-D existed before. Genesis Mission was the new paint.</p>
+<p>The executive order itself instructs DOE to "identify existing Federal computing resources to support the Mission," which is a bureaucratic way of saying: find the money we already gave you and rename it.<sup><a href="#ref-1">[1]</a></sup> Meanwhile, a 13% cut to basic scientific research was buried inside the same press release as the Genesis announcement.<sup><a href="#ref-6">[6]</a></sup> They were defunding the thing while funding the thing.</p>
+<p>A federal hiring freeze is now affecting DOE laboratory researchers — the very talent needed to build the program.<sup><a href="#ref-26">[26]</a></sup></p>
+</details>
+
+<!-- SECTION 7 -->
+<details open>
+<summary>6. Solstice: The Supercomputer Nobody Can Find</summary>
+<p>The redirection needs a destination, and the destination is a computer. A very, very large computer. Several of them. Solstice is being built by Oracle with 100,000 NVIDIA Blackwell GPUs, drawing 200 megawatts of continuous power — twice the size of the current world-record holder for AI supercomputers.<sup><a href="#ref-10">[10]</a></sup></p>
+<p>It is designed for autonomous AI agents and is classified-capable, meaning intelligence community workloads can run on the same hardware as open scientific research.</p>
+<p>Glenn Lockwood, who spent seven years at DOE designing supercomputer storage systems, tracks these projects with more rigor than anyone in public reporting. In April 2026, he published a single devastating sentence about Solstice:<sup><a href="#ref-11">[11]</a></sup></p>
+<blockquote>"It is unclear who is paying for this, where it will be sited, or exactly what 'science research and innovation' this is being built for."</blockquote>
+<p>Lockwood's site also identifies three additional supercomputers — Tara, Minerva, and Janus — that were announced alongside Solstice but have zero public detail beyond "collaboration with NVIDIA and OCI."<sup><a href="#ref-11">[11]</a></sup></p>
+<p>The full portfolio: Equinox (10K GPUs at Argonne, available 2026), Lux (AMD MI355X GPUs at Oak Ridge), Discovery (HPE exascale follow-on to Frontier at Oak Ridge), and Mission and Vision at Los Alamos.<sup><a href="#ref-12">[12]</a></sup><sup><a href="#ref-13">[13]</a></sup> Six new federal supercomputers being built simultaneously, at unprecedented scale. And the largest one has no confirmed address.</p>
+</details>
+
+<!-- SECTION 8 -->
+<details open>
+<summary>7. What It Eats: The Data Layer</summary>
+
+<img src="images/data-layer.png" alt="What Goes Into The Machine — four federal datasets feeding Solstice">
+
+<h3>7a. The Million Veteran Program</h3>
+<p>One million American veterans have had their full genomes sequenced as part of the VA's Million Veteran Program — the largest genomic database in human history. The data is stored at Argonne National Laboratory.<sup><a href="#ref-21">[21]</a></sup> There is no public evidence that veterans consented to having their genomic data used for commercial AI model training. Merissa Hansen's analysis flagged "data security in partnerships" and "unclear company roles" as major concerns.<sup><a href="#ref-20">[20]</a></sup></p>
+
+<h3>7b. National Cancer Registry</h3>
+<p>Every cancer case in the United States gets reported to a federal database. Oak Ridge National Laboratory has been integrating that data with imaging and treatment records for years.</p>
+
+<h3>7c. Advanced Photon Source</h3>
+<p>The most advanced biological imaging instrument in the world, located at Argonne. It can see proteins, viruses, and molecular structures at atomic resolution.</p>
+
+<h3>7d. MHS GENESIS — The Smoking Gun</h3>
+<p>Years before Genesis Mission existed, Oracle won a Pentagon contract to run an electronic health records platform called <strong>MHS GENESIS</strong>. It covers approximately 10 million Americans — active duty service members, veterans, their families, and dependents. It connects more than 700 military medical facilities worldwide.<sup><a href="#ref-8">[8]</a></sup><sup><a href="#ref-9">[9]</a></sup></p>
+<p>This platform contains every diagnosis, every prescription, every lab test, every imaging study, every mental health visit, every immunization, and every deployment-related health screening for nearly ten million Americans, going back almost a decade. It is the most comprehensive longitudinal health dataset the federal government has ever assembled.</p>
+<p>It is currently being migrated into Oracle's cloud. It is currently being deployed inside the National Security Agency. The NSA is not a healthcare provider.</p>
+</details>
+
+<!-- SECTION 9 -->
+<details open>
+<summary>8. The Name Connection</summary>
+<p>The military's clinical health records system is called <strong>MHS GENESIS</strong> (launched 2017). The federal government's largest AI program is called the <strong>Genesis Mission</strong> (launched 2025). Both are run by Oracle. One holds the data. The other trains AI on data of exactly that kind. Both are being routed through the National Security Agency.</p>
+<p>If there is a longer version of "subtle" in federal naming conventions, it has not been found.</p>
+</details>
+
+<!-- SECTION 10 -->
+<details open>
+<summary>9. Where Does Solstice Go?</summary>
+
+<img src="images/solstice-evidence.png" alt="Where is Solstice? Evidence board connecting the supercomputer to the East Wing bunker">
+
+<p>The official story is that Solstice will live at Argonne National Laboratory in Illinois. Argonne already has two supercomputers on campus, and Solstice would need roughly ten times the floor space, more than twice the power, and an entirely new cooling infrastructure. The math doesn't work.</p>
+<p>Meanwhile, the White House East Wing is being demolished and rebuilt as a 90,000-square-foot ballroom. Court documents confirm the project includes underground "bomb shelters, military installations, and a medical facility."<sup><a href="#ref-23">[23]</a></sup> Trump himself stated: "We have bomb shelters that we're building. We have a hospital and very major medical facilities that we're building." A GOP bill proposes $1 billion for "above-ground and below-ground security features."<sup><a href="#ref-24">[24]</a></sup></p>
+<p>The site's original 1940s underground infrastructure was demolished by excavators in October 2025. The new plans are classified. The timing aligns with the Solstice announcement.</p>
+<p>"Medical facility" — after MHS GENESIS, after the genomic AI, after Solstice — means something more than a clinic. It means the place where medicine becomes infrastructure. Where health data becomes national security data. Where the body becomes the battlefield.</p>
+</details>
+
+<!-- SECTION 11 -->
+<details open>
+<summary>10. The Privatization Loop</summary>
+
+<img src="images/privatization-loop.png" alt="The Privatization Loop — how public data becomes private profit">
+
+<p>The economic architecture of Genesis is a five-step circular transfer:</p>
+<p><strong>Step 1:</strong> The public pays for decades of data collection — taxes fund the DOE labs, the VA genome program, the cancer registry, and military health records.</p>
+<p><strong>Step 2:</strong> EO 14363 grants private companies access to train AI on that public data, including "proprietary, federally curated, and open scientific datasets, in addition to synthetic data generated through DOE computing resources."<sup><a href="#ref-1">[1]</a></sup> The word "proprietary" is doing a lot of work.</p>
+<p><strong>Step 3:</strong> Oracle, NVIDIA, OpenAI, Palantir, and the rest build commercial AI models on publicly funded data.</p>
+<p><strong>Step 4:</strong> The private companies own the resulting AI models, discoveries, and intellectual property.</p>
+<p><strong>Step 5:</strong> They sell those products back to the government and the public.</p>
+<p><strong>You pay twice.</strong> Once to build the data. Once to buy back what was built from it.</p>
+</details>
+
+<!-- SECTION 12 -->
+<details open>
+<summary>11. What This Enables</summary>
+<p>Connect the dots: an integrated AI system trained on the genomes of a million veterans, the cancer registry of every American, the most advanced atomic-level biological imaging in existence, and the clinical health records of ten million military families. Running on classified-capable autonomous AI agents at a scale twice what has ever been built. Hosted at a location under the operational control of the executive branch, not scientific peer review. With zero independent oversight.</p>
+<p><strong>This is not cancer research.</strong> This is population-scale biological surveillance capability — the ability to monitor, track, and predict health patterns and biological identity across an entire population at a resolution no program in American history has ever had access to.</p>
+<p>Multiple independent analyses converge on the same concern: AI systems generating "discoveries" from synthetic or proprietary data, with no independent verification, overseen by political appointees.<sup><a href="#ref-17">[17]</a></sup><sup><a href="#ref-25">[25]</a></sup><sup><a href="#ref-19">[19]</a></sup></p>
+</details>
+
+<!-- SECTION 13 -->
+<details open>
+<summary>12. Additional Theories</summary>
+
+<h3>The China Threat as Engineered Consent</h3>
+<p>Taylor Lorenz reported in Wired (May 1, 2026) that a dark-money Super PAC linked to OpenAI and Palantir is paying TikTok influencers to fear-monger about Chinese AI.<sup><a href="#ref-18">[18]</a></sup> The China narrative amplifies public support for federal AI programs whose primary beneficiaries are private companies. As the Drey Dossier video asks: "Are we trying to beat China, or are we trying to become China?"</p>
+
+<h3>Synthetic Data Pollution</h3>
+<p>The EO explicitly lists "synthetic data generated through DOE computing resources" as a training source. The risk: AI models trained on machine-generated data from a politicized DOE produce "discoveries" that validate political narratives, not scientific truth. This compounds dangerously with autonomous agents that "run experiments on their own."<sup><a href="#ref-17">[17]</a></sup></p>
+
+<h3>The Consent Gap</h3>
+<p>Million Veteran Program participants signed up for medical research, not AI model training. MHS GENESIS users never consented to having their data routed through the NSA. The EO's language about "applicable privacy and intellectual property protections" is deliberately vague.<sup><a href="#ref-1">[1]</a></sup></p>
+
+<h3>The Personnel Pipeline</h3>
+<p>Glenn Lockwood's career path is a case study: DOE supercomputer designer → Microsoft AI training architect → VAST Data strategist. The same talent that built public infrastructure is being absorbed by the private companies that will profit from Genesis. This pattern is structural, not anecdotal.</p>
+</details>
+
+<!-- FOOTNOTES -->
+<div class="footnotes">
+<h2>Sources</h2>
+<ol>
+<li id="ref-1"><a href="https://www.whitehouse.gov/presidential-actions/2025/11/launching-the-genesis-mission/">Executive Order 14363: Launching the Genesis Mission</a> — White House, November 24, 2025</li>
+<li id="ref-2"><a href="https://www.whitehouse.gov/fact-sheets/2025/11/fact-sheet-president-donald-j-trump-unveils-the-genesis-missionto-accelerate-ai-for-scientific-discovery/">Fact Sheet: President Trump Unveils the Genesis Mission</a> — White House, November 2025</li>
+<li id="ref-3"><a href="https://www.energy.gov/articles/energy-department-launches-genesis-mission-transform-american-science-and-innovation">Energy Department Launches Genesis Mission</a> — DOE Press Release, November 24, 2025</li>
+<li id="ref-4"><a href="https://science.osti.gov/-/media/grants/pdf/foas-resources/2026/Genesis-Mission-RFA-FAQs-20260415.pdf">Genesis Mission RFA FAQ (DE-FOA-0003612)</a> — DOE Office of Science, April 15, 2026</li>
+<li id="ref-5"><a href="https://www.anl.gov/article/energy-department-launches-genesis-mission-to-transform-american-science-and-innovation-through-the">Argonne National Laboratory Genesis Mission Announcement</a> — November 25, 2025</li>
+<li id="ref-6"><a href="https://www.aip.org/fyi/doe-proposes-boosts-for-supercomputers-cuts-to-research">DOE Proposes Boosts for Supercomputers, Cuts to Research</a> — AIP FYI, April 22, 2026</li>
+<li id="ref-7"><a href="https://insidehpc.com/2025/12/doe-awards-320m-for-genesis-mission-ai-for-science/">DOE Announces $320M in Genesis Mission AI Investments</a> — InsideHPC, December 10, 2025</li>
+<li id="ref-8"><a href="https://www.health.mil/Military-Health-Topics/Technology/MHS-GENESIS">MHS GENESIS: The Electronic Health Record</a> — Health.mil (official)</li>
+<li id="ref-9"><a href="https://www.health.mil/News/Dvids-Articles/2024/10/18/news483461">MHS GENESIS Celebrates Full Deployment (207,000+ users)</a> — Health.mil, October 2024</li>
+<li id="ref-10"><a href="https://nvidianews.nvidia.com/news/nvidia-oracle-us-department-of-energy-ai-supercomputer-scientific-discovery">NVIDIA and Oracle to Build DOE's Largest AI Supercomputer</a> — NVIDIA Newsroom, October 27, 2025</li>
+<li id="ref-11"><a href="https://www.glennklockwood.com/garden/systems/Solstice">Solstice (ALCF)</a> — Glenn K. Lockwood's Digital Garden, April 2, 2026</li>
+<li id="ref-12"><a href="https://www.glennklockwood.com/garden/systems/Lux">Lux (OLCF)</a> — Glenn K. Lockwood's Digital Garden</li>
+<li id="ref-13"><a href="https://www.hpe.com/us/en/newsroom/press-release/2025/10/hpe-to-build-two-systems-for-oak-ridge-national-laboratory.html">HPE to Build Two Systems for Oak Ridge: Discovery and Lux</a> — HPE Press Release</li>
+<li id="ref-14"><a href="https://www.alcf.anl.gov/news/argonne-expands-nation-s-ai-infrastructure-powerful-new-supercomputers-and-public-private">Argonne Expands AI Infrastructure</a> — ALCF, October 2025</li>
+<li id="ref-15"><a href="https://www.nature.com/articles/d41586-026-01361-7">Trump Fires All 22 Members of National Science Board</a> — Nature, April 25, 2026</li>
+<li id="ref-16"><a href="https://www.insidehighered.com/news/government/science-research-policy/2025/05/05/nsf-halts-new-funding-and-caps-indirect-rate">NSF Halts New Funding; Over $1 Billion in Grants Canceled</a> — Inside Higher Ed, May 2025</li>
+<li id="ref-17"><a href="https://www.the-geyser.com/beware-the-genesis-mission/">Beware the Genesis Mission</a> — Kent Anderson / The Geyser, November 25, 2025</li>
+<li id="ref-18"><a href="https://www.wired.com/story/super-pac-backed-by-openai-and-palantir-is-paying-tiktok-influencers-to-fear-monger-about-china/">Dark-Money Campaign Pays Influencers to Frame Chinese AI as Threat</a> — Taylor Lorenz / Wired, May 1, 2026</li>
+<li id="ref-19"><a href="https://www.linkedin.com/pulse/deep-dive-genesis-mission-executive-order-westley-csm-cissp-mba-6itne">Deep Dive the Genesis Mission Executive Order</a> — Westley / LinkedIn, 2025</li>
+<li id="ref-20"><a href="https://www.merissahansen.com/p/trumps-genesis-mission-revolutionizing">Trump's Genesis Mission: Revolutionizing American Science with AI</a> — Merissa Hansen, December 1, 2025</li>
+<li id="ref-21"><a href="https://www.research.va.gov/mvp/">Million Veteran Program</a> — U.S. Department of Veterans Affairs</li>
+<li id="ref-22"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11540161/">MVP-CHAMPION: DOE/VA Genomics Collaboration</a> — PMC, November 2024</li>
+<li id="ref-23"><a href="https://www.nytimes.com/2026/04/02/us/politics/trump-ballroom-military-bunker.html">What to Know About the Military Bunker Beneath Trump's Ballroom</a> — New York Times, April 2, 2026</li>
+<li id="ref-24"><a href="https://apnews.com/article/trump-ballroom-white-house-bunker-security-bill">GOP Bill Would Fund $1B in White House Security Upgrades</a> — Associated Press, 2026</li>
+<li id="ref-25"><a href="https://www.netcrook.com/genesis-mission-ai-automated-science-usa/">America's Scientific Gamble: Can AI Replace the Human Touch?</a> — Netcrook, 2026</li>
+<li id="ref-26"><a href="https://www.ai-insight.org/reports/genesis-mission-2026">Genesis Mission Deep-Dive</a> — AI-Insight.org, 2026</li>
+<li id="ref-27"><a href="https://www.hoganlovells.com/en/publications/president-trump-launches-genesis-mission-to-unleash-ai-innovation-discovery">Legal Analysis of Genesis Mission EO</a> — Hogan Lovells, December 2025</li>
+<li id="ref-28">Drey Dossier — Substack article and video transcript (primary source), May 11, 2026</li>
+</ol>
+</div>
+
+</body>
+</html>

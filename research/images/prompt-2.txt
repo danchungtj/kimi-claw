@@ -1,0 +1,13 @@
+Flat vector infographic, clean circular diagram, white background with colored elements. Title at top: "THE PRIVATIZATION LOOP" in bold dark text.
+
+A circular flow diagram with 5 steps in a clockwise loop, each step as a rounded box with an icon:
+
+Step 1 (top, blue): "TAXPAYERS FUND DATA — 80 Years of DOE Labs, VA Genome Program, Cancer Registry, Military Health Records"
+Step 2 (right, green): "PUBLIC DATA TRANSFERRED — EO 14363 Grants Access to Federal Scientific Datasets"
+Step 3 (bottom right, orange): "PRIVATE COMPANIES TRAIN AI — Oracle, NVIDIA, OpenAI, Palantir Build Models on Public Data"
+Step 4 (bottom left, red): "PRIVATE COMPANIES OWN THE IP — AI Models, Discoveries, Products Become Proprietary"
+Step 5 (left, dark red): "SOLD BACK TO PUBLIC — Government & Citizens Buy Back What Their Taxes Built"
+
+Arrows connecting the steps in a circle. At the center of the circle, text: "YOU PAY TWICE" in bold red. Below center: "Once to build it. Once to buy it back."
+
+Clean sans-serif font. 16:9 landscape. No photorealism. Minimalist corporate infographic style.

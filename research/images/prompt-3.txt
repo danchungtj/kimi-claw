@@ -1,0 +1,14 @@
+Flat vector infographic, clean educational diagram, dark background with colored data cards. Title at top: "WHAT GOES INTO THE MACHINE" in bold white text. Subtitle: "Four federal datasets being connected through Genesis Mission" in smaller gray text.
+
+Four large data cards arranged in a row, each a different color, connected by horizontal lines flowing into a central AI processor icon at the bottom:
+
+Card 1 (purple, left): "MILLION VETERAN PROGRAM — 1,000,000 Genomes Sequenced — Largest Genomic Database — Stored at Argonne — NO evidence veterans consented to AI training"
+Card 2 (blue): "NATIONAL CANCER REGISTRY — Every U.S. Cancer Case — Integrated with imaging at Oak Ridge"
+Card 3 (teal): "ADVANCED PHOTON SOURCE — Most Advanced Biological Imaging — Sees proteins, viruses at ATOMIC RESOLUTION"
+Card 4 (red, right): "MHS GENESIS — 10 Million Clinical Records — Military, veterans, families — Currently migrating to Oracle Cloud and NSA"
+
+From each card, a dotted data stream flows downward into a central rounded box: "SOLSTICE — 100,000 GPUs, 200MW — Autonomous AI — Classified-Capable"
+
+Below the central box, a yellow warning label: "OUTPUT: AI that can identify, track, and predict health patterns at population scale"
+
+Clean sans-serif font. 16:9 landscape. Flat design, no 3D. Professional infographic quality.

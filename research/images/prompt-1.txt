@@ -1,0 +1,12 @@
+Flat vector infographic, clean educational diagram style, dark navy background with white text. Title at top: "THE GENESIS STACK" in bold white letters. An 8-layer pyramid or column diagram reading from bottom to top. Each layer is a horizontal bar with an icon on the left and label text on the right.
+
+Layer 1 (bottom, red/danger tone): "OVERSIGHT REMOVED — NSB Fired, NSF Gutted, EPA/CDC/FDA Advisory Committees Dismantled"
+Layer 2 (orange): "POLICY LAYER — Executive Order 14363, Nov 24 2025 — Genesis Mission"
+Layer 3 (yellow): "OBFUSCATION LAYER — 10+ Program Names, Separate Websites, Contradicting Facts"
+Layer 4 (light blue): "FUNDING LAYER — $320M Announced (Mostly Relabeled), 13% Science Cut"
+Layer 5 (blue): "HARDWARE LAYER — Solstice (100K GPUs, 200MW) + 5 Other Supercomputers"
+Layer 6 (purple): "DATA LAYER — 1M Genomes + Cancer Registry + Atomic Imaging + MHS GENESIS (10M Records)"
+Layer 7 (magenta): "AI LAYER — Autonomous Agents, Classified-Capable, Oracle Cloud, NSA"
+Layer 8 (top, gold/dollar green): "PRIVATIZATION LAYER — Private Companies Train AI on Public Data, Own IP, Sell Back"
+
+Thin connecting arrows between each layer. No photorealism, flat design, clean lines, readable white text. 16:9 landscape. Professional infographic quality.
