@@ -12,3 +12,9 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# Skills & Scripts
+skills/deep-research/
+skills/replicate-image-generation/
+skills/wavespeed-image-generation/
+scripts/
