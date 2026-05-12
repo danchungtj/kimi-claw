@@ -132,6 +132,17 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - Progress updates during long operations
 - Sources required in research documents
 - Invoke relevant skills before specialized work
+- Question before diving — clarify scope, confirm direction
+- Memory artifacts after each push (MVP)
+- Check `/memories/` at start of research projects
+- Ask before creating skills — don't create unilaterally
+- Asset generation skills load API keys from `.env`
+
+### Dan's Content Standards (Research)
+- **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent
+- **Most likely scenarios first:** Lead with proven/actual systems, not speculative China comparisons
+- **Specific attribution:** Name the actual actors (Larry Ellison, Palantir, Oracle) not vague "China" narratives
+- **Sourced claims:** Every factual claim needs citation with link
 
 ---
 
