@@ -35,7 +35,23 @@ priority: P1
 
 ### Silicon Flow Video Generation
 
-**Environment Variable:** `SILICON_FLOW_API_KEY` (already configured)
+**Environment Variable:** `SILICON_FLOW_API_KEY`
+
+**IMPORTANT:** API keys are stored in `.env` at the project root. Always load environment variables from `.env` before running any generation commands:
+
+```powershell
+$envContent = Get-Content ".env" -Raw
+foreach ($line in $envContent -split "`n") {
+    $line = $line.Trim()
+    if ($line -and -not $line.StartsWith('#')) {
+        $parts = $line -split '=', 2
+        if ($parts.Length -eq 2) {
+            [System.Environment]::SetEnvironmentVariable($parts[0].Trim(), $parts[1].Trim(), 'Process')
+        }
+    }
+}
+# Now use $env:SILICON_FLOW_API_KEY
+```
 
 **Available Models:**
 

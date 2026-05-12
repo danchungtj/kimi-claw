@@ -1,0 +1,198 @@
+# AGENTS.md — kimi-claw Repository Guidelines
+
+## About This Repository
+
+**kimi-claw** is Dan's personal research and development workspace. It contains:
+
+- **Research documents** — Sourced, well-cited analysis (e.g., `genesis-mission.html`, `ballroom-gambit.html`)
+- **Educational content** — IB teaching materials, phonics handbooks
+- **Posts** — HTML articles and blog-style content
+- **Generated assets** — Images stored in `research/images/` or `posts/images/`
+
+## Project Type
+
+Static HTML research and educational content. No build system. No framework. Direct HTML + CSS + vanilla JS with local dependencies.
+
+---
+
+## Dependency Management — Use `/libs` Folder
+
+**Hard rule: Do NOT use CDNs. All JavaScript dependencies must be local.**
+
+The repository has a rich `/libs` folder already populated. Check it before reaching for a CDN:
+
+| Library | Location |
+|---------|----------|
+| React | `/libs/react.min.js`, `/libs/react-dom.min.js` |
+| Three.js | `/libs/three/three.min.js`, `/libs/three/three.module.js` |
+| GSAP | `/libs/gsap.min.js`, `/libs/ScrollTrigger.min.js` |
+| D3 | `/libs/d3/d3.v7.min.js` |
+| KaTeX | `/libs/katex/katex.min.js`, `/libs/katex/katex.min.css` |
+| Matter.js | `/libs/matter.min.js` |
+| Cannon.js | `/libs/cannon.min.js` |
+| Tailwind (config) | `/libs/tailwind.js` |
+| Fonts | `/libs/fonts/` (Inter, CompressaPRO) |
+
+If you need a library not in `/libs`, download it and add it there before using it. Do not link to `cdnjs`, `unpkg`, or `jsdelivr`.
+
+---
+
+## Skills — Available in `/skills/`
+
+Single canonical skills directory. Invoke the relevant skill before specialized work.
+
+### AI & Media Generation
+- **ai-audio-generator** — Generate audio narration (TTS, background music)
+- **ai-image-generator** — Generate images via AI
+- **ai-video-generator** — Generate video content
+- **code-to-video** — Convert code into animated video explanations
+- **wavespeed-image-generation** — AI image generation
+- **manim-video-creator** — Math animation videos (Manim)
+- **manim-chemistry** — Chemistry animations (Manim)
+- **manim-label-placement** — Prevent overlapping labels in Manim
+
+### Research & Content
+- **brainstorming** — Socratic questioning for complex topics
+- **text-humanizer** — Remove AI-sounding language from text
+- **i18n-localization** — Chinese localization, bilingual content
+- **image-asset-downloader** — Download images for assets
+
+### Frontend & Design
+- **frontend-design** — UI/UX decision-making (color, typography, animation, motion)
+- **web-design-guidelines** — Accessibility, UX, design review
+- **color-palette-generator** — Generate color systems
+- **motion** — Motion/animation implementation
+- **clean-code** — Code quality patterns
+
+### Education (IB / Language)
+- **ai-class-lesson** — Create IB/educational lessons
+- **ai-class-prompt-page** — Build lesson prompt pages
+- **ib-math-aa** — IB Mathematics AA SL/HL content
+- **ib-subject-generator** — Generate IB course content
+- **ib-english-b-teaching-standards** — IB English B standards
+- **ielts-speaking-grading** — IELTS speaking test assessment
+
+### AI & Data Engineering
+- **ai-data-engineering** — RAG pipelines, data pipelines, embedding strategies
+- **cloudflare-china-deployment** — Deploy with China accessibility
+
+### Utilities & Workflows
+- **powershell-windows** — Windows/PowerShell patterns
+- **progress-notifier** — Report progress during long tasks
+- **save-as-button** — Implement save functionality
+- **tdd-workflow** — Test-driven development
+- **user-profile** — User context and preferences
+- **hosting-local-dependencies** — Dependency management guidance
+- **rules-skills-optimization** — Skill invocation optimization
+- **behavioral-modes** — AI operational modes
+- **bilibili-video-embed** — Embed Bilibili videos
+
+**Always invoke the relevant skill before doing specialized work.** Use the Skill tool, not manual instructions.
+
+---
+
+## Research Content Standards
+
+When creating or editing research documents:
+
+1. **Sources are mandatory** — Every factual claim needs a citation (footnote with link)
+2. **Clear and succinct** — No academic filler. Direct. Data-driven.
+3. **Images when necessary** — Use generated infographics to visualize data layers or relationships
+4. **Bilingual when relevant** — Chinese translations where appropriate (see `i18n-localization` skill)
+5. **Update source count** in the document header when adding new citations
+
+---
+
+## Communication Rules
+
+### Git — Do NOT Push Unless Asked
+- Work locally. Commit locally.
+- **Only push when Dan explicitly says "push."**
+- If Dan says "don't push," commit but do not push.
+
+### Push = MVP → Always Offer Post-MVP Checklist
+When Dan says **"push"**, this marks an MVP completion. After pushing, proactively ask:
+
+> "MVP pushed. Want me to: (1) create memory artifacts in `/memories/` for this session? (2) create new skills for recurring patterns? (3) codify any new hard rules into `AGENTS.md`?"
+
+### Progress Notification — HARD RULE
+**During any task taking longer than ~30 seconds of thinking/research time, update Dan.**
+
+Examples:
+- "Still searching for sources on this topic..."
+- "Looking into this connection now, will update shortly"
+- "This analysis is taking a few minutes — compiling findings"
+
+**This prevents Dan from thinking the process is hung.** Always send a brief update before and/or during long operations.
+
+### Hard Rules — Always Codify
+When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immediately. Do not wait. Rules Dan has established:
+- No CDNs — use `/libs` folder
+- Don't push unless asked
+- Progress updates during long operations
+- Sources required in research documents
+- Invoke relevant skills before specialized work
+
+---
+
+## Memory & Learning System
+
+### `/memories/` Folder — Persistent Session Log
+After each push (MVP), create memory artifacts documenting:
+- **What was researched** — key findings, sources, connections
+- **What was created** — files, artifacts, decisions made
+- **What was learned** — new patterns, unexpected insights, Dan's preferences revealed during the session
+- **Next steps** — unresolved threads, follow-up angles
+
+Memory files should be named descriptively: `genesis-mission-2026-05-12.md`, `oracle-surveillance-dots-2026-05-12.md`
+
+### Start of Research Projects — Check Memories First
+Before beginning a new research topic, scan `/memories/` to:
+1. Avoid repeating work already done
+2. Build on previous insights
+3. Recall Dan's stated preferences on related topics
+4. Connect new research to existing threads
+
+### New Skills — Ask Dan to Create Them
+When working on a task and discovering a useful pattern, workflow, or approach that could be reused:
+- Document it briefly
+- Ask Dan: "Would you like me to create a skill for this?" with the pattern name and what it would do
+
+Do not create skills unilaterally — ask first.
+
+---
+
+## Workflows
+
+Dan prefers a **question-driven approach** for complex research:
+
+1. **Clarify before diving** — If a request is vague or multi-part, ask targeted questions first
+2. **Confirm direction** — Show Dan what you found and ask if he's on the right track before writing
+3. **Iterate** — Build content in stages, not all at once
+4. **Push on request** — Only push to Git when Dan says "push"
+
+---
+
+## Code Style
+
+- Minimal comments in output HTML/JS (production cleanliness)
+- Use the `clean-code` skill for guidance on code quality
+- Prefer vanilla JS; use React only when component state is needed
+- All dependencies from `/libs` — never CDN
+
+---
+
+## File Organization
+
+```
+research/          → Long-form research documents with sources
+  images/          → Generated infographics for research
+  index.html       → Research library index
+posts/             → Short-form blog posts / articles
+skills/            → All agent skills (canonical directory)
+memories/          → Persistent session logs (created after each MVP push)
+libs/              → Local JS/CSS dependencies (NOT CDNs)
+plans/             → Project plans and outlines
+fonts/             → Custom fonts (GillSansMT, SourceSans3, simkai)
+.agent/            → Trae IDE config (keep for IDE compatibility)
+```
