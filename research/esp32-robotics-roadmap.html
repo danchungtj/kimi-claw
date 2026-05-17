@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESP32 Robotics Roadmap — Bluetooth-Controlled Rover</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d1117; color: #c9d1d9; line-height: 1.7; max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+h1 { font-size: 1.9rem; color: #e6edf3; margin-bottom: 0.3rem; }
+.meta { color: #8b949e; font-size: 0.85rem; margin-bottom: 1.5rem; }
+.back-link { color: #58a6ff; text-decoration: none; font-size: 0.85rem; display: inline-block; margin-bottom: 1.5rem; }
+.back-link:hover { text-decoration: underline; }
+.exec-summary { background: #161b22; border: 1px solid #d2991d; border-radius: 10px; padding: 1.3rem 1.5rem; margin-bottom: 2rem; }
+.exec-summary h2 { margin: 0 0 0.5rem; font-size: 1.1rem; color: #d2991d; }
+.exec-summary p { margin: 0.3rem 0; font-size: 0.95rem; }
+.stats-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 0.3rem; }
+.stat-chip { background: rgba(210,153,29,0.1); color: #d2991d; padding: 0.25rem 0.65rem; border-radius: 5px; font-size: 0.78rem; font-family: "SF Mono", Monaco, monospace; }
+details { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 1.2rem 1.5rem; margin-bottom: 1.2rem; }
+details[open] { border-color: #30363d; }
+summary { cursor: pointer; font-size: 1.1rem; font-weight: 700; color: #e6edf3; padding: 0.3rem 0; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: '+ '; color: #58a6ff; font-family: monospace; margin-right: 0.4rem; }
+details[open] summary::before { content: '- '; }
+h2 { color: #e6edf3; margin: 2rem 0 1rem; font-size: 1.3rem; border-bottom: 1px solid #21262d; padding-bottom: 0.5rem; }
+h3 { color: #e6edf3; margin: 1.2rem 0 0.5rem; font-size: 1.05rem; }
+p { margin: 0.6rem 0; }
+a { color: #58a6ff; }
+sup a { font-size: 0.75rem; text-decoration: none; }
+blockquote { border-left: 3px solid #d2991d; padding-left: 1rem; margin: 1.2rem 0; color: #8b949e; font-style: italic; }
+.warning { background: rgba(248,81,73,0.06); border-left: 3px solid #f85149; padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.warning strong { color: #f85149; }
+.tip { background: rgba(210,153,29,0.06); border-left: 3px solid #d2991d; padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.tip strong { color: #d2991d; }
+img { max-width: 100%; border-radius: 8px; margin: 1.2rem 0; border: 1px solid #21262d; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid #21262d; }
+th { color: #e6edf3; font-weight: 600; background: #161b22; }
+tr:hover td { background: rgba(88,166,255,0.04); }
+.chunk-header { display: flex; align-items: baseline; gap: 0.6rem; margin: 1.5rem 0 0.5rem; }
+.chunk-num { background: #d2991d; color: #0d1117; font-weight: 700; font-size: 0.85rem; width: 1.8rem; height: 1.8rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
+.chunk-title { font-size: 1.15rem; font-weight: 700; color: #e6edf3; }
+.chunk-meta { color: #8b949e; font-size: 0.85rem; margin-left: 2.4rem; margin-bottom: 0.8rem; }
+.analogy { background: rgba(88,166,255,0.06); border-left: 3px solid #58a6ff; padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; margin: 0.8rem 0; font-size: 0.92rem; }
+.analogy strong { color: #58a6ff; }
+.recall-box { background: #21262d; border-radius: 6px; padding: 0.6rem 1rem; margin: 0.5rem 0; font-size: 0.88rem; color: #8b949e; }
+.recall-box strong { color: #3fb950; }
+.pitfall { background: rgba(248,81,73,0.06); border-left: 3px solid #f85149; padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; margin: 0.8rem 0; font-size: 0.92rem; }
+.pitfall strong { color: #f85149; }
+.footnotes { margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #21262d; }
+.footnotes h2 { border: none; }
+.footnotes ol { padding-left: 1.2rem; }
+.footnotes li { margin-bottom: 0.6rem; font-size: 0.85rem; color: #8b949e; }
+.resource-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+.resource-list li { padding: 0.3rem 0; padding-left: 1.2rem; position: relative; font-size: 0.92rem; }
+.resource-list li::before { content: '→'; position: absolute; left: 0; color: #58a6ff; }
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">&larr; Back to Research Library</a>
+
+<h1>ESP32 Robotics Roadmap</h1>
+<p class="meta">Bluetooth-Controlled Rover for Students &middot; Beginner Level &middot; 6 Weeks &middot; 3 hrs/week</p>
+
+<div class="exec-summary">
+  <h2>Goal</h2>
+  <p>Build a <strong>Bluetooth-controlled rover</strong> using an ESP32 microcontroller, DC motors, an ultrasonic sensor, and a motor driver. By the end, you will be able to demonstrate the rover to students and they will be able to recreate it.</p>
+  <p><strong>Learning framework:</strong> Barbara Oakley's <em>Learning How to Learn</em> — chunking, focused/diffuse modes, spaced repetition, interleaving, and recall practice built into every session.</p>
+  <div class="stats-row">
+    <span class="stat-chip">6 chunks</span>
+    <span class="stat-chip">6 weeks</span>
+    <span class="stat-chip">18 hrs total</span>
+    <span class="stat-chip">Arduino IDE</span>
+    <span class="stat-chip">C++</span>
+  </div>
+</div>
+
+<img src="images/esp32-robotics-roadmap/chunk-map-v2.webp" alt="Visual chunk map showing 6 learning dependencies">
+
+<!-- CHUNK 1 -->
+<details open>
+<summary>Chunk 1: Set Up the ESP32 Development Environment</summary>
+<div class="chunk-header"><span class="chunk-num">1</span><span class="chunk-title">Set Up the ESP32 Development Environment</span></div>
+<div class="chunk-meta">~2.5 hrs &middot; Week 1 &middot; Prerequisites: None</div>
+
+<p>Before writing any code, you need the computer to speak the ESP32's language. This means installing the Arduino IDE, adding the ESP32 board support package, installing the USB driver, and successfully uploading your first sketch.</p>
+
+<div class="analogy"><strong>Analogy:</strong> Setting up Arduino IDE for ESP32 is like installing a printer driver — you're teaching your computer to speak the ESP32's language.</div>
+
+<h3>What to do</h3>
+<ul>
+  <li>Download and install <a href="https://www.arduino.cc/en/software">Arduino IDE 2.x</a></li>
+  <li>Add ESP32 board URL: <code>https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json</code></li>
+  <li>Install the ESP32 board package via Boards Manager</li>
+  <li>Install CH340 or CP210x USB driver (check your ESP32 board's chip)</li>
+  <li>Select your board: <strong>Tools → Board → ESP32 Dev Module</strong></li>
+  <li>Upload the Blink sketch — your first success</li>
+  <li>Study the <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/">ESP32 pinout diagram</a> and GPIO concepts</li>
+</ul>
+
+<h3>Resources</h3>
+<ul class="resource-list">
+  <li><a href="https://www.youtube.com/watch?v=mJcxnaR08Dg">Random Nerd Tutorials: ESP32 with Arduino IDE</a> (YouTube)</li>
+  <li><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html">Official ESP32 Arduino Core Docs</a></li>
+</ul>
+
+<div class="recall-box"><strong>Week 2 Recall:</strong> Can you upload a sketch from scratch without looking at instructions?</div>
+
+<div class="pitfall"><strong>⚠ Pitfall — Baud Rate Mismatch:</strong> ESP32 default Serial monitor baud is <strong>115200</strong>, not 9600 like Arduino Uno. Wrong baud = garbled output.</div>
+
+<h3>Trae IDE + Arduino IDE Workflow</h3>
+<p>You do not need to choose between Trae and Arduino IDE — you use both, for different jobs. Trae is where you think, write, and refactor code. Arduino IDE is where you compile and upload to the ESP32.</p>
+
+<div class="analogy"><strong>Analogy:</strong> Trae is your drafting table — you design and iterate. Arduino IDE is the factory floor — it builds and ships the final product to the hardware.</div>
+
+<table>
+<tr><th>Task</th><th>Use Trae IDE</th><th>Use Arduino IDE</th></tr>
+<tr><td>Write & edit code</td><td>Yes — full IDE with autocomplete, multi-file tabs, AI assistant</td><td>Basic editor, single file</td></tr>
+<tr><td>Organize project files</td><td>Yes — folder tree, git, search across files</td><td>Limited — sketch folder only</td></tr>
+<tr><td>Compile & upload</td><td>No — Trae cannot talk to the ESP32 directly</td><td>Yes — board selection, port detection, upload</td></tr>
+<tr><td>Serial Monitor</td><td>No</td><td>Yes — built-in 115200 baud monitor</td></tr>
+<tr><td>Library management</td><td>Browse docs in Trae</td><td>Install via Library Manager</td></tr>
+<tr><td>Debug with AI</td><td>Yes — ask the AI to explain errors, suggest fixes</td><td>No AI assistant</td></tr>
+</table>
+
+<h3>How to run both at once</h3>
+<ol>
+  <li><strong>Keep Trae open</strong> on your main monitor. This is where you write all your code in <code>.ino</code> files.</li>
+  <li><strong>Keep Arduino IDE open</strong> on a second monitor or snapped to the side. This is your upload station.</li>
+  <li><strong>Workflow:</strong> Edit in Trae → Save → Switch to Arduino IDE → Click Upload → Check Serial Monitor → Switch back to Trae for next edit.</li>
+  <li><strong>Pro tip:</strong> In Trae, create a folder called <code>esp32-rover/</code> with your main <code>esp32-rover.ino</code> file. Arduino IDE will open the same folder as a sketch. Both IDEs point to the same file — no copy-paste needed.</li>
+</ol>
+
+<div class="tip"><strong>Tip — Why not just Arduino IDE?</strong> Arduino IDE's editor is minimal. When your code grows past 50 lines (it will by Week 3), you need search, multi-file navigation, and an AI that can explain what <code>ledcSetup()</code> does. Trae gives you all of that. Arduino IDE gives you the hardware bridge. Use both.</div>
+
+<img src="images/esp32-robotics-roadmap/trae-arduino-workflow.webp" alt="Trae IDE to Arduino IDE workflow diagram">
+</details>
+
+<!-- CHUNK 2 -->
+<details open>
+<summary>Chunk 2: Control DC Motors with a Driver Board</summary>
+<div class="chunk-header"><span class="chunk-num">2</span><span class="chunk-title">Control DC Motors with a Driver Board</span></div>
+<div class="chunk-meta">~2.5 hrs &middot; Week 2 &middot; Prerequisites: Chunk 1</div>
+
+<p>The ESP32 cannot power motors directly — its pins supply only milliamps. You need an H-bridge motor driver (L298N or L293D) to handle the current. This chunk covers wiring the driver, controlling direction with digital pins, and speed with PWM.</p>
+
+<div class="analogy"><strong>Analogy:</strong> An H-bridge motor driver is like a railroad switch — it reverses current flow through the motor, making it spin forward or backward on command.</div>
+
+<h3>What to do</h3>
+<ul>
+  <li>Wire L298N motor driver to ESP32: IN1, IN2, ENA to GPIO pins</li>
+  <li>Connect external power (6-12V battery) to the driver's power input</li>
+  <li>Code: <code>digitalWrite()</code> for forward, backward, stop</li>
+  <li>Code: <code>ledcSetup()</code> and <code>ledcWrite()</code> for PWM speed control</li>
+  <li>Test both motors independently, then together</li>
+</ul>
+
+<h3>Resources</h3>
+<ul class="resource-list">
+  <li><a href="https://www.youtube.com/watch?v=Dy9onP72D6E">How to Control DC Motors with L298N & Arduino</a> (YouTube)</li>
+  <li><a href="https://randomnerdtutorials.com/esp32-dc-motor-l298n-motor-driver-control-speed-direction/">Random Nerd Tutorials: ESP32 + L298N</a></li>
+</ul>
+
+<div class="recall-box"><strong>Week 3 Recall:</strong> Wire and run a motor from memory. Close the tutorial first.</div>
+
+<div class="pitfall"><strong>⚠ Pitfall — USB Power Isn't Enough:</strong> USB from your laptop can't drive motors. The ESP32 will brown out and reset. Always use an external battery pack feeding the motor driver's power input.</div>
+</details>
+
+<!-- CHUNK 3 -->
+<details open>
+<summary>Chunk 3: Read the HC-SR04 Ultrasonic Distance Sensor</summary>
+<div class="chunk-header"><span class="chunk-num">3</span><span class="chunk-title">Read the HC-SR04 Ultrasonic Distance Sensor</span></div>
+<div class="chunk-meta">~2 hrs &middot; Week 3 &middot; Prerequisites: Chunk 1</div>
+
+<p>The HC-SR04 measures distance by sending an ultrasonic pulse and timing the echo. It gives your rover "eyes" to detect obstacles before hitting them.</p>
+
+<div class="analogy"><strong>Analogy:</strong> The HC-SR04 is like a bat's echolocation — it sends out an ultrasonic ping and measures how long the echo takes to return.</div>
+
+<h3>What to do</h3>
+<ul>
+  <li>Wire HC-SR04: VCC → 5V, GND → GND, Trig → GPIO, Echo → GPIO (with voltage divider!)</li>
+  <li>Code: trigger pulse, measure echo duration with <code>pulseIn()</code></li>
+  <li>Convert microseconds to centimeters: <code>distance = duration * 0.034 / 2</code></li>
+  <li>Print readings to Serial Monitor for calibration</li>
+  <li>Interleaving: combine with motor control — stop when obstacle < 20cm</li>
+</ul>
+
+<h3>Resources</h3>
+<ul class="resource-list">
+  <li><a href="https://www.youtube.com/watch?v=ZejQOX69K5M">How HC-SR04 Ultrasonic Sensor Works</a> (YouTube)</li>
+  <li><a href="https://randomnerdtutorials.com/esp32-hc-sr04-ultrasonic-arduino/">Random Nerd Tutorials: ESP32 + HC-SR04</a></li>
+</ul>
+
+<div class="recall-box"><strong>Week 4 Recall:</strong> Read distance from scratch. No copy-paste.</div>
+
+<div class="pitfall"><strong>⚠ Pitfall — 3.3V Logic Trap:</strong> ESP32 pins are 3.3V, not 5V. The HC-SR04 Echo pin outputs 5V. Use a voltage divider (two resistors) or logic-level shifter, or you risk frying the GPIO pin.</div>
+</details>
+
+<!-- CHUNK 4 -->
+<details open>
+<summary>Chunk 4: Implement Bluetooth Control with ESP32</summary>
+<div class="chunk-header"><span class="chunk-num">4</span><span class="chunk-title">Implement Bluetooth Control with ESP32</span></div>
+<div class="chunk-meta">~2.5 hrs &middot; Week 4 &middot; Prerequisites: Chunk 1</div>
+
+<p>The ESP32 has built-in Bluetooth Classic. Using the SerialBT library, you can turn your phone into a remote control. This chunk covers pairing, receiving commands, and parsing them into actions.</p>
+
+<div class="analogy"><strong>Analogy:</strong> Bluetooth Serial is like a walkie-talkie between your phone and the rover — one side sends commands, the other listens and acts.</div>
+
+<h3>What to do</h3>
+<ul>
+  <li>Include <code>BluetoothSerial.h</code> and create a <code>SerialBT</code> object</li>
+  <li>Start Bluetooth with <code>SerialBT.begin("ESP32_Rover")</code></li>
+  <li>Code: read incoming bytes with <code>SerialBT.read()</code></li>
+  <li>Parse single-character commands: <code>'F'</code>=forward, <code>'B'</code>=backward, <code>'L'</code>=left, <code>'R'</code>=right, <code>'S'</code>=stop</li>
+  <li>Install <strong>Serial Bluetooth Terminal</strong> app on your phone</li>
+  <li>Pair, connect, and drive the rover from your phone</li>
+</ul>
+
+<h3>Resources</h3>
+<ul class="resource-list">
+  <li><a href="https://www.youtube.com/watch?v=aO92B-K4TnQ">ESP32 Bluetooth Classic with Arduino IDE</a> (YouTube)</li>
+  <li><a href="https://randomnerdtutorials.com/esp32-bluetooth-classic-arduino-ide/">Random Nerd Tutorials: ESP32 Bluetooth</a></li>
+</ul>
+
+<div class="recall-box"><strong>Week 5 Recall:</strong> Bluetooth + motor from memory. Set up the connection without looking at code.</div>
+</details>
+
+<img src="images/esp32-robotics-roadmap/bluetooth-flow-v2.webp" alt="Bluetooth data flow diagram">
+
+<!-- CHUNK 5 -->
+<details open>
+<summary>Chunk 5: Integrate Everything into the Bluetooth Rover</summary>
+<div class="chunk-header"><span class="chunk-num">5</span><span class="chunk-title">Integrate Everything into the Bluetooth Rover</span></div>
+<div class="chunk-meta">~3 hrs &middot; Week 5 &middot; Prerequisites: Chunks 1-4</div>
+
+<p>This is the orchestra moment — motors, sensor, and Bluetooth must play together. You will write a single program that accepts Bluetooth commands, drives motors, and uses the ultrasonic sensor for obstacle avoidance.</p>
+
+<div class="analogy"><strong>Analogy:</strong> Integration is like conducting an orchestra — motors, sensors, and Bluetooth all need to play the same piece in perfect sync.</div>
+
+<h3>What to do</h3>
+<ul>
+  <li>Merge motor control, sensor reading, and Bluetooth into one sketch</li>
+  <li>Code: obstacle-avoidance logic — if distance < 15cm, auto-stop and reverse</li>
+  <li>Code: Bluetooth command parsing that maps to motor functions</li>
+  <li>Add a "mode switch": manual (Bluetooth) vs. autonomous (obstacle avoidance)</li>
+  <li>Full breadboard test — drive it around the room</li>
+</ul>
+
+<div class="tip"><strong>Tip — Working Memory Limit:</strong> Your brain can hold ~4 chunks at once. If the code feels overwhelming, break it into functions: <code>moveForward()</code>, <code>readDistance()</code>, <code>handleBluetooth()</code>. Each function is one chunk.</div>
+
+<div class="recall-box"><strong>Week 6 Recall:</strong> Full code from memory, close-book. This is the real test.</div>
+</details>
+
+<img src="images/esp32-robotics-roadmap/wiring-diagram-v2.webp" alt="ESP32 rover wiring diagram">
+
+<!-- CHUNK 6 -->
+<details open>
+<summary>Chunk 6: Assemble the Physical Chassis and Demonstrate</summary>
+<div class="chunk-header"><span class="chunk-num">6</span><span class="chunk-title">Assemble the Physical Chassis and Demonstrate</span></div>
+<div class="chunk-meta">~1.5 hrs &middot; Week 6 &middot; Prerequisites: Chunks 1-5</div>
+
+<p>Moving from breadboard to chassis is the final step. Secure components, manage wires, connect the battery pack, and run the final demonstration.</p>
+
+<div class="analogy"><strong>Analogy:</strong> Moving from breadboard to chassis is like taking a stage rehearsal to opening night — everything must be secured, routed, and show-ready.</div>
+
+<h3>What to do</h3>
+<ul>
+  <li>Mount ESP32, L298N, and sensor on a 2-wheel chassis or acrylic plate</li>
+  <li>Use zip ties or M3 screws to secure components</li>
+  <li>Route wires neatly — avoid tangling with wheels</li>
+  <li>Connect 9V or 18650 battery pack to the motor driver's power input</li>
+  <li>Final demo: phone-controlled rover with obstacle avoidance</li>
+  <li>Document with photos/video for your students</li>
+</ul>
+
+<div class="tip"><strong>Tip — Illusion of Competence:</strong> Watching YouTube tutorials feels like learning, but you haven't learned it until you can wire and code it with the video closed. AI can generate code, but YOU must understand every line.</div>
+</details>
+
+<!-- STUDY RHYTHM -->
+<h2>Study Rhythm</h2>
+<p>Each 3-hour session follows the Pomodoro structure: 25 minutes focused, 5 minutes diffuse break (walk, stretch, look away from screen). This alternation lets your brain consolidate chunks in the background.</p>
+
+<table>
+<tr><th>Week</th><th>Block 1 (25min)</th><th>Block 2 (25min)</th><th>Block 3 (25min)</th><th>Block 4 (25min)</th></tr>
+<tr><td><strong>Week 1</strong></td><td>Install Arduino IDE</td><td>Install USB driver</td><td>Upload Blink sketch</td><td>Study pinout diagram</td></tr>
+<tr><td><strong>Week 2</strong></td><td><strong>Recall:</strong> Upload from scratch</td><td>Wire L298N to ESP32</td><td>Code: forward/backward/stop</td><td>Code: PWM speed control</td></tr>
+<tr><td><strong>Week 3</strong></td><td><strong>Recall:</strong> Motor from memory</td><td>Wire HC-SR04</td><td>Code: trigger/echo, distance</td><td>Interleaving: motor + sensor</td></tr>
+<tr><td><strong>Week 4</strong></td><td><strong>Recall:</strong> Distance from scratch</td><td>Bluetooth SerialBT library</td><td>Code: receive phone commands</td><td>Test with phone app</td></tr>
+<tr><td><strong>Week 5</strong></td><td><strong>Recall:</strong> BT + motor memory</td><td>Code: obstacle avoidance</td><td>Code: BT parsing + motors</td><td>Full breadboard test</td></tr>
+<tr><td><strong>Week 6</strong></td><td><strong>Recall:</strong> Full code close-book</td><td>Mount on chassis</td><td>Wire management, battery</td><td>Final demo</td></tr>
+</table>
+
+<!-- SPACED RECALL -->
+<h2>Spaced Recall Schedule</h2>
+<p>Revisit each chunk at increasing intervals to move it from working memory to long-term memory. This is the single most effective learning technique.</p>
+
+<table>
+<tr><th>Chunk</th><th>Day 7 (Week 2)</th><th>Day 14 (Week 3)</th><th>Day 21 (Week 4)</th><th>Day 28+ (Week 5+)</th></tr>
+<tr><td>Ch 1: Dev Env</td><td>Upload sketch from scratch</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Ch 2: Motors</td><td>—</td><td>Wire+code from memory</td><td>—</td><td>—</td></tr>
+<tr><td>Ch 3: Ultrasonic</td><td>—</td><td>—</td><td>Read distance from scratch</td><td>—</td></tr>
+<tr><td>Ch 4: Bluetooth</td><td>—</td><td>—</td><td>—</td><td>BT+motor from memory</td></tr>
+<tr><td>Ch 5: Integration</td><td>—</td><td>—</td><td>—</td><td>Full code close-book</td></tr>
+</table>
+
+<!-- COMMON PITFALLS -->
+<h2>Common Pitfalls & Einstellung Traps</h2>
+
+<div class="pitfall"><strong>1. 3.3V Logic Trap</strong> — If you've used Arduino Uno before: ESP32 pins are 3.3V, not 5V. Connecting 5V sensors directly to GPIO pins can fry the board. Always check voltage levels.</div>
+
+<div class="pitfall"><strong>2. USB Power Isn't Enough</strong> — USB from your laptop can't drive motors. The ESP32 will brown out and reset. You need an external battery pack (6-12V) feeding the motor driver's power input.</div>
+
+<div class="pitfall"><strong>3. Baud Rate Mismatch</strong> — ESP32 default Serial monitor baud is 115200, not 9600 like Arduino Uno. Wrong baud = garbled output.</div>
+
+<div class="pitfall"><strong>4. Illusion of Competence</strong> — Watching YouTube tutorials feels like learning, but you haven't learned it until you can wire and code it with the video closed. AI can generate code, but YOU must understand every line.</div>
+
+<div class="pitfall"><strong>5. Einstellung Trap</strong> — If you know Arduino Uno, you might assume ESP32 works the same way. It doesn't. PWM is different (<code>ledcSetup</code> vs <code>analogWrite</code>). Bluetooth is built-in. Pins are 3.3V. Question your assumptions.</div>
+
+<!-- OAKLEY PRINCIPLES -->
+<h2>Oakley Principles Applied</h2>
+
+<table>
+<tr><th>Principle</th><th>How It's Applied Here</th></tr>
+<tr><td><strong>Chunking</strong></td><td>Each week is one functional capability chunk. Master it before moving on.</td></tr>
+<tr><td><strong>Focused / Diffuse</strong></td><td>25min focus blocks + 5min walk breaks. Diffuse mode consolidates while you walk.</td></tr>
+<tr><td><strong>Spaced Repetition</strong></td><td>Recall prompts at Day 7, 14, 21, 28. Each revisit strengthens the chunk.</td></tr>
+<tr><td><strong>Interleaving</strong></td><td>Week 3 combines motor + sensor. Week 5 combines all prior chunks. Mixing builds flexibility.</td></tr>
+<tr><td><strong>Working Memory Limits</strong></td><td>Code broken into functions (4 chunks max). Complex wiring diagrams provided.</td></tr>
+<tr><td><strong>Metaphor & Analogy</strong></td><td>Every chunk has an analogy. Analogies create hooks for memory.</td></tr>
+<tr><td><strong>Illusions of Competence</strong></td><td>Close-book recall tests. No copy-paste. Understanding > completion.</td></tr>
+<tr><td><strong>Einstellung Trap</strong></td><td>Pitfalls section explicitly calls out Arduino Uno assumptions that don't transfer.</td></tr>
+</table>
+
+<!-- PARTS LIST -->
+<h2>Parts List</h2>
+<table>
+<tr><th>Part</th><th>Qty</th><th>Est. Cost</th><th>Notes</th></tr>
+<tr><td>ESP32 DevKit V1</td><td>1</td><td>$5-8</td><td>WROOM-32 module, 30 pins</td></tr>
+<tr><td>L298N Motor Driver</td><td>1</td><td>$3-5</td><td>Dual H-bridge, handles 2 motors</td></tr>
+<tr><td>DC Motors + Wheels</td><td>2</td><td>$4-6</td><td>TT motor or N20 with wheel</td></tr>
+<tr><td>HC-SR04 Ultrasonic Sensor</td><td>1</td><td>$1-2</td><td>2cm-400cm range</td></tr>
+<tr><td>9V Battery + Clip</td><td>1</td><td>$2-3</td><td>Powers motors (not ESP32 via USB)</td></tr>
+<tr><td>Chassis / Acrylic Plate</td><td>1</td><td>$3-5</td><td>2WD robot chassis kit</td></tr>
+<tr><td>Jumper Wires (M-M, M-F)</td><td>30+</td><td>$2-3</td><td>Assorted colors</td></tr>
+<tr><td>Breadboard</td><td>1</td><td>$1-2</td><td>400 tie-points</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>$21-34</strong></td><td>All available on AliExpress / Taobao</td></tr>
+</table>
+
+<!-- CHINESE RESOURCES -->
+<h2>Chinese Resources (for Students)</h2>
+<ul class="resource-list">
+  <li><a href="https://www.bilibili.com/video/BV1h7411x7Br">Bilibili: ESP32入门教程</a> — 零基础Arduino IDE配置</li>
+  <li><a href="https://www.bilibili.com/video/BV1bt4y1Q7uC">Bilibili: L298N电机驱动</a> — 接线与PWM调速</li>
+  <li><a href="https://www.bilibili.com/video/BV1v54y1G7Zf">Bilibili: HC-SR04超声波测距</a> — 原理与代码</li>
+  <li><a href="https://oshwhub.com/">立创开源硬件平台</a> — 查找开源ESP32项目</li>
+  <li><a href="https://item.taobao.com/">淘宝</a> / <a href="https://www.aliexpress.com/">AliExpress</a> — 购买零件</li>
+</ul>
+
+<div class="tip"><strong>Note:</strong> Chinese resources marked for later integration. Add bilingual labels to infographics when localizing for students.</div>
+
+<div class="footnotes">
+<h2>References</h2>
+<ol>
+  <li>Barbara Oakley, <em>Learning How to Learn</em>, Coursera / McMaster University, 2014. <a href="https://www.coursera.org/learn/learning-how-to-learn">coursera.org/learn/learning-how-to-learn</a></li>
+  <li>Random Nerd Tutorials, "ESP32 Pinout Reference," 2024. <a href="https://randomnerdtutorials.com/esp32-pinout-reference-gpios/">randomnerdtutorials.com</a></li>
+  <li>Random Nerd Tutorials, "ESP32 with DC Motor and L298N," 2024. <a href="https://randomnerdtutorials.com/esp32-dc-motor-l298n-motor-driver-control-speed-direction/">randomnerdtutorials.com</a></li>
+  <li>Random Nerd Tutorials, "ESP32 HC-SR04 Ultrasonic Sensor," 2024. <a href="https://randomnerdtutorials.com/esp32-hc-sr04-ultrasonic-arduino/">randomnerdtutorials.com</a></li>
+  <li>Random Nerd Tutorials, "ESP32 Bluetooth Classic," 2024. <a href="https://randomnerdtutorials.com/esp32-bluetooth-classic-arduino-ide/">randomnerdtutorials.com</a></li>
+  <li>Arduino, "Arduino IDE 2.x Documentation," 2024. <a href="https://docs.arduino.cc/software/ide-v2">docs.arduino.cc</a></li>
+  <li>Espressif, "Arduino-ESP32 Core Documentation," 2024. <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/">docs.espressif.com</a></li>
+</ol>
+</div>
+
+</body>
+</html>

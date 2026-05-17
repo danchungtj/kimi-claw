@@ -86,6 +86,8 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **rules-skills-optimization** — Skill invocation optimization
 - **behavioral-modes** — AI operational modes
 - **bilibili-video-embed** — Embed Bilibili videos
+- **chartjs-visualization** — Chart.js data visualizations (landscape format, dark theme)
+- **learning-roadmap** — Personalized HTML learning roadmap for any topic (Oakley-based, asks clarifying questions before building)
 
 **Always invoke the relevant skill before doing specialized work.** Use the Skill tool, not manual instructions.
 
