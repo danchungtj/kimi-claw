@@ -13,5 +13,5 @@ Thumbs.db
 .env
 .env.local
 
-# Ad-hoc root-level scripts (use skills/*/scripts/ instead)
-scripts/
+# Root-level scripts only (skill scripts are in skills/*/scripts/ — track those)
+/scripts/
