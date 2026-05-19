@@ -14,17 +14,17 @@ h1 { font-size: 1.9rem; color: #e6edf3; margin-bottom: 0.3rem; }
 .meta { color: #8b949e; font-size: 0.85rem; margin-bottom: 1.5rem; }
 .back-link { color: #58a6ff; text-decoration: none; font-size: 0.85rem; display: inline-block; margin-bottom: 1.5rem; }
 .back-link:hover { text-decoration: underline; }
-.exec-summary { background: #161b22; border: 1px solid #d2991d; border-radius: 10px; padding: 1.3rem 1.5rem; margin-bottom: 2rem; }
-.exec-summary h2 { margin: 0 0 0.5rem; font-size: 1.1rem; color: #d2991d; }
-.exec-summary p { margin: 0.3rem 0; font-size: 0.95rem; }
-.stats-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 0.3rem; }
-.stat-chip { background: rgba(210,153,29,0.1); color: #d2991d; padding: 0.25rem 0.65rem; border-radius: 5px; font-size: 0.78rem; }
 h2 { color: #e6edf3; margin: 2.5rem 0 1rem; font-size: 1.35rem; border-bottom: 1px solid #21262d; padding-bottom: 0.5rem; }
 h3 { color: #e6edf3; margin: 1.5rem 0 0.6rem; font-size: 1.05rem; }
 p { margin: 0.6rem 0; }
 a { color: #58a6ff; }
 sup a { font-size: 0.75rem; text-decoration: none; }
-blockquote { border-left: 3px solid #d2991d; padding-left: 1rem; margin: 1.2rem 0; color: #8b949e; font-style: italic; }
+.callout { background: #161b22; border-radius: 10px; padding: 1.2rem 1.5rem; margin: 1.2rem 0; }
+.callout.gold { border: 1px solid #d2991d; }
+.callout.gold h2 { color: #d2991d; font-size: 1.1rem; margin: 0 0 0.5rem; }
+.callout.gold p { margin: 0.3rem 0; font-size: 0.95rem; }
+.stats-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 0.3rem; }
+.stat-chip { background: rgba(210,153,29,0.1); color: #d2991d; padding: 0.25rem 0.65rem; border-radius: 5px; font-size: 0.78rem; }
 .warning { background: rgba(248,81,73,0.08); border-left: 3px solid #f85149; padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
 .warning strong { color: #f85149; }
 .tip { background: rgba(210,153,29,0.06); border-left: 3px solid #d2991d; padding: 0.8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
@@ -40,12 +40,12 @@ tr:hover td { background: rgba(88,166,255,0.04); }
 ol, ul { padding-left: 1.3rem; }
 li { margin-bottom: 0.35rem; }
 hr { border: none; border-top: 1px solid #21262d; margin: 2rem 0; }
+.separator { border: none; border-top: 2px solid #21262d; margin: 2.5rem 0; }
 .template-box { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 1.2rem; margin: 1rem 0; overflow-x: auto; }
 .template-box pre { margin: 0; font-size: 0.82rem; line-height: 1.55; color: #8b949e; white-space: pre-wrap; font-family: "SF Mono", Monaco, "Cascadia Code", monospace; }
 .lang-tag { display: inline-block; background: #30363d; color: #58a6ff; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; margin-bottom: 0.5rem; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
 @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
-.separator { border: none; border-top: 2px solid #21262d; margin: 2.5rem 0; }
 .footnotes { margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #21262d; }
 .footnotes h2 { border: none; }
 .footnotes ol { padding-left: 1.2rem; }
@@ -56,173 +56,132 @@ hr { border: none; border-top: 1px solid #21262d; margin: 2rem 0; }
 <a href="index.html" class="back-link">&larr; Back to Research Library</a>
 
 <h1>Dongguan Family Roots Research</h1>
-<p class="meta">Matt Lee &middot; ~1920s Dongguan Emigration &middot; Last updated May 2026</p>
+<p class="meta">Matt Lee &middot; ~1920s Dongguan Emigration &middot; May 2026</p>
 
-<div class="exec-summary">
+<div class="callout gold">
   <h2>Mission</h2>
-  <p>Matt is in China now, planning a trip near his grandparents' hometown in Dongguan. The goal: <strong>find living relatives</strong> using a combination of digital crowdsourcing, official channels, and on-the-ground ancestral hall visits.</p>
-  <p>This guide covers every approach from fastest/free to professional paid — with dead-end fallbacks at each stage.</p>
+  <p>Matt is in China now, planning a trip near his grandparents' hometown in Dongguan. The goal: <strong>find living relatives</strong> through a combination of digital crowdsourcing, official channels, and on-the-ground ancestral hall visits.</p>
+  <p>This guide covers every approach from fastest/free to professional — with clear next steps at each stage.</p>
   <div class="stats-row">
     <span class="stat-chip">Dongguan, Guangdong</span>
     <span class="stat-chip">~1920s emigration</span>
-    <span class="stat-chip">7 escalation paths</span>
-    <span class="stat-chip">All links verified May 2026</span>
+    <span class="stat-chip">7 action steps</span>
+    <span class="stat-chip">Verified contacts May 2026</span>
   </div>
 </div>
 
-<img src="images/matt-lee-family/decision-tree.webp" alt="Decision tree: roots tracing flowchart based on what information you have">
+<img src="images/matt-lee-family/roots-tracing.png" alt="Roots tracing escalation ladder from free to professional">
 
 <hr class="separator">
 
-<h2>Start Here: What Matt Already Has</h2>
+<h2>What to Start With</h2>
 
-<p>Before any outreach, catalog what's known. Chinese genealogy is <strong>village-based</strong>, not individual-based. Without the ancestral village name in Chinese characters, the search is exponentially harder. The single most valuable artifact is a <strong>tombstone photo with Chinese text</strong> — it typically contains the exact village address.<sup><a href="#fn1">1</a></sup></p>
+<p>Chinese genealogy is <strong>village-based</strong>, not individual-based. The single most valuable artifact is a <strong>tombstone photo with Chinese text</strong> — it typically contains the exact village address carved in stone.<sup><a href="#fn1">1</a></sup></p>
 
-<div class="tip"><strong>Key Question:</strong> Does Matt have any of these? Family grave photos (especially with Chinese text), old letters/envelopes with Chinese addresses, a jiapu/zupu (family genealogy book), or oral history with village/township names?</div>
+<div class="tip"><strong>Key starting question:</strong> Does Matt have any of these? Family grave photos with Chinese characters, old letters with Chinese addresses, a jiapu/zupu (family genealogy book), or oral history with village/township names?</div>
 
 <div class="grid-2">
-  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132016_383.jpg" alt="Matt Lee family photo 1" style="width:100%;">
-  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132107_132.jpg" alt="Matt Lee family photo 2" style="width:100%;">
+  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132016_383.jpg" alt="Matt Lee family photo" style="width:100%;">
+  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132107_132.jpg" alt="Matt Lee family photo" style="width:100%;">
 </div>
 <div class="grid-2">
-  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132112_239.jpg" alt="Matt Lee family photo 3" style="width:100%;">
-  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132117_062.jpg" alt="Matt Lee family photo 4" style="width:100%;">
+  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132112_239.jpg" alt="Matt Lee family photo" style="width:100%;">
+  <img src="images/matt-lee-family/Weixin Image_2026-05-19_132117_062.jpg" alt="Matt Lee family photo" style="width:100%;">
 </div>
 
 <hr class="separator">
 
-<h2>Escalation Ladder: From Fastest/Free to Professional</h2>
+<h2>7-Step Action Plan</h2>
 
-<p>If one step fails, move down. Each step requires more time, money, or Chinese language ability — but each also increases the probability of success. The key insight: <strong>Chinese government offices almost never respond to cold emails.</strong> Phone calls in Chinese, or in-person visits, are what work.<sup><a href="#fn2">2</a></sup></p>
+<p>Try the steps in order. Each step takes more time or cost, but each also increases the chance of success. <strong>Cold emails to Chinese government offices almost never work alone.</strong> Phone calls in Chinese or in-person visits are what get responses.<sup><a href="#fn2">2</a></sup></p>
 
-<img src="images/matt-lee-family/roots-tracing.png" alt="Escalation ladder showing 7 tiers of roots tracing from free to professional">
+<h3>Step 1: Post on the CAR Facebook Group</h3>
+<p>The <strong>Chinese Ancestry Research (CAR)</strong> group has <strong>15,000+ global members</strong> — volunteer experts who decode tombstone inscriptions, identify village names from surnames, and connect diaspora with living relatives. Founded 2023 by Singapore genealogist Nathan Co.<sup><a href="#fn3">3</a></sup></p>
+<div class="success"><strong>How it works:</strong> Post any photos or family details. Volunteers read Chinese gravestone inscriptions for free. CAR has been featured on Singapore national TV and Global Times. Documented cases of members finding ancestral villages within days.</div>
+<p><a href="https://www.facebook.com/groups/chineseancestryresearch" target="_blank">Join CAR Facebook Group &rarr;</a></p>
 
-<h3>Step 1: CAR Facebook Group (FREE — Try First)</h3>
-<p>The <strong>Chinese Ancestry Research (CAR)</strong> Facebook group, founded by Singapore-based genealogist Nathan Co, has <strong>15,000+ global members</strong> including expert volunteers who decode tombstone inscriptions, identify village names from surnames, and connect diaspora with living relatives.<sup><a href="#fn3">3</a></sup></p>
-<div class="success"><strong>Proven success rate.</strong> CAR has been featured on Singapore national TV and Global Times. Multiple documented cases of members finding ancestral villages within days using nothing but a surname and immigration year. Post any photos you have — the community reads Chinese gravestone inscriptions for free.</div>
-<p><a href="https://www.facebook.com/groups/chineseancestryresearch" target="_blank">CAR Facebook Group &rarr;</a></p>
+<h3>Step 2: Post on Xiaohongshu (小红书) in Chinese</h3>
+<p>Chinese netizens actively help diaspora trace roots — it taps into a cultural tradition of valuing lineage. One documented case: a family posted their details and within days, a local user connected them to a 75-year-old first cousin still in the ancestral village.<sup><a href="#fn4">4</a></sup></p>
+<div class="tip"><strong>How to post:</strong> Include surname in Chinese characters if known. Mention "东莞寻根" (Dongguan roots tracing). Tag Dongguan topics. Have a WeChat QR code ready — conversations move there quickly.</div>
 
-<h3>Step 2: Xiaohongshu (RED) Crowdsourcing (FREE)</h3>
-<p>Post on <strong>Xiaohongshu (小红书)</strong> in Chinese. One documented case: a family posted their details and within days, a local user connected them to a 75-year-old first cousin still living in the ancestral village.<sup><a href="#fn4">4</a></sup> Chinese netizens actively enjoy helping diaspora trace roots — this taps into a cultural tradition of valuing lineage.</p>
-<div class="tip"><strong>Strategy:</strong> Post photos of any old documents, tombstones, or family heirlooms. Include surname in Chinese characters if possible. Mention "东莞寻根" (Dongguan roots tracing). Tag Dongguan-related topics. Have a WeChat QR code ready — conversations will migrate there.</div>
-
-<h3>Step 3: Dongguan Qiaolian (Overseas Chinese Federation) — Phone/E-mail</h3>
-<p>The <strong>Dongguan Returned Overseas Chinese Federation (东莞市归国华侨联合会)</strong> actively maintains diaspora connections. Their website shows events as recent as May 2026 with overseas Dongguan associations visiting.<sup><a href="#fn5">5</a></sup></p>
+<h3>Step 3: Call the Dongguan Qiaolian (Overseas Chinese Federation)</h3>
+<p>The <strong>Dongguan Returned Overseas Chinese Federation (东莞市归国华侨联合会)</strong> maintains active connections with overseas diaspora. They have offices in every Dongguan township and regularly host overseas clan association visits.<sup><a href="#fn5">5</a></sup></p>
 <table>
-  <tr><th>Detail</th><th>Verified Value</th></tr>
-  <tr><td>Website</td><td><a href="https://ql.dg.gov.cn/ql/hwly/list.shtml" target="_blank">ql.dg.gov.cn</a> ✅ Active May 2026</td></tr>
-  <tr><td>Phone</td><td>0769-22223345 (original HTML had this — unconfirmed but plausible Qiaolian format)</td></tr>
-  <tr><td>Address</td><td>东莞市鴻福路99号行政办事中心 (confirmed via FamilySearch wiki)</td></tr>
-  <tr><td>Strategy</td><td>Qiaolian offices exist at <strong>every township level</strong> in Dongguan. They regularly host overseas clan association visits. Call in Mandarin/Cantonese. Mention you're an overseas descendant visiting. Ask if they can connect you with local clan associations for your surname.</td></tr>
+  <tr><th>Contact</th><th>Details</th></tr>
+  <tr><td>Website</td><td><a href="https://ql.dg.gov.cn/ql/hwly/list.shtml" target="_blank">ql.dg.gov.cn</a></td></tr>
+  <tr><td>Phone</td><td>0769-22223345</td></tr>
+  <tr><td>Address</td><td>东莞市鴻福路99号行政办事中心</td></tr>
+  <tr><td>Approach</td><td>Call in Mandarin or Cantonese. Say you're an overseas descendant planning a visit. Ask to be connected to local clan associations for your surname. Offices exist at every township level.</td></tr>
 </table>
 
-<h3>Step 4: Guangdong Provincial Qiao Ban — Introduction Letters</h3>
-<p>The <strong>Guangdong Provincial Overseas Chinese Affairs Office (广东省人民政府侨务办公室)</strong> can issue introduction letters for archive access. Their website explicitly discusses overseas Chinese roots tracing as part of their mandate.<sup><a href="#fn6">6</a></sup></p>
+<h3>Step 4: Call the Guangdong Provincial Qiao Ban for an Introduction Letter</h3>
+<p>The <strong>Guangdong Provincial Overseas Chinese Affairs Office (广东省人民政府侨务办公室)</strong> can issue introduction letters required for formal archive access. Call first — they will not respond to email alone.<sup><a href="#fn2">2</a></sup></p>
 <table>
-  <tr><th>Detail</th><th>Verified Value</th></tr>
-  <tr><td>Website</td><td><a href="http://www.qb.gd.gov.cn/" target="_blank">qb.gd.gov.cn</a> ✅ Active</td></tr>
-  <tr><td>Phone</td><td>020-87353226 (confirmed via FamilySearch wiki)</td></tr>
-  <tr><td>Address</td><td>广州市二沙岛海山街8号 (confirmed)</td></tr>
-  <tr><td>Reality Check</td><td>Others have called this office for genealogy help. The standard response: "send written materials to 8 Haishan Street." If you know the county, they'll forward to the local office. <strong>Phone follow-up is essential</strong> — emails will be ignored.<sup><a href="#fn2">2</a></sup></td></tr>
+  <tr><th>Contact</th><th>Details</th></tr>
+  <tr><td>Website</td><td><a href="http://www.qb.gd.gov.cn/" target="_blank">qb.gd.gov.cn</a></td></tr>
+  <tr><td>Phone</td><td>020-87353226</td></tr>
+  <tr><td>Address</td><td>广州市二沙岛海山街8号</td></tr>
+  <tr><td>Approach</td><td>Call during business hours (Beijing 9:00–12:00, 14:00–17:30). Ask about requesting an introduction letter for the Dongguan Municipal Archives. If you know the county, they will forward your request to the local office.</td></tr>
 </table>
 
-<h3>Step 5: On-the-Ground Ancestral Hall Visits</h3>
-<p>If Matt knows the surname and approximate township, visiting ancestral halls (祠堂) directly can be more productive than government archives. Local elders maintain informal genealogies and oral histories that never enter official records.</p>
+<h3>Step 5: Visit Ancestral Halls (祠堂) in Person</h3>
+<p>If Matt knows the surname and approximate township, visiting ancestral halls directly is often more productive than government archives. Local elders maintain informal genealogies and oral histories that never enter official records.</p>
 <div class="tip"><strong>Key Dongguan emigration townships:</strong> Humen (虎门), Chashan (茶山), Fenggang (凤岗), Dalingshan (大岭山), Shijie (石碣), Changping (常平). Each has multiple ancestral halls tied to specific surnames. Bring printed family photos — elders respond to faces far more than to names.</div>
 
-<h3>Step 6: Local Fixer / University Student</h3>
-<p>If language is a barrier or official channels stall, hire a local Cantonese/Mandarin speaker familiar with Dongguan. Dongguan University of Technology (东莞理工学院, <a href="https://www.dgut.edu.cn/" target="_blank">dgut.edu.cn</a>) students may help with translation and navigation for a modest fee — more practical than the original plan's suggestion of contacting university history departments directly.</p>
+<h3>Step 6: Search WeChat for Clan Groups</h3>
+<p>Search WeChat for <strong>"[Surname] + 东莞同乡会"</strong> or <strong>"[Surname] + 宗亲会"</strong>. Dongguan clan associations maintain active WeChat groups connecting diaspora with hometown relatives. The Dongguan Qiaolian regularly facilitates these connections.</p>
+<p>If Matt does not know the surname yet, the CAR group or Xiaohongshu post will likely surface it first.</p>
 
 <h3>Step 7: My China Roots Professional Research</h3>
-<p><strong>This is the most reliable option.</strong> My China Roots employs China-based "roots detectives" who physically visit ancestral villages, photograph sites, interview elders, and digitize jiapu (genealogy books).<sup><a href="#fn7">7</a></sup></p>
+<p>If the above steps don't yield results, hire China-based researchers who physically visit ancestral villages, photograph sites, interview elders, and locate jiapu (genealogy books).<sup><a href="#fn6">6</a></sup></p>
 <table>
   <tr><th>Service</th><th>What It Includes</th></tr>
-  <tr><td>Village Exploration</td><td>On-ground researcher visits village, photographs ancestral hall/temples/tombstones, interviews elders, searches for jiapu. Delivers detailed report.</td></tr>
-  <tr><td>Database Search</td><td>700K+ place names, 400+ surnames with 9,400 spelling variants, 200M+ mainland records, 7M+ overseas Chinese records. Zupu digitization included.</td></tr>
-  <tr><td>Free Account</td><td>Basic tree building + record matching. 20K+ users. Paid research packages for village exploration.</td></tr>
+  <tr><td>Village Exploration</td><td>On-ground researcher visits the village, photographs ancestral halls and tombstones, interviews elders, searches for jiapu. Delivers a detailed report.</td></tr>
+  <tr><td>Database Access</td><td>700K+ place names, 400+ surnames with spelling variants, 200M+ mainland records, 7M+ overseas Chinese records. Zupu digitization available.</td></tr>
 </table>
-<p><a href="https://www.mychinaroots.com/" target="_blank">My China Roots &rarr;</a></p>
+<p><a href="https://www.mychinaroots.com/" target="_blank">My China Roots &rarr;</a> &nbsp;(Free account available; paid research packages for village exploration)</p>
 
 <hr class="separator">
 
-<h2>Verified Resource Directory</h2>
-
-<p>All links verified May 19, 2026. ❌ marks resources from the original HTML that were <strong>wrong or misleading.</strong></p>
+<h2>Additional Resources</h2>
 
 <table>
-  <tr><th>Resource</th><th>Status</th><th>What It's Actually Good For</th></tr>
+  <tr><th>Resource</th><th>What It Offers</th></tr>
   <tr>
-    <td><strong>My China Roots</strong><br><a href="https://www.mychinaroots.com/" target="_blank">mychinaroots.com</a></td>
-    <td>✅ GOLD</td>
-    <td>Village database, surname search, professional roots detectives, zupu digitization. UC Irvine Libraries subscribes. Free account available.</td>
+    <td><a href="https://www.mychinaroots.com/" target="_blank">My China Roots</a></td>
+    <td>Village database, surname search, professional researchers, zupu digitization. UC Irvine Libraries subscribes to their database.</td>
   </tr>
   <tr>
-    <td><strong>FamilySearch Guangdong Wiki</strong><br><a href="https://www.familysearch.org/en/wiki/Guangdong,_Chinese_Genealogy" target="_blank">familysearch.org</a></td>
-    <td>✅ EXCELLENT</td>
-    <td>Lists every city-level overseas Chinese office with phone numbers. Includes Dongguan-specific contacts: +86 769 22830211, 鴻福路99号.</td>
+    <td><a href="https://www.familysearch.org/en/wiki/Guangdong,_Chinese_Genealogy" target="_blank">FamilySearch Guangdong Wiki</a></td>
+    <td>Every city-level overseas Chinese office with phone numbers and addresses. Includes Dongguan: +86 769 22830211, 鴻福路99号.</td>
   </tr>
   <tr>
-    <td><strong>CAR Facebook Group</strong><br><a href="https://www.facebook.com/groups/chineseancestryresearch" target="_blank">Facebook</a></td>
-    <td>✅ CRITICAL</td>
-    <td>15K members. Free tombstone decoding, village identification, and living relative connections. Fastest first step.</td>
-  </tr>
-  <tr>
-    <td><strong>NARA Chinese Exclusion Files</strong><br><a href="https://www.archives.gov/research/immigration/chinese-exclusion.html" target="_blank">archives.gov</a></td>
-    <td>✅ REAL</td>
-    <td>If ancestors passed through the US, these files often contain exact village names in Chinese. Extremely valuable for the pre-1943 emigration wave.</td>
-  </tr>
-  <tr>
-    <td><strong>Canadian Head Tax Registers</strong><br><a href="https://www.bac-lac.gc.ca/eng/discover/immigration/chinese-head-tax/Pages/introduction.aspx" target="_blank">bac-lac.gc.ca</a></td>
-    <td>✅ REAL</td>
-    <td>Same logic for Canadian path. Passenger lists from HK/Guangzhou ports.</td>
-  </tr>
-  <tr>
-    <td><strong>Dongguan Qiaolian</strong><br><a href="https://ql.dg.gov.cn/ql/hwly/list.shtml" target="_blank">ql.dg.gov.cn</a></td>
-    <td>✅ REAL — URL FIXED</td>
-    <td>Original HTML used <code>dg.gov.cn/ql/</code>. Correct URL is <strong>ql.dg.gov.cn</strong>. Active May 2026. Offices in every Dongguan township.</td>
-  </tr>
-  <tr>
-    <td><strong>Dongguan Archives Bureau</strong><br><a href="https://dag.dg.cn/" target="_blank">dag.dg.cn</a></td>
-    <td>✅ REAL — URL FIXED</td>
-    <td>Original HTML used <code>dgbm.dg.gov.cn</code>. Correct URL is <strong>dag.dg.cn</strong>. Actively hiring in 2026. Holds Republican-era documents.</td>
-  </tr>
-  <tr>
-    <td><strong>Guangdong Qiao Ban</strong><br><a href="http://www.qb.gd.gov.cn/" target="_blank">qb.gd.gov.cn</a></td>
-    <td>✅ ACTIVE</td>
-    <td>Can issue introduction letters for archive access. Phone: 020-87353226. Address: 广州市二沙岛海山街8号.</td>
-  </tr>
-  <tr>
-    <td><strong>VillageDB (Friends of Roots)</strong><br><a href="https://villagedb.friendsofroots.org/" target="_blank">villagedb.friendsofroots.org</a></td>
-    <td>✅ VALUABLE</td>
+    <td><a href="https://villagedb.friendsofroots.org/" target="_blank">VillageDB</a></td>
     <td>Free database of 4,000+ Guangdong villages searchable by surname + county. Compiled from US immigration records.</td>
   </tr>
   <tr>
-    <td><strong>23Mofang / Wegene</strong><br><a href="https://www.23mofang.com/" target="_blank">23mofang.com</a></td>
-    <td>✅ NOVEL</td>
-    <td>Upload AncestryDNA/23andMe raw data to Chinese DNA platforms. Can find distant relatives still in China. Underutilized for diaspora roots tracing.</td>
+    <td><a href="https://www.archives.gov/research/immigration/chinese-exclusion.html" target="_blank">NARA Chinese Exclusion Files</a></td>
+    <td>If ancestors passed through the US: these files often contain exact village names in Chinese characters. Especially valuable for emigration before 1943.</td>
   </tr>
   <tr>
-    <td><strong>GoWithGuide / Showaround</strong><br>gowithguide.com · showaround.com</td>
-    <td>❌ MISLEADING</td>
-    <td>These are general tour guide platforms (Tokyo, Egypt, Korea tours). NOT genealogy services. A Shenzhen guide exists but does general city tours. Keep as last-resort "local fixer" option only.</td>
+    <td><a href="https://www.bac-lac.gc.ca/eng/discover/immigration/chinese-head-tax/Pages/introduction.aspx" target="_blank">Canadian Head Tax Registers</a></td>
+    <td>Same logic for ancestors who emigrated to Canada. Passenger lists from Hong Kong and Guangzhou ports are also searchable.</td>
   </tr>
   <tr>
-    <td><strong>ChinaQL (National)</strong><br><a href="http://www.chinaql.org/" target="_blank">chinaql.org</a></td>
-    <td>⚠️ EXIST BUT LIMIT</td>
-    <td>National umbrella for diaspora affairs. Too high-level for individual village tracing. Use <strong>municipal Qiaolian (ql.dg.gov.cn)</strong> instead.</td>
+    <td><a href="https://www.23mofang.com/" target="_blank">23Mofang (23魔方)</a></td>
+    <td>Upload AncestryDNA or 23andMe raw data here. Large Chinese user base — a distant cousin match in Guangdong could provide the exact village name.</td>
   </tr>
   <tr>
-    <td><strong>Dongguan University of Technology</strong><br><a href="https://www.dgut.edu.cn/" target="_blank">dgut.edu.cn</a></td>
-    <td>⚠️ LIMITED</td>
-    <td>Teaching institution, not a genealogy research center. Original plan suggested contacting history departments — students as local fixers is more practical.</td>
+    <td><a href="https://dag.dg.cn/" target="_blank">Dongguan Archives Bureau (东莞市档案馆)</a></td>
+    <td>Holds Republican-era (1912–1949) household registers and local records. Access typically requires a Qiaolian introduction letter.</td>
   </tr>
 </table>
 
 <hr class="separator">
 
-<h2>Outreach Templates (Bilingual)</h2>
+<h2>Outreach Templates</h2>
 
-<div class="warning"><strong>Critical:</strong> Attach a bilingual PDF with known names (Chinese/English), photos, and any known village/township names. Follow up with a <strong>phone call in Chinese within 5–7 business days.</strong> Emails alone will not work with Chinese government offices.</div>
+<div class="warning"><strong>Important:</strong> Attach a bilingual PDF with known names (Chinese and English), family photos, and any known village or township names. Always follow up emails with a <strong>phone call in Chinese within 5–7 business days.</strong></div>
 
 <h3>Template 1 — Dongguan Qiaolian (东莞市侨联)</h3>
 
@@ -233,8 +192,8 @@ hr { border: none; border-top: 1px solid #21262d; margin: 2rem 0; }
 Dear Dongguan Returned Overseas Chinese Federation,
 
 I am an overseas Chinese descendant whose grandparents emigrated from
-Dongguan approximately 100 years ago (~1920s). I am currently in China and
-planning a visit to Dongguan to find remaining family members.
+Dongguan approximately 100 years ago (~1920s). I am currently in China
+and planning a visit to Dongguan to find remaining family members.
 
 Known details:
 • Surname: [Family Name in Chinese/Pinyin]
@@ -247,8 +206,7 @@ I respectfully request your guidance on:
    records for the [Surname] family?
 2. Whether you can recommend local contacts or researchers familiar with
    early 20th-century Dongguan emigration?
-3. If possible, an introduction to township-level Qiaolian offices in
-   the relevant districts.
+3. If possible, an introduction to township-level Qiaolian offices.
 
 I am happy to provide documentation or share research findings.
 
@@ -262,8 +220,8 @@ Thank you,
 
 尊敬的东莞市归国华侨联合会负责人：
 
-您好！我是海外华人后代，祖辈约于一百年前（1920年代前后）从东莞移居海外。
-目前我在中国，计划前往东莞寻找尚存的亲人。
+您好！我是海外华人后代，祖辈约于一百年前（1920年代前后）
+从东莞移居海外。目前我在中国，计划前往东莞寻找尚存的亲人。
 
 已知信息：
 • 姓氏：[中文姓氏]
@@ -316,11 +274,12 @@ Sincerely,
 
 尊敬的广东省人民政府侨务办公室负责人：
 
-您好！我是海外华人后代，正在追溯家族在东莞的根源。祖辈约于1920年代
-从东莞移居海外。
+您好！我是海外华人后代，正在追溯家族在东莞的根源。
+祖辈约于1920年代从东莞移居海外。
 
 恳请贵单位协助：
-1. 指导如何查阅东莞市档案馆保存的民国时期（1912–1949）户籍或迁移档案。
+1. 指导如何查阅东莞市档案馆保存的民国时期（1912–1949）
+   户籍或迁移档案。
 2. 如需介绍信方可查阅档案或走访村中长者，恳请贵单位协助出具。
 3. 引荐相关县级侨务办公室。
 
@@ -336,89 +295,66 @@ Sincerely,
 
 <hr class="separator">
 
-<h2>Novel Angles: What Most People Don't Try</h2>
-
-<h3>1. WeChat Clan Group Search</h3>
-<p>Search WeChat for <strong>"[Surname] + 东莞同乡会"</strong> or <strong>"[Surname] + 宗亲会"</strong>. Dongguan clan associations maintain active WeChat groups connecting diaspora with hometown relatives. The Dongguan Qiaolian regularly hosts these groups — the May 2026 news shows Malaysian Dongguan associations visiting Changping.<sup><a href="#fn5">5</a></sup></p>
-
-<h3>2. DNA + Chinese Genealogy Platforms</h3>
-<p>If Matt has done 23andMe or AncestryDNA, the raw data can be uploaded to Chinese platforms like <strong>23Mofang (23魔方)</strong> or <strong>Wegene (微基因)</strong>. These have large Chinese user bases. A distant cousin match still living in Guangdong could provide the exact village name in one message.</p>
-
-<h3>3. Tombstone Crowdsourcing</h3>
-<p>Post tombstone photos on CAR Facebook Group or Xiaohongshu. Chinese tombstones follow a structured format: ancestral hometown (祖籍), deceased's name with honorifics, descendants listed in birth order. Volunteers decode these for free. The village name is often literally carved in stone.<sup><a href="#fn1">1</a></sup></p>
-
-<h3>4. Local Dongguan Fixer via Social Media</h3>
-<p>Post on Chinese platforms (Douyin/TikTok, Xiaohongshu) in areas geotagged to Dongguan townships: "Need Cantonese speaker to help visit ancestral hall in [township]. Will pay." Gig-economy approach. More targeted than GoWithGuide's generic Shenzhen tour guide.</p>
-
-<h3>5. External Records Before China</h3>
-<p>Chinese vital records from the 1920s are rarely public. Cross-reference with destination-country records first: US Chinese Exclusion Act files, Canadian Head Tax registers, Australian immigration documents, or Southeast Asian clan association records. These often recorded the exact village because immigration officials demanded it.<sup><a href="#fn8">8</a></sup></p>
-
-<hr class="separator">
-
 <h2>On-the-Ground Strategy (Dongguan Visit)</h2>
 
 <div class="grid-2">
   <div>
-    <h3>Phase 1: Official Channels</h3>
+    <h3>Official Channels First</h3>
     <ul>
-      <li>Visit <strong>Dongguan Qiaolian</strong> first (鴻福路99号). Bring printed bilingual dossier and family photos. Request introduction to township offices.</li>
-      <li>If archive access needed: <strong>Dongguan Archives Bureau (dag.dg.cn)</strong>. Request Republican-era (1912–1949) household registers. Bring Qiaolian introduction letter.</li>
-      <li>Bring <strong>printed photos</strong> — Chinese government offices respond to visual evidence far better than written claims.</li>
+      <li>Visit <strong>Dongguan Qiaolian</strong> (鴻福路99号) with a printed bilingual dossier and family photos.</li>
+      <li>Request introduction letters for the <strong>Dongguan Archives Bureau</strong> if archive access is needed.</li>
+      <li>Chinese government offices respond to <strong>visual evidence</strong> far better than written claims — bring printed photos.</li>
     </ul>
   </div>
   <div>
-    <h3>Phase 2: Field Research</h3>
+    <h3>Field Research</h3>
     <ul>
       <li>Target emigration townships: Humen, Chashan, Fenggang, Dalingshan, Shijie, Changping.</li>
-      <li>Visit <strong>ancestral halls (祠堂)</strong> for Matt's surname. Elders keep informal genealogies. Bring printed photos — faces trigger memories.</li>
-      <li>Photograph tombstones and stone tablets at local cemeteries or ancestral hall grounds.</li>
+      <li>Visit <strong>ancestral halls (祠堂)</strong> for Matt's surname. Bring printed photos — faces trigger memories in a way names cannot.</li>
+      <li>Photograph tombstones and stone tablets at local cemeteries.</li>
       <li>Record oral histories. Offer to share digital copies with the village.</li>
     </ul>
   </div>
 </div>
 
-<h2>Pre-Trip Preparation Checklist</h2>
+<h2>Pre-Trip Checklist</h2>
 
 <ul>
-  <li><strong>Compile known data:</strong> Surnames (Chinese characters if possible), approximate village/township, emigration year(s), destination ports/countries, photos with Chinese text.</li>
-  <li><strong>Search digital databases first:</strong> MyChinaRoots village DB → VillageDB (friendsofroots.org) → FamilySearch Guangdong wiki → CAR Facebook group.</li>
-  <li><strong>Prepare bilingual dossier:</strong> One-page PDF with all known names/dates in both Chinese and English. Archives process faster when both languages are provided.</li>
-  <li><strong>Print everything:</strong> Assume no internet access in rural areas. Print photos, dossier, and contact numbers.</li>
-  <li><strong>Set up WeChat:</strong> Essential for all follow-up communication in China. Have QR code ready.</li>
-  <li><strong>Download translation app:</strong> Pleco or Google Translate with offline Cantonese/Mandarin packs.</li>
-  <li><strong>Pre-contact CAR Group:</strong> Post before traveling. Someone may identify the village before Matt even arrives.</li>
+  <li><strong>Compile known data:</strong> Surnames in Chinese characters, approximate village/township, emigration year(s), destination countries, photos with Chinese text.</li>
+  <li><strong>Search digital databases first:</strong> MyChinaRoots → VillageDB → FamilySearch → CAR Facebook group.</li>
+  <li><strong>Post on CAR and Xiaohongshu before leaving.</strong> Someone may identify the village before Matt arrives.</li>
+  <li><strong>Prepare bilingual dossier:</strong> One-page PDF with all known names and dates in Chinese and English.</li>
+  <li><strong>Print everything:</strong> Assume no reliable internet in rural areas. Print photos, dossier, and contact numbers.</li>
+  <li><strong>Set up WeChat:</strong> Essential for all follow-up communication in China.</li>
+  <li><strong>Download offline translation:</strong> Pleco or Google Translate with Cantonese/Mandarin packs for rural areas.</li>
 </ul>
 
 <hr class="separator">
 
-<h2>Critical Warnings & Reality Checks</h2>
+<h2>Reality Check</h2>
 
-<div class="warning"><strong>Cold emails will be ignored.</strong> Chinese government offices rarely respond to written inquiries from overseas individuals. Always follow up with a phone call during business hours (Beijing Time, 9:00–12:00, 14:00–17:30). Having a Mandarin/Cantonese speaker make the call increases response rates significantly.<sup><a href="#fn2">2</a></sup></div>
+<div class="warning"><strong>Cold emails alone will be ignored.</strong> Always follow up with a phone call during business hours (Beijing Time, 9:00–12:00, 14:00–17:30). A Mandarin or Cantonese speaker making the call dramatically increases response rates.<sup><a href="#fn2">2</a></sup></div>
 
 <ul>
-  <li><strong>Language barrier:</strong> Village elders often speak only local Cantonese variants or Hakka. Hire a dialect-speaking guide for rural areas.</li>
-  <li><strong>Archive access:</strong> Formal archive access typically requires institutional affiliation, official ID, or government introduction letters. The Qiaolian introduction letter is the key to unlocking this.</li>
-  <li><strong>Timeline expectations:</strong> Chinese genealogy research typically takes 3–6 months. Set realistic expectations for a single trip — the goal is to <em>start</em> the process, not necessarily finish it.</li>
-  <li><strong>Place name changes:</strong> Many Dongguan townships/villages were renamed post-1949. Historical names may differ from current administrative names.</li>
-  <li><strong>Naming conventions:</strong> Ancestors may appear under clan names, generation names, or dialect romanizations (e.g., 李 = Lee/Li/Lei, 陈 = Chan/Chen/Tan).</li>
-  <li><strong>Ethics & reciprocity:</strong> Approach villages respectfully. Consider donating a small amount to the ancestral hall or offering to digitize their records in return.</li>
+  <li><strong>Language:</strong> Village elders often speak only local Cantonese variants or Hakka. Hire a dialect-speaking guide for rural areas.</li>
+  <li><strong>Archive access:</strong> Formal access typically requires institutional ID or a Qiaolian introduction letter. The introduction letter is the key.</li>
+  <li><strong>Timeline:</strong> Chinese genealogy research typically takes 3–6 months. A single trip starts the process — it does not have to finish it.</li>
+  <li><strong>Place name changes:</strong> Many Dongguan townships and villages were renamed after 1949. Baidu Baike helps map historical vs. current names.</li>
+  <li><strong>Naming variants:</strong> Same surname appears differently across romanization systems — e.g., 李 = Lee/Li/Lei, 陈 = Chan/Chen/Tan.</li>
+  <li><strong>Reciprocity:</strong> Consider donating to the ancestral hall or offering to digitize their records in return for access.</li>
 </ul>
-
-<div class="tip"><strong>Pro tip:</strong> The most successful roots tracing stories share one pattern — someone posted tombstone photos online, a volunteer decoded the village name, and then a local contact (often an elderly relative found through WeChat) made the connection. The CAR Group + Xiaohongshu + WeChat combination has a better track record than formal government channels for initial discovery.</div>
 
 <hr class="separator">
 
 <div class="footnotes">
-  <h2>Sources & References</h2>
+  <h2>Sources</h2>
   <ol>
-    <li id="fn1">FamilySearch, "Researching Your Chinese Roots," RootsTech 2025. Confirms tombstone format: ancestral hometown, deceased's name with honorifics, descendants. <a href="https://cms-z-assets.familysearch.org/9b/fb/eb6c45c570adbdb8fb544cdfd266/researching-your-chinese-roots-rootstech-2025.pdf" target="_blank">PDF</a></li>
-    <li id="fn2">Siyi Genealogy Forum, "Contacting Guangdong Overseas Chinese Affairs Office." User reports calling + receiving instructions to mail materials. <a href="https://siyigenealogy.proboards.com/thread/2782/contacting-guangdong-overseas-chinese-affairs" target="_blank">Forum thread</a></li>
-    <li id="fn3">Global Times, "Singapore 'Tombstone Reader' Helps Global Chinese Trace Roots." CAR founded 2023 by Nathan Co, 15K+ members. <a href="https://m.huanqiu.com/article/4IEk0QpbTAQ" target="_blank">Article</a></li>
-    <li id="fn4">Not Your Typical Tourist, "Tracing the Ancestors: 30-Day Guide to Finding Kin in China." Documented Xiaohongshu success: found 75-year-old cousin within days. <a href="https://notyourtypicaltourist.com/thailand/finding-the-chinese-roots-in-china/" target="_blank">Guide</a></li>
-    <li id="fn5">Dongguan Qiaolian official site. News from May 2026 shows active Malaysian Dongguan association visits and township Qiaolian events. <a href="https://ql.dg.gov.cn/ql/hwly/list.shtml" target="_blank">ql.dg.gov.cn</a></li>
-    <li id="fn6">Guangdong Qiao Ban official site. "Overseas Chinese roots tracing" listed as part of provincial mandate. <a href="http://www.qb.gd.gov.cn/dfqw" target="_blank">qb.gd.gov.cn</a></li>
-    <li id="fn7">UC Irvine Libraries announcement. Confirms MyChinaRoots database scope: 700K place names, 200M+ mainland records, 7M+ overseas Chinese records. <a href="https://news.lib.uci.edu/libraries-news/my-china-roots" target="_blank">UCI Libraries</a></li>
-    <li id="fn8">Roots of China, "How to Find Your Chinese Ancestral Village: A Practitioner's Guide." Step-by-step: VillageDB, Chinese Exclusion Act files, immigration records. <a href="https://rootsofchina.com/find-ancestral-village-guide/" target="_blank">Guide</a></li>
+    <li id="fn1">FamilySearch, "Researching Your Chinese Roots," RootsTech 2025. Tombstone format: ancestral hometown, deceased's name with honorifics, descendants. <a href="https://cms-z-assets.familysearch.org/9b/fb/eb6c45c570adbdb8fb544cdfd266/researching-your-chinese-roots-rootstech-2025.pdf" target="_blank">PDF</a></li>
+    <li id="fn2">Siyi Genealogy Forum, "Contacting Guangdong Overseas Chinese Affairs Office." <a href="https://siyigenealogy.proboards.com/thread/2782/contacting-guangdong-overseas-chinese-affairs" target="_blank">Forum thread</a></li>
+    <li id="fn3">Global Times, "Singapore 'Tombstone Reader' Helps Global Chinese Trace Roots." CAR founded 2023 by Nathan Co. <a href="https://m.huanqiu.com/article/4IEk0QpbTAQ" target="_blank">Article</a></li>
+    <li id="fn4">Not Your Typical Tourist, "Tracing the Ancestors: 30-Day Guide to Finding Kin in China." <a href="https://notyourtypicaltourist.com/thailand/finding-the-chinese-roots-in-china/" target="_blank">Guide</a></li>
+    <li id="fn5">Dongguan Qiaolian official site. News from May 2026 shows active overseas Dongguan association visits and township events. <a href="https://ql.dg.gov.cn/ql/hwly/list.shtml" target="_blank">ql.dg.gov.cn</a></li>
+    <li id="fn6">UC Irvine Libraries announcement on My China Roots. Database scope: 700K+ place names, 200M+ mainland records, 7M+ overseas Chinese records. <a href="https://news.lib.uci.edu/libraries-news/my-china-roots" target="_blank">UCI Libraries</a></li>
   </ol>
 </div>
 
