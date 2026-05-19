@@ -9,12 +9,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Environment
+# Environment (API keys — NEVER commit these)
 .env
 .env.local
 
-# Skills & Scripts
-skills/deep-research/
-skills/replicate-image-generation/
-skills/wavespeed-image-generation/
+# Ad-hoc root-level scripts (use skills/*/scripts/ instead)
 scripts/

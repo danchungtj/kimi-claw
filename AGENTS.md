@@ -43,10 +43,11 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 
 ### AI & Media Generation
 - **ai-audio-generator** — Generate audio narration (TTS, background music)
-- **ai-image-generator** — Generate images via AI
+- **ai-image-generator** — Generate textures/sprites/backgrounds via Silicon Flow (FLUX.1). NOT for educational infographics.
 - **ai-video-generator** — Generate video content
 - **code-to-video** — Convert code into animated video explanations
-- **wavespeed-image-generation** — AI image generation
+- **wavespeed-image-generation** — AI image generation via WaveSpeed API (GFW-compatible)
+- **replicate-image-generation** — AI images via Replicate API. Primary: Nano Banana Pro. Fallback: Recraft v4.1. Max 10 images/batch. Scripts in `skills/replicate-image-generation/scripts/`.
 - **manim-video-creator** — Math animation videos (Manim)
 - **manim-chemistry** — Chemistry animations (Manim)
 - **manim-label-placement** — Prevent overlapping labels in Manim
@@ -56,6 +57,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **text-humanizer** — Remove AI-sounding language from text
 - **i18n-localization** — Chinese localization, bilingual content
 - **image-asset-downloader** — Download images for assets
+- **deep-research** — Multi-source research producing verified HTML reports with citations
 
 ### Frontend & Design
 - **frontend-design** — UI/UX decision-making (color, typography, animation, motion)
@@ -139,6 +141,10 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - Check `/memories/` at start of research projects
 - Ask before creating skills — don't create unilaterally
 - Asset generation skills load API keys from `.env`
+- **No ad-hoc Python scripts for API calls** — always use scripts from the canonical skill folder
+- **Max 10 images per batch** for Replicate — enforced by `batch_generate.py`
+- No Silicon Flow for educational infographics — use `replicate-image-generation` (Nano Banana Pro)
+- Always `--dry-run` first before running any generation script
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent

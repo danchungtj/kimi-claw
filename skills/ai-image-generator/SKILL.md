@@ -1,9 +1,11 @@
 ---
 name: AI Image Generator
-description: Generate custom images, textures, and backgrounds on-demand using Silicon Flow's FLUX.1 and Stable Diffusion models. Optimized for Three.js textures, game sprites, and project backgrounds.
-trigger: "generate image", "create texture", "make background", "generate sprite"
+description: Generate custom images, textures, and backgrounds using Silicon Flow's FLUX.1 and Stable Diffusion models. Optimized for Three.js textures, game sprites, and project backgrounds. NOT for educational infographics — use replicate-image-generation for those.
+trigger: "generate texture", "make background", "generate sprite", "generate wood texture", "generate sky texture"
 priority: P1
 ---
+
+> **Note:** Do NOT use Silicon Flow for educational infographics or labeled diagrams. FLUX produces garbled text. Use `replicate-image-generation` (Nano Banana Pro) for educational content with readable labels.
 
 # AI Image Generator
 
