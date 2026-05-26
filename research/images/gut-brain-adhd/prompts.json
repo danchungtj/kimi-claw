@@ -1,0 +1,24 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "gut-brain-overview",
+      "prompt": "Clean educational infographic for parents, flat vector style with soft colors on dark background. Title at top: 'The Gut-Brain Axis & ADHD'. CENTER DIAGRAM: A vertical flow showing Gut → Vagus Nerve → Brain. LEFT SIDE labeled 'GUT MICROBIOME': Show gut with bacteria icons, labeled 'ADHD children show: Reduced Faecalibacterium, Lower SCFAs (butyrate), Altered microbiome'. RIGHT SIDE labeled 'BRAIN': Show brain with attention/focus symbols. CENTER ARROWS: Four pathways labeled 'Neural (Vagus)', 'Immune (Cytokines)', 'Endocrine (HPA)', 'Metabolic (SCFAs)'. BOTTOM SECTION: 'Key Interventions' with three icons: Yogurt/kefir icon (fermented foods), Mediterranean diet plate, Breathing person icon (vagal exercises). Stats at bottom: '50-90% of serotonin from gut', 'Stanford 2021: Fermented foods reduce 19 inflammatory markers'. Color scheme: teal for gut, purple for brain, green for interventions."
+    },
+    {
+      "name": "fermented-foods-daily",
+      "prompt": "Child-friendly food infographic, flat vector style, bright cheerful colors on dark background. Title: 'Daily Fermented Foods for ADHD'. Six food panels arranged in a friendly grid. Panel 1: YOGURT - white bowl icon, label 'Plain, live cultures', note '1/2-1 cup daily'. Panel 2: KEFIR - white cup icon, label 'Tangy probiotic drink', note '1/4-1/2 cup'. Panel 3: SAUERKRAUT - jar icon, label 'Raw, unpasteurized', note '1-2 tbsp'. Panel 4: KIMCHI - bowl icon, label 'Start mild', note '1-2 tbsp'. Panel 5: MISO - spoon in bowl icon, label 'In soup', note '1 tsp paste'. Panel 6: KOMBUCHA - glass icon, label 'Watch sugar', note '1/4-1/2 cup'. Footer: 'Stanford Study: 6 servings/day increased microbiome diversity and decreased 19 inflammatory markers'. Bottom reminder: 'Must be LIVE cultures - check labels for keep refrigerated'. Warm inviting colors, kid-friendly presentation."
+    },
+    {
+      "name": "vagus-nerve-exercises",
+      "prompt": "Educational breathing exercises infographic, flat vector style on dark background. Title: 'Vagus Nerve Exercises for ADHD'. Four technique panels in a clean grid. Panel 1 (blue): 'Coherent Breathing' - person breathing icon with lungs, '5-6 breaths per minute', 'Best: morning routine'. Panel 2 (green): 'Extended Exhale' - arrow icon showing in-out breath, 'Inhale 4 counts, Exhale 6-8 counts', 'Activates vagal brake'. Panel 3 (orange): 'Box Breathing' - square breathing pattern icon, '4-4-4-4 counts', 'Use: before tests, homework'. Panel 4 (purple): 'Cold Splash' - face with water drops icon, 'Splash cold water on face', 'Activates vagal response'. Center diagram: small vagus nerve illustration running from brain to gut with arrows showing stimulation. Bottom: '5 minutes daily can improve HRV and emotional regulation'. Note: 'HRV (Heart Rate Variability) is lower in ADHD children'. Clean medical-style presentation."
+    },
+    {
+      "name": "mediterranean-diet-tiers",
+      "prompt": "Food hierarchy infographic, flat vector style on dark background. Title: 'Mediterranean Diet for ADHD'. Three tier pyramid structure. TOP TIER (Daily Foundations) - Green section: 'Start Here Every Day' with icons for yogurt/kefir, vegetables, olive oil, legumes, fruits. MIDDLE TIER (Weekly Additions) - Yellow section: '2-3x per Week' with icons for salmon/fish, nuts, cooled potatoes/rice (resistant starch), eggs. BOTTOM TIER (Limit) - Red section: 'Reduce These' with icons for processed foods, red meat (limited), added sugars. RIGHT SIDE: Key stat box: 'Meta-analysis: 30% lower ADHD odds with Mediterranean diet adherence'. BOTTOM: 'Mediterranean Diet = vegetables, fruits, whole grains, legumes, olive oil, fish, nuts'. Clean food pyramid layout with modern flat design."
+    }
+  ]
+}
