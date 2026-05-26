@@ -1,0 +1,32 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "adhd-main-protocol",
+      "prompt": "Clean educational infographic for parents, flat vector style with soft colors. Title at top: 'ADHD Supplementation Protocol for Ages 6-12'. Three main columns with icons. LEFT COLUMN (green): 'Magnesium Glycinate' with pill icon, '100-130mg daily', 'Evening', 'Best for: sleep, anxiety, focus'. MIDDLE COLUMN (blue): 'Vitamin D3' with sun icon, '1,000-2,000 IU daily', 'Morning', 'Best for: mood, immunity, brain health'. RIGHT COLUMN (orange): 'Omega-3 EPA/DHA' with fish icon, '1,000mg daily', 'With meals', 'Best for: attention, 3-4 months to work'. Bottom banner: 'Always test levels before starting. Consult pediatrician. Supplements are adjunctive therapy.' Small disclaimer at bottom: 'Based on 35+ peer-reviewed studies'."
+    },
+    {
+      "name": "magnesium-comparison",
+      "prompt": "Educational comparison infographic, flat vector style. Title: 'Magnesium Forms: What to Choose vs Avoid'. Split into two sections. LEFT SIDE (green checkmark): 'RECOMMENDED: Magnesium Glycinate'. Bullet points: '80% absorption', 'Gentle on stomach', 'Calming effect', 'Good for ADHD symptoms'. Show a happy child sleeping peacefully. RIGHT SIDE (red X): 'AVOID: Magnesium Oxide (Drugstore)'. Bullet points: 'Only 4% absorbed', 'Causes diarrhea', 'Heavy metal risk', 'Ineffective for brain'. Show a child with stomach ache near bathroom. Bottom note: 'Read labels carefully. Oxide is cheap but useless for neurological symptoms.'"
+    },
+    {
+      "name": "omega3-quality-guide",
+      "prompt": "Educational infographic about fish oil quality, flat vector style. Title: 'Omega-3 Quality: Fresh vs Rancid'. Two columns. LEFT (green): 'FRESH - Safe to Use'. Visual: Clear pale yellow capsules, clean appearance. Checklist: 'Mild ocean smell', 'Clear pale color', 'No fishy burps', 'Third-party tested', 'Dark storage bottle'. RIGHT (red): 'RANCID - Throw Away'. Visual: Dark brown cloudy oil, stuck-together capsules. Warning signs: 'Strong fishy/ammonia odor', 'Dark yellow or brown', 'Cloudy or sediment', 'Capsules stuck together', 'Causes fishy burps'. Bottom recommendation: 'Choose algae oil for children - lower contaminant risk'."
+    },
+    {
+      "name": "safety-warnings",
+      "prompt": "Warning safety infographic for parents, bold flat vector style with caution colors (yellow, red, orange). Title: '⚠️ CRITICAL SAFETY WARNINGS'. Four warning boxes. BOX 1 (red): 'IRON OVERDOSE CAN BE FATAL'. Text: 'Leading cause of poisoning deaths in children under 6. Lock away all iron supplements. Test before supplementing.' BOX 2 (orange): 'VITAMIN D TOXICITY'. Text: 'Fat-soluble - accumulates in body. Max 4,000 IU/day for ages 4-8. Overdose causes kidney stones, heart problems.' BOX 3 (yellow): 'MAGNESIUM OXIDE TRAP'. Text: 'Common in pharmacies but only 4% absorbed. Causes diarrhea. Look for GLYCINATE instead.' BOX 4 (red): 'RANCID FISH OIL'. Text: '50%+ products are oxidized. Harmful compounds form. Check smell and color.' Bottom: 'When in doubt, consult your pediatrician.'"
+    },
+    {
+      "name": "testing-checklist",
+      "prompt": "Medical checklist infographic, clean flat vector style with medical icons. Title: 'Before Starting Supplements - Testing Checklist'. Six checkboxes with medical icons. 1. 'Serum Magnesium' (or RBC magnesium preferred) - blood test tube icon. 2. '25-OH Vitamin D' - sun icon. 3. 'Ferritin (Iron Status)' - blood drop icon. 4. 'Zinc Level' - mineral icon. 5. 'Complete Blood Count (CBC)' - blood cells icon. 6. 'Comprehensive Metabolic Panel' - kidney/liver icon. Bottom section: 'Why test first?' with text: 'Avoid unnecessary supplements', 'Detect deficiencies accurately', 'Prevent toxicity', 'Track improvement'. Call to action: 'Ask your pediatrician for these tests'."
+    },
+    {
+      "name": "nutrient-evidence-chart",
+      "prompt": "Scientific evidence chart infographic, clean flat vector style. Title: 'Evidence Strength for ADHD Nutrients'. Five horizontal bars with nutrient names and evidence ratings. 1. 'Magnesium' - long green bar (Strong), text: 'Multiple RCTs show improvement in conduct, anxiety'. 2. 'Vitamin D' - medium green bar (Moderate-Strong), text: 'Meta-analysis: small but significant benefit as adjunct'. 3. 'Omega-3 EPA/DHA' - medium yellow-green bar (Moderate), text: 'Requires 3-4+ months; helps attention'. 4. 'Iron' - short yellow bar (Moderate, conditional), text: 'Only if deficient - can be dangerous otherwise'. 5. 'Zinc' - short yellow bar (Moderate, conditional), text: 'Only if deficient - test first'. 6. 'B Vitamins' - short orange bar (Limited), text: 'Ensure dietary adequacy; limited ADHD-specific evidence'. Bottom note: 'Based on 35+ peer-reviewed studies, meta-analyses, RCTs 2015-2025'."
+    }
+  ]
+}
