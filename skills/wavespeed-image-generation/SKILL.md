@@ -521,3 +521,16 @@ python generate_image.py --prompt "Your prompt" --output "filename.png"
 - Downloads and saves image
 - Reports file size
 - Error handling with detailed messages
+
+## Post-Generation: Compress Images (REQUIRED)
+
+**After generating images, ALWAYS compress to under 100KB:**
+
+```bash
+python skills/ai-image-generation/scripts/compress.py
+```
+
+This script:
+- Resizes images to max 640px width
+- Converts PNG to JPG with quality=75
+- Ensures file sizes are under 100KB for web performance

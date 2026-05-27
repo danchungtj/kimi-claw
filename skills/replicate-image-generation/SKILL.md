@@ -1,8 +1,72 @@
 ---
-name: Replicate Image Generation
-description: Generate AI images using Replicate API. Primary model: Nano Banana Pro (Gemini 3.0 Pro Image) for educational diagrams with clean readable text. Fallback model: Recraft v4.1 for vector-style infographics. Always uses scripts in skills/replicate-image-generation/scripts/.
-trigger: "generate image", "generate infographic", "replicate", "nano banana", "recraft", "diagram", "flowchart", "infographic"
+name: AI Image Generation
+description: Generate educational images using Replicate (primary) or WaveSpeed (fallback). Compresses to under 100KB before insertion. Use for diagrams, infographics, flowcharts, visualizations.
+trigger: "generate image", "generate infographic", "diagram", "flowchart", "infographic"
 priority: P1
+---
+
+# AI Image Generation Workflow
+
+> **CRITICAL**: This skill generates images, compresses them, and inserts them into HTML pages.
+
+## Step 1: Generate Images
+
+**Primary (Replicate - no GFW issues):**
+```bash
+python skills/replicate-image-generation/scripts/batch_generate.py \
+    --prompts "prompts.json" \
+    --output-dir "./research/images/project"
+```
+
+**Fallback (WaveSpeed - for China/GFW users):**
+```bash
+cd skills/wavespeed-image-generation/scripts
+python heartbeat_batch_generate_dns_patch.py \
+    --prompts "prompts.json" \
+    --output-dir "./research/images/project"
+```
+
+**Prompt format:**
+```json
+[
+  {
+    "prompt": "Educational diagram showing...",
+    "output_name": "diagram.png"
+  }
+]
+```
+
+## Step 2: Compress Images
+
+**After generation, ALWAYS compress to under 100KB:**
+
+```python
+from PIL import Image
+import os
+
+folder = "research/images/project"
+for f in os.listdir(folder):
+    if f.endswith(('.png', '.jpg', '.jpeg'):
+        img = Image.open(os.path.join(folder, f))
+        img.thumbnail((800, 600))
+        if img.mode == 'RGBA':
+            img = img.convert('RGB')
+        img.save(f.replace('.png', '.jpg'), "JPEG", quality=75, optimize=True)
+        os.remove(os.path.join(folder, f.replace('.png', '.png'))  # Remove old PNG if converted
+```
+
+**Or use the compression script:**
+```bash
+python skills/ai-image-generation/scripts/compress.py
+```
+
+## Step 3: Insert into HTML
+
+**Update HTML to reference compressed JPG:**
+
+```html
+<img src="images/project/diagram.jpg" alt="Description">
+```
 ---
 
 # Replicate Image Generation
