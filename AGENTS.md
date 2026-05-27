@@ -145,6 +145,11 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Max 10 images per batch** for Replicate — enforced by `batch_generate.py`
 - No Silicon Flow for educational infographics — use `replicate-image-generation` (Nano Banana Pro)
 - Always `--dry-run` first before running any generation script
+- **Replicate is PRIMARY image provider** — WaveSpeed is fallback only (GFW users)
+- **Always compress images to under 100KB** before inserting into HTML — use `skills/ai-image-generation/scripts/compress.py`
+- **Image generation workflow**: Generate → Compress (<100KB) → Insert into HTML — never skip compression step
+- **Stats chips must be human-readable** — no cryptic abbreviations like "90% different individuals" without context
+- **Practical implications FIRST** in research pages for parents — put actionable advice right after executive summary
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent
