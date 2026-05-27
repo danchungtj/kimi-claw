@@ -22,7 +22,7 @@ for folder in folders:
             if img.width > max_width:
                 ratio = max_width / img.width
                 new_height = int(img.height * ratio)
-                img = img.resize((max_width, new_height)
+                img = img.resize((max_width, new_height), Image.LANCZOS)
             
             # Save as JPG with compression
             jpg_path = path.replace(".png", ".jpg")
