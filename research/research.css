@@ -1,0 +1,439 @@
+/* Research Pages Master Stylesheet
+ * Standard styles for all research and book research pages
+ * Change look/feel here — applies to all pages that link to this file
+ */
+
+/* ── Reset & Base ─────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0d1117;
+  color: #c9d1d9;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+/* ── Layout ──────────────────────────────────────────────────── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* ── Navigation ──────────────────────────────────────────────── */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.lang-toggle {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.lang-toggle a {
+  color: #8b949e;
+  text-decoration: none;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+}
+
+.lang-toggle a:hover {
+  color: #00d4aa;
+}
+
+.lang-toggle a.active {
+  background: rgba(0, 212, 170, 0.2);
+  color: #00d4aa;
+}
+
+.back-link {
+  display: inline-block;
+  color: #8b949e;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.back-link:hover {
+  color: #00d4aa;
+}
+
+.post-date {
+  font-size: 0.875rem;
+  color: #8b949e;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+/* ── Typography ───────────────────────────────────────────────── */
+h1 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #e6edf3;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e6edf3;
+  border-bottom: 1px solid #21262d;
+  padding-bottom: 0.5rem;
+}
+
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+p {
+  margin-bottom: 1.5rem;
+}
+
+a {
+  color: #58a6ff;
+}
+
+.meta {
+  color: #8b949e;
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+}
+
+/* ── Executive Summary Box ─────────────────────────────────── */
+.exec-summary {
+  background: #161b22;
+  border: 1px solid #00d4aa;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.exec-summary h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  color: #00d4aa;
+  border: none;
+  padding: 0;
+}
+
+.exec-summary h3 {
+  margin-top: 1rem;
+}
+
+/* ── Stats Row & Chips ───────────────────────────────────────── */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0 0.3rem;
+}
+
+.stat-chip {
+  background: rgba(0, 212, 170, 0.1);
+  color: #00d4aa;
+  padding: 0.3rem 0.75rem;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-family: 'SF Mono', Monaco, monospace;
+}
+
+.stat-chip.red {
+  background: rgba(248, 81, 73, 0.1);
+  color: #f85149;
+}
+
+.stat-chip.yellow {
+  background: rgba(210, 153, 34, 0.1);
+  color: #d29a22;
+}
+
+/* ── Content Boxes ───────────────────────────────────────────── */
+.action-box {
+  background: rgba(0, 212, 170, 0.1);
+  border-left: 3px solid #00d4aa;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.action-box h3 {
+  margin-top: 0;
+  color: #00d4aa;
+}
+
+.highlight {
+  background: rgba(88, 166, 255, 0.1);
+  border-left: 3px solid #58a6ff;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.warning {
+  background: rgba(251, 191, 36, 0.1);
+  border-left: 3px solid #fbbf24;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.danger {
+  background: rgba(248, 81, 73, 0.1);
+  border-left: 3px solid #f85149;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.success {
+  background: rgba(35, 197, 94, 0.1);
+  border-left: 3px solid #23c55e;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.quote {
+  background: #161b22;
+  border-left: 3px solid #a855f7;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+
+.quote-author {
+  color: #a855f7;
+  font-style: normal;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* ── Decision Box ───────────────────────────────────────────── */
+.decision-box {
+  background: #161b22;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.decision-box h3 {
+  margin-top: 0;
+  color: #a855f7;
+}
+
+/* ── Price Banner ────────────────────────────────────────────── */
+.price-banner {
+  background: linear-gradient(135deg, #161b22 0%, #1f2937 100%);
+  border: 1px solid #00d4aa;
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.price-banner .label {
+  font-size: 0.875rem;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.price-banner .price {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #00d4aa;
+  margin: 0.5rem 0;
+}
+
+.price-banner .return {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #23c55e;
+}
+
+.price-banner .entry {
+  font-size: 0.875rem;
+  color: #8b949e;
+  margin-top: 0.5rem;
+}
+
+/* ── Tables ───────────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #21262d;
+}
+
+th {
+  background: #161b22;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+tr:hover {
+  background: rgba(88, 166, 255, 0.05);
+}
+
+/* ── Lists ───────────────────────────────────────────────────── */
+ul, ol {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+/* ── Images ──────────────────────────────────────────────────── */
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+}
+
+/* ── References ──────────────────────────────────────────────── */
+.references {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid #21262d;
+}
+
+.references li {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #8b949e;
+}
+
+/* ── Book Specific ───────────────────────────────────────────── */
+.book-header {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.book-cover {
+  width: 150px;
+  height: 225px;
+  background: #21262d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.book-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.book-info h1 {
+  margin-bottom: 0.5rem;
+}
+
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.chapter-link {
+  background: #161b22;
+  border: 1px solid #21262d;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #c9d1d9;
+  font-size: 0.9rem;
+}
+
+.chapter-link:hover {
+  border-color: #00d4aa;
+  color: #00d4aa;
+}
+
+.key-quote {
+  background: linear-gradient(135deg, #161b22 0%, #1a1f29 100%);
+  border-left: 4px solid #a855f7;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.key-quote blockquote {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #e6edf3;
+  margin-bottom: 1rem;
+}
+
+.key-quote cite {
+  color: #a855f7;
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .container {
+    padding: 2rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  .price-banner .price {
+    font-size: 2.5rem;
+  }
+
+  .book-header {
+    flex-direction: column;
+  }
+
+  .book-cover {
+    width: 120px;
+    height: 180px;
+  }
+}

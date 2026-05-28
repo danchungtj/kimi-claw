@@ -260,13 +260,18 @@ python scripts/compress.py --dir "./books/images/[book-slug]"
 ## Phase 6: Create HTML Page
 
 ### Step 6.1: HTML Structure
-```html
+```
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>[Book Title] — Research Summary</title>
   <!-- Standard research page styles -->
+  <link rel="stylesheet" href="../research/research.css">
+  <link rel="stylesheet" href="book.css">
+  <style>
+    /* Page-specific overrides only */
+  </style>
 </head>
 <body>
   <div class="container">

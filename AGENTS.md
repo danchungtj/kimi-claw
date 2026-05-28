@@ -32,6 +32,8 @@ The repository has a rich `/libs` folder already populated. Check it before reac
 | Cannon.js | `/libs/cannon.min.js` |
 | Tailwind (config) | `/libs/tailwind.js` |
 | Fonts | `/libs/fonts/` (Inter, CompressaPRO) |
+| Research CSS | `/research/research.css` (master stylesheet for research pages) |
+| Book CSS | `/books/book.css` (book-specific styles, extends research.css) |
 
 If you need a library not in `/libs`, download it and add it there before using it. Do not link to `cdnjs`, `unpkg`, or `jsdelivr`.
 
@@ -176,6 +178,7 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **All scripts must be in `/scripts/`** — no scripts in root folder or skill subfolders. Canonical location only.
 - **Book research: markdown plan first** — always create plan.md for user review before content creation
 - **Book research: verify quotes** — cross-check all quotes against known sources before claiming they're from the book
+- **New research pages: use master CSS** — link to `research/research.css`, don't duplicate styles inline
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent

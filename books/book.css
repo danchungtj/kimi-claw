@@ -1,0 +1,318 @@
+/* Book Research Pages Stylesheet
+ * Additional styles for book research pages
+ * Inherits from research.css — add book-specific styles here
+ */
+
+/* ── Book Header ─────────────────────────────────────────────── */
+.book-header {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.book-cover {
+  width: 150px;
+  height: 225px;
+  background: #21262d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  flex-shrink: 0;
+}
+
+.book-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.book-info h1 {
+  margin-bottom: 0.5rem;
+}
+
+.book-meta {
+  color: #8b949e;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.book-author {
+  color: #58a6ff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.book-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.rating-stars {
+  color: #fbbf24;
+  font-size: 1.1rem;
+}
+
+.rating-score {
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+.rating-count {
+  color: #8b949e;
+  font-size: 0.85rem;
+}
+
+/* ── Chapter Navigation ────────────────────────────────────────── */
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.chapter-link {
+  background: #161b22;
+  border: 1px solid #21262d;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #c9d1d9;
+  font-size: 0.9rem;
+}
+
+.chapter-link:hover {
+  border-color: #00d4aa;
+  color: #00d4aa;
+}
+
+.chapter-link.active {
+  background: rgba(0, 212, 170, 0.1);
+  border-color: #00d4aa;
+  color: #00d4aa;
+}
+
+/* ── Key Quotes Section ───────────────────────────────────────── */
+.key-quotes {
+  margin: 2rem 0;
+}
+
+.key-quotes h2 {
+  margin-top: 2rem;
+}
+
+.key-quote {
+  background: linear-gradient(135deg, #161b22 0%, #1a1f29 100%);
+  border-left: 4px solid #a855f7;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.key-quote blockquote {
+  font-size: 1.15rem;
+  font-style: italic;
+  color: #e6edf3;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.key-quote cite {
+  color: #a855f7;
+  font-style: normal;
+  font-size: 0.9rem;
+}
+
+.key-quote .chapter-ref {
+  color: #8b949e;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* ── Chapter Content ─────────────────────────────────────────── */
+.chapter-section {
+  margin: 3rem 0;
+  padding-top: 2rem;
+  border-top: 1px solid #21262d;
+}
+
+.chapter-title {
+  font-size: 1.4rem;
+  color: #00d4aa;
+  margin-bottom: 1rem;
+}
+
+.chapter-summary {
+  font-size: 1rem;
+  color: #c9d1d9;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.chapter-key-points {
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.chapter-key-points li {
+  margin-bottom: 0.75rem;
+  color: #c9d1d9;
+}
+
+.chapter-action {
+  background: rgba(0, 212, 170, 0.08);
+  border-left: 3px solid #00d4aa;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.chapter-action h4 {
+  margin-top: 0;
+  color: #00d4aa;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-action p {
+  margin-bottom: 0;
+  color: #c9d1d9;
+}
+
+/* ── Framework Diagrams ───────────────────────────────────────── */
+.framework-box {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.framework-box h3 {
+  margin-top: 0;
+  color: #58a6ff;
+  margin-bottom: 1rem;
+}
+
+.framework-steps {
+  counter-reset: step-counter;
+  list-style: none;
+  padding-left: 0;
+}
+
+.framework-steps li {
+  counter-increment: step-counter;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(88, 166, 255, 0.05);
+  border-radius: 6px;
+}
+
+.framework-steps li::before {
+  content: counter(step-counter);
+  background: #58a6ff;
+  color: #0d1117;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* ── Book Infographics ─────────────────────────────────────────── */
+.book-infographic {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 10px;
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.book-infographic img {
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+.book-infographic figcaption {
+  color: #8b949e;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Author Section ───────────────────────────────────────────── */
+.author-section {
+  background: #161b22;
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.author-section h3 {
+  margin-top: 0;
+}
+
+.author-bio {
+  color: #c9d1d9;
+  line-height: 1.8;
+}
+
+/* ── Reader Takeaways ─────────────────────────────────────────── */
+.takeaway-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.takeaway-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.takeaway-card h4 {
+  margin-top: 0;
+  color: #00d4aa;
+  margin-bottom: 0.5rem;
+}
+
+.takeaway-card p {
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .book-header {
+    flex-direction: column;
+  }
+
+  .book-cover {
+    width: 120px;
+    height: 180px;
+  }
+
+  .chapter-nav {
+    flex-direction: column;
+  }
+
+  .chapter-link {
+    text-align: center;
+  }
+
+  .takeaway-grid {
+    grid-template-columns: 1fr;
+  }
+}
