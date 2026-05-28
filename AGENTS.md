@@ -76,6 +76,9 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **i18n-localization** — Chinese localization, bilingual content
 - **image-asset-downloader** — Download images for assets
 - **deep-research** — Multi-source research producing verified HTML reports with citations
+- **research-debunker** — Fact-check research by searching counter-evidence, playing devil's advocate, challenging claims
+- **chinese-page-audit** — Audit Chinese pages for proper Kaiti font loading and fallbacks
+- **book-research** — Complete book research with chapter summaries, key quotes, fact verification, and infographic generation
 
 ### Frontend & Design
 - **frontend-design** — UI/UX decision-making (color, typography, animation, motion)
@@ -108,6 +111,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **bilibili-video-embed** — Embed Bilibili videos
 - **chartjs-visualization** — Chart.js data visualizations (landscape format, dark theme)
 - **learning-roadmap** — Personalized HTML learning roadmap for any topic (Oakley-based, asks clarifying questions before building)
+- **script-validator** — Validate scripts are in /scripts/, have proper CLI conventions, follow AGENTS.md rules
 
 **Always invoke the relevant skill before doing specialized work.** Use the Skill tool, not manual instructions.
 
@@ -170,6 +174,8 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Practical implications FIRST** in research pages for parents — put actionable advice right after executive summary
 - **Chinese research pages must use Kaiti font** — load `simkai.ttf` from `/fonts/` folder via @font-face, not system fonts
 - **All scripts must be in `/scripts/`** — no scripts in root folder or skill subfolders. Canonical location only.
+- **Book research: markdown plan first** — always create plan.md for user review before content creation
+- **Book research: verify quotes** — cross-check all quotes against known sources before claiming they're from the book
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent
@@ -233,7 +239,12 @@ research/          → Long-form research documents with sources
   images/          → Generated infographics for research
   index.html       → Research library index
 posts/             → Short-form blog posts / articles
+books/             → Book research summaries with chapter summaries and infographics
 skills/            → All agent skills (canonical directory)
+  book-research    → Complete book research workflow
+  research-debunker → Fact-check research pages
+  chinese-page-audit → Verify Chinese page fonts
+  script-validator  → Validate script organization
 scripts/           → All utility scripts (compress, generate, translate)
 memories/          → Persistent session logs (created after each MVP push)
 libs/              → Local JS/CSS dependencies (NOT CDNs)
