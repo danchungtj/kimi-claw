@@ -8,56 +8,54 @@ priority: P1
 # AI Image Generation Workflow
 
 > **CRITICAL**: This skill generates images, compresses them, and inserts them into HTML pages.
+> **All scripts are in `/scripts/` folder — the canonical location.**
 
 ## Step 1: Generate Images
 
 **Primary (Replicate - no GFW issues):**
 ```bash
-python skills/replicate-image-generation/scripts/batch_generate.py \
-    --prompts "prompts.json" \
-    --output-dir "./research/images/project"
+python scripts/replicate_batch.py --prompts "prompts.json" --output-dir "./research/images/project"
+```
+
+**Single image:**
+```bash
+python scripts/replicate_generate.py --prompt "Educational diagram showing..." --output-dir "./research/images/project"
 ```
 
 **Fallback (WaveSpeed - for China/GFW users):**
 ```bash
-cd skills/wavespeed-image-generation/scripts
-python heartbeat_batch_generate_dns_patch.py \
-    --prompts "prompts.json" \
-    --output-dir "./research/images/project"
+python scripts/wavespeed_batch_generate.py --prompts "prompts.json" --output-dir "./research/images/project"
 ```
 
 **Prompt format:**
 ```json
-[
-  {
-    "prompt": "Educational diagram showing...",
-    "output_name": "diagram.png"
-  }
-]
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    { "name": "diagram-1", "prompt": "Educational flowchart showing..." }
+  ]
+}
 ```
 
-## Step 2: Compress Images
+## Step 2: Compress Images (MANDATORY)
 
 **After generation, ALWAYS compress to under 100KB:**
 
-```python
-from PIL import Image
-import os
-
-folder = "research/images/project"
-for f in os.listdir(folder):
-    if f.endswith(('.png', '.jpg', '.jpeg'):
-        img = Image.open(os.path.join(folder, f))
-        img.thumbnail((800, 600))
-        if img.mode == 'RGBA':
-            img = img.convert('RGB')
-        img.save(f.replace('.png', '.jpg'), "JPEG", quality=75, optimize=True)
-        os.remove(os.path.join(folder, f.replace('.png', '.png'))  # Remove old PNG if converted
+```bash
+python scripts/compress.py --dir "./research/images/project"
 ```
 
-**Or use the compression script:**
+**Options:**
+- `--max-size 100` — Target max file size in KB (default: 100)
+- `--max-width 800` — Max image width in pixels (default: 800)
+- `--delete-originals` — Remove original PNG files after compression
+
+**Example:**
 ```bash
-python skills/ai-image-generation/scripts/compress.py
+python scripts/compress.py --dir "./research/images/project" --max-size 100 --delete-originals
 ```
 
 ## Step 3: Insert into HTML
@@ -67,16 +65,18 @@ python skills/ai-image-generation/scripts/compress.py
 ```html
 <img src="images/project/diagram.jpg" alt="Description">
 ```
+
 ---
 
 # Replicate Image Generation
 
 > **Hard rules:**
-> - Always use the scripts in `skills/replicate-image-generation/scripts/` — never write ad-hoc Python for image generation
-> - **MAX 10 images per batch** — hard cap enforced by `batch_generate.py`
-> - **10-minute total time cap** per batch — enforced by `batch_generate.py`
+> - All scripts are in `/scripts/` folder — canonical location
+> - **MAX 10 images per batch** — hard cap enforced by `replicate_batch.py`
+> - **10-minute total time cap** per batch — enforced by `replicate_batch.py`
 > - Always use `--dry-run` first to preview before generating
 > - Nano Banana Pro first, Recraft v4.1 as fallback for garbled text
+> - **ALWAYS compress images after generation** — use `scripts/compress.py`
 
 ## Model Strategy
 
@@ -89,12 +89,14 @@ Always attempt Nano Banana Pro first. If text is garbled, switch to Recraft v4.1
 
 ## Scripts Location
 
-**Canonical location:** `skills/replicate-image-generation/scripts/`
+**Canonical location:** `/scripts/`
 
 | Script | Purpose | When to Use |
 |--------|---------|-------------|
-| `generate_image.py` | Single image | One-off image, quick test |
-| `batch_generate.py` | Batch images | Multiple images from JSON prompts file |
+| `replicate_generate.py` | Single image | One-off image, quick test |
+| `replicate_batch.py` | Batch images | Multiple images from JSON prompts file |
+| `compress.py` | Compress images | **ALWAYS after generation** |
+| `translate.py` | Chunked translation | Chinese to English with resume |
 
 ## Setup
 
@@ -109,16 +111,13 @@ No additional installation needed — uses `requests` library (built into Python
 
 ```bash
 # Preview first (dry run)
-python skills/replicate-image-generation/scripts/generate_image.py \
-    --dry-run \
-    --prompt "Educational flowchart showing..." \
-    --output-dir "./research/images/my-project"
+python scripts/replicate_generate.py --dry-run --prompt "Educational flowchart showing..." --output-dir "./research/images/my-project"
 
 # Generate for real
-python skills/replicate-image-generation/scripts/generate_image.py \
-    --prompt "Educational flowchart showing..." \
-    --output-dir "./research/images/my-project" \
-    --filename "my-diagram.png"
+python scripts/replicate_generate.py --prompt "Educational flowchart showing..." --output-dir "./research/images/my-project" --filename "my-diagram.png"
+
+# Compress after generation
+python scripts/compress.py --dir "./research/images/my-project"
 ```
 
 ## Batch Images
@@ -141,18 +140,19 @@ python skills/replicate-image-generation/scripts/generate_image.py \
 **2. Preview first:**
 
 ```bash
-python skills/replicate-image-generation/scripts/batch_generate.py \
-    --prompts "prompts.json" \
-    --output-dir "./research/images/my-project" \
-    --dry-run
+python scripts/replicate_batch.py --prompts "prompts.json" --output-dir "./research/images/my-project" --dry-run
 ```
 
 **3. Generate for real:**
 
 ```bash
-python skills/replicate-image-generation/scripts/batch_generate.py \
-    --prompts "prompts.json" \
-    --output-dir "./research/images/my-project"
+python scripts/replicate_batch.py --prompts "prompts.json" --output-dir "./research/images/my-project"
+```
+
+**4. Compress after generation (MANDATORY):**
+
+```bash
+python scripts/compress.py --dir "./research/images/my-project"
 ```
 
 ## Safety Guards
@@ -203,6 +203,7 @@ Professional infographic style.
 | `Failed to create prediction` | Invalid model ID | Check model name exactly |
 | No output URL | Prediction still processing | Poll again |
 | Text garbled | Nano Banana Pro rendering issue | Switch to Recraft v4.1 |
+| Image too large | Not compressed | Run `scripts/compress.py` |
 
 ## When NOT to Use This Skill
 

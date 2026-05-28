@@ -37,6 +37,24 @@ If you need a library not in `/libs`, download it and add it there before using 
 
 ---
 
+## Scripts — Canonical Location `/scripts/`
+
+**All utility scripts are in `/scripts/` folder.** Do not create scripts in root folder or skill subfolders.
+
+| Script | Purpose | Usage |
+|--------|---------|-------|
+| `compress.py` | Compress images to <100KB | `python scripts/compress.py --dir "./images"` |
+| `replicate_generate.py` | Single image via Replicate | `python scripts/replicate_generate.py --prompt "..." --output-dir "./images"` |
+| `replicate_batch.py` | Batch images via Replicate | `python scripts/replicate_batch.py --prompts prompts.json --output-dir "./images"` |
+| `translate.py` | Chunked translation with resume | `python scripts/translate.py --input input.md --output output.md` |
+
+**Hard rules:**
+- All scripts must be in `/scripts/` — no scripts in root folder
+- Skills reference `/scripts/` for their tools
+- Image generation workflow: Generate → Compress (<100KB) → Insert into HTML
+
+---
+
 ## Skills — Available in `/skills/`
 
 Single canonical skills directory. Invoke the relevant skill before specialized work.
@@ -47,7 +65,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **ai-video-generator** — Generate video content
 - **code-to-video** — Convert code into animated video explanations
 - **wavespeed-image-generation** — AI image generation via WaveSpeed API (GFW-compatible)
-- **replicate-image-generation** — AI images via Replicate API. Primary: Nano Banana Pro. Fallback: Recraft v4.1. Max 10 images/batch. Scripts in `skills/replicate-image-generation/scripts/`.
+- **replicate-image-generation** — AI images via Replicate API. Primary: Nano Banana Pro. Fallback: Recraft v4.1. Max 10 images/batch. Scripts in `/scripts/`.
 - **manim-video-creator** — Math animation videos (Manim)
 - **manim-chemistry** — Chemistry animations (Manim)
 - **manim-label-placement** — Prevent overlapping labels in Manim
@@ -150,6 +168,8 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Image generation workflow**: Generate → Compress (<100KB) → Insert into HTML — never skip compression step
 - **Stats chips must be human-readable** — no cryptic abbreviations like "90% different individuals" without context
 - **Practical implications FIRST** in research pages for parents — put actionable advice right after executive summary
+- **Chinese research pages must use Kaiti font** — load `simkai.ttf` from `/fonts/` folder via @font-face, not system fonts
+- **All scripts must be in `/scripts/`** — no scripts in root folder or skill subfolders. Canonical location only.
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent
@@ -214,6 +234,7 @@ research/          → Long-form research documents with sources
   index.html       → Research library index
 posts/             → Short-form blog posts / articles
 skills/            → All agent skills (canonical directory)
+scripts/           → All utility scripts (compress, generate, translate)
 memories/          → Persistent session logs (created after each MVP push)
 libs/              → Local JS/CSS dependencies (NOT CDNs)
 plans/             → Project plans and outlines
