@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Batch translate markdown from Chinese to English using DeepSeek API.
-Processes in chunks to handle large documents.
+Batch translate markdown from Chinese to English using Silicon Flow API.
+Saves progress after each chunk - can resume if interrupted.
 """
 import os
 import re
@@ -13,18 +13,20 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent.parent
 
+PROGRESS_FILE = SCRIPT_DIR / "translation_progress.json"
+
 def load_api_key():
     env_path = PROJECT_ROOT / ".env"
     if env_path.exists():
         for line in env_path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
-            if line.startswith("DEEPSEEK_API_KEY="):
+            if line.startswith("SILICON_FLOW_API_KEY="):
                 return line.split("=", 1)[1].strip()
     return None
 
 def translate_text(text, api_key, max_retries=3):
-    """Translate Chinese text to English using DeepSeek API."""
-    url = "https://api.deepseek.com/v1/chat/completions"
+    """Translate Chinese text to English using Silicon Flow API (DeepSeek-V3)."""
+    url = "https://api.siliconflow.cn/v1/chat/completions"
     
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -32,7 +34,7 @@ def translate_text(text, api_key, max_retries=3):
     }
     
     payload = {
-        "model": "deepseek-chat",
+        "model": "deepseek-ai/DeepSeek-V3",
         "messages": [
             {
                 "role": "system",
@@ -48,7 +50,7 @@ def translate_text(text, api_key, max_retries=3):
     
     for attempt in range(max_retries):
         try:
-            response = requests.post(url, headers=headers, json=payload, timeout=120)
+            response = requests.post(url, headers=headers, json=payload, timeout=180)
             if response.status_code == 200:
                 result = response.json()
                 return result["choices"][0]["message"]["content"]
@@ -86,49 +88,77 @@ def split_into_chunks(content, max_chars=2000):
     
     return chunks
 
+def load_progress():
+    """Load saved progress."""
+    if PROGRESS_FILE.exists():
+        with open(PROGRESS_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    return {"completed": [], "chunks": []}
+
+def save_progress(completed, chunks):
+    """Save progress after each chunk."""
+    with open(PROGRESS_FILE, 'w', encoding='utf-8') as f:
+        json.dump({"completed": completed, "chunks": chunks}, f, ensure_ascii=False, indent=2)
+
 def translate_markdown(input_path, output_path, api_key):
-    """Translate entire markdown file."""
+    """Translate entire markdown file with progress saving."""
     print(f"Reading: {input_path}")
     content = Path(input_path).read_text(encoding="utf-8")
     
-    # Split into chunks
     chunks = split_into_chunks(content, max_chars=1500)
     print(f"Total chunks to translate: {len(chunks)}")
     
-    translated_chunks = []
-    for i, chunk in enumerate(chunks, 1):
-        # Skip if mostly English
+    progress = load_progress()
+    completed = progress.get("completed", [])
+    
+    # Resume from where we left off
+    start_idx = len(completed)
+    if start_idx > 0:
+        print(f"Resuming from chunk {start_idx + 1}/{len(chunks)}")
+    
+    for i, chunk in enumerate(chunks[start_idx:], start_idx + 1):
         chinese_chars = len(re.findall(r'[\u4e00-\u9fff]', chunk))
-        if chinese_chars < 50:  # Less than 50 Chinese characters, likely mostly English
+        if chinese_chars < 50:
             print(f"  [{i}/{len(chunks)}] Skipping (mostly English)")
-            translated_chunks.append(chunk)
-            continue
-            
-        print(f"  [{i}/{len(chunks)}] Translating {len(chunk)} chars ({chinese_chars} Chinese)...")
-        translated = translate_text(chunk, api_key)
-        
-        if translated:
-            translated_chunks.append(translated)
+            completed.append(chunk)
         else:
-            print(f"  WARNING: Translation failed, keeping original")
-            translated_chunks.append(chunk)
+            print(f"  [{i}/{len(chunks)}] Translating {len(chunk)} chars ({chinese_chars} Chinese)...")
+            translated = translate_text(chunk, api_key)
+            
+            if translated:
+                completed.append(translated)
+            else:
+                print(f"  WARNING: Translation failed, keeping original")
+                completed.append(chunk)
         
-        # Rate limiting
+        # Save progress after each chunk
+        save_progress(completed, chunks)
+        
         time.sleep(1)
     
-    # Combine and save
-    final_content = '\n'.join(translated_chunks)
+    # Combine and save final
+    final_content = '\n'.join(completed)
     Path(output_path).write_text(final_content, encoding="utf-8")
     print(f"\nSaved: {output_path}")
+    
+    # Clean up progress file
+    if PROGRESS_FILE.exists():
+        PROGRESS_FILE.unlink()
+        print("Progress file cleaned up")
 
 if __name__ == "__main__":
     api_key = load_api_key()
     if not api_key:
-        print("ERROR: DEEPSEEK_API_KEY not found in .env")
+        print("ERROR: SILICON_FLOW_API_KEY not found in .env")
         exit(1)
     
     input_file = SCRIPT_DIR / "IPO-Prospectus.md"
     output_file = SCRIPT_DIR / "IPO-Prospectus-English.md"
+    
+    print(f"Output will be saved to: {output_file}")
+    print(f"Progress will be saved to: {PROGRESS_FILE}")
+    print("Can interrupt anytime - progress is saved after each chunk")
+    print()
     
     translate_markdown(input_file, output_file, api_key)
     print("\nDone!")
