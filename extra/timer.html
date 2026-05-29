@@ -898,16 +898,25 @@
       z-index: 150;
     }
 
-    .tap-overlay.active {
-      opacity: 1;
+    .tap-overlay.armed {
       pointer-events: auto;
       cursor: pointer;
+    }
+
+    .tap-overlay.active {
+      opacity: 1;
     }
 
     .tap-text {
       font-size: 1.5rem;
       color: #fff;
       text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tap-overlay.show-text .tap-text {
+      opacity: 1;
       animation: pulse 1s ease-in-out infinite;
     }
 
@@ -1695,8 +1704,10 @@
         startBellNTimes(3);
       }
 
+      tapOverlay.classList.add('armed');
       setTimeout(() => {
         tapOverlay.classList.add('active');
+        tapOverlay.classList.add('show-text');
       }, 2000);
     }
 
@@ -1715,7 +1726,7 @@
       inputDigits = '';
       
       document.body.classList.remove('shake', 'shake-intense', 'vibrate');
-      tapOverlay.classList.remove('active');
+      tapOverlay.classList.remove('armed', 'active', 'show-text');
       bombScene.classList.remove('active');
       document.documentElement.classList.remove('bomb-mode');
       document.body.classList.remove('bomb-mode');
