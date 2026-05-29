@@ -171,6 +171,33 @@
       transform: scale(0.92);
     }
 
+    .start-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .time-adjust {
+      width: 92px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: #f85149;
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+
+    .time-adjust:active {
+      transform: scale(0.9);
+    }
+
     .bomb-scene {
       position: fixed;
       top: 0;
@@ -1019,7 +1046,11 @@
         <button class="num-btn" data-num="0">0</button>
         <button class="num-btn" data-action="backspace">⌫</button>
       </div>
-      <button class="ctrl-circle start" id="startBtn">Start</button>
+      <div class="start-stack">
+        <button class="time-adjust" id="timeUp" aria-label="Increase time by 1 second">▲</button>
+        <button class="ctrl-circle start" id="startBtn">Start</button>
+        <button class="time-adjust" id="timeDown" aria-label="Decrease time by 1 second">▼</button>
+      </div>
       <div></div>
       <div class="presets">
         <button class="preset-btn" data-preset="3">3m</button>
@@ -1792,6 +1823,13 @@
       display.textContent = formatTime(totalSeconds);
     }
 
+    function adjustTimeBy(deltaSeconds) {
+      if (state !== 'input') return;
+      inputDigits = '';
+      totalSeconds = Math.max(0, totalSeconds + deltaSeconds);
+      display.textContent = formatTime(totalSeconds);
+    }
+
     document.querySelectorAll('.num-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         initAudio();
@@ -1806,6 +1844,8 @@
     });
 
     document.getElementById('startBtn').addEventListener('click', startBomb);
+    document.getElementById('timeUp').addEventListener('click', () => adjustTimeBy(1));
+    document.getElementById('timeDown').addEventListener('click', () => adjustTimeBy(-1));
     document.querySelectorAll('.preset-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         handlePreset(parseInt(btn.dataset.preset));
