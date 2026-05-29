@@ -36,6 +36,24 @@
       overflow: hidden;
     }
 
+    .app-title {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      left: calc(env(safe-area-inset-left, 0px) + 14px);
+      color: #e6edf3;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      opacity: 0.95;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    html.bomb-mode .app-title,
+    body.bomb-mode .app-title {
+      display: none;
+    }
+
     .container {
       display: flex;
       flex-direction: column;
@@ -972,6 +990,7 @@
   </style>
 </head>
 <body>
+  <div class="app-title">QQ's Timer</div>
   <div class="container" id="inputPhase">
     <div class="display" id="display">00:00</div>
 
