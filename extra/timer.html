@@ -1229,13 +1229,6 @@
       audioPrimed = true;
       audioPrompt.classList.add('hidden');
       initAudio();
-      bombSound.volume = 0;
-      bombSound.play().catch(() => {});
-      setTimeout(() => {
-        bombSound.pause();
-        bombSound.currentTime = 0;
-        bombSound.volume = 1.0;
-      }, 500);
     }
 
     audioPrompt.addEventListener('click', primeAudio);
@@ -1824,6 +1817,8 @@
     }
 
     function reset() {
+      audioPrimed = false;
+      audioPrompt.classList.remove('hidden');
       stopBell();
       stopBombSound();
       stopExplosionLoop();
