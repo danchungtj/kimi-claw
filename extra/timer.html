@@ -1172,6 +1172,7 @@
     let explosionInterval = null;
     let elecSparkInterval = null;
     let dynamiteSparkInterval = null;
+    let tapOverlayTextTimeout = null;
     const bombSound = new Audio('bomb-sound.mp3');
     let bombSoundReady = false;
     bombSound.addEventListener('canplaythrough', () => { bombSoundReady = true; });
@@ -1736,7 +1737,12 @@
       }
 
       tapOverlay.classList.add('armed');
-      setTimeout(() => {
+      if (tapOverlayTextTimeout) {
+        clearTimeout(tapOverlayTextTimeout);
+        tapOverlayTextTimeout = null;
+      }
+      tapOverlayTextTimeout = setTimeout(() => {
+        if (state !== 'exploding' || !tapOverlay.classList.contains('armed')) return;
         tapOverlay.classList.add('active');
         tapOverlay.classList.add('show-text');
       }, 2000);
@@ -1751,6 +1757,10 @@
       stopLedBlinking();
       stopRocks();
       clearInterval(timerInterval);
+      if (tapOverlayTextTimeout) {
+        clearTimeout(tapOverlayTextTimeout);
+        tapOverlayTextTimeout = null;
+      }
       shownMilestones.clear();
       milestoneToast.classList.remove('show');
       state = 'input';
