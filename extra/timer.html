@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Study Timer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .input-display {
+      font-size: 1.2rem;
+      color: #8b949e;
+      height: 1.5rem;
+      text-align: center;
+    }
+
+    .display {
+      font-size: clamp(4rem, 18vw, 7rem);
+      font-weight: 800;
+      font-family: 'SF Mono', Monaco, 'Consolas', monospace;
+      color: #00d4aa;
+      background: transparent;
+      text-align: center;
+      letter-spacing: 0.1em;
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      max-width: 360px;
+      width: 100%;
+      transition: opacity 0.3s ease;
+    }
+
+    .num-btn {
+      background: #21262d;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      color: #e6edf3;
+      font-size: 2rem;
+      font-weight: 600;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .num-btn:active {
+      background: #30363d;
+      transform: scale(0.95);
+    }
+
+    .ctrl-row {
+      display: flex;
+      gap: 1rem;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      min-width: 90px;
+      background: #21262d;
+      border: 2px solid #30363d;
+      border-radius: 12px;
+      color: #e6edf3;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .ctrl-btn.start {
+      background: rgba(0, 212, 170, 0.15);
+      border-color: #00d4aa;
+      color: #00d4aa;
+    }
+
+    .ctrl-btn.reset {
+      background: rgba(248, 81, 73, 0.15);
+      border-color: #f85149;
+      color: #f85149;
+    }
+
+    .bomb-scene {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 100;
+    }
+
+    .bomb-scene.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bomb-container {
+      position: relative;
+      width: 500px;
+      height: 500px;
+    }
+
+    .fuse-svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 520px;
+      height: 520px;
+      z-index: 5;
+    }
+
+    .fuse-path {
+      fill: none;
+      stroke: #d35400;
+      stroke-width: 8;
+      stroke-linecap: round;
+    }
+
+    .fuse-glow {
+      fill: none;
+      stroke: #ff6b35;
+      stroke-width: 6;
+      stroke-linecap: round;
+      filter: blur(4px);
+    }
+
+    .dynamite-container {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 5px;
+      z-index: 10;
+    }
+
+    .dynamite-stick {
+      width: 70px;
+      height: 160px;
+      background: linear-gradient(90deg, #8b0000 0%, #c41e3a 30%, #c41e3a 70%, #8b0000 100%);
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 2px 4px 8px rgba(0,0,0,0.4);
+    }
+
+    .dynamite-stick::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 5px;
+      right: 5px;
+      height: 12px;
+      background: #5c0011;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .dynamite-stick::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 5px;
+      right: 5px;
+      height: 12px;
+      background: #5c0011;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .stick-highlight {
+      position: absolute;
+      top: 18px;
+      left: 8px;
+      width: 10px;
+      height: 120px;
+      background: linear-gradient(180deg, rgba(255,107,107,0.4) 0%, rgba(255,107,107,0.1) 100%);
+      border-radius: 5px;
+    }
+
+    .stick-warning {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 22px;
+      background: #fbbf24;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .electronics-stick {
+      position: relative;
+    }
+
+    .electronics-box {
+      position: absolute;
+      bottom: 155px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 35px;
+      background: #2d2d2d;
+      border-radius: 5px;
+      border: 2px solid #1a1a1a;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .led-green {
+      background: #00ff00;
+      box-shadow: 0 0 8px #00ff00;
+    }
+
+    .led-red {
+      background: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+
+    .led-red.blinking {
+      animation: ledBlink 0.3s ease-in-out infinite;
+    }
+
+    .led.blinking-occasional {
+      animation: ledBlinkOccasional var(--blink-duration, 2s) ease-in-out var(--blink-delay, 0s) infinite;
+    }
+
+    .led-yellow {
+      background: #ffff00;
+      box-shadow: 0 0 8px #ffff00;
+    }
+
+    .led-cyan {
+      background: #00ffff;
+      box-shadow: 0 0 8px #00ffff;
+    }
+
+    @keyframes ledBlink {
+      0%, 100% { opacity: 1; box-shadow: 0 0 15px #ff0000; }
+      50% { opacity: 0.3; box-shadow: 0 0 5px #ff0000; }
+    }
+
+    @keyframes ledBlinkOccasional {
+      0%, 40%, 100% { opacity: 1; }
+      20% { opacity: 0.2; }
+    }
+
+    .chip {
+      width: 20px;
+      height: 15px;
+      background: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 2px;
+    }
+
+    .wires-container {
+      position: absolute;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 24;
+    }
+
+    .wire {
+      width: 5px;
+      height: 35px;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .wire::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .wire-red { background: #ff4444; }
+    .wire-red::after { background: #ff4444; }
+
+    .wire-green { background: #44ff44; }
+    .wire-green::after { background: #44ff44; }
+
+    .wire-blue { background: #4444ff; }
+    .wire-blue::after { background: #4444ff; }
+
+    .wire-yellow { background: #ffff44; }
+    .wire-yellow::after { background: #ffff44; }
+
+    .digital-display {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 55px;
+      background: #0a0a0a;
+      border: 3px solid #1a1a1a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .timer-text {
+      font-size: 2.8rem;
+      font-weight: 800;
+      font-family: 'Courier New', monospace;
+      color: #00ff00;
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00, 0 0 30px #008800;
+      letter-spacing: 0.05em;
+      z-index: 31;
+      pointer-events: none;
+    }
+
+    .timer-text.warning {
+      color: #ffff00;
+      text-shadow: 0 0 10px #ffff00, 0 0 20px #ff8800, 0 0 30px #884400;
+    }
+
+    .timer-text.critical {
+      color: #ff0000;
+      text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #880000;
+      animation: textFlash 0.3s ease-in-out infinite;
+    }
+
+    @keyframes textFlash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .flame-container {
+      position: absolute;
+      width: 60px;
+      height: 100px;
+      z-index: 30;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .flame-container.lit {
+      opacity: 1;
+    }
+
+    .flame-glow {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 60px;
+      border-radius: 50%;
+      filter: blur(15px);
+      opacity: 0.6;
+    }
+
+    .flame-main {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 65px;
+      border-radius: 50% 50% 30% 30% / 80% 80% 20% 20%;
+      transform-origin: bottom center;
+    }
+
+    .flame-left {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - 10px);
+      width: 14px;
+      height: 40px;
+      border-radius: 50% 50% 20% 20% / 70% 70% 30% 30%;
+      transform-origin: bottom center;
+    }
+
+    .flame-right {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% + 3px);
+      width: 14px;
+      height: 40px;
+      border-radius: 50% 50% 20% 20% / 70% 70% 30% 30%;
+      transform-origin: bottom center;
+    }
+
+    .flame-tip {
+      position: absolute;
+      bottom: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 45px;
+      border-radius: 50% 50% 10% 10% / 90% 90% 10% 10%;
+      transform-origin: bottom center;
+    }
+
+    .flame-core {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 45px;
+      border-radius: 50% 50% 30% 30% / 70% 70% 30% 30%;
+      transform-origin: bottom center;
+    }
+
+    .flame-white {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 25px;
+      border-radius: 50% 50% 30% 30% / 70% 70% 30% 30%;
+      transform-origin: bottom center;
+    }
+
+    .flame.default .flame-glow {
+      background: radial-gradient(ellipse, rgba(255,100,0,0.8) 0%, transparent 70%);
+    }
+
+    .flame.default .flame-main {
+      background: linear-gradient(to top, #cc2200 0%, #ff4400 30%, #ff6600 60%, #ffcc00 100%);
+      animation: flameMain 0.12s ease-in-out infinite alternate;
+    }
+
+    .flame.default .flame-left {
+      background: linear-gradient(to top, #ff3300 0%, #ff6600 50%, #ffaa00 100%);
+      animation: flameLeft 0.08s ease-in-out infinite alternate;
+    }
+
+    .flame.default .flame-right {
+      background: linear-gradient(to top, #ff3300 0%, #ff6600 50%, #ffaa00 100%);
+      animation: flameRight 0.1s ease-in-out infinite alternate;
+    }
+
+    .flame.default .flame-tip {
+      background: linear-gradient(to top, transparent 0%, #ffcc00 20%, #fff 100%);
+      animation: flameTip 0.06s ease-in-out infinite alternate;
+    }
+
+    .flame.default .flame-core {
+      background: linear-gradient(to top, #ffaa00 0%, #ffcc00 40%, #fff 100%);
+      animation: flameCore 0.05s ease-in-out infinite alternate;
+    }
+
+    .flame.default .flame-white {
+      background: linear-gradient(to top, transparent 0%, #fff 40%, #fff 100%);
+      animation: flameWhite 0.04s ease-in-out infinite alternate;
+    }
+
+    .flame.blue .flame-glow {
+      background: radial-gradient(ellipse, rgba(0,100,255,0.8) 0%, transparent 70%);
+    }
+
+    .flame.blue .flame-main {
+      background: linear-gradient(to top, #003366 0%, #0066ff 30%, #00ccff 60%, #fff 100%);
+      animation: flameMain 0.12s ease-in-out infinite alternate;
+    }
+
+    .flame.blue .flame-left {
+      background: linear-gradient(to top, #0044aa 0%, #0088ff 50%, #00ddff 100%);
+      animation: flameLeft 0.08s ease-in-out infinite alternate;
+    }
+
+    .flame.blue .flame-right {
+      background: linear-gradient(to top, #0044aa 0%, #0088ff 50%, #00ddff 100%);
+      animation: flameRight 0.1s ease-in-out infinite alternate;
+    }
+
+    .flame.blue .flame-tip {
+      background: linear-gradient(to top, transparent 0%, #88ffff 20%, #fff 100%);
+      animation: flameTip 0.06s ease-in-out infinite alternate;
+    }
+
+    .flame.blue .flame-core {
+      background: linear-gradient(to top, #00ccff 0%, #88ffff 40%, #fff 100%);
+      animation: flameCore 0.05s ease-in-out infinite alternate;
+    }
+
+    .flame.blue .flame-white {
+      background: linear-gradient(to top, transparent 0%, #fff 40%, #fff 100%);
+      animation: flameWhite 0.04s ease-in-out infinite alternate;
+    }
+
+    .flame.yellow .flame-glow {
+      background: radial-gradient(ellipse, rgba(255,180,0,0.8) 0%, transparent 70%);
+    }
+
+    .flame.yellow .flame-main {
+      background: linear-gradient(to top, #ff8800 0%, #ffaa00 30%, #ffdd00 60%, #fff 100%);
+      animation: flameMain 0.12s ease-in-out infinite alternate;
+    }
+
+    .flame.yellow .flame-left {
+      background: linear-gradient(to top, #ffaa00 0%, #ffcc00 50%, #ffff00 100%);
+      animation: flameLeft 0.08s ease-in-out infinite alternate;
+    }
+
+    .flame.yellow .flame-right {
+      background: linear-gradient(to top, #ffaa00 0%, #ffcc00 50%, #ffff00 100%);
+      animation: flameRight 0.1s ease-in-out infinite alternate;
+    }
+
+    .flame.yellow .flame-tip {
+      background: linear-gradient(to top, transparent 0%, #ffff88 20%, #fff 100%);
+      animation: flameTip 0.06s ease-in-out infinite alternate;
+    }
+
+    .flame.yellow .flame-core {
+      background: linear-gradient(to top, #ffdd00 0%, #ffff44 40%, #fff 100%);
+      animation: flameCore 0.05s ease-in-out infinite alternate;
+    }
+
+    .flame.yellow .flame-white {
+      background: linear-gradient(to top, transparent 0%, #fff 40%, #fff 100%);
+      animation: flameWhite 0.04s ease-in-out infinite alternate;
+    }
+
+    .flame.red .flame-glow {
+      background: radial-gradient(ellipse, rgba(255,0,0,0.8) 0%, transparent 70%);
+    }
+
+    .flame.red .flame-main {
+      background: linear-gradient(to top, #880000 0%, #ff0000 30%, #ff4400 60%, #ff8800 100%);
+      animation: flameMain 0.12s ease-in-out infinite alternate;
+    }
+
+    .flame.red .flame-left {
+      background: linear-gradient(to top, #aa0000 0%, #ff2200 50%, #ff6600 100%);
+      animation: flameLeft 0.08s ease-in-out infinite alternate;
+    }
+
+    .flame.red .flame-right {
+      background: linear-gradient(to top, #aa0000 0%, #ff2200 50%, #ff6600 100%);
+      animation: flameRight 0.1s ease-in-out infinite alternate;
+    }
+
+    .flame.red .flame-tip {
+      background: linear-gradient(to top, transparent 0%, #ff4444 20%, #fff 100%);
+      animation: flameTip 0.06s ease-in-out infinite alternate;
+    }
+
+    .flame.red .flame-core {
+      background: linear-gradient(to top, #ff4400 0%, #ff8800 40%, #fff 100%);
+      animation: flameCore 0.05s ease-in-out infinite alternate;
+    }
+
+    .flame.red .flame-white {
+      background: linear-gradient(to top, transparent 0%, #fff 40%, #fff 100%);
+      animation: flameWhite 0.04s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameMain {
+      0% { transform: translateX(-50%) scaleX(1) scaleY(1) translateX(-3px); }
+      100% { transform: translateX(-50%) scaleX(0.9) scaleY(1.1) translateX(3px); }
+    }
+
+    @keyframes flameLeft {
+      0% { transform: scaleX(1) scaleY(1) rotate(-8deg); }
+      100% { transform: scaleX(1.1) scaleY(0.9) rotate(5deg); }
+    }
+
+    @keyframes flameRight {
+      0% { transform: scaleX(1) scaleY(1) rotate(8deg); }
+      100% { transform: scaleX(0.9) scaleY(1.1) rotate(-5deg); }
+    }
+
+    @keyframes flameTip {
+      0% { transform: translateX(-50%) translateX(-4px) scaleY(1); }
+      100% { transform: translateX(-50%) translateX(4px) scaleY(1.2); }
+    }
+
+    @keyframes flameCore {
+      0% { transform: translateX(-50%) translateX(-2px) scaleY(1); opacity: 0.9; }
+      100% { transform: translateX(-50%) translateX(2px) scaleY(1.15); opacity: 1; }
+    }
+
+    @keyframes flameWhite {
+      0% { transform: translateX(-50%) translateX(-1px) scaleY(1); }
+      100% { transform: translateX(-50%) translateX(1px) scaleY(1.2); }
+    }
+
+    .spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: #ffaa00;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkle 0.6s ease-out forwards;
+      z-index: 35;
+      box-shadow: 0 0 6px #ffaa00, 0 0 12px #ff8800;
+    }
+
+    @keyframes sparkle {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    .elec-spark {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, #fff 0%, #00ffff 100%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: elecSparkle 0.4s ease-out forwards;
+      z-index: 40;
+      box-shadow: 0 0 10px #00ffff, 0 0 20px #00ccff;
+    }
+
+    @keyframes elecSparkle {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    .dynamite-spark {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle, #fff 0%, #ffff00 30%, #ff8800 100%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: dynamiteSparkle 0.8s ease-out forwards;
+      z-index: 35;
+      box-shadow: 0 0 8px #ffff00, 0 0 16px #ff8800;
+    }
+
+    @keyframes dynamiteSparkle {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    .explosion {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, #ffcc00 20%, #ff6600 40%, #ff0000 60%, transparent 80%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .explosion.active {
+      animation: explodeLoop 0.4s ease-out infinite;
+    }
+
+    @keyframes explodeLoop {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(5); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(6); opacity: 0; }
+    }
+
+    .vibrate {
+      animation: vibrate 0.05s ease-in-out infinite;
+    }
+
+    .shake {
+      animation: shake 0.1s ease-in-out infinite;
+    }
+
+    .shake-intense {
+      animation: shakeIntense 0.05s ease-in-out infinite;
+    }
+
+    @keyframes vibrate {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1px, 1px); }
+      75% { transform: translate(1px, -1px); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-3px, 2px); }
+      75% { transform: translate(3px, -2px); }
+    }
+
+    @keyframes shakeIntense {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-8px, 5px) rotate(-2deg); }
+      75% { transform: translate(8px, -5px) rotate(2deg); }
+    }
+
+    .smoke {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(60,60,60,0.9) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: rise 2s ease-out forwards;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    @keyframes rise {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.8; }
+      100% { transform: translate(var(--tx), -200px) scale(2.5); opacity: 0; }
+    }
+
+    .debris {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #c41e3a;
+      border-radius: 4px;
+      animation: fly 0.8s ease-out forwards;
+      pointer-events: none;
+      z-index: 150;
+    }
+
+    @keyframes fly {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(720deg); opacity: 0; }
+    }
+
+    .rock {
+      position: fixed;
+      top: -60px;
+      pointer-events: none;
+      z-index: 140;
+      animation: rockFall var(--fall-duration, 1.5s) linear forwards;
+    }
+
+    .rock.jagged {
+      clip-path: polygon(
+        30% 0%, 70% 5%, 100% 30%, 95% 70%,
+        80% 100%, 40% 95%, 10% 80%, 0% 40%, 15% 15%
+      );
+    }
+
+    .rock.round {
+      border-radius: 45% 55% 40% 60% / 55% 45% 55% 45%;
+    }
+
+    @keyframes rockFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(calc(100vh + 80px)) rotate(var(--rot, 360deg)); opacity: 0.3; }
+    }
+
+    .dust {
+      position: fixed;
+      top: -20px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 139;
+      animation: dustFall var(--dust-duration, 2s) linear forwards;
+      filter: blur(2px);
+    }
+
+    @keyframes dustFall {
+      0% { transform: translateY(0) translateX(0); opacity: 0.7; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(calc(100vh + 40px)) translateX(var(--dust-drift, 30px)); opacity: 0; }
+    }
+
+    .tap-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0,0,0,0.7);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 150;
+    }
+
+    .tap-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .tap-text {
+      font-size: 1.5rem;
+      color: #fff;
+      text-align: center;
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.7; transform: scale(1.05); }
+    }
+
+    .milestone-toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 160;
+      pointer-events: none;
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      font-weight: 900;
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(255,255,255,0.5), 0 4px 30px rgba(0,0,0,0.8);
+      letter-spacing: 0.05em;
+      padding: 0 2rem;
+      opacity: 0;
+      white-space: nowrap;
+    }
+
+    .milestone-toast.show {
+      animation: milestoneInOut 1.5s ease-out forwards;
+    }
+
+    @keyframes milestoneInOut {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      20% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+      40% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      70% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
+    }
+
+    .bomb-controls {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1rem;
+      z-index: 25;
+    }
+
+    .bomb-btn {
+      width: 85px;
+      height: 48px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bomb-btn.pause {
+      background: linear-gradient(135deg, #d29a22 0%, #b8860b 100%);
+      color: #fff;
+    }
+
+    .bomb-btn.pause.resume {
+      background: linear-gradient(135deg, #22d34a 0%, #0a8f2a 100%);
+      color: #fff;
+    }
+
+    .bomb-btn.reset {
+      background: linear-gradient(135deg, #f85149 0%, #d63939 100%);
+      color: #fff;
+    }
+
+    .bomb-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="inputPhase">
+    <div class="input-display" id="inputDisplay">Enter time as M:SS</div>
+    <div class="display" id="display">00:00</div>
+
+    <div class="numpad" id="numpad">
+      <button class="num-btn" data-num="1">1</button>
+      <button class="num-btn" data-num="2">2</button>
+      <button class="num-btn" data-num="3">3</button>
+      <button class="num-btn" data-num="4">4</button>
+      <button class="num-btn" data-num="5">5</button>
+      <button class="num-btn" data-num="6">6</button>
+      <button class="num-btn" data-num="7">7</button>
+      <button class="num-btn" data-num="8">8</button>
+      <button class="num-btn" data-num="9">9</button>
+      <button class="num-btn" data-action="clear">C</button>
+      <button class="num-btn" data-num="0">0</button>
+      <button class="num-btn" data-action="backspace">⌫</button>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="ctrl-btn reset" id="resetBtn">Reset</button>
+      <button class="ctrl-btn start" id="startBtn">Start</button>
+    </div>
+  </div>
+
+  <div class="bomb-scene" id="bombScene">
+    <div class="bomb-container" id="bombContainer">
+      <svg class="fuse-svg" viewBox="0 0 520 520" id="fuseSvg">
+        <path id="fusePath" class="fuse-path" d=""/>
+        <path id="fuseGlow" class="fuse-glow" d="" style="opacity: 0;"/>
+      </svg>
+
+      <div class="dynamite-container" id="dynamiteContainer">
+        <div class="dynamite-stick">
+          <div class="stick-highlight"></div>
+          <div class="stick-warning">DANGER</div>
+        </div>
+        <div class="dynamite-stick">
+          <div class="stick-highlight"></div>
+          <div class="stick-warning">DANGER</div>
+        </div>
+        <div class="dynamite-stick electronics-stick" id="elecStick">
+          <div class="electronics-box">
+            <div class="led led-green" id="greenLed"></div>
+            <div class="led led-red" id="redLed"></div>
+            <div class="chip"></div>
+            <div class="led led-yellow" id="yellowLed"></div>
+            <div class="led led-cyan" id="cyanLed"></div>
+          </div>
+          <div class="wires-container">
+            <div class="wire wire-red"></div>
+            <div class="wire wire-green"></div>
+            <div class="wire wire-blue"></div>
+            <div class="wire wire-yellow"></div>
+          </div>
+          <div class="stick-highlight"></div>
+          <div class="stick-warning">DANGER</div>
+        </div>
+        <div class="dynamite-stick">
+          <div class="stick-highlight"></div>
+          <div class="stick-warning">DANGER</div>
+        </div>
+        <div class="dynamite-stick">
+          <div class="stick-highlight"></div>
+          <div class="stick-warning">DANGER</div>
+        </div>
+      </div>
+
+      <div class="digital-display">
+        <div class="timer-text" id="timerText">00:00</div>
+      </div>
+
+      <div class="flame-container" id="flame">
+        <div class="flame default" id="flameElement">
+          <div class="flame-glow"></div>
+          <div class="flame-left"></div>
+          <div class="flame-right"></div>
+          <div class="flame-main"></div>
+          <div class="flame-core"></div>
+          <div class="flame-tip"></div>
+          <div class="flame-white"></div>
+        </div>
+      </div>
+
+      <div class="bomb-controls">
+        <button class="bomb-btn pause" id="pauseBtn">Pause</button>
+        <button class="bomb-btn reset" id="resetBtn2">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="explosion" id="explosion"></div>
+
+  <div class="tap-overlay" id="tapOverlay">
+    <div class="tap-text">Tap anywhere to reset</div>
+  </div>
+
+  <div class="milestone-toast" id="milestoneToast"></div>
+
+  <script>
+    const display = document.getElementById('display');
+    const inputDisplay = document.getElementById('inputDisplay');
+    const inputPhase = document.getElementById('inputPhase');
+    const bombScene = document.getElementById('bombScene');
+    const timerText = document.getElementById('timerText');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resetBtn2 = document.getElementById('resetBtn2');
+    const explosion = document.getElementById('explosion');
+    const tapOverlay = document.getElementById('tapOverlay');
+    const flame = document.getElementById('flame');
+    const flameElement = document.getElementById('flameElement');
+    const fusePath = document.getElementById('fusePath');
+    const fuseGlow = document.getElementById('fuseGlow');
+    const bombContainer = document.getElementById('bombContainer');
+    const dynamiteContainer = document.getElementById('dynamiteContainer');
+    const elecStick = document.getElementById('elecStick');
+    const redLed = document.getElementById('redLed');
+    const greenLed = document.getElementById('greenLed');
+    const yellowLed = document.getElementById('yellowLed');
+    const cyanLed = document.getElementById('cyanLed');
+    const allLeds = [greenLed, redLed, yellowLed, cyanLed];
+    const milestoneToast = document.getElementById('milestoneToast');
+
+    let audioContext = null;
+    let bellInterval = null;
+    let inputDigits = '';
+    let totalSeconds = 0;
+    let remainingSeconds = 0;
+    let state = 'input';
+    let timerInterval = null;
+    let explosionInterval = null;
+    let elecSparkInterval = null;
+    let dynamiteSparkInterval = null;
+    const bombSound = new Audio('bomb-sound.mp3');
+    let bombSoundReady = false;
+    bombSound.addEventListener('canplaythrough', () => { bombSoundReady = true; });
+    bombSound.addEventListener('error', () => { bombSoundReady = false; });
+
+    function initAudio() {
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
+    }
+
+    function playBell() {
+      initAudio();
+      const now = audioContext.currentTime;
+      const frequencies = [523.25, 659.25, 783.99, 1046.5];
+      const volumes = [0.4, 0.25, 0.15, 0.1];
+
+      frequencies.forEach((freq, i) => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(volumes[i], now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      });
+    }
+
+    function startBell() {
+      playBell();
+      bellInterval = setInterval(playBell, 1200);
+    }
+
+    function stopBell() {
+      if (bellInterval) {
+        clearInterval(bellInterval);
+        bellInterval = null;
+      }
+    }
+
+    let ledBlinkInterval = null;
+
+    function randomizeLedBlink() {
+      allLeds.forEach(led => {
+        if (led.classList.contains('blinking')) return;
+        const duration = 1.5 + Math.random() * 3;
+        const delay = Math.random() * 2;
+        led.style.setProperty('--blink-duration', duration + 's');
+        led.style.setProperty('--blink-delay', delay + 's');
+      });
+    }
+
+    function startLedBlinking() {
+      randomizeLedBlink();
+      allLeds.forEach(led => {
+        if (!led.classList.contains('blinking')) {
+          led.classList.add('blinking-occasional');
+        }
+      });
+      ledBlinkInterval = setInterval(randomizeLedBlink, 4000);
+    }
+
+    function stopLedBlinking() {
+      if (ledBlinkInterval) {
+        clearInterval(ledBlinkInterval);
+        ledBlinkInterval = null;
+      }
+      allLeds.forEach(led => {
+        led.classList.remove('blinking-occasional');
+      });
+    }
+
+    const MILESTONES = {
+      300: '5 Minutes Left!!!',
+      180: 'Hurry Up Joe!!!',
+      60: 'OH NOOOO!',
+      0: "We're Dead."
+    };
+    const shownMilestones = new Set();
+
+    function showMilestone(message) {
+      milestoneToast.textContent = message;
+      milestoneToast.classList.remove('show');
+      void milestoneToast.offsetWidth;
+      milestoneToast.classList.add('show');
+      setTimeout(() => {
+        milestoneToast.classList.remove('show');
+      }, 1500);
+    }
+
+    function checkMilestones() {
+      const seconds = remainingSeconds;
+      if (MILESTONES[seconds] && !shownMilestones.has(seconds)) {
+        shownMilestones.add(seconds);
+        showMilestone(MILESTONES[seconds]);
+      }
+      if (seconds === 180) {
+        startRocks(8);
+      }
+      if (seconds === 60) {
+        stopRocks();
+        startRocks(25);
+      }
+      if (seconds === 30) {
+        stopRocks();
+        burstRocks(40);
+        startRocks(60);
+      }
+    }
+
+    let rockInterval = null;
+
+    function spawnDust() {
+      const dust = document.createElement('div');
+      dust.className = 'dust';
+      const size = 3 + Math.random() * 8;
+      const left = Math.random() * 100;
+      const duration = 1.2 + Math.random() * 2;
+      const drift = (Math.random() - 0.5) * 80;
+      const grey = 80 + Math.random() * 60;
+      const color = `rgb(${grey}, ${grey - 10}, ${grey - 20})`;
+
+      dust.style.width = size + 'px';
+      dust.style.height = size + 'px';
+      dust.style.left = left + 'vw';
+      dust.style.background = color;
+      dust.style.setProperty('--dust-duration', duration + 's');
+      dust.style.setProperty('--dust-drift', drift + 'px');
+
+      document.body.appendChild(dust);
+      setTimeout(() => dust.remove(), duration * 1000 + 100);
+    }
+
+    function spawnRock() {
+      const rock = document.createElement('div');
+      const isJagged = Math.random() > 0.4;
+      rock.className = isJagged ? 'rock jagged' : 'rock round';
+      const size = 6 + Math.random() * 32;
+      const left = Math.random() * 100;
+      const isBrown = Math.random() > 0.5;
+      const r = isBrown ? 90 + Math.random() * 70 : 70 + Math.random() * 60;
+      const g = isBrown ? 60 + Math.random() * 50 : 70 + Math.random() * 60;
+      const b = isBrown ? 30 + Math.random() * 40 : 70 + Math.random() * 60;
+      const color = `rgb(${r}, ${g}, ${b})`;
+      const duration = 0.6 + Math.random() * 1.4;
+      const rotation = 180 + Math.random() * 720;
+
+      rock.style.width = size + 'px';
+      rock.style.height = size + 'px';
+      rock.style.left = left + 'vw';
+      rock.style.background = color;
+      rock.style.setProperty('--fall-duration', duration + 's');
+      rock.style.setProperty('--rot', rotation + 'deg');
+
+      document.body.appendChild(rock);
+      setTimeout(() => rock.remove(), duration * 1000 + 100);
+
+      if (Math.random() > 0.3) spawnDust();
+      if (Math.random() > 0.6) spawnDust();
+    }
+
+    function startRocks(ratePerMin) {
+      stopRocks();
+      const intervalMs = 60000 / ratePerMin;
+      rockInterval = setInterval(spawnRock, intervalMs);
+    }
+
+    function stopRocks() {
+      if (rockInterval) {
+        clearInterval(rockInterval);
+        rockInterval = null;
+      }
+    }
+
+    function burstRocks(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          spawnRock();
+          if (i % 2 === 0) spawnDust();
+        }, i * 60 + Math.random() * 120);
+      }
+    }
+
+    function parseInput(digits) {
+      const num = parseInt(digits);
+      if (digits.length <= 2) {
+        return num;
+      } else {
+        const mins = Math.floor(num / 100);
+        const secs = num % 100;
+        return mins * 60 + secs;
+      }
+    }
+
+    function formatTime(totalSecs) {
+      const mins = Math.floor(totalSecs / 60);
+      const secs = totalSecs % 60;
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function generateFusePath(totalSecs) {
+      const centerX = 260;
+      const centerY = 260;
+      const radius = 250;
+      
+      let path = '';
+      const totalSteps = 720;
+      
+      for (let i = 0; i <= totalSteps; i++) {
+        const progress = i / totalSteps;
+        const angle = -progress * Math.PI * 2;
+        const x = centerX + Math.cos(angle) * radius;
+        const y = centerY + Math.sin(angle) * radius;
+        
+        if (i === 0) {
+          path = `M ${x} ${y}`;
+        } else {
+          path += ` L ${x} ${y}`;
+        }
+      }
+      
+      return path;
+    }
+
+    function updateFuse(progress) {
+      const pathLength = fusePath.getTotalLength ? fusePath.getTotalLength() : 3000;
+      
+      const burnedLength = pathLength * progress;
+      const remainingLength = pathLength - burnedLength;
+      
+      fusePath.style.strokeDasharray = pathLength;
+      fusePath.style.strokeDashoffset = burnedLength;
+      fuseGlow.style.strokeDasharray = pathLength;
+      fuseGlow.style.strokeDashoffset = burnedLength;
+      
+      try {
+        const point = fusePath.getPointAtLength(remainingLength);
+        
+        const fuseSvg = document.getElementById('fuseSvg');
+        const svgRect = fuseSvg.getBoundingClientRect();
+        const containerRect = bombContainer.getBoundingClientRect();
+        
+        const svgLeft = svgRect.left - containerRect.left;
+        const svgTop = svgRect.top - containerRect.top;
+        
+        const scaleX = svgRect.width / 520;
+        const scaleY = svgRect.height / 520;
+        
+        const flameX = svgLeft + (point.x * scaleX) - 30;
+        const flameY = svgTop + (point.y * scaleY) - 90;
+        
+        flame.style.left = `${flameX}px`;
+        flame.style.top = `${flameY}px`;
+      } catch (e) {
+        console.log('Flame position error:', e);
+      }
+    }
+
+    function createSparks() {
+      const flameRect = flame.getBoundingClientRect();
+      const containerRect = bombContainer.getBoundingClientRect();
+      
+      const sparkX = flameRect.left - containerRect.left + flameRect.width / 2;
+      const sparkY = flameRect.top - containerRect.top + flameRect.height / 2;
+      
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        spark.style.left = sparkX + 'px';
+        spark.style.top = sparkY + 'px';
+        
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 30 + Math.random() * 60;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 30;
+        
+        spark.style.setProperty('--tx', tx + 'px');
+        spark.style.setProperty('--ty', ty + 'px');
+        bombContainer.appendChild(spark);
+        setTimeout(() => spark.remove(), 600);
+      }
+    }
+
+    function createElecSparks() {
+      const elecRect = elecStick.getBoundingClientRect();
+      const containerRect = bombContainer.getBoundingClientRect();
+      
+      const sparkX = elecRect.left - containerRect.left + elecRect.width / 2;
+      const sparkY = elecRect.top - containerRect.top + 5;
+      
+      for (let i = 0; i < 4; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'elec-spark';
+        spark.style.left = (sparkX + (Math.random() - 0.5) * 70) + 'px';
+        spark.style.top = sparkY + 'px';
+        
+        const tx = (Math.random() - 0.5) * 40;
+        const ty = Math.random() * 30 + 15;
+        
+        spark.style.setProperty('--tx', tx + 'px');
+        spark.style.setProperty('--ty', ty + 'px');
+        bombContainer.appendChild(spark);
+        setTimeout(() => spark.remove(), 400);
+      }
+    }
+
+    function createDynamiteSparks() {
+      const dynRect = dynamiteContainer.getBoundingClientRect();
+      const containerRect = bombContainer.getBoundingClientRect();
+      
+      const sparkX = dynRect.left - containerRect.left + dynRect.width / 2;
+      const sparkY = dynRect.top - containerRect.top + dynRect.height - 20;
+      
+      for (let i = 0; i < 5; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'dynamite-spark';
+        spark.style.left = (sparkX + (Math.random() - 0.5) * 200) + 'px';
+        spark.style.top = sparkY + 'px';
+        
+        const tx = (Math.random() - 0.5) * 80;
+        const ty = -(Math.random() * 100 + 50);
+        
+        spark.style.setProperty('--tx', tx + 'px');
+        spark.style.setProperty('--ty', ty + 'px');
+        bombContainer.appendChild(spark);
+        setTimeout(() => spark.remove(), 800);
+      }
+    }
+
+    function startElecSparks() {
+      createElecSparks();
+      elecSparkInterval = setInterval(createElecSparks, 150);
+    }
+
+    function startDynamiteSparks() {
+      createDynamiteSparks();
+      dynamiteSparkInterval = setInterval(createDynamiteSparks, 200);
+    }
+
+    function stopElecSparks() {
+      if (elecSparkInterval) {
+        clearInterval(elecSparkInterval);
+        elecSparkInterval = null;
+      }
+    }
+
+    function stopDynamiteSparks() {
+      if (dynamiteSparkInterval) {
+        clearInterval(dynamiteSparkInterval);
+        dynamiteSparkInterval = null;
+      }
+    }
+
+    function startExplosionLoop() {
+      explosion.classList.add('active');
+      
+      explosionInterval = setInterval(() => {
+        explosion.style.animation = 'none';
+        explosion.offsetHeight;
+        explosion.style.animation = 'explodeLoop 0.4s ease-out infinite';
+        
+        for (let i = 0; i < 15; i++) {
+          const debris = document.createElement('div');
+          debris.className = 'debris';
+          debris.style.left = '50%';
+          debris.style.top = '50%';
+          debris.style.setProperty('--tx', (Math.random() - 0.5) * 600 + 'px');
+          debris.style.setProperty('--ty', (Math.random() - 0.5) * 600 + 'px');
+          document.body.appendChild(debris);
+          setTimeout(() => debris.remove(), 800);
+        }
+        
+        for (let i = 0; i < 5; i++) {
+          const smoke = document.createElement('div');
+          smoke.className = 'smoke';
+          smoke.style.left = '50%';
+          smoke.style.top = '50%';
+          smoke.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+          document.body.appendChild(smoke);
+          setTimeout(() => smoke.remove(), 2000);
+        }
+      }, 400);
+    }
+
+    function stopExplosionLoop() {
+      if (explosionInterval) {
+        clearInterval(explosionInterval);
+        explosionInterval = null;
+      }
+      explosion.classList.remove('active');
+      explosion.style.animation = 'none';
+    }
+
+    function updateVisualEffects() {
+      if (state !== 'countdown' && state !== 'paused') return;
+      
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const totalSecsLeft = mins * 60 + secs;
+      
+      document.body.classList.remove('vibrate', 'shake', 'shake-intense');
+      timerText.classList.remove('warning', 'critical');
+      flameElement.classList.remove('blue', 'yellow', 'red', 'default');
+      redLed.classList.remove('blinking');
+      stopElecSparks();
+      stopDynamiteSparks();
+      
+      if (totalSecsLeft <= 30) {
+        document.body.classList.add('shake');
+        timerText.classList.add('critical');
+        flameElement.classList.add('red');
+        redLed.classList.add('blinking');
+        startElecSparks();
+        startDynamiteSparks();
+      } else if (totalSecsLeft <= 60) {
+        document.body.classList.add('vibrate');
+        timerText.classList.add('warning');
+        flameElement.classList.add('yellow');
+      } else if (totalSecsLeft <= 120) {
+        flameElement.classList.add('blue');
+      } else {
+        flameElement.classList.add('default');
+      }
+    }
+
+    function startBomb() {
+      if (totalSeconds <= 0) return;
+      
+      state = 'countdown';
+      inputPhase.style.display = 'none';
+      bombScene.classList.add('active');
+      
+      const fuseD = generateFusePath(totalSeconds);
+      fusePath.setAttribute('d', fuseD);
+      fuseGlow.setAttribute('d', fuseD);
+      
+      fusePath.getBoundingClientRect();
+      
+      const pathLength = fusePath.getTotalLength();
+      fusePath.style.strokeDasharray = pathLength;
+      fusePath.style.strokeDashoffset = 0;
+      fuseGlow.style.strokeDasharray = pathLength;
+      fuseGlow.style.strokeDashoffset = 0;
+      
+      updateFuse(0);
+      
+      setTimeout(() => {
+        flame.classList.add('lit');
+        fuseGlow.style.opacity = '1';
+      }, 600);
+      
+      remainingSeconds = totalSeconds;
+      updateDisplay();
+      updateVisualEffects();
+      startLedBlinking();
+      timerInterval = setInterval(tick, 1000);
+    }
+
+    function tick() {
+      remainingSeconds--;
+      updateDisplay();
+      checkMilestones();
+
+      const progress = 1 - (remainingSeconds / totalSeconds);
+      updateFuse(progress);
+
+      updateVisualEffects();
+
+      createSparks();
+
+      if (remainingSeconds <= 0) {
+        clearInterval(timerInterval);
+        explode();
+      }
+    }
+
+    function updateDisplay() {
+      timerText.textContent = formatTime(remainingSeconds);
+    }
+
+    function explode() {
+      state = 'exploding';
+      flame.classList.remove('lit');
+      stopElecSparks();
+      stopDynamiteSparks();
+      stopRocks();
+
+      document.body.classList.remove('vibrate', 'shake');
+      document.body.classList.add('shake-intense');
+
+      startExplosionLoop();
+      if (bombSoundReady) {
+        bombSound.currentTime = 0;
+        bombSound.play().catch(() => { startBell(); });
+      } else {
+        startBell();
+      }
+
+      setTimeout(() => {
+        tapOverlay.classList.add('active');
+      }, 2000);
+    }
+
+    function reset() {
+      stopBell();
+      stopExplosionLoop();
+      stopElecSparks();
+      stopDynamiteSparks();
+      stopLedBlinking();
+      stopRocks();
+      clearInterval(timerInterval);
+      shownMilestones.clear();
+      milestoneToast.classList.remove('show');
+      state = 'input';
+      inputDigits = '';
+      
+      document.body.classList.remove('shake', 'shake-intense', 'vibrate');
+      tapOverlay.classList.remove('active');
+      bombScene.classList.remove('active');
+      inputPhase.style.display = 'flex';
+      flame.classList.remove('lit');
+      fuseGlow.style.opacity = '0';
+      timerText.classList.remove('warning', 'critical');
+      flameElement.classList.remove('blue', 'yellow', 'red', 'default');
+      flameElement.classList.add('default');
+      redLed.classList.remove('blinking');
+      pauseBtn.classList.remove('resume');
+      pauseBtn.textContent = 'Pause';
+      display.textContent = '00:00';
+      inputDisplay.textContent = 'Enter time as M:SS';
+    }
+
+    function togglePause() {
+      if (state === 'countdown') {
+        clearInterval(timerInterval);
+        state = 'paused';
+        pauseBtn.classList.add('resume');
+        pauseBtn.textContent = 'Resume';
+        flame.classList.remove('lit');
+        fuseGlow.style.opacity = '0.3';
+        stopElecSparks();
+        stopDynamiteSparks();
+        stopLedBlinking();
+        document.body.classList.remove('vibrate', 'shake');
+      } else if (state === 'paused') {
+        state = 'countdown';
+        pauseBtn.classList.remove('resume');
+        pauseBtn.textContent = 'Pause';
+        flame.classList.add('lit');
+        fuseGlow.style.opacity = '1';
+        startLedBlinking();
+        timerInterval = setInterval(tick, 1000);
+        updateVisualEffects();
+      }
+    }
+
+    function handleNumber(num) {
+      if (inputDigits.length < 4) {
+        inputDigits += num;
+        totalSeconds = parseInput(inputDigits);
+        display.textContent = formatTime(totalSeconds);
+        inputDisplay.textContent = formatTime(totalSeconds);
+      }
+    }
+
+    function handleClear() {
+      inputDigits = '';
+      totalSeconds = 0;
+      display.textContent = '00:00';
+      inputDisplay.textContent = 'Enter time as M:SS';
+    }
+
+    function handleBackspace() {
+      inputDigits = inputDigits.slice(0, -1);
+      totalSeconds = inputDigits ? parseInput(inputDigits) : 0;
+      display.textContent = totalSeconds ? formatTime(totalSeconds) : '00:00';
+      inputDisplay.textContent = totalSeconds ? formatTime(totalSeconds) : 'Enter time as M:SS';
+    }
+
+    document.querySelectorAll('.num-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        initAudio();
+        if (btn.dataset.num !== undefined) {
+          handleNumber(btn.dataset.num);
+        } else if (btn.dataset.action === 'clear') {
+          handleClear();
+        } else if (btn.dataset.action === 'backspace') {
+          handleBackspace();
+        }
+      });
+    });
+
+    document.getElementById('startBtn').addEventListener('click', startBomb);
+    resetBtn.addEventListener('click', reset);
+    resetBtn2.addEventListener('click', reset);
+    pauseBtn.addEventListener('click', togglePause);
+    tapOverlay.addEventListener('click', reset);
+  </script>
+</body>
+</html>
