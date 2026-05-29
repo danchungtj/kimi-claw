@@ -1220,9 +1220,6 @@
     const bombSound = new Audio('bomb-sound.mp3');
     bombSound.volume = 1.0;
     bombSound.load();
-    let bombSoundReady = false;
-    bombSound.addEventListener('canplaythrough', () => { bombSoundReady = true; });
-    bombSound.addEventListener('error', () => { bombSoundReady = false; });
 
     function primeAudio() {
       if (audioPrimed) return;
@@ -1283,6 +1280,10 @@
         bombSound.removeEventListener('ended', bombSoundEndedHandler);
         bombSoundEndedHandler = null;
       }
+      if (bombSoundTimeout) {
+        clearTimeout(bombSoundTimeout);
+        bombSoundTimeout = null;
+      }
       try {
         bombSound.pause();
         bombSound.currentTime = 0;
@@ -1304,28 +1305,37 @@
       bellInterval = setInterval(play, 1200);
     }
 
+    let bombSoundTimeout = null;
+
     function startBombSoundNTimes(times) {
       stopBombSound();
       initAudio();
       let count = 0;
       let mp3Failed = false;
+
+      const failToBell = () => {
+        if (mp3Failed) return;
+        mp3Failed = true;
+        if (bombSoundTimeout) { clearTimeout(bombSoundTimeout); bombSoundTimeout = null; }
+        stopBombSound();
+        startBellNTimes(times);
+      };
+
+      bombSoundTimeout = setTimeout(failToBell, 3000);
+
       const playOnce = () => {
+        bombSound.load();
         bombSound.currentTime = 0;
         const p = bombSound.play();
         if (p && typeof p.catch === 'function') {
-          p.catch(() => {
-            if (!mp3Failed) {
-              mp3Failed = true;
-              startBellNTimes(times);
-            }
-          });
-        } else if (!bombSoundReady) {
-          mp3Failed = true;
-          startBellNTimes(times);
+          p.catch(() => { failToBell(); });
+        } else {
+          failToBell();
         }
       };
 
       bombSoundEndedHandler = () => {
+        if (bombSoundTimeout) { clearTimeout(bombSoundTimeout); bombSoundTimeout = null; }
         count += 1;
         if (count >= times) {
           stopBombSound();
@@ -1796,13 +1806,7 @@
 
       startExplosionLoop();
       stopBell();
-      if (audioPrimed && bombSoundReady) {
-        startBombSoundNTimes(3);
-      } else if (audioPrimed) {
-        startBombSoundNTimes(3);
-      } else {
-        startBellNTimes(3);
-      }
+      startBombSoundNTimes(3);
 
       tapOverlay.classList.add('armed');
       if (tapOverlayTextTimeout) {
