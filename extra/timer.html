@@ -13,8 +13,7 @@
     }
 
     html, body {
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
     }
 
     body {
@@ -23,8 +22,9 @@
       color: #e6edf3;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
       min-height: 100vh;
+      padding: 0 0 5vh 0;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -33,34 +33,36 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.5rem;
-      padding: 2rem;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem 1.5rem 1.5rem;
       max-width: 600px;
       width: 100%;
     }
 
-    .input-display {
-      font-size: 1.2rem;
-      color: #8b949e;
-      height: 1.5rem;
-      text-align: center;
-    }
-
     .display {
-      font-size: clamp(4rem, 18vw, 7rem);
+      font-size: clamp(3.5rem, 16vw, 6rem);
       font-weight: 800;
       font-family: 'SF Mono', Monaco, 'Consolas', monospace;
       color: #00d4aa;
       background: transparent;
       text-align: center;
       letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+
+    .numpad-with-controls {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      max-width: 504px;
+      width: 100%;
     }
 
     .numpad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-      max-width: 360px;
+      gap: 0.5rem;
       width: 100%;
       transition: opacity 0.3s ease;
     }
@@ -68,11 +70,11 @@
     .num-btn {
       background: #21262d;
       border: 1px solid #30363d;
-      border-radius: 12px;
+      border-radius: 10px;
       color: #e6edf3;
-      font-size: 2rem;
+      font-size: 1.3rem;
       font-weight: 600;
-      padding: 1.25rem;
+      padding: 0.55rem 0.8rem;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -82,39 +84,66 @@
       transform: scale(0.95);
     }
 
-    .ctrl-row {
-      display: flex;
-      gap: 1rem;
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
       width: 100%;
-      max-width: 360px;
+      grid-column: 2;
+      margin-top: 0.25rem;
     }
 
-    .ctrl-btn {
-      flex: 1;
-      min-width: 90px;
-      background: #21262d;
-      border: 2px solid #30363d;
-      border-radius: 12px;
-      color: #e6edf3;
-      font-size: 1rem;
+    .preset-btn {
+      background: rgba(187, 134, 0, 0.15);
+      border: 1px solid #bb8600;
+      border-radius: 10px;
+      color: #f0c040;
+      font-size: 1.3rem;
       font-weight: 600;
-      padding: 1rem 1.5rem;
+      padding: 0.55rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .preset-btn:active {
+      background: rgba(187, 134, 0, 0.3);
+      transform: scale(0.95);
+    }
+
+    .ctrl-circle {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 3px solid;
+      font-size: 1.2rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: transparent;
     }
 
-    .ctrl-btn.start {
-      background: rgba(0, 212, 170, 0.15);
+    .ctrl-circle.start {
       border-color: #00d4aa;
       color: #00d4aa;
+      background: rgba(0, 212, 170, 0.1);
     }
 
-    .ctrl-btn.reset {
-      background: rgba(248, 81, 73, 0.15);
+    .ctrl-circle.reset {
       border-color: #f85149;
       color: #f85149;
+      background: rgba(248, 81, 73, 0.1);
+    }
+
+    .ctrl-circle:active {
+      transform: scale(0.92);
     }
 
     .bomb-scene {
@@ -125,7 +154,8 @@
       height: 100%;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: flex-start;
+      padding-top: 5vh;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.5s ease;
@@ -936,27 +966,35 @@
 </head>
 <body>
   <div class="container" id="inputPhase">
-    <div class="input-display" id="inputDisplay">Enter time as M:SS</div>
     <div class="display" id="display">00:00</div>
 
-    <div class="numpad" id="numpad">
-      <button class="num-btn" data-num="1">1</button>
-      <button class="num-btn" data-num="2">2</button>
-      <button class="num-btn" data-num="3">3</button>
-      <button class="num-btn" data-num="4">4</button>
-      <button class="num-btn" data-num="5">5</button>
-      <button class="num-btn" data-num="6">6</button>
-      <button class="num-btn" data-num="7">7</button>
-      <button class="num-btn" data-num="8">8</button>
-      <button class="num-btn" data-num="9">9</button>
-      <button class="num-btn" data-action="clear">C</button>
-      <button class="num-btn" data-num="0">0</button>
-      <button class="num-btn" data-action="backspace">⌫</button>
-    </div>
-
-    <div class="ctrl-row">
-      <button class="ctrl-btn reset" id="resetBtn">Reset</button>
-      <button class="ctrl-btn start" id="startBtn">Start</button>
+    <div class="numpad-with-controls">
+      <button class="ctrl-circle reset" id="resetBtn">Reset</button>
+      <div class="numpad" id="numpad">
+        <button class="num-btn" data-num="1">1</button>
+        <button class="num-btn" data-num="2">2</button>
+        <button class="num-btn" data-num="3">3</button>
+        <button class="num-btn" data-num="4">4</button>
+        <button class="num-btn" data-num="5">5</button>
+        <button class="num-btn" data-num="6">6</button>
+        <button class="num-btn" data-num="7">7</button>
+        <button class="num-btn" data-num="8">8</button>
+        <button class="num-btn" data-num="9">9</button>
+        <button class="num-btn" data-action="clear">C</button>
+        <button class="num-btn" data-num="0">0</button>
+        <button class="num-btn" data-action="backspace">⌫</button>
+      </div>
+      <button class="ctrl-circle start" id="startBtn">Start</button>
+      <div></div>
+      <div class="presets">
+        <button class="preset-btn" data-preset="3">3m</button>
+        <button class="preset-btn" data-preset="5">5m</button>
+        <button class="preset-btn" data-preset="10">10m</button>
+        <button class="preset-btn" data-preset="20">20m</button>
+        <button class="preset-btn" data-preset="30">30m</button>
+        <button class="preset-btn" data-preset="45">45m</button>
+      </div>
+      <div></div>
     </div>
   </div>
 
@@ -1036,7 +1074,6 @@
 
   <script>
     const display = document.getElementById('display');
-    const inputDisplay = document.getElementById('inputDisplay');
     const inputPhase = document.getElementById('inputPhase');
     const bombScene = document.getElementById('bombScene');
     const timerText = document.getElementById('timerText');
@@ -1604,7 +1641,6 @@
       pauseBtn.classList.remove('resume');
       pauseBtn.textContent = 'Pause';
       display.textContent = '00:00';
-      inputDisplay.textContent = 'Enter time as M:SS';
     }
 
     function togglePause() {
@@ -1636,7 +1672,6 @@
         inputDigits += num;
         totalSeconds = parseInput(inputDigits);
         display.textContent = formatTime(totalSeconds);
-        inputDisplay.textContent = formatTime(totalSeconds);
       }
     }
 
@@ -1644,14 +1679,18 @@
       inputDigits = '';
       totalSeconds = 0;
       display.textContent = '00:00';
-      inputDisplay.textContent = 'Enter time as M:SS';
     }
 
     function handleBackspace() {
       inputDigits = inputDigits.slice(0, -1);
       totalSeconds = inputDigits ? parseInput(inputDigits) : 0;
       display.textContent = totalSeconds ? formatTime(totalSeconds) : '00:00';
-      inputDisplay.textContent = totalSeconds ? formatTime(totalSeconds) : 'Enter time as M:SS';
+    }
+
+    function handlePreset(minutes) {
+      inputDigits = '';
+      totalSeconds = minutes * 60;
+      display.textContent = formatTime(totalSeconds);
     }
 
     document.querySelectorAll('.num-btn').forEach(btn => {
@@ -1668,6 +1707,11 @@
     });
 
     document.getElementById('startBtn').addEventListener('click', startBomb);
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        handlePreset(parseInt(btn.dataset.preset));
+      });
+    });
     resetBtn.addEventListener('click', reset);
     resetBtn2.addEventListener('click', reset);
     pauseBtn.addEventListener('click', togglePause);
