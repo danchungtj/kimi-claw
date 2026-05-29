@@ -1217,54 +1217,71 @@
     let dynamiteSparkInterval = null;
     let tapOverlayTextTimeout = null;
     let audioPrimed = false;
-    const bombSound = new Audio('bomb-sound.mp3');
-    bombSound.preload = 'auto';
-    bombSound.volume = 1.0;
-    bombSound.setAttribute('playsinline', '');
-    bombSound.setAttribute('webkit-playsinline', '');
-    bombSound.load();
-
-    function primeAudio() {
-      if (audioPrimed) return;
-      initAudio();
-      bombSound.muted = true;
-      bombSound.currentTime = 0;
-      const playPromise = bombSound.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise.then(() => {
-          bombSound.pause();
-          bombSound.currentTime = 0;
-          bombSound.muted = false;
-          audioPrimed = true;
-          audioPrompt.classList.add('hidden');
-        }).catch(() => {
-          bombSound.muted = false;
-          audioPrimed = false;
-          audioPrompt.classList.remove('hidden');
-        });
-      } else {
-        try {
-          bombSound.pause();
-          bombSound.currentTime = 0;
-        } catch (e) {}
-        bombSound.muted = false;
-        audioPrimed = true;
-        audioPrompt.classList.add('hidden');
-      }
-    }
-
-    audioPrompt.addEventListener('click', primeAudio);
+    let bombSoundBuffer = null;
+    let bombSoundLoadPromise = null;
+    let bombSoundSource = null;
+    let bombSoundTimeout = null;
 
     function initAudio() {
       if (!audioContext) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
       }
-      if (audioContext.state === 'suspended' || audioContext.state === 'closed') {
-        try { audioContext.resume(); } catch (e) {
-          audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        }
+      if (audioContext.state === 'suspended') {
+        audioContext.resume().catch(() => {});
       }
     }
+
+    function unlockAudioContext() {
+      initAudio();
+      const silentBuffer = audioContext.createBuffer(1, 1, 22050);
+      const source = audioContext.createBufferSource();
+      source.buffer = silentBuffer;
+      source.connect(audioContext.destination);
+      source.start(0);
+    }
+
+    async function loadBombSoundBuffer() {
+      if (bombSoundBuffer) return bombSoundBuffer;
+      if (bombSoundLoadPromise) return bombSoundLoadPromise;
+
+      bombSoundLoadPromise = (async () => {
+        try {
+          initAudio();
+          const response = await fetch('bomb-sound.mp3', { cache: 'default' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const arrayBuffer = await response.arrayBuffer();
+          const decoded = await audioContext.decodeAudioData(arrayBuffer.slice(0));
+          bombSoundBuffer = decoded;
+          return decoded;
+        } catch (e) {
+          bombSoundBuffer = null;
+          throw e;
+        } finally {
+          bombSoundLoadPromise = null;
+        }
+      })();
+
+      return bombSoundLoadPromise;
+    }
+
+    async function primeAudio() {
+      if (audioPrimed) return;
+      try {
+        unlockAudioContext();
+        await loadBombSoundBuffer();
+        audioPrimed = true;
+        audioPrompt.classList.add('hidden');
+      } catch (e) {
+        audioPrimed = false;
+        audioPrompt.classList.remove('hidden');
+      }
+    }
+
+    audioPrompt.addEventListener('click', () => {
+      primeAudio();
+    });
 
     function playBell() {
       initAudio();
@@ -1298,21 +1315,19 @@
       }
     }
 
-    let bombSoundEndedHandler = null;
-
     function stopBombSound() {
-      if (bombSoundEndedHandler) {
-        bombSound.removeEventListener('ended', bombSoundEndedHandler);
-        bombSoundEndedHandler = null;
-      }
       if (bombSoundTimeout) {
         clearTimeout(bombSoundTimeout);
         bombSoundTimeout = null;
       }
-      try {
-        bombSound.pause();
-        bombSound.currentTime = 0;
-      } catch (e) {}
+      if (bombSoundSource) {
+        bombSoundSource.onended = null;
+        try {
+          bombSoundSource.stop();
+        } catch (e) {}
+        bombSoundSource.disconnect();
+        bombSoundSource = null;
+      }
     }
 
     function startBellNTimes(times) {
@@ -1330,8 +1345,6 @@
       bellInterval = setInterval(play, 1200);
     }
 
-    let bombSoundTimeout = null;
-
     function startBombSoundNTimes(times) {
       stopBombSound();
       initAudio();
@@ -1341,41 +1354,67 @@
       const failToBell = () => {
         if (mp3Failed) return;
         mp3Failed = true;
-        if (bombSoundTimeout) { clearTimeout(bombSoundTimeout); bombSoundTimeout = null; }
         stopBombSound();
         startBellNTimes(times);
       };
 
-      const playOnce = () => {
-        if (!audioPrimed) {
+      const playBuffer = (buffer) => {
+        if (!audioPrimed || !buffer) {
           failToBell();
           return;
         }
-        if (bombSoundTimeout) { clearTimeout(bombSoundTimeout); }
-        bombSoundTimeout = setTimeout(failToBell, 3000);
-        bombSound.muted = false;
-        bombSound.currentTime = 0;
-        const p = bombSound.play();
-        if (p && typeof p.catch === 'function') {
-          p.catch(() => { failToBell(); });
-        } else {
+
+        if (bombSoundTimeout) {
+          clearTimeout(bombSoundTimeout);
+        }
+        bombSoundTimeout = setTimeout(
+          failToBell,
+          Math.max(2500, Math.ceil(buffer.duration * 1000) + 800)
+        );
+
+        const source = audioContext.createBufferSource();
+        source.buffer = buffer;
+        source.connect(audioContext.destination);
+        bombSoundSource = source;
+
+        source.onended = () => {
+          if (bombSoundSource !== source) return;
+          if (bombSoundTimeout) {
+            clearTimeout(bombSoundTimeout);
+            bombSoundTimeout = null;
+          }
+          bombSoundSource.disconnect();
+          bombSoundSource = null;
+          count += 1;
+          if (count >= times) {
+            reset();
+            return;
+          }
+          playBuffer(buffer);
+        };
+
+        try {
+          source.start(0);
+        } catch (e) {
           failToBell();
         }
       };
 
-      bombSoundEndedHandler = () => {
-        if (bombSoundTimeout) { clearTimeout(bombSoundTimeout); bombSoundTimeout = null; }
-        count += 1;
-        if (count >= times) {
-          stopBombSound();
-          reset();
-          return;
-        }
-        playOnce();
-      };
+      if (!audioPrimed) {
+        failToBell();
+        return;
+      }
 
-      bombSound.addEventListener('ended', bombSoundEndedHandler);
-      playOnce();
+      if (bombSoundBuffer) {
+        playBuffer(bombSoundBuffer);
+        return;
+      }
+
+      loadBombSoundBuffer()
+        .then(playBuffer)
+        .catch(() => {
+          failToBell();
+        });
     }
 
     let ledBlinkInterval = null;
@@ -1850,8 +1889,6 @@
     }
 
     function reset() {
-      audioPrimed = false;
-      audioPrompt.classList.remove('hidden');
       stopBell();
       stopBombSound();
       stopExplosionLoop();
