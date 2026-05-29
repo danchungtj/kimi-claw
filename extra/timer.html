@@ -1182,8 +1182,10 @@
       if (!audioContext) {
         audioContext = new (window.AudioContext || window.webkitAudioContext)();
       }
-      if (audioContext.state === 'suspended') {
-        audioContext.resume();
+      if (audioContext.state === 'suspended' || audioContext.state === 'closed') {
+        try { audioContext.resume(); } catch (e) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
       }
     }
 
@@ -1249,15 +1251,22 @@
 
     function startBombSoundNTimes(times) {
       stopBombSound();
+      initAudio();
       let count = 0;
+      let mp3Failed = false;
       const playOnce = () => {
         bombSound.currentTime = 0;
         const p = bombSound.play();
         if (p && typeof p.catch === 'function') {
           p.catch(() => {
-            stopBombSound();
-            startBellNTimes(3);
+            if (!mp3Failed) {
+              mp3Failed = true;
+              startBellNTimes(times);
+            }
           });
+        } else if (!bombSoundReady) {
+          mp3Failed = true;
+          startBellNTimes(times);
         }
       };
 
@@ -1459,38 +1468,48 @@
       return path;
     }
 
+    const FUSE_CENTER_X = 260;
+    const FUSE_CENTER_Y = 260;
+    const FUSE_RADIUS = 250;
+    let fusePathLength = 0;
+
     function updateFuse(progress) {
-      const pathLength = fusePath.getTotalLength ? fusePath.getTotalLength() : 3000;
-      
-      const burnedLength = pathLength * progress;
-      const remainingLength = pathLength - burnedLength;
-      
-      fusePath.style.strokeDasharray = pathLength;
-      fusePath.style.strokeDashoffset = burnedLength;
-      fuseGlow.style.strokeDasharray = pathLength;
-      fuseGlow.style.strokeDashoffset = burnedLength;
-      
-      try {
-        const point = fusePath.getPointAtLength(remainingLength);
-        
-        const fuseSvg = document.getElementById('fuseSvg');
-        const svgRect = fuseSvg.getBoundingClientRect();
-        const containerRect = bombContainer.getBoundingClientRect();
-        
-        const svgLeft = svgRect.left - containerRect.left;
-        const svgTop = svgRect.top - containerRect.top;
-        
-        const scaleX = svgRect.width / 520;
-        const scaleY = svgRect.height / 520;
-        
-        const flameX = svgLeft + (point.x * scaleX) - 30;
-        const flameY = svgTop + (point.y * scaleY) - 90;
-        
-        flame.style.left = `${flameX}px`;
-        flame.style.top = `${flameY}px`;
-      } catch (e) {
-        console.log('Flame position error:', e);
+      if (fusePathLength <= 0) {
+        try {
+          fusePathLength = fusePath.getTotalLength() || (2 * Math.PI * FUSE_RADIUS);
+        } catch (e) {
+          fusePathLength = 2 * Math.PI * FUSE_RADIUS;
+        }
+        if (fusePathLength <= 0) fusePathLength = 2 * Math.PI * FUSE_RADIUS;
       }
+
+      const burnedLength = fusePathLength * progress;
+
+      fusePath.style.strokeDasharray = fusePathLength;
+      fusePath.style.strokeDashoffset = burnedLength;
+      fuseGlow.style.strokeDasharray = fusePathLength;
+      fuseGlow.style.strokeDashoffset = burnedLength;
+
+      const remainingLength = fusePathLength - burnedLength;
+      const angle = -remainingLength / FUSE_RADIUS - Math.PI / 2;
+      const pointX = FUSE_CENTER_X + Math.cos(angle) * FUSE_RADIUS;
+      const pointY = FUSE_CENTER_Y + Math.sin(angle) * FUSE_RADIUS;
+
+      const fuseSvg = document.getElementById('fuseSvg');
+      const svgRect = fuseSvg.getBoundingClientRect();
+      const containerRect = bombContainer.getBoundingClientRect();
+
+      const svgLeft = svgRect.left - containerRect.left;
+      const svgTop = svgRect.top - containerRect.top;
+
+      const scaleX = svgRect.width / 520;
+      const scaleY = svgRect.height / 520;
+
+      const flameX = svgLeft + (pointX * scaleX) - 30;
+      const flameY = svgTop + (pointY * scaleY) - 90;
+
+      flame.style.left = `${flameX}px`;
+      flame.style.top = `${flameY}px`;
     }
 
     function createSparks() {
@@ -1757,6 +1776,7 @@
       stopLedBlinking();
       stopRocks();
       clearInterval(timerInterval);
+      fusePathLength = 0;
       if (tapOverlayTextTimeout) {
         clearTimeout(tapOverlayTextTimeout);
         tapOverlayTextTimeout = null;
