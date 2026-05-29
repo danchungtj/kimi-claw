@@ -25,8 +25,15 @@
       align-items: flex-start;
       min-height: 100vh;
       padding: 0 0 5vh 0;
+      overflow-x: hidden;
+      overflow-y: auto;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    html.bomb-mode, body.bomb-mode {
+      height: 100%;
+      overflow: hidden;
     }
 
     .container {
@@ -1152,6 +1159,62 @@
       }
     }
 
+    let bombSoundEndedHandler = null;
+
+    function stopBombSound() {
+      if (bombSoundEndedHandler) {
+        bombSound.removeEventListener('ended', bombSoundEndedHandler);
+        bombSoundEndedHandler = null;
+      }
+      try {
+        bombSound.pause();
+        bombSound.currentTime = 0;
+      } catch (e) {}
+    }
+
+    function startBellNTimes(times) {
+      stopBell();
+      let count = 0;
+      const play = () => {
+        playBell();
+        count += 1;
+        if (count >= times) {
+          stopBell();
+          reset();
+        }
+      };
+      play();
+      bellInterval = setInterval(play, 1200);
+    }
+
+    function startBombSoundNTimes(times) {
+      stopBombSound();
+      let count = 0;
+      const playOnce = () => {
+        bombSound.currentTime = 0;
+        const p = bombSound.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            stopBombSound();
+            startBellNTimes(3);
+          });
+        }
+      };
+
+      bombSoundEndedHandler = () => {
+        count += 1;
+        if (count >= times) {
+          stopBombSound();
+          reset();
+          return;
+        }
+        playOnce();
+      };
+
+      bombSound.addEventListener('ended', bombSoundEndedHandler);
+      playOnce();
+    }
+
     let ledBlinkInterval = null;
 
     function randomizeLedBlink() {
@@ -1543,6 +1606,8 @@
       state = 'countdown';
       inputPhase.style.display = 'none';
       bombScene.classList.add('active');
+      document.documentElement.classList.add('bomb-mode');
+      document.body.classList.add('bomb-mode');
       
       const fuseD = generateFusePath(totalSeconds);
       fusePath.setAttribute('d', fuseD);
@@ -1603,11 +1668,11 @@
       document.body.classList.add('shake-intense');
 
       startExplosionLoop();
+      stopBell();
       if (bombSoundReady) {
-        bombSound.currentTime = 0;
-        bombSound.play().catch(() => { startBell(); });
+        startBombSoundNTimes(3);
       } else {
-        startBell();
+        startBellNTimes(3);
       }
 
       setTimeout(() => {
@@ -1617,6 +1682,7 @@
 
     function reset() {
       stopBell();
+      stopBombSound();
       stopExplosionLoop();
       stopElecSparks();
       stopDynamiteSparks();
@@ -1631,6 +1697,8 @@
       document.body.classList.remove('shake', 'shake-intense', 'vibrate');
       tapOverlay.classList.remove('active');
       bombScene.classList.remove('active');
+      document.documentElement.classList.remove('bomb-mode');
+      document.body.classList.remove('bomb-mode');
       inputPhase.style.display = 'flex';
       flame.classList.remove('lit');
       fuseGlow.style.opacity = '0';
