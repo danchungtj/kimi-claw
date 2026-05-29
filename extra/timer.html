@@ -1272,16 +1272,16 @@
         showMilestone(MILESTONES[seconds]);
       }
       if (seconds === 180) {
-        startRocks(8);
+        startRocks(16);
       }
       if (seconds === 60) {
         stopRocks();
-        startRocks(25);
+        startRocks(50);
       }
       if (seconds === 30) {
         stopRocks();
-        burstRocks(40);
-        startRocks(60);
+        burstRocks(80);
+        startRocks(120);
       }
     }
 
@@ -1630,6 +1630,7 @@
       
       remainingSeconds = totalSeconds;
       updateDisplay();
+      checkMilestones();
       updateVisualEffects();
       startLedBlinking();
       timerInterval = setInterval(tick, 1000);
