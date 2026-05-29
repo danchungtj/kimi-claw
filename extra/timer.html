@@ -1174,6 +1174,8 @@
     let dynamiteSparkInterval = null;
     let tapOverlayTextTimeout = null;
     const bombSound = new Audio('bomb-sound.mp3');
+    bombSound.volume = 1.0;
+    bombSound.load();
     let bombSoundReady = false;
     bombSound.addEventListener('canplaythrough', () => { bombSoundReady = true; });
     bombSound.addEventListener('error', () => { bombSoundReady = false; });
@@ -1475,23 +1477,20 @@
 
     function updateFuse(progress) {
       if (fusePathLength <= 0) {
-        try {
-          fusePathLength = fusePath.getTotalLength() || (2 * Math.PI * FUSE_RADIUS);
-        } catch (e) {
-          fusePathLength = 2 * Math.PI * FUSE_RADIUS;
-        }
-        if (fusePathLength <= 0) fusePathLength = 2 * Math.PI * FUSE_RADIUS;
+        fusePath.getBoundingClientRect();
+        const measured = fusePath.getTotalLength();
+        fusePathLength = (measured > 0) ? measured : (2 * Math.PI * FUSE_RADIUS);
       }
 
       const burnedLength = fusePathLength * progress;
+      const remainingLength = fusePathLength - burnedLength;
 
       fusePath.style.strokeDasharray = fusePathLength;
       fusePath.style.strokeDashoffset = burnedLength;
       fuseGlow.style.strokeDasharray = fusePathLength;
       fuseGlow.style.strokeDashoffset = burnedLength;
 
-      const remainingLength = fusePathLength - burnedLength;
-      const angle = -remainingLength / FUSE_RADIUS - Math.PI / 2;
+      const angle = -progress * Math.PI * 2 - Math.PI / 2;
       const pointX = FUSE_CENTER_X + Math.cos(angle) * FUSE_RADIUS;
       const pointY = FUSE_CENTER_Y + Math.sin(angle) * FUSE_RADIUS;
 
@@ -1739,6 +1738,7 @@
 
     function explode() {
       state = 'exploding';
+      initAudio();
       flame.classList.remove('lit');
       stopElecSparks();
       stopDynamiteSparks();
@@ -1873,7 +1873,7 @@
       });
     });
 
-    document.getElementById('startBtn').addEventListener('click', startBomb);
+    document.getElementById('startBtn').addEventListener('click', () => { initAudio(); startBomb(); });
     document.getElementById('timeUp').addEventListener('click', () => adjustTimeBy(1));
     document.getElementById('timeDown').addEventListener('click', () => adjustTimeBy(-1));
     document.querySelectorAll('.preset-btn').forEach(btn => {
