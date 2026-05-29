@@ -1268,14 +1268,13 @@
 
     async function primeAudio() {
       if (audioPrimed) return;
+      audioPrimed = true;
+      audioPrompt.classList.add('hidden');
       try {
         unlockAudioContext();
         await loadBombSoundBuffer();
-        audioPrimed = true;
-        audioPrompt.classList.add('hidden');
       } catch (e) {
         audioPrimed = false;
-        audioPrompt.classList.remove('hidden');
       }
     }
 
