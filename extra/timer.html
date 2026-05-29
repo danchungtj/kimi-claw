@@ -909,6 +909,41 @@
       100% { transform: translateY(calc(100vh + 40px)) translateX(var(--dust-drift, 30px)); opacity: 0; }
     }
 
+    .audio-prompt {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+      cursor: pointer;
+    }
+
+    .audio-prompt.hidden {
+      display: none;
+    }
+
+    .audio-prompt-inner {
+      text-align: center;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .audio-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .audio-prompt-text {
+      font-size: 1.5rem;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
     .tap-overlay {
       position: fixed;
       top: 0;
@@ -1136,6 +1171,13 @@
     <div class="tap-text">Tap anywhere to reset</div>
   </div>
 
+  <div class="audio-prompt" id="audioPrompt">
+    <div class="audio-prompt-inner">
+      <div class="audio-icon">🔔</div>
+      <div class="audio-prompt-text">Tap to enable sound</div>
+    </div>
+  </div>
+
   <div class="milestone-toast" id="milestoneToast"></div>
 
   <script>
@@ -1161,6 +1203,7 @@
     const cyanLed = document.getElementById('cyanLed');
     const allLeds = [greenLed, redLed, yellowLed, cyanLed];
     const milestoneToast = document.getElementById('milestoneToast');
+    const audioPrompt = document.getElementById('audioPrompt');
 
     let audioContext = null;
     let bellInterval = null;
@@ -1173,12 +1216,29 @@
     let elecSparkInterval = null;
     let dynamiteSparkInterval = null;
     let tapOverlayTextTimeout = null;
+    let audioPrimed = false;
     const bombSound = new Audio('bomb-sound.mp3');
     bombSound.volume = 1.0;
     bombSound.load();
     let bombSoundReady = false;
     bombSound.addEventListener('canplaythrough', () => { bombSoundReady = true; });
     bombSound.addEventListener('error', () => { bombSoundReady = false; });
+
+    function primeAudio() {
+      if (audioPrimed) return;
+      audioPrimed = true;
+      audioPrompt.classList.add('hidden');
+      initAudio();
+      bombSound.volume = 0;
+      bombSound.play().catch(() => {});
+      setTimeout(() => {
+        bombSound.pause();
+        bombSound.currentTime = 0;
+        bombSound.volume = 1.0;
+      }, 500);
+    }
+
+    audioPrompt.addEventListener('click', primeAudio);
 
     function initAudio() {
       if (!audioContext) {
@@ -1473,14 +1533,10 @@
     const FUSE_CENTER_X = 260;
     const FUSE_CENTER_Y = 260;
     const FUSE_RADIUS = 250;
-    let fusePathLength = 0;
+    const FUSE_CIRCUMFERENCE = 2 * Math.PI * FUSE_RADIUS;
 
     function updateFuse(progress) {
-      if (fusePathLength <= 0) {
-        fusePath.getBoundingClientRect();
-        const measured = fusePath.getTotalLength();
-        fusePathLength = (measured > 0) ? measured : (2 * Math.PI * FUSE_RADIUS);
-      }
+      const fusePathLength = FUSE_CIRCUMFERENCE;
 
       const burnedLength = fusePathLength * progress;
       const remainingLength = fusePathLength - burnedLength;
@@ -1691,9 +1747,7 @@
       fusePath.setAttribute('d', fuseD);
       fuseGlow.setAttribute('d', fuseD);
       
-      fusePath.getBoundingClientRect();
-      
-      const pathLength = fusePath.getTotalLength();
+      const pathLength = FUSE_CIRCUMFERENCE;
       fusePath.style.strokeDasharray = pathLength;
       fusePath.style.strokeDashoffset = 0;
       fuseGlow.style.strokeDasharray = pathLength;
@@ -1749,7 +1803,9 @@
 
       startExplosionLoop();
       stopBell();
-      if (bombSoundReady) {
+      if (audioPrimed && bombSoundReady) {
+        startBombSoundNTimes(3);
+      } else if (audioPrimed) {
         startBombSoundNTimes(3);
       } else {
         startBellNTimes(3);
@@ -1776,7 +1832,6 @@
       stopLedBlinking();
       stopRocks();
       clearInterval(timerInterval);
-      fusePathLength = 0;
       if (tapOverlayTextTimeout) {
         clearTimeout(tapOverlayTextTimeout);
         tapOverlayTextTimeout = null;
