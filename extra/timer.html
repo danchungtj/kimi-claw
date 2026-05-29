@@ -242,6 +242,14 @@
       stroke-linecap: round;
     }
 
+    .fuse-burned {
+      fill: none;
+      stroke: #3b2a1f;
+      stroke-width: 8;
+      stroke-linecap: round;
+      opacity: 0.95;
+    }
+
     .fuse-glow {
       fill: none;
       stroke: #ff6b35;
@@ -910,13 +918,13 @@
     }
 
     .audio-prompt {
+      display: none;
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       background: rgba(0, 0, 0, 0.85);
-      display: flex;
       justify-content: center;
       align-items: center;
       z-index: 200;
@@ -1102,8 +1110,9 @@
   <div class="bomb-scene" id="bombScene">
     <div class="bomb-container" id="bombContainer">
       <svg class="fuse-svg" viewBox="0 0 520 520" id="fuseSvg">
-        <path id="fusePath" class="fuse-path" d=""/>
-        <path id="fuseGlow" class="fuse-glow" d="" style="opacity: 0;"/>
+        <circle class="fuse-burned" cx="260" cy="260" r="250" transform="rotate(-90 260 260)"></circle>
+        <circle id="fusePath" class="fuse-path" cx="260" cy="260" r="250" transform="rotate(-90 260 260)" pathLength="1000"></circle>
+        <circle id="fuseGlow" class="fuse-glow" cx="260" cy="260" r="250" transform="rotate(-90 260 260)" pathLength="1000" style="opacity: 0;"></circle>
       </svg>
 
       <div class="dynamite-container" id="dynamiteContainer">
@@ -1207,6 +1216,8 @@
 
     let audioContext = null;
     let bellInterval = null;
+    let bellTimeout = null;
+    let bellResetTimeout = null;
     let inputDigits = '';
     let totalSeconds = 0;
     let remainingSeconds = 0;
@@ -1221,6 +1232,10 @@
     let bombSoundLoadPromise = null;
     let bombSoundSource = null;
     let bombSoundTimeout = null;
+    let activeBellOscillators = [];
+
+    const BELL_RING_MS = 1200;
+    const BELL_REPEAT_MS = 1450;
 
     function initAudio() {
       if (!audioContext) {
@@ -1294,17 +1309,23 @@
         osc.type = 'sine';
         osc.frequency.value = freq;
         gain.gain.setValueAtTime(volumes[i], now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (BELL_RING_MS / 1000));
+        activeBellOscillators.push(osc);
+        osc.onended = () => {
+          activeBellOscillators = activeBellOscillators.filter(activeOsc => activeOsc !== osc);
+          gain.disconnect();
+          osc.disconnect();
+        };
         osc.connect(gain);
         gain.connect(audioContext.destination);
         osc.start(now);
-        osc.stop(now + 1.2);
+        osc.stop(now + (BELL_RING_MS / 1000));
       });
     }
 
     function startBell() {
       playBell();
-      bellInterval = setInterval(playBell, 1200);
+      bellInterval = setInterval(playBell, BELL_REPEAT_MS);
     }
 
     function stopBell() {
@@ -1312,6 +1333,24 @@
         clearInterval(bellInterval);
         bellInterval = null;
       }
+      if (bellTimeout) {
+        clearTimeout(bellTimeout);
+        bellTimeout = null;
+      }
+      if (bellResetTimeout) {
+        clearTimeout(bellResetTimeout);
+        bellResetTimeout = null;
+      }
+      activeBellOscillators.forEach(osc => {
+        try {
+          osc.onended = null;
+          osc.stop();
+        } catch (e) {}
+        try {
+          osc.disconnect();
+        } catch (e) {}
+      });
+      activeBellOscillators = [];
     }
 
     function stopBombSound() {
@@ -1331,17 +1370,30 @@
 
     function startBellNTimes(times) {
       stopBell();
+      if (times <= 0) {
+        reset();
+        return;
+      }
       let count = 0;
       const play = () => {
+        if (state !== 'exploding') return;
         playBell();
         count += 1;
         if (count >= times) {
-          stopBell();
-          reset();
+          bellResetTimeout = setTimeout(() => {
+            bellResetTimeout = null;
+            if (state === 'exploding') {
+              reset();
+            }
+          }, BELL_RING_MS + 150);
+          return;
         }
+        bellTimeout = setTimeout(() => {
+          bellTimeout = null;
+          play();
+        }, BELL_REPEAT_MS);
       };
       play();
-      bellInterval = setInterval(play, 1200);
     }
 
     function startBombSoundNTimes(times) {
@@ -1576,47 +1628,23 @@
       return `${mins}:${secs.toString().padStart(2, '0')}`;
     }
 
-    function generateFusePath(totalSecs) {
-      const centerX = 260;
-      const centerY = 260;
-      const radius = 250;
-      
-      let path = '';
-      const totalSteps = 720;
-      
-      for (let i = 0; i <= totalSteps; i++) {
-        const progress = i / totalSteps;
-        const angle = -progress * Math.PI * 2;
-        const x = centerX + Math.cos(angle) * radius;
-        const y = centerY + Math.sin(angle) * radius;
-        
-        if (i === 0) {
-          path = `M ${x} ${y}`;
-        } else {
-          path += ` L ${x} ${y}`;
-        }
-      }
-      
-      return path;
-    }
-
     const FUSE_CENTER_X = 260;
     const FUSE_CENTER_Y = 260;
     const FUSE_RADIUS = 250;
-    const FUSE_CIRCUMFERENCE = 2 * Math.PI * FUSE_RADIUS;
+    const FUSE_PATH_LENGTH = 1000;
 
     function updateFuse(progress) {
-      const fusePathLength = FUSE_CIRCUMFERENCE;
+      const clampedProgress = Math.min(Math.max(progress, 0), 1);
+      const burnedLength = FUSE_PATH_LENGTH * clampedProgress;
+      const remainingLength = Math.max(FUSE_PATH_LENGTH - burnedLength, 0);
+      const dashPattern = `${remainingLength} ${FUSE_PATH_LENGTH}`;
 
-      const burnedLength = fusePathLength * progress;
-      const remainingLength = fusePathLength - burnedLength;
+      fusePath.style.strokeDasharray = dashPattern;
+      fusePath.style.strokeDashoffset = `${-burnedLength}`;
+      fuseGlow.style.strokeDasharray = dashPattern;
+      fuseGlow.style.strokeDashoffset = `${-burnedLength}`;
 
-      fusePath.style.strokeDasharray = fusePathLength;
-      fusePath.style.strokeDashoffset = burnedLength;
-      fuseGlow.style.strokeDasharray = fusePathLength;
-      fuseGlow.style.strokeDashoffset = burnedLength;
-
-      const angle = -progress * Math.PI * 2 - Math.PI / 2;
+      const angle = -clampedProgress * Math.PI * 2 - Math.PI / 2;
       const pointX = FUSE_CENTER_X + Math.cos(angle) * FUSE_RADIUS;
       const pointY = FUSE_CENTER_Y + Math.sin(angle) * FUSE_RADIUS;
 
@@ -1813,14 +1841,10 @@
       document.documentElement.classList.add('bomb-mode');
       document.body.classList.add('bomb-mode');
       
-      const fuseD = generateFusePath(totalSeconds);
-      fusePath.setAttribute('d', fuseD);
-      fuseGlow.setAttribute('d', fuseD);
-      
-      const pathLength = FUSE_CIRCUMFERENCE;
-      fusePath.style.strokeDasharray = pathLength;
+      const pathLength = FUSE_PATH_LENGTH;
+      fusePath.style.strokeDasharray = `${pathLength} ${pathLength}`;
       fusePath.style.strokeDashoffset = 0;
-      fuseGlow.style.strokeDasharray = pathLength;
+      fuseGlow.style.strokeDasharray = `${pathLength} ${pathLength}`;
       fuseGlow.style.strokeDashoffset = 0;
       
       updateFuse(0);
@@ -1873,7 +1897,7 @@
 
       startExplosionLoop();
       stopBell();
-      startBombSoundNTimes(3);
+      startBellNTimes(4);
 
       tapOverlay.classList.add('armed');
       if (tapOverlayTextTimeout) {
