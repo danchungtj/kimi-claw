@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "six-principles-diagram",
+      "prompt": "Clean educational infographic showing six principles of influence in a hexagonal layout. Dark background (#0d1117). Six colored hexagons arranged in a circle: 1. RECIPROCITY (green, gift icon), 2. COMMITMENT (blue, checkmark icon), 3. SOCIAL PROOF (purple, group icon), 4. LIKING (pink, heart icon), 5. AUTHORITY (gold, crown icon), 6. SCARCITY (red, hourglass icon). Each hexagon has the principle name and a 3-word description. Center title: SIX PRINCIPLES OF INFLUENCE. Professional textbook quality, minimal text, icons and arrows. White text on dark background."
+    },
+    {
+      "name": "persuasion-tactics-map",
+      "prompt": "Dark background (#0d1117) concept map showing how six influence principles are exploited. Main branches from center: RECIPROCITY (free samples, favors), COMMITMENT (foot-in-door, low-ball), SOCIAL PROOF (testimonials, bestseller lists), LIKING (attractive salespeople, similarity), AUTHORITY (titles, uniforms), SCARCITY (limited time, only X left). Each branch shows 2-3 real-world tactics. Connecting lines in teal (#00d4aa). Professional infographic style, clean vector-like appearance, minimal text, icons and arrows. White text on dark background."
+    }
+  ]
+}

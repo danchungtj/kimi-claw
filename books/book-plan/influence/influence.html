@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Influence: The Psychology of Persuasion — Research Summary</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🎯";
+      font-size: 4rem;
+    }
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .principle-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .principle-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .principle-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      color: #e6edf3;
+    }
+    .principle-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .principle-card.reciprocity { border-top: 3px solid #22c55e; }
+    .principle-card.commitment { border-top: 3px solid #3b82f6; }
+    .principle-card.social-proof { border-top: 3px solid #a855f7; }
+    .principle-card.liking { border-top: 3px solid #ec4899; }
+    .principle-card.authority { border-top: 3px solid #eab308; }
+    .principle-card.scarcity { border-top: 3px solid #ef4444; }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← Back to Books</a>
+      <div class="lang-toggle">
+        <a href="influence.html" class="active">EN</a>
+        <a href="influence-zh.html">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>Influence: The Psychology of Persuasion</h1>
+        <div class="book-author">Robert B. Cialdini</div>
+        <div class="book-meta">Harper Business · 1984 (Revised 2006) · 320 pages</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.21</span>
+          <span class="rating-count">Goodreads (100,000+ ratings)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">Psychology</span>
+          <span class="concept-tag">Persuasion</span>
+          <span class="concept-tag">Marketing</span>
+          <span class="concept-tag">Social Psychology</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>People rely on six universal psychological principles — <strong>reciprocity, commitment and consistency, social proof, liking, authority, and scarcity</strong> — as mental shortcuts to make decisions. Compliance professionals exploit these shortcuts to influence behavior, and understanding them is the key to both ethical persuasion and self-defense against manipulation.</p>
+      <p>Cialdini, a Regents' Professor Emeritus of Psychology and Marketing at Arizona State University, spent decades researching why people say "yes." He infiltrated advertising agencies, fundraising organizations, and sales training programs to uncover the tactics used by compliance professionals. The result is one of the most influential books on persuasion ever written, with over 3 million copies sold.</p>
+
+      <div class="actionable-box">
+        <h4>Practical Takeaway</h4>
+        <ul>
+          <li>Before saying yes to any request, ask: "Which principle is being used on me right now?"</li>
+          <li>Free gifts create obligations — recognize uninvited debts and feel free to decline.</li>
+          <li>When you feel pressure from scarcity ("only 2 left!"), remember: scarcity does not equal value.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Six Principles of Influence</h2>
+      <div class="principles-grid">
+        <div class="principle-card reciprocity">
+          <div class="icon">🎁</div>
+          <h3>Reciprocity</h3>
+          <p>We feel obligated to return favors, gifts, and concessions. Even uninvited debts create powerful obligations.</p>
+        </div>
+        <div class="principle-card commitment">
+          <div class="icon">✅</div>
+          <h3>Commitment</h3>
+          <p>Once we make a choice or take a stand, we face pressure to behave consistently with that commitment.</p>
+        </div>
+        <div class="principle-card social-proof">
+          <div class="icon">👥</div>
+          <h3>Social Proof</h3>
+          <p>We look to others to determine correct behavior, especially in uncertain situations.</p>
+        </div>
+        <div class="principle-card liking">
+          <div class="icon">❤️</div>
+          <h3>Liking</h3>
+          <p>We say yes to people we like. Physical attractiveness, similarity, and compliments breed liking.</p>
+        </div>
+        <div class="principle-card authority">
+          <div class="icon">👑</div>
+          <h3>Authority</h3>
+          <p>We obey perceived experts. Titles, clothes, and trappings signal authority — question credentials.</p>
+        </div>
+        <div class="principle-card scarcity">
+          <div class="icon">⏳</div>
+          <h3>Scarcity</h3>
+          <p>We value what is limited. Loss aversion makes scarce opportunities seem more desirable.</p>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/six-principles-diagram.jpg" alt="Six Principles of Influence diagram">
+        <div class="infographic-caption">The six universal principles of influence identified by Robert Cialdini</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Quotes</h2>
+      <div class="quote-block">
+        "A well-known principle of human behavior says that when we ask someone to do us a favor we will be more successful if we provide a reason. People simply like to have reasons for what they do."
+        <cite>— Influence, Chapter 2</cite>
+      </div>
+      <div class="quote-block">
+        "We all fool ourselves from time to time in order to keep our thoughts and beliefs consistent with what we have already done or decided."
+        <cite>— Influence, Chapter 3</cite>
+      </div>
+      <div class="quote-block">
+        "Where all think alike, no one thinks very much."
+        <cite>— Influence, Chapter 4 (quoting Walter Lippmann)</cite>
+      </div>
+      <div class="quote-block">
+        "The idea of potential loss plays a large role in human decision-making."
+        <cite>— Influence, Chapter 7</cite>
+      </div>
+      <div class="quote-block">
+        "We are human because our ancestors learned to share their food and their skills in an honored network of obligation."
+        <cite>— Influence, Chapter 2 (quoting Richard Leakey)</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>Persuasion Tactics Map</h2>
+      <div class="infographic">
+        <img src="images/persuasion-tactics-map.jpg" alt="Persuasion tactics concept map">
+        <div class="infographic-caption">How each principle is exploited in sales, marketing, and compliance</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Chapter-by-Chapter Summary</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 1</span>
+          <h4>Weapons of Influence</h4>
+          <p>Humans use automatic behavior patterns — "click, whirr" responses — as mental shortcuts. Compliance professionals exploit these fixed-action patterns to trigger compliance without thinking.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Click, Whirr</span>
+            <span class="tactic-tag">Fixed-Action Patterns</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 2</span>
+          <h4>Reciprocation: The Old Give and Take...and Take</h4>
+          <p>The reciprocity rule is overpowering. Free samples, small favors, and uninvited debts create obligations that are hard to refuse. The rejection-then-retreat technique uses a large request followed by a smaller one.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Free Samples</span>
+            <span class="tactic-tag">Rejection-Then-Retreat</span>
+            <span class="tactic-tag">Uninvited Debts</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 3</span>
+          <h4>Commitment and Consistency: Hobgoblins of the Mind</h4>
+          <p>Once we commit, we encounter pressure to behave consistently. Written commitments, public declarations, and effortful experiences lock people in. The foot-in-the-door and low-ball tactics exploit this.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Foot-in-the-Door</span>
+            <span class="tactic-tag">Low-Ball</span>
+            <span class="tactic-tag">Public Commitments</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 4</span>
+          <h4>Social Proof: Truths Are Us</h4>
+          <p>We determine what is correct by finding out what others think is correct. Laugh tracks, testimonials, and "fastest growing" labels exploit this. The bystander effect shows social proof can fail when responsibility is diffused.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Testimonials</span>
+            <span class="tactic-tag">Bestseller Lists</span>
+            <span class="tactic-tag">Bystander Effect</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 5</span>
+          <h4>Liking: The Friendly Thief</h4>
+          <p>We prefer to say yes to those we like. Physical attractiveness, similarity, compliments, contact, and cooperation all increase likability. Tupperware parties leverage the liking principle through social bonds.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Attractiveness</span>
+            <span class="tactic-tag">Similarity</span>
+            <span class="tactic-tag">Compliments</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 6</span>
+          <h4>Authority: Directed Deference</h4>
+          <p>We obey perceived experts. The Milgram experiment demonstrated blind obedience to authority. Titles, clothes, and trappings signal authority — but credentials should always be questioned.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Titles</span>
+            <span class="tactic-tag">Uniforms</span>
+            <span class="tactic-tag">Milgram Experiment</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 7</span>
+          <h4>Scarcity: The Rule of the Few</h4>
+          <p>Opportunities seem more valuable when their availability is limited. "Limited time only" and "only 2 left" trigger loss aversion. The cookie jar study proved scarce items are rated more desirable.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Limited Time</span>
+            <span class="tactic-tag">Loss Aversion</span>
+            <span class="tactic-tag">Cookie Jar Study</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 8</span>
+          <h4>Instant Influence: Primitive Consent</h4>
+          <p>Even primitive automaticity mechanisms can be exploited. The epilogue summarizes how all six principles work together and emphasizes the importance of ethical persuasion over manipulation.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Ethical Persuasion</span>
+            <span class="tactic-tag">Automaticity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources & Verification</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Influence:_Science_and_Practice" target="_blank">Wikipedia — Influence: Science and Practice</a></li>
+        <li><a href="https://www.influenceatwork.com/7-principles-of-persuasion/" target="_blank">Cialdini's Official Website — 7 Principles</a></li>
+        <li><a href="https://gummary.com/summary/influence-the-psychology-of-persuasion-summary-robert-b-cialdini" target="_blank">Gummary — Chapter Summary</a></li>
+        <li><a href="https://aibooksummary.com/influence-book-summary/" target="_blank">AI Book Summary — Key Notes</a></li>
+        <li><a href="https://www.ryandelaney.co/book-notes/influence-the-psychology-of-persuasion-robert-cialdini" target="_blank">Ryan Delaney — Book Notes</a></li>
+        <li><a href="https://bookquoters.com/book/influence-the-psychology-of-persuasion" target="_blank">Book Quoters — Verified Quotes</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      Research summary compiled from multiple verified sources. All quotes cross-checked against primary text where available.
+    </footer>
+  </div>
+</body>
+</html>

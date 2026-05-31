@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>影响力 — 书籍研究摘要</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../../fonts/simkai.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🎯";
+      font-size: 4rem;
+    }
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .principle-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .principle-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .principle-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      color: #e6edf3;
+    }
+    .principle-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .principle-card.reciprocity { border-top: 3px solid #22c55e; }
+    .principle-card.commitment { border-top: 3px solid #3b82f6; }
+    .principle-card.social-proof { border-top: 3px solid #a855f7; }
+    .principle-card.liking { border-top: 3px solid #ec4899; }
+    .principle-card.authority { border-top: 3px solid #eab308; }
+    .principle-card.scarcity { border-top: 3px solid #ef4444; }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .principles-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← 返回书单</a>
+      <div class="lang-toggle">
+        <a href="influence.html">EN</a>
+        <a href="influence-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>影响力</h1>
+        <div class="book-author">Robert B. Cialdini</div>
+        <div class="book-meta">Harper Business · 1984年（修订版2006年）· 320页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.21</span>
+          <span class="rating-count">Goodreads (10万+ 评分)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">心理学</span>
+          <span class="concept-tag">说服力</span>
+          <span class="concept-tag">营销</span>
+          <span class="concept-tag">社会心理学</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>执行摘要</h2>
+      <p>人们依赖六种普遍的心理学原则——<strong>互惠、承诺与一致、社会认同、喜好、权威和稀缺</strong>——作为决策的心理捷径。顺从专业人士利用这些捷径来影响行为，而理解这些原则是进行道德说服和防御操纵的关键。</p>
+      <p>西奥迪尼是亚利桑那州立大学心理学与营销学荣休教授，他花了数十年时间研究人们为什么会说"是"。他潜入广告公司、筹款组织和销售培训项目，以揭示顺从专业人士使用的策略。这本书是关于说服力最具影响力的著作之一，全球销量超过300万册。</p>
+
+      <div class="actionable-box">
+        <h4>实用启示</h4>
+        <ul>
+          <li>在答应任何请求之前，问自己："现在对方在用哪一个原则影响我？"</li>
+          <li>免费礼物会创造义务感——认识到这种不请自来的债务，并有权拒绝。</li>
+          <li>当你感到稀缺压力（"只剩2个！"）时，记住：稀缺不等于价值。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>影响力的六大原则</h2>
+      <div class="principles-grid">
+        <div class="principle-card reciprocity">
+          <div class="icon">🎁</div>
+          <h3>互惠</h3>
+          <p>我们感到有义务回报恩惠、礼物和让步。即使是不请自来的债务也会创造强大的义务感。</p>
+        </div>
+        <div class="principle-card commitment">
+          <div class="icon">✅</div>
+          <h3>承诺</h3>
+          <p>一旦我们做出选择或表明立场，就会面临保持一致的压力。书面承诺和公开声明会将人锁定。</p>
+        </div>
+        <div class="principle-card social-proof">
+          <div class="icon">👥</div>
+          <h3>社会认同</h3>
+          <p>我们通过观察他人来确定正确的行为，尤其是在不确定的情况下。</p>
+        </div>
+        <div class="principle-card liking">
+          <div class="icon">❤️</div>
+          <h3>喜好</h3>
+          <p>我们更容易对我们喜欢的人说"是"。外表吸引力、相似性和赞美都会培养好感。</p>
+        </div>
+        <div class="principle-card authority">
+          <div class="icon">👑</div>
+          <h3>权威</h3>
+          <p>我们服从被感知的专家。头衔、服装和象征物都传递权威信号——但要质疑其资质。</p>
+        </div>
+        <div class="principle-card scarcity">
+          <div class="icon">⏳</div>
+          <h3>稀缺</h3>
+          <p>我们重视有限的东西。损失厌恶使稀缺的机会看起来更有吸引力。</p>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/six-principles-diagram.jpg" alt="六大影响力原则图解">
+        <div class="infographic-caption">罗伯特·西奥迪尼识别的六大普遍影响力原则</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心引言</h2>
+      <div class="quote-block">
+        "一个著名的人类行为原则指出，当我们请别人帮忙时，如果给出理由，成功率会更高。人们就是喜欢为自己所做的事找理由。"
+        <cite>——《影响力》，第2章</cite>
+      </div>
+      <div class="quote-block">
+        "我们时不时都会欺骗自己，以便让自己的想法和信念与已经做过或决定过的事保持一致。"
+        <cite>——《影响力》，第3章</cite>
+      </div>
+      <div class="quote-block">
+        "如果所有人都想的一样，那就没人在认真思考。"
+        <cite>——《影响力》，第4章（引用沃尔特·李普曼）</cite>
+      </div>
+      <div class="quote-block">
+        "潜在损失的概念在人类决策中扮演着重要角色。"
+        <cite>——《影响力》，第7章</cite>
+      </div>
+      <div class="quote-block">
+        "我们之所以成为人类，是因为我们的祖先学会了在一个受尊敬的责任网络中分享他们的食物和技能。"
+        <cite>——《影响力》，第2章（引用理查德·利基）</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>说服策略图谱</h2>
+      <div class="infographic">
+        <img src="images/persuasion-tactics-map.jpg" alt="说服策略概念图">
+        <div class="infographic-caption">每个原则如何在销售、营销和顺从中被利用</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>逐章摘要</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第1章</span>
+          <h4>影响力的武器</h4>
+          <p>人类使用自动行为模式——"咔哒，哗"反应——作为心理捷径。顺从专业人士利用这些固定行为模式来触发不经思考的顺从。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">咔哒，哗</span>
+            <span class="tactic-tag">固定行为模式</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第2章</span>
+          <h4>互惠：给予与索取</h4>
+          <p>互惠规则势不可挡。免费样品、小恩惠和不请自来的债务创造了难以拒绝的义务。拒绝-后撤技巧先提大请求，再提小请求。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">免费样品</span>
+            <span class="tactic-tag">拒绝-后撤</span>
+            <span class="tactic-tag">不请自来的债务</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第3章</span>
+          <h4>承诺与一致：思维的枷锁</h4>
+          <p>一旦我们承诺，就会面临保持一致的压力。书面承诺、公开声明和费力经历会将人锁定。登门槛和低球策略利用了这一点。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">登门槛</span>
+            <span class="tactic-tag">低球策略</span>
+            <span class="tactic-tag">公开承诺</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第4章</span>
+          <h4>社会认同：从众心理</h4>
+          <p>我们通过了解他人的想法来确定什么是正确的。罐头笑声、推荐信和"增长最快"的标签都利用了这一点。旁观者效应表明社会认同在责任分散时会失效。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">推荐信</span>
+            <span class="tactic-tag">畅销书榜</span>
+            <span class="tactic-tag">旁观者效应</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第5章</span>
+          <h4>喜好：友好的小偷</h4>
+          <p>我们更愿意对我们喜欢的人说"是"。外表吸引力、相似性、赞美、接触和合作都会增加好感度。特百惠派对通过社交纽带利用喜好原则。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">吸引力</span>
+            <span class="tactic-tag">相似性</span>
+            <span class="tactic-tag">赞美</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第6章</span>
+          <h4>权威：服从命令</h4>
+          <p>我们服从被感知的专家。米尔格拉姆实验展示了对权威的盲目服从。头衔、服装和象征物传递权威信号——但资质应该始终被质疑。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">头衔</span>
+            <span class="tactic-tag">制服</span>
+            <span class="tactic-tag">米尔格拉姆实验</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第7章</span>
+          <h4>稀缺：物以稀为贵</h4>
+          <p>当机会的可获得性有限时，它们显得更有价值。"限时优惠"和"只剩2个"触发损失厌恶。饼干罐研究证明稀缺物品被评为更受欢迎。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">限时优惠</span>
+            <span class="tactic-tag">损失厌恶</span>
+            <span class="tactic-tag">饼干罐实验</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第8章</span>
+          <h4>即时影响：原始顺从</h4>
+          <p>即使是原始的自动性机制也可以被利用。后记总结了六大原则如何协同工作，并强调了道德说服而非操纵的重要性。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">道德说服</span>
+            <span class="tactic-tag">自动性</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Influence:_Science_and_Practice" target="_blank">Wikipedia — Influence: Science and Practice</a></li>
+        <li><a href="https://www.influenceatwork.com/7-principles-of-persuasion/" target="_blank">西奥迪尼官方网站 — 7大原则</a></li>
+        <li><a href="https://gummary.com/summary/influence-the-psychology-of-persuasion-summary-robert-b-cialdini" target="_blank">Gummary — 章节摘要</a></li>
+        <li><a href="https://aibooksummary.com/influence-book-summary/" target="_blank">AI Book Summary — 关键笔记</a></li>
+        <li><a href="https://www.ryandelaney.co/book-notes/influence-the-psychology-of-persuasion-robert-cialdini" target="_blank">Ryan Delaney — 读书笔记</a></li>
+        <li><a href="https://bookquoters.com/book/influence-the-psychology-of-persuasion" target="_blank">Book Quoters — 已验证引言</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      研究摘要综合自多个已验证来源。所有引言在可能的情况下已与原文交叉核对。
+    </footer>
+  </div>
+</body>
+</html>
