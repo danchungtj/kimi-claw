@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>助推 — 书籍研究摘要</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../../fonts/simkai.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🧭";
+      font-size: 4rem;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .comparison-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .comparison-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comparison-card.econs h3 { color: #06b6d4; }
+    .comparison-card.humans h3 { color: #f97316; }
+    .comparison-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .comparison-card li {
+      margin-bottom: 0.4rem;
+    }
+    .nudges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .nudge-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .nudge-card .letter {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin-bottom: 0.25rem;
+    }
+    .nudge-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .nudge-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      .nudges-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← 返回书单</a>
+      <div class="lang-toggle">
+        <a href="nudge.html">EN</a>
+        <a href="nudge-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>助推：如何做出有关健康、财富与幸福的最佳决策</h1>
+        <div class="book-author">Richard H. Thaler & Cass R. Sunstein</div>
+        <div class="book-meta">Yale University Press · 2008年（最终版2021年）· 320页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">3.87</span>
+          <span class="rating-count">Goodreads (9万+ 评分)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">行为经济学</span>
+          <span class="concept-tag">选择架构</span>
+          <span class="concept-tag">公共政策</span>
+          <span class="concept-tag">诺贝尔奖</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>执行摘要</h2>
+      <p>人们不是完全理性的"经济人"——他们是会犯错的"普通人"，依赖心理捷径并且容易受到可预测的偏见影响。通过精心设计选择呈现的方式（"选择架构"），我们可以"助推"人们做出更好的决策，同时不限制他们的自由或改变经济激励。这种方法被称为"自由家长主义"，在尊重自主权的同时改善结果。</p>
+      <p>塞勒（2017年诺贝尔经济学奖得主）和桑斯坦（前白宫信息与监管事务办公室主任）展示了选择架构中的微小变化——如将退休储蓄设为默认选项，或将器官捐赠从选择加入改为选择退出——如何能对行为产生巨大影响。</p>
+
+      <div class="actionable-box">
+        <h4>实用启示</h4>
+        <ul>
+          <li>明智地设置默认选项——大多数人会坚持使用预选选项。</li>
+          <li>减少"污泥"——消除使有益选择变得更困难的摩擦。</li>
+          <li>在为他人设计选择时，不存在所谓"中立"的设计。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>经济人 vs 普通人</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card econs">
+          <h3>经济人</h3>
+          <ul>
+            <li>完全理性</li>
+            <li>无限意志力</li>
+            <li>没有偏见或盲点</li>
+            <li>永远追求最优</li>
+            <li>不受情境影响</li>
+          </ul>
+        </div>
+        <div class="comparison-card humans">
+          <h3>普通人</h3>
+          <ul>
+            <li>容易受偏见影响</li>
+            <li>自控力有限</li>
+            <li>依赖心理捷径</li>
+            <li>常常满足于"足够好"</li>
+            <li>深受情境影响</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/econs-vs-humans.jpg" alt="经济人与普通人对比信息图">
+        <div class="infographic-caption">理性经济人与会犯错的普通人——行为经济学的基础</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心引言</h2>
+      <div class="quote-block">
+        "助推是选择架构的任何方面，它以可预测的方式改变人们的行为，同时不禁止任何选项或显著改变其经济激励。"
+        <cite>——《助推》，引言</cite>
+      </div>
+      <div class="quote-block">
+        "错误的假设是，几乎所有人在几乎所有时间都做出了符合自己最佳利益的选择。"
+        <cite>——《助推》，引言</cite>
+      </div>
+      <div class="quote-block">
+        "当人们不得不放弃某物时，他们感受到的痛苦比获得同样东西时的快乐更强烈。"
+        <cite>——《助推》，第1章（关于损失厌恶）</cite>
+      </div>
+      <div class="quote-block">
+        "默认选项无处不在且威力巨大。"
+        <cite>——《助推》，第5章</cite>
+      </div>
+      <div class="quote-block">
+        "不存在所谓'中立'的设计。"
+        <cite>——《助推》，第5章</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>助推框架（NUDGES）</h2>
+      <div class="nudges-grid">
+        <div class="nudge-card">
+          <div class="letter">N</div>
+          <h3>激励</h3>
+          <p>将激励与期望行为对齐。让成本和收益变得显著且即时。</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">U</div>
+          <h3>理解映射</h3>
+          <p>帮助人们将选择转化为他们能够理解和评估的结果。</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">D</div>
+          <h3>默认选项</h3>
+          <p>将最佳选项设为默认。大多数人会坚持使用预选选项。</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">G</div>
+          <h3>提供反馈</h3>
+          <p>及时提供关于选择后果的信息。带有邻居对比的能源账单。</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">E</div>
+          <h3>预期错误</h3>
+          <p>设计能够预期错误的系统。撤销按钮、确认屏幕、故障保护。</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">S</div>
+          <h3>结构化复杂选择</h3>
+          <p>将压倒性的决策分解为可管理的步骤。减少认知负荷。</p>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/nudges-framework.jpg" alt="助推框架图解">
+        <div class="infographic-caption">塞勒和桑斯坦提出的选择架构六大原则</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第一部分：经济人与普通人</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第1章</span>
+          <h4>偏见与谬误</h4>
+          <p>普通人受到锚定效应、可得性偏见、代表性启发、损失厌恶和现状偏见的困扰。这些可预测的错误将我们与经济理论中理性的"经济人"区分开来。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">锚定效应</span>
+            <span class="tactic-tag">损失厌恶</span>
+            <span class="tactic-tag">现状偏见</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第2章</span>
+          <h4>抵制诱惑</h4>
+          <p>现时偏见导致我们高估即时回报。承诺装置和"尤利西斯契约"帮助我们通过限制未来选择来约束自己实现长期目标。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">现时偏见</span>
+            <span class="tactic-tag">承诺装置</span>
+            <span class="tactic-tag">自我控制</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第3章</span>
+          <h4>跟随群体</h4>
+          <p>社会影响通过从众、信息瀑布和多元无知塑造决策。我们向他人寻求正确行为的线索，有时会导致灾难性后果。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">社会认同</span>
+            <span class="tactic-tag">从众</span>
+            <span class="tactic-tag">信息瀑布</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第二部分：选择架构师的工具</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第4章</span>
+          <h4>何时需要助推？</h4>
+          <p>当市场失灵、人们认知有限或选择复杂且后果延迟时，需要助推。并非每种情况都需要助推。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">市场失灵</span>
+            <span class="tactic-tag">有限理性</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第5章</span>
+          <h4>选择架构</h4>
+          <p>选择架构的六大原则：激励、理解映射、默认选项、提供反馈、预期错误、结构化复杂选择。默认选项是最强大的工具。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">默认选项</span>
+            <span class="tactic-tag">反馈</span>
+            <span class="tactic-tag">错误预防</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第6章</span>
+          <h4>还有更多</h4>
+          <p>选择架构师的额外工具：简化、透明和智能披露。让信息变得可及本身就是一种强大的助推。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">简化</span>
+            <span class="tactic-tag">透明</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第7章</span>
+          <h4>智能披露</h4>
+          <p>要求组织以标准化、机器可读的格式披露信息，赋予消费者权力，并使第三方工具能够帮助人们做出更好的选择。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">数据透明</span>
+            <span class="tactic-tag">消费者赋权</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第8章</span>
+          <h4>污泥</h4>
+          <p>污泥是助推的对立面——使获得有益结果变得更困难的摩擦。消除污泥与添加助推同样重要。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">摩擦</span>
+            <span class="tactic-tag">黑暗模式</span>
+            <span class="tactic-tag">消除污泥</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第三部分：金钱</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第9章</span>
+          <h4>明天储蓄更多</h4>
+          <p>退休计划的自动加入加上自动增加缴款。人们坚持默认选项，几乎不会注意到储蓄率的小幅定时增加。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">自动加入</span>
+            <span class="tactic-tag">自动增加</span>
+            <span class="tactic-tag">退休储蓄</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第10章</span>
+          <h4>助推会永远持续吗？</h4>
+          <p>瑞典的养老金改革表明助推可以有持久效果，但选择过载（500+基金）可能使决策瘫痪。简化很重要。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">选择过载</span>
+            <span class="tactic-tag">长期效果</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第11章</span>
+          <h4>今天借更多</h4>
+          <p>抵押贷款和信用卡利用现时偏见和复杂性。简化披露和限制掠夺性做法可以帮助消费者做出更好的借贷决策。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">抵押贷款</span>
+            <span class="tactic-tag">信用卡</span>
+            <span class="tactic-tag">消费者债务</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第12章</span>
+          <h4>保险：别为小事烦恼</h4>
+          <p>人们过度为小风险投保，而对大风险投保不足。框架和默认选项可以引导人们做出更好的保险选择。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">风险感知</span>
+            <span class="tactic-tag">框架</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第四部分：社会</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第13章</span>
+          <h4>器官捐赠：默认解决方案</h4>
+          <p>从选择加入改为选择退出 dramatically 增加了器官捐赠率。采用推定同意的国家捐赠率比选择加入国家高25-30%。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">选择退出</span>
+            <span class="tactic-tag">选择加入</span>
+            <span class="tactic-tag">推定同意</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第14章</span>
+          <h4>拯救地球</h4>
+          <p>环境助推包括能源反馈（邻居对比）、绿色默认选项和简化回收。小的设计变化可以减少碳足迹。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">能源反馈</span>
+            <span class="tactic-tag">绿色默认</span>
+            <span class="tactic-tag">气候政策</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第五部分：投诉部门</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第15章</span>
+          <h4>关于助推的大惊小怪</h4>
+          <p>回应批评：助推不是强制令，它们是透明的，并且可以在民主上合法。关键是谁决定以及为了什么目的。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">伦理</span>
+            <span class="tactic-tag">透明</span>
+            <span class="tactic-tag">民主</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第16章</span>
+          <h4>助推的未来</h4>
+          <p>助推正在与技术一起发展。个性化助推、AI驱动的选择架构，以及在健康、金融和可持续性方面的全球应用。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">AI助推</span>
+            <span class="tactic-tag">个性化</span>
+            <span class="tactic-tag">全球政策</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Nudge_(book)" target="_blank">Wikipedia — Nudge (book)</a></li>
+        <li><a href="https://thedecisionlab.com/reference-guide/psychology/nudge-theory" target="_blank">The Decision Lab — Nudge Theory</a></li>
+        <li><a href="https://www.shortform.com/summary/nudge-summary-richard-thaler-cass-sunstein" target="_blank">Shortform — 详细摘要</a></li>
+        <li><a href="https://admiredleadership.com/book-summaries/nudge/" target="_blank">Admired Leadership — 摘要</a></li>
+        <li><a href="https://www.goodreads.com/work/quotes/2535409-nudge-improving-decisions-about-health-wealth-and-happiness" target="_blank">Goodreads — 已验证引言</a></li>
+        <li><a href="https://www.barnesandnoble.com/w/nudge-richard-h-thaler/1139311534" target="_blank">Barnes & Noble — 最终版目录</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      研究摘要综合自多个已验证来源。所有引言在可能的情况下已与原文交叉核对。
+    </footer>
+  </div>
+</body>
+</html>

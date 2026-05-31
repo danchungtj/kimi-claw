@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nudge: Improving Decisions About Health, Wealth, and Happiness — Research Summary</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🧭";
+      font-size: 4rem;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .comparison-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .comparison-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comparison-card.econs h3 { color: #06b6d4; }
+    .comparison-card.humans h3 { color: #f97316; }
+    .comparison-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .comparison-card li {
+      margin-bottom: 0.4rem;
+    }
+    .nudges-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .nudge-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .nudge-card .letter {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin-bottom: 0.25rem;
+    }
+    .nudge-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .nudge-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      .nudges-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← Back to Books</a>
+      <div class="lang-toggle">
+        <a href="nudge.html" class="active">EN</a>
+        <a href="nudge-zh.html">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>Nudge: Improving Decisions About Health, Wealth, and Happiness</h1>
+        <div class="book-author">Richard H. Thaler & Cass R. Sunstein</div>
+        <div class="book-meta">Yale University Press · 2008 (Final Edition 2021) · 320 pages</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">3.87</span>
+          <span class="rating-count">Goodreads (90,000+ ratings)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">Behavioral Economics</span>
+          <span class="concept-tag">Choice Architecture</span>
+          <span class="concept-tag">Public Policy</span>
+          <span class="concept-tag">Nobel Prize</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>People are not perfectly rational "Econs" — they are fallible "Humans" who rely on mental shortcuts and are prone to predictable biases. By thoughtfully designing how choices are presented ("choice architecture"), we can "nudge" people toward better decisions without restricting their freedom or changing economic incentives. This approach, called "libertarian paternalism," respects autonomy while improving outcomes.</p>
+      <p>Thaler (winner of the 2017 Nobel Prize in Economic Sciences) and Sunstein (former Administrator of the White House Office of Information and Regulatory Affairs) show how small changes in choice architecture — like making retirement savings the default or changing organ donation from opt-in to opt-out — can have massive impacts on behavior.</p>
+
+      <div class="actionable-box">
+        <h4>Practical Takeaway</h4>
+        <ul>
+          <li>Set defaults wisely — most people stick with pre-selected options.</li>
+          <li>Reduce "sludge" — remove friction that makes beneficial choices harder.</li>
+          <li>When designing choices for others, there is no such thing as "neutral" design.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Econs vs Humans</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card econs">
+          <h3>Econs</h3>
+          <ul>
+            <li>Perfectly rational</li>
+            <li>Unlimited willpower</li>
+            <li>No biases or blind spots</li>
+            <li>Always optimize</li>
+            <li>Never influenced by context</li>
+          </ul>
+        </div>
+        <div class="comparison-card humans">
+          <h3>Humans</h3>
+          <ul>
+            <li>Prone to biases</li>
+            <li>Limited self-control</li>
+            <li>Reliance on mental shortcuts</li>
+            <li>Often satisfice, not optimize</li>
+            <li>Heavily influenced by context</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/econs-vs-humans.jpg" alt="Econs vs Humans comparison infographic">
+        <div class="infographic-caption">Rational Econs vs fallible Humans — the foundation of behavioral economics</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Quotes</h2>
+      <div class="quote-block">
+        "A nudge is any aspect of the choice architecture that alters people's behavior in a predictable way without forbidding any options or significantly changing their economic incentives."
+        <cite>— Nudge, Introduction</cite>
+      </div>
+      <div class="quote-block">
+        "The false assumption is that almost all people, almost all of the time, make choices that are in their best interest or at the very least are better than the choices that would be made by someone else."
+        <cite>— Nudge, Introduction</cite>
+      </div>
+      <div class="quote-block">
+        "When they have to give something up, they are hurt more than they are pleased if they acquire the very same thing."
+        <cite>— Nudge, Chapter 1 (on loss aversion)</cite>
+      </div>
+      <div class="quote-block">
+        "Defaults are ubiquitous and powerful."
+        <cite>— Nudge, Chapter 5</cite>
+      </div>
+      <div class="quote-block">
+        "There is no such thing as a 'neutral' design."
+        <cite>— Nudge, Chapter 5</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>The NUDGES Framework</h2>
+      <div class="nudges-grid">
+        <div class="nudge-card">
+          <div class="letter">N</div>
+          <h3>iNcentives</h3>
+          <p>Align incentives with desired behavior. Make costs and benefits salient and immediate.</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">U</div>
+          <h3>Understand Mappings</h3>
+          <p>Help people translate choices into outcomes they can understand and evaluate.</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">D</div>
+          <h3>Defaults</h3>
+          <p>Set the best option as the default. Most people stick with pre-selected choices.</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">G</div>
+          <h3>Give Feedback</h3>
+          <p>Provide timely information about the consequences of choices. Energy bills with neighbor comparisons.</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">E</div>
+          <h3>Expect Error</h3>
+          <p>Design systems that anticipate mistakes. Undo buttons, confirmation screens, fail-safes.</p>
+        </div>
+        <div class="nudge-card">
+          <div class="letter">S</div>
+          <h3>Structure Complex Choices</h3>
+          <p>Break down overwhelming decisions into manageable steps. Reduce cognitive load.</p>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/nudges-framework.jpg" alt="NUDGES Framework diagram">
+        <div class="infographic-caption">The six principles of choice architecture from Thaler and Sunstein</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part I: Humans and Econs</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 1</span>
+          <h4>Biases and Blunders</h4>
+          <p>Humans suffer from anchoring, availability bias, representativeness, loss aversion, and status quo bias. These predictable errors separate us from the rational "Econs" of economic theory.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Anchoring</span>
+            <span class="tactic-tag">Loss Aversion</span>
+            <span class="tactic-tag">Status Quo Bias</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 2</span>
+          <h4>Resisting Temptation</h4>
+          <p>Present bias leads us to overvalue immediate rewards. Commitment devices and "Ulysses contracts" help us bind ourselves to long-term goals by restricting future choices.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Present Bias</span>
+            <span class="tactic-tag">Commitment Devices</span>
+            <span class="tactic-tag">Self-Control</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 3</span>
+          <h4>Following the Herd</h4>
+          <p>Social influence shapes decisions through conformity, information cascades, and pluralistic ignorance. We look to others for cues about correct behavior, sometimes with disastrous results.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Social Proof</span>
+            <span class="tactic-tag">Conformity</span>
+            <span class="tactic-tag">Information Cascades</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part II: The Tools of the Choice Architect</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 4</span>
+          <h4>When Do We Need a Nudge?</h4>
+          <p>Nudges are needed when markets fail, when people have limited cognition, or when choices are complex and consequences are delayed. Not every situation needs a nudge.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Market Failures</span>
+            <span class="tactic-tag">Bounded Rationality</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 5</span>
+          <h4>Choice Architecture</h4>
+          <p>The six principles of choice architecture: iNcentives, Understand mappings, Defaults, Give feedback, Expect error, Structure complex choices. Defaults are the most powerful tool.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Defaults</span>
+            <span class="tactic-tag">Feedback</span>
+            <span class="tactic-tag">Error Prevention</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 6</span>
+          <h4>But Wait, There's More</h4>
+          <p>Additional tools for choice architects: simplification, transparency, and smart disclosure. Making information accessible is itself a powerful nudge.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Simplification</span>
+            <span class="tactic-tag">Transparency</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 7</span>
+          <h4>Smart Disclosure</h4>
+          <p>Requiring organizations to disclose information in standardized, machine-readable formats empowers consumers and enables third-party tools to help people make better choices.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Data Transparency</span>
+            <span class="tactic-tag">Consumer Empowerment</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 8</span>
+          <h4>#Sludge</h4>
+          <p>Sludge is the opposite of a nudge — friction that makes it harder for people to obtain outcomes that would make them better off. Removing sludge is as important as adding nudges.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Friction</span>
+            <span class="tactic-tag">Dark Patterns</span>
+            <span class="tactic-tag">Sludge Removal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part III: Money</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 9</span>
+          <h4>Save More Tomorrow</h4>
+          <p>Automatic enrollment in retirement plans plus automatic escalation of contributions. People stick with defaults and barely notice small, timed increases in savings rates.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Auto-Enrollment</span>
+            <span class="tactic-tag">Auto-Escalation</span>
+            <span class="tactic-tag">Retirement</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 10</span>
+          <h4>Do Nudges Last Forever?</h4>
+          <p>Swedish pension reform shows that nudges can have lasting effects, but choice overload (500+ funds) can paralyze decision-making. Simplification matters.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Choice Overload</span>
+            <span class="tactic-tag">Long-Term Effects</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 11</span>
+          <h4>Borrow More Today</h4>
+          <p>Mortgages and credit cards exploit present bias and complexity. Simplifying disclosures and restricting predatory practices can help consumers make better borrowing decisions.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Mortgages</span>
+            <span class="tactic-tag">Credit Cards</span>
+            <span class="tactic-tag">Consumer Debt</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 12</span>
+          <h4>Insurance: Don't Sweat the Small Stuff</h4>
+          <p>People over-insure against small risks and under-insure against large ones. Framing and defaults can guide people toward better insurance choices.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Risk Perception</span>
+            <span class="tactic-tag">Framing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part IV: Society</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 13</span>
+          <h4>Organ Donations: The Default Solution</h4>
+          <p>Changing from opt-in to opt-out dramatically increases organ donation rates. Countries with presumed consent have donation rates 25-30% higher than opt-in countries.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Opt-out</span>
+            <span class="tactic-tag">Opt-in</span>
+            <span class="tactic-tag">Presumed Consent</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 14</span>
+          <h4>Saving the Planet</h4>
+          <p>Environmental nudges include energy feedback (neighbor comparisons), green defaults, and simplified recycling. Small design changes can reduce carbon footprints.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Energy Feedback</span>
+            <span class="tactic-tag">Green Defaults</span>
+            <span class="tactic-tag">Climate Policy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part V: The Complaints Department</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 15</span>
+          <h4>Much Ado About Nudging</h4>
+          <p>Addressing criticisms: nudges are not mandates, they are transparent, and they can be democratically legitimate. The key is who decides and for what purpose.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Ethics</span>
+            <span class="tactic-tag">Transparency</span>
+            <span class="tactic-tag">Democracy</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 16</span>
+          <h4>The Future of Nudging</h4>
+          <p>Nudging is evolving with technology. Personalized nudges, AI-driven choice architecture, and global applications in health, finance, and sustainability.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">AI Nudges</span>
+            <span class="tactic-tag">Personalization</span>
+            <span class="tactic-tag">Global Policy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources & Verification</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Nudge_(book)" target="_blank">Wikipedia — Nudge (book)</a></li>
+        <li><a href="https://thedecisionlab.com/reference-guide/psychology/nudge-theory" target="_blank">The Decision Lab — Nudge Theory</a></li>
+        <li><a href="https://www.shortform.com/summary/nudge-summary-richard-thaler-cass-sunstein" target="_blank">Shortform — Detailed Summary</a></li>
+        <li><a href="https://admiredleadership.com/book-summaries/nudge/" target="_blank">Admired Leadership — Summary</a></li>
+        <li><a href="https://www.goodreads.com/work/quotes/2535409-nudge-improving-decisions-about-health-wealth-and-happiness" target="_blank">Goodreads — Verified Quotes</a></li>
+        <li><a href="https://www.barnesandnoble.com/w/nudge-richard-h-thaler/1139311534" target="_blank">Barnes & Noble — Final Edition TOC</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      Research summary compiled from multiple verified sources. All quotes cross-checked against primary text where available.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "econs-vs-humans",
+      "prompt": "Clean educational infographic comparing two types of decision-makers. Dark background (#0d1117). Left side labeled ECONS in bright cyan (#06b6d4): Rational, Perfect Information, Self-Controlled, Optimizing, No Biases. Icons: calculator, robot, brain with gears. Right side labeled HUMANS in warm orange (#f97316): Biased, Limited Information, Impulsive, Satisficing, Predictable Errors. Icons: heart, person thinking, brain with shortcuts. Center dividing line. Bullet points under each. Professional textbook quality, minimal text, clear visual hierarchy. White and light gray text on dark background."
+    },
+    {
+      "name": "nudges-framework",
+      "prompt": "Dark background (#0d1117) infographic showing the NUDGES framework. Six colored hexagons or blocks arranged vertically or in a circle: iNcentives (green, dollar sign), Understand mappings (blue, map icon), Defaults (purple, checkmark in box), Give feedback (yellow, speech bubble), Expect error (orange, warning triangle), Structure complex choices (red, puzzle pieces). Each block has the letter, name, and a 2-word description. Title at top: NUDGES FRAMEWORK. Professional infographic style, clean vector-like appearance, minimal text, icons. White text on dark background."
+    }
+  ]
+}
