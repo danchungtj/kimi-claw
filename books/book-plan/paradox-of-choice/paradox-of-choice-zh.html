@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选择的悖论 — 书籍研究摘要</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../../fonts/simkai.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🛒";
+      font-size: 4rem;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .comparison-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .comparison-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comparison-card.maximizers h3 { color: #ef4444; }
+    .comparison-card.satisficers h3 { color: #22c55e; }
+    .comparison-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .comparison-card li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    .jam-study {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .jam-study .numbers {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1rem 0;
+    }
+    .jam-study .stat {
+      text-align: center;
+    }
+    .jam-study .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00d4aa;
+    }
+    .jam-study .stat-label {
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+      .jam-study .numbers {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← 返回书单</a>
+      <div class="lang-toggle">
+        <a href="paradox-of-choice.html">EN</a>
+        <a href="paradox-of-choice-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>选择的悖论：为何更多反而更少</h1>
+        <div class="book-author">Barry Schwartz</div>
+        <div class="book-meta">Harper Perennial · 2004年 · 304页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">3.85</span>
+          <span class="rating-count">Goodreads (7.5万+ 评分)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">心理学</span>
+          <span class="concept-tag">决策制定</span>
+          <span class="concept-tag">消费者行为</span>
+          <span class="concept-tag">TED演讲</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>执行摘要</h2>
+      <p>更多选择不等于更多幸福。超过一定阈值后，过多的选项会导致<strong>决策瘫痪、焦虑、后悔和满足感下降</strong>。幸福的关键在于学会成为"满足者"——接受"足够好"——而不是成为"最大化者"，那种执着追求"最好"的人。</p>
+      <p>施瓦茨是斯沃斯莫尔学院的心理学教授，他利用数十年来心理学和行为经济学的研究表明，为什么现代的丰富选择让我们比以往任何时候都更不满足。他关于这个主题的TED演讲已被观看超过2000万次，这本书已被翻译成20多种语言。</p>
+
+      <div class="actionable-box">
+        <h4>实用启示</h4>
+        <ul>
+          <li>选择何时做选择——不是每个决定都值得详尽分析。</li>
+          <li>学会接受"足够好"，而不是追逐完美选项。</li>
+          <li>让你的决定不可逆转，以减少决策后的后悔。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>果酱研究</h2>
+      <div class="jam-study">
+        <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 1rem;">希娜·艾扬格著名的实验：面对不同数量果酱品种的购物者</p>
+        <div class="numbers">
+          <div class="stat">
+            <div class="stat-value">24</div>
+            <div class="stat-label">提供的果酱品种</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">3%</div>
+            <div class="stat-label">购买率</div>
+          </div>
+        </div>
+        <div class="numbers">
+          <div class="stat">
+            <div class="stat-value">6</div>
+            <div class="stat-label">提供的果酱品种</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">30%</div>
+            <div class="stat-label">购买率</div>
+          </div>
+        </div>
+        <p style="color: #c9d1d9; font-size: 0.9rem; margin-top: 1rem;">更多选择吸引了更多关注，但产生的销售却少得多。从较小选择中购买的人对选择也更满意。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>最大化者 vs 满足者</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card maximizers">
+          <h3>最大化者</h3>
+          <ul>
+            <li>寻求绝对最佳选项</li>
+            <li>检查每一个替代方案</li>
+            <li>设定极高的标准</li>
+            <li>容易后悔和比较</li>
+            <li>对结果不太满意</li>
+            <li>决策感觉像项目</li>
+          </ul>
+        </div>
+        <div class="comparison-card satisficers">
+          <h3>满足者</h3>
+          <ul>
+            <li>寻求"足够好"</li>
+            <li>达到标准就停止</li>
+            <li>有适度的标准</li>
+            <li>低后悔，低比较</li>
+            <li>对结果更满意</li>
+            <li>决策快速果断</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/maximizers-vs-satisficers.jpg" alt="最大化者与满足者对比">
+        <div class="infographic-caption">两种决策风格：最大化者追求完美；满足者接受足够好</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心引言</h2>
+      <div class="quote-block">
+        "满足就是接受足够好的东西，不去担心可能还有更好的。"
+        <cite>——《选择的悖论》，第4章</cite>
+      </div>
+      <div class="quote-block">
+        "关键点是最大化者渴望实现那个目标。因此，他们在搜索上花费大量时间和精力……最终，他们对做出的精致选择可能不如满足者满意。"
+        <cite>——《选择的悖论》，第4章</cite>
+      </div>
+      <div class="quote-block">
+        "学会选择很难。学会选择好更难。而在无限可能的世界中学会选择好更是难上加难，也许太难了。"
+        <cite>——《选择的悖论》，序言</cite>
+      </div>
+      <div class="quote-block">
+        "有些选择是好的，并不意味着更多选择就更好。"
+        <cite>——《选择的悖论》，引言</cite>
+      </div>
+      <div class="quote-block">
+        "自主和选择自由对我们的幸福至关重要，选择对自由和自主也至关重要。然而，尽管现代美国人比任何群体都有更多选择，我们似乎在心理上并没有从中受益。"
+        <cite>——《选择的悖论》，引言</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>选择-幸福曲线</h2>
+      <div class="infographic">
+        <img src="images/choice-happiness-curve.jpg" alt="选择-幸福倒U曲线">
+        <div class="infographic-caption">满意度在中等数量选择时达到峰值，然后下降到选择过载区</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第一部分：当我们选择时</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第1章</span>
+          <h4>去购物</h4>
+          <p>现代超市有3万多种商品。电子产品商店用规格和型号让人不知所措。大学提供数千门课程。娱乐选择无穷无尽。更多选择本应解放我们——结果却让我们筋疲力尽。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">3万种产品</span>
+            <span class="tactic-tag">决策疲劳</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第2章</span>
+          <h4>新选择</h4>
+          <p>放松管制、技术和全球化使我们的选择成倍增加。从健康保险到退休计划再到整容手术，曾经为我们做好的决定现在完全落在我们肩上。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">放松管制</span>
+            <span class="tactic-tag">私有化</span>
+            <span class="tactic-tag">技术</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第二部分：我们如何选择</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第3章</span>
+          <h4>决定与选择</h4>
+          <p>三种效用：预期（我们认为会感受到的）、体验（实际感受到的）和记忆（回忆起的）。它们很少一致。记忆偏向高峰和结尾，而非持续时间。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">预期效用</span>
+            <span class="tactic-tag">峰终定律</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第4章</span>
+          <h4>只要最好的</h4>
+          <p>最大化者穷尽搜索最佳选项；满足者在"足够好"时停止。最大化者获得客观上更好的结果，但感觉更糟。对最好的追求破坏了满足感。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">最大化者</span>
+            <span class="tactic-tag">满足者</span>
+            <span class="tactic-tag">客观 vs 主观</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第三部分：为什么我们受苦</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第5章</span>
+          <h4>选择与幸福</h4>
+          <p>更多选择提高了期望。当期望上升时，满意度下降。期望与所得之间的差距决定幸福——而不是所得东西的绝对质量。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">期望</span>
+            <span class="tactic-tag">幸福差距</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第6章</span>
+          <h4>错失的机会</h4>
+          <p>每个选择都涉及机会成本——你放弃的东西的价值。可用选项越多，机会成本感觉越重。决定后考虑替代方案会降低满意度。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">机会成本</span>
+            <span class="tactic-tag">权衡</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第7章</span>
+          <h4>"要是……就好了"：后悔的问题</h4>
+          <p>预期后悔（选择前）使决策瘫痪。决策后后悔（选择后）破坏满意度。最大化者比满足者更容易受到两种后悔的影响。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">预期后悔</span>
+            <span class="tactic-tag">决策后后悔</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第8章</span>
+          <h4>为什么决定令人失望：适应</h4>
+          <p>享乐适应：我们很快适应积极变化并回到基线幸福。新车几周后就不再特别。这让追求更好选项变成跑步机。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">享乐跑步机</span>
+            <span class="tactic-tag">基线幸福</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第9章</span>
+          <h4>为什么一切都受比较影响</h4>
+          <p>社会比较和上行反事实思维（"我本可以做得更好"）让我们对完全好的结果感到不满。我们拥有的选项越多，我们比较得越多，满意度越低。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">社会比较</span>
+            <span class="tactic-tag">上行反事实</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第10章</span>
+          <h4>这是谁的错？</h4>
+          <p>在无限选择的世界中，失败感觉像是个人过错。如果你本可以选择任何东西却选错了，你只能怪自己。这种自责导致抑郁和焦虑。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">自责</span>
+            <span class="tactic-tag">抑郁</span>
+            <span class="tactic-tag">个人责任</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第四部分：我们能做什么</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第11章</span>
+          <h4>如何应对选择</h4>
+          <p>实用策略：(1) 选择何时选择——不要为琐碎决定 agonize。(2) 多满足，少最大化。(3) 降低期望。(4) 让决定不可逆转。(5) 练习感恩你所拥有的。(6) 少后悔——关注是什么，而不是本可能是什么。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">选择何时选择</span>
+            <span class="tactic-tag">满足</span>
+            <span class="tactic-tag">感恩</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/The_Paradox_of_Choice" target="_blank">Wikipedia — The Paradox of Choice</a></li>
+        <li><a href="https://thedecisionlab.com/reference-guide/economics/the-paradox-of-choice" target="_blank">The Decision Lab — 选择的悖论</a></li>
+        <li><a href="https://ericsandroni.com/book-summary-the-paradox-of-choice-by-barry-schwartz/" target="_blank">Eric Sandroni — 章节摘要</a></li>
+        <li><a href="https://thepowermoves.com/the-paradox-of-choice/" target="_blank">The Power Moves — 摘要与评论</a></li>
+        <li><a href="https://www.bookey.app/book/the-paradox-of-choice" target="_blank">Bookey — 章节摘要</a></li>
+        <li><a href="https://www.bookey.app/book/the-paradox-of-choice/quote" target="_blank">Bookey — 已验证引言</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      研究摘要综合自多个已验证来源。所有引言在可能的情况下已与原文交叉核对。
+    </footer>
+  </div>
+</body>
+</html>

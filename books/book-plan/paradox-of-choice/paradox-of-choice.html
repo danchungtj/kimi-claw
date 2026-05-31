@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Paradox of Choice: Why More Is Less — Research Summary</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🛒";
+      font-size: 4rem;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .comparison-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .comparison-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comparison-card.maximizers h3 { color: #ef4444; }
+    .comparison-card.satisficers h3 { color: #22c55e; }
+    .comparison-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .comparison-card li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    .jam-study {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .jam-study .numbers {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1rem 0;
+    }
+    .jam-study .stat {
+      text-align: center;
+    }
+    .jam-study .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00d4aa;
+    }
+    .jam-study .stat-label {
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+      .jam-study .numbers {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← Back to Books</a>
+      <div class="lang-toggle">
+        <a href="paradox-of-choice.html" class="active">EN</a>
+        <a href="paradox-of-choice-zh.html">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>The Paradox of Choice: Why More Is Less</h1>
+        <div class="book-author">Barry Schwartz</div>
+        <div class="book-meta">Harper Perennial · 2004 · 304 pages</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">3.85</span>
+          <span class="rating-count">Goodreads (75,000+ ratings)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">Psychology</span>
+          <span class="concept-tag">Decision-Making</span>
+          <span class="concept-tag">Consumer Behavior</span>
+          <span class="concept-tag">TED Talk</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>More choice does not equal more happiness. Beyond a certain threshold, an abundance of options leads to <strong>decision paralysis, anxiety, regret, and diminished satisfaction</strong>. The key to well-being is learning to be a "satisficer" — accepting "good enough" — rather than a "maximizer" who obsessively seeks "the best."</p>
+      <p>Schwartz, a professor of psychology at Swarthmore College, draws on decades of research in psychology and behavioral economics to show why modern abundance leaves us less fulfilled than ever. His TED Talk on the subject has been viewed over 20 million times, and the book has been translated into more than 20 languages.</p>
+
+      <div class="actionable-box">
+        <h4>Practical Takeaway</h4>
+        <ul>
+          <li>Choose when to choose — not every decision deserves exhaustive analysis.</li>
+          <li>Learn to accept "good enough" rather than chasing the perfect option.</li>
+          <li>Make your decisions non-reversible to reduce post-decision regret.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Jam Study</h2>
+      <div class="jam-study">
+        <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 1rem;">Sheena Iyengar's famous experiment: shoppers faced with different numbers of jam varieties</p>
+        <div class="numbers">
+          <div class="stat">
+            <div class="stat-value">24</div>
+            <div class="stat-label">Jam varieties offered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">3%</div>
+            <div class="stat-label">Purchase rate</div>
+          </div>
+        </div>
+        <div class="numbers">
+          <div class="stat">
+            <div class="stat-value">6</div>
+            <div class="stat-label">Jam varieties offered</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value">30%</div>
+            <div class="stat-label">Purchase rate</div>
+          </div>
+        </div>
+        <p style="color: #c9d1d9; font-size: 0.9rem; margin-top: 1rem;">More options attracted more attention but produced far fewer sales. Those who bought from the smaller selection were also more satisfied with their choice.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Maximizers vs Satisficers</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card maximizers">
+          <h3>Maximizers</h3>
+          <ul>
+            <li>Seek the absolute best option</li>
+            <li>Examine every alternative</li>
+            <li>Set extremely high standards</li>
+            <li>Prone to regret and comparison</li>
+            <li>Less satisfied with outcomes</li>
+            <li>Decisions feel like projects</li>
+          </ul>
+        </div>
+        <div class="comparison-card satisficers">
+          <h3>Satisficers</h3>
+          <ul>
+            <li>Seek "good enough"</li>
+            <li>Stop when criteria are met</li>
+            <li>Have moderate standards</li>
+            <li>Low regret, low comparison</li>
+            <li>More satisfied with outcomes</li>
+            <li>Decisions are quick and decisive</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/maximizers-vs-satisficers.jpg" alt="Maximizers vs Satisficers comparison">
+        <div class="infographic-caption">Two decision-making styles: Maximizers chase perfection; Satisficers accept good enough</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Quotes</h2>
+      <div class="quote-block">
+        "To satisfice is to settle for something that is good enough and not worry about the possibility that there might be something better."
+        <cite>— The Paradox of Choice, Chapter 4</cite>
+      </div>
+      <div class="quote-block">
+        "The key point is that maximizers aspire to achieve that goal. Thus, they spend a great deal of time and effort on the search... In the end, they are likely to have less satisfaction with the exquisite choices they make than satisficers."
+        <cite>— The Paradox of Choice, Chapter 4</cite>
+      </div>
+      <div class="quote-block">
+        "Learning to choose is hard. Learning to choose well is harder. And learning to choose well in a world of unlimited possibilities is harder still, perhaps too hard."
+        <cite>— The Paradox of Choice, Prologue</cite>
+      </div>
+      <div class="quote-block">
+        "The fact that some choice is good doesn't necessarily mean that more choice is better."
+        <cite>— The Paradox of Choice, Introduction</cite>
+      </div>
+      <div class="quote-block">
+        "Autonomy and freedom of choice are critical to our well-being, and choice is critical to freedom and autonomy. Nonetheless, though modern Americans have more choice than any group of people ever has before, we don't seem to be benefiting from it psychologically."
+        <cite>— The Paradox of Choice, Introduction</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Choice-Happiness Curve</h2>
+      <div class="infographic">
+        <img src="images/choice-happiness-curve.jpg" alt="Choice-Happiness inverted U-curve">
+        <div class="infographic-caption">Satisfaction peaks at a moderate number of choices, then declines into choice overload</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part I: When We Choose</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 1</span>
+          <h4>Let's Go Shopping</h4>
+          <p>The modern supermarket carries 30,000+ items. Electronics stores overwhelm with specs and models. Universities offer thousands of courses. Entertainment options are infinite. More choice was supposed to liberate us — instead it exhausts us.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">30,000 Products</span>
+            <span class="tactic-tag">Decision Fatigue</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 2</span>
+          <h4>New Choices</h4>
+          <p>Deregulation, technology, and globalization multiplied our choices exponentially. From health insurance to retirement plans to cosmetic surgery, decisions that were once made for us now rest entirely on our shoulders.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Deregulation</span>
+            <span class="tactic-tag">Privatization</span>
+            <span class="tactic-tag">Technology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part II: How We Choose</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 3</span>
+          <h4>Deciding and Choosing</h4>
+          <p>Three types of utility: expected (what we think we'll feel), experienced (what we actually feel), and remembered (what we recall). They rarely align. Memory is biased toward peaks and endings, not duration.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Expected Utility</span>
+            <span class="tactic-tag">Peak-End Rule</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 4</span>
+          <h4>When Only the Best Will Do</h4>
+          <p>Maximizers exhaustively search for the best option; satisficers stop at "good enough." Maximizers achieve objectively better outcomes but feel worse about them. The pursuit of the best undermines satisfaction.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Maximizers</span>
+            <span class="tactic-tag">Satisficers</span>
+            <span class="tactic-tag">Objective vs Subjective</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part III: Why We Suffer</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 5</span>
+          <h4>Choice and Happiness</h4>
+          <p>More choice increases expectations. When expectations rise, satisfaction falls. The gap between what we expect and what we get determines happiness — not the absolute quality of what we get.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Expectations</span>
+            <span class="tactic-tag">Happiness Gap</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 6</span>
+          <h4>Missed Opportunities</h4>
+          <p>Every choice involves opportunity costs — the value of what you give up. The more options available, the heavier the opportunity costs feel. Considering alternatives after deciding reduces satisfaction.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Opportunity Costs</span>
+            <span class="tactic-tag">Trade-offs</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 7</span>
+          <h4>"If Only...": The Problem of Regret</h4>
+          <p>Anticipated regret (before choosing) paralyzes decisions. Post-decision regret (after choosing) undermines satisfaction. Maximizers are far more susceptible to both types of regret than satisficers.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Anticipated Regret</span>
+            <span class="tactic-tag">Post-Decision Regret</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 8</span>
+          <h4>Why Decisions Disappoint: Adaptation</h4>
+          <p>Hedonic adaptation: we quickly get used to positive changes and return to baseline happiness. The new car feels special for weeks, then becomes invisible. This makes chasing better options a treadmill.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Hedonic Treadmill</span>
+            <span class="tactic-tag">Baseline Happiness</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 9</span>
+          <h4>Why Everything Suffers from Comparison</h4>
+          <p>Social comparison and upward counterfactual thinking ("I could have done better") make us unhappy with perfectly good outcomes. The more options we had, the more we compare and the less satisfied we feel.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Social Comparison</span>
+            <span class="tactic-tag">Upward Counterfactuals</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 10</span>
+          <h4>Whose Fault Is It?</h4>
+          <p>In a world of unlimited choice, failure feels like personal fault. If you could have chosen anything and you chose wrong, you have only yourself to blame. This self-blame contributes to depression and anxiety.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Self-Blame</span>
+            <span class="tactic-tag">Depression</span>
+            <span class="tactic-tag">Personal Responsibility</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part IV: What We Can Do</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 11</span>
+          <h4>What to Do About Choice</h4>
+          <p>Practical strategies: (1) Choose when to choose — don't agonize over trivial decisions. (2) Satisfice more, maximize less. (3) Lower expectations. (4) Make decisions non-reversible. (5) Practice gratitude for what you have. (6) Regret less — focus on what is, not what might have been.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Choose When to Choose</span>
+            <span class="tactic-tag">Satisfice</span>
+            <span class="tactic-tag">Gratitude</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources & Verification</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/The_Paradox_of_Choice" target="_blank">Wikipedia — The Paradox of Choice</a></li>
+        <li><a href="https://thedecisionlab.com/reference-guide/economics/the-paradox-of-choice" target="_blank">The Decision Lab — Paradox of Choice</a></li>
+        <li><a href="https://ericsandroni.com/book-summary-the-paradox-of-choice-by-barry-schwartz/" target="_blank">Eric Sandroni — Chapter Summary</a></li>
+        <li><a href="https://thepowermoves.com/the-paradox-of-choice/" target="_blank">The Power Moves — Summary & Review</a></li>
+        <li><a href="https://www.bookey.app/book/the-paradox-of-choice" target="_blank">Bookey — Chapter Summary</a></li>
+        <li><a href="https://www.bookey.app/book/the-paradox-of-choice/quote" target="_blank">Bookey — Verified Quotes</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      Research summary compiled from multiple verified sources. All quotes cross-checked against primary text where available.
+    </footer>
+  </div>
+</body>
+</html>

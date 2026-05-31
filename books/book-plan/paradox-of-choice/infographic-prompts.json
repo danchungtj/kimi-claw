@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "maximizers-vs-satisficers",
+      "prompt": "Clean educational infographic comparing two decision-making styles. Dark background (#0d1117). Left side labeled MAXIMIZERS in bright red (#ef4444): Seeks the Best, Exhaustive Search, High Standards, Prone to Regret, Less Satisfied. Icons: magnifying glass, trophy, stressed face. Right side labeled SATISFICERS in bright green (#22c55e): Seeks Good Enough, Stops at Criteria, Moderate Standards, Low Regret, More Satisfied. Icons: checkmark, smiley face, relaxed person. Center dividing line. Bullet points under each. Professional textbook quality, minimal text, clear visual hierarchy. White and light gray text on dark background."
+    },
+    {
+      "name": "choice-happiness-curve",
+      "prompt": "Dark background (#0d1117) line chart infographic showing the relationship between number of choices and happiness/satisfaction. X-axis: Number of Choices (low to high). Y-axis: Satisfaction Level. Curve starts low, rises to a peak in the middle, then declines sharply as choices increase. Label the peak 'Sweet Spot' and the decline zone 'Choice Overload'. Add annotations: 'Paralysis' at high choice end, 'Regret' arrow pointing down, 'Anxiety' cloud icon. Clean professional infographic style with teal (#00d4aa) accent line. Minimal text, icons. White text on dark background."
+    }
+  ]
+}
