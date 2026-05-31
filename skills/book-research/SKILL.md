@@ -260,7 +260,7 @@ python scripts/compress.py --dir "./books/images/[book-slug]"
 ## Phase 6: Create HTML Page
 
 ### Step 6.1: HTML Structure
-```
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -297,32 +297,73 @@ python scripts/compress.py --dir "./books/images/[book-slug]"
 
 ```
 books/
+  index.html                    ← Library landing page (links all books)
   [book-slug]/
-    index.html          ← Main research page
-    plan.md             ← User-reviewed plan
-    sources.md          ← Research sources
-  images/
-    [book-slug]/
-      chapter-1-summary.jpg
-      chapter-2-summary.jpg
+    [book-slug].html            ← Main research page (EN)
+    [book-slug]-zh.html         ← Chinese version (if requested)
+    plan.md                     ← User-reviewed plan
+    sources.md                  ← Research sources
+    images/
       concept-map.jpg
       framework-1.jpg
 ```
 
 ---
 
+## Phase 7: Bilingual Output (Optional)
+
+When user requests Chinese version:
+
+### Step 7.1: Create Chinese HTML
+- Copy English HTML to `[book-slug]-zh.html`
+- Translate all content while preserving structure
+- Load Kaiti font: `src: url('../fonts/simkai.ttf') format('truetype')`
+- Set `<html lang="zh-CN">`
+- Update language toggle links between EN/中文 versions
+
+### Step 7.2: Chinese Content Standards
+- Use established Chinese book title if available (e.g., 思考，快与慢)
+- Keep author name in original English
+- Translate chapter titles meaningfully, not literally
+- Maintain all infographics (images are language-agnostic)
+
+---
+
+## Autonomous Mode
+
+When user says "work autonomously", "don't wait for input", "complete everything", or similar:
+
+1. **Skip plan approval** — create plan.md for reference but do NOT wait for user approval
+2. **Auto-proceed through all phases** — research → plan → content → verification → infographics → HTML → bilingual (if requested)
+3. **Self-correct** — if a quote can't be verified, flag it and continue; don't halt
+4. **Auto-generate infographics** — create prompts, run replicate_batch.py, run compress.py without asking
+5. **Auto-build both languages** — if user mentions Chinese or bilingual, build EN + 中文 together
+6. **Auto-update library** — append new book card to `/books/index.html`
+
+### .env Location
+All API keys load from: `e:\AI CODING\= DAN PROJECTS\kimi-claw\.env`
+- `REPLICATE_API_TOKEN` for image generation
+- `SILICON_FLOW_API_KEY` for Chinese text tasks (if needed)
+
+---
+
 ## Hard Rules
 
-1. **Always create markdown plan first** — present to user for approval before content creation
+1. **Always create markdown plan first** — present to user for approval before content creation (unless autonomous mode)
 2. **Verify quotes against sources** — never claim something is from the book without verification
 3. **Use Replicate for infographics** — compress to <100KB before inserting
 4. **Actionable insights required** — every chapter must include "what to do with this"
 5. **PDF workflow:** If user provides PDF, use `pdf-to-markdown` skill first
 6. **No PDF:** Fall back to web research from YouTube, podcasts, Substack, summaries
+7. **HTML page naming:** Use `[book-slug].html` not `index.html` inside the book folder
+8. **Bilingual when requested:** Create both EN and 中文 versions with language toggle
+9. **Library landing page:** Update `/books/index.html` to link each new book summary
+10. **Autonomous completion:** When user requests autonomous mode, complete all phases without stopping for approval
 
 ## Skills Used
 
 - `pdf-to-markdown` — Extract content if PDF provided
-- `replicate-image-generation` — Generate infographics
+- `replicate-image-generation` — Generate infographics (loads REPLICATE_API_TOKEN from .env)
 - `research-debunker` — Fact-check controversial claims in the book
-- `chinese-page-audit` — If creating bilingual version
+- `chinese-page-audit` — Verify Chinese page fonts and fallbacks
+- `i18n-localization` — Chinese localization guidance

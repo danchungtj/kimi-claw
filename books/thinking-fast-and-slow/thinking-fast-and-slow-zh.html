@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思考，快与慢 — 书籍研究摘要</title>
+  <link rel="stylesheet" href="../research/research.css">
+  <link rel="stylesheet" href="book.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../fonts/simkai.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    h1, h2, h3, h4 {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🧠";
+      font-size: 4rem;
+    }
+    .two-systems-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .system-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .system-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .system-card.s1 h3 { color: #f97316; }
+    .system-card.s2 h3 { color: #06b6d4; }
+    .system-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .system-card li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    @media (max-width: 640px) {
+      .two-systems-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← 返回书单</a>
+      <div class="lang-toggle">
+        <a href="thinking-fast-and-slow.html">EN</a>
+        <a href="thinking-fast-and-slow-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>思考，快与慢</h1>
+        <div class="book-author">丹尼尔·卡尼曼</div>
+        <div class="book-meta">Farrar, Straus and Giroux · 2011年 · 499页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.17</span>
+          <span class="rating-count">Goodreads (30万+ 评分)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">心理学</span>
+          <span class="concept-tag">行为经济学</span>
+          <span class="concept-tag">认知科学</span>
+          <span class="concept-tag">诺贝尔奖</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>执行摘要</h2>
+      <p>人类思维通过两个截然不同的系统运作。<strong>系统1</strong>快速、自动、直觉化——它毫不费力地产生印象和感受。<strong>系统2</strong>缓慢、审慎、分析化——它处理复杂推理，但懒惰且容易耗尽。大多数判断错误源于我们过度信任直觉化的系统1思维，而在应该启用系统2时未能这样做。</p>
+      <p>卡尼曼是2002年诺贝尔经济学奖得主（与阿莫斯·特沃斯基合作），他花了数十年时间绘制扭曲人类决策的系统性偏见图谱。这本书是该项研究的权威综合。</p>
+
+      <div class="actionable-box">
+        <h4>实用启示</h4>
+        <ul>
+          <li>面对重要决策时，停下来问自己："我是在回答正确的问题，还是用一个更简单的问题替代了它？"</li>
+          <li>对自己的信心保持怀疑——信心反映的是故事的连贯性，而非证据的质量。</li>
+          <li>做预测时，永远先从"外部视角"（基础概率）开始，再用具体情况进行调整。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>两个系统</h2>
+      <div class="two-systems-grid">
+        <div class="system-card s1">
+          <h3>系统1</h3>
+          <ul>
+            <li>快速、自动、始终运行</li>
+            <li>毫不费力、情绪化、直觉化</li>
+            <li>产生印象和感受</li>
+            <li>依赖启发式和联想</li>
+            <li>无法关闭</li>
+          </ul>
+        </div>
+        <div class="system-card s2">
+          <h3>系统2</h3>
+          <ul>
+            <li>缓慢、审慎、费力</li>
+            <li>逻辑化、分析化、计算化</li>
+            <li>处理复杂问题</li>
+            <li>容量有限——容易耗尽</li>
+            <li>经常接受系统1的建议</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/system1-vs-system2.jpg" alt="系统1与系统2对比信息图">
+        <div class="infographic-caption">系统1（快速、直觉）与系统2（缓慢、分析）对比</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心引言</h2>
+      <div class="quote-block">
+        "生活中没有什么事情在你思考它的时候，会像你以为的那么重要。"
+        <cite>——《思考，快与慢》，第38章</cite>
+      </div>
+      <div class="quote-block">
+        "你所看到的就是全部。"
+        <cite>—— WYSIATI原则，第7章</cite>
+      </div>
+      <div class="quote-block">
+        "人们对自己信念的信心，不是衡量证据质量的指标，而是心智成功构建的故事的连贯性的指标。"
+        <cite>—— 第20章，《有效性的错觉》</cite>
+      </div>
+      <div class="quote-block">
+        "我们倾向于高估自己对世界的理解程度，同时低估偶然性的作用。"
+        <cite>—— 第19章，《理解的错觉》</cite>
+      </div>
+      <div class="quote-block">
+        "智力不仅仅是推理的能力；它还包括在记忆中寻找相关材料以及在需要时调动注意力的能力。"
+        <cite>—— 第2章，《注意力与努力》</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>认知偏见图谱</h2>
+      <div class="infographic">
+        <img src="images/cognitive-bias-map.jpg" alt="认知偏见概念图">
+        <div class="infographic-caption">书中主要认知偏见，从系统1的捷径延伸而出</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第一部分：两个系统</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第1章</span>
+          <h4>故事的主角</h4>
+          <p>系统1与系统2作为驱动人类思维的两位"主角"被引入。系统1处理自动化事务；系统2处理费力事务。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第2章</span>
+          <h4>注意力与努力</h4>
+          <p>注意力是一种有限资源。费力的任务相互竞争。当系统2忙碌或疲惫时，人们会默认使用系统1。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第3章</span>
+          <h4>懒惰的控制器</h4>
+          <p>系统2是一个"懒惰的控制器"，经常不经审查就接受系统1的建议。许多错误并非源于无能，而是源于未能启用推理。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第4章</span>
+          <h4>联想机器</h4>
+          <p>想法、图像和情绪自动关联。情境在不知不觉中塑造感知。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第5章</span>
+          <h4>认知放松</h4>
+          <p>熟悉、清晰、重复的信息让人感觉真实。认知放松滋生信任；认知紧张触发怀疑但人们倾向于回避。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第6章</span>
+          <h4>规范、惊讶与原因</h4>
+          <p>系统1将事件与规范比较并寻找原因。人类偏好连贯的故事而非不确定性，即使事件是随机的。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第7章</span>
+          <h4> jumping to conclusions 的机器</h4>
+          <p>WYSIATI：系统1从现有信息构建最佳故事，从不问"我遗漏了什么？"这导致过度自信。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第8章</span>
+          <h4>判断如何发生</h4>
+          <p>系统1产生印象；系统2可能认可或纠正。大多数判断是直觉性的，推理只是事后补充。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第9章</span>
+          <h4>回答一个更简单的问题</h4>
+          <p>替代：面对困难问题时，系统1用一个更简单的问题替代它并回答那个问题。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第二部分：启发式与偏见</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第10章</span>
+          <h4>小数定律</h4>
+          <p>人们过度信任小样本，将其视为整体的代表。小样本的错误率很高。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第11章</span>
+          <h4>锚定效应</h4>
+          <p>初始数字（锚点）不成比例地影响估计。即使是随机锚点也会扭曲判断。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第12章</span>
+          <h4>可得性的科学</h4>
+          <p>生动、难忘的事件看起来比实际更可能发生。回忆的容易程度扭曲了概率估计。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第13章</span>
+          <h4>可得性、情绪与风险</h4>
+          <p>恐惧和情绪膨胀了感知到的风险。媒体报道让罕见事件感觉常见。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第14章</span>
+          <h4>汤姆·W的专业</h4>
+          <p>刻板印象（代表性）胜过基础概率。人们忽视统计可能性，偏爱引人入胜的叙述。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第15章</span>
+          <h4>琳达：少即是多</h4>
+          <p>合取谬误：详细的情景看起来比一般情况更可能发生，尽管这在统计上是不可能的。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第16章</span>
+          <h4>原因胜过统计</h4>
+          <p>个人故事和因果解释压倒统计证据。人类是天生的讲故事者，不是统计学家。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第17章</span>
+          <h4>回归均值</h4>
+          <p>极端结果往往随时间趋于正常。未能考虑回归导致错误的因果归因。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第18章</span>
+          <h4>驯服直觉预测</h4>
+          <p>过度自信的预测可以通过从基线（外部视角）开始并适度调整来纠正。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第三部分：过度自信</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第19章</span>
+          <h4>理解的错觉</h4>
+          <p>后见之明偏见制造虚假的理解。事件发生后，我们相信自己"早就知道"。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第20章</span>
+          <h4>有效性的错觉</h4>
+          <p>信心反映的是故事的连贯性，而非证据的质量。专家经常带着高度自信犯错。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第21章</span>
+          <h4>直觉 vs 公式</h4>
+          <p>简单的算法往往胜过专家判断。人类的不一致性削弱了专业性。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第22章</span>
+          <h4>专家直觉：何时可以信任？</h4>
+          <p>专家直觉只在可预测且有快速反馈的环境中有效（象棋、医学）。在政治或选股中无效。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第23章</span>
+          <h4>外部视角</h4>
+          <p>基础概率和类似案例（外部视角）比个人内部故事更准确。从参考类别开始。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第24章</span>
+          <h4>资本主义的引擎</h4>
+          <p>乐观主义驱动创业但也导致过度自信。大多数新企业失败，因为创始人忽视基础概率。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第四部分：选择</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第25章</span>
+          <h4>伯努利的错误</h4>
+          <p>财富变化比绝对财富更重要。古典经济学错误地关注最终状态。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第26章</span>
+          <h4>前景理论</h4>
+          <p>人们相对于参考点而非绝对结果来评估选择。损失的痛苦大约是收益快感的两倍。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第27章</span>
+          <h4>禀赋效应</h4>
+          <p>人们高估自己拥有的东西。卖出感觉像损失，买入感觉像放弃收益。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第28章</span>
+          <h4>坏事件</h4>
+          <p>损失厌恶在各个领域塑造决策。对失去的恐惧主导了对获得的希望。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第29章</span>
+          <h4>四重模式</h4>
+          <p>面对损失时寻求风险，面对收益时规避风险。人们为避免损失而冒大风险，但对利润则谨慎行事。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第30章</span>
+          <h4>罕见事件</h4>
+          <p>人们高估不太可能发生的结果。彩票和保险都利用了这种偏见。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第31章</span>
+          <h4>风险政策</h4>
+          <p>宽泛的政策胜过逐案决策。狭隘的框架放大了损失厌恶。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第32章</span>
+          <h4>记分</h4>
+          <p>心理账户扭曲选择。人们根据任意的心理类别不同地对待金钱。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第33章</span>
+          <h4>逆转</h4>
+          <p>框架改变偏好。相同的结果用不同方式描述会产生相反的选择。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第34章</span>
+          <h4>框架与现实</h4>
+          <p>选择呈现的方式塑造决策。不存在"中立"的框架。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>第五部分：两个自我</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第35章</span>
+          <h4>两个自我</h4>
+          <p>体验自我活在当下。记忆自我构建生命的故事。它们想要不同的东西。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第36章</span>
+          <h4>生命作为故事</h4>
+          <p>记忆自我重视高峰和结局，而非持续时间。在记忆中，短暂的美好假期胜过漫长的平庸假期。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第37章</span>
+          <h4>体验幸福感</h4>
+          <p>持续忽视：体验的持续时间不如其强度重要。一瞬间的喜悦可以定义整个旅程。</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第38章</span>
+          <h4>思考生命</h4>
+          <p>我们基于故事而非总幸福来选择生命。记忆自我主导生命决策。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow" target="_blank">Wikipedia — Thinking, Fast and Slow</a></li>
+        <li><a href="https://archive.org/stream/thinking-fast-and-slow-daniel-kahneman/Thinking%2C%20Fast%20and%20Slow%20%28Daniel%20Kahneman%29_djvu.txt" target="_blank">Archive.org — 全书文本</a></li>
+        <li><a href="https://sobrief.com/books/thinking-fast-and-slow-2" target="_blank">Sobrief — 书籍摘要</a></li>
+        <li><a href="https://www.shortform.com/summary/thinking-fast-and-slow-summary-daniel-kahneman" target="_blank">Shortform — 详细摘要</a></li>
+        <li><a href="https://www.goodbooksummary.com/thinking-fast-and-slow-by-daniel-kahneman-book-summary" target="_blank">Good Book Summary — 主指南</a></li>
+        <li><a href="https://fiveminread.com/books/thinking-fast-and-slow-summary-daniel-kahneman-behavioral-economics/" target="_blank">Five Min Read — 摘要</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      研究摘要综合自多个已验证来源。所有引言在可能的情况下已与原文交叉核对。
+    </footer>
+  </div>
+</body>
+</html>

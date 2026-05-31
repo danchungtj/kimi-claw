@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "system1-vs-system2",
+      "prompt": "Clean educational infographic comparing two cognitive systems. Dark background (#0d1117). Left side labeled SYSTEM 1 in bright orange (#f97316): Fast, Automatic, Intuitive, Emotional. Icons: lightning bolt, eye, heart. Right side labeled SYSTEM 2 in bright cyan (#06b6d4): Slow, Deliberate, Analytical, Logical. Icons: gears, brain, calculator. Center dividing line. Bullet points under each. Professional textbook quality, minimal text, clear visual hierarchy. White and light gray text on dark background."
+    },
+    {
+      "name": "cognitive-bias-map",
+      "prompt": "Dark background (#0d1117) concept map showing cognitive biases branching from a central brain icon. Main branches: ANCHORING (anchor icon), AVAILABILITY (memory icon), LOSS AVERSION (scale icon), CONJUNCTION FALLACY (overlapping circles), ENDOWMENT EFFECT (hand holding object), HINDSIGHT BIAS (eye looking backward). Each branch has 2-3 sub-bullets with brief labels. Connecting lines in teal (#00d4aa). Professional infographic style, clean vector-like appearance, minimal text, icons and arrows. White text on dark background."
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thinking, Fast and Slow — Research Summary</title>
+  <link rel="stylesheet" href="../research/research.css">
+  <link rel="stylesheet" href="book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover::before {
+      content: "🧠";
+      font-size: 4rem;
+    }
+    .two-systems-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .system-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .system-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .system-card.s1 h3 { color: #f97316; }
+    .system-card.s2 h3 { color: #06b6d4; }
+    .system-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .system-card li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    @media (max-width: 640px) {
+      .two-systems-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← Back to Books</a>
+      <div class="lang-toggle">
+        <a href="thinking-fast-and-slow.html" class="active">EN</a>
+        <a href="thinking-fast-and-slow-zh.html">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"></div>
+      <div class="book-info">
+        <h1>Thinking, Fast and Slow</h1>
+        <div class="book-author">Daniel Kahneman</div>
+        <div class="book-meta">Farrar, Straus and Giroux · 2011 · 499 pages</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.17</span>
+          <span class="rating-count">Goodreads (300,000+ ratings)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">Psychology</span>
+          <span class="concept-tag">Behavioral Economics</span>
+          <span class="concept-tag">Cognitive Science</span>
+          <span class="concept-tag">Nobel Prize</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>Human thinking operates through two distinct systems. <strong>System 1</strong> is fast, automatic, and intuitive — it generates impressions and feelings effortlessly. <strong>System 2</strong> is slow, deliberate, and analytical — it handles complex reasoning but is lazy and easily depleted. Most errors in judgment arise because we overtrust intuitive System 1 thinking and fail to engage System 2 when we should.</p>
+      <p>Kahneman, winner of the 2002 Nobel Prize in Economic Sciences (with Amos Tversky), spent decades mapping the systematic biases that distort human decision-making. This book is the definitive synthesis of that research.</p>
+
+      <div class="actionable-box">
+        <h4>Practical Takeaway</h4>
+        <ul>
+          <li>When facing an important decision, pause and ask: "Am I answering the right question, or have I substituted an easier one?"</li>
+          <li>Be skeptical of your own confidence — it reflects story coherence, not evidence quality.</li>
+          <li>For predictions, always start with the "outside view" (base rates) before adjusting with specifics.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Two Systems</h2>
+      <div class="two-systems-grid">
+        <div class="system-card s1">
+          <h3>System 1</h3>
+          <ul>
+            <li>Fast, automatic, always on</li>
+            <li>Effortless, emotional, intuitive</li>
+            <li>Generates impressions and feelings</li>
+            <li>Relies on heuristics and associations</li>
+            <li>Cannot be turned off</li>
+          </ul>
+        </div>
+        <div class="system-card s2">
+          <h3>System 2</h3>
+          <ul>
+            <li>Slow, deliberate, effortful</li>
+            <li>Logical, analytical, calculating</li>
+            <li>Handles complex problems</li>
+            <li>Limited capacity — easily depleted</li>
+            <li>Often accepts System 1 suggestions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/system1-vs-system2.jpg" alt="System 1 vs System 2 comparison infographic">
+        <div class="infographic-caption">System 1 (fast, intuitive) vs System 2 (slow, analytical)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Quotes</h2>
+      <div class="quote-block">
+        "Nothing in life is as important as you think it is while you are thinking about it."
+        <cite>— Thinking, Fast and Slow, Chapter 38</cite>
+      </div>
+      <div class="quote-block">
+        "What you see is all there is."
+        <cite>— WYSIATI principle, Chapter 7</cite>
+      </div>
+      <div class="quote-block">
+        "The confidence people have in their beliefs is not a measure of the quality of evidence but of the coherence of the story the mind has managed to construct."
+        <cite>— Chapter 20, The Illusion of Validity</cite>
+      </div>
+      <div class="quote-block">
+        "We are prone to overestimate how much we understand about the world and to underestimate the role of chance."
+        <cite>— Chapter 19, The Illusion of Understanding</cite>
+      </div>
+      <div class="quote-block">
+        "Intelligence is not only the ability to reason; it is also the ability to find relevant material in memory and to deploy attention when needed."
+        <cite>— Chapter 2, Attention and Effort</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cognitive Bias Map</h2>
+      <div class="infographic">
+        <img src="images/cognitive-bias-map.jpg" alt="Cognitive bias concept map">
+        <div class="infographic-caption">Major cognitive biases from the book, branching from System 1 shortcuts</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part I: Two Systems</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 1</span>
+          <h4>The Characters of the Story</h4>
+          <p>System 1 and System 2 introduced as the two "characters" driving all human thought. System 1 handles the automatic; System 2 handles the effortful.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 2</span>
+          <h4>Attention and Effort</h4>
+          <p>Attention is a limited resource. Demanding tasks compete for it. When System 2 is busy or tired, people default to System 1.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 3</span>
+          <h4>The Lazy Controller</h4>
+          <p>System 2 is a "lazy controller" that often accepts System 1 suggestions without scrutiny. Many errors occur not from inability, but from failure to engage.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 4</span>
+          <h4>The Associative Machine</h4>
+          <p>Ideas, images, and emotions are automatically linked. Context shapes perception without conscious awareness.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 5</span>
+          <h4>Cognitive Ease</h4>
+          <p>Familiar, clear, repeated information feels true. Cognitive ease breeds trust; cognitive strain triggers doubt but is avoided.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 6</span>
+          <h4>Norms, Surprises, and Causes</h4>
+          <p>System 1 compares events to norms and seeks causes. Humans prefer coherent stories over uncertainty, even when events are random.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 7</span>
+          <h4>A Machine for Jumping to Conclusions</h4>
+          <p>WYSIATI: System 1 constructs the best story from available information and never asks "what am I missing?" This produces overconfidence.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 8</span>
+          <h4>How Judgments Happen</h4>
+          <p>System 1 generates impressions; System 2 may endorse or correct them. Most judgments are intuitive, with reasoning added afterward.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 9</span>
+          <h4>Answering an Easier Question</h4>
+          <p>Substitution: when faced with a difficult question, System 1 replaces it with an easier one and answers that instead.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part II: Heuristics and Biases</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 10</span>
+          <h4>The Law of Small Numbers</h4>
+          <p>People trust small samples too much, treating them as representative of the whole. Small samples have high error rates.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 11</span>
+          <h4>Anchors</h4>
+          <p>Initial numbers (anchors) disproportionately influence estimates. Even random anchors skew judgments.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 12</span>
+          <h4>The Science of Availability</h4>
+          <p>Vivid, memorable events seem more probable than they are. The ease of recall distorts probability estimates.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 13</span>
+          <h4>Availability, Emotion, and Risk</h4>
+          <p>Fear and emotion inflate perceived risk. Media coverage makes rare events feel common.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 14</span>
+          <h4>Tom W's Specialty</h4>
+          <p>Stereotypes (representativeness) trump base rates. People ignore statistical likelihood in favor of compelling narratives.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 15</span>
+          <h4>Linda: Less is More</h4>
+          <p>Conjunction fallacy: a detailed scenario seems more likely than a general one, even though it is statistically impossible.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 16</span>
+          <h4>Causes Trump Statistics</h4>
+          <p>Personal stories and causal explanations overpower statistical evidence. Humans are natural storytellers, not statisticians.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 17</span>
+          <h4>Regression to the Mean</h4>
+          <p>Extreme results tend to normalize over time. Failure to account for regression leads to false causal attributions.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 18</span>
+          <h4>Taming Intuitive Predictions</h4>
+          <p>Overconfident forecasts can be corrected by starting with the baseline (outside view) and adjusting modestly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part III: Overconfidence</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 19</span>
+          <h4>The Illusion of Understanding</h4>
+          <p>Hindsight bias creates false understanding. After events occur, we believe we "knew it all along."</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 20</span>
+          <h4>The Illusion of Validity</h4>
+          <p>Confidence reflects story coherence, not evidence quality. Experts are often wrong with high confidence.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 21</span>
+          <h4>Intuitions Vs. Formulas</h4>
+          <p>Simple algorithms often outperform expert judgment. Human inconsistency undermines expertise.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 22</span>
+          <h4>Expert Intuition: When Can We Trust It?</h4>
+          <p>Expert intuition is valid only in predictable environments with rapid feedback (chess, medicine). Not in politics or stock picking.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 23</span>
+          <h4>The Outside View</h4>
+          <p>Base rates and similar cases (outside view) are more accurate than personal inside stories. Start with the reference class.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 24</span>
+          <h4>The Engine of Capitalism</h4>
+          <p>Optimism drives entrepreneurship but causes overconfidence. Most new businesses fail because founders ignore base rates.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part IV: Choices</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 25</span>
+          <h4>Bernoulli's Errors</h4>
+          <p>Wealth changes matter more than absolute wealth. Classical economics got this wrong by focusing on final states.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 26</span>
+          <h4>Prospect Theory</h4>
+          <p>People evaluate choices relative to a reference point, not absolute outcomes. Losses hurt roughly twice as much as gains feel good.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 27</span>
+          <h4>The Endowment Effect</h4>
+          <p>People overvalue what they own. Selling feels like a loss, buying feels like a foregone gain.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 28</span>
+          <h4>Bad Events</h4>
+          <p>Loss aversion shapes decisions across domains. The fear of losing dominates the hope of gaining.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 29</span>
+          <h4>The Fourfold Pattern</h4>
+          <p>Risk-seeking for losses, risk-averse for gains. People take big risks to avoid losses but play it safe with profits.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 30</span>
+          <h4>Rare Events</h4>
+          <p>People overweight unlikely outcomes. Lottery tickets and insurance both exploit this bias.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 31</span>
+          <h4>Risk Policies</h4>
+          <p>Broad policies beat case-by-case decisions. Narrow framing amplifies loss aversion.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 32</span>
+          <h4>Keeping Score</h4>
+          <p>Mental accounting distorts choices. People treat money differently depending on arbitrary mental categories.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 33</span>
+          <h4>Reversals</h4>
+          <p>Framing changes preferences. The same outcome described differently produces opposite choices.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 34</span>
+          <h4>Frames and Reality</h4>
+          <p>The way choices are presented shapes decisions. There is no "neutral" frame.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part V: Two Selves</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 35</span>
+          <h4>Two Selves</h4>
+          <p>The experiencing self lives in the moment. The remembering self constructs the story of a life. They want different things.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 36</span>
+          <h4>Life as a Story</h4>
+          <p>The remembering self values peaks and endings, not duration. A short great vacation beats a long mediocre one in memory.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 37</span>
+          <h4>Experienced Well-Being</h4>
+          <p>Duration neglect: the length of an experience matters less than its intensity. A moment of joy can define a whole trip.</p>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 38</span>
+          <h4>Thinking About Life</h4>
+          <p>We choose between lives based on stories, not total happiness. The remembering self dominates life decisions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources & Verification</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow" target="_blank">Wikipedia — Thinking, Fast and Slow</a></li>
+        <li><a href="https://archive.org/stream/thinking-fast-and-slow-daniel-kahneman/Thinking%2C%20Fast%20and%20Slow%20%28Daniel%20Kahneman%29_djvu.txt" target="_blank">Archive.org — Full Text</a></li>
+        <li><a href="https://sobrief.com/books/thinking-fast-and-slow-2" target="_blank">Sobrief — Book Summary</a></li>
+        <li><a href="https://www.shortform.com/summary/thinking-fast-and-slow-summary-daniel-kahneman" target="_blank">Shortform — Detailed Summary</a></li>
+        <li><a href="https://www.goodbooksummary.com/thinking-fast-and-slow-by-daniel-kahneman-book-summary" target="_blank">Good Book Summary — Master Guide</a></li>
+        <li><a href="https://fiveminread.com/books/thinking-fast-and-slow-summary-daniel-kahneman-behavioral-economics/" target="_blank">Five Min Read — Summary</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      Research summary compiled from multiple verified sources. All quotes cross-checked against primary text where available.
+    </footer>
+  </div>
+</body>
+</html>
