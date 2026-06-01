@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《优秀到不能被忽视》— 书籍研究摘要</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../../fonts/simkai.ttf') format('truetype');
+      font-display: swap;
+    }
+    body {
+      font-family: 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .comparison-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .comparison-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comparison-card.passion h3 { color: #ef4444; }
+    .comparison-card.craftsman h3 { color: #22c55e; }
+    .comparison-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .comparison-card li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .rule-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .rule-card .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin-bottom: 0.25rem;
+    }
+    .rule-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .rule-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← 返回书库</a>
+      <div class="lang-toggle">
+        <a href="so-good-they-cant-ignore-you.html">EN</a>
+        <a href="so-good-they-cant-ignore-you-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"><img src="../../images/so-good.jpg" alt="优秀到不能被忽视"></div>
+      <div class="book-info">
+        <h1>优秀到不能被忽视：技能胜于激情，如何找到你热爱的工作</h1>
+        <div class="book-author">Cal Newport（卡尔·纽波特）</div>
+        <div class="book-meta">Grand Central Publishing · 2012 · 288页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.05</span>
+          <span class="rating-count">Goodreads（41,000+评分）</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">职业发展</span>
+          <span class="concept-tag">生产力</span>
+          <span class="concept-tag">技能精通</span>
+          <span class="concept-tag">刻意练习</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>执行摘要</h2>
+      <p>传统的职业建议"追随你的激情"不仅是错误的，甚至是危险的。卡尔·纽波特认为，<strong>激情是精通的结果，而不是精通的前提</strong>。通往你热爱的工作的道路是培养稀有且有价值的技能（职业资本），然后用这些资本换取自主权和有意义的使命。</p>
+      <p>这本书的标题来自喜剧演员史蒂夫·马丁给 aspiring 艺人的建议："优秀到让他们无法忽视你。"纽波特是乔治城大学的计算机科学教授，他花了数年时间采访热爱自己工作的人，发现了一个规律——他们中没有一个人是通过追随预先存在的激情到达那里的。</p>
+
+      <div class="actionable-box">
+        <h4>实用要点</h4>
+        <ul>
+          <li>停止寻找你的激情。开始培养稀有且有价值的技能。</li>
+          <li>采用工匠心态：专注于你能为世界提供的价值。</li>
+          <li>使用刻意练习——超越舒适区并寻求严厉反馈。</li>
+          <li>只有在拥有足够职业资本支持后，才争取控制权。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>四大法则</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="number">1</div>
+          <h3>不要追随激情</h3>
+          <p>激情假设是有缺陷的。激情是稀有的、危险的，不是伟大工作的先决条件。</p>
+        </div>
+        <div class="rule-card">
+          <div class="number">2</div>
+          <h3>优秀到不能被忽视</h3>
+          <p>通过刻意练习建立职业资本。技能是伟大职业的货币。</p>
+        </div>
+        <div class="rule-card">
+          <div class="number">3</div>
+          <h3>拒绝升职</h3>
+          <p>用你的职业资本换取控制力和自主权——工作满意度的关键。</p>
+        </div>
+        <div class="rule-card">
+          <div class="number">4</div>
+          <h3>想大做小</h3>
+          <p>通过小赌注和小实验找到你的使命，而不是宏大的总体规划。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>激情心态 vs 工匠心态</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card passion">
+          <h3>激情心态</h3>
+          <ul>
+            <li>专注于世界能为你提供什么</li>
+            <li>问"我喜欢这份工作吗？"</li>
+            <li>不断评估适合度和满足感</li>
+            <li>导致长期不满</li>
+            <li>假设激情必须预先存在</li>
+            <li>跳槽寻找"合适"的工作</li>
+          </ul>
+        </div>
+        <div class="comparison-card craftsman">
+          <h3>工匠心态</h3>
+          <ul>
+            <li>专注于你能为世界提供什么</li>
+            <li>问"我在创造什么价值？"</li>
+            <li>专注于技能和产出质量</li>
+            <li>导致精通和满足</li>
+            <li>激情通过能力发展而来</li>
+            <li>对工艺的深入承诺</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/career-capital-framework.jpg" alt="职业资本框架">
+        <div class="infographic-caption">职业资本框架：培养稀有技能，积累资本，换取自主权和使命</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键引用</h2>
+      <div class="quote-block">
+        "激情是在你努力成为某个有价值领域的专家之后才出现的，而不是之前。换句话说，你做什么工作远不如你怎么做重要。"
+        <cite>— 《优秀到不能被忽视》，引言</cite>
+      </div>
+      <div class="quote-block">
+        "工匠心态专注于你能为世界提供什么，而激情心态专注于世界能为你提供什么。"
+        <cite>— 《优秀到不能被忽视》，第四章</cite>
+      </div>
+      <div class="quote-block">
+        "如果你想要既稀有又有价值的东西，你需要提供同样稀有和有价值的东西作为回报。"
+        <cite>— 《优秀到不能被忽视》，第五章</cite>
+      </div>
+      <div class="quote-block">
+        "最幸福、最有激情的员工不是那些追随激情进入某个职位的人，而是那些工作足够久以至于擅长自己所做的事的人。"
+        <cite>— 《优秀到不能被忽视》，第二章</cite>
+      </div>
+      <div class="quote-block">
+        "优秀到让他们无法忽视你。"
+        <cite>— 史蒂夫·马丁（书名来源）</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>四大法则流程图</h2>
+      <div class="infographic">
+        <img src="images/four-rules-flowchart.jpg" alt="四大法则流程图">
+        <div class="infographic-caption">四大法则：从拒绝激情到建立技能，再到获得控制权和找到使命</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>法则一：不要追随激情</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第一章</span>
+          <h4>史蒂夫·乔布斯的"激情"</h4>
+          <p>史蒂夫·乔布斯创办苹果并不是因为他对电脑有激情——他是偶然进入这个领域的。他真正的激情是禅宗佛教。他在斯坦福演讲中的"追随激情"建议与他自己的道路不符。做乔布斯做的，而不是他说的。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">苹果起源故事</span>
+            <span class="tactic-tag">禅宗佛教</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第二章</span>
+          <h4>激情是稀有的</h4>
+          <p>心理学家罗伯特·瓦勒朗调查了加拿大大学生：84%的人有激情，但只有不到4%与工作或教育相关。大多数激情是爱好，不是职业。自我决定理论表明，自主、能力和联系驱动动机——而不是激情。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">84% vs 4%</span>
+            <span class="tactic-tag">自我决定理论</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第三章</span>
+          <h4>激情是危险的</h4>
+          <p>自从激情假设兴起以来，工作场所满意度实际上下降了。1987年，61%的美国人对工作满意。到2010年，只有45%。追逐激情导致长期跳槽和不满。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">满意度下降</span>
+            <span class="tactic-tag">频繁跳槽</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>法则二：优秀到不能被忽视</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第四章</span>
+          <h4>工匠的清晰</h4>
+          <p>工匠心态问"我能提供什么价值？"而不是"世界能为我提供什么？"吉他手乔丹·泰斯体现了这一点——他在能力边缘练习，寻求持续反馈。激情心态导致瘫痪；工匠心态导致成长。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">乔丹·泰斯</span>
+            <span class="tactic-tag">超越舒适区练习</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第五章</span>
+          <h4>职业资本的力量</h4>
+          <p>伟大的工作具有稀有且有价值的特质：创造力、影响力、自主权。要获得它们，你需要回报同样稀有和有价值的东西——职业资本。供需关系适用于职业。工匠心态是获取这种资本的策略。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">供需关系</span>
+            <span class="tactic-tag">稀有且有价值</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第六章</span>
+          <h4>职业资本家</h4>
+          <p>建立资本并将其转化为伟大工作的人们的案例研究。从冲浪板制造商到电台主持人——他们都专注于先变得优秀，然后要求使工作充实的条件。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">案例研究</span>
+            <span class="tactic-tag">技能优先</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第七章</span>
+          <h4>成为工匠</h4>
+          <p>刻意练习是关键：超越舒适区伸展能力，接受严厉反馈，并重复。大多数知识工作者从不这样做——他们只是出现并完成工作。没有刻意练习，一万小时法则是残缺的。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">刻意练习</span>
+            <span class="tactic-tag">严厉反馈</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>法则三：拒绝升职（控制力的重要性）</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第八章</span>
+          <h4>梦想工作的灵丹妙药</h4>
+          <p>自主权——控制你做什么和怎么做——是充实工作最重要的特质之一。研究一致表明，自我指导的工作比更高的薪酬或地位带来更高的满意度。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">自主权</span>
+            <span class="tactic-tag">自我指导</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第九章</span>
+          <h4>第一个控制陷阱</h4>
+          <p>在没有足够职业资本的情况下试图获得控制权是危险的。在没有技能支持的情况下辞去工作"追随梦想"往往导致财务灾难。控制权需要先拥有资本。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">没有资本 = 失败</span>
+            <span class="tactic-tag">财务现实</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第十章</span>
+          <h4>第二个控制陷阱</h4>
+          <p>一旦你有了足够的资本，雇主会抵制给你控制权——你太有价值了，不能失去。你必须冲破这种阻力。如果人们试图阻止你获得控制权，这是一个信号，表明你已经有足够的资本。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">雇主阻力</span>
+            <span class="tactic-tag">冲破阻力</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>法则四：想大做小（使命的重要性）</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">第十一章</span>
+          <h4>帕迪斯·萨贝蒂的有意义人生</h4>
+          <p>计算生物学家帕迪斯·萨贝蒂并非带着宏大使命出发。她先在自己的领域建立了资本，然后从专业位置发现了她的使命——使用基因组学对抗传染病。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">帕迪斯·萨贝蒂</span>
+            <span class="tactic-tag">基因组学</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第十二章</span>
+          <h4>使命需要资本</h4>
+          <p>没有首先处于领域前沿，你就无法拥有有意义的使命。使命需要职业资本，因为它们需要看到别人看不到的机会的能力。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">领域前沿</span>
+            <span class="tactic-tag">远见</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第十三章</span>
+          <h4>使命需要小赌注</h4>
+          <p>伟大的使命不是从宏伟计划中产生的——它们从小型探索性项目（"小赌注"）中产生。尝试小实验，获得反馈，让你的使命演变。这降低了风险并增加了找到有效方法的机会。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">小赌注</span>
+            <span class="tactic-tag">探索性项目</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">第十四章</span>
+          <h4>使命需要营销</h4>
+          <p>使命必须是卓越的——字面意思是值得被谈论的。它必须引人注目、具体、可传播。如果你的使命不能激励他人谈论它，它就不会获得牵引力。</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">卓越</span>
+            <span class="tactic-tag">可传播</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul>
+        <li><a href="https://www.hachettebookgroup.com/titles/cal-newport/so-good-they-cant-ignore-you/9781455509102/" target="_blank">Hachette Book Group — 官方出版社页面</a></li>
+        <li><a href="https://www.goodreads.com/book/show/13525945-so-good-they-can-t-ignore-you" target="_blank">Goodreads — 书籍评分与评论</a></li>
+        <li><a href="https://www.shortform.com/summary/so-good-they-cant-ignore-you-summary-cal-newport" target="_blank">Shortform — 详细章节摘要</a></li>
+        <li><a href="https://sivers.org/book/SoGood" target="_blank">Derek Sivers — 读书笔记</a></li>
+        <li><a href="https://www.mentorist.app/books/so-good-they-cant-ignore-you/" target="_blank">Mentorist — 关键要点</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>So Good They Can't Ignore You: Why Skills Trump Passion in the Quest for Work You Love — Research Summary</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .comparison-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    .comparison-card h3 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .comparison-card.passion h3 { color: #ef4444; }
+    .comparison-card.craftsman h3 { color: #22c55e; }
+    .comparison-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .comparison-card li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .part-header {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .tactic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .tactic-tag {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      color: #8b949e;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .rule-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .rule-card .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin-bottom: 0.25rem;
+    }
+    .rule-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .rule-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+      .chapter-grid {
+        grid-template-columns: 1fr;
+      }
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← Back to Books</a>
+      <div class="lang-toggle">
+        <a href="so-good-they-cant-ignore-you.html" class="active">EN</a>
+        <a href="so-good-they-cant-ignore-you-zh.html">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"><img src="../../images/so-good.jpg" alt="So Good They Can't Ignore You"></div>
+      <div class="book-info">
+        <h1>So Good They Can't Ignore You: Why Skills Trump Passion in the Quest for Work You Love</h1>
+        <div class="book-author">Cal Newport</div>
+        <div class="book-meta">Grand Central Publishing · 2012 · 288 pages</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.05</span>
+          <span class="rating-count">Goodreads (41,000+ ratings)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">Career Development</span>
+          <span class="concept-tag">Productivity</span>
+          <span class="concept-tag">Skill Mastery</span>
+          <span class="concept-tag">Deliberate Practice</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>The conventional career advice "follow your passion" is not just wrong — it's dangerous. Cal Newport argues that <strong>passion is a side effect of mastery, not a prerequisite for it</strong>. The path to work you love is to build rare and valuable skills (career capital), then trade that capital for autonomy and a meaningful mission.</p>
+      <p>The book's title comes from comedian Steve Martin's advice to aspiring entertainers: "Be so good they can't ignore you." Newport, a computer science professor at Georgetown University, spent years interviewing people who love their work and discovered a pattern — none of them got there by following a pre-existing passion.</p>
+
+      <div class="actionable-box">
+        <h4>Practical Takeaway</h4>
+        <ul>
+          <li>Stop searching for your passion. Start building rare and valuable skills instead.</li>
+          <li>Adopt the craftsman mindset: focus on what value you can offer the world.</li>
+          <li>Use deliberate practice — stretch beyond your comfort zone and seek ruthless feedback.</li>
+          <li>Gain control only after you have enough career capital to support it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The 4 Rules</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="number">1</div>
+          <h3>Don't Follow Your Passion</h3>
+          <p>The passion hypothesis is flawed. Passion is rare, dangerous, and not a prerequisite for great work.</p>
+        </div>
+        <div class="rule-card">
+          <div class="number">2</div>
+          <h3>Be So Good They Can't Ignore You</h3>
+          <p>Build career capital through deliberate practice. Skills are the currency of a great career.</p>
+        </div>
+        <div class="rule-card">
+          <div class="number">3</div>
+          <h3>Turn Down a Promotion</h3>
+          <p>Cash in your career capital for control and autonomy — the keys to workplace satisfaction.</p>
+        </div>
+        <div class="rule-card">
+          <div class="number">4</div>
+          <h3>Think Small, Act Big</h3>
+          <p>Find your mission through little bets and small experiments, not grand master plans.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Passion Mindset vs. Craftsman Mindset</h2>
+      <div class="comparison-grid">
+        <div class="comparison-card passion">
+          <h3>Passion Mindset</h3>
+          <ul>
+            <li>Focuses on what the world can offer you</li>
+            <li>Asks "Do I like this job?"</li>
+            <li>Constantly evaluates fit and fulfillment</li>
+            <li>Leads to chronic dissatisfaction</li>
+            <li>Assumes passion must pre-exist</li>
+            <li>Job-hopping in search of the "right" fit</li>
+          </ul>
+        </div>
+        <div class="comparison-card craftsman">
+          <h3>Craftsman Mindset</h3>
+          <ul>
+            <li>Focuses on what you can offer the world</li>
+            <li>Asks "What value am I creating?"</li>
+            <li>Focuses on skill and quality of output</li>
+            <li>Leads to mastery and fulfillment</li>
+            <li>Passion develops through competence</li>
+            <li>Deep commitment to craft</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/career-capital-framework.jpg" alt="Career Capital Framework">
+        <div class="infographic-caption">Career Capital Framework: Build rare skills, accumulate capital, trade for autonomy and mission</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Quotes</h2>
+      <div class="quote-block">
+        "Passion comes after you put in the hard work to become excellent at something valuable, not before. In other words, what you do for a living is much less important than how you do it."
+        <cite>— So Good They Can't Ignore You, Introduction</cite>
+      </div>
+      <div class="quote-block">
+        "The craftsman mindset focuses on what you can offer the world, the passion mindset focuses instead on what the world can offer you."
+        <cite>— So Good They Can't Ignore You, Chapter 4</cite>
+      </div>
+      <div class="quote-block">
+        "If you want something that's both rare and valuable, you need something rare and valuable to offer in return."
+        <cite>— So Good They Can't Ignore You, Chapter 5</cite>
+      </div>
+      <div class="quote-block">
+        "The happiest, most passionate employees are not those who followed their passion into a position, but instead those who have been around long enough to become good at what they do."
+        <cite>— So Good They Can't Ignore You, Chapter 2</cite>
+      </div>
+      <div class="quote-block">
+        "Be so good they can't ignore you."
+        <cite>— Steve Martin (book title source)</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>The 4 Rules Flowchart</h2>
+      <div class="infographic">
+        <img src="images/four-rules-flowchart.jpg" alt="The 4 Rules Flowchart">
+        <div class="infographic-caption">The 4 Rules: From rejecting passion to building skills to gaining control to finding mission</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule #1: Don't Follow Your Passion</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 1</span>
+          <h4>The "Passion" of Steve Jobs</h4>
+          <p>Steve Jobs didn't start Apple because he was passionate about computers — he stumbled into it. His real passion was Zen Buddhism. The "follow your passion" advice he gave in his Stanford speech doesn't match his own path. Do what Jobs did, not what he said.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Apple Origin Story</span>
+            <span class="tactic-tag">Zen Buddhism</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 2</span>
+          <h4>Passion Is Rare</h4>
+          <p>Psychologist Robert Vallerand surveyed Canadian university students: 84% had a passion, but fewer than 4% were related to work or education. Most passions are hobbies, not careers. Self-determination theory shows autonomy, competence, and connection drive motivation — not passion.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">84% vs 4%</span>
+            <span class="tactic-tag">Self-Determination Theory</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 3</span>
+          <h4>Passion Is Dangerous</h4>
+          <p>Since the passion hypothesis rose to prominence, workplace satisfaction has actually declined. In 1987, 61% of Americans were happy with their jobs. By 2010, only 45% were. Chasing passion leads to chronic job-hopping and dissatisfaction.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Declining Satisfaction</span>
+            <span class="tactic-tag">Job-Hopping</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule #2: Be So Good They Can't Ignore You</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 4</span>
+          <h4>The Clarity of the Craftsman</h4>
+          <p>The craftsman mindset asks "What value can I offer?" instead of "What can the world offer me?" Guitarist Jordan Tice embodies this — he practices at the edge of his ability, seeking constant feedback. The passion mindset leads to paralysis; the craftsman mindset leads to growth.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Jordan Tice</span>
+            <span class="tactic-tag">Practice Beyond Comfort</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 5</span>
+          <h4>The Power of Career Capital</h4>
+          <p>Great jobs have rare and valuable traits: creativity, impact, autonomy. To get them, you need something rare and valuable in return — career capital. Supply and demand applies to careers. The craftsman mindset is the strategy for acquiring this capital.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Supply & Demand</span>
+            <span class="tactic-tag">Rare & Valuable</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 6</span>
+          <h4>The Career Capitalists</h4>
+          <p>Case studies of people who built capital and traded it for great work. From surfboard shapers to radio hosts — they all focused on becoming excellent first, then demanded the conditions that made work fulfilling.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Case Studies</span>
+            <span class="tactic-tag">Skill First</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 7</span>
+          <h4>Becoming a Craftsman</h4>
+          <p>Deliberate practice is the key: stretch your abilities beyond comfort, receive ruthless feedback, and repeat. Most knowledge workers never do this — they just show up and do their job. The 10,000-hour rule is incomplete without deliberate practice.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Deliberate Practice</span>
+            <span class="tactic-tag">Ruthless Feedback</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule #3: Turn Down a Promotion (The Importance of Control)</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 8</span>
+          <h4>The Dream-Job Elixir</h4>
+          <p>Autonomy — control over what you do and how you do it — is one of the most important traits of fulfilling work. Research consistently shows that self-directed work leads to higher satisfaction than higher pay or status.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Autonomy</span>
+            <span class="tactic-tag">Self-Direction</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 9</span>
+          <h4>The First Control Trap</h4>
+          <p>Attempting to gain control without enough career capital is dangerous. Quitting your job to "follow your dream" without skills to support it often leads to financial disaster. Control requires capital first.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">No Capital = Failure</span>
+            <span class="tactic-tag">Financial Reality</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 10</span>
+          <h4>The Second Control Trap</h4>
+          <p>Once you have enough capital, employers will resist giving you control — you're too valuable to lose. You must push through this resistance. If people are trying to stop you from gaining control, it's a sign you have enough capital.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Employer Resistance</span>
+            <span class="tactic-tag">Push Through</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rule #4: Think Small, Act Big (The Importance of Mission)</h2>
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="part-header">Ch. 11</span>
+          <h4>The Meaningful Life of Pardis Sabeti</h4>
+          <p>Computational biologist Pardis Sabeti didn't set out with a grand mission. She built capital in her field first, then discovered her mission — using genomics to fight infectious diseases — from a position of expertise.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Pardis Sabeti</span>
+            <span class="tactic-tag">Genomics</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 12</span>
+          <h4>Missions Require Capital</h4>
+          <p>You can't have a meaningful mission without first being at the cutting edge of your field. Missions require career capital because they require the ability to see opportunities others can't see.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Cutting Edge</span>
+            <span class="tactic-tag">Vision</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 13</span>
+          <h4>Missions Require Little Bets</h4>
+          <p>Great missions don't emerge from grand plans — they emerge from small, exploratory projects ("little bets"). Try small experiments, get feedback, and let your mission evolve. This reduces risk and increases the chance of finding something that works.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Little Bets</span>
+            <span class="tactic-tag">Exploratory Projects</span>
+          </div>
+        </div>
+        <div class="chapter-card">
+          <span class="part-header">Ch. 14</span>
+          <h4>Missions Require Marketing</h4>
+          <p>A mission must be remarkable — literally worth remarking on. It must be compelling, concrete, and spreadable. If your mission doesn't inspire others to talk about it, it won't gain traction.</p>
+          <div class="tactic-list">
+            <span class="tactic-tag">Remarkable</span>
+            <span class="tactic-tag">Spreadable</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources & Verification</h2>
+      <ul>
+        <li><a href="https://www.hachettebookgroup.com/titles/cal-newport/so-good-they-cant-ignore-you/9781455509102/" target="_blank">Hachette Book Group — Official Publisher Page</a></li>
+        <li><a href="https://www.goodreads.com/book/show/13525945-so-good-they-can-t-ignore-you" target="_blank">Goodreads — Book Ratings & Reviews</a></li>
+        <li><a href="https://www.shortform.com/summary/so-good-they-cant-ignore-you-summary-cal-newport" target="_blank">Shortform — Detailed Chapter Summary</a></li>
+        <li><a href="https://sivers.org/book/SoGood" target="_blank">Derek Sivers — Book Notes</a></li>
+        <li><a href="https://www.mentorist.app/books/so-good-they-cant-ignore-you/" target="_blank">Mentorist — Key Takeaways</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

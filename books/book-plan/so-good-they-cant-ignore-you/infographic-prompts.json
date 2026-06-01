@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "career-capital-framework",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: CAREER CAPITAL FRAMEWORK. Three connected boxes in a horizontal flow. Box 1 (left, blue): BUILD RARE SKILLS through deliberate practice. Box 2 (center, green): ACCUMULATE CAREER CAPITAL. Box 3 (right, gold): TRADE FOR AUTONOMY + MISSION. Arrows connecting left to center to right. Below: small text 'Skills must be rare AND valuable'. Professional textbook style. White and teal text on dark background. Minimal, clean design."
+    },
+    {
+      "name": "four-rules-flowchart",
+      "prompt": "Clean educational flowchart on dark background (#0d1117). Title: THE 4 RULES. Four numbered steps in a vertical flow with connecting arrows. Step 1 (red): DON'T FOLLOW PASSION — reject the passion hypothesis. Step 2 (blue): BE SO GOOD THEY CAN'T IGNORE YOU — build career capital through deliberate practice. Step 3 (green): TURN DOWN A PROMOTION — gain control and autonomy. Step 4 (gold): THINK SMALL, ACT BIG — find mission through little bets. Each step has a small icon. Professional infographic style. White text on dark background."
+    }
+  ]
+}
