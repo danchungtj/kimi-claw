@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindHub: Personality Profiler — Research Summary</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .drives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .drive-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .drive-card h4 {
+      margin: 0 0 0.4rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .drive-card .tagline {
+      font-size: 0.8rem;
+      color: #8b949e;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+    .drive-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .aims-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .aim-category {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .aim-category h3 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      color: #00d4aa;
+      text-align: center;
+    }
+    .aim-category ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+    }
+    .aim-category li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .profiling-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .step-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .step-number {
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step-content h4 {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .step-content p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .triangle-explanation {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .triangle-explanation h3 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      color: #e6edf3;
+    }
+    .triangle-explanation ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .triangle-explanation li {
+      margin-bottom: 0.4rem;
+    }
+    @media (max-width: 640px) {
+      .aims-grid {
+        grid-template-columns: 1fr;
+      }
+      .drives-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← Back to Books</a>
+      <div class="lang-toggle">
+        <a href="mindhub.html" class="active">EN</a>
+        <a href="mindhub-zh.html">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"><img src="../../images/mindhub.jpg" alt="MindHub: Personality Profiler"></div>
+      <div class="book-info">
+        <h1>MindHub: Personality Profiler</h1>
+        <div class="book-author">Y-Photography (Snapshot Systems), Nicole Hydrick (Editor)</div>
+        <div class="book-meta">Snapshot Systems · 2017 (updated 2024) · ~47 pages</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.32–4.55</span>
+          <span class="rating-count">Goodreads (multiple editions)</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">Personality Profiling</span>
+          <span class="concept-tag">Psychology</span>
+          <span class="concept-tag">Motivation Analysis</span>
+          <span class="concept-tag">Self-Help</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>MindHub is a compact, practical personality profiling system that examines <strong>the motivation behind people's actions and the most important objectives they pursue in life</strong>. Developed by Y-Photography and the Snapshot Systems team through independent research across major world cities, the system uses 12 core drives and 9 aim sub-components to create over 10,000,000 potential profiling combinations.</p>
+      <p>Unlike many psychology frameworks that judge traits as good or bad, MindHub maintains strict neutrality — every drive and aim simply "is what it is." The book is designed as an entertaining psychology test, similar to creating a fictional character, making it accessible for self-analysis and understanding others.</p>
+
+      <div class="actionable-box">
+        <h4>Practical Takeaway</h4>
+        <ul>
+          <li>Identify your three primary drives to understand your core motivators.</li>
+          <li>Rank your nine aims to clarify what truly matters in your life.</li>
+          <li>Use the triangle overlap method to assess compatibility with others.</li>
+          <li>Remember: no drive is inherently good or bad — awareness is the goal.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The MindHub Circle</h2>
+      <div class="infographic">
+        <img src="images/mindhub-circle.jpg" alt="MindHub Personality Circle">
+        <div class="infographic-caption">The MindHub Circle: 12 drives positioned geometrically, with a triangle formed by three primary drives</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Profiling Procedure</h2>
+      <div class="profiling-steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Select Primary Drives</h4>
+            <p>Choose the three motivators that most define the person. These are the dominant forces behind their behavior.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Select Secondary Drives</h4>
+            <p>Identify up to nine motivators that are partially applicable under specific circumstances.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Rank Your Aims</h4>
+            <p>Order the nine sub-components (3 Relationships, 3 Success, 3 Beliefs) from most to least important.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Draw the Triangle</h4>
+            <p>Connect the three primary drives on the MindHub circle to visualize personality predictability and orientation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The 12 Drives</h2>
+      <div class="drives-grid">
+        <div class="drive-card">
+          <h4>Ego</h4>
+          <div class="tagline">"The world is mine"</div>
+          <p>Confident and ambitious, but often arrogant. Rarely admits fault and believes they are almost never wrong. Indifferent to others' problems.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Attachment</h4>
+          <div class="tagline">"People first"</div>
+          <p>Values deep emotional bonds and takes time to develop trust. Very protective of close ones. Losing someone important can be devastating.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Ambition</h4>
+          <div class="tagline">"Time to work"</div>
+          <p>Determined by deeds, not words. Ready to invest solid resources and time. Consistent and accountable when pursuing goals.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Resentment</h4>
+          <div class="tagline">"The bitter taste of envy"</div>
+          <p>Blames others for problems. Feels constantly treated unfairly. Hyperbolizes success stories and rarely recognizes others' achievements.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Principles</h4>
+          <div class="tagline">"Do the right thing"</div>
+          <p>Guided by strong personal beliefs. Willing to suffer losses for what they believe in. Difficult to persuade if opinions differ.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Security</h4>
+          <div class="tagline">"Prepare for trouble"</div>
+          <p>Plans ahead and preserves resources for crises. Minimizes risk and learns from mistakes. Can become paranoid or anxious under stress.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Revenge</h4>
+          <div class="tagline">"An eye for an eye"</div>
+          <p>Holds grudges but is not indiscriminately vindictive. Retaliates when something of great value is threatened. Rarely forgets or forgives.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Regret</h4>
+          <div class="tagline">"Stuck in time"</div>
+          <p>Fixated on past failures and wasted chances. Passes up new opportunities, leading to emotional hibernation and low energy.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Greed</h4>
+          <div class="tagline">"Want to have more"</div>
+          <p>Intense desire for money and possessions. Tough negotiator, extremely organized. Reluctant to spend or share even with important people.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Compassion</h4>
+          <div class="tagline">"A trip of guilt"</div>
+          <p>Uncomfortable disappointing anyone. Ready to change behavior or spend resources to make things right. Struggles to say no.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Boredom</h4>
+          <div class="tagline">"Nothing much to do"</div>
+          <p>Seeks fast results rashly. Wastes time on meaningless things. Either lazy or lacking something to fight for at the moment.</p>
+        </div>
+        <div class="drive-card">
+          <h4>Lust</h4>
+          <div class="tagline">"Just another vice"</div>
+          <p>Seeks constant sensual self-indulgence. Lives in the moment. Faces serious difficulty stopping even when making a conscious attempt.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The 9 Aims</h2>
+      <div class="aims-grid">
+        <div class="aim-category">
+          <h3>Relationships</h3>
+          <ul>
+            <li><strong>Intimate</strong> — Spouse or partner priority</li>
+            <li><strong>Family</strong> — Relatives and children</li>
+            <li><strong>Friends</strong> — Close mutual-interest bonds</li>
+          </ul>
+        </div>
+        <div class="aim-category">
+          <h3>Success</h3>
+          <ul>
+            <li><strong>Financial</strong> — Money-making focus</li>
+            <li><strong>Competence</strong> — Expertise mastery</li>
+            <li><strong>Hierarchy</strong> — Status and recognition</li>
+          </ul>
+        </div>
+        <div class="aim-category">
+          <h3>Beliefs</h3>
+          <ul>
+            <li><strong>Religion</strong> — Faith and rituals</li>
+            <li><strong>Principles</strong> — Non-religious values</li>
+            <li><strong>Fun</strong> — Free time and enjoyment</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Drives × Aims Matrix</h2>
+      <div class="infographic">
+        <img src="images/drives-aims-matrix.jpg" alt="Drives vs Aims Matrix">
+        <div class="infographic-caption">How the 12 drives connect to the 9 aims across Relationships, Success, and Beliefs</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Reading the Triangle</h2>
+      <div class="triangle-explanation">
+        <h3>What the Triangle Reveals</h3>
+        <ul>
+          <li><strong>Predictability:</strong> Small covered area = predictable personality. Large area or changing drives = wildcard.</li>
+          <li><strong>Activity Level (Left/Right):</strong> Left side = reactive/introverted. Right side = proactive/extraverted.</li>
+          <li><strong>Social Orientation (Up/Down):</strong> Upper half = social/proactive. Lower half = individual/reactive.</li>
+          <li><strong>Compatibility:</strong> Mutual triangle overlap indicates easy communication. No overlap = difficult connection.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Quotes</h2>
+      <div class="quote-block">
+        "MindHub provides a short and easy method to examine the motivation behind peoples actions and the most important objectives pursued in life."
+        <cite>— MindHub: Personality Profiler, Synopsis</cite>
+      </div>
+      <div class="quote-block">
+        "We are all a mixture of good and evil and it is impossible to completely distinguish the very thin line determining what is right and wrong."
+        <cite>— MindHub: Personality Profiler, Introduction</cite>
+      </div>
+      <div class="quote-block">
+        "Seek first to understand others."
+        <cite>— MindHub: Personality Profiler, Drives Chapter</cite>
+      </div>
+      <div class="quote-block">
+        "Through common goals or drives you are building a bond between any individuals or groups of people."
+        <cite>— MindHub: Personality Profiler, Drives Chapter</cite>
+      </div>
+      <div class="quote-block">
+        "You should never assume what others are after, though. Observe. Learn. Ask."
+        <cite>— MindHub: Personality Profiler, Aims Chapter</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Twist: Quality, Time, Resources</h2>
+      <p>A core concept in MindHub is the "Twist" — the idea that we always want more, faster, with less effort. But the three ultimate parameters we manipulate are <strong>quality, time, and resources</strong>. You can optimize for two at the expense of the third:</p>
+      <ul>
+        <li>High quality + fast = requires many resources</li>
+        <li>High quality + few resources = requires a long wait</li>
+        <li>Fast + few resources = poor quality</li>
+      </ul>
+      <p>This framework applies not just to projects and goals, but to understanding why people make the trade-offs they do in life.</p>
+    </section>
+
+    <section>
+      <h2>Sources & Verification</h2>
+      <ul>
+        <li><a href="https://www.goodreads.com/book/show/200854803-mindhub" target="_blank">Goodreads — Book Ratings & Reviews</a></li>
+        <li><a href="https://www.amazon.com/gp/product/B0B9BTK7K2" target="_blank">Amazon — Product Page</a></li>
+        <li><a href="https://www.powershow.com/view0/8fa8d2-YzkzN/MindHub_Personality_Self-Profiler_powerpoint_ppt_presentation" target="_blank">PowerShow — Full Table of Contents</a></li>
+        <li><a href="https://rumble.com/v3kkysj-introduction-to-mindhub.html" target="_blank">Rumble — Introduction Video</a></li>
+        <li><a href="https://y-photography.gumroad.com/l/mindhub" target="_blank">Gumroad — Publisher Page</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

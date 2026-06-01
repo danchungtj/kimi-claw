@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "mindhub-circle",
+      "prompt": "Clean educational diagram on dark background (#0d1117). Title: MINDHUB PERSONALITY CIRCLE. A large circle divided into 12 positions like a clock face. Each position has a colored dot and label: EGO (top right, red), LUST (top, orange), REVENGE (top left, yellow), AMBITION (upper left, green), ATTACHMENT (left, teal), RESENTMENT (lower left, blue), COMPASSION (bottom, purple), REGRET (bottom right, pink), SECURITY (lower right, brown), PRINCIPLES (right, gray), GREED (upper right, gold), BOREDOM (lower right, cyan). A triangle connecting three example drives inside the circle. Labels in white text. Professional infographic style. Clean and minimal."
+    },
+    {
+      "name": "drives-aims-matrix",
+      "prompt": "Clean educational matrix on dark background (#0d1117). Title: DRIVES × AIMS MATRIX. Three columns: RELATIONSHIPS (Intimate, Family, Friends), SUCCESS (Financial, Competence, Hierarchy), BELIEFS (Religion, Principles, Fun). Four rows of drive categories: SOCIAL (Ego, Attachment, Ambition), MORAL (Principles, Security, Revenge), EMOTIONAL (Regret, Greed, Compassion), IMPULSIVE (Boredom, Lust). Colored cells showing connections. White text on dark background. Professional infographic style."
+    }
+  ]
+}

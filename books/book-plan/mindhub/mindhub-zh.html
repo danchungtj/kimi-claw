@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《MindHub：人格分析器》— 书籍研究摘要</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../../fonts/simkai.ttf') format('truetype');
+      font-display: swap;
+    }
+    body {
+      font-family: 'Kaiti', 'STKaiti', 'KaiTi', serif;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .drives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .drive-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .drive-card h4 {
+      margin: 0 0 0.4rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .drive-card .tagline {
+      font-size: 0.8rem;
+      color: #8b949e;
+      font-style: italic;
+      margin-bottom: 0.5rem;
+    }
+    .drive-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .aims-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .aim-category {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .aim-category h3 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      color: #00d4aa;
+      text-align: center;
+    }
+    .aim-category ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+    }
+    .aim-category li {
+      margin-bottom: 0.4rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .profiling-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .step-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .step-number {
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .step-content h4 {
+      margin: 0 0 0.25rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .step-content p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .triangle-explanation {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .triangle-explanation h3 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      color: #e6edf3;
+    }
+    .triangle-explanation ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .triangle-explanation li {
+      margin-bottom: 0.4rem;
+    }
+    @media (max-width: 640px) {
+      .aims-grid {
+        grid-template-columns: 1fr;
+      }
+      .drives-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← 返回书库</a>
+      <div class="lang-toggle">
+        <a href="mindhub.html">EN</a>
+        <a href="mindhub-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"><img src="../../images/mindhub.jpg" alt="MindHub：人格分析器"></div>
+      <div class="book-info">
+        <h1>MindHub：人格分析器</h1>
+        <div class="book-author">Y-Photography（Snapshot Systems），Nicole Hydrick（编辑）</div>
+        <div class="book-meta">Snapshot Systems · 2017（2024更新）· ~47页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.32–4.55</span>
+          <span class="rating-count">Goodreads（多个版本）</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">人格分析</span>
+          <span class="concept-tag">心理学</span>
+          <span class="concept-tag">动机分析</span>
+          <span class="concept-tag">自助</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>执行摘要</h2>
+      <p>MindHub 是一个简洁实用的人格分析系统，用于检验<strong>人们行为背后的动机以及他们在生活中追求的最重要的目标</strong>。由 Y-Photography 和 Snapshot Systems 团队通过对世界主要城市的独立研究开发而成，该系统使用12个核心驱动力和9个目标子组件，创造出超过1000万种潜在的分析组合。</p>
+      <p>与许多将特质评判为好或坏的心理学框架不同，MindHub 保持严格的中立性——每个驱动力和目标都只是"它本来就是这样"。这本书被设计成一个有趣的心理测试，类似于创造一个虚构角色，使其易于进行自我分析和理解他人。</p>
+
+      <div class="actionable-box">
+        <h4>实用要点</h4>
+        <ul>
+          <li>确定你的三个主要驱动力，以了解你的核心动机。</li>
+          <li>对你的九个目标进行排序，以明确生活中真正重要的事物。</li>
+          <li>使用三角形重叠法来评估与他人的兼容性。</li>
+          <li>记住：没有 inherently 好或坏的驱动力——意识才是目标。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>MindHub 圆圈</h2>
+      <div class="infographic">
+        <img src="images/mindhub-circle.jpg" alt="MindHub 人格圆圈">
+        <div class="infographic-caption">MindHub 圆圈：12个驱动力几何定位，由三个主要驱动力形成三角形</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>分析步骤</h2>
+      <div class="profiling-steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>选择主要驱动力</h4>
+            <p>选择最能定义一个人的三个动机。这些是他们行为背后的主导力量。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>选择次要驱动力</h4>
+            <p>确定最多九个在特定情况下部分适用的动机。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>排列你的目标</h4>
+            <p>将九个子组件（3个关系、3个成功、3个信念）按重要性排序。</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>绘制三角形</h4>
+            <p>在 MindHub 圆圈上连接三个主要驱动力，以可视化人格的可预测性和取向。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>12个驱动力</h2>
+      <div class="drives-grid">
+        <div class="drive-card">
+          <h4>自我（Ego）</h4>
+          <div class="tagline">"世界是我的"</div>
+          <p>自信且有野心，但常常傲慢。很少承认错误，相信自己几乎从不会错。对他人的问题漠不关心。</p>
+        </div>
+        <div class="drive-card">
+          <h4>依恋（Attachment）</h4>
+          <div class="tagline">"以人为本"</div>
+          <p>重视深厚的情感纽带，需要时间来建立信任。对亲近的人非常保护。失去重要的人可能是毁灭性的。</p>
+        </div>
+        <div class="drive-card">
+          <h4>野心（Ambition）</h4>
+          <div class="tagline">"工作时间"</div>
+          <p>以行动而非言语来定义。愿意投入大量资源和时间。在追求目标时保持一致和负责。</p>
+        </div>
+        <div class="drive-card">
+          <h4>怨恨（Resentment）</h4>
+          <div class="tagline">"嫉妒的苦味"</div>
+          <p>将问题归咎于他人。感觉 constantly 受到不公平对待。夸大成功故事，很少认可他人的成就。</p>
+        </div>
+        <div class="drive-card">
+          <h4>原则（Principles）</h4>
+          <div class="tagline">"做正确的事"</div>
+          <p>受强烈的个人信念引导。愿意为信仰承受损失。如果意见不同，很难说服。</p>
+        </div>
+        <div class="drive-card">
+          <h4>安全（Security）</h4>
+          <div class="tagline">"为麻烦做准备"</div>
+          <p>提前计划，为危机保留资源。最小化风险，从错误中学习。压力下可能变得偏执或焦虑。</p>
+        </div>
+        <div class="drive-card">
+          <h4>复仇（Revenge）</h4>
+          <div class="tagline">"以眼还眼"</div>
+          <p>怀恨在心，但不是 indiscriminately 报复。当重要价值受到威胁时进行反击。很少忘记或原谅。</p>
+        </div>
+        <div class="drive-card">
+          <h4>后悔（Regret）</h4>
+          <div class="tagline">"困在时间里"</div>
+          <p> fixation 于过去的失败和浪费的机会。放弃新机会，导致情感冬眠和精力不足。</p>
+        </div>
+        <div class="drive-card">
+          <h4>贪婪（Greed）</h4>
+          <div class="tagline">"想要更多"</div>
+          <p>对金钱和财产有强烈欲望。强硬的谈判者，极其有条理。即使对重要的人也 reluctant 花费或分享。</p>
+        </div>
+        <div class="drive-card">
+          <h4>同情（Compassion）</h4>
+          <div class="tagline">"内疚之旅"</div>
+          <p>对让任何人失望感到不舒服。愿意改变行为或花费资源来弥补。很难说"不"。</p>
+        </div>
+        <div class="drive-card">
+          <h4>无聊（Boredom）</h4>
+          <div class="tagline">"没什么事可做"</div>
+          <p> rashly 寻求快速结果。在无意义的事情上浪费时间。要么懒惰，要么目前缺乏追求或战斗的目标。</p>
+        </div>
+        <div class="drive-card">
+          <h4>欲望（Lust）</h4>
+          <div class="tagline">"只是另一种恶习"</div>
+          <p>寻求 constant 感官自我放纵。活在当下。即使 conscious 尝试，也很难停止。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>9个目标</h2>
+      <div class="aims-grid">
+        <div class="aim-category">
+          <h3>关系</h3>
+          <ul>
+            <li><strong>亲密</strong> — 配偶或伴侣优先</li>
+            <li><strong>家庭</strong> — 亲戚和子女</li>
+            <li><strong>朋友</strong> — 共同兴趣的紧密纽带</li>
+          </ul>
+        </div>
+        <div class="aim-category">
+          <h3>成功</h3>
+          <ul>
+            <li><strong>财务</strong> — 赚钱焦点</li>
+            <li><strong>能力</strong> — 专业精通</li>
+            <li><strong>等级</strong> — 地位和认可</li>
+          </ul>
+        </div>
+        <div class="aim-category">
+          <h3>信念</h3>
+          <ul>
+            <li><strong>宗教</strong> — 信仰和仪式</li>
+            <li><strong>原则</strong> — 非宗教价值观</li>
+            <li><strong>乐趣</strong> — 空闲时间和享受</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>驱动力 × 目标矩阵</h2>
+      <div class="infographic">
+        <img src="images/drives-aims-matrix.jpg" alt="驱动力 vs 目标矩阵">
+        <div class="infographic-caption">12个驱动力如何与9个目标在关系、成功和信念方面相连接</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>解读三角形</h2>
+      <div class="triangle-explanation">
+        <h3>三角形揭示了什么</h3>
+        <ul>
+          <li><strong>可预测性：</strong>覆盖面积小 = 可预测的人格。面积大或变化的驱动力 =  wildcard。</li>
+          <li><strong>活动水平（左/右）：</strong>左侧 = 反应性/内向。右侧 = 主动性/外向。</li>
+          <li><strong>社会取向（上/下）：</strong>上半部分 = 社会/主动。下半部分 = 个人/反应。</li>
+          <li><strong>兼容性：</strong>三角形重叠表示 easy 沟通。无重叠 = 困难连接。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键引用</h2>
+      <div class="quote-block">
+        "MindHub 提供了一种简短而简单的方法来检验人们行为背后的动机以及他们在生活中追求的最重要的目标。"
+        <cite>— 《MindHub：人格分析器》，简介</cite>
+      </div>
+      <div class="quote-block">
+        "我们都是善恶的混合体，不可能完全区分决定对错的那条细线。"
+        <cite>— 《MindHub：人格分析器》，引言</cite>
+      </div>
+      <div class="quote-block">
+        "首先要寻求理解他人。"
+        <cite>— 《MindHub：人格分析器》，驱动力章节</cite>
+      </div>
+      <div class="quote-block">
+        "通过共同的目标或驱动力，你在任何个人或群体之间建立纽带。"
+        <cite>— 《MindHub：人格分析器》，驱动力章节</cite>
+      </div>
+      <div class="quote-block">
+        "你不应该假设别人在追求什么。观察。学习。询问。"
+        <cite>— 《MindHub：人格分析器》，目标章节</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>转折：质量、时间、资源</h2>
+      <p>MindHub 的一个核心概念是"转折"——我们总是想要更多、更快、付出更少努力。但我们操纵的三个终极参数是<strong>质量、时间和资源</strong>。你可以优化其中两个，以牺牲第三个为代价：</p>
+      <ul>
+        <li>高质量 + 快速 = 需要大量资源</li>
+        <li>高质量 + 少资源 = 需要长时间等待</li>
+        <li>快速 + 少资源 = 质量差</li>
+      </ul>
+      <p>这个框架不仅适用于项目和目标，也适用于理解人们在生活中做出权衡的原因。</p>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul>
+        <li><a href="https://www.goodreads.com/book/show/200854803-mindhub" target="_blank">Goodreads — 书籍评分与评论</a></li>
+        <li><a href="https://www.amazon.com/gp/product/B0B9BTK7K2" target="_blank">Amazon — 产品页面</a></li>
+        <li><a href="https://www.powershow.com/view0/8fa8d2-YzkzN/MindHub_Personality_Self-Profiler_powerpoint_ppt_presentation" target="_blank">PowerShow — 完整目录</a></li>
+        <li><a href="https://rumble.com/v3kkysj-introduction-to-mindhub.html" target="_blank">Rumble — 介绍视频</a></li>
+        <li><a href="https://y-photography.gumroad.com/l/mindhub" target="_blank">Gumroad — 出版社页面</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
