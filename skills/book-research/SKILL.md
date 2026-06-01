@@ -22,6 +22,10 @@ BOOK TITLE
     │       │
     │       └─► YouTube, podcasts, Substack, reviews, summaries
     │
+    ├─► Phase 1.5: Fetch Book Cover (autonomous)
+    │       │
+    │       └─► scripts/fetch_book_cover.py → downloads + verifies thumbnail
+    │
     ├─► Phase 2: Markdown Plan (present to user first)
     │       │
     │       └─► Chapter structure, key themes, proposed quotes
@@ -77,6 +81,46 @@ Note which sources are:
 - Primary (author interviews, official site)
 - Secondary (summarizers, book clubs)
 - Tertiary (brief mentions, unrelated)
+
+---
+
+## Phase 1.5: Fetch Book Cover Thumbnail
+
+### Step 1.5.1: Run Cover Fetcher
+```bash
+python scripts/fetch_book_cover.py --title "Book Title" --author "Author Name" --slug "book-slug"
+```
+
+### How It Works
+1. **Search (5 strategies):** Open Library exact → title-only → author-relaxed → Google Books → ISBN lookup
+2. **Download:** Best candidate cover from Open Library Covers API or Google Books
+3. **Verify:** SiliconFlow Qwen3-VL vision model reads title/author from the cover image and cross-references with expected values
+4. **Retry:** If verification fails, tries next strategy. Up to 5 total attempts.
+5. **Fallback:** On total failure, notifies user to manually download but **continues with summary page creation and git push anyway**.
+
+### Options
+```bash
+# Preview only (no download)
+python scripts/fetch_book_cover.py ... --dry-run
+
+# Skip vision verification (faster, less reliable)
+python scripts/fetch_book_cover.py ... --no-verify
+
+# Custom output directory
+python scripts/fetch_book_cover.py ... --output-dir "./custom/path"
+```
+
+### Output
+- Success: `books/images/[slug].jpg` with confidence score
+- Failure: Warning message — user must add the image manually
+
+### Verification Rules
+| Confidence | Title Match | Author Match | Result |
+|-----------|------------|-------------|--------|
+| high | >40% | — | Accept |
+| medium | >60% | >50% | Accept |
+| low | any | any | Retry next source |
+| api_error | — | — | Accept (key missing/invalid) |
 
 ---
 
@@ -297,6 +341,8 @@ python scripts/compress.py --dir "./books/images/[book-slug]"
 
 ```
 books/
+  images/
+    [book-slug].jpg            ← Auto-fetched cover thumbnail (by fetch_book_cover.py)
   index.html                    ← Library landing page (links all books)
   [book-slug]/
     [book-slug].html            ← Main research page (EN)
@@ -334,36 +380,48 @@ When user requests Chinese version:
 When user says "work autonomously", "don't wait for input", "complete everything", or similar:
 
 1. **Skip plan approval** — create plan.md for reference but do NOT wait for user approval
-2. **Auto-proceed through all phases** — research → plan → content → verification → infographics → HTML → bilingual (if requested)
-3. **Self-correct** — if a quote can't be verified, flag it and continue; don't halt
-4. **Auto-generate infographics** — create prompts, run replicate_batch.py, run compress.py without asking
-5. **Auto-build both languages** — if user mentions Chinese or bilingual, build EN + 中文 together
-6. **Auto-update library** — append new book card to `/books/index.html`
+2. **Fetch book cover** — run `scripts/fetch_book_cover.py` to auto-download and verify the cover thumbnail (up to 5 retries; continues even on failure)
+3. **Auto-proceed through all phases** — research → cover fetch → plan → content → verification → infographics → HTML → bilingual (if requested)
+4. **Self-correct** — if a quote can't be verified, flag it and continue; don't halt
+5. **Auto-generate infographics** — create prompts, run replicate_batch.py, run compress.py without asking
+6. **Auto-build both languages** — if user mentions Chinese or bilingual, build EN + 中文 together
+7. **Auto-update library** — append new book card to `/books/index.html`
+8. **Push on completion** — commit and push to git without asking (unless user explicitly said not to push)
+
+### Cover Fetcher Failure Handling
+If `fetch_book_cover.py` fails all 5 attempts:
+- The workflow **does not stop**
+- HTML pages still reference the expected image path `../../images/[slug].jpg`
+- A clear warning is printed: "ACTION REQUIRED: Please manually download cover image..."
+- Commit and push proceed normally
+- The book card on the landing page will show a blank/missing cover until the user adds the image
 
 ### .env Location
 All API keys load from: `e:\AI CODING\= DAN PROJECTS\kimi-claw\.env`
-- `REPLICATE_API_TOKEN` for image generation
-- `SILICON_FLOW_API_KEY` for Chinese text tasks (if needed)
+- `REPLICATE_API_TOKEN` for infographic generation
+- `SILICON_FLOW_API_KEY` for cover verification (Qwen3-VL vision model)
 
 ---
 
 ## Hard Rules
 
 1. **Always create markdown plan first** — present to user for approval before content creation (unless autonomous mode)
-2. **Verify quotes against sources** — never claim something is from the book without verification
-3. **Use Replicate for infographics** — compress to <100KB before inserting
-4. **Actionable insights required** — every chapter must include "what to do with this"
-5. **PDF workflow:** If user provides PDF, use `pdf-to-markdown` skill first
-6. **No PDF:** Fall back to web research from YouTube, podcasts, Substack, summaries
-7. **HTML page naming:** Use `[book-slug].html` not `index.html` inside the book folder
-8. **Bilingual when requested:** Create both EN and 中文 versions with language toggle
-9. **Library landing page:** Update `/books/index.html` to link each new book summary
-10. **Autonomous completion:** When user requests autonomous mode, complete all phases without stopping for approval
+2. **Fetch cover thumbnail autonomously** — run `scripts/fetch_book_cover.py` before creating HTML pages; up to 5 retries, never blocks the workflow
+3. **Verify quotes against sources** — never claim something is from the book without verification
+4. **Use Replicate for infographics** — compress to <100KB before inserting
+5. **Actionable insights required** — every chapter must include "what to do with this"
+6. **PDF workflow:** If user provides PDF, use `pdf-to-markdown` skill first
+7. **No PDF:** Fall back to web research from YouTube, podcasts, Substack, summaries
+8. **HTML page naming:** Use `[book-slug].html` not `index.html` inside the book folder
+9. **Bilingual when requested:** Create both EN and 中文 versions with language toggle
+10. **Library landing page:** Update `/books/index.html` to link each new book summary
+11. **Autonomous completion:** When user requests autonomous mode, complete all phases including cover fetch, commit, and push without stopping for approval
 
 ## Skills Used
 
 - `pdf-to-markdown` — Extract content if PDF provided
 - `replicate-image-generation` — Generate infographics (loads REPLICATE_API_TOKEN from .env)
+- `fetch_book_cover.py` — Auto-download and verify book cover thumbnail (loads SILICON_FLOW_API_KEY from .env)
 - `research-debunker` — Fact-check controversial claims in the book
 - `chinese-page-audit` — Verify Chinese page fonts and fallbacks
 - `i18n-localization` — Chinese localization guidance

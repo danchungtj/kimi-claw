@@ -48,12 +48,14 @@ If you need a library not in `/libs`, download it and add it there before using 
 | `compress.py` | Compress images to <100KB | `python scripts/compress.py --dir "./images"` |
 | `replicate_generate.py` | Single image via Replicate | `python scripts/replicate_generate.py --prompt "..." --output-dir "./images"` |
 | `replicate_batch.py` | Batch images via Replicate | `python scripts/replicate_batch.py --prompts prompts.json --output-dir "./images"` |
+| `fetch_book_cover.py` | Auto-download & verify book covers | `python scripts/fetch_book_cover.py --title "..." --author "..." --slug "..."` |
 | `translate.py` | Chunked translation with resume | `python scripts/translate.py --input input.md --output output.md` |
 
 **Hard rules:**
 - All scripts must be in `/scripts/` — no scripts in root folder
 - Skills reference `/scripts/` for their tools
 - Image generation workflow: Generate → Compress (<100KB) → Insert into HTML
+- Book cover workflow: fetch_book_cover.py → 5 retry strategies → vision verify → save or warn
 
 ---
 

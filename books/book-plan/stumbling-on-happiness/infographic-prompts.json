@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "impact-bias-diagram",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: IMPACT BIAS — Why We Misjudge Future Happiness. Two side-by-side line graphs labeled BEFORE (left, red) and AFTER (right, green). The BEFORE graph shows a high predicted emotional spike for an event (e.g., promotion, divorce, lottery). The AFTER graph shows the actual much smaller and shorter emotional response over time. A big arrow between them labeled 'The gap we get wrong'. Below: small text 'We overestimate the intensity AND duration of future emotions'. Professional textbook style. White and teal text on dark background. Minimal, clean design."
+    },
+    {
+      "name": "six-forecasting-biases",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: THE 6 FORECASTING BIASES. Hexagonal hub-and-spoke layout with AFFECTIVE FORECASTING at center (teal), surrounded by 6 labeled bias cards: 1. IMPACT BIAS (overestimate intensity), 2. FOCALISM (over-focus on the event), 3. IMMUNE NEGLECT (forget coping mechanisms), 4. PRESENTISM (project current feelings), 5. MISWANTING (want what won't satisfy), 6. PEAK-END RULE (remember extremes not averages). Each card has a small icon. Lines connecting each to the center. Professional infographic style. White text on dark background. Subtle blue/teal accents."
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>撞上幸福 — 研究摘要</title>
+  <link rel="stylesheet" href="../../../research/research.css">
+  <link rel="stylesheet" href="../../book.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../../fonts/simkai.ttf') format('truetype');
+    }
+    body, .book-info, .chapter-card, .quote-block, .bias-card, .actionable-box, .part-header, p, li, h1, h2, h3, h4 {
+      font-family: 'Kaiti', 'STKaiti', 'KaiTi', '楷体', serif;
+    }
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .part-header {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 2rem 0 1rem;
+    }
+    .part-header h3 {
+      margin: 0 0 0.25rem 0;
+      color: #00d4aa;
+      font-size: 1.1rem;
+    }
+    .part-header p {
+      margin: 0;
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      color: #e6edf3;
+      font-size: 1rem;
+    }
+    .chapter-card .summary {
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      line-height: 1.65;
+      margin-bottom: 0.75rem;
+    }
+    .chapter-card .concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.25rem 0.6rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box p, .actionable-box li {
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      line-height: 1.65;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .bias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .bias-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .bias-card h4 {
+      margin: 0 0 0.4rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .bias-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+    .sources li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← 返回书库</a>
+      <div class="lang-toggle">
+        <a href="stumbling-on-happiness.html">EN</a>
+        <a href="stumbling-on-happiness-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"><img src="../../images/stumbling-on-happiness.jpg" alt="撞上幸福"></div>
+      <div class="book-info">
+        <h1>撞上幸福</h1>
+        <div class="book-author">Daniel Gilbert（丹尼尔·吉尔伯特）</div>
+        <div class="book-meta">Alfred A. Knopf · 2006年3月 · 336页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">3.85</span>
+          <span class="rating-count">Goodreads（75,000+ 评价）</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">情感预测</span>
+          <span class="concept-tag">影响偏差</span>
+          <span class="concept-tag">心理免疫系统</span>
+          <span class="concept-tag">前瞻能力</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>核心摘要</h2>
+      <p>哈佛心理学家丹尼尔·吉尔伯特带领读者踏上一段穿越人类大脑的旋风之旅,探讨我们独有的<strong>想象未来的能力</strong>——他称之为"前瞻"——如何经常让我们在预测"什么会让我们幸福"这件事上误入歧途。吉尔伯特认为,我们所设想的未来,会被当下的情绪、扭曲的记忆和心理盲点所扭曲;但只要认识到这些局限,我们可以学会更准确地预测自己的感受,从而最大化我们的福祉。</p>
+      <p>本书以<strong>情感预测</strong>(affective forecasting)这一科学领域为基础——研究"如何预测自己未来情绪状态"的科学——并交织真实实验、令人惊讶的研究(连体双胞胎、彩票中奖者、新近丧亲者)与温和的幽默,逐步拆解"我们知道自己要什么"这一迷思。</p>
+
+      <div class="actionable-box">
+        <h4>实用要点</h4>
+        <ul>
+          <li>当想象未来场景会如何感受时,去询问一个真正经历过的人——你的想象总会用理想化填补空白。</li>
+          <li>记住,你的<strong>心理免疫系统</strong>会帮助你应对大多数结果,即使是你所恐惧的结果。</li>
+          <li>不要过度聚焦单一事件。生活的大部分都围绕它发生,生活的"周边"会调节你的反应。</li>
+          <li>若你对某次行动的后悔少于对"未行动"的后悔,那是你的免疫系统在工作——它对我们所选择的事更有效。</li>
+          <li>当在两个选项间犹豫时,试试"拆解法":列出每个选项的具体属性,再分别打分。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>我们为何出错:影响偏差</h2>
+      <div class="infographic">
+        <img src="images/impact-bias-diagram.jpg" alt="影响偏差:预测 vs. 实际的情感反应">
+        <div class="infographic-caption">影响偏差:对未来事件的预测情感反应 vs. 实际反应随时间的变化。我们高估了未来情感的强度和持续时间。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>扭曲我们预测的六种偏差</h2>
+      <div class="infographic">
+        <img src="images/six-forecasting-biases.jpg" alt="六种预测偏差">
+        <div class="infographic-caption">六种系统性地扭曲我们对未来幸福预测的认知偏差</div>
+      </div>
+      <div class="bias-grid">
+        <div class="bias-card">
+          <h4>影响偏差(Impact Bias)</h4>
+          <p>我们高估未来事件将如何影响我们、影响多久。失去一条腿、中彩票、离婚——所预测的情感反应远比实际的反应大得多。</p>
+        </div>
+        <div class="bias-card">
+          <h4>焦点主义(Focalism)</h4>
+          <p>我们聚焦于焦点事件(升职、婚礼),却忘记当时生活中还会发生的许多其他事——无论好坏。</p>
+        </div>
+        <div class="bias-card">
+          <h4>免疫忽视(Immune Neglect)</h4>
+          <p>在预测某事会有多糟时,我们忘了心理免疫系统会制造让我们比预期好受的理由。彩票中奖者适应了。丧亲者最终也适应了。</p>
+        </div>
+        <div class="bias-card">
+          <h4>当下主义(Presentism)</h4>
+          <p>我们把当下的情绪投射到未来。"我爱这道菜——我会永远爱它"忽略了偏好会转移、口味会生腻的事实。</p>
+        </div>
+        <div class="bias-card">
+          <h4>错位欲望(Miswanting)</h4>
+          <p>我们经常想要一些东西,但一旦得到,它们并不会让我们幸福。吉尔伯特与威尔逊的研究:人们误判自己将来想要什么,导致追求错误的目标。</p>
+        </div>
+        <div class="bias-card">
+          <h4>峰终定律(Peak-End Rule)</h4>
+          <p>我们凭"高峰"和"结尾"记住过去,而不是凭"平均"。一段以糟糕晚餐收尾的假期,感觉比一段有糟糕瞬间、却以完美晚餐结束的假期更糟——即便两者的平均体验完全相同。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>逐章精要</h2>
+
+      <div class="part-header">
+        <h3>第一部分:前瞻——时光机</h3>
+        <p>人类能在精神上模拟未来体验,但只能模拟我们能想象的<em>细节</em>。</p>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 1 章 — 通往别时之旅</h4>
+        <div class="summary">介绍了将人类与其他动物区分开来的核心能力:<strong>前瞻</strong>(prospection)——模拟未来体验的能力。前额叶皮层扮演着一种"时光机"的角色,让我们能重新体验过去、预先体验未来。但这个模拟器是有约束的——它只能运作于我们喂给它的原材料,这意味着想象中的未来永远是部分的重建,而不是准确的预测。</div>
+        <div class="concepts">
+          <span class="concept-tag">前瞻</span>
+          <span class="concept-tag">前额叶皮层</span>
+          <span class="concept-tag">心理时间旅行</span>
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 2 章 — 此处之视角</h4>
+        <div class="summary">将<strong>幸福</strong>定义为一种主观体验——我们感受到的——与我们所说的感受、我们认为应该有的感受都不同。处于相同境况的两个人,可能有截然不同的体验。这就是"感受质问题"(qualia problem):人与人之间的主观状态无法直接比较,这使得情感预测从根本上是一种孤独的尝试。</div>
+        <div class="concepts">
+          <span class="concept-tag">主观体验</span>
+          <span class="concept-tag">感受质问题</span>
+        </div>
+      </div>
+
+      <div class="part-header">
+        <h3>第二部分:主观性——我们为何误读彼此</h3>
+        <p>我们对他人的情感预测系统性出错。</p>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 3 章 — 由外向内</h4>
+        <div class="summary">探讨<em>观察者</em>的预测与<em>亲历者</em>的实际感受之间的鸿沟。当观察者被问及彩票中奖者或瘫痪者有多幸福时,他们预测的是极端值。但中奖者和瘫痪者本人都报告了温和得多的感受——而且他们对未来幸福的预测,比观察者准确得多。我们不擅长预测他人感受,因为我们把他们的境况投射到他们身上,而事实上心理免疫系统已经做完了它的功课。</div>
+        <div class="concepts">
+          <span class="concept-tag">观察者偏差</span>
+          <span class="concept-tag">持续性偏差</span>
+        </div>
+      </div>
+
+      <div class="part-header">
+        <h3>第三部分:现实主义——填补空白</h3>
+        <p>我们的精神模拟器会编造我们并不拥有的细节。</p>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 4 章 — 在心灵之眼的盲点中</h4>
+        <div class="summary">当我们想象未来时,我们用理想化版本填补缺失的细节——并且这种过程如此自动化,以至于我们没有意识到自己正在这样做。两个关键偏差由此浮现:<strong>焦点主义</strong>(过度聚焦于焦点事件,而忽略生活其他部分)和<strong>免疫忽视</strong>(忘记应对机制会启动)。两种偏差都放大了对未来事件情感影响的预测。</div>
+        <div class="concepts">
+          <span class="concept-tag">焦点主义</span>
+          <span class="concept-tag">免疫忽视</span>
+        </div>
+      </div>
+
+      <div class="part-header">
+        <h3>第四部分:当下主义与记忆</h3>
+        <p>我们当下所感受的,既扭曲了我们所想象的,也扭曲了我们所记住的。</p>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 5 章 — 沉默之犬</h4>
+        <div class="summary">我们当下的情绪,悄悄影响着我们对未来的预测。这就是<strong>当下主义</strong>(presentism):我们用当下的感受作为未来偏好的指南,但这些感受是会变的。我们也用推断来填补缺失的记忆——我们认为"应该"发生过的事——而且我们分不清真实记忆和虚构记忆的差别。</div>
+        <div class="concepts">
+          <span class="concept-tag">当下主义</span>
+          <span class="concept-tag">记忆重建</span>
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 6 章 — 记忆的发明</h4>
+        <div class="summary">我们不是在<em>记录</em>过去——我们是在<em>重建</em>它。记忆的工作方式与未来模拟系统一样:它从"看起来合理"中填补缺失的细节,并将结果作为真实记忆储存。<strong>峰终定律</strong>(卡尼曼)意味着我们记住的是极端值和结尾,而不是平均值。产生偏见未来的同一套模拟机制,也产生了偏见的过去。</div>
+        <div class="concepts">
+          <span class="concept-tag">峰终定律</span>
+          <span class="concept-tag">记忆失真</span>
+        </div>
+      </div>
+
+      <div class="part-header">
+        <h3>第五部分:合理化——心理免疫系统</h3>
+        <p>为什么大多数结果最终都感觉不错。</p>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 7 章 — 制造幸福</h4>
+        <div class="summary">我们的心理免疫系统为负面事件制造积极的解读。它通过几种机制起作用:<strong>认知失调</strong>的减弱、注意力的转移、重新评估,以及简单地将事件"重新框定"为我们所选择的故事的一部分。关键的是,免疫系统对我们<em>所做的事</em>比对"发生在我们身上的事"更有效——这就是为什么我们更后悔"未做"而非"已做",也解释了为什么人们能如此好地应对自己选择所产生的后果。</div>
+        <div class="concepts">
+          <span class="concept-tag">心理免疫系统</span>
+          <span class="concept-tag">认知失调</span>
+          <span class="concept-tag">行动 vs. 不行动的后悔</span>
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 8 章 — 防御的谬误</h4>
+        <div class="summary">我们过度把幸福归因于我们所能控制的事物,而低估了免疫系统的功劳。我们也不擅长预测自己未来的偏好——许多我们的"偏好"在<em>选择的那一刻</em>才被构建出来,而不是提前被发现的。这意味着我们不能可靠地向内求索来预测我们将想要什么。</div>
+        <div class="concepts">
+          <span class="concept-tag">构建性偏好</span>
+          <span class="concept-tag">控制错觉</span>
+        </div>
+      </div>
+
+      <div class="part-header">
+        <h3>第六部分:可纠错性——我们能做得更好吗?</h3>
+        <p>能——但需要努力,因为这些偏差从内部是看不见的。</p>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 9 章 — 来自明天的现场报道</h4>
+        <div class="summary">如果我们知道影响偏差、焦点主义、免疫忽视和当下主义,我们能<em>用</em>这些知识吗?可以,但需要刻意的努力。最可靠的修正法:<strong>咨询一个真正经历过的人</strong>。他们的预测在经验上比我们自己的更准确,因为他们不是在运行模拟——他们是在回忆一段真实的体验。用事实替代想象,是我们拥有的最有力的修正。</div>
+        <div class="concepts">
+          <span class="concept-tag">替代策略</span>
+          <span class="concept-tag">事前剖析</span>
+        </div>
+      </div>
+
+      <div class="chapter-card">
+        <h4>第 10 章 — 不科学的结语后记</h4>
+        <div class="summary">一段关于我们如何与"无法信任自己预测"这一知识共存的总结。本书令人振奋的结论:即使我们不擅长预测什么会让我们幸福,我们<em>一旦事情真的发生,便惊人地擅长感受到幸福</em>。心理免疫系统、他人所提供的社会支持,以及人类天然的意义建构能力,为我們承担了大部分工作。我们撞上幸福——但我们确实撞上了。</div>
+        <div class="concepts">
+          <span class="concept-tag">综合式幸福</span>
+          <span class="concept-tag">自然式幸福</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键引文</h2>
+      <div class="quote-block">
+        "我们天生就是预测者;我们天生也是错的。"
+        <cite>—— 丹尼尔·吉尔伯特,《撞上幸福》序言</cite>
+      </div>
+      <div class="quote-block">
+        "人脑是一个非凡的模拟器,但也是一个盲目的模拟器。它能以惊人的细节模拟未来,而且它能在模拟时,从不察觉自己正在填补那些并不存在的细节。"
+        <cite>—— 丹尼尔·吉尔伯特,《撞上幸福》第三部分</cite>
+      </div>
+      <div class="quote-block">
+        "我们对待未来的自己,就像对待我们的孩子——花上大部分时间做出将以我们无法想象的方式影响他们的决定。"
+        <cite>—— 丹尼尔·吉尔伯特,《撞上幸福》第 1 章</cite>
+      </div>
+      <div class="quote-block">
+        "连体双胞胎、彩票中奖者、刚刚失去一条腿的人——在事件发生几个月后,所报告的幸福水平大致相同。"
+        <cite>—— 丹尼尔·吉尔伯特,引自 Brickman 等人(1978),第 3 章</cite>
+      </div>
+      <div class="quote-block">
+        "我们不只错了;我们以一种惊人具体的方式系统性地错了。"
+        <cite>—— 丹尼尔·吉尔伯特,《撞上幸福》第 4 章</cite>
+      </div>
+      <div class="quote-block">
+        "当我们想象未来的事件时,我们填补了不存在的细节——而且我们以如此轻松的方式在做这件事,以至于我们没有意识到。"
+        <cite>—— 丹尼尔·吉尔伯特,《撞上幸福》第 5 章</cite>
+      </div>
+      <div class="quote-block">
+        "人们更后悔'未做'而非'已做',因为心理免疫系统在制造关于'未做'的积极而可信的解读上,要难于'已做'。"
+        <cite>—— 丹尼尔·吉尔伯特,《撞上幸福》第 7 章</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>如何应用</h2>
+      <p>本书蕴含丰富的实践启示。以下是源于吉尔伯特研究及情感预测领域最具行动性的想法:</p>
+
+      <div class="actionable-box">
+        <h4>1. 在重大人生决定之前,询问一个经历过的人</h4>
+        <p>不是询问一个"想过这件事"的人,不是询问一个"看着别人经历过"的人。修正影响偏差最可靠的方式,就是和一位拥有你正在想象的那种体验的人交谈。他们的预测,经验上比你的模拟更准确。</p>
+      </div>
+
+      <div class="actionable-box">
+        <h4>2. 不要过度信任你当下的热情</h4>
+        <p>当下主义意味着,当下热爱某物,只是"将来还会热爱"的弱证据。在重大承诺(工作、关系、购买)前,设立一个至少 24–48 小时的"冷静期"。</p>
+      </div>
+
+      <div class="actionable-box">
+        <h4>3. 记得生活的其余部分</h4>
+        <p>当你想象一份新工作时,你想象的是那份"新工作本身"——而不是通勤、新上司、办公室政治。在脑中尝试模拟"完整的一周",而不仅仅是焦点事件。这能抵消焦点主义。</p>
+      </div>
+
+      <div class="actionable-box">
+        <h4>4. 相信你会适应</h4>
+        <p>对于大多数结果——无论好坏——你的心理免疫系统都会做它的工作。这不是对消极的呼吁,而是许可:你可以承担有计算的风险,因为负面后果通常会比你担心的更小、更短。</p>
+      </div>
+
+      <div class="actionable-box">
+        <h4>5. 不要问别人"想要什么";要问别人"会选什么"</h4>
+        <p>偏好是在选择的那一刻被构建出来的。询问某人(或你自己)"你想要什么"会引出猜测;询问"在这些选项中,你选哪一个"会引出"显示性偏好"——这对未来满意度的预测力要强得多。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>批评与局限</h2>
+      <p>吉尔伯特的论点被学术界广泛接受,但仍有若干批评值得注意:</p>
+      <ul>
+        <li><strong>适应并非普遍。</strong>近期研究(如 Killingsworth, 2021)表明,重大生活事件可以对幸福产生持久影响,尤其在失业、重病和慢性病的情况下。"你会没事的"这一信息被部分夸大了。</li>
+        <li><strong>免疫系统可能失灵。</strong>临床抑郁、PTSD 和慢性悲伤,正是心理免疫系统崩溃的案例。吉尔伯特的框架最适用于神经正常、无创伤的人群。</li>
+        <li><strong>"错位欲望"≠"不应欲求"。</strong>即便我们关于幸福的预测偏离了,预测与实际幸福之间的差距通常仍然是正向的——也就是说,我们仍然会从"得到我们想要的东西"中获取<em>某种</em>幸福。这本书有时被读作"反欲望",但它不是。</li>
+        <li><strong>批评者指出吉尔伯特的样本聚焦于西方、教育程度高的群体。</strong>许多被引用的研究(Brickman、Wilson & Gilbert)取自 WEIRD 群体,限制了普遍性。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul class="sources">
+        <li><a href="https://en.wikipedia.org/wiki/Stumbling_on_Happiness" target="_blank">Wikipedia — Stumbling on Happiness(章节结构、六大部分)</a></li>
+        <li><a href="https://www.goodreads.com/book/show/3438.Stumbling_on_Happiness" target="_blank">Goodreads — Stumbling on Happiness(评分与评论)</a></li>
+        <li><a href="https://dtg.sites.fas.harvard.edu/" target="_blank">哈佛大学 丹尼尔·吉尔伯特教员页(Miswanting 论文,2000)</a></li>
+        <li><a href="https://www.ted.com/talks/dan_gilbert_the_surprising_science_of_happiness" target="_blank">TED 演讲 — 吉尔伯特:关于幸福的意外科学(2004,观看超 1900 万次)</a></li>
+        <li><a href="https://scholar.google.com/scholar?q=Wilson+Gilbert+2003+affective+forecasting" target="_blank">Wilson & Gilbert(2003) — 情感预测(Advances in Experimental Social Psychology)</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
