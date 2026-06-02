@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>亚里士多德 — 研究摘要</title>
+  <link rel="stylesheet" href="../../research/research.css">
+  <link rel="stylesheet" href="../philosopher.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../fonts/simkai.ttf') format('truetype');
+    }
+    body, .philosopher-info, .idea-card, .quote-block, .impact-card, .misconception-box, .reading-item, .work-item, .argument-card, .influence-column, p, li, h1, h2, h3, h4, cite, .term, .philosopher-tradition, .philosopher-meta, .philosopher-era, .elevator-pitch, .short-quote-card, .short-quote, .short-quote-source, .section-intro {
+      font-family: 'Kaiti', 'STKaiti', 'KaiTi', '楷体', serif;
+    }
+    .philosopher-portrait {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .philosopher-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .sources li {
+      margin-bottom: 0.5rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← 返回哲学家库</a>
+      <div class="lang-toggle">
+        <a href="aristotle.html">EN</a>
+        <a href="aristotle-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="philosopher-header">
+      <div class="philosopher-portrait">
+        <img src="../images/aristotle.jpg" alt="亚里士多德(罗马复制品,希腊青铜像,卢浮宫藏)">
+      </div>
+      <div class="philosopher-info">
+        <h1>亚里士多德</h1>
+        <div class="philosopher-tradition">亚里士多德主义(创立吕克昂学园)</div>
+        <div class="philosopher-meta">
+          <span class="philosopher-era">公元前 384–322 年</span>
+          <span class="philosopher-era">希腊(马其顿)</span>
+          <span class="philosopher-era">亚历山大大帝的老师</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">幸福论(Eudaimonia)</span>
+          <span class="concept-tag">中庸之道</span>
+          <span class="concept-tag">实践智慧(Phronesis)</span>
+          <span class="concept-tag">四因说</span>
+          <span class="concept-tag">德性伦理</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="elevator-pitch">
+      <h3>一句话印象</h3>
+      <p>亚里士多德是柏拉图的学生、亚历山大大帝的老师,也是古代最具经验主义精神的哲学家。他在雅典创立了吕克昂学园,著述涵盖伦理学、政治学、生物学、逻辑学、形而上学、修辞学与诗学,构建了古代世界最完整的哲学体系。他核心的伦理学问题——"对人来说,什么是美好的生活?"——以及他的回答——通过符合理性的德性行动而达至的幸福(eudaimonia)——是古代最切实可用的咨询框架。</p>
+    </div>
+
+    <section>
+      <h2>记在心里的句子</h2>
+      <p class="section-intro">短小精悍、可以随时引用的句子——亚里士多德长引文的"心灵鸡汤"版本。</p>
+      <div class="short-quotes-grid">
+        <div class="short-quote-card">
+          <p class="short-quote">"我们是我们反复做的事情。卓越,不是一种行为,而是一种习惯。"</p>
+          <div class="short-quote-source">—— 《尼各马可伦理学》(意译)</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"幸福取决于我们自己。"</p>
+          <div class="short-quote-source">—— 《尼各马可伦理学》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"人天生是社会性动物。"</p>
+          <div class="short-quote-source">—— 《政治学》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"没有朋友,没有人会选择活着,即便他拥有其他所有的好东西。"</p>
+          <div class="short-quote-source">—— 《尼各马可伦理学》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"认识你自己是一切智慧的开端。"</p>
+          <div class="short-quote-source">—— 通常归亚里士多德</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"整体大于部分之和。"</p>
+          <div class="short-quote-source">—— 《形而上学》(常被误引)</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"受过教育的头脑的标志,是能够容纳一种思想而不必接受它。"</p>
+          <div class="short-quote-source">—— 通常归亚里士多德</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心思想</h2>
+      <div class="core-ideas-grid">
+        <div class="idea-card">
+          <h4>幸福论(Eudaimonia, 繁盛)</h4>
+          <span class="term">εὐδαιμονία (eudaimonia)</span>
+          <p>人生的目的是<em>幸福论</em>(常译"幸福",但更近"繁盛"或"活得好")。不是快乐,不是财富,不是名声——而是人的全部能力在一生中的完整实现。重新框定:"我想要什么?"变成"我想成为什么样的人?"</p>
+        </div>
+        <div class="idea-card">
+          <h4>中庸之道(中道学说)</h4>
+          <span class="term">μεσότης (mesotēs, "中道")</span>
+          <p>德性是两个极端之间的中道。勇气介于怯懦与莽撞之间。慷慨介于浪费与吝啬之间。诚实介于自夸与自贬之间。实践智慧(phronesis)告诉你在每种情境中中道在哪里。辅导员最直接可用的工具。</p>
+        </div>
+        <div class="idea-card">
+          <h4>实践智慧(Phronesis)</h4>
+          <span class="term">φρόνησις (phronēsis)</span>
+          <p>最重要的理智德性。不是理论知识,而是在具体情境中知道该做什么。医生需要的智慧来诊断这位病人,辅导员需要的智慧来回应这位学生。<em>phronesis</em> 是使伦理学成为可能的东西——没有它,德性就只是遵守规则。</p>
+        </div>
+        <div class="idea-card">
+          <h4>四因说</h4>
+          <span class="term">τέσσαρες αἰτίαι (tessares aitiai)</span>
+          <p>亚里士多德对"为什么"问题的框架。(1) <strong>质料因</strong>(由什么构成);(2) <strong>形式因</strong>(其形式/结构);(3) <strong>动力因</strong>(由谁造成);(4) <strong>目的因</strong>(其目的/telos)。第四个——<em>telos</em>,目的——对伦理学最重要,在现代思维中常被忽视。</p>
+        </div>
+        <div class="idea-card">
+          <h4>习惯与品格</h4>
+          <span class="term">ἔθος (ethos, "习惯")——"伦理"(ethics)的词根</span>
+          <p>"我们是我们反复做的事情。卓越,不是一种行为,而是一种习惯。"德性是通过<em>实践</em>德性而发展出来的。你通过做出勇敢的行为而成为勇敢的人,只是通过做——而不是通过思考。辅导员的工具:小的重复行动建立品格。现代认知行为疗法的基础。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心思想图</h2>
+      <div class="infographic">
+        <img src="images/aristotle-core-ideas.jpg" alt="亚里士多德:5 个核心思想">
+        <div class="infographic-caption">亚里士多德哲学的五个核心概念</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>著名论证 & 场景</h2>
+
+      <div class="argument-card">
+        <h4>功能论证</h4>
+        <p>幸福论的核心论证。正如笛手有功能(吹好笛子),人也有功能(过理性的生活)。美好的生活就是把这功能做好——也就是依据德性。这一论证把"生命的意义是什么?"这个问题,从关于意义的疑问重新框定为关于实践的疑问。</p>
+        <div class="source">—— 《尼各马可伦理学》1.7;德性伦理中最具影响力的论证</div>
+      </div>
+
+      <div class="argument-card">
+        <h4>中庸之道在愤怒上的应用</h4>
+        <p>亚里士多德区分关于愤怒的四类人:易怒者(为小事发怒)、阴郁者(从不发怒)、忍耐者(从不发火)、<em>好脾气者</em>(在应当愤怒的时候,以恰当的程度发怒)。好脾气者不是那个从不发怒的人——那是阴郁者。好脾气者是那个<em>在正确的事上,以正确的方式,在正确的时间</em>发怒的人。现代情绪调节,浓缩为一句。</p>
+        <div class="source">—— 《尼各马可伦理学》2.7, 4.5;现代愤怒管理的根基</div>
+      </div>
+
+      <div class="argument-card">
+        <h4>三种友谊</h4>
+        <p>亚里士多德区分(1)<em>有用的友谊</em>(生意伙伴),(2)<em>快乐的友谊</em>(一起玩的人),(3)<em>善的友谊</em>——最稀有也最持久,你们互相欣赏彼此的品格,希望对方得到最好的。前两种当用处或快乐结束时便消解;第三种则随时间增长。与学生讨论关系时最有用的框架。</p>
+        <div class="source">—— 《尼各马可伦理学》8.3;古代对友谊最深刻的沉思之一</div>
+      </div>
+
+      <div class="argument-card">
+        <h4>人是政治动物</h4>
+        <p>"人天生是社会性动物。"亚里士多德论证人并非自给自足——我们需要共同体、家庭与政治生活来繁盛。政治动物是与他人共同生活得好的动物。社区心理学的基础,也是现代对"社会联系"之于心理健康之强调的根基。</p>
+        <div class="source">—— 《政治学》1.2;社会伦理与社区伦理的根基</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>主要著作</h2>
+      <div class="works-list">
+        <div class="work-item">
+          <h4>《尼各马可伦理学》 <span class="work-year">约公元前 340 年</span></h4>
+          <p>德性伦理的奠基之作。关于"如何活得好"最直接可用的书。幸福论、中庸之道、phronesis、三种友谊——都在这里。<strong>最佳起点。</strong>先读前 4 卷,再读友谊卷(8-9)。</p>
+        </div>
+        <div class="work-item">
+          <h4>《政治学》 <span class="work-year">约公元前 350 年</span></h4>
+          <p>《伦理学》的姊妹篇:如何构建人类共同体以实现美好生活。亚里士多德论证人是政治动物。对希腊各城邦宪制进行比较研究,并对最好的现实政体提出建议。现代意义:共同体主义、公民共和主义。</p>
+        </div>
+        <div class="work-item">
+          <h4>《形而上学》 <span class="work-year">约公元前 350 年</span></h4>
+          <p>"什么是存在?"亚里士多德的第一原则探究。对柏拉图理念论的著名批评。四因说在此引入。厚重,但为所有西方形而上学奠基。</p>
+        </div>
+        <div class="work-item">
+          <h4>《论灵魂》 <span class="work-year">约公元前 350 年</span></h4>
+          <p>古代的心理学。身心一体化。"灵魂从不脱离意象思考"(现代心理意象研究的基础)。亚里士多德最具经验主义色彩的心理作品。</p>
+        </div>
+        <div class="work-item">
+          <h4>《诗学》 <span class="work-year">约公元前 335 年</span></h4>
+          <p>悲剧理论,模仿(mimesis),净化(catharsis)。影响了此后每一种戏剧理论。亚里士多德对《俄狄浦斯王》的分析仍是戏剧理论的基石。</p>
+        </div>
+        <div class="work-item">
+          <h4>《工具论》 <span class="work-year">约公元前 350 年</span></h4>
+          <p>三段论逻辑。两千年西方逻辑的基础。《前分析篇》、《后分析篇》、《论题篇》、《辩谬篇》。中世纪大学生的千年必读。</p>
+        </div>
+        <div class="work-item">
+          <h4>生物学论著 <span class="work-year">约公元前 350 年</span></h4>
+          <p>《动物志》、《动物的器官》、《动物的生殖》。对 500 多个物种的实证工作,有对行为、解剖与生殖的细致观察。实证生物学的奠基之作。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>影响图谱</h2>
+      <div class="infographic">
+        <img src="images/aristotle-lineage-map.jpg" alt="哲学谱系:从苏格拉底到亚里士多德到现代德性伦理">
+        <div class="infographic-caption">亚里士多德在哲学传统中的位置,以及他对现代德性伦理与积极心理学的影响</div>
+      </div>
+
+      <div class="influence-map">
+        <div class="influence-column influenced-by">
+          <h4>受其影响</h4>
+          <ul>
+            <li><strong>柏拉图</strong>——他 20 年的老师;他大致尊重他但在理念论上与他决裂</li>
+            <li><strong>苏格拉底</strong>(经由柏拉图)——他的方法与追问</li>
+            <li><strong>希波克拉底</strong>——经验医学传统</li>
+            <li><strong>赫拉克利特</strong>——生物学、变化、过程</li>
+            <li><strong>吕克昂学园</strong>——他自己的研究学派</li>
+          </ul>
+        </div>
+        <div class="influence-arrow">→</div>
+        <div class="influence-column influenced">
+          <h4>影响</h4>
+          <ul>
+            <li><strong>亚历山大大帝</strong>——他的学生,13 至 16 岁时受其教导</li>
+            <li><strong>漫步学派</strong>——他在吕克昂的学生(塞奥弗拉斯特、斯特拉托)</li>
+            <li><strong>西塞罗</strong>——将许多亚里士多德作品译成拉丁文</li>
+            <li><strong>圣托马斯·阿奎那</strong>——"天使博士",将亚里士多德与基督教综合;中世纪基督教主导哲学家</li>
+            <li><strong>阿维森纳(伊本·西那)</strong>——波斯医师与哲学家,深具亚里士多德色彩</li>
+            <li><strong>阿威罗伊(伊本·鲁世德)</strong>——阿拉伯哲学家,为亚里士多德抵御阿尔加惹利的批评辩护</li>
+            <li><strong>现代德性伦理</strong>(安斯康、福特、麦金泰尔)</li>
+            <li><strong>积极心理学</strong>(塞利格曼、彼得森)</li>
+            <li><strong>认知行为疗法</strong>(贝克建于亚里士多德式的理性之上)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>对现代学术界的影响</h2>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <h4>天主教神学</h4>
+          <p>阿奎那的亚里士多德式综合至今仍是天主教神学的哲学根基。罗马天主教会正式认可托马斯主义。亚里士多德的生物学经验主义方法在 19 世纪之前是主导范式。他对天主教社会训导(如辅助性原则、共同善)的直接影响是直接的。</p>
+        </div>
+        <div class="impact-card">
+          <h4>现代德性伦理复兴</h4>
+          <p>斯坦福哲学百科对亚里士多德的伦理学、政治学、生物学、逻辑学、形而上学都有专门词条。麦金泰尔的《追寻美德》(1981)直接回到亚里士多德,现代德性伦理运动(安斯康、福特、赫斯特豪斯、麦金泰尔)把他作为自己的奠基人物。他对当代道德哲学的影响怎么强调都不过分。</p>
+        </div>
+        <div class="impact-card">
+          <h4>经验科学与生物学</h4>
+          <p>亚里士多德的经验主义方法——直接观察、细致描述、分类——是近两千年生物科学的基础。达尔文本人是亚里士多德主义者,在他细致的经验方法中。亚里士多德式的生物学方法直到 19 世纪才被完全推翻——即便如此,经验方法本身保留了下来。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>对现代生活的影响</h2>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <h4>自助中的中庸之道</h4>
+          <p>中庸之道是自助与人生指导中的常备话术("寻找中道")。大多数青少年的挣扎都是"非此即彼"思维:过于焦虑或过于鲁莽,学习太多或太少,刷太多社交媒体或完全不刷。亚里士多德"在两个极端之间取中"为中道提供了一种实践性的语言。</p>
+        </div>
+        <div class="impact-card">
+          <h4>习惯与 CBT</h4>
+          <p>"我们是我们反复做的事情"是生产力文化中的流行引言。不要试图在一个英雄般的时刻变得勇敢。练习小的勇敢行为。不要试图用一个盛大姿态变得善良。每日练习小的善举。亚里士多德的习惯理论是现代认知行为疗法的基础。</p>
+        </div>
+        <div class="impact-card">
+          <h4>积极心理学</h4>
+          <p>"幸福论"(eudaimonia)是现代积极心理学(塞利格曼的"PERMA"模型、彼得森的性格优势)的基础。亚里士多德的问题——"什么让生活值得过?"——是整个积极心理学运动的奠基问题,如今已有数千项关于繁盛、意义与目的的研究。</p>
+        </div>
+        <div class="impact-card">
+          <h4>友谊与关系</h4>
+          <p>亚里士多德的三种友谊是与学生讨论关系时最有用的古代框架。多数青少年友谊是快乐的友谊(你们玩在一起)或有用的友谊(你们在同一个活动中)。亚里士多德的洞见:最深的友谊建立在互相欣赏彼此的品格之上——而它们是稀有的、珍贵的。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键引文</h2>
+      <div class="quote-block">
+        "幸福是生命的意义和目的,是人类存在的全部目标与终点。"
+        <cite>—— 《尼各马可伦理学》1.7(意译;原文:"人的善就是灵魂依据德性的实现活动")</cite>
+        <span class="quote-context">亚里士多德伦理学的主张。人生的目的是通过德性行动达至的幸福论。</span>
+      </div>
+      <div class="quote-block">
+        "我们是我们反复做的事情。卓越,不是一种行为,而是一种习惯。"
+        <cite>—— 《尼各马可伦理学》2.4 意译</cite>
+        <span class="quote-context">亚里士多德的习惯理论。品格通过反复实践而建立。现代 CBT 的基础。</span>
+      </div>
+      <div class="quote-block">
+        "人天生是社会性动物。"
+        <cite>—— 《政治学》1.2</cite>
+        <span class="quote-context">社区心理学的基础。人并非自给自足——我们需要共同体、家庭与政治生活来繁盛。</span>
+      </div>
+      <div class="quote-block">
+        "没有朋友,没有人会选择活着,即便他拥有其他所有的好东西。"
+        <cite>—— 《尼各马可伦理学》8.1</cite>
+        <span class="quote-context">亚里士多德为友谊之至高价值的论证。"善的友谊"(互相欣赏品格)是人际关系的最高形式。</span>
+      </div>
+      <div class="quote-block">
+        "灵魂从不脱离意象思考。"
+        <cite>—— 《论灵魂》3.7</cite>
+        <span class="quote-context">亚里士多德对认知的经验观察。现代心理意象研究的根基。</span>
+      </div>
+      <div class="quote-block">
+        "任何人都能发怒——这很容易。但要向正确的人、以恰当的程度、在恰当的时间、为恰当的目的、以恰当的方式发怒——这并不容易。"
+        <cite>—— 《尼各马可伦理学》2.9</cite>
+        <span class="quote-context">现代情绪智商文献中最常被引用的句子。亚里士多德对"好脾气"的定义:不是无怒,而是恰当的怒。</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>常见误解</h2>
+      <div class="misconception-box">
+        <h4>1. "亚里士多德说太阳绕着地球转。"</h4>
+        <p class="wrong">❌ 常见看法:亚里士多德是反科学的恐龙,把宇宙学搞错了。</p>
+        <p class="right">✓ 真相:错。亚里士多德有一个精致的地心说模型,但他拒绝了那种朴素的"地球是平的、被移动的太阳环绕"的看法。他论证地球是球形的,宇宙是复杂的。他的地心说在约两千年中是标准模型,但这门科学比这个陈词滥调所暗示的更为审慎。更重要的是,他是<em>实证生物学</em>的奠基者——细致的观察是他的方法。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>2. "亚里士多德是反经验主义的。"</h4>
+        <p class="wrong">❌ 常见看法:亚里士多德是纯粹的理性主义者,蔑视观察。</p>
+        <p class="right">✓ 真相:错。他是<em>实证生物学</em>的奠基者。他的《动物志》详细描述了 500 多个物种,对行为、解剖与生殖做了细致观察。他倡导直接观察,反对接受到的智慧。"反经验主义"的名声来自中世纪的诠释者,不是亚里士多德本人。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>3. "亚里士多德认为女人低人一等,只适合家务。"</h4>
+        <p class="wrong">❌ 常见看法:亚里士多德是性别歧视者,把女性视为二等公民。</p>
+        <p class="right">✓ 真相:更复杂。他确实论证过女人是"畸形的男性",理性能力较少。但他也论证过女人有她们自己的德性,应得到友谊与教育,家庭应当为<em>所有</em>成员的利益而组织,而不是仅为男主人的利益。现代亚里士多德研究批评他的观点,但比这个陈词滥调更细致。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>4. "亚里士多德是柏拉图主义者,只是重述了柏拉图的思想。"</h4>
+        <p class="wrong">❌ 常见看法:亚里士多德是柏拉图的忠诚学生,建立在柏拉图的思想之上。</p>
+        <p class="right">✓ 真相:错。他在大多数核心议题上与柏拉图决裂。他拒绝了理念论(最著名的决裂),论证形式与质料在真实事物中是不可分离的。他把他的学校(吕克昂)与柏拉图的学园直接对立。亚里士多德与柏拉图在大多数重要的事情上意见不同。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>5. "亚里士多德反对民主。"</h4>
+        <p class="wrong">❌ 常见看法:亚里士多德拥护君主制,是等级制度的捍卫者。</p>
+        <p class="right">✓ 真相:更细致。他认为民主是<em>实际上</em>最好的政府形式(在大多数情况下优于寡头制、君主制或僭主制)。他批评"极端"形式的民主——在那里穷人不管功绩地统治。他的《政治学》本质上是在给定任一城邦约束下,最佳现实宪制的手册。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>阅读起点</h2>
+      <div class="reading-list">
+        <div class="reading-item">
+          <h4><span class="entry-type">伦理学</span> 亚里士多德《尼各马可伦理学》(企鹅经典, 1976)</h4>
+          <p>哲学中最直接讲"如何活得好"的书。<strong>最佳起点。</strong>先读前 4 卷,再读友谊卷(8-9)。罗杰·克里斯普的剑桥译本(2000)也极佳。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">入门</span> 乔纳森·李尔《亚里士多德:理解的欲望》(Cambridge, 1988)</h4>
+          <p>极佳的现代哲学入门。350 页,易读。了解整个亚里士多德最好的单本书。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">SEP</span> 斯坦福哲学百科——"Aristotle"</h4>
+          <p>同行评审词条。网上免费。最快的学术入门。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">政治学</span> 亚里士多德《政治学》(企鹅经典, 1981)</h4>
+          <p>《伦理学》的姊妹篇;如何构建一个好的共同体。包含著名的"人天生是社会性动物"段落。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">书</span> 阿拉斯代尔·麦金泰尔《追寻美德》(Notre Dame, 1981)</h4>
+          <p>把亚里士多德带回到现代哲学讨论中的书。理解现代德性伦理复兴的必读。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">伦理学</span> 玛莎·努斯鲍姆《善的脆弱性》(Cambridge, 1986)</h4>
+          <p>对亚里士多德伦理学与现代脆弱性问题的现代重新阐释。展示亚里士多德框架如何言说偶然性与脆弱性的现代问题。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul class="sources">
+        <li><a href="https://plato.stanford.edu/entries/aristotle/" target="_blank">斯坦福哲学百科——亚里士多德(同行评审;一手来源)</a></li>
+        <li><a href="https://plato.stanford.edu/entries/aristotle-ethics/" target="_blank">斯坦福哲学百科——亚里士多德伦理学(同行评审;一手来源)</a></li>
+        <li><a href="https://www.iep.utm.edu/aristotle/" target="_blank">互联网哲学百科——亚里士多德(同行评审;一手来源)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Aristotle" target="_blank">维基百科——亚里士多德(生平、作品、影响;二手来源)</a></li>
+        <li><a href="https://en.m.wikiquote.org/wiki/Aristotle" target="_blank">维基语录——亚里士多德(原文逐字核对)</a></li>
+        <li>乔纳森·李尔《亚里士多德:理解的欲望》(Cambridge, 1988)——现代哲学入门</li>
+        <li>W.K.C.古思里《希腊哲学史,第四卷:柏拉图与学园》(Cambridge, 1975)——综合历史</li>
+        <li>阿拉斯代尔·麦金泰尔《追寻美德》(Notre Dame, 1981)——现代德性伦理复兴</li>
+        <li>玛莎·努斯鲍姆《善的脆弱性》(Cambridge, 1986)——现代重新阐释</li>
+        <li>罗杰·克里斯普(译)《亚里士多德:尼各马可伦理学》(Cambridge, 2000)——现代译本</li>
+        <li>T.A.辛克莱(译)《亚里士多德:政治学》(Penguin, 1981)——标准译本</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

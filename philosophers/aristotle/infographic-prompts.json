@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "aristotle-lineage-map",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: ARISTOTLE — PHILOSOPHICAL LINEAGE. Horizontal flowing timeline showing influence chain with arrows. From left: SOCRATES (his teacher) → PLATO (Plato's student) → ARISTOTLE (highlighted in gold) → his student ALEXANDER THE GREAT. Below the line, his direct influence: his school the LYCEUM (THEOPHRASTUS, STRATO), then to ROMAN ERA (CICERO, translated his works). Then MEDIEVAL transmission: ARAB PHILOSOPHERS (AL-KINDI, AVICENNA, AVERROES), then SCHOLASTICISM (THOMAS AQUINAS, the Angelic Doctor — synthesis of Aristotle with Christianity). Then 'Modern Impact' branching to MODERN VIRTUE ETHICS (ANSELM, MACINTYRE) and POSITIVE PSYCHOLOGY (SELIGMAN, PETERSON) and CBT (BECK). Each node is a small labeled box. White and teal text on dark background. Professional textbook style."
+    },
+    {
+      "name": "aristotle-core-ideas",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: ARISTOTLE — 5 CORE IDEAS. Central radial diagram with 'ARISTOTLE' at center (gold), branching to 5 concept cards in a star pattern: 1. EUDAIMONIA (flourishing — the goal of human life) 2. THE GOLDEN MEAN (virtue is the mean between extremes) 3. PHRONESIS (practical wisdom — knowing what to do in this moment) 4. THE FOUR CAUSES (material, formal, efficient, final — telos is most important) 5. HABIT AND CHARACTER (we become virtuous by doing virtuous acts). Each card has a small icon. White and teal text on dark background. Professional infographic style."
+    }
+  ]
+}
