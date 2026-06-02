@@ -419,3 +419,63 @@
   margin-bottom: 0.5rem;
   line-height: 1.6;
 }
+
+/* ── Quotes to Remember (short, memorable, "chicken soup" style) ── */
+.short-quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.short-quote-card {
+  background: rgba(0, 212, 170, 0.05);
+  border: 1px solid rgba(0, 212, 170, 0.2);
+  border-radius: 8px;
+  padding: 1.25rem 1.4rem;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.short-quote-card:hover {
+  border-color: #00d4aa;
+  transform: translateY(-1px);
+}
+
+.short-quote-card::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.75rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: rgba(0, 212, 170, 0.25);
+  font-family: Georgia, serif;
+}
+
+.short-quote {
+  margin: 0 0 0.6rem 0;
+  color: #e6edf3;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-style: italic;
+  position: relative;
+  z-index: 1;
+}
+
+.short-quote-source {
+  font-size: 0.78rem;
+  color: #8b949e;
+  font-weight: 500;
+  text-align: right;
+  border-top: 1px solid rgba(0, 212, 170, 0.1);
+  padding-top: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.section-intro {
+  color: #8b949e;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin: 0 0 1rem 0;
+}

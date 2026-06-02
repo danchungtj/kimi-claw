@@ -182,6 +182,7 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Book research: markdown plan first** — always create plan.md for user review before content creation
 - **Book research: verify quotes** — cross-check all quotes against known sources before claiming they're from the book
 - **New research pages: use master CSS** — link to `research/research.css`, don't duplicate styles inline
+- **Philosophy research: 'Quotes to Remember' section is REQUIRED** — every philosopher page must include 5-7 short, self-contained "chicken soup" style one-liners in a dedicated section, distinct from the longer "Key Quotes" with context
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent

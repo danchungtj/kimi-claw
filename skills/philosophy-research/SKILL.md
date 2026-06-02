@@ -203,7 +203,7 @@ Show the plan and ask:
 
 ## Phase 3: Content Creation
 
-The page has **11 sections** (compact card style):
+The page has **12 sections** (compact card style):
 
 ### 3.1 Header Card
 Portrait, name, dates, tradition, era, one-line reputation.
@@ -211,40 +211,50 @@ Portrait, name, dates, tradition, era, one-line reputation.
 ### 3.2 The Elevator Pitch
 2-3 sentences that make the philosopher instantly recognizable.
 
-### 3.3 Core Ideas
+### 3.3 Quotes to Remember (REQUIRED — "chicken soup" style)
+5-7 short, memorable, self-contained one-liners that you can drop into conversation. The "tweetable" version of the philosopher's wisdom — no context needed, no full sentences required, no parenthetical explanations. This is the section you quote at a dinner party when someone asks what Marcus Aurelius or Nietzsche is about.
+
+**Format rules:**
+- Each quote must stand alone in plain English — no embedded context, no quotes within quotes
+- 1-2 sentences max (often just 5-15 words)
+- Source the work but not the page/section number (e.g., "Meditations" not "Meditations 4.7")
+- Pithy, vivid, memorable — not academic
+- The kind of thing someone would put on a sticky note or print on a mug
+
+### 3.4 Core Ideas
 4-6 first-order concepts, each with:
 - The philosopher's terminology
 - Plain-language definition
 - Why it matters
 
-### 3.4 Famous Arguments / Thought Experiments
+### 3.5 Famous Arguments / Thought Experiments
 1-2 most influential arguments in plain language.
 
-### 3.5 Key Quotes
-4-6 quotes with attribution (work + section) and context.
+### 3.6 Key Quotes (full, with context)
+4-6 quotes with attribution (work + section) and context. This is the longer, scholarly version — distinct from "Quotes to Remember" (3.3) which is the short version.
 
-### 3.6 Influence Map
+### 3.7 Influence Map
 - **Influenced by:** Who they read (3-5 names)
 - **Influenced:** Who they shaped (3-5 names, including modern)
 
-### 3.7 Impact on Modern Academia
+### 3.8 Impact on Modern Academia
 Where their ideas show up in current research. Be specific:
 - "Foucault's Nietzsche → postmodernism → critical theory in humanities departments"
 - "Rawls's Theory of Justice → political philosophy → public policy design"
 
-### 3.8 Impact on Modern Life
+### 3.9 Impact on Modern Life
 Pop culture, business, self-help, politics. Concrete examples:
 - "Marx → labor movements → socialist parties globally"
 - "Sartre → existentialist café culture → 1960s counterculture"
 - "Peter Singer's animal liberation → modern animal rights movement"
 
-### 3.9 Common Misconceptions
+### 3.10 Common Misconceptions
 What casual readers get wrong. This is the most dinner-party-useful section.
 
-### 3.10 Where to Start Reading
+### 3.11 Where to Start Reading
 1-2 accessible entry points (SEP first, then 1 book recommendation).
 
-### 3.11 Sources & Verification
+### 3.12 Sources & Verification
 All sources with links, marked primary/secondary/tertiary.
 
 ---
@@ -436,6 +446,7 @@ All API keys load from: `e:\AI CODING\= DAN PROJECTS\kimi-claw\.env`
 10. **Library landing page:** Update `/philosophers/index.html` to link each new philosopher
 11. **Autonomous completion:** When user requests autonomous mode, complete all phases including portrait fetch, commit, and push without stopping for approval
 12. **Mirror the book-research workflow** — same structure, same scripts, same conventions
+13. **"Quotes to Remember" section is REQUIRED** — every philosopher page must include 5-7 short, memorable, self-contained one-liners (the "chicken soup for the soul" version) in a dedicated section, separate from the longer "Key Quotes" with context. These are the lines you can drop into conversation without explanation.
 
 ---
 
