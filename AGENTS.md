@@ -245,7 +245,6 @@ Dan prefers a **question-driven approach** for complex research:
 research/          → Long-form research documents with sources
   images/          → Generated infographics for research
   index.html       → Research library index
-posts/             → Short-form blog posts / articles
 books/             → Book research summaries with chapter summaries and infographics
 philosophers/      → Philosopher research summaries (compact one-page format, mirrors books/)
   index.html       → Philosopher library landing page
