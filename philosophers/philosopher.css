@@ -1,0 +1,421 @@
+/* Philosopher Research Pages Stylesheet
+ * Additional styles for philosopher research pages
+ * Inherits from research.css — add philosopher-specific styles here
+ * Mirrors books/book.css for consistency
+ */
+
+/* ── Philosopher Header ────────────────────────────────────────── */
+.philosopher-header {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.philosopher-portrait {
+  width: 180px;
+  height: 240px;
+  background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.philosopher-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.philosopher-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.philosopher-info h1 {
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.philosopher-meta {
+  color: #8b949e;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.philosopher-tradition {
+  color: #58a6ff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.philosopher-era {
+  display: inline-block;
+  background: rgba(0, 212, 170, 0.1);
+  border: 1px solid rgba(0, 212, 170, 0.2);
+  color: #00d4aa;
+  padding: 0.25rem 0.7rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  margin-right: 0.5rem;
+}
+
+/* ── Elevator Pitch Box ────────────────────────────────────────── */
+.elevator-pitch {
+  background: rgba(88, 166, 255, 0.05);
+  border-left: 3px solid #58a6ff;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.elevator-pitch h3 {
+  margin: 0 0 0.5rem 0;
+  color: #58a6ff;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.elevator-pitch p {
+  margin: 0;
+  color: #c9d1d9;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ── Core Ideas Grid ───────────────────────────────────────────── */
+.core-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.idea-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.idea-card h4 {
+  margin: 0 0 0.4rem 0;
+  color: #00d4aa;
+  font-size: 1rem;
+}
+
+.idea-card .term {
+  color: #58a6ff;
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.idea-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #c9d1d9;
+  line-height: 1.55;
+}
+
+/* ── Famous Argument Card ──────────────────────────────────────── */
+.argument-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-left: 3px solid #fbbf24;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+}
+
+.argument-card h4 {
+  margin: 0 0 0.5rem 0;
+  color: #fbbf24;
+  font-size: 1rem;
+}
+
+.argument-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #c9d1d9;
+  line-height: 1.6;
+}
+
+.argument-card .source {
+  font-size: 0.8rem;
+  color: #8b949e;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* ── Quote Block (philosophy-specific) ─────────────────────────── */
+.quote-block {
+  border-left: 3px solid #00d4aa;
+  padding: 0.75rem 0 0.75rem 1.25rem;
+  margin: 1.25rem 0;
+  color: #c9d1d9;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.quote-block cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-size: 0.85rem;
+  color: #8b949e;
+}
+
+.quote-block .quote-context {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: #6e7681;
+  font-style: normal;
+}
+
+/* ── Influence Map ─────────────────────────────────────────────── */
+.influence-map {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+
+.influence-column {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.influence-column h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b949e;
+  text-align: center;
+}
+
+.influence-column.influenced-by h4 {
+  color: #8b949e;
+}
+
+.influence-column.influenced h4 {
+  color: #00d4aa;
+}
+
+.influence-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.influence-column li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #21262d;
+  color: #c9d1d9;
+  font-size: 0.9rem;
+}
+
+.influence-column li:last-child {
+  border-bottom: none;
+}
+
+.influence-arrow {
+  font-size: 1.5rem;
+  color: #00d4aa;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .influence-map {
+    grid-template-columns: 1fr;
+  }
+  .influence-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+/* ── Misconception Box ─────────────────────────────────────────── */
+.misconception-box {
+  background: rgba(251, 191, 36, 0.05);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin: 1rem 0;
+}
+
+.misconception-box h4 {
+  margin: 0 0 0.5rem 0;
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+.misconception-box .wrong {
+  color: #f85149;
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+  font-style: italic;
+}
+
+.misconception-box .right {
+  color: #c9d1d9;
+  font-size: 0.9rem;
+  margin: 0.3rem 0 0 0;
+  line-height: 1.55;
+}
+
+/* ── Where to Start Reading ────────────────────────────────────── */
+.reading-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.reading-item {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.reading-item h4 {
+  margin: 0 0 0.3rem 0;
+  font-size: 0.95rem;
+  color: #e6edf3;
+}
+
+.reading-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+  line-height: 1.5;
+}
+
+.reading-item .entry-type {
+  display: inline-block;
+  background: rgba(0, 212, 170, 0.1);
+  border: 1px solid rgba(0, 212, 170, 0.2);
+  color: #00d4aa;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  margin-right: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* ── Infographic Container ─────────────────────────────────────── */
+.infographic {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.infographic img {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid #21262d;
+}
+
+.infographic-caption {
+  font-size: 0.85rem;
+  color: #8b949e;
+  margin-top: 0.5rem;
+}
+
+/* ── Impact Section Variants ───────────────────────────────────── */
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.impact-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.impact-card h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+  color: #58a6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.impact-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #c9d1d9;
+  line-height: 1.55;
+}
+
+/* ── Works List ────────────────────────────────────────────────── */
+.works-list {
+  margin: 1rem 0;
+}
+
+.work-item {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.work-item h4 {
+  margin: 0 0 0.3rem 0;
+  font-size: 0.95rem;
+  color: #e6edf3;
+}
+
+.work-item .work-year {
+  color: #58a6ff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.work-item p {
+  margin: 0.4rem 0 0 0;
+  font-size: 0.85rem;
+  color: #8b949e;
+  line-height: 1.5;
+}
+
+/* ── Concept Tag (reused pattern from book.css) ─────────────────── */
+.concept-tag {
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: #c9d1d9;
+  padding: 0.25rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+}
+
+.key-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+/* ── Sources ───────────────────────────────────────────────────── */
+.sources li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}

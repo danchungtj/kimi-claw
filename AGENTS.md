@@ -83,6 +83,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **research-debunker** — Fact-check research by searching counter-evidence, playing devil's advocate, challenging claims
 - **chinese-page-audit** — Audit Chinese pages for proper Kaiti font loading and fallbacks
 - **book-research** — Complete book research with chapter summaries, key quotes, fact verification, and infographic generation
+- **philosophy-research** — One-page philosopher summaries with core ideas, key arguments, influence map, modern relevance, and verified quotes (mirrors book-research workflow)
 
 ### Frontend & Design
 - **frontend-design** — UI/UX decision-making (color, typography, animation, motion)
@@ -245,12 +246,20 @@ research/          → Long-form research documents with sources
   index.html       → Research library index
 posts/             → Short-form blog posts / articles
 books/             → Book research summaries with chapter summaries and infographics
+philosophers/      → Philosopher research summaries (compact one-page format, mirrors books/)
+  index.html       → Philosopher library landing page
+  philosopher.css  → Shared styles for philosopher pages
+  images/          → Philosopher portraits
+  [slug]/          → Individual philosopher folder
 skills/            → All agent skills (canonical directory)
   book-research    → Complete book research workflow
+  philosophy-research → Complete philosopher research workflow (mirrors book-research)
   research-debunker → Fact-check research pages
   chinese-page-audit → Verify Chinese page fonts
   script-validator  → Validate script organization
 scripts/           → All utility scripts (compress, generate, translate)
+  fetch_book_cover.py → Auto-fetch book covers
+  fetch_philosopher_portrait.py → Auto-fetch philosopher portraits (Wikipedia)
 memories/          → Persistent session logs (created after each MVP push)
 libs/              → Local JS/CSS dependencies (NOT CDNs)
 plans/             → Project plans and outlines

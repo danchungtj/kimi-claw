@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "marcus-aurelius-lineage-map",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: MARCUS AURELIUS — STOIC LINEAGE. Horizontal flowing timeline with 9-10 nodes connected by arrows across the page. From left to right: ZENO OF CITIUM → CLEANTHES → CHRYSIPPUS → PANAETIUS → POSIDONIUS → CICERO → SENECA → MUSONIUS RUFUS → EPICTETUS → MARCUS AURELIUS. Then branching below right: 'Modern Revival' with arrows to PIGLIUCCI, ROBERTSON, RYAN HOLIDAY. Each node is a small labeled box. White and teal text on dark background. Professional textbook style. Subtle gold accent on Marcus Aurelius node to highlight him as the focal figure."
+    },
+    {
+      "name": "marcus-aurelius-core-ideas",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: MARCUS AURELIUS — 5 CORE IDEAS. Central radial diagram with 'MARCUS AURELIUS' at center (gold), branching to 5 concept cards in a star pattern: 1. DICHOTOMY OF CONTROL (what is in your power vs. not) 2. LOGOS (rational order of the universe) 3. MEMENTO MORI (remember transience and death) 4. AMOR FATI (love of fate) 5. THE OBSTACLE IS THE WAY (adversity as material of virtue). Each card has a small icon. White and teal text on dark background. Professional infographic style."
+    }
+  ]
+}

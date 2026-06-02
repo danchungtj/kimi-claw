@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philosopher Research Library</title>
+  <link rel="stylesheet" href="../research/research.css">
+  <link rel="stylesheet" href="philosopher.css">
+  <style>
+    .library-header {
+      text-align: center;
+      margin: 2rem 0 3rem;
+    }
+    .library-header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .library-header p {
+      color: #8b949e;
+      font-size: 1rem;
+    }
+    .philosopher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .philosopher-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .philosopher-card:hover {
+      border-color: #00d4aa;
+    }
+    .philosopher-card-portrait {
+      width: 100px;
+      height: 130px;
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1rem;
+      overflow: hidden;
+    }
+    .philosopher-card-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .philosopher-card h3 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.1rem;
+      color: #e6edf3;
+      text-align: center;
+    }
+    .philosopher-card .dates {
+      color: #8b949e;
+      font-size: 0.8rem;
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+    .philosopher-card .tradition {
+      color: #58a6ff;
+      font-size: 0.85rem;
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 0.75rem;
+    }
+    .philosopher-card .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+    }
+    .philosopher-card .tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.2rem 0.5rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+    }
+    .lang-badge {
+      display: flex;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+      justify-content: center;
+    }
+    .lang-badge span {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(0, 212, 170, 0.1);
+      color: #00d4aa;
+      border: 1px solid rgba(0, 212, 170, 0.2);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #8b949e;
+    }
+    .empty-state h2 {
+      color: #e6edf3;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../" class="back-link">← Home</a>
+    </div>
+
+    <div class="library-header">
+      <h1>Philosopher Research Library</h1>
+      <p>One-page summaries of major philosophers — read once, discuss knowledgeably</p>
+    </div>
+
+    <div class="philosopher-grid">
+      <a href="marcus-aurelius/marcus-aurelius.html" class="philosopher-card">
+        <div class="philosopher-card-portrait"><img src="images/marcus-aurelius.jpg" alt="Marcus Aurelius"></div>
+        <h3>Marcus Aurelius</h3>
+        <div class="dates">121–180 CE</div>
+        <div class="tradition">Roman Stoicism (Late Stoa)</div>
+        <div class="tags">
+          <span class="tag">Dichotomy of Control</span>
+          <span class="tag">Logos</span>
+          <span class="tag">Memento Mori</span>
+        </div>
+        <div class="lang-badge">
+          <span>EN</span>
+          <span>中文</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
