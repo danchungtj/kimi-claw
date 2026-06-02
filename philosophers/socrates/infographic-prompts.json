@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "socrates-lineage-map",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: SOCRATES — PHILOSOPHICAL LINEAGE. Horizontal flowing timeline showing influence chain with arrows. From left: PRE-SOCRATIC INFLUENCES (ANAXAGORAS, PARMENIDES, HERACLITUS) and SOPHISTS (PROTAGORAS, GORGIAS — critiqued by Socrates). Center: SOCRATES (highlighted in gold). Branching to right: his student PLATO, then PLATO's student ARISTOTLE, then HELLENISTIC SUCCESSORS — STOICS (ZENO, SENECA, MARCUS AURELIUS) and CYNICS (ANTISTHENES). Then 'Modern Impact' branching to CARL ROGERS (person-centered therapy), ALBERT ELLIS (REBT), AARON BECK (CBT) — all using the Socratic method. Each node is a small labeled box. White and teal text on dark background. Professional textbook style."
+    },
+    {
+      "name": "socrates-core-ideas",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: SOCRATES — 5 CORE IDEAS. Central radial diagram with 'SOCRATES' at center (gold), branching to 5 concept cards in a star pattern: 1. THE SOCRATIC METHOD (elenchus — disciplined questioning) 2. KNOW THYSELF (gnothi seauton — examine your own mind) 3. THE EXAMINED LIFE (unexamined life is not worth living) 4. INTELLECTUAL HUMILITY (wisest is the one who knows he doesn't know) 5. CARE OF THE SOUL (the central work of life is the soul's training). Each card has a small icon. White and teal text on dark background. Professional infographic style."
+    }
+  ]
+}
