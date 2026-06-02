@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "sartre-lineage-map",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: JEAN-PAUL SARTRE — EXISTENTIALIST LINEAGE. Horizontal flowing timeline showing influence chain with arrows. From left: HUSSERL (phenomenology), KIERKEGAARD (anxiety and choice), NIETZSCHE (death of God, master-slave), HEGEL (dialectic, master-slave), HEIDEGGER (Being and Time). Center: JEAN-PAUL SARTRE (highlighted in gold). Branching to right: SIMONE DE BEAUVOIR, ALBERT CAMUS, FRANTZ FANON, then 'Modern Impact' arrows to POSTMODERNISM, SECOND-WAVE FEMINISM, EXISTENTIAL THERAPY. Each node is a small labeled box. White and teal text on dark background. Professional textbook style."
+    },
+    {
+      "name": "sartre-core-ideas",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: JEAN-PAUL SARTRE — 5 CORE IDEAS. Central radial diagram with 'JEAN-PAUL SARTRE' at center (gold), branching to 5 concept cards in a star pattern: 1. EXISTENCE PRECEDES ESSENCE (we make ourselves) 2. RADICAL FREEDOM (condemned to be free) 3. BAD FAITH (mauvaise foi, self-deception) 4. THE LOOK (le regard, other people see us as objects) 5. BEING-FOR-ITSELF (pour-soi, we are not what we are). Each card has a small icon. White and teal text on dark background. Professional infographic style."
+    }
+  ]
+}

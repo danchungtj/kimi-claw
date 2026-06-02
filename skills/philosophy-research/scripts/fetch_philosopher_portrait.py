@@ -34,7 +34,8 @@ WIKIPEDIA_REST = "https://en.wikipedia.org/api/rest_v1"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
 def load_env_var(name):
-    project_root = Path(__file__).resolve().parents[1]
+    # Script lives at skills/<skill-name>/scripts/ — go up 3 levels to project root
+    project_root = Path(__file__).resolve().parents[3]
     env_path = project_root / ".env"
     if env_path.exists():
         for line in env_path.read_text(encoding="utf-8").splitlines():
@@ -275,9 +276,14 @@ def download_portrait(item, slug, output_dir, attempt):
     req = _request()
     url = item["image_url"]
 
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+
     try:
-        r = req.get(url, timeout=30, headers={"User-Agent": "kimi-claw-portrait-fetcher/1.0"},
-                    allow_redirects=True)
+        r = req.get(url, timeout=30, headers=headers, allow_redirects=True)
         if r.status_code != 200 or len(r.content) < 2000:
             return None, 0
     except Exception:
@@ -442,7 +448,8 @@ def fetch_philosopher_portrait(name, slug, output_dir, dry_run=False, verify=Tru
 
 def main():
     args = parse_args()
-    project_root = Path(__file__).resolve().parents[1]
+    # Script lives at skills/<skill-name>/scripts/ — go up 3 levels to project root
+    project_root = Path(__file__).resolve().parents[3]
 
     if args.output_dir:
         output_dir = args.output_dir
