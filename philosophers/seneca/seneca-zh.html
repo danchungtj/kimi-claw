@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小塞涅卡 — 研究摘要</title>
+  <link rel="stylesheet" href="../../research/research.css">
+  <link rel="stylesheet" href="../philosopher.css">
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../../fonts/simkai.ttf') format('truetype');
+    }
+    body, .philosopher-info, .idea-card, .quote-block, .impact-card, .misconception-box, .reading-item, .work-item, .argument-card, .influence-column, p, li, h1, h2, h3, h4, cite, .term, .philosopher-tradition, .philosopher-meta, .philosopher-era, .elevator-pitch, .short-quote-card, .short-quote, .short-quote-source, .section-intro {
+      font-family: 'Kaiti', 'STKaiti', 'KaiTi', '楷体', serif;
+    }
+    .philosopher-portrait, .portrait-placeholder {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .portrait-placeholder {
+      width: 180px;
+      height: 240px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .portrait-placeholder .initial {
+      font-size: 5rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #58a6ff;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .portrait-placeholder .label {
+      font-size: 0.7rem;
+      color: #6e7681;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .sources li {
+      margin-bottom: 0.5rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← 返回哲学家库</a>
+      <div class="lang-toggle">
+        <a href="seneca.html">EN</a>
+        <a href="seneca-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="philosopher-header">
+      <div class="portrait-placeholder">
+        <div class="initial">S</div>
+        <div class="label">肖像待补——<br>维基限流中</div>
+      </div>
+      <div class="philosopher-info">
+        <h1>小塞涅卡</h1>
+        <div class="philosopher-tradition">罗马斯多葛学派(后期斯多葛)</div>
+        <div class="philosopher-meta">
+          <span class="philosopher-era">约公元前 4 年 – 公元 65 年</span>
+          <span class="philosopher-era">罗马政治家 &amp; 戏剧家</span>
+          <span class="philosopher-era">尼禄的老师与重臣</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">斯多葛学派</span>
+          <span class="concept-tag">论生命之短暂</span>
+          <span class="concept-tag">论愤怒</span>
+          <span class="concept-tag">斯多葛书信集</span>
+          <span class="concept-tag">预想不幸</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="elevator-pitch">
+      <h3>一句话印象</h3>
+      <p>小塞涅卡是罗马的哲学家、政治家、戏剧家,也是历史上被阅读最多的斯多葛作家之一。他做过尼禄皇帝的老师与首席重臣,积攒过罗马帝国最大的财富,后来被这个他教过的学生逼迫自杀。他写给朋友的《斯多葛书信集》共 124 封道德书信,至今仍是最实用的哲学书之一。</p>
+    </div>
+
+    <section>
+      <h2>记在心里的句子</h2>
+      <p class="section-intro">短小精悍、可以随时引用的句子——塞涅卡长引文的"心灵鸡汤"版本。</p>
+      <div class="short-quotes-grid">
+        <div class="short-quote-card">
+          <p class="short-quote">"我们更多是在想象中受苦,而非在现实中。"</p>
+          <div class="short-quote-source">—— 《斯多葛书信集》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"立刻开始生活,把每一天当作独立的一生。"</p>
+          <div class="short-quote-source">—— 《斯多葛书信集》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"在我们拖延的时候,生命已经飞速逝去。"</p>
+          <div class="short-quote-source">—— 《斯多葛书信集》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"贫穷的不是拥有太少的人,而是贪求更多的人。"</p>
+          <div class="short-quote-source">—— 《斯多葛书信集》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"艰难使心智坚强,正像劳动使身体强健。"</p>
+          <div class="short-quote-source">—— 《斯多葛书信集》</div>
+        </div>
+        <div class="short-quote-card">
+          <p class="short-quote">"每一个新的开始,都来自另一个开始的终结。"</p>
+          <div class="short-quote-source">—— 《斯多葛书信集》</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心思想</h2>
+      <div class="core-ideas-grid">
+        <div class="idea-card">
+          <h4>时间是我们最珍贵的资源</h4>
+          <span class="term">De Brevitate Vitae(论生命之短暂)</span>
+          <p>出自《论生命之短暂》:如果你知道如何使用生命,它就够长;但我们把它浪费在琐碎的追求、空忙与他人的认可上。"立刻开始生活,把每一天当作独立的一生。"时间是唯一你永远无法得到更多的资源。</p>
+        </div>
+        <div class="idea-card">
+          <h4>愤怒的驾驭</h4>
+          <span class="term">De Ira(论愤怒)</span>
+          <p>出自《论愤怒》:愤怒是"短暂的疯狂",会扰乱判断。治疗方法是<em>延迟</em>(先暂停再回应)、<em>预想不幸</em>(事先设想挑衅场景),以及把愤怒视作自愿而非不自愿。斯多葛不压制愤怒——它在发作之前就被消化了。</p>
+        </div>
+        <div class="idea-card">
+          <h4>自愿的简朴 & 财富的无差别</h4>
+          <span class="term">voluntaria paupertas(自愿的贫穷)</span>
+          <p>出自《书信集》:智者使用财富而不被财富所使用。财富是工具,不是价值尺度。考验不在于你拥有多少,而在于你能没有多少而活。他自己庞大的财富,他说是处境使然而非本意选择——这种张力是真实的。</p>
+        </div>
+        <div class="idea-card">
+          <h4>预想不幸(Premeditatio Malorum)</h4>
+          <span class="term">premeditatio malorum(对不幸的预先设想)</span>
+          <p>一种每日精神练习:在心中想象未来的不幸(贫穷、流放、疾病、死亡、挚爱之人的失去),这样当真发生时,就不会感到震惊。斯多葛版本的"做最坏的打算,抱最好的希望"。是现代认知行为技术的直接先祖。</p>
+        </div>
+        <div class="idea-card">
+          <h4>友谊即自我袒露</h4>
+          <span class="term">amicitia vera(真正的友谊)</span>
+          <p>出自他给卢基里乌斯的信:真正的友谊是稀有的、需要脆弱,是所有外部所有物中最有价值的。斯多葛悖论:只有智者才能真正地成为朋友,因为只有智者才能真正地交出自己。原型就是这 124 封信本身——塞涅卡对朋友诚实地写作,完全预设着被阅读。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>核心思想图</h2>
+      <div class="infographic">
+        <img src="images/seneca-core-ideas.jpg" alt="塞涅卡:5 个核心思想">
+        <div class="infographic-caption">塞涅卡实践斯多葛哲学的五个核心概念</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>著名论证 & 场景</h2>
+
+      <div class="argument-card">
+        <h4>塞涅卡之死(公元 65 年 4 月 12 日)</h4>
+        <p>塞涅卡被昔日学生尼禄以谋反的罪名下令自杀。他切开血管,但血流很慢;给他服下毒药,也不奏效;最后,朋友们把他抬进热浴以加速死亡,全程他都在口述哲学。塔西佗的记述是西方思想史上最著名的死亡场景之一——也是斯多葛对"哲学若不能面对死亡,有何用处"这一问题的回答。</p>
+        <div class="source">—— 塔西佗《编年史》15.60–64;一手史料</div>
+      </div>
+
+      <div class="argument-card">
+        <h4>《论愤怒》1.1 ——"短暂的疯狂"</h4>
+        <p>塞涅卡以西方道德哲学中最著名的开篇之一开场:"愤怒是短暂的疯狂。"如果我们能从镜中看到愤怒,我们会被那副面孔吓退。该论文结构为诊断(愤怒是什么)、治疗(如何避免)、治愈(如何识别并打破)。塞涅卡的核心动作:愤怒是自愿的,不是不自愿的。我们选择了它,即便我们以为自己没选。</p>
+        <div class="source">—— 《论愤怒》1.1(约公元 41–49 年);斯多葛著作中引用最多的开场</div>
+      </div>
+
+      <div class="argument-card">
+        <h4>书信 91 —— 里昂大火</h4>
+        <p>公元 65 年里昂殖民地大部毁于火灾后写下的信。塞涅卡的反思:城市不是不朽的,我们应当对我们所建造之物保持松手。一场自然灾害在他手里,变成对一切人造成就无常的沉思。"所有这一切,按其本性,终有一天会被毁坏。"</p>
+        <div class="source">—— 《斯多葛书信集》第 91 封(约公元 65 年)</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>主要著作</h2>
+      <div class="works-list">
+        <div class="work-item">
+          <h4>《斯多葛书信集》 <span class="work-year">约公元 62–65 年</span></h4>
+          <p>写给朋友卢基里乌斯的 124 封道德书信。进入罗马斯多葛主义最易读的入口。塞涅卡实践哲学的基石。罗宾·坎贝尔的企鹅经典译本是标准英译,网上多可免费读到。</p>
+        </div>
+        <div class="work-item">
+          <h4>《论生命之短暂》 <span class="work-year">约公元 49 年</span></h4>
+          <p>短篇论文,主张生命足够长,是我们浪费了它。"不是因为我们活得太短,而是我们浪费了太多。"被引用最多的实践哲学著作之一。约 50 页。</p>
+        </div>
+        <div class="work-item">
+          <h4>《论愤怒》 <span class="work-year">约公元 41–49 年</span></h4>
+          <p>三卷本论著,将愤怒视为"短暂的疯狂"。现代情绪调节工作的基础,认知行为疗法的早期形式。约 150 页。</p>
+        </div>
+        <div class="work-item">
+          <h4>《论心灵的宁静》 <span class="work-year">约公元 60 年</span></h4>
+          <p>如何在混乱的世界中培育内心的平静。诊断内心不安的成因(野心、恐惧、悲伤、奢侈、无所事事),并为每种提供斯多葛式的治疗。</p>
+        </div>
+        <div class="work-item">
+          <h4>《自然问题》 <span class="work-number" style="color: #58a6ff; font-size: 0.85rem; font-weight: 600; margin-right: 0.5rem;">约公元 62–65 年</span></h4>
+          <p>七卷本自然科学著作(地震、风、彗星、尼罗河、雪等)。罗马关于物理的最宏大尝试。展示了塞涅卡在伦理学之外的兴趣广度。</p>
+        </div>
+        <div class="work-item">
+          <h4>悲剧(诗剧) <span class="work-year">公元 1 世纪</span></h4>
+          <p>九部诗剧(《堤厄斯忒斯》、《菲德拉》、《美狄亚》、《阿伽门农》等),深刻影响了莎士比亚与伊丽莎白时代的复仇悲剧。《泰特斯·安德洛尼克斯》和《哈姆雷特》的部分内容直接借鉴自塞涅卡。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>影响图谱</h2>
+      <div class="infographic">
+        <img src="images/seneca-lineage-map.jpg" alt="斯多葛谱系:从芝诺到塞涅卡与现代复兴">
+        <div class="infographic-caption">塞涅卡在斯多葛传统中的位置,以及他对现代复兴的影响</div>
+      </div>
+
+      <div class="influence-map">
+        <div class="influence-column influenced-by">
+          <h4>受其影响</h4>
+          <ul>
+            <li><strong>芝诺、克利安提斯、克律西波斯</strong>——斯多葛学派创始人</li>
+            <li><strong>帕那提乌斯、波塞多尼奥斯</strong>——中期斯多葛;强调自然哲学</li>
+            <li><strong>阿塔罗斯</strong>——塞涅卡在罗马的早期斯多葛老师</li>
+            <li><strong>亚历山大的索提翁</strong>——将年轻塞涅卡引入斯多葛学派</li>
+            <li><strong>柏拉图</strong>——塞涅卡广泛阅读;重要的风格影响</li>
+          </ul>
+        </div>
+        <div class="influence-arrow">→</div>
+        <div class="influence-column influenced">
+          <h4>影响</h4>
+          <ul>
+            <li><strong>卢基里乌斯</strong>(他的通信对象)——可能创办了一所斯多葛学校</li>
+            <li><strong>马可·奥勒留</strong>——引用过塞涅卡;两位皇帝的笔记彼此呼应</li>
+            <li><strong>圣保罗 &amp; 早期基督教</strong>——许多主题相似;保罗可能读过塞涅卡</li>
+            <li><strong>蒙田</strong>——法国随笔作家,深受塞涅卡影响</li>
+            <li><strong>莎士比亚</strong>——《堤厄斯忒斯》与《菲德拉》塑造了《泰特斯》与《哈姆雷特》</li>
+            <li><strong>现代斯多葛复兴</strong>(皮格里奇、罗伯逊、霍利迪)</li>
+            <li><strong>认知行为疗法</strong>(预想不幸是直接先祖)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>对现代学术界的影响</h2>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <h4>古典斯多葛主义研究</h4>
+          <p>塞涅卡是仅次于马可·奥勒留的、被研究最多的罗马斯多葛。斯坦福哲学百科有专门词条。"塞涅卡问题"——协调他哲学上的节制与他在尼禄朝中的政治共谋——是一个反复出现的学术问题,产生了大量研究。</p>
+        </div>
+        <div class="impact-card">
+          <h4>悲剧与文艺复兴研究</h4>
+          <p>塞涅卡的九部诗剧塑造了整个欧洲复仇悲剧传统:从伊丽莎白时代(基德、马洛、莎士比亚)经法国(拉辛、高乃依)到现代剧作家。"塞涅卡美学"是一个独立的文学研究领域。</p>
+        </div>
+        <div class="impact-card">
+          <h4>认知行为疗法</h4>
+          <p>塞涅卡的"预想不幸"是现代 CBT 和 ACT 技术的直接先祖。阿尔伯特·埃利斯与亚伦·贝克明确承认斯多葛根源。现代斯多葛运动已在临床心理学期刊上发表论文。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>对现代生活的影响</h2>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <h4>书信作为一种现代文体</h4>
+          <p>塞涅卡写给卢基里乌斯的信,帮助发明了"伪装成个人通信的道德随笔"这一文类。从蒙田到当代 Substack 随笔作者,都是其直系后裔。形式即信息:哲学不是抽象理论,而是写给朋友的信。</p>
+        </div>
+        <div class="impact-card">
+          <h4>生产力与时间管理</h4>
+          <p>《论生命之短暂》是现代生产力文化的支柱。蒂姆·费里斯称之为他一生中最重要的书。"我们有时间,我们只是浪费了它"是现代自助的反复主题。</p>
+        </div>
+        <div class="impact-card">
+          <h4>情绪调节</h4>
+          <p>现代情绪智商文献、愤怒管理课程、正念练习常常追溯到塞涅卡的《论愤怒》。"先暂停再回应"已成每一本冲突解决手册的标准规则。</p>
+        </div>
+        <div class="impact-card">
+          <h4>哲学家的死亡</h4>
+          <p>塞涅卡的死亡场景是"哲学家之死"原型的范例——回响在苏格拉底的毒酒、波伊提乌斯的处决,以及现代政治犯中。"如何面对死亡"始终是任何哲学流派的决定性考验。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关键引文</h2>
+      <div class="quote-block">
+        "我们更多是在想象中受苦,而非在现实中。"
+        <cite>—— 《斯多葛书信集》13.4</cite>
+        <span class="quote-context">塞涅卡现代最常被引用的一句。认知行为疗法的核心前提,浓缩为一句话。</span>
+      </div>
+      <div class="quote-block">
+        "不是因为我们活得太短,而是我们浪费了太多。如果善加利用,生命足够长,慷慨而宽裕。"
+        <cite>—— 《论生命之短暂》1</cite>
+        <span class="quote-context">该论文的中心主张。约束不是时间——而是我们对时间的使用。</span>
+      </div>
+      <div class="quote-block">
+        "立刻开始生活,把每一天当作独立的一生。"
+        <cite>—— 《斯多葛书信集》101.10</cite>
+        <span class="quote-context">最著名的信结尾处的行动号召。停止把生活推迟到未来某一刻。</span>
+      </div>
+      <div class="quote-block">
+        "愤怒若不加约束,常常成为恐惧的成因;因为曾经失控的人,有理由害怕。"
+        <cite>—— 《论愤怒》1.9</cite>
+        <span class="quote-context">斯多葛悖论:看起来是力量的愤怒,实际上使我们脆弱。</span>
+      </div>
+      <div class="quote-block">
+        "勇敢的人是自由的。"
+        <cite>—— 《斯多葛书信集》37.4</cite>
+        <span class="quote-context">在塞涅卡看来,勇气与自由是同一件事——都是对恐惧的驾驭。</span>
+      </div>
+      <div class="quote-block">
+        "任何事都不让智者感到意外。"
+        <cite>—— 《斯多葛书信集》91.4(常被改写为"运气是准备遇上机会")</cite>
+        <span class="quote-context">斯多葛对"运气"的立场:没有运气,只有准备遇上世界。</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>常见误解</h2>
+      <div class="misconception-box">
+        <h4>1. "塞涅卡是个伪君子——他富有却宣扬简朴。"</h4>
+        <p class="wrong">❌ 常见看法:塞涅卡没践行他所宣扬的,所以他的哲学无效。</p>
+        <p class="right">✓ 真相:部分对,部分误导。按罗马标准,哲学上对财富的谴责针对的是对财富的<em>执着</em>,不是财富的有无。塞涅卡主张他没被他的钱所"拥有",他把钱当工具,把它送走只是把同一份财产移给另一个人。现代斯多葛学者(皮格里奇)为这种立场辩护,认为它前后一致。但:张力真实,值得坦白承认。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>2. "塞涅卡是位典型哲学家,一辈子都在写作。"</h4>
+        <p class="wrong">❌ 常见看法:塞涅卡是书斋中的安静圣贤。</p>
+        <p class="right">✓ 真相:错。他大半生是政治人物:财务官、元老、尼禄之师、然后是尼禄前五年的首席重臣(事实上是罗马帝国的首相)。只在最后才退下来写作。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>3. "塞涅卡是自愿赴死——这是高贵的哲学之死。"</h4>
+        <p class="wrong">❌ 常见看法:塞涅卡选择作为斯多葛而死,证明了哲学的力量。</p>
+        <p class="right">✓ 真相:更复杂。尼禄因 65 年皮索阴谋案中的谋反嫌疑下令其自杀。塞涅卡选择作为斯多葛而死,但实际上他几乎没有真正的选择。塔西佗的记述心理层次丰富,并非一目了然。把它读成纯粹的"斯多葛胜利"会漏掉其中的政治恐怖。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>4. "斯多葛压制一切情感——塞涅卡教的是压抑。"</h4>
+        <p class="wrong">❌ 常见看法:塞涅卡是无情的克制布道者。</p>
+        <p class="right">✓ 真相:错。塞涅卡是主要斯多葛中最"动情"的一位。《论愤怒》不是"不要愤怒"——而是"理解愤怒,不要让它驾驭你"。目标是与情感的理性交往,不是麻木。塞涅卡的书信中充满温暖、悲伤、友谊与幽默。</p>
+      </div>
+      <div class="misconception-box">
+        <h4>5. "塞涅卡只是马可·奥勒留的罗马版本。"</h4>
+        <p class="wrong">❌ 常见看法:所有罗马斯多葛说的都是同一件事。</p>
+        <p class="right">✓ 真相:两人在风格、气质与生活上截然不同。马可·奥勒留是写给自己的皇帝私人日志。塞涅卡是写给朋友的、风格化的公共修辞家,而且写于他被迫赴死前夕。马可·奥勒留严峻;塞涅卡戏剧化、生动、常常诙谐。两者互相补足,不是重复。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>阅读起点</h2>
+      <div class="reading-list">
+        <div class="reading-item">
+          <h4><span class="entry-type">书信</span> 罗宾·坎贝尔译《斯多葛书信集》(企鹅经典,1969)</h4>
+          <p>标准易读英译本。网上多可免费读到。<strong>最佳起点。</strong>建议一周读一封,作为冥想练习。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">散文</span> 《论生命之短暂》(企鹅,单行本)</h4>
+          <p>短篇,独立成章,直接实用。约 50 页。现代时间管理哲学的核心文本。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">论著</span> 《论愤怒》</h4>
+          <p>他著作中最具临床用途的。三卷,约 150 页。直接先祖:现代 CBT。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">SEP</span> 斯坦福哲学百科——"Seneca"</h4>
+          <p>同行评审词条。免费在线。最快的学术入门,含"塞涅卡问题"。</p>
+        </div>
+        <div class="reading-item">
+          <h4><span class="entry-type">传记</span> 詹姆斯·罗姆《天天赴死:尼禄朝中的塞涅卡》(Knopf, 2014)</h4>
+          <p>现代学术传记,文笔生动。理解塞涅卡之死的政治语境的最佳读本。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与验证</h2>
+      <ul class="sources">
+        <li><a href="https://plato.stanford.edu/entries/seneca/" target="_blank">斯坦福哲学百科——塞涅卡(同行评审;一手来源)</a></li>
+        <li><a href="https://www.iep.utm.edu/seneca/" target="_blank">互联网哲学百科——塞涅卡(同行评审;一手来源)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Seneca_the_Younger" target="_blank">维基百科——小塞涅卡(生平、作品、政治生涯;二手来源)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Letters_from_a_Stoic" target="_blank">维基百科——《斯多葛书信集》(结构、流传史)</a></li>
+        <li><a href="https://en.m.wikiquote.org/wiki/Seneca" target="_blank">维基语录——塞涅卡(用于原文逐字核对)</a></li>
+        <li>罗宾·坎贝尔译《斯多葛书信集》(企鹅,1969)——所有引文使用的译本</li>
+        <li>詹姆斯·罗姆《天天赴死:尼禄朝中的塞涅卡》(Knopf, 2014)——现代传记</li>
+        <li>米里亚姆·格里芬《塞涅卡:政治中的哲学家》(Oxford, 1976)——学术传记</li>
+        <li>塔西佗《编年史》15.60–64——塞涅卡之死的一手史料</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

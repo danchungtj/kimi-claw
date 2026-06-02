@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "seneca-lineage-map",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: SENECA THE YOUNGER — STOIC LINEAGE. Horizontal flowing timeline showing influence chain with arrows. From left: ZENO OF CITIUM → CLEANTHES → CHRYSIPPUS → PANAETIUS → POSIDONIUS → ATTALUS → SENECA THE YOUNGER (highlighted in gold). Branching to right: his correspondent LUCILIUS, then his successors MONTAGNE (typo, should be MONTAIGNE), SHAKESPEARE (borrowed from Seneca's tragedies), MARCUS AURELIUS (quoted Seneca), then 'Modern Revival' to MODERN STOICISM (PIGLIUCCI, ROBERTSON, HOLIDAY) and COGNITIVE BEHAVIORAL THERAPY (premeditatio malorum). Each node is a small labeled box. White and teal text on dark background. Professional textbook style."
+    },
+    {
+      "name": "seneca-core-ideas",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: SENECA THE YOUNGER — 5 CORE IDEAS. Central radial diagram with 'SENECA THE YOUNGER' at center (gold), branching to 5 concept cards in a star pattern: 1. TIME AS PRECIOUS RESOURCE (life is long if you use it) 2. ANGER MANAGEMENT (anger is a brief madness) 3. VOLUNTARY SIMPLICITY (wealth as a tool, not a measure) 4. PREMEDITATIO MALORUM (pre-experience adversity) 5. FRIENDSHIP AS SELF-DISCLOSURE (only the wise are truly friends). Each card has a small icon. White and teal text on dark background. Professional infographic style."
+    }
+  ]
+}
