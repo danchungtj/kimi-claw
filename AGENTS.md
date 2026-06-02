@@ -245,12 +245,16 @@ Dan prefers a **question-driven approach** for complex research:
 research/          → Long-form research documents with sources
   images/          → Generated infographics for research
   index.html       → Research library index
+  plans/           → Research project plans and outlines (markdown + assets)
 books/             → Book research summaries with chapter summaries and infographics
+  book-plan/       → Plan markdown files (one subfolder per book, with plan.md)
+  [slug]/          → Individual book folder (HTML pages + infographic images)
 philosophers/      → Philosopher research summaries (compact one-page format, mirrors books/)
   index.html       → Philosopher library landing page
   philosopher.css  → Shared styles for philosopher pages
   images/          → Philosopher portraits
-  [slug]/          → Individual philosopher folder
+  plan/            → Plan markdown files (one .md per philosopher)
+  [slug]/          → Individual philosopher folder (HTML pages + infographic images)
 skills/            → All agent skills (canonical directory)
   book-research    → Complete book research workflow
   philosophy-research → Complete philosopher research workflow (mirrors book-research)
@@ -262,7 +266,6 @@ scripts/           → All utility scripts (compress, generate, translate)
   fetch_book_cover.py → Auto-fetch book covers (gitignored, local-only)
 memories/          → Persistent session logs (created after each MVP push)
 libs/              → Local JS/CSS dependencies (NOT CDNs)
-plans/             → Project plans and outlines
 fonts/             → Custom fonts (GillSansMT, SourceSans3, simkai)
 .agent/            → Trae IDE config (keep for IDE compatibility)
 ```
