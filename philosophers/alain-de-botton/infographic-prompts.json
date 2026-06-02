@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "alain-de-botton-lineage-map",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: ALAIN DE BOTTON — PHILOSOPHICAL LINEAGE. Horizontal flowing timeline showing the chain of thinkers De Botton draws on. From left: ANCIENT PHILOSOPHERS used in 'The Consolations of Philosophy' — SOCRATES (on unpopularity), EPICURUS (on poverty), SENECA (on frustration), MONTAIGNE (on inadequacy), SCHOPENHAUER (on heartbreak), NIETZSCHE (on the difficulty of living). Also: his other influences — MARCEL PROUST (on love), SIGMUND FREUD (the diagnostic, therapeutic approach), CARL ROGERS (the therapeutic model). Center: ALAIN DE BOTTON (highlighted in gold, born 1969). Branching to right: his outputs — THE CONSOLATIONS OF PHILOSOPHY (2000, his best-known book), THE SCHOOL OF LIFE (founded 2008), THE SCHOOL OF LIFE YOUTUBE CHANNEL (10M+ subscribers, the largest philosophy audience in the world), MODERN THERAPY CULTURE (his influence on therapy and self-help). Each node is a small labeled box. White and teal text on dark background. Professional textbook style."
+    },
+    {
+      "name": "alain-de-botton-core-ideas",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: ALAIN DE BOTTON — 5 CORE IDEAS. Central radial diagram with 'ALAIN DE BOTTON' at center (gold), branching to 5 concept cards in a star pattern: 1. PHILOSOPHY AS THERAPY (philosophy is a tool for everyday problems) 2. THERAPEUTIC USE OF RELIGION (adopt the rituals and community without the metaphysics) 3. DIAGNOSTIC APPROACH (emotional suffering has cultural roots that can be diagnosed) 4. LOVE AS A SKILL (love is learned, not a state of mind) 5. EMOTIONAL EDUCATION (adults need curriculum for emotional development, not just academic). Each card has a small icon. White and teal text on dark background. Professional infographic style."
+    }
+  ]
+}
