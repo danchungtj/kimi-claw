@@ -4,8 +4,6 @@ Atomic Habits: by James Clear
 
 Meditations by Marcus Aurelius
 
-MindHub: Personality Profiler by Nicole Hydrick
-
 Predictably Irrational: The Hidden Forces That Shape Our Decisions (Dan Ariely)
 
 Stumbling on Happiness (Daniel Gilbert)

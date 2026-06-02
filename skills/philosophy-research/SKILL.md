@@ -104,7 +104,7 @@ Note which sources are:
 ### Step 1.5.1: Auto-fetch from Wikimedia Commons
 ```bash
 # Try to fetch from Wikipedia first
-python scripts/fetch_philosopher_portrait.py --name "Friedrich Nietzsche" --slug "nietzsche"
+python skills/philosophy-research/scripts/fetch_philosopher_portrait.py --name "Friedrich Nietzsche" --slug "nietzsche"
 ```
 
 ### How It Works
@@ -457,7 +457,7 @@ All API keys load from: `e:\AI CODING\= DAN PROJECTS\kimi-claw\.env`
 ## Skills Used
 
 - `replicate-image-generation` — Generate infographics (loads REPLICATE_API_TOKEN from .env)
-- `fetch_philosopher_portrait.py` — Auto-download and verify philosopher portrait (loads SILICON_FLOW_API_KEY from .env)
+- `skills/philosophy-research/scripts/fetch_philosopher_portrait.py` — Auto-download and verify philosopher portrait (loads SILICON_FLOW_API_KEY from .env)
 - `i18n-localization` — Chinese localization guidance
 - `chinese-page-audit` — Verify Chinese page fonts and fallbacks
 - `research-debunker` — Fact-check controversial claims about the philosopher

@@ -254,12 +254,12 @@ philosophers/      → Philosopher research summaries (compact one-page format, 
 skills/            → All agent skills (canonical directory)
   book-research    → Complete book research workflow
   philosophy-research → Complete philosopher research workflow (mirrors book-research)
+    scripts/ → fetch_philosopher_portrait.py (tracked, in skill folder)
   research-debunker → Fact-check research pages
   chinese-page-audit → Verify Chinese page fonts
   script-validator  → Validate script organization
 scripts/           → All utility scripts (compress, generate, translate)
-  fetch_book_cover.py → Auto-fetch book covers
-  fetch_philosopher_portrait.py → Auto-fetch philosopher portraits (Wikipedia)
+  fetch_book_cover.py → Auto-fetch book covers (gitignored, local-only)
 memories/          → Persistent session logs (created after each MVP push)
 libs/              → Local JS/CSS dependencies (NOT CDNs)
 plans/             → Project plans and outlines
