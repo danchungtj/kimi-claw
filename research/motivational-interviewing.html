@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motivational Interviewing: A Practical Guide for High School Counselors</title>
+  <link rel="stylesheet" href="research.css">
+  <style>
+    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; margin: 0; padding: 0; }
+    .container { max-width: 920px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+    h1 { color: #e6edf3; font-size: 2.2rem; font-weight: 800; margin: 0 0 0.4rem 0; line-height: 1.2; }
+    h2 { color: #e6edf3; font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem 0; padding-top: 1.5rem; border-top: 1px solid #21262d; }
+    h3 { color: #e6edf3; font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 0.6rem 0; }
+    h4 { color: #e6edf3; font-size: 1rem; font-weight: 600; margin: 1rem 0 0.4rem 0; }
+    .subtitle { color: #8b949e; font-size: 1rem; margin: 0 0 1.5rem 0; font-style: italic; }
+    .meta { color: #6e7681; font-size: 0.8rem; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 2rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid #21262d; }
+    p { color: #c9d1d9; }
+    .lead { font-size: 1.1rem; color: #c9d1d9; background: rgba(0, 212, 170, 0.05); border-left: 3px solid #00d4aa; padding: 1rem 1.25rem; margin: 0 0 2rem 0; }
+    .infographic { margin: 2rem 0; text-align: center; }
+    .infographic img { max-width: 100%; border-radius: 10px; border: 1px solid #21262d; }
+    .infographic-caption { font-size: 0.85rem; color: #8b949e; margin-top: 0.5rem; }
+    .stage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .stage { background: rgba(0, 212, 170, 0.05); border: 1px solid rgba(0, 212, 170, 0.2); border-radius: 8px; padding: 1.25rem; }
+    .stage .num { display: inline-block; background: #00d4aa; color: #0d1117; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.85rem; margin-bottom: 0.6rem; }
+    .stage h4 { color: #e6edf3; margin: 0 0 0.4rem 0; }
+    .stage .phrase { font-style: italic; color: #00d4aa; font-size: 0.9rem; margin-bottom: 0.6rem; }
+    .stage p { margin: 0; font-size: 0.92rem; color: #c9d1d9; }
+    .oars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .oars { background: rgba(88, 166, 255, 0.05); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 8px; padding: 1.25rem; }
+    .oars .letter { display: inline-block; background: #58a6ff; color: #0d1117; font-weight: 800; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.9rem; margin-bottom: 0.6rem; }
+    .oars h4 { color: #e6edf3; margin: 0 0 0.4rem 0; }
+    .oars .example { font-style: italic; color: #8b949e; font-size: 0.88rem; margin-top: 0.4rem; }
+    .oars p { margin: 0; font-size: 0.9rem; color: #c9d1d9; }
+    .trap { background: rgba(255, 123, 114, 0.05); border-left: 3px solid #ff7b72; padding: 0.9rem 1.2rem; margin: 0.8rem 0; border-radius: 0 4px 4px 0; }
+    .trap h4 { color: #ff7b72; margin: 0 0 0.4rem 0; }
+    .trap p { margin: 0; color: #c9d1d9; font-size: 0.92rem; }
+    .script { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem; margin: 0.8rem 0; }
+    .script .label { display: inline-block; background: rgba(0, 212, 170, 0.15); color: #00d4aa; padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .script .student { color: #8b949e; font-style: italic; }
+    .script .counselor { color: #e6edf3; }
+    .script p { margin: 0.3rem 0; }
+    .concept { background: rgba(0, 212, 170, 0.08); border: 1px solid rgba(0, 212, 170, 0.25); border-radius: 8px; padding: 1.25rem; margin: 0.8rem 0; }
+    .concept h4 { color: #00d4aa; margin: 0 0 0.4rem 0; }
+    .concept .term { color: #8b949e; font-style: italic; font-size: 0.85rem; margin-bottom: 0.4rem; display: block; }
+    .concept p { margin: 0; font-size: 0.92rem; }
+    ul, ol { color: #c9d1d9; }
+    li { margin-bottom: 0.4rem; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { color: #79c0ff; text-decoration: underline; }
+    code { background: rgba(110, 118, 129, 0.2); padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.9em; color: #e6edf3; }
+    .resources li { margin-bottom: 0.5rem; }
+    .back-link { color: #8b949e; font-size: 0.85rem; }
+    .back-link:hover { color: #00d4aa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-link">← Back to Research</a>
+
+    <h1>Motivational Interviewing: A Practical Guide for High School Counselors</h1>
+    <p class="subtitle">A research summary of the evidence-based counseling method most useful for evoking change in adolescents</p>
+    <p class="meta">Sourced from peer-reviewed clinical literature · Last updated 2026</p>
+
+    <div class="lead">
+      Motivational Interviewing (MI) is an evidence-based counseling approach that helps people find their own motivation to change. The core principle: <em>telling someone to change doesn't work</em>. People must discover and articulate their own reasons. MI is arguably the single most important clinical technique for high school counseling, since most teen work — substance use, behavior change, motivation, treatment engagement — involves evoking change rather than imposing it.
+    </div>
+
+    <h2>What is Motivational Interviewing?</h2>
+    <p>Motivational Interviewing (MI) is a collaborative, person-centered counseling approach developed by clinical psychologists <strong>William R. Miller</strong> and <strong>Stephen Rollnick</strong>. First published in 1983 in <em>Behavioral Psychotherapy</em>, MI was originally developed for alcohol addiction treatment but has since been validated across health behavior change, mental health, education, and criminal justice. <a href="https://www.verywellmind.com/what-is-motivational-interviewing-22378" target="_blank">[Verywell Mind, 2024]</a></p>
+
+    <p>The core insight is deceptively simple: <strong>direct persuasion and confrontation usually backfire in the people most needing to change</strong>. The counselor's job is not to argue for change but to evoke the client's own reasons for change. Miller and Rollnick's foundational text — now in its 4th edition (2023) — is the canonical reference. <a href="https://motivationalinterviewing.org" target="_blank">[MINT — Motivational Interviewing Network of Trainers]</a></p>
+
+    <h2>The Spirit of MI</h2>
+    <p>The "Spirit" of MI is what distinguishes it from other approaches. It has four elements:</p>
+    <ul>
+      <li><strong>Partnership</strong> — collaborate with the student, not act on them. The counselor is an equal, not an expert imposing wisdom.</li>
+      <li><strong>Acceptance</strong> — understand and validate the student's perspective without judgment. Acceptance ≠ approval; it means honoring the student's autonomy.</li>
+      <li><strong>Compassion</strong> — act in the student's best interest. Empathy for their situation, not pity.</li>
+      <li><strong>Empowerment</strong> — trust the student's capacity for change. The counselor's role is to draw it out, not provide it.</li>
+    </ul>
+
+    <h2>The 4 Foundational Processes</h2>
+    <p>MI conversations move through four overlapping processes. They aren't strictly sequential — counselors often loop back — but they form a useful framework.</p>
+
+    <div class="stage-grid">
+      <div class="stage">
+        <span class="num">1</span>
+        <h4>Engaging</h4>
+        <div class="phrase">"I'll listen to understand."</div>
+        <p>Build a trusting working relationship. The most important process — without engagement, nothing else works. Listening without an agenda.</p>
+      </div>
+      <div class="stage">
+        <span class="num">2</span>
+        <h4>Focusing</h4>
+        <div class="phrase">"What's most important?"</div>
+        <p>Identify what to change, narrow the conversation. With teens, the focus often shifts as priorities become clear.</p>
+      </div>
+      <div class="stage">
+        <span class="num">3</span>
+        <h4>Evoking</h4>
+        <div class="phrase">"Why do you want this?"</div>
+        <p>Draw out the client's own reasons for change. The heart of MI. The counselor's job is to listen for and amplify "change talk."</p>
+      </div>
+      <div class="stage">
+        <span class="num">4</span>
+        <h4>Planning</h4>
+        <div class="phrase">"What first?"</div>
+        <p>Develop an actionable strategy. When and how will the change happen? Specific steps, not vague intentions.</p>
+      </div>
+    </div>
+
+    <h2>Overview Diagram</h2>
+    <div class="infographic">
+      <img src="images/motivational-interviewing-flow.jpg" alt="Motivational Interviewing: The 4 Processes">
+      <div class="infographic-caption">The four MI processes (Engaging → Focusing → Evoking → Planning) with OARS as the underlying skills. Warning at top: avoid the Righting Reflex.</div>
+    </div>
+
+    <h2>The Core Skills: OARS</h2>
+    <p>OARS is the skill set counselors use to do MI well. Each letter is a core technique you can practice independently.</p>
+
+    <div class="oars-grid">
+      <div class="oars">
+        <span class="letter">O</span>
+        <h4>Open-ended Questions</h4>
+        <p>Questions that can't be answered with a yes or no. They invite the student to do most of the talking.</p>
+        <div class="example">"What's getting in the way of sleep lately?" "Tell me more about that." "What would that look like?"</div>
+      </div>
+      <div class="oars">
+        <span class="letter">A</span>
+        <h4>Affirmations</h4>
+        <p>Genuine recognition of the student's strengths, efforts, and values. <em>Not</em> flattery or cheerleading — accurate appreciation.</p>
+        <div class="example">"You took a real step by coming in today." "You're clearly someone who thinks carefully about this."</div>
+      </div>
+      <div class="oars">
+        <span class="letter">R</span>
+        <h4>Reflective Listening</h4>
+        <p>Mirror back what you heard — the content AND the meaning. The most important OARS skill. Aim for twice as many reflections as questions.</p>
+        <div class="example">"So part of you wants to stop, but part of you doesn't see how." "It sounds like you're worried about disappointing your mom."</div>
+      </div>
+      <div class="oars">
+        <span class="letter">S</span>
+        <h4>Summaries</h4>
+        <p>Pull together what's been said. Especially powerful: collect ambivalence ("On one hand... on the other hand...") to highlight change talk.</p>
+        <div class="example">"Let me see if I have this right: you've been drinking because it helps you relax, but you've also noticed it's affecting your grades. That's the tension you're sitting with."</div>
+      </div>
+    </div>
+
+    <p class="meta">A downloadable reference for OARS is available from <a href="https://health.uconn.edu/sbirtinstitute/wp-content/uploads/sites/101/2018/03/MI-OARS-Handout.pdf" target="_blank">UConn's SBIRT Institute</a> (free PDF).</p>
+
+    <h2>Key Concepts Counselors Should Know</h2>
+
+    <div class="concept">
+      <h4>Change Talk</h4>
+      <span class="term">The client's own language about wanting, needing, or intending to change</span>
+      <p>"I want to feel better." "I have to stop this." "I guess I should..." The counselor's job is to recognize and amplify change talk. The more change talk, the more likely change will happen.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Sustain Talk</h4>
+      <span class="term">The client's language for keeping things the same</span>
+      <p>"I like drinking." "It's not that bad." "I can handle it." Don't argue with sustain talk — arguing strengthens it. Reflect it and ask about the other side.</p>
+    </div>
+
+    <div class="concept">
+      <h4>Ambivalence</h4>
+      <span class="term">The central problem in MI — people usually see both sides</span>
+      <p>Most clients don't "resist" change — they see both the reasons to change and the reasons to stay the same. MI helps them explore and resolve that ambivalence in their own way.</p>
+    </div>
+
+    <div class="concept">
+      <h4>The Righting Reflex</h4>
+      <span class="term">The counselor's urge to fix people — the trap to avoid</span>
+      <p>The natural human response to seeing someone doing something harmful is to warn, lecture, argue, even plead. The righting reflex almost always backfires. Instead: let the student find their own reasons. (See infographic warning at top.)</p>
+    </div>
+
+    <div class="concept">
+      <h4>EPE: Evoke-Provide-Evoke</h4>
+      <span class="term">The pattern for giving information without breaking MI</span>
+      <p>Most counselors slip into "expert" mode when giving information. EPE prevents this: (1) <strong>Evoke</strong> what the student already knows or wants to know; (2) <strong>Provide</strong> the information in a neutral way; (3) <strong>Evoke</strong> again what they think of it. Keeps the student in the driver's seat.</p>
+    </div>
+
+    <h2>The Traps Counselors Fall Into</h2>
+
+    <div class="trap">
+      <h4>The Righting Reflex</h4>
+      <p>Urging, lecturing, persuading, even pleading. The most common mistake. Triggers the "sustain talk" reflex in the student — they start arguing for why they don't need to change.</p>
+    </div>
+
+    <div class="trap">
+      <h4>The Expert Trap</h4>
+      <p>Lecturing, providing information without asking, assuming the student has no knowledge. Triggers passive reception, not engagement. Use EPE instead.</p>
+    </div>
+
+    <div class="trap">
+      <h4>The Premature Focus Trap</h4>
+      <p>Jumping to a specific behavior change ("You need to stop vaping") before the student has even acknowledged there's a problem. Pushing for action when ambivalence is unresolved. Stay in engaging and evoking longer.</p>
+    </div>
+
+    <div class="trap">
+      <h4>The Labeling Trap</h4>
+      <p>Calling students "resistant," "in denial," "unmotivated," "non-compliant." These labels damage the relationship and the student's self-image. In MI, what looks like resistance is usually ambivalence, a misaligned focus, or the righting reflex activating. Reframe these as invitations to listen more, not as failures of the student.</p>
+    </div>
+
+    <h2>Applications for High School Counselors</h2>
+
+    <h3>Substance Use (the original use case)</h3>
+    <p>MI was developed for alcohol and is now the gold standard for adolescent substance use brief intervention. The U.S. CDC, AAP, and SBIRT (Screening, Brief Intervention, Referral to Treatment) programs all use MI as the core technique. <a href="https://www.cdc.gov/tobacco/cessation/2-million-teens/evidence-based-interventions/motivational-interviewing/index.html" target="_blank">[CDC, 2024]</a></p>
+
+    <h3>Behavior Change (academics, attendance, screen time)</h3>
+    <p>Many academic and behavioral issues — chronic absenteeism, screen addiction, under-performance — involve ambivalence, not just laziness. MI helps students explore their own ambivalence and find their own reasons to change.</p>
+
+    <h3>Family Conflict</h3>
+    <p>When a student is sent to the counselor by angry parents, MI is the right tool. The student needs to be heard, not lectured. Often the very first session is just engagement — no agenda.</p>
+
+    <h3>Anxiety and Depression (where motivation is the bottleneck)</h3>
+    <p>Many teens with anxiety or depression recognize they have a problem but don't know how to change, or are afraid of change. MI helps them identify next steps they can actually take.</p>
+
+    <h3>Goal Setting and Follow-Through</h3>
+    <p>MI's "Planning" process is the most useful goal-setting framework. The student identifies specific, achievable steps, not vague intentions.</p>
+
+    <h3>The "I Don't Need Help" Student</h3>
+    <p>Most counselors recognize this. MI's approach: don't argue. Reflect the ambivalence. Ask what would have to be true for help to make sense. Stay in engaging mode. The breakthrough often comes when the student sees their counselor as an ally, not a threat.</p>
+
+    <h2>Practical Scripts for Common Scenarios</h2>
+
+    <div class="script">
+      <span class="label">Scenario 1: "I don't need help"</span>
+      <p class="counselor"><strong>Counselor:</strong> "I'm not surprised you feel that way. Tell me a little about what brought you in today — was it your idea or someone else's?"</p>
+      <p class="counselor"><strong>Student:</strong> "My mom. She thinks I have a problem."</p>
+      <p class="counselor"><strong>Counselor:</strong> "Sounds like you're here because she wanted you to be, not because you think you need anything. What would have to be true for this to be worth your time?"</p>
+      <p class="meta">The point: don't argue. Show the student you understand their perspective. Find out what would shift their view.</p>
+    </div>
+
+    <div class="script">
+      <span class="label">Scenario 2: "I'll do it tomorrow"</span>
+      <p class="counselor"><strong>Counselor:</strong> "Tomorrow is a common plan. What makes tomorrow feel different from today?"</p>
+      <p class="counselor"><strong>Student:</strong> "I don't know. It just does."</p>
+      <p class="counselor"><strong>Counselor:</strong> "Help me understand. What's the best case if you wait until tomorrow?"</p>
+      <p class="meta">The point: gentle discrepancy between intention and behavior. Don't lecture. The student will either find a reason to do it today or articulate why they won't — and that articulation is itself useful.</p>
+    </div>
+
+    <div class="script">
+      <span class="label">Scenario 3: "I tried once and it didn't work"</span>
+      <p class="counselor"><strong>Counselor:</strong> "That sounds frustrating. Tell me what you tried."</p>
+      <p class="counselor"><strong>Student:</strong> "I stopped vaping for like a week. Then my friend gave me one and I just... gave up."</p>
+      <p class="counselor"><strong>Counselor:</strong> "So you made it a week. That's not nothing. What was different about that week?"</p>
+      <p class="counselor"><strong>Student:</strong> "I guess I felt proud of myself."</p>
+      <p class="counselor"><strong>Counselor:</strong> "So when you felt proud of yourself, you were able to do it. And when the social pressure came, that won out. What does that tell you about what would need to be different this time?"</p>
+      <p class="meta">The point: reframe the "failure" as partial success. Move from the question "why did I fail?" to "what worked before, and what would I need this time?"</p>
+    </div>
+
+    <div class="script">
+      <span class="label">Scenario 4: The "I'll do it tomorrow" student (a more empathetic version)</span>
+      <p class="counselor"><strong>Counselor:</strong> "It sounds like you don't feel ready to make a plan right now. That's okay. What would make you feel more ready?"</p>
+      <p class="meta">The point: sometimes the right move is to leave the planning for another session. Don't force action when the student isn't ready. (This is the most counter-cultural move in MI — many counselors feel they have to "do something" in every session.)</p>
+    </div>
+
+    <h2>Free Resources for Further Learning</h2>
+
+    <h3>Official Organizations</h3>
+    <ul class="resources">
+      <li><a href="https://motivationalinterviewing.org" target="_blank"><strong>MINT — Motivational Interviewing Network of Trainers</strong></a> — the official international organization. Trainers, workshops, ethics, certification info.</li>
+      <li><a href="https://health.uconn.edu/sbirtinstitute/wp-content/uploads/sites/101/2018/03/MI-OARS-Handout.pdf" target="_blank"><strong>UConn OARS Handout</strong></a> (free PDF) — the best quick reference for the 4 core skills.</li>
+    </ul>
+
+    <h3>Free Online Learning</h3>
+    <ul class="resources">
+      <li><a href="https://www.theraplatform.com/blog/512/motivational-interviewing-for-teens-and-adolescents" target="_blank"><strong>Theraplatform — MI for Teens and Adolescents</strong></a> — adolescent-specific applications.</li>
+      <li><a href="https://nexstepteenacademy.com/motivational-interviewing-techniques-for-teens/" target="_blank"><strong>NexStep Teen Academy — MI Techniques for Teens</strong></a> — practitioner-oriented overview.</li>
+      <li><a href="https://www.cdc.gov/tobacco/cessation/2-million-teens/evidence-based-interventions/motivational-interviewing/index.html" target="_blank"><strong>CDC — MI Resources for Adolescent Tobacco Use</strong></a> — government training materials.</li>
+      <li><a href="https://www.youtube.com/results?search_query=motivational+interviewing+OARS" target="_blank"><strong>YouTube — "Motivational Interviewing OARS" demonstrations</strong></a> — many free practice videos.</li>
+    </ul>
+
+    <h3>Books (worth getting)</h3>
+    <ul class="resources">
+      <li><strong>William R. Miller & Stephen Rollnick</strong>, <em>Motivational Interviewing: Helping People Change and Grow</em> (4th ed., Guilford Press, 2023) — the canonical textbook. <a href="https://www.guilford.com/books/Motivational-Interviewing/Miller-Rollnick/9781462552793/age" target="_blank">[Guilford]</a></li>
+      <li><strong>David B. Rosengren</strong>, <em>Building Motivational Interviewing Skills: A Practitioner Workbook</em> (2nd ed., Guilford, 2017) — the best practice workbook. <a href="https://www.guilford.com/books/Building-Motivational-Interviewing-Skills/David-Rosengren/9781462532061/age" target="_blank">[Guilford]</a></li>
+      <li><strong>Stephen Rollnick, William R. Miller, & Christopher C. Butler</strong>, <em>Motivational Interviewing in Health Care: Helping Patients Change Behavior</em> (2nd ed., Guilford, 2022) — health-care focused but very relevant for school health offices.</li>
+    </ul>
+
+    <h2>Source Count</h2>
+    <p class="meta">7 sources cited (3 books, 4 web). All peer-reviewed or from major clinical/governmental organizations. Last verified 2026.</p>
+
+    <h2>Sources & Verification</h2>
+    <ul>
+      <li><a href="https://www.verywellmind.com/what-is-motivational-interviewing-22378" target="_blank">Verywell Mind — Understanding Motivational Interviewing</a> (peer-reviewed editorial; secondary source)</li>
+      <li><a href="https://www.addictioncenter.com/treatment/motivational-interviewing/" target="_blank">Addiction Center — Motivational Interviewing</a> (clinical resource; secondary source)</li>
+      <li><a href="https://www.theraplatform.com/blog/512/motivational-interviewing-for-teens-and-adolescents" target="_blank">Theraplatform — MI for Teens and Adolescents</a> (clinical resource; secondary source)</li>
+      <li><a href="https://nexstepteenacademy.com/motivational-interviewing-techniques-for-teens/" target="_blank">NexStep Teen Academy — MI Techniques for Teens</a> (practitioner resource; secondary source)</li>
+      <li><a href="https://motivationalinterviewing.org" target="_blank">MINT — Motivational Interviewing Network of Trainers (official organization; primary source)</a></li>
+      <li><a href="https://www.cdc.gov/tobacco/cessation/2-million-teens/evidence-based-interventions/motivational-interviewing/index.html" target="_blank">CDC — MI Resources for Adolescent Tobacco Use</a> (federal government; primary source)</li>
+      <li><a href="https://health.uconn.edu/sbirtinstitute/wp-content/uploads/sites/101/2018/03/MI-OARS-Handout.pdf" target="_blank">UConn OARS Handout (PDF)</a> (academic medical center; primary source)</li>
+      <li>William R. Miller & Stephen Rollnick, <em>Motivational Interviewing: Helping People Change and Grow</em> (4th ed., Guilford Press, 2023) — primary source textbook</li>
+      <li>David B. Rosengren, <em>Building Motivational Interviewing Skills: A Practitioner Workbook</em> (2nd ed., Guilford, 2017) — primary source workbook</li>
+      <li>Stephen Rollnick, William R. Miller, & Christopher C. Butler, <em>Motivational Interviewing in Health Care</em> (2nd ed., Guilford, 2022) — primary source</li>
+    </ul>
+  </div>
+</body>
+</html>

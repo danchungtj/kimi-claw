@@ -1,0 +1,12 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "motivational-interviewing-flow",
+      "prompt": "Clean educational infographic on dark background (#0d1117). Title: MOTIVATIONAL INTERVIEWING — THE 4 PROCESSES. Horizontal flow chart with 4 connected stages, each in a teal-bordered card. From left to right: 1. ENGAGING (build trust and working relationship — 'I'll listen to understand') → 2. FOCUSING (identify what to change — 'What's most important?') → 3. EVOKING (draw out the client's own reasons for change — 'Why do you want this?') → 4. PLANNING (develop an actionable strategy — 'What first?'). Below the flow, a horizontal 'OARS' skills bar showing the 4 underlying skills: Open-ended Questions, Affirmations, Reflective Listening, Summaries. At the top: key warning — 'AVOID THE RIGHTING REFLEX: the urge to fix people yourself. Instead, help them find their own reasons.' White and teal text on dark background. Professional textbook style."
+    }
+  ]
+}
