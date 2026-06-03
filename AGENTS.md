@@ -183,6 +183,7 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Book research: verify quotes** — cross-check all quotes against known sources before claiming they're from the book
 - **New research pages: use master CSS** — link to `research/research.css`, don't duplicate styles inline
 - **Philosophy research: 'Quotes to Remember' section is REQUIRED** — every philosopher page must include 5-7 short, self-contained "chicken soup" style one-liners in a dedicated section, distinct from the longer "Key Quotes" with context
+- **Verify images staged before committing** — after generating portraits, infographics, or any image asset for a page, ALWAYS run `git status` and confirm the `.jpg`/`.png` files show as `A` (added/staged), NOT `??` (untracked). The HTML files reference images by path, so an untracked image = broken thumbnail on the live site. Bug caught in 2026-06: Socrates, Aristotle, and de Botton portraits were added to disk but never staged, so the live site was missing thumbnails for weeks. Use `git add philosophers/` (the whole subtree) or `git add -A`, not just `git add philosophers/<slug>/`.
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent
