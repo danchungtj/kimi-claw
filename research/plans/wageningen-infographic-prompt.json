@@ -1,0 +1,12 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "wageningen-3plus2-pathway",
+      "prompt": "Clean educational flowchart on dark background (#0d1117). Title in large white Chinese text at top: '瓦赫宁根大学 3+2 通道 — 生物系统工程'. Subtitle: '给 IB 学生的 5 年规划'. Below the title, a horizontal flow with 4 connected stages from left to right, each in a gold or teal bordered card. Stage 1 labeled '第 1-3 年' (Year 1-3) — main text '英语授课本科' with smaller text '+ 生物系统工程辅修' and a list of 3 program names: '国际水土管理 / 动物科学 / 地球系统科学'. Stage 2 labeled '第 4-5 年' (Year 4-5) — main text '英语授课硕士' with smaller text '生物系统工程硕士 (2年)'. Stage 3 labeled '毕业' (After Graduation) — main text '职业方向' with smaller list: '可持续农业 / 食品技术 / 供应链设计'. At the bottom, a teal-bordered info bar with the key requirements in Chinese: 'IB 总分 30-32 分' and '雅思 6.0 (口语 6.0)' and the cost: '年费 ~¥250,000 / 5年总 ~¥1,250,000'. White and gold and teal text on dark background. Professional textbook style, large readable Chinese characters."
+    }
+  ]
+}
