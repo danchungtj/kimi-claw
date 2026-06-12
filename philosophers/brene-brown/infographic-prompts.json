@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "brene-brown-core-ideas",
+      "prompt": "Clean dark educational infographic on #0d1117 background. Title at top in white bold text: BRENE BROWN - CORE IDEAS. Central radial diagram with 'BRENE BROWN' at center in a golden circle, branching to 5 concept cards arranged around it: 1. VULNERABILITY AS STRENGTH (shield icon) - 'Not weakness, but courage', 2. SHAME RESILIENCE (broken chain icon) - 'Shame = I am bad vs Guilt = I did bad', 3. WHOLEHEARTED LIVING (heart icon) - '10 Guideposts for authentic living', 4. THE ARENA (colosseum icon) - 'Dare to show up and be seen', 5. DARING LEADERSHIP (compass icon) - 'Rumble with vulnerability'. Each card has white title text and teal (#00d4aa) description text on dark #161b22 background with rounded corners. Professional textbook infographic style. Clean lines. No decorative clutter."
+    },
+    {
+      "name": "brene-brown-lineage-map",
+      "prompt": "Clean dark educational infographic on #0d1117 background. Title at top in white bold text: BRENE BROWN - INFLUENCE LINEAGE. Horizontal flow diagram with 3 sections connected by arrows. LEFT section labeled 'INFLUENCED BY' in gray: Carl Rogers (Humanistic Psychology), Martin Seligman (Positive Psychology), Joseph Campbell (Hero's Journey), Theodore Roosevelt (The Arena), bell hooks (Love and Vulnerability). CENTER: Large golden circle with 'BRENE BROWN' and 'b. 1965' below. RIGHT section labeled 'INFLUENCED' in teal (#00d4aa): Modern Leadership Theory, Netflix Call to Courage, Dare to Lead Facilitators, Oprah SuperSoul, Corporate Training Worldwide. Each node is a rounded rectangle on dark #161b22 background. Arrows are teal colored. Professional textbook style. Clean typography."
+    }
+  ]
+}
