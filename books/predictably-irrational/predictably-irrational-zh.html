@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>怪诞行为学：可预测的非理性 — 书籍研究摘要</title>
+  <link rel="stylesheet" href="../../research/research.css">
+  <link rel="stylesheet" href="../book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .bias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .bias-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .bias-card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .bias-card h3 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1rem;
+      color: #e6edf3;
+    }
+    .bias-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.5;
+    }
+    .bias-card.relativity { border-top: 3px solid #22c55e; }
+    .bias-card.anchoring { border-top: 3px solid #3b82f6; }
+    .bias-card.free { border-top: 3px solid #a855f7; }
+    .bias-card.social { border-top: 3px solid #ec4899; }
+    .bias-card.arousal { border-top: 3px solid #eab308; }
+    .bias-card.procrastination { border-top: 3px solid #f97316; }
+    .bias-card.ownership { border-top: 3px solid #14b8a6; }
+    .bias-card.options { border-top: 3px solid #6366f1; }
+    .bias-card.expectations { border-top: 3px solid #ef4444; }
+    .bias-card.price { border-top: 3px solid #06b6d4; }
+    .bias-card.dishonesty { border-top: 3px solid #d946ef; }
+    .bias-card.cash { border-top: 3px solid #fbbf24; }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .chapter-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .chapter-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .chapter-card p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #8b949e;
+      line-height: 1.6;
+    }
+    .chapter-card .num {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      padding: 0.25rem 0.6rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .experiment-tag {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.1);
+      border: 1px solid rgba(88, 166, 255, 0.2);
+      color: #58a6ff;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      margin-top: 0.4rem;
+      margin-right: 0.3rem;
+    }
+    .concept-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.3rem 0.6rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .takeaway-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+    .takeaway-card h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.95rem;
+    }
+    .takeaway-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    @media (max-width: 640px) {
+      .bias-grid, .chapter-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← 返回书籍列表</a>
+      <div class="lang-toggle">
+        <a href="predictably-irrational.html">EN</a>
+        <a href="predictably-irrational-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"><img src="../../images/predictably-irrational.jpg" alt="怪诞行为学"></div>
+      <div class="book-info">
+        <h1>怪诞行为学：可预测的非理性</h1>
+        <div class="book-author">丹·艾瑞里（Dan Ariely）</div>
+        <div class="book-meta">HarperCollins · 2008年出版（修订扩充版2009年）· 304页</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">4.12</span>
+          <span class="rating-count">Goodreads（超过30万条评价）</span>
+        </div>
+        <div class="concept-list">
+          <span class="concept-tag">行为经济学</span>
+          <span class="concept-tag">认知偏差</span>
+          <span class="concept-tag">决策科学</span>
+          <span class="concept-tag">心理学</span>
+          <span class="concept-tag">非理性行为</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>内容摘要</h2>
+      <p>人类远没有自己想象的那么理性。但我们的非理性并不是随机的——它是系统性的、<strong>可预测的</strong>。杜克大学行为经济学家丹·艾瑞里通过数十个精巧的实验证明，我们总是在同样的模式中犯同样的错误。</p>
+      <p>从"免费！"的诱惑到相对性的陷阱，从期望的力量到我们内心隐藏的欺骗倾向，艾瑞里揭示了塑造每一个决策的隐藏力量。核心洞见：一旦我们理解了自身可预测的非理性，我们就能为自己、组织和整个社会设计更好的选择。</p>
+
+      <div class="action-box">
+        <h4>核心洞见</h4>
+        <p>我们不仅是非理性的，而且是<strong>可预测的非理性</strong>——我们的非理性行为遵循系统性的模式，可以被研究、理解和预期。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>13种关键偏差与力量</h2>
+      <div class="bias-grid">
+        <div class="bias-card relativity">
+          <div class="icon">⚖️</div>
+          <h3>相对性</h3>
+          <p>我们很少绝对地选择事物，而是比较相对优势。营销人员利用"诱饵"来引导我们的选择。</p>
+        </div>
+        <div class="bias-card anchoring">
+          <div class="icon">⚓</div>
+          <h3>锚定效应</h3>
+          <p>第一印象和初始价格作为"锚点"影响所有后续判断，即使锚点是随意设定的。</p>
+        </div>
+        <div class="bias-card free">
+          <div class="icon">💰</div>
+          <h3>零成本效应</h3>
+          <p>"免费！"激发非理性的情绪反应。我们对免费物品反应过度，常常选择它们而非明显更优的选项。</p>
+        </div>
+        <div class="bias-card social">
+          <div class="icon">🤝</div>
+          <h3>社会规范vs市场规范</h3>
+          <p>我们在两个不同的世界运作：社会交换（帮忙、礼物）和市场交换（金钱、合同）。混合两者会适得其反。</p>
+        </div>
+        <div class="bias-card arousal">
+          <div class="icon">🔥</div>
+          <h3>情绪与兴奋</h3>
+          <p>在"热"情绪状态下，我们严重低估自身行为的变化程度，导致做出事后后悔的决策。</p>
+        </div>
+        <div class="bias-card procrastination">
+          <div class="icon">⏰</div>
+          <h3>拖延症</h3>
+          <p>我们总是拖延不愉快的任务。严格的截止日期或自我强制的承诺机制对于克服这一倾向至关重要。</p>
+        </div>
+        <div class="bias-card ownership">
+          <div class="icon">🏠</div>
+          <h3>禀赋效应</h3>
+          <p>我们高估自己已拥有的东西。一旦某物变成"我们的"，其感知价值就会上升，使我们不愿交换。</p>
+        </div>
+        <div class="bias-card options">
+          <div class="icon">🚪</div>
+          <h3>保留选择权</h3>
+          <p>我们浪费精力保留太多选择，源于对关闭机会的非理性恐惧。专注和承诺胜过广泛的选项。</p>
+        </div>
+        <div class="bias-card expectations">
+          <div class="icon">🧠</div>
+          <h3>期望效应</h3>
+          <p>我们的期望塑造了实际体验。期望产生真实的生化效应——从安慰剂效应到品牌声望的力量。</p>
+        </div>
+        <div class="bias-card price">
+          <div class="icon">💊</div>
+          <h3>价格的力量</h3>
+          <p>更高的价格可以增强实际效果。价格不仅是一个数字——它塑造了我们对产品和治疗的真实体验。</p>
+        </div>
+        <div class="bias-card dishonesty">
+          <div class="icon">🎭</div>
+          <h3>可预测的不诚实</h3>
+          <p>我们会作弊，但只作弊一点。大多数人作弊到仍能自我感觉良好的程度——存在一个"弹性系数"。</p>
+        </div>
+        <div class="bias-card cash">
+          <div class="icon">💵</div>
+          <h3>现金与诚实</h3>
+          <p>使用现金让我们更诚实。非货币的媒介（代币、积分、电子货币）削弱了我们的道德标准。</p>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/irrational-framework.jpg" alt="怪诞行为学核心偏差框架图">
+        <div class="infographic-caption">《怪诞行为学》揭示的8种核心行为偏差</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>章节详解</h2>
+      <div class="infographic">
+        <img src="images/chapter-map.jpg" alt="怪诞行为学章节地图">
+        <div class="infographic-caption">全书13章完整地图：决策偏差、自我与社会、道德与解决方案</div>
+      </div>
+
+      <div class="chapter-grid">
+        <div class="chapter-card">
+          <span class="num">第1章</span>
+          <h4>相对性的真相</h4>
+          <p>我们比较一切。《经济学人》订阅实验：网络版（$59）、印刷版（$125）、印刷+网络（$125）。诱饵选项（印刷版）让印刷+网络看起来非常划算。</p>
+          <span class="experiment-tag">诱饵效应</span>
+          <span class="experiment-tag">相对比较</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第2章</span>
+          <h4>供需的谬误</h4>
+          <p>初始价格锚定我们的认知。艾瑞里展示了"任意一致性"——让学生写下社保号后两位，然后竞拍物品。社保号高的学生出价高出60-100%。</p>
+          <span class="experiment-tag">任意一致性</span>
+          <span class="experiment-tag">社保号实验</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第3章</span>
+          <h4>免费的代价</h4>
+          <p>"免费！"让我们非理性。实验中，人们压倒性地选择免费$10亚马逊礼品卡，而不是$8买$20的卡。对失去"免费"的恐惧压倒了理性计算。</p>
+          <span class="experiment-tag">免费巧克力</span>
+          <span class="experiment-tag">零价格效应</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第4章</span>
+          <h4>社会规范的代价</h4>
+          <p>社会规范（帮忙、礼物）和市场规范（工资、价格）是完全不同的世界。当一家律所对迟接孩子的家长收取晚接费后，迟到反而增加了——罚款替代了内疚。</p>
+          <span class="experiment-tag">幼儿园晚接费</span>
+          <span class="experiment-tag">规范冲突</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第5章</span>
+          <h4>情绪的影响</h4>
+          <p>在"冷"状态下我们无法预测自己在"热"状态下的行为。艾瑞里让男学生在兴奋状态下回答性决策问题——他们大大低估了情绪对选择的影响。</p>
+          <span class="experiment-tag">冷热差距</span>
+          <span class="experiment-tag">情绪实验</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第6章</span>
+          <h4>拖延与自我控制</h4>
+          <p>我们存在"现时偏向"——对今天的重视远高于明天。设定自我截止日期的学生比没有截止日期的表现好，但比有强制性均衡截止日期的表现差。</p>
+          <span class="experiment-tag">自我设限</span>
+          <span class="experiment-tag">现时偏向</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第7章</span>
+          <h4>所有权的高昂代价</h4>
+          <p>禀赋效应：一旦拥有，估值翻倍。实验中，卖家的要价大约是买家愿意支付的两倍。这适用于从杯子到房子到创意的所有事物。</p>
+          <span class="experiment-tag">禀赋效应</span>
+          <span class="experiment-tag">杯子实验</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第8章</span>
+          <h4>保留选择权</h4>
+          <p>我们非理性地保留选择权，即使代价高昂。实验中，可以在两个游戏间切换的学生表现不如被锁定在一个游戏中的学生。对关闭机会的恐惧削弱了专注力。</p>
+          <span class="experiment-tag">开关门实验</span>
+          <span class="experiment-tag">选项干扰</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第9章</span>
+          <h4>期望的力量</h4>
+          <p>期望塑造现实。盲测中人们偏好百事；知道品牌后偏好可口可乐。加入香醋的啤酒因名称不同而获得不同的评价。</p>
+          <span class="experiment-tag">百事挑战</span>
+          <span class="experiment-tag">期望效应</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第10章</span>
+          <h4>价格的力量</h4>
+          <p>价格影响真实体验。支付全价购买能量饮料的人，其脑力表现比购买折扣价同款饮料的人更好。更贵的安慰剂效果也更好。</p>
+          <span class="experiment-tag">价格-安慰剂效应</span>
+          <span class="experiment-tag">SoBe实验</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第11章</span>
+          <h4>可预测的不诚实（上）</h4>
+          <p>我们作弊一点，但不会太多。有机会虚报成绩的学生只多报了一点，无论奖励大小。"弹性系数"让我们从欺骗中获益，同时保持积极的自我形象。</p>
+          <span class="experiment-tag">矩阵实验</span>
+          <span class="experiment-tag">弹性系数</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第12章</span>
+          <h4>可预测的不诚实（下）</h4>
+          <p>现金让我们诚实。当实验使用代币而非现金时，作弊翻倍。道德提醒（十诫、荣誉准则）几乎消除了作弊——即使在无神论者中也是如此。</p>
+          <span class="experiment-tag">代币vs现金</span>
+          <span class="experiment-tag">荣誉准则效应</span>
+        </div>
+        <div class="chapter-card">
+          <span class="num">第13章</span>
+          <h4>啤酒与免费午餐</h4>
+          <p>行为经济学揭示了"免费午餐"的存在——设计引导更好决策的环境的机会。理解我们的非理性是克服它的第一步。</p>
+          <span class="experiment-tag">啤酒实验</span>
+          <span class="experiment-tag">免费午餐</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>经典语录</h2>
+      <div class="key-quotes">
+        <div class="key-quote">
+          <blockquote>"我们不仅是非理性的，而且是可预测的非理性——我们的非理性以同样的方式一次又一次地发生。"</blockquote>
+          <cite>—— 丹·艾瑞里，《怪诞行为学》</cite>
+        </div>
+        <div class="key-quote">
+          <blockquote>"真相是，我们都是一场游戏中的棋子，而这场游戏的规则我们基本无法理解。"</blockquote>
+          <cite>—— 丹·艾瑞里，《怪诞行为学》</cite>
+        </div>
+        <div class="key-quote">
+          <blockquote>"大多数人在看到事物所处的环境之前，并不知道自己想要什么。"</blockquote>
+          <cite>—— 丹·艾瑞里，《怪诞行为学》第1章</cite>
+        </div>
+        <div class="key-quote">
+          <blockquote>"免费不仅仅是一个价格——它是一个情绪按钮。零并不仅仅是另一个价格。"</blockquote>
+          <cite>—— 丹·艾瑞里，《怪诞行为学》第3章</cite>
+        </div>
+        <div class="key-quote">
+          <blockquote>"当我们保持选择开放时，我们常常是为不重要的事情敞开'大门'，而真正重要的门正在关闭。"</blockquote>
+          <cite>—— 丹·艾瑞里，《怪诞行为学》第8章</cite>
+        </div>
+        <div class="key-quote">
+          <blockquote>"如果要我从本书的研究中提炼一个主要教训，那就是：我们都比自己想象的要不理性得多。"</blockquote>
+          <cite>—— 丹·艾瑞里，《怪诞行为学》引言</cite>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>实用建议</h2>
+      <div class="takeaway-grid">
+        <div class="takeaway-card">
+          <h4>警惕诱饵</h4>
+          <p>比较选项时，问问是否有第三个选项被引入来让另一个看起来更好。去掉诱饵，直接比较。</p>
+        </div>
+        <div class="takeaway-card">
+          <h4>抵抗"免费"</h4>
+          <p>在拿免费物品之前，暂停一下问：如果这东西要花钱，我会买吗？如果不会，那么免费物品对你没有真正价值。</p>
+        </div>
+        <div class="takeaway-card">
+          <h4>保护社会规范</h4>
+          <p>保持社会关系和市场关系分开。不要为朋友的帮忙付钱，也不要在商业交易中期待礼物。</p>
+        </div>
+        <div class="takeaway-card">
+          <h4>使用承诺机制</h4>
+          <p>设定严格的截止日期并预先承诺。使用让拖延更加困难的工具。</p>
+        </div>
+        <div class="takeaway-card">
+          <h4>质疑锚点</h4>
+          <p>对价格的初次印象往往是随意的。在做财务决策之前，独立调研而不是依赖你看到的第一个数字。</p>
+        </div>
+        <div class="takeaway-card">
+          <h4>关闭不必要的门</h4>
+          <p>识别那些你出于恐惧而非真正价值保留的选项。关闭它们可以释放精力给真正重要的事情。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>关于作者</h2>
+      <div class="author-section">
+        <h3>丹·艾瑞里（Dan Ariely）</h3>
+        <div class="author-bio">
+          <p>丹·艾瑞里是杜克大学心理学和行为经济学James B. Duke教授。他获得了北卡罗来纳大学认知心理学博士学位和杜克大学工商管理第二博士学位。他对非理性行为的研究涵盖消费者行为、医疗决策、不诚实的心理学以及金钱心理学。</p>
+          <p>艾瑞里的个人经历令人印象深刻：青少年时期，一次镁光爆炸让他全身70%的面积遭受三度烧伤。多年痛苦的医院治疗激发了他对人们在困难环境下如何做决策的终身好奇——最终促成了本书的洞见。</p>
+          <p>他还著有《非理性的积极力量》、《不诚实的诚实真相》和《金钱与感觉》等多本畅销书。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>来源与延伸阅读</h2>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Predictably_Irrational" target="_blank">维基百科 — Predictably Irrational</a></li>
+        <li><a href="https://danariely.com/books/predictably-irrational/" target="_blank">Dan Ariely 官方网站</a></li>
+        <li><a href="https://thedecisionlab.com/thinkers/economics/dan-ariely" target="_blank">The Decision Lab — 丹·艾瑞里传记</a></li>
+        <li><a href="https://fourminutebooks.com/predictably-irrational-summary/" target="_blank">Four Minute Books — 章节摘要</a></li>
+        <li><a href="https://www.shortform.com/summary/predictably-irrational-summary" target="_blank">Shortform — 详细摘要</a></li>
+        <li><a href="https://book.douban.com/subject/5957669/" target="_blank">豆瓣读书 — 怪诞行为学</a></li>
+      </ul>
+    </section>
+
+    <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      本研究报告综合多个已验证来源编写。引用内容已尽可能与原文交叉验证。
+    </footer>
+  </div>
+</body>
+</html>
