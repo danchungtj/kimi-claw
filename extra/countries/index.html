@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Countries of the World — Region Quiz</title>
+<link href="../../libs/leaflet/leaflet.css" rel="stylesheet" />
+<style>
+  html, body { height: 100%; padding: 0; margin: 0; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  #map { width: 100%; height: 100%; min-height: 100%; }
+
+  /* ── Top bar ── */
+  #top-bar {
+    position: absolute; top: 10px; left: 10px; z-index: 1000;
+    background: rgba(25, 25, 25, 0.92);
+    color: #e8e8e8;
+    border-radius: 10px;
+    padding: 8px 14px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  #top-bar span { font-weight: 600; }
+  #region-name { color: #f0c040; font-size: 15px; }
+  #score-display { color: #2bf259; }
+  #top-bar button {
+    padding: 5px 14px; border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 6px; background: rgba(255,255,255,0.08);
+    color: #e8e8e8; cursor: pointer; font-size: 13px;
+  }
+  #top-bar button:hover { background: rgba(255,255,255,0.18); }
+
+  /* ── Popup ── */
+  #quiz-popup {
+    position: absolute; bottom: 30px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 1001;
+    background: rgba(25, 25, 25, 0.95);
+    color: #e8e8e8;
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-width: 280px;
+    max-width: 90vw;
+    text-align: center;
+    display: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+  }
+  #quiz-popup .prompt { font-size: 14px; margin-bottom: 10px; color: #aaa; }
+  #quiz-popup .choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  #quiz-popup .choices button {
+    padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    color: #e8e8e8;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  #quiz-popup .choices button:hover { background: rgba(255,255,255,0.15); }
+  #quiz-popup .choices button.correct { background: #1a8c3e; border-color: #2bf259; color: #fff; }
+  #quiz-popup .choices button.wrong { background: #ad0800; border-color: #e63946; color: #fff; }
+
+  .country-label { background: none; border: none; box-shadow: none; font-family: "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 700; color: #1a8c3e; padding: 0; }
+  .country-label::before { display: none; }
+  .missed-label { color: #ad0800; font-size: 9px; }
+  .leaflet-top.leaflet-left { top: 56px; }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<div id="top-bar">
+  <span>🌍</span>
+  <span id="region-name">Click a red dot to start. Scroll to zoom.</span>
+  <span id="score-display"></span>
+  <button id="btn-reset" onclick="resetGame()">Reset</button>
+</div>
+
+<div id="quiz-popup">
+  <div class="prompt">Which country is this?</div>
+  <div class="choices" id="choices"></div>
+</div>
+
+<script src="../../libs/jquery-3.3.1.min.js"></script>
+<script src="../../libs/leaflet/leaflet.js"></script>
+<script src="countries.js"></script>
+
+<script>
+// ====================== REGION DATA ======================
+// country index → region name (null = skip territory)
+const countryRegions = [];
+
+function setRegion(idxs, region) { idxs.forEach(i => { countryRegions[i] = region; }); }
+
+// North America
+setRegion([39,230], "North America");       // Canada, USA
+setRegion([141], "North America");           // Mexico (also Central America, but in NA for quiz)
+
+// Central America
+setRegion([29,52,91,97,163,172,198], "Central America"); // Belize, Costa Rica, Guatemala, Honduras, Nicaragua, Panama, El Salvador
+
+// Caribbean
+setRegion([13,24,33,53,60,62,89,99,111,120,127,220,233], "Caribbean Islands");
+// Antigua, Bahamas, Barbados, Cuba, Dominica, Dominican Republic, Grenada, Haiti, Jamaica, St Kitts, St Lucia, Trinidad, St Vincent
+
+// South America
+setRegion([8,31,32,42,49,64,94,174,182,204,229,234], "South America");
+// Argentina, Bolivia, Brazil, Chile, Colombia, Ecuador, Guyana, Peru, Paraguay, Suriname, Uruguay, Venezuela
+
+// Northern Europe
+setRegion([61,69,71,78,105,108,131,133,166,207], "Northern Europe");
+// Denmark, Estonia, Finland, UK, Ireland, Iceland, Lithuania, Latvia, Norway, Sweden
+
+// Western Europe
+setRegion([15,18,41,58,74,128,132,137,165], "Western Europe");
+// Austria, Belgium, Switzerland, Germany, France, Liechtenstein, Luxembourg, Monaco, Netherlands
+
+// Southern Europe
+setRegion([5,6,25,56,68,88,98,110,143,145,147,181,199,202,206,232], "Southern Europe");
+// Albania, Andorra, Bosnia, Cyprus, Spain, Greece, Croatia, Italy, Macedonia, Malta, Montenegro, Portugal, San Marino, Serbia, Slovenia, Vatican
+
+// Eastern Europe
+setRegion([22,28,57,100,138,178,187,188,205,227], "Eastern Europe");
+// Bulgaria, Belarus, Czechia, Hungary, Moldova, Poland, Romania, Russia, Slovakia, Ukraine
+
+// Middle East
+setRegion([7,9,16,23,79,106,107,109,113,122,124,170,183,185,190,210,222,241], "Middle East");
+// UAE, Armenia, Azerbaijan, Bahrain, Georgia, Iran, Iraq, Israel, Jordan, Kuwait, Lebanon, Oman, Palestine, Qatar, Saudi Arabia, Syria, Turkey, Yemen
+
+// Central Asia
+setRegion([115,117,215,217,231], "Central Asia");
+// Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan
+
+// East Asia
+setRegion([43,114,121,148,180,224], "East Asia");
+// China, Japan, South Korea, Mongolia, North Korea, Taiwan
+
+// South Asia
+setRegion([1,21,35,103,129,140,167,171], "South Asia");
+// Afghanistan, Bangladesh, Bhutan, India, Sri Lanka, Maldives, Nepal, Pakistan
+
+// Southeast Asia
+setRegion([34,101,118,123,146,156,175,193,214,218,237], "Southeast Asia");
+// Brunei, Indonesia, Cambodia, Laos, Myanmar, Malaysia, Philippines, Singapore, Thailand, Timor-Leste, Vietnam
+
+// North Africa
+setRegion([63,65,67,126,136,191,221], "North Africa");
+// Algeria, Egypt, Western Sahara, Libya, Morocco, Sudan, Tunisia
+
+// West Africa
+setRegion([19,20,44,81,83,85,86,125,144,151,160,162,192,197,213], "West Africa");
+// Benin, Burkina Faso, Ivory Coast, Ghana, Guinea, Gambia, Guinea-Bissau, Liberia, Mali, Mauritania, Niger, Nigeria, Senegal, Sierra Leone, Togo
+
+// Central Africa
+setRegion([38,45,46,47,77,87,203,212], "Central Africa");
+// CAR, Cameroon, DR Congo, Rep Congo, Gabon, Equatorial Guinea, São Tomé, Chad
+
+// East Africa
+setRegion([17,50,59,66,70,116,139,150,155,189,200,209,225,226], "East Africa");
+// Burundi, Comoros, Djibouti, Eritrea, Ethiopia, Kenya, Madagascar, Mozambique, Malawi, Rwanda, Somalia, Seychelles, Tanzania, Uganda
+
+// Southern Africa
+setRegion([2,37,130,158,208,242,243,244], "Southern Africa");
+// Angola, Botswana, Lesotho, Namibia, Eswatini, South Africa, Zambia, Zimbabwe
+
+// Oceania
+setRegion([14,72,76,119,142,168,169,176,177,196,219,223,238,240], "Oceania");
+// Australia, Fiji, Micronesia, Kiribati, Marshall Islands, Nauru, New Zealand, Palau, PNG, Solomon Islands, Tonga, Tuvalu, Vanuatu, Samoa
+
+// ====================== GAME STATE ======================
+var map;
+var countryMarkers = [];
+var countryNames = [];
+var countryLatLons = [];
+var foundCountries = {};
+var activeRegion = null;
+var regionScores = {};    // { region: count }
+var regionTotals = {};     // { region: total }
+var currentQuestion = null; // { countryIdx, correctIdx }
+var gameStarted = false;
+
+// Build totals
+for (var i = 0; i < countries.length; i++) {
+  if (countryRegions[i]) {
+    regionTotals[countryRegions[i]] = (regionTotals[countryRegions[i]] || 0) + 1;
+  }
+}
+
+// ====================== HELPERS ======================
+function getRegionCountries(region) {
+  var idxs = [];
+  for (var i = 0; i < countries.length; i++) {
+    if (countryRegions[i] === region) idxs.push(i);
+  }
+  return idxs;
+}
+
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function updateScore() {
+  var r = activeRegion || '';
+  var done = regionScores[r] || 0;
+  var total = regionTotals[r] || 0;
+  $("#score-display").text(done + "/" + total);
+  if (r) $("#region-name").text(r);
+}
+
+function showPopup(correctIdx, region) {
+  var regionIdxs = getRegionCountries(region).filter(function(x) { return x !== correctIdx; });
+  var distractors = shuffle(regionIdxs).slice(0, 5);
+  var choices = shuffle([correctIdx].concat(distractors));
+
+  currentQuestion = { countryIdx: correctIdx, choices: choices };
+
+  var html = "";
+  for (var k = 0; k < choices.length; k++) {
+    var ci = choices[k];
+    html += '<button onclick="answer(' + ci + ', this)">' + countryNames[ci] + '</button>';
+  }
+
+  $("#choices").html(html);
+  $("#quiz-popup").show();
+}
+
+function answer(chosenIdx, btn) {
+  if (!currentQuestion) return;
+  var correct = currentQuestion.countryIdx;
+
+  if (chosenIdx === correct) {
+    // Correct
+    $(btn).addClass("correct");
+    var ci = currentQuestion.countryIdx;
+    if (!foundCountries[ci]) {
+      foundCountries[ci] = true;
+      var r = countryRegions[ci];
+      regionScores[r] = (regionScores[r] || 0) + 1;
+      countryMarkers[ci].setStyle({ fillColor: '#2bf259', fillOpacity: 0.9, radius: 7 });
+      countryMarkers[ci].bindTooltip(countryNames[ci], { permanent: true, direction: 'top', offset: [0, -8], className: 'country-label' }).openTooltip();
+    }
+    updateScore();
+
+    // Check if region complete
+    if ((regionScores[activeRegion] || 0) >= (regionTotals[activeRegion] || 0)) {
+      setTimeout(function() {
+        $("#region-name").text(activeRegion + " ✓ Complete!");
+      }, 400);
+    }
+
+    setTimeout(function() { $("#quiz-popup").hide(); currentQuestion = null; }, 600);
+  } else {
+    // Wrong
+    $(btn).addClass("wrong");
+    // Highlight correct answer
+    var btns = $("#choices button");
+    btns.each(function(i) {
+      if (currentQuestion.choices[i] === correct) $(this).addClass("correct");
+    });
+    setTimeout(function() { $("#quiz-popup").hide(); currentQuestion = null; }, 900);
+  }
+}
+
+function activateRegion(region) {
+  activeRegion = region;
+  gameStarted = true;
+  $("#region-name").text(region).css("color", "#f0c040");
+
+  for (var i = 0; i < countries.length; i++) {
+    if (!countryRegions[i]) continue;
+    if (foundCountries[i]) continue;
+    if (countryRegions[i] === region) {
+      countryMarkers[i].setStyle({ fillColor: '#e63946', fillOpacity: 0.9, radius: 6 });
+    } else {
+      countryMarkers[i].setStyle({ fillColor: '#e63946', fillOpacity: 0.1, radius: 4 });
+    }
+  }
+  updateScore();
+}
+
+function resetGame() {
+  activeRegion = null;
+  gameStarted = false;
+  foundCountries = {};
+  regionScores = {};
+  currentQuestion = null;
+  $("#quiz-popup").hide();
+  $("#region-name").text("Click a red dot to start. Scroll to zoom.").css("color", "#f0c040");
+  $("#score-display").text("");
+
+  for (var i = 0; i < countries.length; i++) {
+    var r = countryRegions[i];
+    if (!r) continue;
+    if (countryMarkers[i]) {
+      countryMarkers[i].setStyle({ fillColor: '#e63946', fillOpacity: 0.85, radius: 5 });
+      countryMarkers[i].unbindTooltip();
+    }
+  }
+}
+
+// ====================== MAP SETUP ======================
+$(document).ready(function() {
+  map = L.map('map', {
+    zoomControl: false, center: [20, -50], zoom: 3
+  });
+
+  L.control.zoom({ position: 'topleft' }).addTo(map);
+
+  // Load local world borders (Natural Earth 110m) — no CDN required
+  fetch('world.json').then(function(r) { return r.json(); }).then(function(geo) {
+    L.geoJSON(geo, {
+      style: {
+        color: '#8a8a8a',
+        weight: 0.6,
+        fillColor: '#e8e4d8',
+        fillOpacity: 0.6
+      },
+      interactive: false
+    }).addTo(map);
+  });
+
+  var totalCount = countries.length;
+
+  for (var i = 0; i < totalCount; i++) {
+    var r = countryRegions[i];
+    if (!r) continue; // skip territories
+
+    var lat = countries[i][0];
+    var lon = countries[i][1];
+    var name = countries[i][2];
+    countryNames[i] = name;
+    countryLatLons[i] = [lat, lon];
+
+    var marker = L.circleMarker([lat, lon], {
+      radius: 5,
+      fillColor: '#e63946',
+      fillOpacity: 0.85,
+      color: '#ffffff',
+      weight: 1,
+      opacity: 0.4
+    });
+
+    marker.addTo(map);
+    countryMarkers[i] = marker;
+
+    // Click handler
+    (function(idx, region, clat, clon) {
+      marker.on('click', function() {
+        if (foundCountries[idx]) return;
+        if (activeRegion && activeRegion !== region) return;
+        if (!activeRegion) activateRegion(region);
+        map.flyTo([clat, clon], Math.max(map.getZoom(), 4));
+        showPopup(idx, region);
+      });
+
+      marker.on('mouseover', function() {
+        if (foundCountries[idx]) return;
+        if (activeRegion && activeRegion !== region) return;
+        this.setStyle({ fillOpacity: 1, weight: 2 });
+      });
+      marker.on('mouseout', function() {
+        if (foundCountries[idx]) return;
+        if (activeRegion && activeRegion !== region) {
+          this.setStyle({ fillOpacity: 0.1, weight: 1 });
+        } else {
+          this.setStyle({ fillOpacity: 0.85, weight: 1 });
+        }
+      });
+    })(i, r, lat, lon);
+  }
+});
+</script>
+</body>
+</html>

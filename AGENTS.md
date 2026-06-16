@@ -104,6 +104,11 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **ai-data-engineering** — RAG pipelines, data pipelines, embedding strategies
 - **cloudflare-china-deployment** — Deploy with China accessibility
 
+### Quiz & Pub Trivia
+- **quiz-movie-research** — Research filmography, filter by RT scores/role significance, produce curated movie list for quiz prep. Skills: `quiz-movie-research/SKILL.md`
+- **quiz-image-sourcing** — Download high-res still frames via IMDb API (api.imdbapi.dev). Scripts in `.agent/skills/quiz-image-sourcing/scripts/`
+- **quiz-study-page-builder** — Build interactive HTML study page with thumbnail grid, fullscreen overlay, arrow key nav. Template in `.agent/skills/quiz-study-page-builder/templates/`
+
 ### Utilities & Workflows
 - **powershell-windows** — Windows/PowerShell patterns
 - **progress-notifier** — Report progress during long tasks
@@ -271,7 +276,19 @@ skills/            → All agent skills (canonical directory)
 scripts/           → All utility scripts (compress, generate, translate)
   fetch_book_cover.py → Auto-fetch book covers (gitignored, local-only)
 memories/          → Persistent session logs (created after each MVP push)
+  quiz-api-notes.md  → IMDb API tips, gotchas, and workarounds for pub quiz image sourcing
+  quiz-matt-damon-2026-06-16.md → Learnings from the first Matt Damon quiz prep
 libs/              → Local JS/CSS dependencies (NOT CDNs)
 fonts/             → Custom fonts (GillSansMT, SourceSans3, simkai)
+quiz/              → Pub quiz research outputs: movie stills, study pages per theme
+  matt-damon/      → 146 stills across 15 movies + interactive study.html + metadata JSON
 .agent/            → Trae IDE config (keep for IDE compatibility)
+  skills/          → Canonical skill definitions
+    quiz-movie-research/SKILL.md       → Movie research & filtering
+    quiz-image-sourcing/SKILL.md       → API + download workflow
+      scripts/                         → fetch_images.py, download_stills.py, build_study_page.py
+    quiz-study-page-builder/SKILL.md   → Study page architecture & customization
+      templates/                       → study-page.html template
+  workflows/
+    quiz-pub-quiz-prep.md              → End-to-end workflow for new quiz themes
 ```

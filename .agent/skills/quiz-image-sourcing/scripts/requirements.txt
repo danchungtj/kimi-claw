@@ -1,0 +1,5 @@
+# No external Python packages required.
+# All scripts use only Python standard library modules:
+#   json, os, sys, subprocess, time, argparse
+#
+# System requirement: curl must be on PATH.
