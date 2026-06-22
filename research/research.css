@@ -548,4 +548,25 @@ img {
     width: 120px;
     height: 180px;
   }
+
+  /* Scrolling tables — keep columns readable on small screens */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    border: 1px solid #21262d;
+    border-radius: 8px;
+  }
+
+  table th,
+  table td {
+    padding: 0.5rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  table th {
+    font-size: 0.75rem;
+  }
 }
