@@ -410,6 +410,118 @@ img {
   font-size: 0.9rem;
 }
 
+/* ── Consulting Banner ───────────────────────────────────────── */
+.consulting-banner {
+  background: linear-gradient(135deg, #161b22 0%, #1f2937 100%);
+  border: 1px solid #00d4aa;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.consulting-banner h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  color: #00d4aa;
+  border: none;
+  padding: 0;
+}
+
+.consulting-banner p {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.consulting-banner p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Map Button ──────────────────────────────────────────────── */
+.map-btn {
+  background: rgba(88, 166, 255, 0.12);
+  color: #58a6ff;
+  border: 1px solid rgba(88, 166, 255, 0.4);
+  border-radius: 5px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.map-btn:hover {
+  background: rgba(88, 166, 255, 0.22);
+  border-color: #58a6ff;
+}
+
+/* ── Map Modal ───────────────────────────────────────────────── */
+.map-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-modal.is-open {
+  display: flex;
+}
+
+.map-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.map-modal-content {
+  position: relative;
+  width: min(900px, 92vw);
+  height: min(640px, 80vh);
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.map-modal-content iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.map-modal-close:hover {
+  background: #30363d;
+  color: #f85149;
+}
+
+.map-modal-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(13, 17, 23, 0.9);
+  color: #8b949e;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.8rem;
+  border-top: 1px solid #21262d;
+  z-index: 2;
+}
+
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .container {
