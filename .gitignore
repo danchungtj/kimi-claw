@@ -6,7 +6,6 @@ node_modules/
 Thumbs.db
 
 # Downloaded files (too large / not source)
-research/tmua-past-papers/
 
 # IDE
 .vscode/
