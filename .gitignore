@@ -5,6 +5,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# Downloaded files (too large / not source)
+research/tmua-past-papers/
+
 # IDE
 .vscode/
 .idea/
@@ -15,3 +18,8 @@ Thumbs.db
 
 # Root-level scripts only (skill scripts are in skills/*/scripts/ — track those)
 /scripts/
+
+# Henry Ford / The International Jew materials — local only
+books/the-international-jew/
+books/TheInternationalJew/
+books/book-plan/the-international-jew/
