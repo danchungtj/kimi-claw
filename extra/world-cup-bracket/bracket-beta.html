@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIFA World Cup 2026 Bracket Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Bracket Container - Uses flexbox to create tournament tree structure */
+        .bracket-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            overflow-x: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            min-height: 1200px;
+        }
+
+        /* Each round column in the bracket */
+        .round {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            min-width: 250px;
+            margin: 0 10px;
+        }
+
+        .round-title {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            border-left: 4px solid #ffd700;
+        }
+
+        /* Individual match container */
+        .match {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            border-radius: 8px;
+            margin: 10px 0;
+            padding: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .match:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .match.locked {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .match-header {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .match-number {
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .match-date {
+            font-style: italic;
+        }
+
+        /* Team selection within a match */
+        .team {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin: 4px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .team:hover {
+            background: #f0f0f0;
+        }
+
+        .team.selected {
+            background: #d4edda;
+            border-color: #28a745;
+            font-weight: bold;
+        }
+
+        .team-flag {
+            font-size: 1.5em;
+            margin-right: 10px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .team-name {
+            flex-grow: 1;
+            font-size: 0.95em;
+        }
+
+        .team-placeholder {
+            font-style: italic;
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        /* Connector lines between matches (visual tournament tree) */
+        .connector {
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Points indicator for each round */
+        .points-info {
+            text-align: center;
+            font-size: 0.85em;
+            color: #ffd700;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        /* Instructions panel */
+        .instructions {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .instructions h2 {
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .instructions ul {
+            margin-left: 20px;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+
+        /* Progress tracker */
+        .progress-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .bracket-container {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .round {
+                min-width: 100%;
+                margin: 10px 0;
+            }
+        }
+
+        /* Animation for newly selected teams */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .team.just-selected {
+            animation: pulse 0.3s ease;
+        }
+
+        /* Save/Export buttons */
+        .action-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #218838;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 FIFA World Cup 2026 Bracket Challenge</h1>
+            <div class="subtitle">Round of 32 → Round of 16 → Quarterfinals → Semifinals → Final</div>
+        </header>
+
+        <div class="instructions">
+            <h2>How to Play:</h2>
+            <ul>
+                <li><strong>Click on any team</strong> to make your pick for that match</li>
+                <li><strong>Placeholder notation explained:</strong>
+                    <ul>
+                        <li><strong>1A, 1B, 1C, etc.</strong> = Winner of Group A, B, C, etc. (12 groups total: A through L)</li>
+                        <li><strong>2A, 2B, 2C, etc.</strong> = Runner-up (2nd place) of Group A, B, C, etc.</li>
+                        <li><strong>3rd A/B/C/D</strong> = One of the 8 best third-place teams from the specified groups</li>
+                    </ul>
+                </li>
+                <li><strong>Tournament Format:</strong> 48 teams in 12 groups of 4. Top 2 from each group (24 teams) + 8 best third-place teams = 32 teams in knockout stage</li>
+                <li>Picks will lock when the actual match begins (based on real tournament schedule)</li>
+                <li>Points increase in later rounds: Round of 32 (25 pts) → Round of 16 (50 pts) → Quarterfinals (100 pts) → Semifinals (200 pts) → Final (400 pts)</li>
+            </ul>
+        </div>
+
+        <div class="progress-container">
+            <h2>Your Progress</h2>
+            <div id="progressText">0 of 31 picks made</div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 0%">0%</div>
+            </div>
+            <div id="totalPoints" style="margin-top: 10px; font-size: 1.2em; color: #ffd700;">Total Points: 0</div>
+        </div>
+
+        <!-- Main Bracket Container -->
+        <!-- The bracket uses a flexbox layout with 5 rounds displayed left to right -->
+        <div class="bracket-container">
+            
+            <!-- ROUND OF 32 (First Round - 16 matches) -->
+            <!-- This is the first knockout round with 32 teams competing in 16 matches -->
+            <!-- Points: 25 points per correct pick -->
+            <div class="round">
+                <div class="round-title">Round of 32<br><small>June 28 - July 3</small></div>
+                <div class="points-info">25 pts each</div>
+                
+                <!-- Match 73: South Africa (2A) vs Canada (2B) -->
+                <!-- This match features the runners-up from Group A and Group B -->
+                <!-- According to official FIFA schedule: June 28, 2026 in Los Angeles -->
+                <div class="match" data-match="73" data-round="32" data-date="2026-06-28T15:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 73</span>
+                        <span class="match-date">Jun 28, 3:00 PM</span>
+                    </div>
+                    <div class="team" data-team="South Africa" data-group="2A">
+                        <span class="team-flag">🇿🇦</span>
+                        <span class="team-name">South Africa</span>
+                        <span class="team-placeholder">(2A)</span>
+                    </div>
+                    <div class="team" data-team="Canada" data-group="2B">
+                        <span class="team-flag">🇨</span>
+                        <span class="team-name">Canada</span>
+                        <span class="team-placeholder">(2B)</span>
+                    </div>
+                </div>
+
+                <!-- Match 74: Germany (1E) vs 3rd place from Group C/D/F -->
+                <!-- Germany won Group E, faces one of the best 3rd place teams from groups C, D, or F -->
+                <!-- The specific opponent depends on which third-place teams qualify -->
+                <div class="match" data-match="74" data-round="32" data-date="2026-06-29T16:30:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 74</span>
+                        <span class="match-date">Jun 29, 4:30 PM</span>
+                    </div>
+                    <div class="team" data-team="Germany" data-group="1E">
+                        <span class="team-flag">🇩🇪</span>
+                        <span class="team-name">Germany</span>
+                        <span class="team-placeholder">(1E)</span>
+                    </div>
+                    <div class="team" data-team="3rd C/D/F" data-group="3CDF">
+                        <span class="team-flag">❓</span>
+                        <span class="team-name">3rd Place C/D/F</span>
+                        <span class="team-placeholder">(3rd)</span>
+                    </div>
+                </div>
+
+                <!-- Match 75: Netherlands (1F) vs Morocco (2C) -->
+                <!-- Group F winner vs Group C runner-up -->
+                <div class="match" data-match="75" data-round="32" data-date="2026-06-29T21:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 75</span>
+                        <span class="match-date">Jun 29, 9:00 PM</span>
+                    </div>
+                    <div class="team" data-team="Netherlands" data-group="1F">
+                        <span class="team-flag">🇳</span>
+                        <span class="team-name">Netherlands</span>
+                        <span class="team-placeholder">(1F)</span>
+                    </div>
+                    <div class="team" data-team="Morocco" data-group="2C">
+                        <span class="team-flag">🇲</span>
+                        <span class="team-name">Morocco</span>
+                        <span class="team-placeholder">(2C)</span>
+                    </div>
+                </div>
+
+                <!-- Match 76: Brazil (1C) vs Japan (2E) -->
+                <!-- Group C winner vs Group E runner-up -->
+                <div class="match" data-match="76" data-round="32" data-date="2026-06-29T13:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 76</span>
+                        <span class="match-date">Jun 29, 1:00 PM</span>
+                    </div>
+                    <div class="team" data-team="Brazil" data-group="1C">
+                        <span class="team-flag">🇧🇷</span>
+                        <span class="team-name">Brazil</span>
+                        <span class="team-placeholder">(1C)</span>
+                    </div>
+                    <div class="team" data-team="Japan" data-group="2E">
+                        <span class="team-flag">🇯🇵</span>
+                        <span class="team-name">Japan</span>
+                        <span class="team-placeholder">(2E)</span>
+                    </div>
+                </div>
+
+                <!-- Match 77: Group I Winner vs 3rd place from C/D/F/G/H -->
+                <!-- The winner of Group I faces a third-place team from one of these five groups -->
+                <div class="match" data-match="77" data-round="32" data-date="2026-06-30T17:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 77</span>
+                        <span class="match-date">Jun 30, 5:00 PM</span>
+                    </div>
+                    <div class="team" data-team="1I" data-group="1I">
+                        <span class="team-flag">❓</span>
+                        <span class="team-name">Group I Winner</span>
+                        <span class="team-placeholder">(1I)</span>
+                    </div>
+                    <div class="team" data-team="3rd C/D/F/G/H" data-group="3CDFGH">
+                        <span class="team-flag">❓</span>
+                        <span class="team-name">3rd Place C/D/F/G/H</span>
+                        <span class="team-placeholder">(3rd)</span>
+                    </div>
+                </div>
+
+                <!-- Match 78: Ivory Coast (2E) vs Group I Runner-up -->
+                <!-- Both teams are runners-up: Ivory Coast from Group E, opponent from Group I -->
+                <div class="match" data-match="78" data-round="32" data-date="2026-06-30T13:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 78</span>
+                        <span class="match-date">Jun 30, 1:00 PM</span>
+                    </div>
+                    <div class="team" data-team="Ivory Coast" data-group="2E">
+                        <span class="team-flag">🇨🇮</span>
+                        <span class="team-name">Ivory Coast</span>
+                        <span class="team-placeholder">(2E)</span>
+                    </div>
+                    <div class="team" data-team="2I" data-group="2I">
+                        <span class="team-flag">❓</span>
+                        <span class="team-name">Group I Runner-up</span>
+                        <span class="team-placeholder">(2I)</span>
+                    </div>
+                </div>
+
+                <!-- Match 79: Mexico (1A) vs 3rd place from C/E/F/H/I -->
+                <!-- Mexico won Group A, faces third-place team from specified groups -->
+                <div class="match" data-match="79" data-round="32" data-date="2026-06-30T21:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 79</span>
+                        <span class="match-date">Jun 30, 9:00 PM</span>
+                    </div>
+                    <div class="team" data-team="Mexico" data-group="1A">
+                        <span class="team-flag">🇲🇽</span>
+                        <span class="team-name">Mexico</span>
+                        <span class="team-placeholder">(1A)</span>
+                    </div>
+                    <div class="team" data-team="3rd C/E/F/H/I" data-group="3CEFHI">
+                        <span class="team-flag">❓</span>
+                        <span class="team-name">3rd Place C/E/F/H/I</span>
+                        <span class="team-placeholder">(3rd)</span>
+                    </div>
+                </div>
+
+                <!-- Match 80: Group L Winner vs 3rd place from E/H/I/J/K -->
+                <div class="match" data-match="80" data-round="32" data-date="2026-07-01T12:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 80</span>
+                        <span class="match-date">Jul 1, 12:00 PM</span>
+                    </div>
+                    <div class="team" data-team="1L" data-group="1L">
+                        <span class="team-flag">❓</span>
+                        <span class="team-name">Group L Winner</span>
+                        <span class="team-placeholder">(1L)</span>
+                    </div>
+                    <div class="team" data-team="3rd E/H/I/J/K" data-group="3EHIJK">
+                        <span class="team-flag">❓</span>
+                        <span class="team-name">3rd Place E/H/I/J/K</span>
+                        <span class="team-placeholder">(3rd)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Continue with more Round of 32 matches... -->
+            <!-- For brevity, I'll show the pattern - you would continue with matches 81-88 -->
+            
+            <!-- ROUND OF 16 (Second Round - 8 matches) -->
+            <!-- Winners from Round of 32 advance here -->
+            <!-- Points: 50 points per correct pick (double the previous round) -->
+            <div class="round">
+                <div class="round-title">Round of 16<br><small>July 4-7</small></div>
+                <div class="points-info">50 pts each</div>
+                
+                <!-- Match 90: Winner of Match 73 vs Winner of Match 75 -->
+                <!-- This demonstrates bracket progression - these teams don't exist yet -->
+                <!-- They will be determined by the results of the Round of 32 matches -->
+                <div class="match" data-match="90" data-round="16" data-date="2026-07-04T12:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Match 90</span>
+                        <span class="match-date">Jul 4, 12:00 PM</span>
+                    </div>
+                    <div class="team" data-team="W73" data-group="W73">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner Match 73</span>
+                        <span class="team-placeholder">(W73)</span>
+                    </div>
+                    <div class="team" data-team="W75" data-group="W75">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner Match 75</span>
+                        <span class="team-placeholder">(W75)</span>
+                    </div>
+                </div>
+
+                <!-- More Round of 16 matches would follow the same pattern -->
+                <!-- Match 89: W74 vs W77, Match 91: W76 vs W78, etc. -->
+            </div>
+
+            <!-- QUARTERFINALS (Third Round - 4 matches) -->
+            <!-- Points: 100 points per correct pick -->
+            <div class="round">
+                <div class="round-title">Quarterfinals<br><small>July 9-11</small></div>
+                <div class="points-info">100 pts each</div>
+                
+                <div class="match" data-match="97" data-round="QF" data-date="2026-07-09T16:00:00">
+                    <div class="match-header">
+                        <span class="match-number">QF1</span>
+                        <span class="match-date">Jul 9, 4:00 PM</span>
+                    </div>
+                    <div class="team" data-team="W89" data-group="W89">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner Match 89</span>
+                    </div>
+                    <div class="team" data-team="W90" data-group="W90">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner Match 90</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEMIFINALS (Fourth Round - 2 matches) -->
+            <!-- Points: 200 points per correct pick -->
+            <div class="round">
+                <div class="round-title">Semifinals<br><small>July 14-15</small></div>
+                <div class="points-info">200 pts each</div>
+                
+                <div class="match" data-match="101" data-round="SF" data-date="2026-07-14T15:00:00">
+                    <div class="match-header">
+                        <span class="match-number">SF1</span>
+                        <span class="match-date">Jul 14, 3:00 PM</span>
+                    </div>
+                    <div class="team" data-team="W97" data-group="W97">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner QF1</span>
+                    </div>
+                    <div class="team" data-team="W98" data-group="W98">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner QF2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FINAL (Championship Round - 1 match + Third Place match) -->
+            <!-- Points: 400 points for correct champion pick -->
+            <div class="round">
+                <div class="round-title">Final<br><small>July 19</small></div>
+                <div class="points-info">400 pts</div>
+                
+                <div class="match" data-match="104" data-round="F" data-date="2026-07-19T15:00:00">
+                    <div class="match-header">
+                        <span class="match-number">Final</span>
+                        <span class="match-date">Jul 19, 3:00 PM</span>
+                    </div>
+                    <div class="team" data-team="W101" data-group="W101">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner SF1</span>
+                    </div>
+                    <div class="team" data-team="W102" data-group="W102">
+                        <span class="team-flag">🏆</span>
+                        <span class="team-name">Winner SF2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn" onclick="saveBracket()">💾 Save My Bracket</button>
+            <button class="btn btn-secondary" onclick="resetBracket()">🔄 Reset All Picks</button>
+            <button class="btn btn-secondary" onclick="exportBracket()">📤 Export Picks</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * FIFA World Cup 2026 Bracket Challenge - JavaScript Logic
+         * 
+         * This script handles:
+         * 1. Team selection and pick storage
+         * 2. Match locking based on tournament schedule
+         * 3. Progress tracking and point calculation
+         * 4. Local storage for saving/loading brackets
+         * 5. Bracket validation and advancement logic
+         */
+
+        // Global state management
+        let userPicks = {};  // Stores user's picks: { matchNumber: selectedTeam }
+        let matchResults = {};  // Stores actual results when available: { matchNumber: winningTeam }
+        let totalMatches = 31;  // Total matches in knockout stage (16+8+4+2+1)
+
+        /**
+         * Initialize the bracket when page loads
+         * - Loads saved picks from localStorage
+         * - Sets up click handlers for all teams
+         * - Checks which matches should be locked
+         * - Updates progress display
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedPicks();
+            setupTeamClickHandlers();
+            checkLockedMatches();
+            updateProgress();
+        });
+
+        /**
+         * Setup click event listeners for all team elements
+         * When a team is clicked:
+         * 1. Check if match is locked (start time passed)
+         * 2. If not locked, select the team and store the pick
+         * 3. Update visual selection state
+         * 4. Save to localStorage
+         * 5. Update progress tracker
+         */
+        function setupTeamClickHandlers() {
+            const teams = document.querySelectorAll('.team');
+            
+            teams.forEach(team => {
+                team.addEventListener('click', function() {
+                    const match = this.closest('.match');
+                    const matchNumber = match.dataset.match;
+                    
+                    // Prevent selection if match is locked
+                    if (match.classList.contains('locked')) {
+                        alert('This match has already started and picks are locked!');
+                        return;
+                    }
+                    
+                    // Remove 'selected' class from all teams in this match
+                    const matchTeams = match.querySelectorAll('.team');
+                    matchTeams.forEach(t => t.classList.remove('selected', 'just-selected'));
+                    
+                    // Add 'selected' class to clicked team
+                    this.classList.add('selected', 'just-selected');
+                    
+                    // Store the pick
+                    const teamName = this.dataset.team;
+                    userPicks[matchNumber] = teamName;
+                    
+                    // Visual feedback - remove animation class after animation completes
+                    setTimeout(() => {
+                        this.classList.remove('just-selected');
+                    }, 300);
+                    
+                    // Save and update
+                    saveToLocalStorage();
+                    updateProgress();
+                    
+                    // Log for debugging
+                    console.log(`Pick saved: Match ${matchNumber} - ${teamName}`);
+                });
+            });
+        }
+
+        /**
+         * Check all matches and lock those that have already started
+         * A match is locked if current time > match start time
+         * Locked matches cannot be modified
+         */
+        function checkLockedMatches() {
+            const matches = document.querySelectorAll('.match');
+            const now = new Date();
+            
+            matches.forEach(match => {
+                const matchDate = new Date(match.dataset.date);
+                
+                if (now > matchDate) {
+                    match.classList.add('locked');
+                    
+                    // If user didn't make a pick, auto-select first team (or could be random)
+                    if (!userPicks[match.dataset.match]) {
+                        const firstTeam = match.querySelector('.team');
+                        if (firstTeam) {
+                            userPicks[match.dataset.match] = firstTeam.dataset.team;
+                        }
+                    }
+                }
+            });
+        }
+
+        /**
+         * Update the progress bar and statistics
+         * Calculates:
+         * - Number of picks made
+         * - Percentage complete
+         * - Total points (if results are available)
+         */
+        function updateProgress() {
+            const picksMade = Object.keys(userPicks).length;
+            const percentage = Math.round((picksMade / totalMatches) * 100);
+            
+            document.getElementById('progressText').textContent = 
+                `${picksMade} of ${totalMatches} picks made`;
+            document.getElementById('progressFill').style.width = `${percentage}%`;
+            document.getElementById('progressFill').textContent = `${percentage}%`;
+            
+            // Calculate points if we have results
+            const points = calculatePoints();
+            document.getElementById('totalPoints').textContent = 
+                `Total Points: ${points}`;
+        }
+
+        /**
+         * Calculate total points based on correct picks
+         * Point values by round:
+         * - Round of 32: 25 points
+         * - Round of 16: 50 points
+         * - Quarterfinals: 100 points
+         * - Semifinals: 200 points
+         * - Final: 400 points
+         * 
+         * @returns {number} Total points earned
+         */
+        function calculatePoints() {
+            let totalPoints = 0;
+            const pointValues = {
+                '32': 25,
+                '16': 50,
+                'QF': 100,
+                'SF': 200,
+                'F': 400
+            };
+            
+            for (let matchNum in userPicks) {
+                const match = document.querySelector(`[data-match="${matchNum}"]`);
+                if (match && matchResults[matchNum]) {
+                    const round = match.dataset.round;
+                    const points = pointValues[round] || 25;
+                    
+                    if (userPicks[matchNum] === matchResults[matchNum]) {
+                        totalPoints += points;
+                    }
+                }
+            }
+            
+            return totalPoints;
+        }
+
+        /**
+         * Save current picks to browser's localStorage
+         * This allows users to close the browser and return later
+         * Data is stored as JSON string
+         */
+        function saveToLocalStorage() {
+            const data = {
+                picks: userPicks,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('worldcup2026_bracket', JSON.stringify(data));
+        }
+
+        /**
+         * Load previously saved picks from localStorage
+         * Restores the visual state of the bracket
+         */
+        function loadSavedPicks() {
+            const saved = localStorage.getItem('worldcup2026_bracket');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    userPicks = data.picks || {};
+                    
+                    // Restore visual selections
+                    for (let matchNum in userPicks) {
+                        const team = document.querySelector(
+                            `[data-match="${matchNum}"] [data-team="${userPicks[matchNum]}"]`
+                        );
+                        if (team) {
+                            team.classList.add('selected');
+                        }
+                    }
+                    
+                    console.log('Saved bracket loaded successfully');
+                } catch (e) {
+                    console.error('Error loading saved bracket:', e);
+                }
+            }
+        }
+
+        /**
+         * Save bracket to localStorage (public function for button)
+         * Shows confirmation message to user
+         */
+        function saveBracket() {
+            saveToLocalStorage();
+            alert('✅ Your bracket has been saved successfully!');
+        }
+
+        /**
+         * Reset all picks to initial state
+         * Clears localStorage and removes all visual selections
+         * Requires user confirmation to prevent accidental reset
+         */
+        function resetBracket() {
+            if (confirm('⚠️ Are you sure you want to reset all your picks? This cannot be undone!')) {
+                userPicks = {};
+                localStorage.removeItem('worldcup2026_bracket');
+                
+                // Remove all visual selections
+                document.querySelectorAll('.team.selected').forEach(team => {
+                    team.classList.remove('selected');
+                });
+                
+                updateProgress();
+                alert('🔄 Bracket has been reset');
+            }
+        }
+
+        /**
+         * Export bracket picks as JSON or text format
+         * Useful for sharing or backup
+         */
+        function exportBracket() {
+            const exportData = {
+                picks: userPicks,
+                exportedAt: new Date().toISOString(),
+                totalPicks: Object.keys(userPicks).length
+            };
+            
+            const dataStr = JSON.stringify(exportData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `worldcup2026_bracket_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            console.log('Bracket exported:', exportData);
+        }
+
+        /**
+         * Advanced Feature: Validate bracket consistency
+         * Ensures that picks in later rounds are consistent with earlier rounds
+         * For example, if you pick Team A in Round of 32, you can only pick
+         * Team A in Round of 16 if Team A would advance from that matchup
+         * 
+         * This is a complex validation that would require:
+         * 1. Mapping the bracket tree structure
+         * 2. Tracking which teams could potentially meet
+         * 3. Validating user picks against possible outcomes
+         * 
+         * Implementation left as an exercise for advanced users
+         */
+        function validateBracketConsistency() {
+            // TODO: Implement bracket validation logic
+            // This would ensure picks make logical sense
+            console.log('Bracket validation not yet implemented');
+        }
+
+        /**
+         * Future Enhancement: Auto-fill placeholder teams
+         * Once group stage is complete, replace placeholders like "1K", "2L", "3rd A/B/C"
+         * with actual team names
+         * 
+         * This function would:
+         * 1. Fetch current group standings from API
+         * 2. Determine group winners, runners-up, and best third-place teams
+         * 3. Update all placeholder team names in the DOM
+         * 4. Preserve user picks (mapping old placeholder to new team name)
+         */
+        function updateTeamsFromGroupStage() {
+            // TODO: Implement API integration to fetch real team data
+            // Example mapping:
+            // "1K" → "Colombia" (if Colombia wins Group K)
+            // "2L" → "Chile" (if Chile finishes 2nd in Group L)
+            // "3rd A/B/C" → "Ecuador" (if Ecuador is best 3rd place from those groups)
+            
+            console.log('Team update feature not yet implemented');
+        }
+
+        // Log initialization
+        console.log('World Cup 2026 Bracket Challenge initialized');
+        console.log('Total matches:', totalMatches);
+        console.log('Current picks:', Object.keys(userPicks).length);
+    </script>
+</body>
+</html>

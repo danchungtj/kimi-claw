@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>World Cup 2026 — Bracket Predictions</title>
+  <script src="libs/html2canvas.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #c9a84c; --bg: #0f1117; --card: #1a1d27;
+      --border: #2d3148; --text: #e8eaf0; --muted: #6b7280;
+      --green: #22c55e; --red: #ef4444; --font: 'Segoe UI', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font); background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 2rem 1rem;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1.25; }
+    header h1 .muted { color: var(--muted); font-size: 0.7em; font-weight: 600; }
+    header p { color: var(--muted); margin-top: 0.4rem; font-size: 0.95rem; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+    }
+
+    /* Name step */
+    .name-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .name-row input {
+      flex: 1; min-width: 200px; padding: 0.65rem 1rem;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 1rem;
+      font-family: var(--font); outline: none; transition: border-color 0.15s;
+    }
+    .name-row input:focus { border-color: var(--gold); }
+
+    .btn {
+      padding: 0.65rem 1.5rem; border-radius: 8px; border: none;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+      font-family: var(--font); transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--gold); color: #111; }
+    .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+    .btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .btn-secondary:hover { border-color: var(--text); color: var(--text); }
+
+    /* Progress */
+    .progress-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .progress-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: var(--gold); border-radius: 99px; transition: width 0.3s ease; width: 0%; }
+    .progress-label { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+
+    /* Bracket — vertical mobile layout */
+    .bracket-container {
+      display: flex; flex-direction: column; gap: 0.25rem;
+      padding: 0.5rem; background: rgba(0,0,0,0.15); border-radius: 12px;
+    }
+    .bracket-block {
+      display: flex; flex-direction: row; gap: 0.5rem; align-items: stretch;
+      overflow-x: auto;
+    }
+    .bracket-round {
+      display: flex; flex-direction: column;
+      min-width: 150px; gap: 0.15rem;
+    }
+    .bracket-round-matches {
+      display: flex; flex-direction: column; justify-content: space-around;
+      flex: 1; gap: 0.15rem;
+    }
+    .bracket-round-label {
+      text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--muted);
+      padding: 0.2rem 0; white-space: nowrap;
+    }
+    .r32-pair {
+      display: flex; flex-direction: column; gap: 0.15rem;
+      border-left: 2px solid rgba(201,168,76,0.25);
+      padding-left: 0.35rem; margin-bottom: 0.35rem;
+      padding-bottom: 0.2rem; padding-top: 0.2rem;
+    }
+    .r16-wrapper, .qf-wrapper {
+      display: flex; flex-direction: column; justify-content: center; flex: 1;
+      margin-bottom: 0.35rem;
+      padding-bottom: 0.2rem; padding-top: 0.2rem;
+    }
+    /* Finals block — single match centered */
+    .bracket-finals {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .bracket-finals .bracket-round { min-width: 250px; }
+
+    .match-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; margin: 0.3rem 0; padding: 0.4rem 0.5rem;
+      transition: border-color 0.2s, opacity 0.2s; min-width: 150px;
+    }
+    .match-card.has-winner { border-color: var(--green); }
+    .match-card.waiting { opacity: 0.45; }
+    .match-num {
+      font-size: 0.6rem; color: var(--muted); margin-bottom: 0.15rem;
+    }
+
+    .team-slot {
+      display: flex; align-items: center; padding: 0.25rem 0.35rem;
+      margin: 0.1rem 0; cursor: pointer; border-radius: 4px;
+      border: 2px solid transparent; transition: background 0.15s, border-color 0.15s;
+      font-size: 0.72rem; gap: 0.25rem;
+    }
+    .team-slot:hover { background: rgba(201,168,76,0.1); border-color: #4a5070; }
+    .team-slot.picked {
+      background: rgba(201,168,76,0.18); border-color: var(--gold);
+      color: var(--gold); font-weight: 700;
+    }
+    .team-slot.placeholder { color: var(--muted); font-style: italic; cursor: not-allowed; }
+    .team-slot.placeholder:hover { background: transparent; border-color: transparent; }
+    .team-slot .flag { font-size: 0.95rem; flex-shrink: 0; }
+    .team-slot .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .vs-divider { text-align: center; font-size: 0.6rem; color: var(--muted); margin: 0.1rem 0; }
+
+    /* Section header */
+    .section-header {
+      text-align: center; font-size: 0.85rem; font-weight: 700; color: var(--gold);
+      padding: 0.4rem 0.5rem; margin: 0.75rem 0 0.25rem;
+      background: rgba(201,168,76,0.08); border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Tiebreaker */
+    .tiebreaker-row {
+      display: flex; align-items: center; gap: 0.5rem; justify-content: center;
+      margin: 0.75rem 0; flex-wrap: wrap;
+    }
+    .tiebreaker-row label { font-size: 0.72rem; color: var(--muted); }
+    .tiebreaker-row input {
+      width: 60px; padding: 0.35rem 0.5rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 0.9rem; text-align: center;
+      font-family: var(--font); outline: none;
+    }
+    .tiebreaker-row input:focus { border-color: var(--gold); }
+
+    /* Actions */
+    .actions-row { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+    .actions-instructions { text-align: center; color: var(--muted); font-size: 0.9rem; line-height: 1.55; max-width: 600px; }
+    .actions-instructions strong { color: var(--text); }
+    .primary-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; justify-content: center; }
+
+    /* Overlay */
+    #img-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      z-index: 1000; display: flex; flex-direction: column; align-items: center; padding: 24px 16px 32px; overflow-y: auto;
+    }
+    #img-overlay img { max-width: 100%; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+    #img-overlay .overlay-hint { color: #fff; font-size: 18px; font-weight: 800; text-align: center; margin-top: 20px; line-height: 1.35; }
+    #img-overlay .overlay-close {
+      position: absolute; top: 16px; right: 16px; width: 36px; height: 36px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);
+      color: #fff; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .hidden { display: none !important; }
+    .error-msg { color: var(--red); font-size: 0.85rem; min-height: 1.2rem; text-align: center; }
+
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green); color: #111; font-weight: 700; padding: 0.7rem 1.5rem;
+      border-radius: 99px; font-size: 0.9rem; opacity: 0; pointer-events: none; z-index: 999;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .bracket-round { min-width: 130px; }
+      .team-slot { font-size: 0.68rem; padding: 0.2rem 0.25rem; }
+      .match-card { min-width: 120px; padding: 0.3rem 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>
+      FIFA World Cup 2026<br>
+      <span style="color:var(--gold);">Tianjin Animal Shelter Fundraiser</span><br>
+      <span class="muted">Knockout Bracket Predictions</span>
+    </h1>
+    <p>Round of 32 → Final · 31 matches · Pick your winners!</p>
+  </header>
+
+  <!-- Step 1: Name -->
+  <div class="panel" id="step-name">
+    <h2 style="margin-bottom:1rem; font-size:1.1rem;">Enter your name to get started</h2>
+    <div class="name-row">
+      <input type="text" id="name-input" placeholder="Your name..." autocomplete="off"/>
+      <button class="btn btn-primary" id="start-btn">Start Picks</button>
+    </div>
+    <p class="error-msg" id="name-error"></p>
+  </div>
+
+  <!-- Step 2: Bracket -->
+  <div id="step-bracket" class="hidden">
+    <div class="panel">
+      <div class="progress-row">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
+        <span class="progress-label" id="progress-label">0 / 31 picks</span>
+      </div>
+      <div class="actions-row">
+        <p class="actions-instructions">
+          <strong>Click a team</strong> to pick the winner of each match. Winners auto-advance to the next round.
+          When done, <strong>Create Image</strong> and save to share in WeChat.
+        </p>
+        <div class="primary-actions">
+          <button class="btn btn-primary" id="img-btn">Create Image</button>
+          <button class="btn btn-secondary" id="reset-all-btn">Reset All</button>
+        </div>
+      </div>
+      <p class="error-msg" id="picks-error"></p>
+    </div>
+
+    <div class="bracket-container" id="bracket"></div>
+
+    <div class="actions-row" style="margin-top:1.5rem;">
+      <div class="primary-actions">
+        <button class="btn btn-primary" id="img-btn-bottom">Create Image</button>
+        <button class="btn btn-secondary" id="reset-all-btn-bottom">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="capture-target" style="position:fixed; left:-9999px; top:0; width:1600px; background:#0f1117; padding:20px 30px; font-family:'Segoe UI',system-ui,sans-serif;"></div>
+
+<div id="img-overlay" class="hidden">
+  <button class="overlay-close" id="overlay-close">&#10005;</button>
+  <img id="overlay-img" alt="World Cup 2026 Bracket"/>
+  <div class="overlay-hint" id="overlay-hint"></div>
+</div>
+
+<script>
+// ═══ SVG FLAGS (commented out — will re-enable once all teams are set) ═══
+/*
+const FLAGS = {};
+function f(id, svg) { FLAGS[id] = `<svg width="16" height="11" viewBox="0 0 24 16" style="vertical-align:middle;flex-shrink:0;border-radius:1px;margin-right:2px;">${svg}</svg>`; }
+f('za','<rect width="24" height="16" fill="#007749"/><path d="M0,0 L10,8 L0,16 Z" fill="#FFB81C"/><path d="M4,0 L12,8 L4,16 Z" fill="#000"/><rect y="4" width="24" height="4" fill="#fff"/><rect y="12" width="24" height="4" fill="#fff"/><rect y="6.5" width="24" height="3" fill="#DE3831"/>');
+f('ca','<rect width="8" height="16" fill="red"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="red"/><polygon points="12,4 13.2,5.8 11,5 13,5 10.8,5.8" fill="red" transform="scale(0.7) translate(5,2)"/>');
+f('de','<rect width="24" height="5.3" fill="#000"/><rect y="5.3" width="24" height="5.3" fill="#DD0000"/><rect y="10.6" width="24" height="5.3" fill="#FFCE00"/>');
+f('py','<rect width="24" height="5.3" fill="#D52B1E"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#0038A8"/>');
+f('nl','<rect width="24" height="5.3" fill="#AE1C28"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#21468B"/>');
+f('ma','<rect width="24" height="16" fill="#C1272D"/><polygon points="12,3 10,6.5 7,6.5 9,8.5 8,12 12,9.5 16,12 15,8.5 17,6.5 14,6.5" fill="#006233"/>');
+f('br','<rect width="24" height="16" fill="#009C3B"/><polygon points="12,2 3,8 12,14 21,8" fill="#FEDF00"/><circle cx="12" cy="8" r="3.5" fill="#002776"/>');
+f('jp','<rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4" fill="#BC002D"/>');
+f('fr','<rect width="8" height="16" fill="#002395"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ED2939"/>');
+f('se','<rect width="24" height="16" fill="#006AA7"/><rect x="6" width="3" height="16" fill="#FECC00"/><rect y="6.5" width="24" height="3" fill="#FECC00"/>');
+f('ci','<rect width="8" height="16" fill="#F77F00"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#009E60"/>');
+f('no','<rect width="24" height="16" fill="#BA0C2F"/><rect x="6" y="0" width="4" height="7" fill="#fff"/><rect y="6" width="24" height="4" fill="#fff"/><rect x="6" y="9" width="4" height="7" fill="#fff"/><rect x="7" y="0" width="2" height="5.5" fill="#00205B"/><rect y="7" width="24" height="2" fill="#00205B"/><rect x="7" y="10.5" width="2" height="5.5" fill="#00205B"/>');
+f('mx','<rect width="8" height="16" fill="#006847"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#CE1126"/>');
+f('ec','<rect width="24" height="8" fill="#FFD100"/><rect y="8" width="24" height="4" fill="#0033A0"/><rect y="12" width="24" height="4" fill="#ED1C24"/>');
+f('eng','<rect width="24" height="16" fill="#fff"/><rect x="10" y="0" width="4" height="16" fill="#CE1124"/><rect y="6" width="24" height="4" fill="#CE1124"/>');
+f('us','<rect width="24" height="16" fill="#B22234"/><rect y="2.3" width="24" height="2.3" fill="#fff"/><rect y="6.9" width="24" height="2.3" fill="#fff"/><rect y="11.5" width="24" height="2.3" fill="#fff"/><rect width="10" height="7" fill="#3C3B6E"/>');
+f('ba','<rect width="24" height="16" fill="#001489"/><polygon points="12,2 19,11 24,7 12,16 0,7 5,11" fill="#FECA00"/>');
+f('be','<rect width="8" height="16" fill="#000"/><rect x="8" width="8" height="16" fill="#FDDA25"/><rect x="16" width="8" height="16" fill="#EF3340"/>');
+f('ir','<rect width="24" height="5.3" fill="#239F40"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#DA0000"/>');
+f('pt','<rect width="8" height="16" fill="#006600"/><rect x="8" width="16" height="16" fill="#FF0000"/>');
+f('gh','<rect width="24" height="5.3" fill="#CE1126"/><rect y="5.3" width="24" height="5.3" fill="#FCD116"/><rect y="10.6" width="24" height="5.3" fill="#006B3F"/><polygon points="12,4 13.2,6.5 10.5,5.5 13.5,5.5 10.8,6.5" fill="#000"/>');
+f('es','<rect width="24" height="5.3" fill="#AA151B"/><rect y="5.3" width="24" height="5.3" fill="#F1BF00"/><rect y="10.6" width="24" height="5.3" fill="#AA151B"/>');
+f('at','<rect width="24" height="5.3" fill="#ED2939"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#ED2939"/>');
+f('ch','<rect width="24" height="16" fill="#FF0000"/><rect x="10" y="6" width="4" height="4" fill="#fff"/><rect x="9" y="8" width="6" height="1.5" fill="#fff"/>');
+f('sn','<rect width="8" height="5.3" fill="#00853F"/><rect x="8" width="8" height="5.3" fill="#FDEF42"/><rect x="16" width="8" height="5.3" fill="#E31B23"/><rect y="5.3" width="24" height="5.3" fill="#FDEF42"/><rect y="10.6" width="8" height="5.3" fill="#00853F"/><rect x="8" y="10.6" width="8" height="5.3" fill="#FDEF42"/><rect x="16" y="10.6" width="8" height="5.3" fill="#E31B23"/><polygon points="12,6.5 13.2,8 10.6,7.2 13.4,7.2 10.8,8" fill="#00853F"/>');
+f('ar','<rect width="24" height="5.3" fill="#74ACDF"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#74ACDF"/><circle cx="12" cy="8" r="2.5" fill="#F6B40E"/>');
+f('cv','<rect width="24" height="16" fill="#003087"/><rect y="6" width="24" height="1.5" fill="#fff"/><rect y="10" width="24" height="1.5" fill="#fff"/><circle cx="10" cy="4.5" r="0.8" fill="#CF2027"/><circle cx="12" cy="3.5" r="0.8" fill="#CF2027"/><circle cx="10" cy="2.5" r="0.8" fill="#CF2027"/><circle cx="8" cy="3.5" r="0.8" fill="#CF2027"/>');
+f('co','<rect width="24" height="8" fill="#FCD116"/><rect y="8" width="24" height="4" fill="#003893"/><rect y="12" width="24" height="4" fill="#CE1126"/>');
+f('hr','<rect width="24" height="5.3" fill="#FF0000"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#003399"/>');
+f('au','<rect width="24" height="16" fill="#00008B"/><circle cx="9" cy="5" r="1.2" fill="#fff"/><circle cx="9" cy="5" r="0.6" fill="red"/><line x1="9" y1="3.5" x2="9" y2="1" stroke="#fff" stroke-width="0.5"/><circle cx="9" cy="1" r="0.8" fill="#fff"/><line x1="8" y1="3" x2="6" y2="1.5" stroke="#fff" stroke-width="0.5"/><circle cx="6" cy="1.5" r="0.8" fill="#fff"/><line x1="10" y1="3" x2="12" y2="1.5" stroke="#fff" stroke-width="0.5"/><circle cx="12" cy="1.5" r="0.8" fill="#fff"/><line x1="7.5" y1="4" x2="4" y2="3.5" stroke="#fff" stroke-width="0.5"/><circle cx="4" cy="3.5" r="0.8" fill="#fff"/>');
+f('eg','<rect width="24" height="5.3" fill="#CE1126"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#000"/><polygon points="12,5 13.5,8 10.5,6.5 13.5,6.5 10.5,8" fill="#C09A2C"/>');
+f('x','<rect width="24" height="16" fill="#333"/><text x="12" y="12" text-anchor="middle" fill="#888" font-size="8">?</text>');
+function flag(fc){return FLAGS[fc]||FLAGS['x']}
+*/
+
+// Placeholder flag while real flags are disabled
+const PLACEHOLDER_FLAG = '<svg width="16" height="11" viewBox="0 0 24 16" style="vertical-align:middle;flex-shrink:0;border-radius:1px;margin-right:2px;opacity:0.4"><rect width="24" height="16" fill="#333" rx="2"/></svg>';
+function flag(fc){ return PLACEHOLDER_FLAG; }
+
+// ═══ BRACKET DATA ═══
+// All 16 R32 matches based on official FIFA bracket, filled with actual qualifiers
+// Groups J/K/L final matches: June 27, 2026 — positions still being determined
+// For TBD slots, we show the most likely team based on current standings + allow override
+
+// R32 matches → feed to R16
+// Official FIFA 2026 bracket mapping (verified):
+// M89 = W74 vs W77 | M90 = W73 vs W75 | M91 = W76 vs W78 | M92 = W79 vs W80
+// M93 = W83 vs W84 | M94 = W81 vs W82 | M95 = W86 vs W88 | M96 = W85 vs W87
+const R32 = [
+  { id:73, t1:{n:'South Africa',c:'za',g:'2A'}, t2:{n:'Canada',c:'ca',g:'2B'},
+    date:'Jun 28', feed:'R16', feedSlot:0, feedMatch:90 },
+  { id:74, t1:{n:'Germany',c:'de',g:'1E'}, t2:{n:'Paraguay',c:'py',g:'3D'},
+    date:'Jun 29', feed:'R16', feedSlot:0, feedMatch:89 },
+  { id:75, t1:{n:'Netherlands',c:'nl',g:'1F'}, t2:{n:'Morocco',c:'ma',g:'2C'},
+    date:'Jun 29', feed:'R16', feedSlot:1, feedMatch:90 },
+  { id:76, t1:{n:'Brazil',c:'br',g:'1C'}, t2:{n:'Japan',c:'jp',g:'2E'},
+    date:'Jun 29', feed:'R16', feedSlot:0, feedMatch:91 },
+  { id:77, t1:{n:'France',c:'fr',g:'1I'}, t2:{n:'Sweden',c:'se',g:'3F'},
+    date:'Jun 30', feed:'R16', feedSlot:1, feedMatch:89 },
+  { id:78, t1:{n:'Ivory Coast',c:'ci',g:'2E'}, t2:{n:'Norway',c:'no',g:'2I'},
+    date:'Jun 30', feed:'R16', feedSlot:1, feedMatch:91 },
+  { id:79, t1:{n:'Mexico',c:'mx',g:'1A'}, t2:{n:'3rd C/E/F/H/I',c:'x',g:'3CEFHI'},
+    date:'Jun 30', feed:'R16', feedSlot:0, feedMatch:92 },
+  { id:80, t1:{n:'1L',c:'x',g:'1L'}, t2:{n:'3rd E/H/I/J/K',c:'x',g:'3EHIJK'},
+    date:'Jul 1', feed:'R16', feedSlot:1, feedMatch:92 },
+  { id:81, t1:{n:'United States',c:'us',g:'1D'}, t2:{n:'Bosnia & Herz.',c:'ba',g:'3B'},
+    date:'Jul 1', feed:'R16', feedSlot:0, feedMatch:94 },
+  { id:82, t1:{n:'Belgium',c:'be',g:'1G'}, t2:{n:'3rd A/E/H/I/J',c:'x',g:'3AEHIJ'},
+    date:'Jul 1', feed:'R16', feedSlot:1, feedMatch:94 },
+  { id:83, t1:{n:'2K',c:'x',g:'2K'}, t2:{n:'2L',c:'x',g:'2L'},
+    date:'Jul 2', feed:'R16', feedSlot:0, feedMatch:93 },
+  { id:84, t1:{n:'Spain',c:'es',g:'1H'}, t2:{n:'2J',c:'x',g:'2J'},
+    date:'Jul 2', feed:'R16', feedSlot:1, feedMatch:93 },
+  { id:85, t1:{n:'Switzerland',c:'ch',g:'1B'}, t2:{n:'3rd E/F/G/I/J',c:'x',g:'3EFGIJ'},
+    date:'Jul 2', feed:'R16', feedSlot:0, feedMatch:96 },
+  { id:86, t1:{n:'Argentina',c:'ar',g:'1J'}, t2:{n:'Cape Verde',c:'cv',g:'2H'},
+    date:'Jul 3', feed:'R16', feedSlot:0, feedMatch:95 },
+  { id:87, t1:{n:'1K',c:'x',g:'1K'}, t2:{n:'3rd D/E/I/J/L',c:'x',g:'3DEIJL'},
+    date:'Jul 3', feed:'R16', feedSlot:1, feedMatch:96 },
+  { id:88, t1:{n:'Australia',c:'au',g:'2D'}, t2:{n:'Egypt',c:'eg',g:'2G'},
+    date:'Jul 3', feed:'R16', feedSlot:1, feedMatch:95 },
+];
+
+// R16 → QF: 89+90→97, 91+92→99, 93+94→98, 95+96→100
+const R16 = [
+  { id:89, feed:'QF', feedSlot:0, feedMatch:97, date:'Jul 4' },
+  { id:90, feed:'QF', feedSlot:1, feedMatch:97, date:'Jul 4' },
+  { id:91, feed:'QF', feedSlot:0, feedMatch:99, date:'Jul 5' },
+  { id:92, feed:'QF', feedSlot:1, feedMatch:99, date:'Jul 5' },
+  { id:93, feed:'QF', feedSlot:0, feedMatch:98, date:'Jul 6' },
+  { id:94, feed:'QF', feedSlot:1, feedMatch:98, date:'Jul 6' },
+  { id:95, feed:'QF', feedSlot:0, feedMatch:100, date:'Jul 7' },
+  { id:96, feed:'QF', feedSlot:1, feedMatch:100, date:'Jul 7' },
+];
+
+// QF → SF: 97+98→101(SF1), 99+100→102(SF2)
+const QF = [
+  { id:97, feed:'SF', feedSlot:0, feedMatch:101, date:'Jul 9' },
+  { id:98, feed:'SF', feedSlot:1, feedMatch:101, date:'Jul 10' },
+  { id:99, feed:'SF', feedSlot:0, feedMatch:102, date:'Jul 11' },
+  { id:100, feed:'SF', feedSlot:1, feedMatch:102, date:'Jul 11' },
+];
+
+// SF → Final: 101+102→104
+const SF = [
+  { id:101, feed:'F', feedSlot:0, feedMatch:104, date:'Jul 14' },
+  { id:102, feed:'F', feedSlot:1, feedMatch:104, date:'Jul 15' },
+];
+
+const FINAL = [
+  { id:104, feed:null, date:'Jul 19', label:'FINAL' },
+];
+
+// ═══ MOBILE LAYOUT GROUPS ═══
+// Each group of 4 R32 matches feeds the two R16 matches that feed one QF.
+// Listed as [M_pair_A_top, M_pair_A_bottom, M_pair_B_top, M_pair_B_bottom]
+// so the R32 column visually maps to the two R16 cards beside it.
+
+// Group L1 → M89 (W74/W77) + M90 (W73/W75) → QF 97 → SF 101
+const LEFT_BLOCK1_R32 = [74,77,73,75];
+const LEFT_BLOCK1_R16 = [89,90];
+const LEFT_BLOCK1_QF  = [97];
+
+// Group L2 → M91 (W76/W78) + M92 (W79/W80) → QF 99 → SF 102
+const LEFT_BLOCK2_R32 = [76,78,79,80];
+const LEFT_BLOCK2_R16 = [91,92];
+const LEFT_BLOCK2_QF  = [99];
+
+// Group R1 → M93 (W83/W84) + M94 (W81/W82) → QF 98 → SF 101
+const RIGHT_BLOCK1_R32 = [83,84,81,82];
+const RIGHT_BLOCK1_R16 = [93,94];
+const RIGHT_BLOCK1_QF  = [98];
+
+// Group R2 → M95 (W86/W88) + M96 (W85/W87) → QF 100 → SF 102
+const RIGHT_BLOCK2_R32 = [86,88,85,87];
+const RIGHT_BLOCK2_R16 = [95,96];
+const RIGHT_BLOCK2_QF  = [100];
+
+// Lookup
+const ALL = { R32, R16, QF, SF, FINAL };
+function getM(id) {
+  for (const k of ['R32','R16','QF','SF','FINAL']) {
+    const found = ALL[k].find(m => m.id === id);
+    if (found) return found;
+  }
+  return null;
+}
+
+let userName = '';
+let tiebreaker = null; // user-entered number
+let winners = {}; // { matchId: { slot0, slot1, winner } }
+const TOTAL_MATCHES = 31;
+
+// ═══ INIT ═══
+function buildBracket() {
+  const container = document.getElementById('bracket');
+  container.innerHTML = '';
+
+  // ── LEFT BLOCK 1 ──
+  addSection(container, 'Round of 32 — Group L1 (Matches 74+77 → M89 | 73+75 → M90)');
+  container.appendChild(buildBlock(LEFT_BLOCK1_R32, LEFT_BLOCK1_R16, LEFT_BLOCK1_QF));
+  addSection(container, 'Quarterfinal 1 → Semifinal 1');
+
+  // ── LEFT BLOCK 2 ──
+  addSection(container, 'Round of 32 — Group L2 (Matches 76+78 → M91 | 79+80 → M92)');
+  container.appendChild(buildBlock(LEFT_BLOCK2_R32, LEFT_BLOCK2_R16, LEFT_BLOCK2_QF));
+  addSection(container, 'Quarterfinal 3 → Semifinal 2');
+
+  // ── SEMI-FINAL 1 ──
+  addSection(container, 'Semi-Final 1');
+  container.appendChild(buildSFRow(101));
+
+  // ── RIGHT BLOCK 1 ──
+  addSection(container, 'Round of 32 — Group R1 (Matches 83+84 → M93 | 81+82 → M94)');
+  container.appendChild(buildBlock(RIGHT_BLOCK1_R32, RIGHT_BLOCK1_R16, RIGHT_BLOCK1_QF));
+  addSection(container, 'Quarterfinal 2 → Semifinal 1');
+
+  // ── RIGHT BLOCK 2 ──
+  addSection(container, 'Round of 32 — Group R2 (Matches 86+88 → M95 | 85+87 → M96)');
+  container.appendChild(buildBlock(RIGHT_BLOCK2_R32, RIGHT_BLOCK2_R16, RIGHT_BLOCK2_QF));
+  addSection(container, 'Quarterfinal 4 → Semifinal 2');
+
+  // ── SEMI-FINAL 2 ──
+  addSection(container, 'Semi-Final 2');
+  container.appendChild(buildSFRow(102));
+
+  // ── FINAL ──
+  addSection(container, 'FINAL');
+  const finalsDiv = document.createElement('div');
+  finalsDiv.className = 'bracket-finals';
+  finalsDiv.appendChild(buildMatchCard(getM(104), getSlot(104, 0), getSlot(104, 1)));
+  container.appendChild(finalsDiv);
+
+  // ── TIEBREAKER ──
+  const tbRow = document.createElement('div');
+  tbRow.className = 'tiebreaker-row';
+  tbRow.innerHTML = `
+    <label>Tiebreaker: Total shots of losing team in the Final</label>
+    <input type="number" id="tiebreaker-input" min="0" max="99" placeholder="0" value="${tiebreaker || ''}">
+  `;
+  container.appendChild(tbRow);
+
+  document.getElementById('tiebreaker-input').addEventListener('input', e => {
+    const v = parseInt(e.target.value) || 0;
+    tiebreaker = Math.max(0, Math.min(99, v));
+  });
+}
+
+function addSection(container, text) {
+  const h = document.createElement('div');
+  h.className = 'section-header';
+  h.textContent = text;
+  container.appendChild(h);
+}
+
+function getSlot(matchId, idx) {
+  const w = winners[matchId];
+  if (w && w['slot' + idx]) return w['slot' + idx];
+  const m = getM(matchId);
+  if (m && m.t1 && m.t2) return idx === 0 ? m.t1 : m.t2;
+  return null;
+}
+
+function buildBlock(r32Ids, r16Ids, qfIds) {
+  const block = document.createElement('div');
+  block.className = 'bracket-block';
+
+  // R32 col — split into two visual pairs
+  const col1 = document.createElement('div');
+  col1.className = 'bracket-round';
+  col1.innerHTML = '<div class="bracket-round-label">R32</div>';
+  const c1m = document.createElement('div');
+  c1m.className = 'bracket-round-matches';
+  for (let i = 0; i < r32Ids.length; i += 2) {
+    const pair = document.createElement('div');
+    pair.className = 'r32-pair';
+    pair.appendChild(buildMatchCard(getM(r32Ids[i]), getM(r32Ids[i]).t1, getM(r32Ids[i]).t2));
+    pair.appendChild(buildMatchCard(getM(r32Ids[i + 1]), getM(r32Ids[i + 1]).t1, getM(r32Ids[i + 1]).t2));
+    c1m.appendChild(pair);
+  }
+  col1.appendChild(c1m);
+  block.appendChild(col1);
+
+  // R16 col — each card lines up with a pair
+  const col2 = document.createElement('div');
+  col2.className = 'bracket-round';
+  col2.innerHTML = '<div class="bracket-round-label">R16</div>';
+  const c2m = document.createElement('div');
+  c2m.className = 'bracket-round-matches';
+  r16Ids.forEach(id => {
+    const wrap = document.createElement('div');
+    wrap.className = 'r16-wrapper';
+    wrap.appendChild(buildMatchCard(getM(id), getSlot(id, 0), getSlot(id, 1)));
+    c2m.appendChild(wrap);
+  });
+  col2.appendChild(c2m);
+  block.appendChild(col2);
+
+  // QF col
+  const col3 = document.createElement('div');
+  col3.className = 'bracket-round';
+  col3.innerHTML = '<div class="bracket-round-label">QF</div>';
+  const c3m = document.createElement('div');
+  c3m.className = 'bracket-round-matches';
+  qfIds.forEach(id => {
+    const wrap = document.createElement('div');
+    wrap.className = 'qf-wrapper';
+    wrap.appendChild(buildMatchCard(getM(id), getSlot(id, 0), getSlot(id, 1)));
+    c3m.appendChild(wrap);
+  });
+  col3.appendChild(c3m);
+  block.appendChild(col3);
+
+  return block;
+}
+
+function buildSFRow(sfId) {
+  const div = document.createElement('div');
+  div.className = 'bracket-round';
+  div.style.alignSelf = 'center';
+  div.style.marginTop = '0.5rem';
+  div.innerHTML = '<div class="bracket-round-label">SF</div>';
+  const matches = document.createElement('div');
+  matches.className = 'bracket-round-matches';
+  matches.style.justifyContent = 'center';
+  matches.appendChild(buildMatchCard(getM(sfId), getSlot(sfId, 0), getSlot(sfId, 1)));
+  div.appendChild(matches);
+  return div;
+}
+
+function buildMatchCard(m, t1, t2) {
+  const card = document.createElement('div');
+  card.className = 'match-card';
+  card.dataset.matchId = m.id;
+
+  const hasWinner = winners[m.id] && winners[m.id].winner;
+  if (hasWinner) card.classList.add('has-winner');
+
+  const numLabel = m.label ? `Match ${m.id} — ${m.label}` : `Match ${m.id}`;
+  card.innerHTML = `
+    <div class="match-num">${numLabel} · ${m.date || 'TBD'}</div>
+    <div class="vs-divider">VS</div>
+  `;
+
+  const s1 = buildTeamSlot(m, t1, 'top');
+  const s2 = buildTeamSlot(m, t2, 'bottom');
+  const vs = card.querySelector('.vs-divider');
+  card.insertBefore(s1, vs);
+  card.appendChild(s2);
+
+  s1.addEventListener('click', () => pickWinner(m, t1, 'top'));
+  s2.addEventListener('click', () => pickWinner(m, t2, 'bottom'));
+
+  // If both teams are placeholders, dim the whole card so users know it's waiting
+  if (!t1?.n && !t2?.n) {
+    card.classList.add('waiting');
+  }
+
+  return card;
+}
+
+function buildTeamSlot(m, team, pos) {
+  const slot = document.createElement('div');
+  slot.className = 'team-slot';
+
+  if (!team || !team.n) {
+    slot.classList.add('placeholder');
+    slot.innerHTML = `<span class="flag">—</span><span class="name">Winner M${m.id}</span>`;
+    return slot;
+  }
+
+  const isPicked = winners[m.id] && winners[m.id].winner === pos;
+  if (isPicked) slot.classList.add('picked');
+
+  const flagHTML = team.c ? flag(team.c) : (team.f ? team.f : '🏆');
+  const name = team.n || 'TBD';
+  slot.innerHTML = `${flagHTML}<span class="name">${name}</span>`;
+  return slot;
+}
+
+function clearDownstream(matchId) {
+  if (!winners[matchId]) return;
+
+  // Clear this match's winner
+  winners[matchId].winner = null;
+
+  // For derived matches (R16+), slots come from upstream, so clear them too.
+  // R32 matches have fixed t1/t2 in the match object itself.
+  const m = getM(matchId);
+  if (m && !m.t1) {
+    winners[matchId].slot0 = null;
+    winners[matchId].slot1 = null;
+  }
+
+  // Recursively clear every match that feeds from this one
+  for (const k of ['R32', 'R16', 'QF', 'SF']) {
+    for (const child of ALL[k]) {
+      if (child.feedMatch === matchId) {
+        clearDownstream(child.id);
+      }
+    }
+  }
+}
+
+function pickWinner(m, team, pos) {
+  if (!team || !team.n) return;
+
+  if (!winners[m.id]) winners[m.id] = { slot0: null, slot1: null, winner: null };
+  const currentWinner = winners[m.id].winner;
+
+  // Clicking the already-picked team deselects it and cascades down
+  if (currentWinner === pos) {
+    clearDownstream(m.id);
+    buildBracket();
+    updateProgress();
+    return;
+  }
+
+  // Set new winner
+  winners[m.id].winner = pos;
+  const adv = { n: team.n, c: team.c, f: team.f };
+
+  // Propagate to next round
+  if (m.feed) {
+    const feedMatch = getM(m.feedMatch);
+    if (feedMatch) {
+      if (!winners[m.feedMatch]) winners[m.feedMatch] = { slot0: null, slot1: null, winner: null };
+      if (m.feedSlot === 0) winners[m.feedMatch].slot0 = adv;
+      else winners[m.feedMatch].slot1 = adv;
+
+      // If the downstream match already had a winner in the slot we just
+      // changed, that pick is now invalid — clear everything downstream.
+      const nextW = winners[m.feedMatch];
+      if (nextW.winner) {
+        const changedSlot = m.feedSlot === 0 ? 'top' : 'bottom';
+        if (nextW.winner === changedSlot) {
+          clearDownstream(m.feedMatch);
+        }
+      }
+    }
+  }
+
+  buildBracket();
+  updateProgress();
+}
+
+function updateProgress() {
+  let count = 0;
+  for (const w of Object.values(winners)) {
+    if (w.winner) count++;
+  }
+  const pct = Math.round((count / TOTAL_MATCHES) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = `${count} / ${TOTAL_MATCHES} picks`;
+}
+
+function resetAll() {
+  winners = {};
+  buildBracket();
+  updateProgress();
+}
+
+// ═══ IMAGE GENERATION ═══
+function buildCaptureHTML() {
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+
+  let html = `
+    <div style="border:4px solid #ffffff; border-radius:16px; padding:30px 40px; background:#0f1117; min-width:fit-content;">
+      <div style="text-align:center; margin-bottom:24px;">
+        <div style="font-size:28px; font-weight:800; color:#c9a84c;">FIFA World Cup 2026</div>
+        <div style="font-size:16px; color:#6b7280; margin-top:4px;">Tianjin Animal Shelter Fundraiser</div>
+        <div style="font-size:14px; color:#6b7280; margin-top:2px;">Knockout Bracket Predictions</div>
+        <div style="font-size:32px; font-weight:900; color:#c9a84c; margin-top:8px;">${userName}</div>
+        <div style="font-size:12px; color:#6b7280; margin-top:4px;">${dateStr}</div>
+      </div>
+  `;
+
+  // Bracket tree: parent -> children (reverse of verified feed mapping)
+  const PARENT_CHILDREN = {
+    104: [101, 102],
+    101: [97, 98],  102: [99, 100],
+    97: [89, 90],   98: [93, 94],   99: [91, 92],   100: [95, 96],
+    89: [74, 77],   90: [73, 75],   91: [76, 78],   92: [79, 80],
+    93: [83, 84],   94: [81, 82],   95: [86, 88],   96: [85, 87]
+  };
+  const QF_NAMES = { 97: 'QF 1', 98: 'QF 2', 99: 'QF 3', 100: 'QF 4' };
+
+  const flagSVG = (t) => {
+    return PLACEHOLDER_FLAG;
+  };
+
+  function imgMatchCard(mid) {
+    const m = getM(mid);
+    if (!m) return '';
+    const matchWinner = winners[mid] && winners[mid].winner;
+    let t1, t2;
+    if (m.t1 && m.t2) { t1 = m.t1; t2 = m.t2; }
+    else { t1 = (winners[mid] && winners[mid].slot0) || null; t2 = (winners[mid] && winners[mid].slot1) || null; }
+    const label = m.label ? m.label : `M${mid}`;
+    let card = `<div style="background:#1a1d27; border:1px solid ${matchWinner ? '#22c55e' : '#2d3148'}; border-radius:6px; padding:5px 7px; margin:0; font-size:10px; width:130px; box-sizing:border-box;">`;
+    card += `<div style="font-size:8px; color:#6b7280; margin-bottom:2px; display:flex; justify-content:space-between;"><span>${label}</span><span>${m.date || ''}</span></div>`;
+    [t1, t2].forEach((t, i) => {
+      const pos = i === 0 ? 'top' : 'bottom';
+      const isWin = matchWinner === pos;
+      const name = t && t.n ? t.n : '—';
+      const fs = flagSVG(t);
+      const color = isWin ? '#c9a84c' : '#9ca3af';
+      const weight = isWin ? '700' : '400';
+      card += `<div style="color:${color}; font-weight:${weight}; padding:1px 0; display:flex; align-items:center; gap:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${fs}<span style="overflow:hidden; text-overflow:ellipsis;">${name}</span></div>`;
+    });
+    card += '</div>';
+    return card;
+  }
+
+  function buildTreeHTML(matchId, level = 0) {
+    const children = PARENT_CHILDREN[matchId];
+    if (!children) return imgMatchCard(matchId);
+
+    const node = `
+      <div class="tree-node" style="display:flex; flex-direction:row; align-items:stretch; gap:0;">
+        <div class="tree-children" style="display:flex; flex-direction:column; justify-content:space-around; gap:8px;">
+          ${children.map(id => buildTreeHTML(id, level + 1)).join('')}
+        </div>
+        <div class="tree-connector" style="width:28px; position:relative; flex-shrink:0;">
+          <div style="position:absolute; left:0; top:25%; width:2px; height:50%; background:#4a5070;"></div>
+          <div style="position:absolute; left:0; top:50%; width:100%; height:2px; background:#4a5070;"></div>
+        </div>
+        <div class="tree-match" style="display:flex; align-items:center; align-self:center; flex-shrink:0;">
+          ${imgMatchCard(matchId)}
+        </div>
+      </div>
+    `;
+
+    // Wrap each QF subtree (level 2 from Final) in a labelled group box
+    if (level === 2) {
+      const qfLabel = QF_NAMES[matchId] || `QF ${matchId - 96}`;
+      return `
+        <div class="qf-group" style="background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.22); border-radius:8px; padding:10px 12px; margin:4px 0;">
+          <div style="font-size:9px; font-weight:700; color:#c9a84c; margin-bottom:6px; text-align:center; letter-spacing:0.04em;">${qfLabel}</div>
+          ${node}
+        </div>
+      `;
+    }
+    return node;
+  }
+
+  html += `
+    <div class="bracket-image" style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:0; padding:20px 10px;">
+      ${buildTreeHTML(104)}
+    </div>
+  `;
+
+  html += '</div>';
+
+  // Tiebreaker
+  if (tiebreaker !== null) {
+    html += `<div style="text-align:center; margin-top:16px; padding-top:12px; border-top:1px solid #2d3148;">
+      <div style="font-size:11px; color:#6b7280;">Tiebreaker: Total shots of losing team in the Final</div>
+      <div style="font-size:24px; font-weight:900; color:#c9a84c;">${tiebreaker}</div>
+    </div>`;
+  }
+
+  html += '</div>';
+  return html;
+}
+
+async function createImage() {
+  const btn = document.getElementById('img-btn');
+  btn.disabled = true;
+  btn.textContent = 'Loading...';
+
+  try {
+    const container = document.getElementById('capture-target');
+    container.style.width = 'auto';
+    container.style.padding = '0';
+    container.style.display = 'inline-block';
+    container.innerHTML = buildCaptureHTML();
+
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const canvas = await html2canvas(container, {
+      backgroundColor: '#0f1117', scale: 2, useCORS: true, logging: false,
+    });
+    const dataURL = canvas.toDataURL('image/png');
+
+    document.getElementById('overlay-img').src = dataURL;
+    document.getElementById('overlay-hint').innerHTML = `
+      <div>ON PHONE: Long press image and save to your phone or share to WeChat.</div>
+      <div style="margin-top:6px;">ON COMPUTER: Right click image with your mouse, then "Save Image As" to your computer and attach to WeChat.</div>
+    `;
+    document.getElementById('img-overlay').classList.remove('hidden');
+
+    showToast('Image ready! Save and share in WeChat.');
+  } catch (err) {
+    console.error(err);
+    document.getElementById('picks-error').textContent = 'Could not generate image';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Create Image';
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ═══ EVENT HANDLERS ═══
+document.getElementById('start-btn').addEventListener('click', () => {
+  const val = document.getElementById('name-input').value.trim();
+  if (!val) { document.getElementById('name-error').textContent='Please enter your name'; return; }
+  userName = val;
+  document.getElementById('name-error').textContent = '';
+  document.getElementById('step-name').classList.add('hidden');
+  document.getElementById('step-bracket').classList.remove('hidden');
+  buildBracket();
+  updateProgress();
+});
+
+document.getElementById('name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('start-btn').click();
+});
+
+document.getElementById('reset-all-btn').addEventListener('click', () => {
+  resetAll();
+  showToast('All picks cleared');
+});
+document.getElementById('reset-all-btn-bottom').addEventListener('click', () => {
+  resetAll();
+  showToast('All picks cleared');
+});
+
+document.getElementById('img-btn').addEventListener('click', createImage);
+document.getElementById('img-btn-bottom').addEventListener('click', createImage);
+
+document.getElementById('overlay-close').addEventListener('click', () => {
+  document.getElementById('img-overlay').classList.add('hidden');
+});
+document.getElementById('img-overlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) document.getElementById('img-overlay').classList.add('hidden');
+});
+
+// Init
+buildBracket();
+updateProgress();
+</script>
+</body>
+</html>

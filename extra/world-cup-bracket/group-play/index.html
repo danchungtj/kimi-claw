@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup 2026 - Group Play Picks</title>
+  <script src="libs/jspdf.umd.min.js"></script>
+  <script src="libs/html2canvas.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --bg: #0f1117;
+      --card: #1a1d27;
+      --card-hover: #22263a;
+      --border: #2d3148;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+      --green: #22c55e;
+      --red: #ef4444;
+      --font: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+    header h1 .title-muted {
+      color: var(--muted);
+      font-size: 0.7em;
+      font-weight: 600;
+    }
+    header p {
+      color: var(--muted);
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    /* ── Panels ── */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Name step ── */
+    .name-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .name-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: var(--font);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .name-row input:focus { border-color: var(--gold); }
+
+    /* ── Buttons ── */
+    .btn {
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111;
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.88; }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .btn-secondary:hover { border-color: var(--text); color: var(--text); }
+
+    /* ── Progress bar ── */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .progress-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    .progress-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── Groups grid ── */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .group-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .group-card.complete { border-color: var(--green); }
+
+    .group-header {
+      padding: 0.6rem 1rem;
+      background: #111520;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .group-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .group-status {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 99px;
+      background: var(--border);
+      color: var(--muted);
+    }
+    .group-card.complete .group-status {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+    }
+
+    .team-list {
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .team-btn:hover {
+      background: var(--card-hover);
+      border-color: #4a5070;
+    }
+    .team-btn.picked-1 {
+      background: rgba(201, 168, 76, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .team-btn.picked-2 {
+      background: rgba(192, 192, 192, 0.15);
+      border-color: #a0a0b0;
+      color: #c8c8d4;
+      font-weight: 600;
+    }
+    .team-btn.picked-3 {
+      background: rgba(205, 127, 50, 0.14);
+      border-color: #cd7f32;
+      color: #cd7f32;
+      font-weight: 600;
+    }
+    .team-btn.picked-4 {
+      background: rgba(107, 114, 128, 0.12);
+      border-color: #5c6270;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* rank badge inside team button */
+    .rank-badge {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      line-height: 20px;
+      text-align: center;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-right: 6px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .rb-1 { background: var(--gold); color: #111; }
+    .rb-2 { background: #a0a0b0; color: #111; }
+    .rb-3 { background: #cd7f32; color: #fff; }
+    .rb-4 { background: #4a5070; color: #a0a0b0; }
+
+    .team-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .team-btn .btn-text { flex: 1; }
+
+    .reset-group-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.68rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .reset-group-btn:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* ── Actions row ── */
+    .actions-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .actions-instructions {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .actions-instructions strong { color: var(--text); }
+    .primary-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .or-divider {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .desktop-only { display: inline; }
+    @media (max-width: 600px) {
+      .desktop-only, #pdf-btn { display: none !important; }
+    }
+
+    /* ── Error / Toast ── */
+    .error-msg {
+      color: var(--red);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      min-height: 1.2rem;
+    }
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--green);
+      color: #111;
+      font-weight: 700;
+      padding: 0.7rem 1.5rem;
+      border-radius: 99px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      z-index: 999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Spinner ── */
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(0,0,0,0.2);
+      border-top-color: #111;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Image Overlay ── */
+    #img-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 32px;
+      overflow-y: auto;
+    }
+    #img-overlay img {
+      max-width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    #img-overlay .overlay-hint {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      margin-top: 20px;
+      padding: 0 16px;
+      line-height: 1.35;
+    }
+    #img-overlay .overlay-hint div { margin-top: 10px; }
+    #img-overlay .overlay-close {
+      position: absolute;
+      top: 16px; right: 16px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      line-height: 1;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>
+      FIFA World Cup 2026<br>
+      <span class="title-gold">Tianjin Animal Shelter Fundraiser</span><br>
+      <span class="title-muted">Group Play Picks &mdash; Submit your predictions before June 11, 2026</span>
+    </h1>
+  </header>
+
+  <!-- Step 1: Name entry -->
+  <div class="panel" id="step-name">
+    <h2 style="margin-bottom:1rem; font-size:1.1rem; color:var(--text);">Enter your name to get started</h2>
+    <div class="name-row">
+      <input type="text" id="name-input" placeholder="Your name..." autocomplete="off" />
+      <button class="btn btn-primary" id="start-btn">Start Picks</button>
+    </div>
+    <p class="error-msg" id="name-error"></p>
+  </div>
+
+  <!-- Step 2: Picks -->
+  <div id="step-picks" class="hidden">
+    <div class="panel">
+      <div class="progress-row">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
+        <span class="progress-label" id="progress-label">0 / 12 groups</span>
+      </div>
+      <div class="actions-row">
+        <p class="actions-instructions">Make your selections above, then tap <strong>Create Image</strong> and save to your gallery to share in WeChat. Or tap <strong>Create PDF</strong> to send by WeChat.</p>
+        <div class="primary-actions">
+          <button class="btn btn-primary" id="img-btn">Create Image</button>
+          <span class="or-divider desktop-only" id="or-divider">or</span>
+          <button class="btn btn-primary" id="pdf-btn">Create PDF</button>
+        </div>
+        <button class="btn btn-secondary" id="reset-all-btn">Reset All</button>
+      </div>
+      <p class="error-msg" id="picks-error"></p>
+    </div>
+    <div class="groups-grid" id="groups-grid"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Hidden capture target for clipboard image -->
+<div id="capture-target" style="
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 800px;
+  background: #0f1117;
+  padding: 40px 48px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+"></div>
+
+<!-- Image overlay -->
+<div id="img-overlay" class="hidden">
+  <button class="overlay-close" id="overlay-close">✕</button>
+  <img id="overlay-img" alt="World Cup 2026 Picks" />
+  <div class="overlay-hint" id="overlay-hint"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
