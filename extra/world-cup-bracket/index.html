@@ -98,6 +98,17 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.35);
     }
     .scroll-hint span { letter-spacing: 0.03em; }
+    .sf-hint {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.25rem; padding: 0.5rem 0.75rem;
+      margin: 0.5rem 0 0;
+      font-size: 0.85rem; color: var(--text); text-align: center;
+      background: rgba(15,17,23,0.88); border: 1px solid var(--border);
+      border-radius: 999px; pointer-events: none;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+      min-width: 160px;
+    }
+    .sf-hint .arrow { font-size: 1.1rem; color: var(--gold); }
 
     @keyframes blinkCard {
       0%, 100% { border-color: var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
@@ -597,6 +608,12 @@ function buildBlock(r32Ids, r16Ids, qfIds, bigFirst = false) {
 }
 
 function buildSFRow(sfId) {
+  const wrap = document.createElement('div');
+  wrap.style.display = 'flex';
+  wrap.style.flexDirection = 'column';
+  wrap.style.alignItems = 'center';
+  wrap.style.justifyContent = 'center';
+
   const div = document.createElement('div');
   div.className = 'bracket-round sf-row';
   div.dataset.sfId = sfId;
@@ -608,7 +625,20 @@ function buildSFRow(sfId) {
   matches.style.justifyContent = 'center';
   matches.appendChild(buildMatchCard(getM(sfId), getSlot(sfId, 0), getSlot(sfId, 1)));
   div.appendChild(matches);
-  return div;
+  wrap.appendChild(div);
+
+  // Hint for SF1 only: nudge user to fill R1 QF first
+  if (sfId === 101) {
+    const qfR1Picked = winners[98] && winners[98].winner;
+    if (!qfR1Picked) {
+      const hint = document.createElement('div');
+      hint.className = 'sf-hint';
+      hint.innerHTML = '<span>FILL IN BRACKET R1 BELOW FIRST</span><span class="arrow">👇</span>';
+      wrap.appendChild(hint);
+    }
+  }
+
+  return wrap;
 }
 
 function buildMatchCard(m, t1, t2) {
