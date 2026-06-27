@@ -18,9 +18,9 @@
     }
     .container { max-width: 1400px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 2rem; }
-    header h1 { font-size: 2rem; font-weight: 800; color: var(--gold); line-height: 1.25; }
+    header h1 { font-size: 2.4rem; font-weight: 800; color: var(--gold); line-height: 1.25; }
     header h1 .muted { color: var(--muted); font-size: 0.7em; font-weight: 600; }
-    header p { color: var(--muted); margin-top: 0.4rem; font-size: 0.95rem; }
+    header p { color: var(--muted); margin-top: 0.4rem; font-size: 1.05rem; }
 
     .panel {
       background: var(--card); border: 1px solid var(--border);
@@ -89,9 +89,9 @@
     }
     .scroll-hint {
       display: flex; align-items: center; justify-content: center;
-      gap: 0.4rem; padding: 0.35rem 0.75rem;
-      margin: 0 0 0.35rem;
-      font-size: 0.72rem; color: var(--muted);
+      gap: 0.45rem; padding: 0.45rem 0.9rem;
+      margin: 0 0 0.45rem;
+      font-size: 0.9rem; color: var(--text);
       background: rgba(15,17,23,0.88); border: 1px solid var(--border);
       border-radius: 999px; pointer-events: none;
       white-space: nowrap;
@@ -187,7 +187,7 @@
       display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
       margin: 0.75rem 0; flex-wrap: wrap;
     }
-    .tiebreaker-row label { font-size: 0.78rem; color: var(--muted); line-height: 1.4; text-align: center; }
+    .tiebreaker-row label { font-size: 0.95rem; color: var(--muted); line-height: 1.4; text-align: center; }
     .tiebreaker-row input {
       width: 220px; padding: 0.85rem 1rem; border-radius: 8px;
       border: 1px solid var(--border); background: var(--bg);
@@ -467,12 +467,12 @@ function buildBracket() {
   container.innerHTML = '';
 
   // ── LEFT BLOCK 1 ──
-  addSection(container, 'Round of 32 — Group L1 (Matches 74+77 → M89 | 73+75 → M90)');
+  addSection(container, 'Round of 32 — Group L1<br>(Matches 74+77 → M89 | 73+75 → M90)');
   container.appendChild(buildBlock(LEFT_BLOCK1_R32, LEFT_BLOCK1_R16, LEFT_BLOCK1_QF, true));
   addSection(container, 'Quarterfinal 1 → Semifinal 1');
 
   // ── LEFT BLOCK 2 ──
-  addSection(container, 'Round of 32 — Group L2 (Matches 76+78 → M91 | 79+80 → M92)');
+  addSection(container, 'Round of 32 — Group L2<br>(Matches 76+78 → M91 | 79+80 → M92)');
   container.appendChild(buildBlock(LEFT_BLOCK2_R32, LEFT_BLOCK2_R16, LEFT_BLOCK2_QF, true));
   addSection(container, 'Quarterfinal 3 → Semifinal 2');
 
@@ -482,13 +482,13 @@ function buildBracket() {
   container.appendChild(sf1Row);
 
   // ── RIGHT BLOCK 1 ──
-  addSection(container, 'Round of 32 — Group R1 (Matches 83+84 → M93 | 81+82 → M94)');
+  addSection(container, 'Round of 32 — Group R1<br>(Matches 83+84 → M93 | 81+82 → M94)');
   const r1Block = buildBlock(RIGHT_BLOCK1_R32, RIGHT_BLOCK1_R16, RIGHT_BLOCK1_QF, true);
   container.appendChild(r1Block);
   addSection(container, 'Quarterfinal 2 → Semifinal 1');
 
   // ── RIGHT BLOCK 2 ──
-  addSection(container, 'Round of 32 — Group R2 (Matches 86+88 → M95 | 85+87 → M96)');
+  addSection(container, 'Round of 32 — Group R2<br>(Matches 86+88 → M95 | 85+87 → M96)');
   container.appendChild(buildBlock(RIGHT_BLOCK2_R32, RIGHT_BLOCK2_R16, RIGHT_BLOCK2_QF, true));
   addSection(container, 'Quarterfinal 4 → Semifinal 2');
 
@@ -520,7 +520,7 @@ function buildBracket() {
 function addSection(container, text) {
   const h = document.createElement('div');
   h.className = 'section-header';
-  h.textContent = text;
+  h.innerHTML = text;
   container.appendChild(h);
 }
 
