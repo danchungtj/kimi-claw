@@ -459,6 +459,7 @@ function getM(id) {
 let userName = '';
 let tiebreaker = ''; // user-entered score prediction like "3-2"
 let winners = {}; // { matchId: { slot0, slot1, winner } }
+let sf1Nudged = false; // only auto-focus SF1 once
 const TOTAL_MATCHES = 31;
 
 // ═══ INIT ═══
@@ -726,23 +727,21 @@ function pickWinner(m, team, pos) {
   buildBracket();
   updateProgress();
 
-  // If R1 block just completed, nudge user to Semi-Final 1
-  checkR1CompletionBounce();
+  // If the QF feeding SF1 from the R1 side is decided, nudge user to SF1 once
+  checkSF1Nudge();
 }
 
-function checkR1CompletionBounce() {
-  // R1 block matches that feed into SF1: 93 + 94 (winners become slot0/slot1 of SF1)
-  const r1Complete = winners[93] && winners[93].winner && winners[94] && winners[94].winner;
+function checkSF1Nudge() {
+  // M98 is the QF coming from the R1 group (M93/M94 winners).
+  // SF1 needs both QFs (M97 and M98) filled; nudge when M98 is picked and SF1 is not.
+  const qfFromR1Picked = winners[98] && winners[98].winner;
   const sf1Picked = winners[101] && winners[101].winner;
   const sf1El = document.querySelector('[data-sf-id="101"] .match-card');
-  if (!sf1El) return;
+  if (!sf1El || sf1Nudged || !qfFromR1Picked || sf1Picked) return;
 
-  sf1El.classList.remove('blink');
-
-  if (r1Complete && !sf1Picked) {
-    sf1El.classList.add('blink');
-    sf1El.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+  sf1Nudged = true;
+  sf1El.classList.add('blink');
+  sf1El.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function updateProgress() {
@@ -755,8 +754,17 @@ function updateProgress() {
   document.getElementById('progress-label').textContent = `${count} / ${TOTAL_MATCHES} picks`;
 }
 
+function countPicks() {
+  let count = 0;
+  for (const w of Object.values(winners)) {
+    if (w.winner) count++;
+  }
+  return count;
+}
+
 function resetAll() {
   winners = {};
+  sf1Nudged = false;
   buildBracket();
   updateProgress();
 }
@@ -868,8 +876,17 @@ function buildCaptureHTML() {
 
 async function createImage() {
   const btn = document.getElementById('img-btn');
+  const bottomBtn = document.getElementById('img-btn-bottom');
+
+  if (countPicks() < TOTAL_MATCHES) {
+    showToast('Select winners for all the matches!');
+    return;
+  }
+
   btn.disabled = true;
+  bottomBtn.disabled = true;
   btn.textContent = 'Loading...';
+  bottomBtn.textContent = 'Loading...';
 
   try {
     const container = document.getElementById('capture-target');
@@ -897,7 +914,9 @@ async function createImage() {
     document.getElementById('picks-error').textContent = 'Could not generate image';
   } finally {
     btn.disabled = false;
+    bottomBtn.disabled = false;
     btn.textContent = 'Create Image';
+    bottomBtn.textContent = 'Create Image';
   }
 }
 
