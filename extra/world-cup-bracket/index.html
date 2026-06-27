@@ -61,12 +61,12 @@
       padding: 0.5rem; background: rgba(0,0,0,0.15); border-radius: 12px;
     }
     .bracket-block-wrap {
-      position: relative;
+      display: flex; flex-direction: column; align-items: center;
       width: 100%;
     }
     .bracket-block {
       display: flex; flex-direction: row; gap: 0.5rem; align-items: stretch;
-      overflow-x: auto;
+      overflow-x: auto; width: 100%;
     }
     .bracket-block-big {
       overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -88,14 +88,13 @@
       padding: 0 0.4rem;
     }
     .scroll-hint {
-      position: absolute;
-      left: 50%; top: 50%; transform: translate(-50%, -50%);
       display: flex; align-items: center; justify-content: center;
-      gap: 0.35rem; padding: 0.35rem 0.65rem;
-      font-size: 0.7rem; color: var(--muted);
+      gap: 0.4rem; padding: 0.35rem 0.75rem;
+      margin: 0 0 0.35rem;
+      font-size: 0.72rem; color: var(--muted);
       background: rgba(15,17,23,0.88); border: 1px solid var(--border);
       border-radius: 999px; pointer-events: none;
-      white-space: nowrap; z-index: 2;
+      white-space: nowrap;
       box-shadow: 0 2px 10px rgba(0,0,0,0.35);
     }
     .scroll-hint span { letter-spacing: 0.03em; }
