@@ -49,10 +49,11 @@ If you need a library not in `/libs`, download it and add it there before using 
 | `replicate_generate.py` | Single image via Replicate | `python scripts/replicate_generate.py --prompt "..." --output-dir "./images"` |
 | `replicate_batch.py` | Batch images via Replicate | `python scripts/replicate_batch.py --prompts prompts.json --output-dir "./images"` |
 | `fetch_book_cover.py` | Auto-download & verify book covers | `python scripts/fetch_book_cover.py --title "..." --author "..." --slug "..."` |
+| `html_to_pdf.py` | Convert local HTML page to PDF | `python scripts/html_to_pdf.py books/slug/page.html` |
 | `translate.py` | Chunked translation with resume | `python scripts/translate.py --input input.md --output output.md` |
 
 **Hard rules:**
-- All scripts must be in `/scripts/` — no scripts in root folder
+- All user-facing scripts must be in `/scripts/` — no scripts in the project root. Skill-specific helper scripts may live in `.agent/skills/<skill>/scripts/` only when called through a `/scripts/` entry point.
 - Skills reference `/scripts/` for their tools
 - Image generation workflow: Generate → Compress (<100KB) → Insert into HTML
 - Book cover workflow: fetch_book_cover.py → 5 retry strategies → vision verify → save or warn
@@ -99,6 +100,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **ib-subject-generator** — Generate IB course content
 - **ib-english-b-teaching-standards** — IB English B standards
 - **ielts-speaking-grading** — IELTS speaking test assessment
+- **university-admissions-research** — Build verified university admissions research pages for international IB students. Invoke when Daniel asks to research entry requirements, deadlines, or application strategy for TEHS students. Workflow: `.agent/workflows/university-admissions-plan.md`
 
 ### AI & Data Engineering
 - **ai-data-engineering** — RAG pipelines, data pipelines, embedding strategies
@@ -120,6 +122,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **behavioral-modes** — AI operational modes
 - **bilibili-video-embed** — Embed Bilibili videos
 - **chartjs-visualization** — Chart.js data visualizations (landscape format, dark theme)
+- **html-to-pdf** — Convert local HTML pages to print-ready PDFs with A4/A3/Letter formats and dark/light themes. Renderer in `.agent/skills/html-to-pdf/`, user CLI in `scripts/html_to_pdf.py`.
 - **learning-roadmap** — Personalized HTML learning roadmap for any topic (Oakley-based, asks clarifying questions before building)
 - **script-validator** — Validate scripts are in /scripts/, have proper CLI conventions, follow AGENTS.md rules
 
@@ -136,6 +139,26 @@ When creating or editing research documents:
 3. **Images when necessary** — Use generated infographics to visualize data layers or relationships
 4. **Bilingual when relevant** — Chinese translations where appropriate (see `i18n-localization` skill)
 5. **Update source count** in the document header when adding new citations
+
+---
+
+## TEHS School Context — Always Remember
+
+When working on university admissions plans or student counseling tasks, always operate from this context:
+
+- **School:** Tianjin Experimental High School (TEHS), International Division — IB Diploma Programme (IB Code: 001788)
+- **Counselor:** Daniel Chung, Head Counselor
+- **Students:** ~26 per cohort, 99% Chinese passport holders applying as international students
+- **Curriculum:** IB Diploma only. **Math AA HL/SL only** (no Math AI). **English B HL/SL** (not English A). **Chinese A1** (literature). No Further Math HL. No class rank, no GPA — IB 1-7 only.
+- **Available subjects:** Chinese A1, English B, Economics, Business & Management, Biology, Chemistry, Physics, Math AA, Visual Arts (all HL/SL), TOK, EE Research Skills, CAS.
+- **Grade distribution (5-year):** Mean 29.6, Median 28.5. Only ~8% score 37+. Calibrate university strategies accordingly.
+- **Top destinations:** Canada 51%, UK 18%, US 11%, Hong Kong 9%, Australia 6%.
+- **Key resources:**
+  - School profile: `plans/Tianjin Experimental High School Profile.html`
+  - University admissions skill: `skills/university-admissions-research/SKILL.md`
+  - University admissions workflow: `.agent/workflows/university-admissions-plan.md`
+  - Workflow orchestrates: student intake → research → HTML page → infographics (ask first) → audit → push.
+  - Memory archive: `memories/oscar-uk-singapore-admissions-2026-06-26.md` (first project using this workflow)
 
 ---
 
@@ -194,6 +217,7 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Portrait fetcher on Windows needs PYTHONIOENCOD=utf-8** — `fetch_philosopher_portrait.py` crashes on Windows with `UnicodeEncodeError` when printing strategy names containing Unicode arrows (→). Always prefix the command: `set PYTHONIOENCODING=utf-8 && python skills/philosophy-research/scripts/fetch_philosopher_portrait.py ...`
 - **Check for embedded git repos before staging** — before running `git add` on `extra/` or any directory, verify it doesn't contain its own `.git/` folder. Embedded repos trigger submodule warnings and break clean commits. Use `ls -la <folder>/.git` to check first.
 - **Wikimedia rate-limit handling** — Wikipedia/Wikimedia REST API returns 429 on rapid requests. When fetching portraits: use thumbnail URLs (not originals), add 3-second delay between requests, use descriptive User-Agent (`kimi-claw-portrait-fetcher/1.0`). If 429 persists, try Wikimedia Commons search as fallback strategy.
+- **HTML-to-PDF conversions use the canonical renderer** — use `scripts/html_to_pdf.py` which wraps the Playwright renderer in `.agent/skills/html-to-pdf/scripts/print_to_pdf.js`. Do not generate ad-hoc puppeteer/print scripts. Skill-specific renderer dependencies stay inside `.agent/skills/html-to-pdf/` (run `npm install` from that folder). Default output is A4 dark with 10mm margins; override with `--format`, `--theme`, `--margin`, and `--landscape` only when the user asks.
 
 ### Dan's Content Standards (Research)
 - **Debunked claims:** Always verify. China social credit system claim in Genesis Mission was debunked — Israel biometric surveillance is the proven precedent

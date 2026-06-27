@@ -242,6 +242,32 @@ Present audit findings to the user. Ask before applying fixes unless user says "
 
 ---
 
+## Downloadable Resources (PDFs, Past Papers)
+
+When supplying downloadable files (past papers, specimen tests, guides), follow these rules:
+
+### File hosting
+- Store PDFs in a dedicated subfolder: `research/<project-slug>/`
+- Remove the folder from `.gitignore` and push to GitHub so links work on the live site.
+- Create a standalone HTML download page organizing files by year/category, with clear descriptions.
+
+### Batching large binary pushes
+- **Rule:** Push large binary files (PDFs, images) in batches of **10 files or ~5MB per push**.
+- **Why:** VPN connections may time out on large single pushes (19MB+). Smaller batches succeed reliably.
+- **Process:**
+  1. Soft-reset so all files are untracked: `git reset HEAD --soft`
+  2. Unstage everything: `git reset HEAD research/<folder>/`
+  3. Add and commit in batches by year group (e.g., 2016-2017, 2018-2019, etc.)
+  4. Push each batch immediately after commit.
+  5. Verify the remote caught up after each push with `git ls-remote origin refs/heads/main`.
+
+### Prominent download callout
+- Don't bury download links in inline text or table cells.
+- Use a visually distinct callout box (`.warning` or `.success` div) with a colored button linking to the downloads page.
+- Place it immediately after the relevant section where the user would first need the resource.
+
+---
+
 ## Hard Rules
 
 - **Primary sources only for requirements** — official university and government pages; third-party sites only as supporting context.
@@ -250,6 +276,63 @@ Present audit findings to the user. Ask before applying fixes unless user says "
 - **Images must be compressed** to <100KB before insertion.
 - **Always audit with research-debunker** before calling the page complete.
 - **Never push without explicit user approval.**
+- **Workflow integration** — for end-to-end student admissions planning, use the workflow at `.agent/workflows/university-admissions-plan.md`. The workflow orchestrates student intake, research, HTML page creation via this skill, infographics, and audit.
+
+---
+
+## School & Counselor Context (TEHS)
+
+This skill is designed for **Daniel Chung**, Head Counselor at Tianjin Experimental High School International Division (TEHS.ID.IB). When building admissions research pages for TEHS students, always assume these defaults unless the user specifies otherwise:
+
+### Student Profile Defaults
+| Attribute | Default |
+|-----------|---------|
+| School | Tianjin Experimental High School (TEHS), International Division |
+| Curriculum | IB Diploma Programme (IB Code: 001788) |
+| Nationality | 99% Chinese passport holders |
+| Application status | International students when applying to western universities |
+| English proficiency | English B HL (or SL); IELTS or TOEFL required (60% take IELTS, 40% TOEFL) |
+| Destinations | Canada (51%), UK (18%), US (11%), Hong Kong (9%), Australia (6%), Other (5%) |
+
+### Available IB Subjects (TEHS.ID.IB)
+| Group | HL Options | SL Options |
+|-------|-----------|-----------|
+| Group 1 (Studies in Lang & Lit) | Chinese A1 HL | Chinese A1 SL |
+| Group 2 (Language Acquisition) | English B HL | English B SL |
+| Group 3 (Individuals & Societies) | Economics HL, Business & Management HL | Economics SL, Business & Management SL |
+| Group 4 (Sciences) | Biology HL, Chemistry HL, Physics HL | Biology SL, Chemistry SL, Physics SL |
+| Group 5 (Mathematics) | **Math AA HL** (only AA offered, no AI) | Math AA SL |
+| Group 6 (Arts) | Visual Arts HL | Visual Arts SL |
+| Core | TOK (English or Mandarin), EE Research Skills, CAS |
+
+**Key constraints:**
+- **No Math AI offered** — all TEHS students take Analysis and Approaches. When researching entry requirements, only report Math AA compatibility.
+- **No Further Math HL offered** — students cannot submit a second HL math subject for Cambridge/LSE math programs that list it as preferred.
+- **Chinese A1** is the literature course, not Language & Literature.
+
+### Realistic Score Ranges
+TEHS IB Diploma Programme grade distribution (2020-2025):
+| Range | % of students |
+|-------|---------------|
+| 19-24 | 24% |
+| 25-30 | 46% |
+| 31-36 | 20% |
+| 37-42 | 7% |
+| 43-45 | 1% |
+
+- **Mean:** 29.6 | **Median:** 28.5 | **Std Dev:** 2.6
+- Only ~8% of students score 37+. When suggesting university strategies, calibrate to realistic score ranges.
+- **No class rank, no GPA** — TEHS does not provide these. IB 1-7 grades only.
+
+### Counselor Info
+- **Counselor:** Daniel Chung, Head Counselor (dan.chung@tehsib.com)
+- **IB Coordinator:** Lu Gan (lgan@tehsib.com)
+- **School website:** http://tehsib.org/ (English), http://www.tjsyzx.cn (Mandarin)
+- **IB school page:** http://www.ibo.org/school/001788/
+- **No educational agents** — students apply directly; transcripts mailed via DHL with security features.
+
+### Reference
+Full school profile: [`plans/Tianjin Experimental High School Profile.html`](../../plans/Tianjin%20Experimental%20High%20School%20Profile.html)
 
 ---
 
