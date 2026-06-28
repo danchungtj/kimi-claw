@@ -259,7 +259,7 @@
       <span style="color:var(--gold);">Tianjin Animal Shelter Fundraiser</span><br>
       <span class="muted">Knockout Bracket Predictions</span>
     </h1>
-    <p>Round of 32 → Final · 31 matches · Pick your winners!</p>
+    <p>Round of 32 → Final · 32 matches · Pick your winners!</p>
   </header>
 
   <!-- Step 1: Name -->
@@ -314,8 +314,7 @@
 </div>
 
 <script>
-// ═══ SVG FLAGS (commented out — will re-enable once all teams are set) ═══
-/*
+// ═══ SVG FLAGS ═══
 const FLAGS = {};
 function f(id, svg) { FLAGS[id] = `<svg width="16" height="11" viewBox="0 0 24 16" style="vertical-align:middle;flex-shrink:0;border-radius:1px;margin-right:2px;">${svg}</svg>`; }
 f('za','<rect width="24" height="16" fill="#007749"/><path d="M0,0 L10,8 L0,16 Z" fill="#FFB81C"/><path d="M4,0 L12,8 L4,16 Z" fill="#000"/><rect y="4" width="24" height="4" fill="#fff"/><rect y="12" width="24" height="4" fill="#fff"/><rect y="6.5" width="24" height="3" fill="#DE3831"/>');
@@ -333,14 +332,13 @@ f('no','<rect width="24" height="16" fill="#BA0C2F"/><rect x="6" y="0" width="4"
 f('mx','<rect width="8" height="16" fill="#006847"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#CE1126"/>');
 f('ec','<rect width="24" height="8" fill="#FFD100"/><rect y="8" width="24" height="4" fill="#0033A0"/><rect y="12" width="24" height="4" fill="#ED1C24"/>');
 f('eng','<rect width="24" height="16" fill="#fff"/><rect x="10" y="0" width="4" height="16" fill="#CE1124"/><rect y="6" width="24" height="4" fill="#CE1124"/>');
+f('gb','<rect width="24" height="16" fill="#fff"/><rect x="10" y="0" width="4" height="16" fill="#CE1124"/><rect y="6" width="24" height="4" fill="#CE1124"/>');
 f('us','<rect width="24" height="16" fill="#B22234"/><rect y="2.3" width="24" height="2.3" fill="#fff"/><rect y="6.9" width="24" height="2.3" fill="#fff"/><rect y="11.5" width="24" height="2.3" fill="#fff"/><rect width="10" height="7" fill="#3C3B6E"/>');
 f('ba','<rect width="24" height="16" fill="#001489"/><polygon points="12,2 19,11 24,7 12,16 0,7 5,11" fill="#FECA00"/>');
 f('be','<rect width="8" height="16" fill="#000"/><rect x="8" width="8" height="16" fill="#FDDA25"/><rect x="16" width="8" height="16" fill="#EF3340"/>');
-f('ir','<rect width="24" height="5.3" fill="#239F40"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#DA0000"/>');
 f('pt','<rect width="8" height="16" fill="#006600"/><rect x="8" width="16" height="16" fill="#FF0000"/>');
 f('gh','<rect width="24" height="5.3" fill="#CE1126"/><rect y="5.3" width="24" height="5.3" fill="#FCD116"/><rect y="10.6" width="24" height="5.3" fill="#006B3F"/><polygon points="12,4 13.2,6.5 10.5,5.5 13.5,5.5 10.8,6.5" fill="#000"/>');
 f('es','<rect width="24" height="5.3" fill="#AA151B"/><rect y="5.3" width="24" height="5.3" fill="#F1BF00"/><rect y="10.6" width="24" height="5.3" fill="#AA151B"/>');
-f('at','<rect width="24" height="5.3" fill="#ED2939"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#ED2939"/>');
 f('ch','<rect width="24" height="16" fill="#FF0000"/><rect x="10" y="6" width="4" height="4" fill="#fff"/><rect x="9" y="8" width="6" height="1.5" fill="#fff"/>');
 f('sn','<rect width="8" height="5.3" fill="#00853F"/><rect x="8" width="8" height="5.3" fill="#FDEF42"/><rect x="16" width="8" height="5.3" fill="#E31B23"/><rect y="5.3" width="24" height="5.3" fill="#FDEF42"/><rect y="10.6" width="8" height="5.3" fill="#00853F"/><rect x="8" y="10.6" width="8" height="5.3" fill="#FDEF42"/><rect x="16" y="10.6" width="8" height="5.3" fill="#E31B23"/><polygon points="12,6.5 13.2,8 10.6,7.2 13.4,7.2 10.8,8" fill="#00853F"/>');
 f('ar','<rect width="24" height="5.3" fill="#74ACDF"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#74ACDF"/><circle cx="12" cy="8" r="2.5" fill="#F6B40E"/>');
@@ -349,13 +347,11 @@ f('co','<rect width="24" height="8" fill="#FCD116"/><rect y="8" width="24" heigh
 f('hr','<rect width="24" height="5.3" fill="#FF0000"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#003399"/>');
 f('au','<rect width="24" height="16" fill="#00008B"/><circle cx="9" cy="5" r="1.2" fill="#fff"/><circle cx="9" cy="5" r="0.6" fill="red"/><line x1="9" y1="3.5" x2="9" y2="1" stroke="#fff" stroke-width="0.5"/><circle cx="9" cy="1" r="0.8" fill="#fff"/><line x1="8" y1="3" x2="6" y2="1.5" stroke="#fff" stroke-width="0.5"/><circle cx="6" cy="1.5" r="0.8" fill="#fff"/><line x1="10" y1="3" x2="12" y2="1.5" stroke="#fff" stroke-width="0.5"/><circle cx="12" cy="1.5" r="0.8" fill="#fff"/><line x1="7.5" y1="4" x2="4" y2="3.5" stroke="#fff" stroke-width="0.5"/><circle cx="4" cy="3.5" r="0.8" fill="#fff"/>');
 f('eg','<rect width="24" height="5.3" fill="#CE1126"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#000"/><polygon points="12,5 13.5,8 10.5,6.5 13.5,6.5 10.5,8" fill="#C09A2C"/>');
+f('cd','<rect width="24" height="16" fill="#0085CA"/><polygon points="0,0 24,16 12,8" fill="#CE1020"/><polygon points="0,0 24,16 12,4" fill="#F7D618"/><polygon points="4,3 5.2,6 4,5.5 6,5.5 4.8,6" fill="#F7D618" transform="scale(0.7) translate(2,1)"/>');
+f('at','<rect width="24" height="5.3" fill="#ED2939"/><rect y="5.3" width="24" height="5.3" fill="#fff"/><rect y="10.6" width="24" height="5.3" fill="#ED2939"/>');
+f('dz','<rect width="12" height="16" fill="#006233"/><rect x="12" width="12" height="16" fill="#fff"/><circle cx="12" cy="8" r="3.5" fill="none" stroke="#D21034" stroke-width="1.2"/><polygon points="14,5.5 14.5,4 13,4.5" fill="#D21034"/>');
 f('x','<rect width="24" height="16" fill="#333"/><text x="12" y="12" text-anchor="middle" fill="#888" font-size="8">?</text>');
 function flag(fc){return FLAGS[fc]||FLAGS['x']}
-*/
-
-// Placeholder flag while real flags are disabled
-const PLACEHOLDER_FLAG = '<svg width="16" height="11" viewBox="0 0 24 16" style="vertical-align:middle;flex-shrink:0;border-radius:1px;margin-right:2px;opacity:0.4"><rect width="24" height="16" fill="#333" rx="2"/></svg>';
-function flag(fc){ return PLACEHOLDER_FLAG; }
 
 // ═══ BRACKET DATA ═══
 // All 16 R32 matches based on official FIFA bracket, filled with actual qualifiers
@@ -367,38 +363,45 @@ function flag(fc){ return PLACEHOLDER_FLAG; }
 // M89 = W74 vs W77 | M90 = W73 vs W75 | M91 = W76 vs W78 | M92 = W79 vs W80
 // M93 = W83 vs W84 | M94 = W81 vs W82 | M95 = W86 vs W88 | M96 = W85 vs W87
 const R32 = [
-  { id:73, t1:{n:'South Africa',c:'za',g:'2A'}, t2:{n:'Canada',c:'ca',g:'2B'},
-    date:'Jun 28', feed:'R16', feedSlot:0, feedMatch:90 },
-  { id:74, t1:{n:'Germany',c:'de',g:'1E'}, t2:{n:'Paraguay',c:'py',g:'3D'},
-    date:'Jun 29', feed:'R16', feedSlot:0, feedMatch:89 },
-  { id:75, t1:{n:'Netherlands',c:'nl',g:'1F'}, t2:{n:'Morocco',c:'ma',g:'2C'},
-    date:'Jun 29', feed:'R16', feedSlot:1, feedMatch:90 },
-  { id:76, t1:{n:'Brazil',c:'br',g:'1C'}, t2:{n:'Japan',c:'jp',g:'2E'},
-    date:'Jun 29', feed:'R16', feedSlot:0, feedMatch:91 },
-  { id:77, t1:{n:'France',c:'fr',g:'1I'}, t2:{n:'Sweden',c:'se',g:'3F'},
-    date:'Jun 30', feed:'R16', feedSlot:1, feedMatch:89 },
-  { id:78, t1:{n:'Ivory Coast',c:'ci',g:'2E'}, t2:{n:'Norway',c:'no',g:'2I'},
-    date:'Jun 30', feed:'R16', feedSlot:1, feedMatch:91 },
-  { id:79, t1:{n:'Mexico',c:'mx',g:'1A'}, t2:{n:'3rd C/E/F/H/I',c:'x',g:'3CEFHI'},
-    date:'Jun 30', feed:'R16', feedSlot:0, feedMatch:92 },
-  { id:80, t1:{n:'1L',c:'x',g:'1L'}, t2:{n:'3rd E/H/I/J/K',c:'x',g:'3EHIJK'},
-    date:'Jul 1', feed:'R16', feedSlot:1, feedMatch:92 },
-  { id:81, t1:{n:'United States',c:'us',g:'1D'}, t2:{n:'Bosnia & Herz.',c:'ba',g:'3B'},
-    date:'Jul 1', feed:'R16', feedSlot:0, feedMatch:94 },
-  { id:82, t1:{n:'Belgium',c:'be',g:'1G'}, t2:{n:'3rd A/E/H/I/J',c:'x',g:'3AEHIJ'},
-    date:'Jul 1', feed:'R16', feedSlot:1, feedMatch:94 },
-  { id:83, t1:{n:'2K',c:'x',g:'2K'}, t2:{n:'2L',c:'x',g:'2L'},
-    date:'Jul 2', feed:'R16', feedSlot:0, feedMatch:93 },
-  { id:84, t1:{n:'Spain',c:'es',g:'1H'}, t2:{n:'2J',c:'x',g:'2J'},
-    date:'Jul 2', feed:'R16', feedSlot:1, feedMatch:93 },
-  { id:85, t1:{n:'Switzerland',c:'ch',g:'1B'}, t2:{n:'3rd E/F/G/I/J',c:'x',g:'3EFGIJ'},
-    date:'Jul 2', feed:'R16', feedSlot:0, feedMatch:96 },
-  { id:86, t1:{n:'Argentina',c:'ar',g:'1J'}, t2:{n:'Cape Verde',c:'cv',g:'2H'},
-    date:'Jul 3', feed:'R16', feedSlot:0, feedMatch:95 },
-  { id:87, t1:{n:'1K',c:'x',g:'1K'}, t2:{n:'3rd D/E/I/J/L',c:'x',g:'3DEIJL'},
-    date:'Jul 3', feed:'R16', feedSlot:1, feedMatch:96 },
-  { id:88, t1:{n:'Australia',c:'au',g:'2D'}, t2:{n:'Egypt',c:'eg',g:'2G'},
-    date:'Jul 3', feed:'R16', feedSlot:1, feedMatch:95 },
+  // ── GROUP 1 (Top Left) → QF 97 ──
+  { id:74, t1:{n:'South Africa',c:'za',g:'Q4'}, t2:{n:'Canada',c:'ca',g:'Q4'},
+    date:'Jun 29, 3:00 AM', feed:'R16', feedSlot:0, feedMatch:89 },
+  { id:77, t1:{n:'Germany',c:'de',g:'Q4'}, t2:{n:'Paraguay',c:'py',g:'Q4'},
+    date:'Jun 30, 4:30 AM', feed:'R16', feedSlot:1, feedMatch:89 },
+  { id:73, t1:{n:'Netherlands',c:'nl',g:'Q4'}, t2:{n:'Morocco',c:'ma',g:'Q4'},
+    date:'Jun 30, 9:00 AM', feed:'R16', feedSlot:0, feedMatch:90 },
+  { id:75, t1:{n:'France',c:'fr',g:'Q4'}, t2:{n:'Sweden',c:'se',g:'Q4'},
+    date:'Jul 1, 5:00 AM', feed:'R16', feedSlot:1, feedMatch:90 },
+
+  // ── GROUP 2 (Bottom Left) → QF 99 ──
+  { id:76, t1:{n:'Brazil',c:'br',g:'Q4'}, t2:{n:'Japan',c:'jp',g:'Q4'},
+    date:'Jun 30, 1:00 AM', feed:'R16', feedSlot:0, feedMatch:91 },
+  { id:78, t1:{n:'Ivory Coast',c:'ci',g:'Q4'}, t2:{n:'Norway',c:'no',g:'Q4'},
+    date:'Jul 1, 1:00 AM', feed:'R16', feedSlot:1, feedMatch:91 },
+  { id:79, t1:{n:'Mexico',c:'mx',g:'Q4'}, t2:{n:'Ecuador',c:'ec',g:'Q4'},
+    date:'Jul 1, 9:00 AM', feed:'R16', feedSlot:0, feedMatch:92 },
+  { id:80, t1:{n:'England',c:'gb',g:'Q4'}, t2:{n:'Congo DR',c:'cd',g:'Q4'},
+    date:'Jul 2, 12:00 AM', feed:'R16', feedSlot:1, feedMatch:92 },
+
+  // ── GROUP 3 (Top Right) → QF 98 ──
+  { id:83, t1:{n:'Belgium',c:'be',g:'Q4'}, t2:{n:'Senegal',c:'sn',g:'Q4'},
+    date:'Jul 2, 4:00 AM', feed:'R16', feedSlot:0, feedMatch:93 },
+  { id:84, t1:{n:'USA',c:'us',g:'Q4'}, t2:{n:'Bosnia-Herz',c:'ba',g:'Q4'},
+    date:'Jul 2, 8:00 AM', feed:'R16', feedSlot:1, feedMatch:93 },
+  { id:81, t1:{n:'Portugal',c:'pt',g:'Q4'}, t2:{n:'Croatia',c:'hr',g:'Q4'},
+    date:'Jul 3, 7:00 AM', feed:'R16', feedSlot:0, feedMatch:94 },
+  { id:82, t1:{n:'Spain',c:'es',g:'Q4'}, t2:{n:'Austria',c:'at',g:'2J'},
+    date:'Jul 3, 3:00 AM', feed:'R16', feedSlot:1, feedMatch:94 },
+
+  // ── GROUP 4 (Bottom Right) → QF 100 ──
+  { id:86, t1:{n:'Argentina',c:'ar',g:'Q4'}, t2:{n:'Cape Verde',c:'cv',g:'Q4'},
+    date:'Jul 4, 6:00 AM', feed:'R16', feedSlot:0, feedMatch:95 },
+  { id:88, t1:{n:'Australia',c:'au',g:'Q4'}, t2:{n:'Egypt',c:'eg',g:'Q4'},
+    date:'Jul 4, 2:00 AM', feed:'R16', feedSlot:1, feedMatch:95 },
+  { id:85, t1:{n:'Colombia',c:'co',g:'Q4'}, t2:{n:'Ghana',c:'gh',g:'Q4'},
+    date:'Jul 4, 9:30 AM', feed:'R16', feedSlot:0, feedMatch:96 },
+  { id:87, t1:{n:'Switzerland',c:'ch',g:'Q4'}, t2:{n:'Algeria',c:'dz',g:'3EFGIJ'},
+    date:'Jul 3, 11:00 AM', feed:'R16', feedSlot:1, feedMatch:96 },
 ];
 
 // R16 → QF: 89+90→97, 91+92→99, 93+94→98, 95+96→100
@@ -415,16 +418,20 @@ const R16 = [
 
 // QF → SF: 97+98→101(SF1), 99+100→102(SF2)
 const QF = [
-  { id:97, feed:'SF', feedSlot:0, feedMatch:101, date:'Jul 9' },
-  { id:98, feed:'SF', feedSlot:1, feedMatch:101, date:'Jul 10' },
-  { id:99, feed:'SF', feedSlot:0, feedMatch:102, date:'Jul 11' },
-  { id:100, feed:'SF', feedSlot:1, feedMatch:102, date:'Jul 11' },
+  { id:97, feed:'SF', feedSlot:0, feedMatch:101, date:'Jul 10' },
+  { id:98, feed:'SF', feedSlot:1, feedMatch:101, date:'Jul 11' },
+  { id:99, feed:'SF', feedSlot:0, feedMatch:102, date:'Jul 12' },
+  { id:100, feed:'SF', feedSlot:1, feedMatch:102, date:'Jul 12' },
 ];
 
-// SF → Final: 101+102→104
+// SF → Final: 101+102→104; losers → M103 (3rd place)
 const SF = [
   { id:101, feed:'F', feedSlot:0, feedMatch:104, date:'Jul 14' },
   { id:102, feed:'F', feedSlot:1, feedMatch:104, date:'Jul 15' },
+];
+
+const THIRD = [
+  { id:103, feed:null, date:'Jul 18', label:'3rd Place' },
 ];
 
 const FINAL = [
@@ -457,9 +464,9 @@ const RIGHT_BLOCK2_R16 = [95,96];
 const RIGHT_BLOCK2_QF  = [100];
 
 // Lookup
-const ALL = { R32, R16, QF, SF, FINAL };
+const ALL = { R32, R16, QF, SF, THIRD, FINAL };
 function getM(id) {
-  for (const k of ['R32','R16','QF','SF','FINAL']) {
+  for (const k of ['R32','R16','QF','SF','THIRD','FINAL']) {
     const found = ALL[k].find(m => m.id === id);
     if (found) return found;
   }
@@ -470,20 +477,20 @@ let userName = '';
 let tiebreaker = ''; // user-entered score prediction like "3-2"
 let winners = {}; // { matchId: { slot0, slot1, winner } }
 let sf1Nudged = false; // only auto-focus SF1 once
-const TOTAL_MATCHES = 31;
+const TOTAL_MATCHES = 32;
 
 // ═══ INIT ═══
 function buildBracket() {
   const container = document.getElementById('bracket');
   container.innerHTML = '';
 
-  // ── LEFT BLOCK 1 ──
-  addSection(container, 'Round of 32 — Group L1<br>(Matches 74+77 → M89 | 73+75 → M90)');
+  // ── GROUP 1 (Top Left) → QF 97 ──
+  addSection(container, 'Round of 32 — Group 1<br>(Matches 74+77 → M89 | 73+75 → M90)');
   container.appendChild(buildBlock(LEFT_BLOCK1_R32, LEFT_BLOCK1_R16, LEFT_BLOCK1_QF, true));
   addSection(container, 'Quarterfinal 1 → Semifinal 1');
 
-  // ── LEFT BLOCK 2 ──
-  addSection(container, 'Round of 32 — Group L2<br>(Matches 76+78 → M91 | 79+80 → M92)');
+  // ── GROUP 2 (Bottom Left) → QF 99 ──
+  addSection(container, 'Round of 32 — Group 2<br>(Matches 76+78 → M91 | 79+80 → M92)');
   container.appendChild(buildBlock(LEFT_BLOCK2_R32, LEFT_BLOCK2_R16, LEFT_BLOCK2_QF, true));
   addSection(container, 'Quarterfinal 3 → Semifinal 2');
 
@@ -492,20 +499,27 @@ function buildBracket() {
   const sf1Row = buildSFRow(101);
   container.appendChild(sf1Row);
 
-  // ── RIGHT BLOCK 1 ──
-  addSection(container, 'Round of 32 — Group R1<br>(Matches 83+84 → M93 | 81+82 → M94)');
+  // ── GROUP 3 (Top Right) → QF 98 ──
+  addSection(container, 'Round of 32 — Group 3<br>(Matches 83+84 → M93 | 81+82 → M94)');
   const r1Block = buildBlock(RIGHT_BLOCK1_R32, RIGHT_BLOCK1_R16, RIGHT_BLOCK1_QF, true);
   container.appendChild(r1Block);
   addSection(container, 'Quarterfinal 2 → Semifinal 1');
 
-  // ── RIGHT BLOCK 2 ──
-  addSection(container, 'Round of 32 — Group R2<br>(Matches 86+88 → M95 | 85+87 → M96)');
+  // ── GROUP 4 (Bottom Right) → QF 100 ──
+  addSection(container, 'Round of 32 — Group 4<br>(Matches 86+88 → M95 | 85+87 → M96)');
   container.appendChild(buildBlock(RIGHT_BLOCK2_R32, RIGHT_BLOCK2_R16, RIGHT_BLOCK2_QF, true));
   addSection(container, 'Quarterfinal 4 → Semifinal 2');
 
   // ── SEMI-FINAL 2 ──
   addSection(container, 'Semi-Final 2');
   container.appendChild(buildSFRow(102));
+
+  // ── 3RD PLACE ──
+  addSection(container, '3rd Place Match');
+  const thirdDiv = document.createElement('div');
+  thirdDiv.className = 'bracket-finals';
+  thirdDiv.appendChild(buildMatchCard(getM(103), getSlot(103, 0), getSlot(103, 1)));
+  container.appendChild(thirdDiv);
 
   // ── FINAL ──
   addSection(container, 'FINAL');
@@ -536,6 +550,14 @@ function addSection(container, text) {
 }
 
 function getSlot(matchId, idx) {
+  // 3rd place match: losers of the two semi-finals
+  if (matchId === 103) {
+    const sf1 = winners[101];
+    const sf2 = winners[102];
+    if (!sf1 || !sf1.winner || !sf2 || !sf2.winner) return null;
+    return idx === 0 ? sf1.loser : sf2.loser;
+  }
+
   const w = winners[matchId];
   if (w && w['slot' + idx]) return w['slot' + idx];
   const m = getM(matchId);
@@ -704,6 +726,7 @@ function clearDownstream(matchId) {
     winners[matchId].slot0 = null;
     winners[matchId].slot1 = null;
   }
+  winners[matchId].loser = null;
 
   // Recursively clear every match that feeds from this one
   for (const k of ['R32', 'R16', 'QF', 'SF']) {
@@ -732,6 +755,16 @@ function pickWinner(m, team, pos) {
   // Set new winner
   winners[m.id].winner = pos;
   const adv = { n: team.n, c: team.c, f: team.f };
+
+  // Track loser for semi-finals feeding the 3rd-place match
+  const otherPos = pos === 'top' ? 'bottom' : 'top';
+  const otherSlot = otherPos === 'top' ? 'slot0' : 'slot1';
+  if (winners[m.id][otherSlot]) {
+    const loser = winners[m.id][otherSlot];
+    winners[m.id].loser = { n: loser.n, c: loser.c, f: loser.f };
+  } else {
+    winners[m.id].loser = null;
+  }
 
   // Propagate to next round
   if (m.feed) {
@@ -762,15 +795,22 @@ function pickWinner(m, team, pos) {
 
 function checkSF1Nudge() {
   // M98 is the QF coming from the R1 group (M93/M94 winners).
-  // SF1 needs both QFs (M97 and M98) filled; nudge when M98 is picked and SF1 is not.
+  // SF1 needs both QFs (M97 and M98) filled; blink when M98 is picked and SF1 is not.
   const qfFromR1Picked = winners[98] && winners[98].winner;
   const sf1Picked = winners[101] && winners[101].winner;
   const sf1El = document.querySelector('[data-sf-id="101"] .match-card');
-  if (!sf1El || sf1Nudged || !qfFromR1Picked || sf1Picked) return;
+  if (!sf1El || sf1Picked) return;
 
-  sf1Nudged = true;
-  sf1El.classList.add('blink');
-  sf1El.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Blink persists across bracket rebuilds — re-added after every pick
+  if (qfFromR1Picked) {
+    sf1El.classList.add('blink');
+
+    // Scroll into view only once
+    if (!sf1Nudged) {
+      sf1Nudged = true;
+      sf1El.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
 }
 
 function updateProgress() {
@@ -825,7 +865,8 @@ function buildCaptureHTML() {
   const QF_NAMES = { 97: 'QF 1', 98: 'QF 2', 99: 'QF 3', 100: 'QF 4' };
 
   const flagSVG = (t) => {
-    return PLACEHOLDER_FLAG;
+    if (!t || !t.c) return FLAGS['x'];
+    return FLAGS[t.c] || FLAGS['x'];
   };
 
   function imgMatchCard(mid) {
@@ -884,8 +925,12 @@ function buildCaptureHTML() {
   }
 
   html += `
-    <div class="bracket-image" style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:0; padding:20px 10px;">
+    <div class="bracket-image" style="display:flex; flex-direction:row; align-items:stretch; justify-content:center; gap:24px; padding:20px 10px;">
       ${buildTreeHTML(104)}
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+        <div style="font-size:9px; font-weight:700; color:#c9a84c; text-align:center; letter-spacing:0.04em;">3rd Place</div>
+        ${imgMatchCard(103)}
+      </div>
     </div>
   `;
 
