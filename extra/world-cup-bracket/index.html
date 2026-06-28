@@ -277,7 +277,7 @@
     <div class="panel">
       <div class="progress-row">
         <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill"></div></div>
-        <span class="progress-label" id="progress-label">0 / 31 picks</span>
+        <span class="progress-label" id="progress-label">0 / 32 picks</span>
       </div>
       <div class="actions-row">
         <p class="actions-instructions">
@@ -359,19 +359,20 @@ function flag(fc){return FLAGS[fc]||FLAGS['x']}
 // For TBD slots, we show the most likely team based on current standings + allow override
 
 // R32 matches → feed to R16
-// Official FIFA 2026 bracket mapping (verified):
-// M89 = W74 vs W77 | M90 = W73 vs W75 | M91 = W76 vs W78 | M92 = W79 vs W80
+// Verified FIFA 2026 bracket mapping (ESPN order shown for Group 1):
+// M89 = W77 vs W75 | M90 = W74 vs W73 | M91 = W76 vs W78 | M92 = W79 vs W80
 // M93 = W83 vs W84 | M94 = W81 vs W82 | M95 = W86 vs W88 | M96 = W85 vs W87
 const R32 = [
   // ── GROUP 1 (Top Left) → QF 97 ──
-  { id:74, t1:{n:'South Africa',c:'za',g:'Q4'}, t2:{n:'Canada',c:'ca',g:'Q4'},
-    date:'Jun 29, 3:00 AM', feed:'R16', feedSlot:0, feedMatch:89 },
+  // ESPN order (top→bottom): Germany/Paraguay, France/Sweden, South Africa/Canada, Netherlands/Morocco
   { id:77, t1:{n:'Germany',c:'de',g:'Q4'}, t2:{n:'Paraguay',c:'py',g:'Q4'},
-    date:'Jun 30, 4:30 AM', feed:'R16', feedSlot:1, feedMatch:89 },
-  { id:73, t1:{n:'Netherlands',c:'nl',g:'Q4'}, t2:{n:'Morocco',c:'ma',g:'Q4'},
-    date:'Jun 30, 9:00 AM', feed:'R16', feedSlot:0, feedMatch:90 },
+    date:'Jun 30, 4:30 AM', feed:'R16', feedSlot:0, feedMatch:89 },
   { id:75, t1:{n:'France',c:'fr',g:'Q4'}, t2:{n:'Sweden',c:'se',g:'Q4'},
-    date:'Jul 1, 5:00 AM', feed:'R16', feedSlot:1, feedMatch:90 },
+    date:'Jul 1, 5:00 AM', feed:'R16', feedSlot:1, feedMatch:89 },
+  { id:74, t1:{n:'South Africa',c:'za',g:'Q4'}, t2:{n:'Canada',c:'ca',g:'Q4'},
+    date:'Jun 29, 3:00 AM', feed:'R16', feedSlot:0, feedMatch:90 },
+  { id:73, t1:{n:'Netherlands',c:'nl',g:'Q4'}, t2:{n:'Morocco',c:'ma',g:'Q4'},
+    date:'Jun 30, 9:00 AM', feed:'R16', feedSlot:1, feedMatch:90 },
 
   // ── GROUP 2 (Bottom Left) → QF 99 ──
   { id:76, t1:{n:'Brazil',c:'br',g:'Q4'}, t2:{n:'Japan',c:'jp',g:'Q4'},
@@ -406,19 +407,19 @@ const R32 = [
 
 // R16 → QF: 89+90→97, 91+92→99, 93+94→98, 95+96→100
 const R16 = [
-  { id:89, feed:'QF', feedSlot:0, feedMatch:97, date:'Jul 4' },
-  { id:90, feed:'QF', feedSlot:1, feedMatch:97, date:'Jul 4' },
-  { id:91, feed:'QF', feedSlot:0, feedMatch:99, date:'Jul 5' },
-  { id:92, feed:'QF', feedSlot:1, feedMatch:99, date:'Jul 5' },
-  { id:93, feed:'QF', feedSlot:0, feedMatch:98, date:'Jul 6' },
-  { id:94, feed:'QF', feedSlot:1, feedMatch:98, date:'Jul 6' },
-  { id:95, feed:'QF', feedSlot:0, feedMatch:100, date:'Jul 7' },
-  { id:96, feed:'QF', feedSlot:1, feedMatch:100, date:'Jul 7' },
+  { id:89, feed:'QF', feedSlot:0, feedMatch:97, date:'Jul 5, 5:00 AM' },
+  { id:90, feed:'QF', feedSlot:1, feedMatch:97, date:'Jul 5, 1:00 AM' },
+  { id:91, feed:'QF', feedSlot:0, feedMatch:99, date:'Jul 6' },
+  { id:92, feed:'QF', feedSlot:1, feedMatch:99, date:'Jul 6' },
+  { id:93, feed:'QF', feedSlot:0, feedMatch:98, date:'Jul 7' },
+  { id:94, feed:'QF', feedSlot:1, feedMatch:98, date:'Jul 7' },
+  { id:95, feed:'QF', feedSlot:0, feedMatch:100, date:'Jul 8' },
+  { id:96, feed:'QF', feedSlot:1, feedMatch:100, date:'Jul 8' },
 ];
 
 // QF → SF: 97+98→101(SF1), 99+100→102(SF2)
 const QF = [
-  { id:97, feed:'SF', feedSlot:0, feedMatch:101, date:'Jul 10' },
+  { id:97, feed:'SF', feedSlot:0, feedMatch:101, date:'Jul 10, 4:00 AM' },
   { id:98, feed:'SF', feedSlot:1, feedMatch:101, date:'Jul 11' },
   { id:99, feed:'SF', feedSlot:0, feedMatch:102, date:'Jul 12' },
   { id:100, feed:'SF', feedSlot:1, feedMatch:102, date:'Jul 12' },
@@ -443,8 +444,8 @@ const FINAL = [
 // Listed as [M_pair_A_top, M_pair_A_bottom, M_pair_B_top, M_pair_B_bottom]
 // so the R32 column visually maps to the two R16 cards beside it.
 
-// Group L1 → M89 (W74/W77) + M90 (W73/W75) → QF 97 → SF 101
-const LEFT_BLOCK1_R32 = [74,77,73,75];
+// Group L1 → M89 (W77/W75) + M90 (W74/W73) → QF 97 → SF 101
+const LEFT_BLOCK1_R32 = [77,75,74,73];
 const LEFT_BLOCK1_R16 = [89,90];
 const LEFT_BLOCK1_QF  = [97];
 
@@ -473,6 +474,15 @@ function getM(id) {
   return null;
 }
 
+// Find the upstream match that feeds into matchId at slotIdx (0=top, 1=bottom)
+function getSourceMatch(matchId, slotIdx) {
+  for (const k of ['R32', 'R16', 'QF', 'SF']) {
+    const found = ALL[k].find(m => m.feedMatch === matchId && m.feedSlot === slotIdx);
+    if (found) return found;
+  }
+  return null;
+}
+
 let userName = '';
 let tiebreaker = ''; // user-entered score prediction like "3-2"
 let winners = {}; // { matchId: { slot0, slot1, winner } }
@@ -485,7 +495,7 @@ function buildBracket() {
   container.innerHTML = '';
 
   // ── GROUP 1 (Top Left) → QF 97 ──
-  addSection(container, 'Round of 32 — Group 1<br>(Matches 74+77 → M89 | 73+75 → M90)');
+  addSection(container, 'Round of 32 — Group 1<br>(Matches 77+75 → M89 | 74+73 → M90)');
   container.appendChild(buildBlock(LEFT_BLOCK1_R32, LEFT_BLOCK1_R16, LEFT_BLOCK1_QF, true));
   addSection(container, 'Quarterfinal 1 → Semifinal 1');
 
@@ -700,7 +710,10 @@ function buildTeamSlot(m, team, pos) {
 
   if (!team || !team.n) {
     slot.classList.add('placeholder');
-    slot.innerHTML = `<span class="flag">—</span><span class="name">Winner M${m.id}</span>`;
+    const slotIdx = pos === 'top' ? 0 : 1;
+    const source = getSourceMatch(m.id, slotIdx);
+    const label = source ? `Winner M${source.id}` : `Winner M${m.id}`;
+    slot.innerHTML = `<span class="flag">—</span><span class="name">${label}</span>`;
     return slot;
   }
 
