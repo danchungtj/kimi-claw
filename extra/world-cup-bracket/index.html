@@ -888,6 +888,7 @@ function buildCaptureHTML() {
     const matchWinner = winners[mid] && winners[mid].winner;
     let t1, t2;
     if (m.t1 && m.t2) { t1 = m.t1; t2 = m.t2; }
+    else if (mid === 103) { t1 = getSlot(103, 0); t2 = getSlot(103, 1); }
     else { t1 = (winners[mid] && winners[mid].slot0) || null; t2 = (winners[mid] && winners[mid].slot1) || null; }
     const label = m.label ? m.label : `M${mid}`;
     let card = `<div style="background:#1a1d27; border:1px solid ${matchWinner ? '#22c55e' : '#2d3148'}; border-radius:6px; padding:5px 7px; margin:0; font-size:10px; width:130px; box-sizing:border-box;">`;
@@ -964,11 +965,14 @@ function buildCaptureHTML() {
 async function createImage() {
   const btn = document.getElementById('img-btn');
   const bottomBtn = document.getElementById('img-btn-bottom');
+  const errEl = document.getElementById('picks-error');
 
   if (countPicks() < TOTAL_MATCHES) {
+    errEl.textContent = 'Select winners for all 32 matches before creating the image.';
     showToast('Select winners for all the matches!');
     return;
   }
+  errEl.textContent = '';
 
   btn.disabled = true;
   bottomBtn.disabled = true;
