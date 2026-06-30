@@ -50,6 +50,7 @@ If you need a library not in `/libs`, download it and add it there before using 
 | `replicate_batch.py` | Batch images via Replicate | `python scripts/replicate_batch.py --prompts prompts.json --output-dir "./images"` |
 | `fetch_book_cover.py` | Auto-download & verify book covers | `python scripts/fetch_book_cover.py --title "..." --author "..." --slug "..."` |
 | `html_to_pdf.py` | Convert local HTML page to PDF | `python scripts/html_to_pdf.py books/slug/page.html` |
+| `pdf_to_markdown.py` | Convert PDF/image to Markdown (hybrid PyMuPDF + GLM-4.5V) | `python scripts/pdf_to_markdown.py research/paper.pdf` |
 | `translate.py` | Chunked translation with resume | `python scripts/translate.py --input input.md --output output.md` |
 
 **Hard rules:**
@@ -124,6 +125,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **chartjs-visualization** — Chart.js data visualizations (landscape format, dark theme)
 - **html-to-pdf** — Convert local HTML pages to print-ready PDFs with A4/A3/Letter formats and dark/light themes. Renderer in `.agent/skills/html-to-pdf/`, user CLI in `scripts/html_to_pdf.py`.
 - **learning-roadmap** — Personalized HTML learning roadmap for any topic (Oakley-based, asks clarifying questions before building)
+- **pdf-to-markdown** — Convert PDFs and images to Markdown via hybrid pipeline (PyMuPDF fast path + GLM-4.5V for tables/scans). Skill: `skills/pdf-to-markdown/SKILL.md`. Workflow: `.agent/workflows/pdf-to-markdown.md`. Canonical script: `scripts/pdf_to_markdown.py`.
 - **script-validator** — Validate scripts are in /scripts/, have proper CLI conventions, follow AGENTS.md rules
 
 **Always invoke the relevant skill before doing specialized work.** Use the Skill tool, not manual instructions.
@@ -218,6 +220,7 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Check for embedded git repos before staging** — before running `git add` on `extra/` or any directory, verify it doesn't contain its own `.git/` folder. Embedded repos trigger submodule warnings and break clean commits. Use `ls -la <folder>/.git` to check first.
 - **Wikimedia rate-limit handling** — Wikipedia/Wikimedia REST API returns 429 on rapid requests. When fetching portraits: use thumbnail URLs (not originals), add 3-second delay between requests, use descriptive User-Agent (`kimi-claw-portrait-fetcher/1.0`). If 429 persists, try Wikimedia Commons search as fallback strategy.
 - **HTML-to-PDF conversions use the canonical renderer** — use `scripts/html_to_pdf.py` which wraps the Playwright renderer in `.agent/skills/html-to-pdf/scripts/print_to_pdf.js`. Do not generate ad-hoc puppeteer/print scripts. Skill-specific renderer dependencies stay inside `.agent/skills/html-to-pdf/` (run `npm install` from that folder). Default output is A4 dark with 10mm margins; override with `--format`, `--theme`, `--margin`, and `--landscape` only when the user asks.
+- **PDF/Image-to-Markdown conversions use the canonical pipeline** — use `scripts/pdf_to_markdown.py`. It routes clean text pages through PyMuPDF and complex/table/scanned pages through `zai-org/GLM-4.5V` on Siliconflow. Skill docs: `skills/pdf-to-markdown/SKILL.md`; workflow: `.agent/workflows/pdf-to-markdown.md`. Set `SILICON_FLOW_API_KEY` from `.env`.
 - **Do NOT delete temporary scripts or JSON files during active development** — wait until the user explicitly asks to create a memory artifact or declares the task complete. Deleting temp files mid-development triggers IDE confirmation prompts and blocks the workflow. Bug caught 2026-06: deleting ad-hoc helper scripts during iterative testing required Dan to approve each deletion and slowed down phone testing. Only clean up temp files when creating memories or after the final push/MVP.
 
 ### Dan's Content Standards (Research)
