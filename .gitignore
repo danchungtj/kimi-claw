@@ -14,9 +14,11 @@ Thumbs.db
 # Environment (API keys — NEVER commit these)
 .env
 .env.local
+.venv/
 
 # Root-level scripts only (skill scripts are in skills/*/scripts/ — track those)
 /scripts/
+!/scripts/yt_subtitles.py
 
 # Henry Ford / The International Jew materials — local only
 books/the-international-jew/
