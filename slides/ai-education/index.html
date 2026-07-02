@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will AI Take My Job? — Slides</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('../../libs/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-dark: #0b1220;
+      --bg-light: #f6f7f9;
+      --teal: #00d4aa;
+      --gold: #f5b923;
+      --text: #1a1d23;
+      --text-light: #f6f7f9;
+      --muted: #6d7580;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #05080f;
+      color: var(--text);
+    }
+
+    #deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #stage {
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: none;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(48px, 5vh, 90px) clamp(64px, 6vw, 120px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms ease-in-out;
+      z-index: 0;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    .slide.dark { background: var(--bg-dark); color: var(--text-light); }
+    .slide.light { background: var(--bg-light); color: var(--text); }
+
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .overlay.darken { background: rgba(11,18,32,0.72); }
+    .overlay.teal-gradient { background: linear-gradient(135deg, rgba(0,212,170,0.18), rgba(11,18,32,0.85)); }
+    .overlay.gold-gradient { background: linear-gradient(135deg, rgba(245,185,35,0.12), rgba(11,18,32,0.82)); }
+
+    /* School logo — upper right corner, title slide only */
+    .slide:first-of-type::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      right: 44px;
+      width: 162px;
+      height: 167px;
+      background: url("images/tehsiblogo.png") no-repeat center/contain;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* School watermark — lower right corner, all slides except title slide */
+    .slide:not(:first-of-type)::after {
+      content: '';
+      position: absolute;
+      bottom: 44px;
+      right: 44px;
+      width: 280px;
+      height: 126px;
+      background: url("images/TEHS LOGO TRANSPARENT.png") no-repeat center/contain;
+      opacity: 0.15;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      max-width: 1500px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      color: var(--teal);
+    }
+
+    h1 {
+      font-size: 96px;
+      line-height: 1.05;
+      font-weight: 800;
+      margin: 0 0 32px 0;
+    }
+
+    h2 {
+      font-size: 78px;
+      line-height: 1.08;
+      font-weight: 800;
+      margin: 0 0 36px 0;
+    }
+
+    h3 {
+      font-size: 48px;
+      line-height: 1.2;
+      font-weight: 700;
+      margin: 0 0 24px 0;
+    }
+
+    p.lead {
+      font-size: 38px;
+      line-height: 1.4;
+      margin: 0;
+      max-width: 1100px;
+    }
+
+    p.body {
+      font-size: 32px;
+      line-height: 1.45;
+      margin: 0;
+      max-width: 1000px;
+    }
+
+    .number {
+      font-size: 200px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--teal);
+      opacity: 0.25;
+      position: absolute;
+      top: 60px;
+      right: 100px;
+      z-index: 2;
+    }
+
+    .stat {
+      font-size: 120px;
+      font-weight: 900;
+      color: var(--teal);
+      line-height: 1;
+      margin: 0 0 12px 0;
+    }
+
+    .stat-label {
+      font-size: 32px;
+      color: var(--text-light);
+      opacity: 0.85;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      width: 100%;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 36px;
+      width: 100%;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .card h4 {
+      font-size: 28px;
+      margin: 0 0 12px 0;
+      color: var(--teal);
+    }
+
+    .card p {
+      font-size: 22px;
+      line-height: 1.4;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--teal);
+      color: var(--bg-dark);
+      font-size: 20px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+
+    .list-large {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.6;
+    }
+
+    .list-large li {
+      padding-left: 48px;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .list-large li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    .placeholder {
+      display: none;
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      right: 40px;
+      border: 3px dashed rgba(255,255,255,0.4);
+      background: rgba(11,18,32,0.85);
+      border-radius: 16px;
+      padding: 24px;
+      font-size: 18px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.8);
+      z-index: 10;
+    }
+
+    .placeholder strong {
+      color: var(--gold);
+    }
+
+    .placeholder.visible {
+      display: block;
+    }
+
+    .final-line {
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    #progress {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: var(--teal);
+      width: 0%;
+      z-index: 100;
+      transition: width 300ms ease;
+      pointer-events: none;
+    }
+
+    #scrubber {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      z-index: 101;
+      cursor: grab;
+      background: transparent;
+    }
+
+    #scrubber:active {
+      cursor: grabbing;
+    }
+
+    @media print {
+      #controls, #progress { display: none; }
+      .slide {
+        position: relative;
+        opacity: 1 !important;
+        pointer-events: auto;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="deck">
+    <div id="stage">
+
+      <!-- Slide 1: Title -->
+      <section class="slide dark active" data-bg="slide-01-title">
+        <img class="slide-bg" data-base="slide-01-title" alt="">
+        <div class="overlay teal-gradient"></div>
+        <div class="content">
+          <div class="eyebrow">Research Synthesis · July 2026</div>
+          <h1>Will AI Take My Job?</h1>
+          <p class="lead">A teacher's guide to the augmentation age.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, abstract neural pathways gently merging with an open book, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-01-title.jpg
+        </div>
+      </section>
+
+      <!-- Slide 2: The Fear -->
+      <section class="slide dark" data-bg="slide-02-fear">
+        <img class="slide-bg" data-base="slide-02-fear" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">The Headlines</div>
+          <h2>AI is coming for every job.</h2>
+          <p class="lead">Teachers, lawyers, accountants, programmers — all supposedly doomed.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a single person surrounded by floating abstract alarm icons and swirling headlines, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-02-fear.jpg
+        </div>
+      </section>
+
+      <!-- Slide 3: ATM Myth -->
+      <section class="slide dark" data-bg="slide-02-atm">
+        <img class="slide-bg" data-base="slide-02-atm" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">Historical Precedent</div>
+          <h2>The ATM Myth</h2>
+          <p class="lead">ATMs were supposed to kill bank tellers. Instead, teller numbers doubled over 50 years.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Split-screen image, left side vintage 1960s bank teller serving customer, right side modern ATM in a sleek bank lobby, warm cinematic lighting, no text, 16:9 wide composition, photorealistic. <br>
+          <strong>Filename:</strong> images/slide-02-atm.jpg
+        </div>
+      </section>
+
+      <!-- Slide 4: Jevons Paradox -->
+      <section class="slide dark" data-bg="slide-03-jevons">
+        <img class="slide-bg" data-base="slide-03-jevons" alt="">
+        <div class="overlay gold-gradient"></div>
+        <div class="content">
+          <div class="eyebrow">First Principles</div>
+          <h2>Jevons Paradox</h2>
+          <p class="lead">When a resource becomes cheaper, we don't use less. We find new uses for it.</p>
+          <p class="body" style="margin-top:28px;opacity:0.85;">Better steam engines caused more coal use, not less. Today the resource is human cognitive labor.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a vintage steam engine piston with a rising spiral of energy above it, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-03-jevons.jpg
+        </div>
+      </section>
+
+      <!-- Slide 5: Innovator's Dilemma -->
+      <section class="slide dark" data-bg="slide-04-dilemma">
+        <img class="slide-bg" data-base="slide-04-dilemma" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">Why Change Is Slow</div>
+          <h2>The Innovator's Dilemma</h2>
+          <p class="lead">Schools resist change because the current model still works well enough.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, an old wooden desk facing a glowing new doorway, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-04-dilemma.jpg
+        </div>
+      </section>
+
+      <!-- Slide 6: Replaced -->
+      <section class="slide dark" data-bg="slide-06-elevator">
+        <img class="slide-bg" data-base="slide-06-elevator" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="number">01</div>
+          <div class="eyebrow">Historical Precedent</div>
+          <h2>Elevator Operators</h2>
+          <p class="lead">One of the few occupations almost entirely eliminated by automation.</p>
+          <p class="body" style="margin-top:24px;opacity:0.85;">The job was simple, contained, and fully inside the machine's capability boundary.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a single vintage elevator button panel inside a simple frame, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-06-elevator.jpg
+        </div>
+      </section>
+
+      <!-- Slide 7: Augmented -->
+      <section class="slide dark" data-bg="slide-05-augmented">
+        <img class="slide-bg" data-base="slide-05-augmented" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">Historical Precedent</div>
+          <h2>Augmented, Not Replaced</h2>
+        </div>
+        <div class="grid-4" style="position:relative;z-index:2;margin-top:60px;">
+          <div class="card"><h4>Pilots</h4><p>90% automated. Demand exploded.</p></div>
+          <div class="card"><h4>Accountants</h4><p>Spreadsheets killed bookkeeping. Analysis grew.</p></div>
+          <div class="card"><h4>Writers</h4><p>Word processors multiplied writers.</p></div>
+          <div class="card"><h4>Carpenters</h4><p>Nail guns enabled more elaborate houses.</p></div>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, four small iconic line icons arranged sparingly: an airplane, a spreadsheet grid, a pen, and a house frame, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-05-augmented.jpg
+        </div>
+      </section>
+
+      <!-- Slide 8: Pattern -->
+      <section class="slide dark" data-bg="slide-08-pattern">
+        <img class="slide-bg" data-base="slide-08-pattern" alt="">
+        <div class="overlay" style="background: linear-gradient(135deg, rgba(11,18,32,0.55), rgba(11,18,32,0.78));"></div>
+        <div class="content">
+          <div class="eyebrow">The Pattern</div>
+          <h2>What Survives vs. What Disappears</h2>
+        </div>
+        <div class="grid-2" style="position:relative;z-index:2;margin-top:50px;max-width:1500px;">
+          <div style="background:rgba(0,212,170,0.10);border-radius:20px;padding:40px;border-left:8px solid var(--teal);">
+            <h3 style="color:var(--teal);">Survives</h3>
+            <ul class="list-large" style="font-size:30px;">
+              <li>Judgment</li>
+              <li>Trust</li>
+              <li>Human connection</li>
+              <li>Safety responsibility</li>
+              <li>Contextual adaptation</li>
+            </ul>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:20px;padding:40px;border-left:8px solid var(--muted);">
+            <h3 style="color:var(--muted);">Disappears</h3>
+            <ul class="list-large" style="font-size:30px;">
+              <li>Simple repetition</li>
+              <li>Fully rule-based tasks</li>
+              <li>No customer interaction</li>
+              <li>No ambiguity</li>
+              <li>No accountability</li>
+            </ul>
+          </div>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a balanced scale with a human silhouette on one side and a small mechanical gear on the other, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-08-pattern.jpg
+        </div>
+      </section>
+
+      <!-- Slide 9: What AI Handles -->
+      <section class="slide dark" data-bg="slide-06-ai-good">
+        <img class="slide-bg" data-base="slide-06-ai-good" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">AI in the Classroom</div>
+          <h2>What AI Handles</h2>
+          <ul class="list-large">
+            <li>Repetitive grading</li>
+            <li>Lesson-plan drafts</li>
+            <li>Worksheets and quizzes</li>
+            <li>Administrative reports</li>
+            <li>Document summaries</li>
+          </ul>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a human hand passing a stack of papers to a simple mechanical arm, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-06-ai-good.jpg
+        </div>
+      </section>
+
+      <!-- Slide 10: What AI Fails At -->
+      <section class="slide dark" data-bg="slide-07-ai-fails">
+        <img class="slide-bg" data-base="slide-07-ai-fails" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">AI in the Classroom</div>
+          <h2>What AI Fails At</h2>
+          <ul class="list-large">
+            <li>Mentorship and motivation</li>
+            <li>Classroom management</li>
+            <li>Ethical judgment</li>
+            <li>Recent real-world context</li>
+            <li>Building belonging</li>
+          </ul>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, an older mentor figure seated across from a younger learner, an open book and a small lamp between them suggesting wisdom passed down, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-07-ai-fails.jpg
+        </div>
+      </section>
+
+      <!-- Slide 11: Assessment Problem -->
+      <section class="slide dark" data-bg="slide-11-assessment">
+        <img class="slide-bg" data-base="slide-11-assessment" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">The Assessment Problem</div>
+          <h2>Tests Become Easy to Game</h2>
+          <p class="lead">AI is excellent at rule-based, quantitatively verifiable tasks. So are cheaters.</p>
+          <p class="body" style="margin-top:30px;opacity:0.85;">If we keep measuring output, we reward dependence. We must measure thinking.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a pencil and a question mark circling each other, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-11-assessment.jpg
+        </div>
+      </section>
+
+      <!-- Slide 12: Data -->
+      <section class="slide dark" data-bg="slide-12-data">
+        <img class="slide-bg" data-base="slide-12-data" alt="">
+        <div class="overlay" style="background: linear-gradient(135deg, rgba(11,18,32,0.55), rgba(11,18,32,0.78));"></div>
+        <div class="content">
+          <div class="eyebrow">Current Adoption</div>
+          <h2>Teachers Are Already Using AI</h2>
+        </div>
+        <div class="grid-4" style="position:relative;z-index:2;margin-top:60px;">
+          <div style="text-align:center;">
+            <div class="stat">60%</div>
+            <div class="stat-label">US K-12 teachers used AI in 2024-25</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="stat">5.9</div>
+            <div class="stat-label">hours/week saved by weekly users</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="stat">86%</div>
+            <div class="stat-label">of education orgs use gen AI</div>
+          </div>
+          <div style="text-align:center;">
+            <div class="stat">37%</div>
+            <div class="stat-label">OECD teachers using gen AI for work</div>
+          </div>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, four small abstract chart bars rising from a baseline, hand-drawn continuous contour line, thin warm-cream line on a soft light gray background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-12-data.jpg
+        </div>
+      </section>
+
+      <!-- Slide 13: Polarization -->
+      <section class="slide dark" data-bg="slide-08-polarization">
+        <img class="slide-bg" data-base="slide-08-polarization" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">The Real Risk</div>
+          <h2>Polarization, Not Destruction</h2>
+          <p class="lead">AI won't destroy education. It will split it.</p>
+          <p class="body" style="margin-top:30px;opacity:0.85;">Some students use AI to think deeper. Others let AI think for them.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a single figure standing at a fork in the road, one path bright and one path dim, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-08-polarization.jpg
+        </div>
+      </section>
+
+      <!-- Slide 14: Fewer Teachers, Different Roles -->
+      <section class="slide dark" data-bg="slide-14-shift">
+        <img class="slide-bg" data-base="slide-14-shift" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">The Shift</div>
+          <h2>Fewer Lecturers.<br>More Guides.</h2>
+          <p class="lead">Remaining teachers will act less like broadcasters and more like PhD supervisors.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a lecture podium dissolving into a compass and a guiding hand, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-14-shift.jpg
+        </div>
+      </section>
+
+      <!-- Slide 15: Framework Intro -->
+      <section class="slide dark" data-bg="slide-15-framework">
+        <img class="slide-bg" data-base="slide-15-framework" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="eyebrow">The Teacher's Path Forward</div>
+          <h2>Four Pillars</h2>
+          <p class="lead">Stability · Adaptability · Creativity · Compete Against Non-Consumption</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, four balanced pillars holding a simple roof, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-15-framework.jpg
+        </div>
+      </section>
+
+      <!-- Slide 16: Stability -->
+      <section class="slide dark" data-bg="slide-09-stability">
+        <img class="slide-bg" data-base="slide-09-stability" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="number">01</div>
+          <div class="eyebrow">Pillar One</div>
+          <h2>Stability</h2>
+          <p class="lead">80% solid foundation. 20% adaptive experimentation.</p>
+          <ul class="list-large" style="margin-top:24px;">
+            <li>Build a second income stream</li>
+            <li>Protect your health and energy</li>
+            <li>Manage time ruthlessly</li>
+            <li>Diversify your skills</li>
+          </ul>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a solid cube with a small sprouting plant growing from one corner, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-09-stability.jpg
+        </div>
+      </section>
+
+      <!-- Slide 17: Adaptability -->
+      <section class="slide dark" data-bg="slide-10-adaptability">
+        <img class="slide-bg" data-base="slide-10-adaptability" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="number">02</div>
+          <div class="eyebrow">Pillar Two</div>
+          <h2>Adaptability</h2>
+          <p class="lead">Ride the wave.</p>
+          <ul class="list-large" style="margin-top:24px;">
+            <li>Use AI for your own work</li>
+            <li>Retrain continuously</li>
+            <li>Harness change instead of fighting it</li>
+          </ul>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a figure balancing gracefully on a curling wave, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-10-adaptability.jpg
+        </div>
+      </section>
+
+      <!-- Slide 18: Creativity -->
+      <section class="slide dark" data-bg="slide-11-creativity">
+        <img class="slide-bg" data-base="slide-11-creativity" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="number">03</div>
+          <div class="eyebrow">Pillar Three</div>
+          <h2>Creativity</h2>
+          <p class="lead">Teach the invisible concepts.</p>
+          <ul class="list-large" style="margin-top:24px;">
+            <li>Why do we use variables?</li>
+            <li>Why does the coordinate system work?</li>
+            <li>Build interdisciplinary mental models</li>
+            <li>Be specific where AI is general</li>
+          </ul>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a lightbulb with abstract geometric shapes floating out of it, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-11-creativity.jpg
+        </div>
+      </section>
+
+      <!-- Slide 19: Compete Against Non-Consumption -->
+      <section class="slide dark" data-bg="slide-19-nonconsumption">
+        <img class="slide-bg" data-base="slide-19-nonconsumption" alt="">
+        <div class="overlay darken"></div>
+        <div class="content">
+          <div class="number">04</div>
+          <div class="eyebrow">Pillar Four</div>
+          <h2>Compete Against Non-Consumption</h2>
+          <p class="lead">AI lowers the cost of creating new learning experiences. Offer what was previously too expensive to make.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, a small door opening into a vast empty space, a single figure stepping through, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-19-nonconsumption.jpg
+        </div>
+      </section>
+
+      <!-- Slide 20: Conclusion -->
+      <section class="slide dark" data-bg="slide-12-conclusion">
+        <img class="slide-bg" data-base="slide-12-conclusion" alt="">
+        <div class="overlay teal-gradient"></div>
+        <div class="content">
+          <div class="eyebrow">Final Thought</div>
+          <h2 class="final-line">AI won't take your job.<br>Someone using AI will.</h2>
+          <p class="lead" style="margin-top:40px;">Ride the wave or be washed over.</p>
+        </div>
+        <div class="placeholder">
+          <strong>Image prompt:</strong> Minimalist single-line drawing, two human figures standing side by side, one fully drawn and one suggested by flowing lines, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition. <br>
+          <strong>Filename:</strong> images/slide-12-conclusion.jpg
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div id="progress"></div>
+  <div id="scrubber"></div>
+
+  <script>
+    (function() {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const stage = document.getElementById('stage');
+      const progress = document.getElementById('progress');
+      let current = 0;
+
+      function show(index) {
+        if (index < 0) index = 0;
+        if (index >= slides.length) index = slides.length - 1;
+        current = index;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        progress.style.width = ((current + 1) / slides.length * 100) + '%';
+      }
+
+      function next() { show(current + 1); }
+      function prev() { show(current - 1); }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          next();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          prev();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          show(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          show(slides.length - 1);
+        }
+      });
+
+      document.querySelectorAll('img.slide-bg').forEach(img => {
+        const base = img.dataset.base;
+        const jpg = 'images/' + base + '.jpg';
+        const png = 'images/' + base + '.png';
+        const placeholder = img.closest('.slide').querySelector('.placeholder');
+
+        const testJpg = new Image();
+        testJpg.onload = () => { img.src = jpg; if (placeholder) placeholder.classList.remove('visible'); };
+        testJpg.onerror = () => {
+          const testPng = new Image();
+          testPng.onload = () => { img.src = png; if (placeholder) placeholder.classList.remove('visible'); };
+          testPng.onerror = () => { if (placeholder) placeholder.classList.add('visible'); };
+          testPng.src = png;
+        };
+        testJpg.src = jpg;
+      });
+
+      const scrubber = document.getElementById('scrubber');
+      let scrubbing = false;
+      let scrubStartX = 0;
+      let scrubStartIndex = 0;
+
+      function slideFromScrub(clientX) {
+        const width = window.innerWidth;
+        const ratio = Math.max(0, Math.min(1, clientX / width));
+        return Math.round(ratio * (slides.length - 1));
+      }
+
+      scrubber.addEventListener('pointerdown', (e) => {
+        scrubbing = true;
+        scrubber.setPointerCapture(e.pointerId);
+        scrubStartX = e.clientX;
+        scrubStartIndex = current;
+        show(slideFromScrub(e.clientX));
+      });
+
+      scrubber.addEventListener('pointermove', (e) => {
+        if (!scrubbing) return;
+        e.preventDefault();
+        show(slideFromScrub(e.clientX));
+      });
+
+      scrubber.addEventListener('pointerup', (e) => {
+        scrubbing = false;
+        scrubber.releasePointerCapture(e.pointerId);
+      });
+
+      scrubber.addEventListener('pointercancel', () => {
+        scrubbing = false;
+      });
+
+      scrubber.addEventListener('click', (e) => {
+        if (Math.abs(e.clientX - scrubStartX) < 4) {
+          show(slideFromScrub(e.clientX));
+        }
+      });
+
+      show(0);
+    })();
+  </script>
+</body>
+</html>

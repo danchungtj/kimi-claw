@@ -5,9 +5,10 @@
 **kimi-claw** is Dan's personal research and development workspace. It contains:
 
 - **Research documents** — Sourced, well-cited analysis (e.g., `genesis-mission.html`, `ballroom-gambit.html`)
+- **Slide decks** — Full-screen HTML presentations under `/slides/{slug}/index.html`
 - **Educational content** — IB teaching materials, phonics handbooks
 - **Posts** — HTML articles and blog-style content
-- **Generated assets** — Images stored in `research/images/` or `posts/images/`
+- **Generated assets** — Images stored in `research/images/`, `posts/images/`, or `slides/{slug}/images/`
 
 ## Project Type
 
@@ -52,6 +53,7 @@ If you need a library not in `/libs`, download it and add it there before using 
 | `html_to_pdf.py` | Convert local HTML page to PDF | `python scripts/html_to_pdf.py books/slug/page.html` |
 | `pdf_to_markdown.py` | Convert PDF/image to Markdown (hybrid PyMuPDF + GLM-4.5V) | `python scripts/pdf_to_markdown.py research/paper.pdf` |
 | `translate.py` | Chunked translation with resume | `python scripts/translate.py --input input.md --output output.md` |
+| `yt_subtitles.py` | List or download YouTube/video subtitles via repo-local yt-dlp | `python scripts/yt_subtitles.py https://www.youtube.com/watch?v=VIDEO_ID --output-dir tmp/yt-subs` |
 
 **Hard rules:**
 - All user-facing scripts must be in `/scripts/` — no scripts in the project root. Skill-specific helper scripts may live in `.agent/skills/<skill>/scripts/` only when called through a `/scripts/` entry point.
@@ -112,6 +114,9 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **quiz-image-sourcing** — Download high-res still frames via IMDb API (api.imdbapi.dev). Scripts in `.agent/skills/quiz-image-sourcing/scripts/`
 - **quiz-study-page-builder** — Build interactive HTML study page with thumbnail grid, fullscreen overlay, arrow key nav. Template in `.agent/skills/quiz-study-page-builder/templates/`
 
+### Slide Decks
+- **html-slide-deck** — Build full-screen HTML slide decks from research/lesson content. Each deck lives in `/slides/{descriptive-slug}/` with `index.html`, `prompts.json`, `IMAGE_STYLE_GUIDE.md`, and `images/`. Keyboard + bottom-scrubber navigation. PDF export via `scripts/html_to_pdf.py`. Skill: `skills/html-slide-deck/SKILL.md`. Workflow: `.agent/workflows/html-slide-deck.md`.
+
 ### Utilities & Workflows
 - **powershell-windows** — Windows/PowerShell patterns
 - **progress-notifier** — Report progress during long tasks
@@ -123,9 +128,11 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **behavioral-modes** — AI operational modes
 - **bilibili-video-embed** — Embed Bilibili videos
 - **chartjs-visualization** — Chart.js data visualizations (landscape format, dark theme)
+- **browser-examiner** — Open Chrome DevTools MCP to inspect built pages, capture console/network errors, and verify browser behavior. Invoke only when Dan explicitly asks to examine in browser. Default to a phone-like portrait viewport (`390x844`) unless Dan explicitly asks for desktop, tablet, or another screen size. Skill: `skills/browser-examiner/SKILL.md`.
 - **html-to-pdf** — Convert local HTML pages to print-ready PDFs with A4/A3/Letter formats and dark/light themes. Renderer in `.agent/skills/html-to-pdf/`, user CLI in `scripts/html_to_pdf.py`.
 - **learning-roadmap** — Personalized HTML learning roadmap for any topic (Oakley-based, asks clarifying questions before building)
 - **pdf-to-markdown** — Convert PDFs and images to Markdown via hybrid pipeline (PyMuPDF fast path + GLM-4.5V for tables/scans). Skill: `skills/pdf-to-markdown/SKILL.md`. Workflow: `.agent/workflows/pdf-to-markdown.md`. Canonical script: `scripts/pdf_to_markdown.py`.
+- **youtube-subtitles** — Extract YouTube/video subtitles with repo-local yt-dlp. Skill: `skills/youtube-subtitles/SKILL.md`. Canonical script: `scripts/yt_subtitles.py`.
 - **script-validator** — Validate scripts are in /scripts/, have proper CLI conventions, follow AGENTS.md rules
 
 **Always invoke the relevant skill before doing specialized work.** Use the Skill tool, not manual instructions.
@@ -194,6 +201,8 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - Sources required in research documents
 - Invoke relevant skills before specialized work
 - Question before diving — clarify scope, confirm direction
+- Browser examination is explicit-only — invoke `browser-examiner` or Chrome DevTools MCP only when Dan explicitly says to examine, inspect, or debug in browser
+- Browser examination defaults to phone view — when using `browser-examiner`, start with a phone-like portrait viewport (`390x844`) unless Dan explicitly asks for desktop, tablet, or another screen size
 - Memory artifacts after each push (MVP)
 - Check `/memories/` at start of research projects
 - Ask before creating skills — don't create unilaterally
@@ -221,6 +230,8 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 - **Wikimedia rate-limit handling** — Wikipedia/Wikimedia REST API returns 429 on rapid requests. When fetching portraits: use thumbnail URLs (not originals), add 3-second delay between requests, use descriptive User-Agent (`kimi-claw-portrait-fetcher/1.0`). If 429 persists, try Wikimedia Commons search as fallback strategy.
 - **HTML-to-PDF conversions use the canonical renderer** — use `scripts/html_to_pdf.py` which wraps the Playwright renderer in `.agent/skills/html-to-pdf/scripts/print_to_pdf.js`. Do not generate ad-hoc puppeteer/print scripts. Skill-specific renderer dependencies stay inside `.agent/skills/html-to-pdf/` (run `npm install` from that folder). Default output is A4 dark with 10mm margins; override with `--format`, `--theme`, `--margin`, and `--landscape` only when the user asks.
 - **PDF/Image-to-Markdown conversions use the canonical pipeline** — use `scripts/pdf_to_markdown.py`. It routes clean text pages through PyMuPDF and complex/table/scanned pages through `zai-org/GLM-4.5V` on Siliconflow. Skill docs: `skills/pdf-to-markdown/SKILL.md`; workflow: `.agent/workflows/pdf-to-markdown.md`. Set `SILICON_FLOW_API_KEY` from `.env`.
+- **YouTube subtitle extraction uses the canonical local wrapper** — use `scripts/yt_subtitles.py`, which calls the repo-local `yt-dlp` install in `.venv`. Do not add ad-hoc subtitle download scripts or duplicate the upstream `yt-dlp` repo into this workspace. Skill docs: `skills/youtube-subtitles/SKILL.md`.
+- **Slide decks live in `/slides/{descriptive-slug}/index.html`** — every new deck is a descriptively named subfolder with `index.html`, `prompts.json`, `IMAGE_STYLE_GUIDE.md`, and `images/`. Use the `html-slide-deck` skill and workflow. Background images must follow the Anthropic-style editorial formula in the deck's `IMAGE_STYLE_GUIDE.md`.
 - **Do NOT delete temporary scripts or JSON files during active development** — wait until the user explicitly asks to create a memory artifact or declares the task complete. Deleting temp files mid-development triggers IDE confirmation prompts and blocks the workflow. Bug caught 2026-06: deleting ad-hoc helper scripts during iterative testing required Dan to approve each deletion and slowed down phone testing. Only clean up temp files when creating memories or after the final push/MVP.
 
 ### Dan's Content Standards (Research)

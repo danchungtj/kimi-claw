@@ -1,0 +1,89 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "style": "Minimalist, iconic, single-line editorial illustration in the style of Anthropic brand imagery. Single continuous contour line, thin warm-cream line on deep dark teal background, small teal and gold accent marks, generous negative space, hand-drawn texture, no text, no photorealism, no brown tones, 16:9 wide composition.",
+  "prompts": [
+    {
+      "name": "slide-01-title",
+      "prompt": "Minimalist single-line drawing, abstract neural pathways gently merging with an open book, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-02-atm",
+      "prompt": "Split-screen image, left side vintage 1960s bank teller serving customer, right side modern ATM in a sleek bank lobby, warm cinematic lighting, no text, 16:9 wide composition, photorealistic"
+    },
+    {
+      "name": "slide-03-jevons",
+      "prompt": "Minimalist single-line drawing, a vintage steam engine piston with a rising spiral of energy above it, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-04-dilemma",
+      "prompt": "Minimalist single-line drawing, an old wooden desk facing a glowing new doorway, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-05-augmented",
+      "prompt": "Minimalist single-line drawing, four small iconic line icons arranged sparingly: an airplane, a spreadsheet grid, a pen, and a house frame, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-06-ai-good",
+      "prompt": "Minimalist single-line drawing, a human hand passing a stack of papers to a simple mechanical arm, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-07-ai-fails",
+      "prompt": "Minimalist single-line drawing, an older mentor figure seated across from a younger learner, an open book and a small lamp between them suggesting wisdom passed down, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-08-polarization",
+      "prompt": "Minimalist single-line drawing, a single figure standing at a fork in the road, one path bright and one path dim, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-09-stability",
+      "prompt": "Minimalist single-line drawing, a solid cube with a small sprouting plant growing from one corner, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-10-adaptability",
+      "prompt": "Minimalist single-line drawing, a figure balancing gracefully on a curling wave, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-11-creativity",
+      "prompt": "Minimalist single-line drawing, a lightbulb with abstract geometric shapes floating out of it, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-12-conclusion",
+      "prompt": "Minimalist single-line drawing, two human figures standing side by side, one fully drawn and one suggested by flowing lines, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-02-fear",
+      "prompt": "Minimalist single-line drawing, a single person surrounded by floating abstract alarm icons and swirling headlines, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-06-elevator",
+      "prompt": "Minimalist single-line drawing, a single vintage elevator button panel inside a simple frame, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-08-pattern",
+      "prompt": "Minimalist single-line drawing, a balanced scale with a human silhouette on one side and a small mechanical gear on the other, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-11-assessment",
+      "prompt": "Minimalist single-line drawing, a pencil and a question mark circling each other, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-12-data",
+      "prompt": "Minimalist single-line drawing, four small abstract chart bars rising from a baseline, hand-drawn continuous contour line, thin warm-cream line on a soft light gray background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-14-shift",
+      "prompt": "Minimalist single-line drawing, a lecture podium dissolving into a compass and a guiding hand, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-15-framework",
+      "prompt": "Minimalist single-line drawing, four balanced pillars holding a simple roof, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    },
+    {
+      "name": "slide-19-nonconsumption",
+      "prompt": "Minimalist single-line drawing, a small door opening into a vast empty space, a single figure stepping through, hand-drawn continuous contour line, thin warm-cream line on a deep dark teal background, small teal and gold accent marks, generous negative space, iconic editorial illustration, no text, no photorealism, no brown tones, 16:9 wide composition"
+    }
+  ]
+}

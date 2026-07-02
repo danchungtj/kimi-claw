@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "prompts": [
+    {
+      "name": "slide-11-creativity",
+      "prompt": "Abstract visualization of an invisible concept becoming visible, geometric shapes and equations floating out of a glowing lightbulb, mathematics and philosophy theme, dark background with teal and gold accents, no text, 16:9 wide composition, digital art"
+    },
+    {
+      "name": "slide-12-conclusion",
+      "prompt": "Teacher standing confidently beside a glowing humanoid AI partner, both looking toward a bright horizon, futuristic classroom in background, hopeful cinematic lighting, dark teal and gold palette, no text, 16:9 wide composition, digital art"
+    }
+  ]
+}
