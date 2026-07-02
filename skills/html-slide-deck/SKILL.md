@@ -14,6 +14,7 @@ Turn research, lessons, or presentations into a browser-based, full-screen slide
 - Supports keyboard navigation (← →, Space, Home, End).
 - Supports bottom-scrubber navigation (click or drag at the bottom to jump/scrub).
 - Uses local background images generated via Replicate and compressed via `scripts/compress.py`.
+- Keeps required fonts inside the deck folder so the whole folder is portable (USB drive, offline classroom).
 - Exports to print-ready PDF via `scripts/html_to_pdf.py`.
 
 ## When to Invoke
@@ -23,6 +24,7 @@ Turn research, lessons, or presentations into a browser-based, full-screen slide
 **Output:** A self-contained folder under `/slides/{descriptive-slug}/` containing:
 - `index.html` — the slide deck
 - `images/` — compressed JPG backgrounds + any logos/watermarks
+- `libs/fonts/` — local copy of any fonts used by the deck
 - `prompts.json` — image prompt registry
 - `IMAGE_STYLE_GUIDE.md` — visual direction for the deck
 
@@ -39,7 +41,8 @@ CONTENT (research page / lesson / outline)
     ├─► Phase 2: Scaffold HTML
     │       ├─ Create `slides/{slug}/index.html`
     │       ├─ Build dark/light slides as needed
-    │       └─ Wire `img.slide-bg` + overlays
+    │       ├─ Wire `img.slide-bg` + overlays
+    │       └─ Point font `@font-face` to `libs/fonts/` inside the deck folder
     │
     ├─► Phase 3: Write prompts & style guide
     │       ├─ Create `slides/{slug}/prompts.json`
@@ -50,14 +53,18 @@ CONTENT (research page / lesson / outline)
     │       ├─ Compress with `scripts/compress.py --dir ... --max-width 1920 --max-size 100`
     │       └─ Delete PNGs after JPG compression
     │
-    ├─► Phase 5: Add logos / watermarks (optional)
+    ├─► Phase 5: Bundle local fonts
+    │       ├─ Copy required font files into `slides/{slug}/libs/fonts/`
+    │       └─ Update `@font-face` URLs to local `libs/fonts/...`
+    │
+    ├─► Phase 6: Add logos / watermarks (optional)
     │       ├─ Title slide: logo upper right
     │       └─ All other slides: watermark lower right
     │
-    ├─► Phase 6: Test in browser
+    ├─► Phase 7: Test in browser
     │       └─ Verify all backgrounds load, scrubber works, fonts correct
     │
-    └─► Phase 7: Export PDF (when requested)
+    └─► Phase 8: Export PDF (when requested)
             └─ Run `python scripts/html_to_pdf.py slides/{slug}/index.html`
 ```
 
@@ -65,7 +72,7 @@ CONTENT (research page / lesson / outline)
 
 ```
 slides/
-  {descriptive-slug}/              # One folder per deck
+  {descriptive-slug}/              # One folder per deck; portable / offline-ready
     index.html                      # Main slide deck
     prompts.json                    # Image prompt registry
     IMAGE_STYLE_GUIDE.md            # Visual direction for this deck
@@ -74,6 +81,9 @@ slides/
       slide-02-....jpg
       tehsiblogo.png                # Optional: logo
       TEHS LOGO TRANSPARENT.png     # Optional: watermark
+    libs/                           # Local dependencies (no external references)
+      fonts/
+        Inter-VariableFont_opsz,wght.ttf
 ```
 
 ## Canonical Locations
@@ -81,7 +91,8 @@ slides/
 | Asset | Location |
 |-------|----------|
 | Slide decks | `/slides/{descriptive-slug}/index.html` |
-| Fonts | `/libs/fonts/` |
+| Shared fonts | `/libs/fonts/` |
+| Deck-local fonts | `slides/{slug}/libs/fonts/` |
 | Image generation | `scripts/replicate_generate.py` |
 | Image compression | `scripts/compress.py` |
 | PDF export | `scripts/html_to_pdf.py` |
@@ -98,7 +109,8 @@ slides/
 - **Full-screen mode.** Slides are `100vw × 100vh`, no letterboxing.
 - **Bottom scrubber.** Invisible 120px zone at bottom for click/drag navigation.
 - **Progress bar.** 4px teal bar at the very bottom.
-- **No CDN.** All deps from `/libs/`.
+- **No CDN.** All deps are local.
+- **Portable / offline-ready.** Each deck copies its required fonts into `libs/fonts/` and references them with relative paths, so the whole folder can be moved to a USB drive or classroom PC without internet.
 
 ## Image Style Guide
 
@@ -148,6 +160,17 @@ python scripts/compress.py --dir "slides/{slug}/images" --max-width 1920 --max-s
 Remove-Item "slides/{slug}/images/*.png"
 ```
 
+### Copy fonts into the deck for portability
+```powershell
+New-Item -ItemType Directory -Path "slides/{slug}/libs/fonts" -Force
+Copy-Item "libs/fonts/Inter-VariableFont_opsz,wght.ttf" "slides/{slug}/libs/fonts/" -Force
+```
+
+Then update the `@font-face` URL in `slides/{slug}/index.html`:
+```css
+src: url('libs/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
+```
+
 ### Export to PDF
 ```powershell
 python scripts/html_to_pdf.py slides/{slug}/index.html
@@ -164,6 +187,7 @@ python scripts/html_to_pdf.py slides/{slug}/index.html
 - `scripts/replicate_generate.py` may hit GFW/VPN SSL EOF errors. Retry one image at a time with 10–30s delays.
 - Always set `--max-width 1920` when compressing slide backgrounds; default is 800.
 - Always reference the compressed `.jpg` in HTML, never the original `.png`.
+- Copy fonts into `slides/{slug}/libs/fonts/` so the deck is portable; never rely on the repo-level `/libs/fonts/` in the final deck.
 - The bottom scrubber sits at `z-index: 101`; it must not be covered by slide content.
 - The main deck file must be named `index.html` so the folder URL resolves cleanly.
 

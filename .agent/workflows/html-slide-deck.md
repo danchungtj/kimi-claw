@@ -17,10 +17,12 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 9. [ ] Generate backgrounds with `scripts/replicate_generate.py`
 10. [ ] Compress backgrounds with `scripts/compress.py --dir ... --max-width 1920 --max-size 100`
 11. [ ] Delete original PNGs after compression
-12. [ ] Add logos/watermarks if requested
-13. [ ] Test in browser: keyboard nav, bottom scrubber, all images load
-14. [ ] Export PDF with `scripts/html_to_pdf.py` when requested
-15. [ ] Update `research/index.html` or relevant index if the deck should be linked
+12. [ ] Copy required fonts into `/slides/{descriptive-slug}/libs/fonts/`
+13. [ ] Update font `@font-face` URLs to point to local `libs/fonts/`
+14. [ ] Add logos/watermarks if requested
+15. [ ] Test in browser: keyboard nav, bottom scrubber, all images load, offline-ready
+16. [ ] Export PDF with `scripts/html_to_pdf.py` when requested
+17. [ ] Update `research/index.html` or relevant index if the deck should be linked
 
 ## Phase 1: Planning
 
@@ -50,6 +52,7 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 2. Keep the shared `<style>` block, scrubber JS, and progress bar from existing decks.
 3. Replace placeholder slides with your content.
 4. Set `data-bg` on each `.slide` to match the `data-base` of its background image.
+5. Point `@font-face` to `libs/fonts/` inside the deck folder (not the repo root `/libs/fonts/`).
 
 ### Output
 - `/slides/{slug}/index.html`
@@ -67,7 +70,20 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 ### Output
 - `/slides/{slug}/images/slide-NN-concept.jpg`
 
-## Phase 4: Branding
+## Phase 4: Bundle Local Fonts
+
+**Goal:** Make the deck portable so it works offline from a USB drive.
+
+### Process
+1. Create `/slides/{slug}/libs/fonts/`.
+2. Copy every font file referenced by the deck into that folder.
+3. Update all `@font-face` `src` URLs to relative paths like `libs/fonts/Inter-VariableFont_opsz,wght.ttf`.
+4. Verify the deck has no references to `/libs/fonts/`, CDNs, or other external resources.
+
+### Output
+- `/slides/{slug}/libs/fonts/`
+
+## Phase 5: Branding
 
 **Goal:** Add school/organization logos and watermarks.
 
@@ -76,19 +92,21 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 - All other slides: watermark in lower right corner, low opacity (≈0.15).
 - Use CSS `::before` and `::after` pseudo-elements so no extra markup is needed.
 
-## Phase 5: Testing
+## Phase 6: Testing
 
-**Goal:** Verify the deck works as a presentation.
+**Goal:** Verify the deck works as a presentation and is portable.
 
 ### Checklist
 - [ ] All backgrounds load (check browser network tab).
 - [ ] Keyboard navigation works (← → Space Home End).
 - [ ] Bottom scrubber jumps/scrubs through slides.
-- [ ] Fonts load from `/libs/fonts/`.
+- [ ] Fonts load from `libs/fonts/` inside the deck folder.
+- [ ] No external requests in the Network tab (no CDN, no repo-root `/libs/`).
 - [ ] No console errors.
 - [ ] Full screen fills window.
+- [ ] Deck works when the whole folder is copied to another drive or machine.
 
-## Phase 6: PDF Export (optional)
+## Phase 7: PDF Export (optional)
 
 **Goal:** Produce a print-ready PDF.
 
@@ -103,22 +121,25 @@ python scripts/html_to_pdf.py slides/{slug}/index.html
 - `--landscape`
 - `--margin 10mm`
 
-## Phase 7: Cleanup & Documentation
+## Phase 8: Cleanup & Documentation
 
 1. Confirm no stray PNGs in `images/`.
 2. Confirm `prompts.json` and `IMAGE_STYLE_GUIDE.md` are up to date.
-3. Update `AGENTS.md` if new conventions were established.
-4. Update relevant index pages (e.g., `research/index.html`) with a link to the deck.
+3. Confirm all fonts the deck needs are inside `libs/fonts/` (no external refs).
+4. Update `AGENTS.md` if new conventions were established.
+5. Update relevant index pages (e.g., `research/index.html`) with a link to the deck.
 
 ## Directory Reference
 
 ```
 slides/
-  {descriptive-slug}/
+  {descriptive-slug}/              # Self-contained; can be moved offline
     index.html
     IMAGE_STYLE_GUIDE.md
     prompts.json
     images/
+    libs/                           # Local dependencies (fonts, etc.)
+      fonts/
 ```
 
 ## Naming Rule
