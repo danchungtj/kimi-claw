@@ -28,6 +28,8 @@ Turn research, lessons, or presentations into a browser-based, full-screen slide
 - `prompts.json` — image prompt registry
 - `IMAGE_STYLE_GUIDE.md` — visual direction for the deck
 
+Also update `/slides/index.html` with a card linking to the new deck.
+
 ## Workflow Overview
 
 ```

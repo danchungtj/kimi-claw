@@ -22,7 +22,8 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 14. [ ] Add logos/watermarks if requested
 15. [ ] Test in browser: keyboard nav, bottom scrubber, all images load, offline-ready
 16. [ ] Export PDF with `scripts/html_to_pdf.py` when requested
-17. [ ] Update `research/index.html` or relevant index if the deck should be linked
+17. [ ] Add a card to `/slides/index.html` linking to the new deck
+18. [ ] Update `research/index.html` or relevant index if the deck should be linked
 
 ## Phase 1: Planning
 
@@ -127,12 +128,14 @@ python scripts/html_to_pdf.py slides/{slug}/index.html
 2. Confirm `prompts.json` and `IMAGE_STYLE_GUIDE.md` are up to date.
 3. Confirm all fonts the deck needs are inside `libs/fonts/` (no external refs).
 4. Update `AGENTS.md` if new conventions were established.
-5. Update relevant index pages (e.g., `research/index.html`) with a link to the deck.
+5. Add a card to `/slides/index.html` so the deck is discoverable from the slides library.
+6. Update relevant index pages (e.g., `research/index.html`) with a link to the deck.
 
 ## Directory Reference
 
 ```
 slides/
+  index.html                       # Library / index of all decks
   {descriptive-slug}/              # Self-contained; can be moved offline
     index.html
     IMAGE_STYLE_GUIDE.md

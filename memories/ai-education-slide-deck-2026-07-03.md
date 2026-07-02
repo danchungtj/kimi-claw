@@ -19,6 +19,7 @@
 
 Moved from `research/slides/ai-education-teacher-jobs-slides.html` into its own descriptively named folder:
 
+- [`slides/index.html`](file:///e:/AI%20CODING/%3D%20DAN%20PROJECTS/kimi-claw/slides/index.html) — slides library / index
 - [`slides/ai-education/index.html`](file:///e:/AI%20CODING/%3D%20DAN%20PROJECTS/kimi-claw/slides/ai-education/index.html)
 - [`slides/ai-education/prompts.json`](file:///e:/AI%20CODING/%3D%20DAN%20PROJECTS/kimi-claw/slides/ai-education/prompts.json)
 - [`slides/ai-education/IMAGE_STYLE_GUIDE.md`](file:///e:/AI%20CODING/%3D%20DAN%20PROJECTS/kimi-claw/slides/ai-education/IMAGE_STYLE_GUIDE.md)
@@ -80,4 +81,5 @@ Downloaded the original Inter variable font into [`libs/fonts/Inter-VariableFont
 1. **PDF export** — User said "Don't export to pdf yet." Use `scripts/html_to_pdf.py` when requested.
 2. **Add deck link** to [`research/index.html`](file:///e:/AI%20CODING/%3D%20DAN%20PROJECTS/kimi-claw/research/index.html) if desired.
 3. **Starter template deck** — Could create `/slides/template/` with the boilerplate from the skill/workflow.
-4. **Apply new slide-deck conventions** to any future decks using the `html-slide-deck` skill and workflow.
+4. **Future decks:** Add a card to `/slides/index.html` for each new deck, following the pattern just established.
+5. **Apply new slide-deck conventions** to any future decks using the `html-slide-deck` skill and workflow.

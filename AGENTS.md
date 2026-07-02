@@ -5,7 +5,7 @@
 **kimi-claw** is Dan's personal research and development workspace. It contains:
 
 - **Research documents** — Sourced, well-cited analysis (e.g., `genesis-mission.html`, `ballroom-gambit.html`)
-- **Slide decks** — Full-screen HTML presentations under `/slides/{slug}/index.html`
+- **Slide decks** — Full-screen HTML presentations under `/slides/{slug}/index.html`, indexed at `/slides/index.html`
 - **Educational content** — IB teaching materials, phonics handbooks
 - **Posts** — HTML articles and blog-style content
 - **Generated assets** — Images stored in `research/images/`, `posts/images/`, or `slides/{slug}/images/`
