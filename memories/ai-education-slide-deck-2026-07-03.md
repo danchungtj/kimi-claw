@@ -40,7 +40,7 @@ Notable pivot: slide 7 originally depicted a parent and child. User flagged this
 - Touch swipe on mobile: swipe left to advance, swipe right to go back.
 - Local Inter variable font hosted inside the deck folder at `libs/fonts/`, so the deck is fully portable / offline-ready.
 - TEHS IB logo (`tehsiblogo.png`) on the title slide only.
-- School logo watermark (`TEHS LOGO TRANSPARENT.png`) on every slide except the title, at 15 % opacity in the lower-right corner.
+- School logo watermark (`TEHS LOGO TRANSPARENT.png`) on every slide except the title, small (≈140px wide), at 15 % opacity in the lower-right corner, clear of content.
 - Dark gradient overlays on image-heavy slides so text pops while backgrounds remain visible.
 
 ### 4. Reusable skill + workflow

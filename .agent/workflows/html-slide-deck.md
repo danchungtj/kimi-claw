@@ -90,7 +90,7 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 
 ### Conventions
 - Title slide only: logo in upper right corner.
-- All other slides: watermark in lower right corner, low opacity (≈0.15).
+- All other slides: small watermark in lower right corner (≈140px wide), low opacity (≈0.15), kept clear of content.
 - Use CSS `::before` and `::after` pseudo-elements so no extra markup is needed.
 
 ## Phase 6: Testing

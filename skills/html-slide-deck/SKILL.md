@@ -62,7 +62,7 @@ CONTENT (research page / lesson / outline)
     │
     ├─► Phase 6: Add logos / watermarks (optional)
     │       ├─ Title slide: logo upper right
-    │       └─ All other slides: watermark lower right
+    │       └─ All other slides: small watermark lower right (≈140px), kept clear of content
     │
     ├─► Phase 7: Test in browser
     │       └─ Verify all backgrounds load, scrubber works, fonts correct
