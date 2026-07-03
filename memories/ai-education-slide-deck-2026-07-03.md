@@ -37,6 +37,7 @@ Notable pivot: slide 7 originally depicted a parent and child. User flagged this
 - True full-screen: slides are `100vw × 100vh`, no letterboxing or centered scaling.
 - Keyboard nav: `←`, `→`, `Space`, `Home`, `End`.
 - Bottom scrubber: invisible fixed bar at the bottom; click-and-drag left/right to scrub through the deck quickly.
+- Touch swipe on mobile: swipe left to advance, swipe right to go back.
 - Local Inter variable font hosted inside the deck folder at `libs/fonts/`, so the deck is fully portable / offline-ready.
 - TEHS IB logo (`tehsiblogo.png`) on the title slide only.
 - School logo watermark (`TEHS LOGO TRANSPARENT.png`) on every slide except the title, at 15 % opacity in the lower-right corner.
@@ -72,6 +73,7 @@ Downloaded the original Inter variable font into [`libs/fonts/Inter-VariableFont
 - **Testing preference:** User uses Live Server extension; do not open Chrome DevTools unless explicitly asked.
 - **Full-screen behavior:** Native viewport sizing works better than transform-based centering/scaling for true fullscreen feel.
 - **Bottom scrubber is an effective fast-navigation pattern** for long decks — simple pointer math mapped to slide index.
+- **Mobile requires swipe support:** Phone browsers don't have arrow keys, so horizontal touch swipe (left = next, right = previous) is essential for presenter use on phones.
 - **Portable decks need local fonts:** Copy fonts into `libs/fonts/` inside the deck folder and reference them with relative paths so the folder can be moved to a USB drive or classroom PC without internet.
 
 ---

@@ -13,6 +13,7 @@ Turn research, lessons, or presentations into a browser-based, full-screen slide
 - Fills the entire browser window.
 - Supports keyboard navigation (← →, Space, Home, End).
 - Supports bottom-scrubber navigation (click or drag at the bottom to jump/scrub).
+- Supports touch swipe navigation on mobile (swipe left to advance, swipe right to go back).
 - Uses local background images generated via Replicate and compressed via `scripts/compress.py`.
 - Keeps required fonts inside the deck folder so the whole folder is portable (USB drive, offline classroom).
 - Exports to print-ready PDF via `scripts/html_to_pdf.py`.
@@ -110,6 +111,7 @@ slides/
   - Light slides (rare): `rgba(246,247,249,0.92)` → `rgba(246,247,249,0.75)`
 - **Full-screen mode.** Slides are `100vw × 100vh`, no letterboxing.
 - **Bottom scrubber.** Invisible 120px zone at bottom for click/drag navigation.
+- **Touch swipe.** Horizontal swipes on mobile advance (left) or rewind (right).
 - **Progress bar.** 4px teal bar at the very bottom.
 - **No CDN.** All deps are local.
 - **Portable / offline-ready.** Each deck copies its required fonts into `libs/fonts/` and references them with relative paths, so the whole folder can be moved to a USB drive or classroom PC without internet.
@@ -176,6 +178,29 @@ src: url('libs/fonts/Inter-VariableFont_opsz,wght.ttf') format('truetype');
 ### Export to PDF
 ```powershell
 python scripts/html_to_pdf.py slides/{slug}/index.html
+```
+
+## Core JS Patterns
+
+### Touch swipe for mobile
+```javascript
+const deck = document.getElementById('deck');
+let touchStartX = 0;
+let touchStartY = 0;
+const swipeThreshold = 50;
+
+deck.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+deck.addEventListener('touchend', (e) => {
+  const deltaX = e.changedTouches[0].screenX - touchStartX;
+  const deltaY = e.changedTouches[0].screenY - touchStartY;
+  if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > swipeThreshold) {
+    deltaX < 0 ? next() : prev();
+  }
+}, { passive: true });
 ```
 
 ## PDF Export Notes

@@ -20,7 +20,7 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 12. [ ] Copy required fonts into `/slides/{descriptive-slug}/libs/fonts/`
 13. [ ] Update font `@font-face` URLs to point to local `libs/fonts/`
 14. [ ] Add logos/watermarks if requested
-15. [ ] Test in browser: keyboard nav, bottom scrubber, all images load, offline-ready
+15. [ ] Test in browser: keyboard nav, bottom scrubber, swipe on mobile, all images load, offline-ready
 16. [ ] Export PDF with `scripts/html_to_pdf.py` when requested
 17. [ ] Add a card to `/slides/index.html` linking to the new deck
 18. [ ] Update `research/index.html` or relevant index if the deck should be linked
@@ -101,6 +101,7 @@ Turn research, lessons, or presentation outlines into a full-screen, offline-rea
 - [ ] All backgrounds load (check browser network tab).
 - [ ] Keyboard navigation works (← → Space Home End).
 - [ ] Bottom scrubber jumps/scrubs through slides.
+- [ ] Touch swipe works on mobile: swipe left to advance, swipe right to go back.
 - [ ] Fonts load from `libs/fonts/` inside the deck folder.
 - [ ] No external requests in the Network tab (no CDN, no repo-root `/libs/`).
 - [ ] No console errors.
