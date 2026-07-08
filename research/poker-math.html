@@ -227,8 +227,10 @@
     .toc ul {
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.35rem;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(6, auto);
+      grid-auto-flow: column;
+      gap: 0.35rem 1rem;
     }
 
     .toc a {
@@ -422,18 +424,21 @@
     <nav class="toc">
       <ul>
         <li><a href="#outs-quick">Outs Quick Table</a></li>
-        <li><a href="#starting-hands">Starting Hands</a></li>
-        <li><a href="#flop-hits">Flop Hits</a></li>
-        <li><a href="#preflop-raise">Preflop Raise (AK)</a></li>
-        <li><a href="#preflop-allin">Preflop All-In</a></li>
-        <li><a href="#draw-odds">Draw Odds</a></li>
-        <li><a href="#combined-draws">Combo Draws</a></li>
+        <li><a href="#flop-hits">Flop Hit Probabilities</a></li>
+        <li><a href="#preflop-raise">Preflop Raise — Hitting A or K with AK</a></li>
+        <li><a href="#preflop-allin">Preflop All-In Matchups</a></li>
+        <li><a href="#draw-odds">Draw Odds &amp; Outs</a></li>
+        <li><a href="#combined-draws">Combined Draws</a></li>
         <li><a href="#improving-made">Improving Made Hands</a></li>
         <li><a href="#backdoor">Backdoor Draws</a></li>
+        <li><a href="#pot-odds">Pot Odds on a Call</a></li>
         <li><a href="#flop-defense">Flop Defense</a></li>
-        <li><a href="#position-ev">Position & EV</a></li>
+        <li><a href="#blockers">Blockers</a></li>
+        <li><a href="#baby-flush">Baby Flush Vulnerability</a></li>
+        <li><a href="#position-ev">Position &amp; Expected Value</a></li>
         <li><a href="#calculator">Equity Calculator</a></li>
-        <li><a href="#chinese-vocab">Chinese Poker Vocab</a></li>
+        <li><a href="#chinese-vocab">Chinese Poker Vocabulary</a></li>
+        <li><a href="#starting-hands">Starting Hand Probabilities</a></li>
       </ul>
     </nav>
 
@@ -466,41 +471,8 @@
     </div>
     <p class="note">Mental shortcut: from the flop, outs × 4 gives a fast estimate. This table shows the cleaner rounded numbers.</p>
 
-    <h2 id="starting-hands">Starting Hand Probabilities</h2>
-    <p>Probability of being dealt specific hands before the flop. Total starting hand combos = 1,326.</p>
-
-    <div class="example">
-      <span class="example-label">Example strong hands:</span>
-      <span class="hand" aria-label="Pocket Aces"><span class="card black"><span class="rank">A</span><span class="suit">♠</span></span><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span></span>
-      <span class="hand" aria-label="Ace-King suited"><span class="card red"><span class="rank">A</span><span class="suit">♦</span></span><span class="card red"><span class="rank">K</span><span class="suit">♦</span></span></span>
-      <span class="hand" aria-label="Pocket Eights"><span class="card black"><span class="rank">8</span><span class="suit">♣</span></span><span class="card red"><span class="rank">8</span><span class="suit">♥</span></span></span>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Hand</th><th>Combos</th><th>Probability</th><th>Odds Against</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Any specific pair (AA, 88, etc.)</td><td class="num">6</td><td class="num">&lt;1%</td><td class="num">220 to 1</td></tr>
-          <tr><td>Any pocket pair 88+ (88, 99, TT, JJ, QQ, KK, AA)</td><td class="num">42</td><td class="num">3%</td><td class="num">31 to 1</td></tr>
-          <tr><td>AA or KK</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
-          <tr><td>AA, KK, or QQ</td><td class="num">18</td><td class="num">1%</td><td class="num">73 to 1</td></tr>
-          <tr><td>AK suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
-          <tr><td>AK offsuit</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
-          <tr><td>AK any (suited + offsuit)</td><td class="num">16</td><td class="num">1%</td><td class="num">82 to 1</td></tr>
-          <tr><td>AQ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
-          <tr><td>AQ offsuit</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
-          <tr><td>AJ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
-          <tr><td>KQ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
-          <tr><td>Any suited connectors 54s–QKs</td><td class="num">40</td><td class="num">3%</td><td class="num">32 to 1</td></tr>
-          <tr><td>Any two suited cards</td><td class="num">312</td><td class="num">24%</td><td class="num">3 to 1</td></tr>
-        </tbody>
-      </table>
-    </div>
-
     <h2 id="flop-hits">Flop Hit Probabilities (Unpaired Hand)</h2>
-    <p>Chances of improving an unpaired starting hand on the flop.</p>
+    <p>Chances of improving an unpaired starting hand on the flop. "Top pair" means a flop card of your highest rank — the hand you actually want to play. Note that "any pair" (32%) lumps together top, middle, and bottom pair; the more useful stat is how often you flop something you can bet for value.</p>
 
     <div class="example">
       <span class="example-label">Example:</span>
@@ -516,17 +488,47 @@
           <tr><th>Flop result</th><th>Outs</th><th>Probability</th><th>Odds Against</th></tr>
         </thead>
         <tbody>
-          <tr><td>Hit at least one pair<br>(any pair)</td><td class="num">—</td><td class="num">32%</td><td class="num">2 to 1</td></tr>
-          <tr><td>Hit two pair</td><td class="num">—</td><td class="num">2%</td><td class="num">48 to 1</td></tr>
           <tr><td>Hit trips<br>(3 of a kind)</td><td class="num">—</td><td class="num">1%</td><td class="num">76 to 1</td></tr>
-          <tr><td>Hit a set with a pocket pair</td><td class="num">2</td><td class="num">12%</td><td class="num">7 to 1</td></tr>
           <tr><td>Flopped flush with two suited cards</td><td class="num">—</td><td class="num">1%</td><td class="num">124 to 1</td></tr>
-          <tr><td>Flopped flush draw with two suited cards</td><td class="num">9</td><td class="num">11%</td><td class="num">8 to 1</td></tr>
-          <tr><td>Open-ended straight draw</td><td class="num">8</td><td class="num">10%</td><td class="num">9 to 1</td></tr>
+          <tr><td>Hit two pair</td><td class="num">—</td><td class="num">2%</td><td class="num">48 to 1</td></tr>
           <tr><td>Gutshot straight draw</td><td class="num">4</td><td class="num">9%</td><td class="num">10 to 1</td></tr>
+          <tr><td>Open-ended straight draw</td><td class="num">8</td><td class="num">10%</td><td class="num">9 to 1</td></tr>
+          <tr><td>Flopped flush draw with two suited cards</td><td class="num">9</td><td class="num">11%</td><td class="num">8 to 1</td></tr>
+          <tr><td>Hit a set with a pocket pair</td><td class="num">2</td><td class="num">12%</td><td class="num">7 to 1</td></tr>
+          <tr><td>Hit top pair<br>(unpaired hand, e.g. AK → flop has an A)</td><td class="num">3</td><td class="num">17%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Hit at least one pair<br>(any pair)</td><td class="num">—</td><td class="num">32%</td><td class="num">2 to 1</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h3>Aces with a Small Kicker (A2–A9)</h3>
+    <p>With a baby Ace like <strong>A4</strong>, <strong>A6</strong>, or <strong>A8</strong>, hitting your kicker does <strong>not</strong> give you top pair. To make top pair you need an Ace on the flop; the kicker only matters when paired. This makes the "hit a pair" stat misleading for these hands — what matters is whether the pair is the Ace.</p>
+
+    <div class="example">
+      <span class="example-label">Example:</span>
+      <span class="hand" aria-label="Ace six"><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span><span class="card black"><span class="rank">6</span><span class="suit">♠</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="Six three two"><span class="card black"><span class="rank">6</span><span class="suit">♣</span></span><span class="card red"><span class="rank">3</span><span class="suit">♦</span></span><span class="card black"><span class="rank">2</span><span class="suit">♠</span></span></span>
+      <span>= middle pair, not top pair. Kicker is useless.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Result</th><th>Outs</th><th>Probability</th><th>Odds Against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hit two pair (Ace + kicker)</td><td class="num">—</td><td class="num">2%</td><td class="num">48 to 1</td></tr>
+          <tr><td>Hit a wheel draw (A2–A5 only, need 2-3-4)</td><td class="num">3</td><td class="num">8%</td><td class="num">12 to 1</td></tr>
+          <tr><td>Hit trips (three Aces)</td><td class="num">2</td><td class="num">12%</td><td class="num">7 to 1</td></tr>
+          <tr><td>Hit trips (three kickers)</td><td class="num">2</td><td class="num">12%</td><td class="num">7 to 1</td></tr>
+          <tr><td>Hit an Ace (top pair, weak kicker)</td><td class="num">3</td><td class="num">18%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Hit the kicker (middle or bottom pair)</td><td class="num">3</td><td class="num">18%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Hit either Ace or kicker (any pair)</td><td class="num">6</td><td class="num">32%</td><td class="num">2 to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Key takeaway: with a baby Ace, you flop <strong>top pair only 18% of the time</strong>, and when you do, your kicker is dominated by every other Ace. You also flop a kicker pair 18% of the time — that pair is at best middle pair. Real equity of a baby Ace on a random flop is much weaker than the "32% any pair" headline number suggests.</p>
 
     <h2 id="preflop-raise">Preflop Raise — Hitting A or K with AK</h2>
     <p>You raise with <strong>A-K</strong>. There are 6 cards left in the deck that help you (3 Aces + 3 Kings) out of 50 unseen. How often do you hit at least one?</p>
@@ -543,13 +545,13 @@
           <tr><th>Street</th><th>Outs</th><th>Hit on this card</th><th>Cumulative by this street</th></tr>
         </thead>
         <tbody>
-          <tr><td>Flop<br>(3 cards)</td><td class="num">6</td><td class="num">32%</td><td class="num">32%</td></tr>
-          <tr><td>Turn<br>(if missed flop)</td><td class="num">6</td><td class="num">13%</td><td class="num">41%</td></tr>
-          <tr><td>River<br>(if missed flop+turn)</td><td class="num">6</td><td class="num">13%</td><td class="num">49%</td></tr>
+          <tr><td>Flop<br>(3 cards)</td><td class="num">6</td><td class="num">32%</td><td class="num">38%</td></tr>
+          <tr><td>Turn<br>(if missed flop)</td><td class="num">6</td><td class="num">13%</td><td class="num">45%</td></tr>
+          <tr><td>River<br>(if missed flop+turn)</td><td class="num">6</td><td class="num">13%</td><td class="num">50%</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Reading the table: you have a <strong>32% chance</strong> to hit A or K on the flop. If you miss, the turn gives you a <strong>13% chance</strong> (6 outs out of 47 unseen). If you miss again, the river gives another <strong>13% chance</strong> (6 out of 46). Across all 5 community cards, you hit A or K about <strong>49% of the time</strong> — nearly a coin flip.</p>
+    <p class="note">Reading the table: you have a <strong>38% chance</strong> to hit A or K on the flop. If you miss, the turn gives you a <strong>13% chance</strong> (6 outs out of 47 unseen). If you miss again, the river gives another <strong>13% chance</strong> (6 out of 46). Across all 5 community cards, you hit A or K about <strong>50% of the time</strong> — nearly a coin flip.</p>
 
     <h2 id="preflop-allin">Preflop All-In Matchups</h2>
     <p>Heads-up equity when both players are all-in preflop. Numbers are win percentages (tie excluded). Use these as a baseline for shoving, calling shoves, and evaluating coolers.</p>
@@ -568,13 +570,13 @@
           <tr><th>Matchup</th><th>Type</th><th>Favorites wins</th><th>Underdog wins</th><th>Takeaway</th></tr>
         </thead>
         <tbody>
-          <tr><td>AK vs TT</td><td>Overcards vs pair</td><td class="num">TT 57%</td><td class="num">AK 43%</td><td>"Coin flip" that isn't — pair has the edge</td></tr>
-          <tr><td>AK vs QJs</td><td>Two overcards vs suited connectors</td><td class="num">AK 61%</td><td class="num">QJs 39%</td><td>AK dominates, but suited connectors have play</td></tr>
-          <tr><td>AK vs AJ</td><td>Domination<br>(shared ace)</td><td class="num">AK 74%</td><td class="num">AJ 26%</td><td>AJ is crushed — kicker dominated</td></tr>
-          <tr><td>AK vs T9s</td><td>Two overcards vs suited connector</td><td class="num">AK 60%</td><td class="num">T9s 40%</td><td>Live suited connector, but well behind</td></tr>
-          <tr><td>AK vs 86</td><td>Two overcards vs trash</td><td class="num">AK 69%</td><td class="num">86 31%</td><td>Offsuit undercards are dead money</td></tr>
-          <tr><td>KK vs JJ</td><td>Overpair vs underpair</td><td class="num">KK 81%</td><td class="num">JJ 19%</td><td>Classic cooler — JJ wins 1 in 5</td></tr>
           <tr><td>KK vs 86</td><td>Overpair vs trash</td><td class="num">KK 88%</td><td class="num">86 12%</td><td>Pair of kings vs two undercards — near lock</td></tr>
+          <tr><td>KK vs JJ</td><td>Overpair vs underpair</td><td class="num">KK 81%</td><td class="num">JJ 19%</td><td>Classic cooler — JJ wins 1 in 5</td></tr>
+          <tr><td>AK vs AJ</td><td>Domination<br>(shared ace)</td><td class="num">AK 74%</td><td class="num">AJ 26%</td><td>AJ is crushed — kicker dominated</td></tr>
+          <tr><td>AK vs 86</td><td>Two overcards vs trash</td><td class="num">AK 69%</td><td class="num">86 31%</td><td>Offsuit undercards are dead money</td></tr>
+          <tr><td>AK vs QJs</td><td>Two overcards vs suited connectors</td><td class="num">AK 61%</td><td class="num">QJs 39%</td><td>AK dominates, but suited connectors have play</td></tr>
+          <tr><td>AK vs T9s</td><td>Two overcards vs suited connector</td><td class="num">AK 60%</td><td class="num">T9s 40%</td><td>Live suited connector, but well behind</td></tr>
+          <tr><td>AK vs TT</td><td>Overcards vs pair</td><td class="num">TT 57%</td><td class="num">AK 43%</td><td>"Coin flip" that isn't — pair has the edge</td></tr>
         </tbody>
       </table>
     </div>
@@ -597,11 +599,11 @@
           <tr><th>Draw</th><th>Outs</th><th>By River (%)</th><th>Odds Against</th></tr>
         </thead>
         <tbody>
-          <tr><td>Flush draw</td><td class="num">9</td><td class="num">35%</td><td class="num">2 to 1</td></tr>
-          <tr><td>Open-ended straight draw</td><td class="num">8</td><td class="num">31%</td><td class="num">2 to 1</td></tr>
-          <tr><td>Gutshot straight draw</td><td class="num">4</td><td class="num">16%</td><td class="num">5 to 1</td></tr>
           <tr><td>Pair to trips / set</td><td class="num">2</td><td class="num">8%</td><td class="num">12 to 1</td></tr>
+          <tr><td>Gutshot straight draw</td><td class="num">4</td><td class="num">16%</td><td class="num">5 to 1</td></tr>
           <tr><td>Overcards to pair</td><td class="num">6</td><td class="num">24%</td><td class="num">3 to 1</td></tr>
+          <tr><td>Open-ended straight draw</td><td class="num">8</td><td class="num">31%</td><td class="num">2 to 1</td></tr>
+          <tr><td>Flush draw</td><td class="num">9</td><td class="num">35%</td><td class="num">2 to 1</td></tr>
         </tbody>
       </table>
     </div>
@@ -623,11 +625,12 @@
           <tr><th>Scenario</th><th>Outs</th><th>By River (%)</th><th>Odds Against</th><th>Notes</th></tr>
         </thead>
         <tbody>
-          <tr><td>Pair + flush draw</td><td class="num">11</td><td class="num">42%</td><td class="num">1.4 to 1</td><td>2 trips + 9 flush</td></tr>
           <tr><td>Pair + open-ended straight draw</td><td class="num">10</td><td class="num">38%</td><td class="num">1.6 to 1</td><td>2 trips + 8 straight</td></tr>
-          <tr><td>Flush draw + open-ended straight draw</td><td class="num">15</td><td class="num">54%</td><td class="num">0.9 to 1</td><td>9 flush + 8 straight, minus shared outs</td></tr>
+          <tr><td>Pair + flush draw</td><td class="num">11</td><td class="num">42%</td><td class="num">1.4 to 1</td><td>2 trips + 9 flush</td></tr>
           <tr><td>Flush draw + gutshot</td><td class="num">12</td><td class="num">45%</td><td class="num">1.2 to 1</td><td>9 flush + 4 straight</td></tr>
+          <tr><td>Two overcards + flush draw</td><td class="num">13</td><td class="num">47%</td><td class="num">1.1 to 1</td><td>6 pair + 9 flush<br>(minus 2 overlap)</td></tr>
           <tr><td>Pair + flush draw + gutshot</td><td class="num">14</td><td class="num">51%</td><td class="num">1.0 to 1</td><td>2 trips + 9 flush + 4 straight<br>(minus overlap)</td></tr>
+          <tr><td>Flush draw + open-ended straight draw</td><td class="num">15</td><td class="num">54%</td><td class="num">1 to 1</td><td>9 flush + 8 straight, minus shared outs</td></tr>
         </tbody>
       </table>
     </div>
@@ -649,10 +652,10 @@
           <tr><th>Made hand → Improved hand</th><th>Outs</th><th>By River (%)</th><th>Odds Against</th></tr>
         </thead>
         <tbody>
-          <tr><td>Set → full house or quads</td><td class="num">7</td><td class="num">28%</td><td class="num">3 to 1</td></tr>
           <tr><td>Two pair → full house</td><td class="num">4</td><td class="num">16%</td><td class="num">5 to 1</td></tr>
-          <tr><td>Trips → full house or quads</td><td class="num">7</td><td class="num">28%</td><td class="num">3 to 1</td></tr>
           <tr><td>Top pair → two pair or trips</td><td class="num">5</td><td class="num">20%</td><td class="num">4 to 1</td></tr>
+          <tr><td>Set → full house or quads</td><td class="num">7</td><td class="num">28%</td><td class="num">3 to 1</td></tr>
+          <tr><td>Trips → full house or quads</td><td class="num">7</td><td class="num">28%</td><td class="num">3 to 1</td></tr>
         </tbody>
       </table>
     </div>
@@ -674,12 +677,60 @@
           <tr><th>Backdoor draw</th><th>Probability by River</th><th>Odds Against</th><th>Notes</th></tr>
         </thead>
         <tbody>
-          <tr><td>Runner-runner flush<br>(one card to a flush on flop)</td><td class="num">4%</td><td class="num">23 to 1</td><td>Need turn + river both same suit</td></tr>
           <tr><td>Runner-runner straight<br>(three connected cards, 2 gaps)</td><td class="num">2%</td><td class="num">67 to 1</td><td>e.g., 5-7-9 needs 6+8</td></tr>
           <tr><td>Runner-runner straight<br>(three to a straight)</td><td class="num">3%</td><td class="num">33 to 1</td><td>e.g., 5-6-7 needs 4+8 or 8+9</td></tr>
+          <tr><td>Runner-runner flush<br>(one card to a flush on flop)</td><td class="num">4%</td><td class="num">23 to 1</td><td>Need turn + river both same suit</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h2 id="pot-odds">Pot Odds on a Call</h2>
+    <p>You call a preflop raise, the flop comes, and the bettor makes a continuation bet. Before you decide, know exactly what price you are getting and what equity your hand needs. The chart below shows your pot odds and the required minimum equity for common bet sizes.</p>
+
+    <div class="example">
+      <span class="example-label">Example:</span>
+      <span>Flop pot is 100. Villain bets 50 (½ pot). You must call 50. Pot odds are (100 + 50) : 50 = 3 to 1, so you need at least 25% equity to break even on a call.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bet Size</th><th>Pot Odds on a Call</th><th>Required Equity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>¼ pot</td><td class="num">5 to 1</td><td class="num">17%</td></tr>
+          <tr><td>⅓ pot</td><td class="num">4 to 1</td><td class="num">20%</td></tr>
+          <tr><td>½ pot</td><td class="num">3 to 1</td><td class="num">25%</td></tr>
+          <tr><td>⅔ pot</td><td class="num">2.5 to 1</td><td class="num">29%</td></tr>
+          <tr><td>¾ pot</td><td class="num">2.33 to 1</td><td class="num">30%</td></tr>
+          <tr><td>1× pot</td><td class="num">2 to 1</td><td class="num">33%</td></tr>
+          <tr><td>1.5× pot</td><td class="num">1.67 to 1</td><td class="num">38%</td></tr>
+          <tr><td>2× pot</td><td class="num">1.5 to 1</td><td class="num">40%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Required equity = call amount ÷ (final pot after your call). If your hand's chance to improve by the river equals or exceeds that number, calling is mathematically profitable (ignoring future betting).</p>
+
+    <h3>Common Defender Hands vs. Bet Sizes</h3>
+    <p>The table pairs typical made-hand and drawing situations with the bet sizes where a call is roughly breakeven by the river.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Your Hand</th><th>Outs</th><th>Draw to</th><th>By-River Equity</th><th>Can call up to</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pair on the flop</td><td class="num">2</td><td>Trips / set</td><td class="num">8%</td><td>Only if implied odds are huge</td></tr>
+          <tr><td>Pocket pair</td><td class="num">2</td><td>Set by river</td><td class="num">8%</td><td>Only if implied odds are huge</td></tr>
+          <tr><td>Bottom pair</td><td class="num">5</td><td>Two pair or trips</td><td class="num">20%</td><td>⅓ pot</td></tr>
+          <tr><td>Open-ended straight draw</td><td class="num">8</td><td>Straight</td><td class="num">31%</td><td>~¾ pot</td></tr>
+          <tr><td>Flush draw (two suited cards in hand)</td><td class="num">9</td><td>Flush</td><td class="num">35%</td><td>Just over 1× pot</td></tr>
+          <tr><td>Pair + flush draw</td><td class="num">11</td><td>Trips or flush</td><td class="num">42%</td><td>~1.3× pot</td></tr>
+          <tr><td>Flush draw + overcard</td><td class="num">12</td><td>Flush or pair</td><td class="num">45%</td><td>~1.5× pot</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">These are raw flop-to-river equities. If you are facing a turn barrel after calling flop, you are paying twice — tighten the calling range. Conversely, if villain rarely bets turns, you may call a flop bet slightly wider because you see both cards cheaply.</p>
 
     <h2 id="flop-defense">Flop Defense — What Does the Raiser Have?</h2>
     <p>You called preflop and face a continuation bet. Before you react, map the raiser's range. The chart below shows the distribution of a standard <strong>~20% 6-max opening range</strong> across four flop textures — the texture drives almost everything.</p>
@@ -814,14 +865,14 @@
           <tr><th>Holding (raiser)</th><th>Dry K-8-4</th><th>Wet J-T-9</th><th>Mono 7-4-2</th><th>Paired Q-Q-5</th></tr>
         </thead>
         <tbody>
-          <tr><td>Overpair (AA–KK)</td><td class="num">4%</td><td class="num">5%</td><td class="num">5%</td><td class="num">5%</td></tr>
-          <tr><td>Top pair / trips of top card</td><td class="num">22%</td><td class="num">13%</td><td class="num">2%</td><td class="num">10%</td></tr>
-          <tr><td>Mid / bottom pair</td><td class="num">4%</td><td class="num">9%</td><td class="num">2%</td><td class="num">2%</td></tr>
-          <tr><td>Two pair / set / full house</td><td class="num">3%</td><td class="num">9%</td><td class="num">2%</td><td class="num">1%</td></tr>
           <tr><td>Made straight / flush</td><td class="num">—</td><td class="num">5%</td><td class="num">20%</td><td class="num">—</td></tr>
-          <tr><td>Flush draw</td><td class="num">—</td><td class="num">11%</td><td class="num">38%</td><td class="num">—</td></tr>
-          <tr><td>Straight draw</td><td class="num">—</td><td class="num">14%</td><td class="num">1%</td><td class="num">1%</td></tr>
+          <tr><td>Overpair (AA–KK)</td><td class="num">4%</td><td class="num">5%</td><td class="num">5%</td><td class="num">5%</td></tr>
           <tr><td>Pair + draw</td><td class="num">—</td><td class="num">7%</td><td class="num">4%</td><td class="num">—</td></tr>
+          <tr><td>Two pair / set / full house</td><td class="num">3%</td><td class="num">9%</td><td class="num">2%</td><td class="num">1%</td></tr>
+          <tr><td>Mid / bottom pair</td><td class="num">4%</td><td class="num">9%</td><td class="num">2%</td><td class="num">2%</td></tr>
+          <tr><td>Flush draw</td><td class="num">—</td><td class="num">11%</td><td class="num">38%</td><td class="num">—</td></tr>
+          <tr><td>Top pair / trips of top card</td><td class="num">22%</td><td class="num">13%</td><td class="num">2%</td><td class="num">10%</td></tr>
+          <tr><td>Straight draw</td><td class="num">—</td><td class="num">14%</td><td class="num">1%</td><td class="num">1%</td></tr>
           <tr><td>Air (A-high / whiffed)</td><td class="num">67%</td><td class="num">27%</td><td class="num">26%</td><td class="num">81%</td></tr>
         </tbody>
       </table>
@@ -908,10 +959,10 @@
           <tr><th>Villain draw</th><th>Normal</th><th>Your blocker effect</th><th>With blocker</th><th>Change</th></tr>
         </thead>
         <tbody>
+          <tr><td>7-8 on T-J-6</td><td class="num">16% (4 outs)</td><td class="num">Your 9 removes the only rank they need</td><td class="num">13% (3 outs)</td><td class="num">−4.0 pts</td></tr>
           <tr><td>K-Q on T-J-6</td><td class="num">31% (8 outs)</td><td class="num">Your 9 removes one out</td><td class="num">28% (7 outs)</td><td class="num">−3.6 pts</td></tr>
           <tr><td>8-Q on T-J-6</td><td class="num">31% (8 outs)</td><td class="num">Your 9 removes one out</td><td class="num">28% (7 outs)</td><td class="num">−3.6 pts</td></tr>
           <tr><td>8-9 on T-J-6</td><td class="num">31% (8 outs)</td><td class="num">Your 7 removes one out</td><td class="num">28% (7 outs)</td><td class="num">−3.6 pts</td></tr>
-          <tr><td>7-8 on T-J-6</td><td class="num">16% (4 outs)</td><td class="num">Your 9 removes the only rank they need</td><td class="num">13% (3 outs)</td><td class="num">−4.0 pts</td></tr>
         </tbody>
       </table>
     </div>
@@ -924,10 +975,10 @@
           <tr><th>Spot</th><th>Villain draw</th><th>Without blocker</th><th>With blocker</th><th>Change by river</th></tr>
         </thead>
         <tbody>
-          <tr><td>A♦7♦2♠, you hold 1 diamond</td><td class="num">Flush draw</td><td class="num">9 outs = 35%</td><td class="num">8 outs = 31%</td><td class="num">−3.5 pts</td></tr>
+          <tr><td>T♠J♣6♦, you hold 79</td><td class="num">Gutshot</td><td class="num">4 outs = 16%</td><td class="num">3 outs = 12%</td><td class="num">−4.0 pts</td></tr>
           <tr><td>9♠8♣2♦, you hold JX</td><td class="num">Open-ender</td><td class="num">8 outs = 31%</td><td class="num">7 outs = 28%</td><td class="num">−3.6 pts</td></tr>
           <tr><td>T♠J♣6♦, you hold 79</td><td class="num">Open-ender</td><td class="num">8 outs = 31%</td><td class="num">7 outs = 28%</td><td class="num">−3.6 pts</td></tr>
-          <tr><td>T♠J♣6♦, you hold 79</td><td class="num">Gutshot</td><td class="num">4 outs = 16%</td><td class="num">3 outs = 12%</td><td class="num">−4.0 pts</td></tr>
+          <tr><td>A♦7♦2♠, you hold 1 diamond</td><td class="num">Flush draw</td><td class="num">9 outs = 35%</td><td class="num">8 outs = 31%</td><td class="num">−3.5 pts</td></tr>
         </tbody>
       </table>
     </div>
@@ -949,16 +1000,16 @@
       <div class="outs-comp">
         <div class="outs-box">
           <div class="label">Killing spade by river</div>
-          <div class="big">28%</div>
-          <div class="small">7 spades left from flop to river</div>
+          <div class="big">32%</div>
+          <div class="small">8 spades left from flop to river</div>
         </div>
         <div class="outs-box">
           <div class="label">Safe runout</div>
-          <div class="big">72%</div>
+          <div class="big">68%</div>
           <div class="small">no extra spade arrives</div>
         </div>
       </div>
-      <p class="note">Simple version: once you see the flop and assume villain has a higher spade, there is about a <strong>28% chance</strong> another spade comes by the river and beats your baby flush.</p>
+      <p class="note">Simple version: once you see the flop and assume villain has a higher spade, there is about a <strong>32% chance</strong> another spade comes by the river and beats your baby flush.</p>
     </div>
 
     <h2 id="position-ev">Position & Expected Value</h2>
@@ -1070,7 +1121,7 @@
       <div class="calc-results">
         <div class="calc-result"><div class="value" id="pct">35%</div><div class="label">Win Probability</div></div>
         <div class="calc-result"><div class="value" id="odds">2 to 1</div><div class="label">Odds Against</div></div>
-        <div class="calc-result"><div class="value" id="pot-odds">3 to 1</div><div class="label">Pot Odds</div></div>
+        <div class="calc-result"><div class="value" id="calc-pot-odds">3 to 1</div><div class="label">Pot Odds</div></div>
         <div class="calc-result"><div class="value" id="break-even">22%</div><div class="label">Break-even Equity</div></div>
         <div class="calc-result"><div class="value" id="decision">Call</div><div class="label">Suggestion</div></div>
       </div>
@@ -1121,6 +1172,41 @@
       </table>
     </div>
 
+
+    <h2 id="starting-hands">Starting Hand Probabilities</h2>
+    <p>Probability of being dealt specific hands before the flop. Total starting hand combos = 1,326.</p>
+
+    <div class="example">
+      <span class="example-label">Example strong hands:</span>
+      <span class="hand" aria-label="Pocket Aces"><span class="card black"><span class="rank">A</span><span class="suit">♠</span></span><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span></span>
+      <span class="hand" aria-label="Ace-King suited"><span class="card red"><span class="rank">A</span><span class="suit">♦</span></span><span class="card red"><span class="rank">K</span><span class="suit">♦</span></span></span>
+      <span class="hand" aria-label="Pocket Eights"><span class="card black"><span class="rank">8</span><span class="suit">♣</span></span><span class="card red"><span class="rank">8</span><span class="suit">♥</span></span></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hand</th><th>Combos</th><th>Probability</th><th>Odds Against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AK suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>AQ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>AJ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>KQ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>Any specific pair (AA, 88, etc.)</td><td class="num">6</td><td class="num">&lt;1%</td><td class="num">220 to 1</td></tr>
+          <tr><td>AA or KK</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
+          <tr><td>AK offsuit</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
+          <tr><td>AQ offsuit</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
+          <tr><td>AK any (suited + offsuit)</td><td class="num">16</td><td class="num">1%</td><td class="num">82 to 1</td></tr>
+          <tr><td>AA, KK, or QQ</td><td class="num">18</td><td class="num">1%</td><td class="num">73 to 1</td></tr>
+          <tr><td>Any pocket pair 88+ (88, 99, TT, JJ, QQ, KK, AA)</td><td class="num">42</td><td class="num">3%</td><td class="num">31 to 1</td></tr>
+          <tr><td>Any suited connectors 54s–QKs</td><td class="num">40</td><td class="num">3%</td><td class="num">32 to 1</td></tr>
+          <tr><td>Any two suited cards</td><td class="num">312</td><td class="num">24%</td><td class="num">3 to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
     <footer>
       <p>Quick reference for live Texas Hold'em play. Probabilities are rounded; exact values may differ slightly due to card removal.</p>
     </footer>
@@ -1134,7 +1220,7 @@
 
     const pctEl = document.getElementById('pct');
     const oddsEl = document.getElementById('odds');
-    const potOddsEl = document.getElementById('pot-odds');
+    const potOddsEl = document.getElementById('calc-pot-odds');
     const breakEvenEl = document.getElementById('break-even');
     const decisionEl = document.getElementById('decision');
 

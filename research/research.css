@@ -229,6 +229,165 @@ a {
   font-style: italic;
 }
 
+.analogy {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12) 0%, rgba(245, 158, 11, 0.06) 100%);
+  border-left: 4px solid #f59e0b;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  color: #fbbf24;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.1);
+}
+
+.analogy strong {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+/* ── Terms Glossary (collapsed at page bottom) ────────────── */
+.terms-glossary {
+  margin: 3rem 0 1rem 0;
+  padding: 0;
+}
+
+.terms-glossary > h2 {
+  margin-bottom: 0.5rem;
+}
+
+.terms-glossary-intro {
+  color: #8b949e;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.terms-glossary details {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.terms-glossary details[open] {
+  border-color: #a855f7;
+}
+
+.terms-glossary summary {
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #c9d1d9;
+  background: rgba(168, 85, 247, 0.04);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+
+.terms-glossary summary::-webkit-details-marker {
+  display: none;
+}
+
+.terms-glossary summary::before {
+  content: '▸';
+  color: #a855f7;
+  font-size: 0.7rem;
+  transition: transform 0.15s ease;
+  display: inline-block;
+}
+
+.terms-glossary details[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.terms-glossary summary:hover {
+  background: rgba(168, 85, 247, 0.08);
+}
+
+.terms-glossary .term-count {
+  color: #6b7280;
+  font-weight: 400;
+  font-size: 0.7rem;
+  margin-left: auto;
+}
+
+.terms-glossary dl {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem 1rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.75rem;
+  row-gap: 0.3rem;
+}
+
+.terms-glossary dt {
+  color: #c9d1d9;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.terms-glossary dd {
+  margin: 0;
+  color: #8b949e;
+}
+
+.term-mark {
+  color: #a855f7;
+  font-size: 0.7em;
+  font-weight: 700;
+  vertical-align: super;
+  cursor: help;
+  margin-left: 1px;
+}
+
+.term-link {
+  color: #c9d1d9;
+  text-decoration: underline;
+  text-decoration-color: rgba(168, 85, 247, 0.55);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.term-link:hover {
+  color: #a855f7;
+  text-decoration-color: #a855f7;
+}
+
+.term-link:visited {
+  color: #c9d1d9;
+}
+
+.term-back {
+  display: inline-block;
+  color: #a855f7;
+  font-size: 0.75rem;
+  text-decoration: none;
+  margin-left: 0.4rem;
+  opacity: 0.6;
+  vertical-align: middle;
+}
+
+.term-back:hover {
+  opacity: 1;
+}
+
+.terms-glossary dt:target {
+  background: rgba(168, 85, 247, 0.12);
+  border-radius: 3px;
+  padding: 0.1rem 0.3rem;
+  margin: -0.1rem -0.3rem;
+}
+
+.terms-glossary dt:target .term-back {
+  opacity: 1;
+}
+
 .quote-author {
   color: #a855f7;
   font-style: normal;
