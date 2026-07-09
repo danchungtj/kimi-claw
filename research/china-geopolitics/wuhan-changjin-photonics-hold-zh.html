@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>武汉长进光子技术 (688635) — 应该继续持有吗？</title>
+  <style>
+    @font-face {
+      font-family: 'SimKai';
+      src: url('../fonts/simkai.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'SimKai', 'KaiTi', 'STKaiti', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active {
+      background: rgba(0, 212, 170, 0.2);
+      color: #00d4aa;
+    }
+    .back-link {
+      display: inline-block;
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+    .back-link:hover { color: #00d4aa; }
+    .post-date {
+      font-size: 0.875rem;
+      color: #8b949e;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    h1 {
+      margin-top: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #e6edf3;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e6edf3;
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 0.5rem;
+    }
+    h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    p { margin-bottom: 1.5rem; }
+    a { color: #58a6ff; }
+    .meta {
+      color: #8b949e;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+    .exec-summary {
+      background: #161b22;
+      border: 1px solid #00d4aa;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .exec-summary h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      color: #00d4aa;
+      border: none;
+      padding: 0;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0 0.3rem;
+    }
+    .stat-chip {
+      background: rgba(0, 212, 170, 0.1);
+      color: #00d4aa;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    .stat-chip.red {
+      background: rgba(248, 81, 73, 0.1);
+      color: #f85149;
+    }
+    .stat-chip.yellow {
+      background: rgba(210, 153, 34, 0.1);
+      color: #d29a22;
+    }
+    .highlight {
+      background: rgba(88, 166, 255, 0.1);
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .warning {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid #fbbf24;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .danger {
+      background: rgba(248, 81, 73, 0.1);
+      border-left: 3px solid #f85149;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .success {
+      background: rgba(35, 197, 94, 0.1);
+      border-left: 3px solid #23c55e;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #21262d;
+    }
+    th {
+      background: #161b22;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    tr:hover { background: rgba(88, 166, 255, 0.05); }
+    ul, ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+    li { margin-bottom: 0.5rem; }
+    .references {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 2px solid #21262d;
+    }
+    .references li {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+    .price-banner {
+      background: linear-gradient(135deg, #161b22 0%, #1f2937 100%);
+      border: 1px solid #00d4aa;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .price-banner .label {
+      font-size: 0.875rem;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .price-banner .price {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin: 0.5rem 0;
+    }
+    .price-banner .return {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #23c55e;
+    }
+    .price-banner .entry {
+      font-size: 0.875rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .decision-box {
+      background: #161b22;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .decision-box h3 {
+      margin-top: 0;
+      color: #a855f7;
+    }
+    .quote {
+      background: #161b22;
+      border-left: 3px solid #a855f7;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+    }
+    .quote-author {
+      color: #a855f7;
+      font-style: normal;
+      margin-top: 0.5rem;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← 返回研究索引</a>
+      <div class="lang-toggle">
+        <a href="wuhan-changjin-photonics-hold.html">English</a>
+        <a href="wuhan-changjin-photonics-hold-zh.html" class="active">中文</a>
+      </div>
+      <span class="post-date">2026年5月 · 投资分析</span>
+    </div>
+
+    <h1>武汉长进光子技术 (688635)</h1>
+    <div class="meta">科创板 · 特种光纤 · IPO分析：应该继续持有吗？</div>
+
+    <div class="price-banner">
+      <div class="label">当前价格</div>
+      <div class="price">¥612</div>
+      <div class="return">较您的买入价¥40上涨 +1,430%</div>
+      <div class="entry">市值：约574亿元 | 上市日期：2026年5月27日</div>
+    </div>
+
+    <div class="exec-summary">
+      <h2>您的持仓一览</h2>
+      <p><strong>您以¥40（IPO前配股）买入。</strong> 上市首日开盘¥530+，收盘¥659.99（+1,510%）。截至今日：约¥612。</p>
+      <p style="color:#00d4aa;font-weight:700;">每股利润：¥572（14.3倍回报）</p>
+      <div class="stats-row">
+        <span class="stat-chip">买入价：¥40</span>
+        <span class="stat-chip">当前价：¥612</span>
+        <span class="stat-chip">回报率：+1,430%</span>
+        <span class="stat-chip">市盈率：约616倍</span>
+      </div>
+    </div>
+
+    <h2>1. 公司做什么业务？</h2>
+
+    <p>武汉长进光子技术股份有限公司主要生产<strong>特种光纤</strong>——具体是"增益光纤"，是光纤激光器和光放大器实现功能的核心材料。</p>
+
+    <h3>主要产品（2025年营收构成）</h3>
+    <table>
+      <tr>
+        <th>产品</th>
+        <th>营收</th>
+        <th>占比</th>
+        <th>说明</th>
+      </tr>
+      <tr>
+        <td><strong>掺镱光纤</strong></td>
+        <td>¥1.105亿</td>
+        <td>约45%</td>
+        <td>工业激光切割/焊接（6.5kW、12kW）</td>
+      </tr>
+      <tr>
+        <td><strong>基础型掺稀土光纤</strong></td>
+        <td>¥2.18亿</td>
+        <td>约88%</td>
+        <td>核心产品合计（掺镱+掺铒光纤）</td>
+      </tr>
+      <tr>
+        <td><strong>功能增强型掺稀土光纤</strong></td>
+        <td>¥0.17亿</td>
+        <td>约7%</td>
+        <td>保偏、抗辐照等定制化产品</td>
+      </tr>
+      <tr>
+        <td><strong>其他产品</strong></td>
+        <td>¥0.10亿</td>
+        <td>约4%</td>
+        <td>无源光纤、传能光纤等</td>
+      </tr>
+    </table>
+
+    <img src="../images/changjin-photonics/revenue-breakdown.jpg" alt="2025年营收构成" style="max-width: 100%; border-radius: 8px; margin: 1.5rem 0;">
+
+    <h3>下游应用领域</h3>
+    <table>
+      <tr>
+        <th>应用领域</th>
+        <th>营收占比</th>
+        <th>说明</th>
+      </tr>
+      <tr>
+        <td><strong>先进制造</strong></td>
+        <td>>60%</td>
+        <td>工业激光切割/焊接系统</td>
+      </tr>
+      <tr>
+        <td><strong>光通信</strong></td>
+        <td>>20%</td>
+        <td>400G/800G网络、数据中心互联</td>
+      </tr>
+      <tr>
+        <td><strong>国防军工及新兴领域</strong></td>
+        <td><5%</td>
+        <td>军事、航空航天、医疗——"尚未形成有效营收支撑"</td>
+      </tr>
+    </table>
+
+    <img src="../images/changjin-photonics/product-overview.jpg" alt="特种光纤工作原理" style="max-width: 100%; border-radius: 8px; margin: 1.5rem 0;">
+
+    <div class="highlight">
+      <strong>投资逻辑：</strong>长进光子打破外国垄断，实现了光子产业链关键上游材料的"自主可控"。
+    </div>
+
+    <h2>2. 华为关联</h2>
+
+    <p>华为旗下<strong>哈勃投资</strong>持有长进光子<strong>2.85%</strong>的股份（IPO后）。</p>
+
+    <div class="warning">
+      <strong>招股书确认：</strong>2023年3月"特别权利已终止"，无独家供货协议披露。
+      <br><br>
+      <strong>国防军工收入：</strong>"尚未形成有效支撑"
+    </div>
+
+    <p>"华为概念股"标签在技术上准确（他们持有股份），但市场暗示的深度技术整合是<strong>投机性的</strong>。</p>
+
+    <h2>3. 竞争问题</h2>
+
+    <div class="danger">
+      <strong>⚠️ 关键风险：</strong>长进光子最大的客户同时也是潜在竞争对手。
+    </div>
+
+    <p><strong>招股书明确声明：</strong></p>
+    <div class="quote">
+      "公司主要客户锐科激光、创鑫激光已具备特种光纤自供能力"
+      <span class="quote-author">——关键客户锐科激光和创鑫激光已具备内部特种光纤生产能力</span>
+    </div>
+
+    <div class="danger">
+      <strong>⚠️ 重要新闻（2026年4月）：</strong>创鑫激光在投资者交流会上宣布：2026年底<strong>自供率将达到90%以上</strong>，并计划对外销售掺稀土光纤——直接与长进光子竞争。
+    </div>
+
+    <div class="danger">
+      <strong>⚠️ 美国实体清单风险：</strong>锐科激光和客户B（军工）均被列入美国实体清单——供应链中断风险。
+    </div>
+
+    <img src="../images/changjin-photonics/competition-risk.jpg" alt="客户集中度风险" style="max-width: 100%; border-radius: 8px; margin: 1.5rem 0;">
+
+    <h3>既是客户又是竞争对手</h3>
+    <table>
+      <tr>
+        <th>公司</th>
+        <th>角色</th>
+        <th>风险等级</th>
+      </tr>
+      <tr>
+        <td><strong>锐科激光 (300747)</strong></td>
+        <td>中国光纤激光器市场25%+份额</td>
+        <td class="stat-chip red">高</td>
+      </tr>
+      <tr>
+        <td><strong>创鑫激光</strong></td>
+        <td>主要客户，已具备内部生产能力</td>
+        <td class="stat-chip red">高</td>
+      </tr>
+      <tr>
+        <td><strong>杰普特 (688025)</strong></td>
+        <td>客户 + 12.24%股东</td>
+        <td class="stat-chip yellow">中</td>
+      </tr>
+    </table>
+
+    <div class="danger">
+      <strong>招股书警告：</strong>"极端情况下可能出现<strong>收入下滑50%以上甚至亏损</strong>"——若客户增加自供。
+    </div>
+
+    <h2>3b. 原材料风险（隐藏的脆弱性）</h2>
+
+    <div class="warning">
+      <strong>⚠️ 供应链风险：</strong>长进光子严重依赖进口材料：
+    </div>
+
+    <table>
+      <tr>
+        <th>材料</th>
+        <th>进口依赖度</th>
+        <th>风险等级</th>
+      </tr>
+      <tr>
+        <td>光纤涂料</td>
+        <td>约97%进口</td>
+        <td class="stat-chip red">极高</td>
+      </tr>
+      <tr>
+        <td>石英管材</td>
+        <td>约62%进口</td>
+        <td class="stat-chip yellow">高</td>
+      </tr>
+      <tr>
+        <td>稀土</td>
+        <td>国产</td>
+        <td class="stat-chip">低</td>
+      </tr>
+    </table>
+
+    <p>这创造了一个<strong>反直觉的风险</strong>：长进光子受益于"国产替代"叙事，但其自身供应链仍依赖进口。</p>
+
+    <h2>4. 财务状况检验</h2>
+
+    <table>
+      <tr>
+        <th>指标</th>
+        <th>2023年</th>
+        <th>2024年</th>
+        <th>2025年</th>
+        <th>趋势</th>
+      </tr>
+      <tr>
+        <td>营收（亿元）</td>
+        <td>1.45</td>
+        <td>1.92</td>
+        <td>2.47</td>
+        <td class="stat-chip">增长</td>
+      </tr>
+      <tr>
+        <td>营收同比增长</td>
+        <td>33.56%</td>
+        <td>32.58%</td>
+        <td>28.79%</td>
+        <td class="stat-chip yellow">放缓</td>
+      </tr>
+      <tr>
+        <td>净利润（万元）</td>
+        <td>5,466</td>
+        <td>7,576</td>
+        <td>9,564</td>
+        <td class="stat-chip">增长</td>
+      </tr>
+      <tr>
+        <td>净利润同比增长</td>
+        <td>48.60%</td>
+        <td>38.60%</td>
+        <td>26.25%</td>
+        <td class="stat-chip yellow">放缓</td>
+      </tr>
+      <tr>
+        <td>毛利率</td>
+        <td>69.31%</td>
+        <td>69.13%</td>
+        <td>65.06%</td>
+        <td class="stat-chip yellow">下降</td>
+      </tr>
+    </table>
+
+    <h3>单价问题</h3>
+    <p>掺镱光纤平均售价三年内下降近<strong>20%</strong>：</p>
+    <ul>
+      <li>2023年：¥24.32/米</li>
+      <li>2025年：¥19.93/米</li>
+    </ul>
+    <p>公司归因于"行业竞争加剧和客户年度降价"——<strong>结构性的，非周期性的</strong>。</p>
+
+    <h2>5. 行业概况与市场空间</h2>
+
+    <table>
+      <tr>
+        <th>市场</th>
+        <th>2024年规模</th>
+        <th>2028年预测</th>
+        <th>复合增速</th>
+      </tr>
+      <tr>
+        <td>全球特种光纤</td>
+        <td>$23亿</td>
+        <td>$34亿</td>
+        <td>约10%</td>
+      </tr>
+      <tr>
+        <td>中国特种光纤</td>
+        <td>¥84亿</td>
+        <td>¥131亿</td>
+        <td>约12%</td>
+      </tr>
+      <tr>
+        <td>中国掺稀土光纤</td>
+        <td>¥29.5亿</td>
+        <td>¥47亿</td>
+        <td>约12%</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <strong>增长驱动：</strong>AI数据中心建设（400G/800G网络）、低轨卫星互联网、工业激光切割普及、国防激光武器。
+    </div>
+
+    <h2>6. 管理团队与技术</h2>
+
+    <table>
+      <tr>
+        <th>方面</th>
+        <th>详情</th>
+      </tr>
+      <tr>
+        <td><strong>创始人</strong></td>
+        <td>李进延——华中科技大学教授，20+年特种光纤研发</td>
+      </tr>
+      <tr>
+        <td><strong>技术来源</strong></td>
+        <td>从华中科技大学受让6项专利</td>
+      </tr>
+      <tr>
+        <td><strong>IPO募资用途</strong></td>
+        <td>¥7.8亿用于生产基地+研发中心</td>
+      </tr>
+      <tr>
+        <td><strong>产能规划</strong></td>
+        <td>年产特种光纤20,000公里+空芯光纤18,500公里</td>
+      </tr>
+    </table>
+
+    <h2>7. 华为投资详情</h2>
+
+    <table>
+      <tr>
+        <th>项目</th>
+        <th>详情</th>
+      </tr>
+      <tr>
+        <td><strong>投资时间</strong></td>
+        <td>2022年8月</td>
+      </tr>
+      <tr>
+        <td><strong>IPO前持股</strong></td>
+        <td>3.8%</td>
+      </tr>
+      <tr>
+        <td><strong>IPO后持股</strong></td>
+        <td>2.85%</td>
+      </tr>
+      <tr>
+        <td><strong>投资类型</strong></td>
+        <td>战略供应链投资</td>
+      </tr>
+      <tr>
+        <td><strong>商业协议</strong></td>
+        <td>招股书<strong>未披露</strong></td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      <strong>关键洞察：</strong>华为关系为纯股权投资。未见独家供货协议、联合开发协议或特殊商业条款披露。
+    </div>
+
+    <h2>8. 估值——硬数字</h2>
+
+    <div class="exec-summary">
+      <h2>616倍市盈率——意味着什么？</h2>
+      <p>按当前价格（约¥612）和2025年净利润（¥9,564万）：</p>
+      <p style="font-size:1.3rem;"><strong>隐含收益率：约0.16%</strong></p>
+      <p>若利润保持不变，需要<strong>超过600年</strong>的盈利才能等于当前市场价格。</p>
+      <p style="color:#f85149;font-weight:700;">按50倍市盈率计算需市值574亿元：要达到¥11.5亿净利润（是当前的12倍）</p>
+    </div>
+
+    <table>
+      <tr>
+        <th>估值情景</th>
+        <th>需达净利润</th>
+        <th>需增长倍数</th>
+      </tr>
+      <tr>
+        <td>50倍市盈率（合理）</td>
+        <td>¥11.5亿</td>
+        <td>当前12倍</td>
+      </tr>
+      <tr>
+        <td>100倍市盈率（乐观）</td>
+        <td>¥5.74亿</td>
+        <td>当前6倍</td>
+      </tr>
+      <tr>
+        <td>200倍市盈率（成长溢价）</td>
+        <td>¥2.87亿</td>
+        <td>当前3倍</td>
+      </tr>
+    </table>
+
+    <h2>9. 决策框架</h2>
+
+    <div class="decision-box">
+      <h3>持有理由</h3>
+      <ul>
+        <li>AI数据中心建设大幅扩展特种光纤TAM</li>
+        <li>成功渗透国防/航空航天垂直领域</li>
+        <li>竞争对手未能扩大内部生产</li>
+        <li>持续替代外国竞争对手</li>
+        <li>若被纳入主要指数，技术面突破</li>
+      </ul>
+    </div>
+
+    <div class="decision-box">
+      <h3>卖出理由（获利了结）</h3>
+      <ul>
+        <li>616倍市盈率已反映完美甚至超预期的未来</li>
+        <li>客户（锐科、创鑫）是生存威胁</li>
+        <li>单价下降是结构性的，非周期性的</li>
+        <li>小公司（¥2.47亿营收）享受大市值定价</li>
+        <li>解禁期到期将压低股价</li>
+        <li>首日换手率77.5% = 大量动量投资者将成卖家</li>
+      </ul>
+    </div>
+
+    <h2>7. 三个问题</h2>
+
+    <ol>
+      <li>
+        <strong>您能否说出一条可信的路径，让这家¥9,500万净利润的公司产生¥6-12倍的利润增长来支撑当前市值？</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">如果不能，估值就很难站住脚。</p>
+      </li>
+      <li>
+        <strong>是什么阻止了锐科和创鑫——他们控制着下游50%+市场份额且已具备内部光纤能力——减少或停止外部采购？</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">招股书说他们可以。问题是他們是否会这样做。</p>
+      </li>
+      <li>
+        <strong>考虑到无披露的商业协议，2.85%的华为/哈勃持股是否值得比DCF估值高出¥600亿的溢价？</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">叙事是真实的，但经济利益是投机性的。</p>
+      </li>
+    </ol>
+
+    <h2>11. 结论</h2>
+
+    <div class="success">
+      <strong>公司：</strong>合法的业务，拥有真正的技术、真正的客户、在中国工业供应链中真正的角色。
+    </div>
+
+    <div class="danger">
+      <strong>问题：</strong>完全是<strong>价格问题</strong>。以¥40（44倍市盈率），可以构建合理的投资案例。以¥612（616倍市盈率），市场已定价了转型性的、数十年 dominance 的预期。
+    </div>
+
+    <div class="highlight">
+      <strong>对早期投资者（如您）：</strong>您坐拥14倍回报。问题不在于公司是否优秀——而在于未来是否值得您付出14倍的买入价。历史表明，科创板"超级溢价"IPO首日涨幅在限售期到期时有强烈均值回归倾向。
+    </div>
+
+    <p style="font-size:1.1rem;margin-top:2rem;"><strong>您的决定：持有追求10倍增长，还是现在落袋14倍利润？</strong></p>
+
+    <h2>参考资料</h2>
+    <ol class="references">
+      <li><a href="https://pdf.dfcfw.com/pdf/H2_AN202605211822652349_1.pdf" target="_blank">武汉长进光子技术股份有限公司 (2026). <em>招股说明书</em>. 上海证券交易所科创板.</a></li>
+      <li><a href="https://wap.stockstar.com/detail/SN2026052500030194" target="_blank">上市公告书. 证券之星.</a></li>
+      <li><a href="https://finance.sina.com.cn/stock/relnews/cn/2026-05-15/doc-inhxytza8023358.shtml" target="_blank">新股简析：长进光子 688635. 新浪财经.</a></li>
+      <li><a href="https://caifuhao.eastmoney.com/news/20260525225752970930570" target="_blank">华为、中移动、杰普特同时盯上武汉"小公司". 东方财富.</a></li>
+      <li><a href="http://m.toutiao.com/group/7644502868192231970/" target="_blank">长进光子上市首日收涨1510.52%. 科创板日报.</a></li>
+    </ol>
+
+  </div>
+</body>
+</html>

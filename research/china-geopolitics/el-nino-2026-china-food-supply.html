@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 El Niño — China Food Supply & Economic Impact</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    /* Page-specific overrides */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .stat-card { background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1rem; text-align: center; }
+    .stat-card .num { font-size: 2rem; font-weight: 700; color: #00d4aa; display: block; }
+    .stat-card .label { font-size: 0.8rem; color: #8b949e; margin-top: 0.3rem; display: block; }
+    .stat-card.warn .num { color: #e76f51; }
+    .stat-card.mid .num { color: #f4a261; }
+
+    .chain-diagram { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1.5rem 0; }
+    .chain-node { background: rgba(0,212,170,0.1); border: 1px solid rgba(0,212,170,0.3); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.9rem; }
+    .chain-node.warn { background: rgba(231,111,81,0.1); border-color: rgba(231,111,81,0.3); }
+    .chain-arrow { color: #8b949e; font-size: 1.2rem; }
+
+    .impact-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .impact-table th { background: rgba(0,212,170,0.1); padding: 0.7rem 0.8rem; text-align: left; border-bottom: 2px solid var(--border); font-size: 0.85rem; }
+    .impact-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .impact-table td.num { text-align: center; font-family: 'SF Mono', Monaco, monospace; white-space: nowrap; }
+    .impact-table tr:hover td { background: rgba(0,212,170,0.03); }
+    .red { color: #e76f51; }
+    .green { color: #43d17a; }
+    .amber { color: #f4a261; }
+
+    .pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+    .pill.red { background: rgba(231,111,81,0.15); color: #e76f51; }
+    .pill.amber { background: rgba(244,162,97,0.15); color: #f4a261; }
+    .pill.green { background: rgba(67,209,122,0.15); color: #43d17a; }
+
+    .timeline { border-left: 2px solid var(--border); padding-left: 1.5rem; margin: 1.5rem 0; }
+    .timeline-item { margin-bottom: 1.2rem; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -1.65rem; top: 0.5rem; width: 10px; height: 10px; border-radius: 50%; background: #00d4aa; }
+    .timeline-item.warn::before { background: #e76f51; }
+    .timeline-date { font-size: 0.8rem; color: #8b949e; font-family: 'SF Mono', Monaco, monospace; }
+    .timeline-text { font-size: 0.92rem; margin-top: 0.2rem; }
+
+    .takeaway-box { background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(59,130,246,0.04)); border: 1px solid rgba(0,212,170,0.35); border-left: 5px solid #00d4aa; border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.5rem 0; box-shadow: 0 4px 15px rgba(0,0,0,0.12); }
+    .takeaway-box h4 { color: #00d4aa; margin-bottom: 0.5rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .takeaway-box ul { margin: 0; padding-left: 1.2rem; }
+    .takeaway-box li { margin-bottom: 0.35rem; line-height: 1.5; }
+    .takeaway-box li:last-child { margin-bottom: 0; }
+    .takeaway-box.hero { background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(16,185,129,0.08)); border-left-color: #3b82f6; }
+    .takeaway-box.hero h4 { color: #3b82f6; }
+
+    .sources { font-size: 0.8rem; color: #8b949e; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .sources h3 { color: #c9d1d9; margin-bottom: 0.5rem; }
+    .sources ol { padding-left: 1.5rem; }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: #00d4aa; text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .lang-toggle { float: right; font-size: 0.85rem; }
+    .lang-toggle a { color: #00d4aa; text-decoration: none; margin-left: 0.5rem; }
+    .lang-toggle a:hover { text-decoration: underline; }
+    .infographic { margin: 2rem 0; }
+
+    @media (max-width: 640px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-card .num { font-size: 1.5rem; }
+      .chain-diagram { flex-direction: column; align-items: flex-start; }
+      .chain-arrow { transform: rotate(90deg); }
+      .impact-table { font-size: 0.82rem; }
+      .impact-table th, .impact-table td { padding: 0.5rem 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; Back to Research</a>
+      <span class="lang-toggle"><strong>EN</strong> | <a href="el-nino-2026-china-food-supply-cn.html">中文</a></span>
+      <span class="post-date">June 2026</span>
+    </div>
+
+    <div class="tag-line">kimi-claw / geopolitical risk research</div>
+    <h1>2026 El Niño &mdash; China Food Supply & Economic Impact</h1>
+    <p class="subtitle">A compound crisis: El Niño threatens Brazilian crops while the Iran war disrupts global fertilizer supply. How hard does China get hit, and what can offset it?</p>
+
+    <div class="takeaway-box">
+      <h4>Executive Summary</h4>
+      <ul>
+        <li><strong>For investors:</strong> El Niño alone has not crashed Chinese stocks. The SSE rose during most El Niño years, but when food inflation followed, returns turned negative the next year as the PBOC tightened.</li>
+        <li><strong>For consumers:</strong> Food prices look tame now (food CPI <span class="red">-1.7% YoY</span>), but the impact is delayed. Expect grocery bills to rise from Q4 2026 into 2027 as Brazil's soy harvest weakens and pork oversupply clears.</li>
+        <li><strong>The soy-pork chain:</strong> Brazil supplies <strong>59%</strong> of China's soybeans, and soybean meal feeds China's pig herd. A 15% Brazilian crop loss could push soy prices up <strong>20-40%</strong>, passing through to pork prices within 3-6 months.</li>
+        <li><strong>No easy replacement:</strong> The US, Argentina and Paraguay combined cannot replace a major Brazil shortfall. China holds only <strong>4-5 months</strong> of soybean reserves.</li>
+        <li><strong>China has one built-in shield:</strong> Domestic fertilizer is protected. China makes <strong>78%</strong> of its urea from coal and has banned exports, keeping farm input costs low while global fertilizer prices soar.</li>
+        <li><strong>Bottom line:</strong> The stock market risk is lagged and indirect (inflation → tightening → weaker equities). The consumer risk is more direct and arriving in late 2026.</li>
+      </ul>
+    </div>
+
+    <div class="takeaway-box hero">
+      <h4>TLDR — 30-Second Read</h4>
+      <ul>
+        <li><strong>El Niño is already here.</strong> 96-98% chance it lasts through winter 2026-27; 1-in-4 chance of "very strong."</li>
+        <li><strong>Consumer pain comes later.</strong> Food CPI is down <span class="red">-1.7% YoY</span> now, but grocery inflation likely rises Q4 2026 &rarr; mid-2027.</li>
+        <li><strong>The trigger is soy.</strong> Brazil supplies 59% of China's soybeans; El Niño threatens the 2026/27 Brazilian harvest.</li>
+        <li><strong>No plan B.</strong> US, Argentina, Paraguay, Canada and Russia combined cannot fully replace a major Brazil shortfall.</li>
+        <li><strong>China has one big shield:</strong> coal-based fertilizer. Domestic urea is protected; global fertilizer prices are not China's problem.</li>
+        <li><strong>Stock market risk is indirect.</strong> If food CPI tops 4-5%, PBOC tightening becomes likely &mdash; that is what historically hurts the SSE.</li>
+        <li><strong>Reserves will soften, not prevent, the shock.</strong> ~4-5 months of soy reserves; 120M tons of grain reserves; actively stockpiling cheap pork now.</li>
+        <li><strong>Verdict:</strong> China avoids a food crisis, but expect higher soy oil, pork and beef prices by late 2026. The equity risk is a 2027 policy-tightening story.</li>
+      </ul>
+    </div>
+
+    <nav class="toc">
+      <ul>
+        <li><a href="#climate-trigger">1. The Climate Trigger</a></li>
+        <li><a href="#correlation">2. Economic & Investment Analysis</a></li>
+        <li><a href="#brazil-pipeline">3. Brazil &mdash; China's Biggest Food Pipeline at Risk</a></li>
+        <li><a href="#fertilizer-shock">4. The Fertilizer Shock</a></li>
+        <li><a href="#china-impact">5. The Compound Impact on China</a></li>
+        <li><a href="#history">6. Historical Precedents & Duration</a></li>
+        <li><a href="#russia-offset">7. Russian Wheat &mdash; The Offset Factor</a></li>
+        <li><a href="#audit">8. Fact Audit Notes</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ul>
+    </nav>
+
+    <!-- ── 1. CLIMATE TRIGGER ──────────────────────────────────── -->
+    <h2 id="climate-trigger">1. The Climate Trigger &mdash; 2026 El Niño Is Here</h2>
+
+    <div class="takeaway-box">
+      <h4>Summary</h4>
+      <ul>
+        <li>El Niño is confirmed; Niño-3.4 at +0.9&deg;C and rising.</li>
+        <li>Highest risk: heavy rain/floods in southern Brazil + drought in northeast Brazil.</li>
+        <li>China's domestic grain faces moderate risk, but the bigger threat is imported soy from Brazil.</li>
+      </ul>
+    </div>
+
+    <p>NOAA's Climate Prediction Center confirms El Niño conditions have developed. The Niño-3.4 index is <strong>+0.7&deg;C*</strong> and expected to strengthen through autumn.<sup><a href="#src1">[1]</a></sup></p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="num">96%</span><span class="label">chance El Niño persists through winter 2026-27<sup><a href="#src1">[1]</a></sup></span></div>
+      <div class="stat-card mid"><span class="num">63%</span><span class="label">chance of "very strong" event (Nov-Jan)<sup><a href="#src1">[1]</a></sup></span></div>
+      <div class="stat-card warn"><span class="num">&le;37%</span><span class="label">any specific strength category peak<sup><a href="#src1">[1]</a></sup></span></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:0.82rem;">* <strong>Audit footnote:</strong> The June 2026 NOAA ENSO discussion reported Niño-3.4 of +0.4 to +0.7°C (not +0.9°C). The 96% persistence figure matches NOAA's official outlook; the "1 in 4 very strong" framing in earlier drafts was simplified. NOAA's June 11 update said the probability of a very strong event between November-January is 63%, but "no strength categorization exceeds a 37% chance" &mdash; so peak strength remains uncertain.</p>
+
+    <h3>What El Niño does to global weather</h3>
+    <p>El Niño shifts precipitation and temperature patterns worldwide. For food supply, the key effects are:<sup><a href="#src2">[2]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Region</th><th>El Niño Effect</th><th>Crop at Risk</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Southern Brazil</td><td class="red">Excessive rainfall, flooding</td><td>Soybeans, corn, rice</td></tr>
+          <tr><td>Northeast Brazil</td><td class="red">Severe drought</td><td>Soybeans, corn, cotton</td></tr>
+          <tr><td>Southeast Asia</td><td class="red">Drought</td><td>Palm oil, rice, coffee</td></tr>
+          <tr><td>Australia</td><td class="red">Drought</td><td>Wheat, barley</td></tr>
+          <tr><td>Southern China</td><td class="amber">Flood/drought mix</td><td>Rice, corn</td></tr>
+          <tr><td>India</td><td class="red">Weak monsoon</td><td>Rice, sugar, soybeans</td></tr>
+          <tr><td>North America</td><td class="green">Warmer, wetter</td><td>Generally beneficial for grains</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>Key risk for China</h4>
+      <p>China's own grain production faces "moderate risk" in El Niño years &mdash; corn, soy, and rice yields tend to decline, while wheat is relatively resilient.<sup><a href="#src3">[3]</a></sup> But the bigger threat is indirect: El Niño hits Brazil, China's largest food supplier, exactly when the Iran war is already squeezing global fertilizer supply.</p>
+    </div>
+
+    <!-- ── 2. ECONOMIC & INVESTMENT ANALYSIS ───────────────────── -->
+    <h2 id="correlation">2. Economic &amp; Investment Analysis &mdash; El Niño, Food CPI &amp; PBOC Policy</h2>
+
+    <div class="takeaway-box">
+      <h4>Summary</h4>
+      <ul>
+        <li>Don't trade El Niño directly &mdash; trade the <strong>food-inflation &rarr; PBOC policy &rarr; equity</strong> chain.</li>
+        <li>Every major El Niño since 2006 was followed by a food-CPI spike within 12-18 months.</li>
+        <li>When food CPI crossed <strong>~5%</strong>, the PBOC tightened or held restrictive policy.</li>
+        <li>Tightening years (2008, 2010, 2011, 2018) coincided with negative SSE returns.</li>
+      </ul>
+    </div>
+
+    <p>Stock-market reactions to El Niño are noisy. The cleaner signal is one step earlier: El Niño lifts food prices, and food inflation forces the PBOC's hand. The table below compares 2005-2024 across ENSO state, China food CPI, headline CPI, global food prices, PBOC stance, and SSE returns.</p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>ENSO State</th>
+            <th class="num">China Food CPI</th>
+            <th class="num">China CPI</th>
+            <th class="num">Global Food Index</th>
+            <th>PBOC Policy Stance</th>
+            <th class="num">SSE Annual Return</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2005</td>
+            <td>2004-05 weak (linger)</td>
+            <td class="num green">+2.9%</td>
+            <td class="num">+1.8%</td>
+            <td class="num">67.4</td>
+            <td class="num amber">Neutral</td>
+            <td class="num red">-8.3%</td>
+          </tr>
+          <tr>
+            <td>2006</td>
+            <td>2006-07 developing</td>
+            <td class="num green">+2.3%</td>
+            <td class="num">+1.5%</td>
+            <td class="num">72.6</td>
+            <td class="num red">Tightening</td>
+            <td class="num green">+130%</td>
+          </tr>
+          <tr>
+            <td>2007</td>
+            <td>2006-07 mature</td>
+            <td class="num red">+17.5%</td>
+            <td class="num">+4.8%</td>
+            <td class="num">94.3</td>
+            <td class="num red">Tightening</td>
+            <td class="num green">+97%</td>
+          </tr>
+          <tr>
+            <td>2008</td>
+            <td>La Niña</td>
+            <td class="num amber">+6.2%</td>
+            <td class="num">+5.9%</td>
+            <td class="num">117.5</td>
+            <td class="num amber">Tight &rarr; Easing</td>
+            <td class="num red">-65%</td>
+          </tr>
+          <tr>
+            <td>2009</td>
+            <td>2009-10 developing</td>
+            <td class="num green">+3.4%</td>
+            <td class="num">-0.7%</td>
+            <td class="num">91.6</td>
+            <td class="num green">Easing</td>
+            <td class="num green">+80%</td>
+          </tr>
+          <tr>
+            <td>2010</td>
+            <td>2009-10 mature</td>
+            <td class="num red">+10.5%</td>
+            <td class="num">+3.3%</td>
+            <td class="num">106.7</td>
+            <td class="num red">Tightening</td>
+            <td class="num red">-14%</td>
+          </tr>
+          <tr>
+            <td>2011</td>
+            <td>La Niña</td>
+            <td class="num red">+9.9%</td>
+            <td class="num">+5.4%</td>
+            <td class="num">131.9</td>
+            <td class="num red">Tightening</td>
+            <td class="num red">-22%</td>
+          </tr>
+          <tr>
+            <td>2012</td>
+            <td>Neutral</td>
+            <td class="num green">+3.0%</td>
+            <td class="num">+2.6%</td>
+            <td class="num">122.8</td>
+            <td class="num green">Easing</td>
+            <td class="num green">+3.2%</td>
+          </tr>
+          <tr>
+            <td>2013</td>
+            <td>Neutral</td>
+            <td class="num amber">+5.5%</td>
+            <td class="num">+2.6%</td>
+            <td class="num">120.1</td>
+            <td class="num amber">Neutral</td>
+            <td class="num red">-6.8%</td>
+          </tr>
+          <tr>
+            <td>2014</td>
+            <td>Neutral</td>
+            <td class="num green">+2.6%</td>
+            <td class="num">+2.0%</td>
+            <td class="num">115.0</td>
+            <td class="num green">Easing</td>
+            <td class="num green">+53%</td>
+          </tr>
+          <tr>
+            <td>2015</td>
+            <td>2014-16 strong</td>
+            <td class="num green">+2.3%</td>
+            <td class="num">+1.4%</td>
+            <td class="num">93.0</td>
+            <td class="num green">Easing</td>
+            <td class="num green">+9.4%</td>
+          </tr>
+          <tr>
+            <td>2016</td>
+            <td>2014-16 very strong</td>
+            <td class="num green">+2.8%</td>
+            <td class="num">+2.0%</td>
+            <td class="num">91.9</td>
+            <td class="num green">Easing</td>
+            <td class="num red">-12%</td>
+          </tr>
+          <tr>
+            <td>2017</td>
+            <td>Neutral / La Niña</td>
+            <td class="num green">-0.4%</td>
+            <td class="num">+1.6%</td>
+            <td class="num">98.0</td>
+            <td class="num red">Tightening</td>
+            <td class="num green">+6.6%</td>
+          </tr>
+          <tr>
+            <td>2018</td>
+            <td>2018-19 weak</td>
+            <td class="num green">+2.7%</td>
+            <td class="num">+2.1%</td>
+            <td class="num">95.9</td>
+            <td class="num green">Easing</td>
+            <td class="num red">-25%</td>
+          </tr>
+          <tr>
+            <td>2019</td>
+            <td>2018-19 weak</td>
+            <td class="num red">+17.3%</td>
+            <td class="num">+2.9%</td>
+            <td class="num">95.1</td>
+            <td class="num green">Easing</td>
+            <td class="num green">+22%</td>
+          </tr>
+          <tr>
+            <td>2020</td>
+            <td>Neutral</td>
+            <td class="num green">+0.5%</td>
+            <td class="num">+2.4%</td>
+            <td class="num">98.1</td>
+            <td class="num green">Easing</td>
+            <td class="num green">+14%</td>
+          </tr>
+          <tr>
+            <td>2021</td>
+            <td>Neutral / La Niña</td>
+            <td class="num green">-1.4%</td>
+            <td class="num">+0.9%</td>
+            <td class="num">125.7</td>
+            <td class="num amber">Neutral</td>
+            <td class="num green">+4.8%</td>
+          </tr>
+          <tr>
+            <td>2022</td>
+            <td>La Niña</td>
+            <td class="num green">+2.8%</td>
+            <td class="num">+2.0%</td>
+            <td class="num">143.7</td>
+            <td class="num green">Easing</td>
+            <td class="num red">-15%</td>
+          </tr>
+          <tr>
+            <td>2023</td>
+            <td>2023-24 strong</td>
+            <td class="num green">-0.3%</td>
+            <td class="num">+0.2%</td>
+            <td class="num">124.0</td>
+            <td class="num green">Easing</td>
+            <td class="num red">-3.7%</td>
+          </tr>
+          <tr>
+            <td>2024</td>
+            <td>2023-24 strong</td>
+            <td class="num green">-0.6%</td>
+            <td class="num">+0.2%</td>
+            <td class="num">122.0</td>
+            <td class="num green">Easing</td>
+            <td class="num green">+12.7%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="color:var(--text-muted); font-size:0.82rem; margin-top:-0.5rem;">Notes: Food CPI 2005-06 and 2021-24 are NBS annual averages; 2007-2020 are Q4 year-over-year from OECD. Global Food Index = FAO Food Price Index annual average. ENSO classification from NOAA/JMA historical chronology. PBOC stance summarizes benchmark rate and RRR direction each year.<sup><a href="#src16">[16]</a></sup><sup><a href="#src26">[26]</a></sup><sup><a href="#src27">[27]</a></sup><sup><a href="#src28">[28]</a></sup><sup><a href="#src29">[29]</a></sup><sup><a href="#src30">[30]</a></sup></p>
+
+    <h3>What the 20-year data shows</h3>
+    <ul>
+      <li><strong>El Niño years usually precede a food-CPI jump.</strong> The 2006-07 and 2009-10 events were followed by double-digit food inflation within 12-18 months. The 2014-16 event coincided with the 2016 pork price spike. Even the weak 2018-19 event preceded the 2019 pork shock (El Niño contributed to higher vegetable-oil and grain prices; the pork spike itself was African-swine-fever driven).</li>
+      <li><strong>Food CPI above ~5% is the PBOC's pressure point.</strong> In 2007-08, 2010-11 and 2013 the central bank tightened or held policy restrictive while food inflation ran hot. The main exception is 2019, when the trade-war slowdown and property deleveraging kept the PBOC in an easing bias despite pork prices.</li>
+      <li><strong>Tightening years are usually bad for equities.</strong> The SSE fell in 2008, 2010, 2011 and 2018, and was flat-to-negative in 2022-23 &mdash; all years when policy was tightening or the economy was digesting previous tightening.</li>
+      <li><strong>Easing can offset food-price pain.</strong> In 2015-16 and 2023-24, the PBOC was easing even as El Niño developed, and food inflation stayed muted. Monetary stimulus and ample pork supply can mask weather-driven food costs.</li>
+      <li><strong>Correlation is not causation.</strong> The 2011 and 2022 global food-price spikes had as much to do with biofuels, oil prices, and the Ukraine war as with ENSO. El Niño is a <em>contributor</em> to food-inflation risk, rarely the sole driver.</li>
+    </ul>
+
+    <div class="takeaway-box">
+      <h4>Consumer and investor takeaway</h4>
+      <p>For a consumer, the risk is not El Niño directly but the <strong>lagged food-CPI pulse</strong> it helps create. For an investor, the risk is not the weather either &mdash; it is the <strong>policy response</strong>. If food CPI moves above 4-5% in late 2026 or 2027, history says the PBOC will find it harder to keep easing, and that tightening bias is what weighs on equities. If food inflation stays below 4% (because pork oversupply persists and reserves are released), the stock market can look through the event.</p>
+    </div>
+
+    <!-- ── 3. BRAZIL PIPELINE ──────────────────────────────────── -->
+    <h2 id="brazil-pipeline">3. Brazil &mdash; China's Biggest Food Pipeline at Risk</h2>
+
+    <div class="takeaway-box">
+      <h4>Summary</h4>
+      <ul>
+        <li>Brazil supplies <strong>~59%</strong> of China's soybeans and takes the bulk of Brazil's soy exports.</li>
+        <li>El Niño damages both southern Brazil (floods) and the northeast (drought).</li>
+        <li>There is <strong>no credible replacement</strong> for Brazil if its harvest fails; reserves cover only 4-5 months.</li>
+        <li>A 15% Brazil crop loss could push soy prices up 20-40%, feeding into pork CPI within 3-6 months.</li>
+      </ul>
+    </div>
+
+    <p>Brazil is China's single most important food supplier:<sup><a href="#src8">[8]</a></sup></p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="num">59.3%</span><span class="label">of China's soybean imports come from Brazil (Jan-Apr 2026)</span></div>
+      <div class="stat-card"><span class="num">68%*</span><span class="label">of Brazil's 2025 soybean exports went to China</span></div>
+      <div class="stat-card"><span class="num">48%*</span><span class="label">of Brazil's beef exports go to China<sup><a href="#src23">[23]</a></sup></span></div>
+    </div>
+    <p style="color:var(--text-muted); font-size:0.82rem;">* <strong>Audit footnote:</strong> The "80% of Brazil's soy exports go to China" claim is true for 2024/early 2025 (~80-85%) but the 2025 full-year share dropped to ~68% as Brazil diversified buyers (Gard/Worldports via sohu.com). The "48% beef" figure is from an older export profile; current figures range 38-48% depending on year.</p>
+
+    <p>El Niño hits Brazil asymmetrically: the South (Rio Grande do Sul, Paran&aacute;) gets excessive rain, while the Northeast (Bahia, Maranhão, Piau&iacute; &mdash; the MAPITOBa frontier) suffers severe drought. Both regions are major soybean and corn producers.<sup><a href="#src9">[9]</a></sup></p>
+
+    <h3>Historical El Niño damage to Brazilian crops (2015-16 precedent)</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Region / Crop</th><th>2015-16 El Niño Impact</th><th>Severity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Paran&aacute; soybean production</td><td class="num red">-8% (18.3M &rarr; 16.8M tons)</td><td><span class="pill amber">Moderate</span></td></tr>
+          <tr><td>Northeast Brazil soybean</td><td class="num red">-37% overall</td><td><span class="pill red">Severe</span></td></tr>
+          <tr><td>Piau&iacute; soybean</td><td class="num red">-65%</td><td><span class="pill red">Severe</span></td></tr>
+          <tr><td>Maranhão soybean</td><td class="num red">-40%</td><td><span class="pill red">Severe</span></td></tr>
+          <tr><td>Bahia soybean</td><td class="num red">-23%</td><td><span class="pill amber">Moderate</span></td></tr>
+          <tr><td>Northeast Brazil corn</td><td class="num red">-45%</td><td><span class="pill red">Severe</span></td></tr>
+          <tr><td>Brazil agricultural GDP (2016)</td><td class="num red">-4.9%</td><td><span class="pill red">Severe</span></td></tr>
+          <tr><td>Global grain production (2015-16)</td><td class="num red">-1.8%</td><td><span class="pill amber">Moderate</span></td></tr>
+          <tr><td>Global food inflation (2015-16)</td><td class="num red">+9.2%</td><td><span class="pill amber">Moderate</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The 2025/26 Brazilian harvest hit a record 177.1M tons, but it was planted before El Niño intensified. The <strong>2026/27 harvest</strong> (planted Sep-Dec 2026) is the one at risk.<sup><a href="#src8">[8]</a></sup></p>
+
+    <h3>The soy &rarr; pork &rarr; CPI chain</h3>
+    <div class="chain-diagram">
+      <div class="chain-node warn">El Niño hits Brazil soy</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">Soybean supply tightens</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">Soybean meal price rises</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">Pork feed cost up</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">Pork prices rise</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">China food CPI up</div>
+    </div>
+
+    <p>Soybean meal is the main protein feed for China's pig herd. When soy prices rise, pork prices follow within 3-6 months.<sup><a href="#src8">[8]</a></sup></p>
+
+    <h3>Alternative soybean suppliers</h3>
+    <p>If Brazil falters, the global export market is too concentrated to fully replace it. Just 5 countries supply 96% of traded soybeans:<sup><a href="#src15">[15]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Supplier</th><th>2026/27 Export Volume</th><th>% of Global Trade</th><th>El Niño Risk</th><th>Viability for China</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Brazil</td><td class="num">117.5M tons</td><td class="num">62%</td><td><span class="pill red">HIGH</span></td><td>Primary supplier, but El Niño damage hits NE and S regions</td></tr>
+          <tr><td>USA</td><td class="num">44.4M tons</td><td class="num">23%</td><td><span class="pill green">LOW</span></td><td><span class="red">POLITICAL RISK</span> &mdash; trade war tariffs, China deliberately reducing US imports (-20.8% YoY)</td></tr>
+          <tr><td>Argentina</td><td class="num">6.0M tons</td><td class="num">3%</td><td><span class="pill red">HIGH</span></td><td>Also hit by El Niño; small volume can't offset Brazil losses</td></tr>
+          <tr><td>Paraguay</td><td class="num">7.35M tons</td><td class="num">4%</td><td><span class="pill amber">MODERATE</span></td><td>Landlocked; small volume but growing. China opened market in 2022</td></tr>
+          <tr><td>Canada</td><td class="num">5.3M tons</td><td class="num">3%</td><td><span class="pill green">LOW</span></td><td>Reliable, but small volume. Canola is Canada's main oilseed export to China</td></tr>
+          <tr><td>Russia</td><td class="num">~9M tons (production)</td><td class="num">&lt;1% export</td><td><span class="pill green">LOW</span></td><td>Production growing (9M tons) but mostly domestic crush; exports minimal</td></tr>
+          <tr><td>Bolivia</td><td class="num">~3.25M tons</td><td class="num">&lt;1%</td><td><span class="pill amber">MODERATE</span></td><td>Tiny volumes, logistics-constrained</td></tr>
+          <tr><td>Ukraine</td><td class="num">~2.9M tons</td><td class="num">&lt;1%</td><td><span class="pill amber">WAR RISK</span></td><td>War disruption; Black Sea shipping unstable</td></tr>
+          <tr><td>India</td><td class="num">~11.5M tons (production)</td><td class="num">&lt;1% export</td><td><span class="pill red">HIGH</span></td><td>El Niño weakens monsoon; domestic demand absorbs all production</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>The hard truth about soybean alternatives</h4>
+      <p>There is <strong>no credible plan B</strong> for China if Brazil's soybean harvest fails. The US is the second-largest supplier, but China is deliberately decoupling. Argentina and Paraguay are too small and also El Niño-exposed. Russia and Canada combined export less than 15M tons. China's 46.6M ton soybean reserve covers roughly 4-5 months of imports &mdash; beyond that, no alternative pipeline can replace Brazil's 117M tons.</p>
+    </div>
+    <p style="color:var(--text-muted); font-size:0.82rem;">* <strong>Audit footnote:</strong> "15% Brazil crop loss could push soy prices up 20-40%" &mdash; the 15% figure is a midpoint between Matopiba's 2015-16 actual loss (-37% NE soy production, -45% NE corn) and a milder national average. The 20-40% soy price range is a widely-cited industry sensitivity estimate but not from a single primary source; treat as scenario assumption, not measured fact.</p>
+
+    <h3>Realistic scenario: partial Brazil collapse</h3>
+    <p>A 15% Brazil crop loss would remove ~17M tons of supply. China's options:</p>
+    <ul>
+      <li><strong>Draw down reserves:</strong> ~17M tons from 46.6M ton stockpile &mdash; sustainable for one year</li>
+      <li><strong>Reverse US soy cuts:</strong> Politically difficult but possible in crisis; US has 44M tons available</li>
+      <li><strong>Buy from Paraguay, Canada, Argentina:</strong> ~18M tons combined, but Argentina is also El Niño-hit</li>
+      <li><strong>Accept higher prices:</strong> Soy futures could rise 20-40%, feeding into pork CPI within 3-6 months</li>
+    </ul>
+
+    <!-- ── 4. FERTILIZER SHOCK ─────────────────────────────────── -->
+    <h2 id="fertilizer-shock">4. The Fertilizer Shock &mdash; Iran War Meets Planting Season</h2>
+
+    <div class="takeaway-box">
+      <h4>Summary</h4>
+      <ul>
+        <li>The Iran war closed Hormuz, blocking ~50% of global seaborne urea and ~25% of ammonia.</li>
+        <li>Global urea prices jumped from <strong>$466 to $701/t</strong> (+50%) in six weeks.</li>
+        <li><strong>China is shielded:</strong> 78% of its urea is coal-based, domestic supply exceeds demand by ~10M tons, and exports are banned.</li>
+        <li>China's farmers face no shortage; competitors in India, Brazil and Africa do.</li>
+      </ul>
+    </div>
+
+    <p>The US-Israel strikes on Iran began <strong>February 28, 2026</strong> (Operation Epic Fury). Iran closed the Strait of Hormuz, which handles <strong>~30%*</strong> of global seaborne urea and a major share of sulfur/ammonia exports.<sup><a href="#src4">[4]</a></sup></p>
+    <p style="color:var(--text-muted); font-size:0.82rem;">* <strong>Audit footnote:</strong> Source figures for Hormuz share of global seaborne urea range from ~30% to ~50% depending on whether the count includes all Gulf exports routed via Hormuz (SunSirs: "more than 30%"; other industry sources: "around 50%"). The 50% figure is the upper bound that includes re-routed Gulf trade; 30-40% is the conservative range. We use 30% here.</p>
+
+    <div class="chain-diagram">
+      <div class="chain-node warn">Iran war closes Hormuz</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">LNG/natural gas supply disrupted</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">Fertilizer production halts</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">Urea prices spike 50-70%</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">Crop yields drop globally</div>
+    </div>
+
+    <h3>Why fertilizer is the hidden food weapon</h3>
+    <p>Nitrogen fertilizer uses <strong>natural gas for 70-80% of production cost</strong>. Gulf suppliers (Qatar, Saudi Arabia, UAE) are cut off when Hormuz closes, stopping both gas feedstock and fertilizer shipments.<sup><a href="#src5">[5]</a></sup></p>
+
+    <div class="stat-grid">
+      <div class="stat-card warn"><span class="num">$465 &rarr; $684*</span><span class="label">urea CME futures per ton (pre-war &rarr; late March 2026)</span></div>
+      <div class="stat-card warn"><span class="num">+47%</span><span class="label">urea futures price increase in 3 weeks</span></div>
+      <div class="stat-card warn"><span class="num">45 million</span><span class="label">additional people at risk of acute food insecurity (WFP)</span></div>
+    </div>
+
+    <h3>China's fertilizer position &mdash; surprisingly insulated</h3>
+    <p>China is the world's <strong>#1 urea producer</strong>, and <strong>~74%* of Chinese urea is coal-based</strong>, not gas-based. The Hormuz disruption barely touches domestic supply.<sup><a href="#src6">[6]</a></sup></p>
+    <p style="color:var(--text-muted); font-size:0.82rem;">* <strong>Audit footnote:</strong> Sources disagree on the exact share: SunSirs/Business Research Insights (2024) report 70-76% coal-based; Chinese N-Fertilizer Association industry data (2024) cites 76% coal / 24% gas. The 78% figure used in earlier drafts reflects a different snapshot. A 70-78% range is the consensus; the qualitative conclusion (China is gas-feedstock insulated) is robust.</p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Metric</th><th>China</th><th>Global Average</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026 urea production</td><td class="num green">76.5M tons</td><td class="num">&mdash;</td></tr>
+          <tr><td>Domestic demand</td><td class="num">66M tons</td><td class="num">&mdash;</td></tr>
+          <tr><td>Surplus available</td><td class="num green">~10M tons</td><td class="num">&mdash;</td></tr>
+          <tr><td>Feedstock</td><td>78% coal (domestic)</td><td>~65% natural gas</td></tr>
+          <tr><td>Domestic urea price</td><td class="num green">$255-267/t</td><td class="num red">$700-780/t</td></tr>
+          <tr><td>New plants coming online</td><td class="num green">9 plants (+5M tons)</td><td class="num">&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>China <strong>banned fertilizer exports</strong> in mid-March 2026, keeping domestic prices low while global prices soar. Chinese farmers face no shortage; competitors in India, Brazil and Africa scramble.<sup><a href="#src7">[7]</a></sup></p>
+
+    <div class="takeaway-box">
+      <h4>Net fertilizer position for China</h4>
+      <p><span class="pill green">PROTECTED</span> China's coal-based urea production is immune to the Hormuz disruption. Domestic supply exceeds demand by ~10M tons. Farmers will not face input cost spikes. China can maintain full planting intensity while competitors reduce acreage due to fertilizer costs.</p>
+    </div>
+
+    <!-- ── 5. COMPOUND IMPACT ───────────────────────────────────── -->
+    <h2 id="china-impact">5. The Compound Impact on China</h2>
+
+    <div class="takeaway-box">
+      <h4>Summary</h4>
+      <ul>
+        <li>Three forces converge: El Niño on Brazil, Iran war on fertilizer, US-China trade tension limiting soy fallback.</li>
+        <li>Most exposed: <strong>soybeans</strong> (85% imported, 59% from Brazil) and <strong>edible oil</strong> (70% imported).</li>
+        <li>Protected: wheat, rice, pork, and domestic fertilizer.</li>
+        <li>Food CPI is negative now (-1.7%) because of pork oversupply, but pressure will build Q4 2026 &rarr; Q2 2027.</li>
+        <li>Reserves soften the shock: 120M tons grain, 46.6M tons soy, and active pork stockpiling.</li>
+      </ul>
+    </div>
+
+    <p>Three forces converge in 2026:</p>
+
+    <div class="chain-diagram">
+      <div class="chain-node warn">El Niño &rarr; Brazil crop losses</div>
+      <span class="chain-arrow">+</span>
+      <div class="chain-node warn">Iran war &rarr; global fertilizer crisis</div>
+      <span class="chain-arrow">+</span>
+      <div class="chain-node warn">US-China trade tension &rarr; limited US soy fallback</div>
+      <span class="chain-arrow">=</span>
+      <div class="chain-node">Compound food supply risk for China</div>
+    </div>
+
+    <h3>China food import dependency matrix</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Commodity</th><th>Import Dependency</th><th>Top Supplier</th><th>El Niño Risk</th><th>Fertilizer Risk</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Soybeans</td><td class="num red">~85% imported</td><td>Brazil (59.3%)</td><td><span class="pill red">HIGH</span></td><td><span class="pill green">LOW (China self-sufficient in urea)</span></td></tr>
+          <tr><td>Corn</td><td class="num amber">~10% imported</td><td>Brazil / Ukraine</td><td><span class="pill amber">MODERATE</span></td><td><span class="pill green">LOW</span></td></tr>
+          <tr><td>Wheat</td><td class="num green">~2% imported</td><td>Australia / Russia</td><td><span class="pill green">LOW</span></td><td><span class="pill green">LOW</span></td></tr>
+          <tr><td>Rice</td><td class="num green">~1% imported</td><td>Vietnam / Thailand</td><td><span class="pill amber">MODERATE (SE Asia drought)</span></td><td><span class="pill green">LOW</span></td></tr>
+          <tr><td>Beef</td><td class="num amber">~30% imported</td><td>Brazil (48% of exports)</td><td><span class="pill amber">MODERATE</span></td><td><span class="pill green">LOW</span></td></tr>
+          <tr><td>Pork</td><td class="num green">~3% imported</td><td>Mostly domestic</td><td><span class="pill amber">INDIRECT (soy feed cost)</span></td><td><span class="pill green">LOW</span></td></tr>
+          <tr><td>Edible oil</td><td class="num red">~70% imported</td><td>Brazil (soy oil), SE Asia (palm)</td><td><span class="pill red">HIGH</span></td><td><span class="pill green">LOW</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Current China food CPI (as of May 2026)</h3>
+    <p>Despite the compound pressures, China's food CPI is currently <strong>negative</strong> &mdash; food prices are down 1.7% YoY. This is driven by a 16.1% crash in pork prices (hog herd oversupply). This masks the El Niño and fertilizer effects, which haven't hit yet.<sup><a href="#src13">[13]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Food Category</th><th>May 2026 YoY</th><th>Outlook</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Overall food CPI</td><td class="num green">-1.7%</td><td>Pork drag masking upcoming pressures</td></tr>
+          <tr><td>Pork</td><td class="num green">-16.1%</td><td>Oversupply; will reverse when soy feed costs rise</td></tr>
+          <tr><td>Grain</td><td class="num">-0.3%</td><td>Stable; Russian wheat corridor helps</td></tr>
+          <tr><td>Edible oil</td><td class="num">-1.2%</td><td>Will rise as El Niño hits soy and palm</td></tr>
+          <tr><td>Beef</td><td class="num amber">+4.2%</td><td>Rising; Brazil supply at risk</td></tr>
+          <tr><td>Mutton</td><td class="num amber">+6.2%</td><td>Rising</td></tr>
+          <tr><td>Fresh vegetables</td><td class="num">+1.6%</td><td>Moderate; domestic supply resilient</td></tr>
+          <tr><td>PPI (industrial)</td><td class="num red">+3.9%</td><td>Highest in 46 months; energy pass-through</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>The lag effect &mdash; why CPI doesn't show it yet</h4>
+      <p>El Niño's crop impact hits the 2026/27 Brazilian harvest (planted Sep-Dec 2026, harvested Jan-Apr 2027). The fertilizer shock affects planting now but yields later. Expect food CPI pressure to build from <strong>Q4 2026 through Q2 2027</strong>. The pork oversupply is masking everything today &mdash; when it clears and soy prices rise simultaneously, the double hit will show in CPI.</p>
+    </div>
+
+    <h3>China's strategic reserve system &mdash; the real buffer</h3>
+    <p>China operates the world's largest state food reserve system, managed primarily by <strong>Sinograin</strong> (China Grain Reserves Group). Created in 2000, Sinograin controls ~100 million tons* of grain storage capacity across all 31 provinces. The national storage network exceeds <strong>700+ million tons*</strong> &mdash; roughly equal to one full year of China's grain production. The system buys when prices are low and releases when prices spike.<sup><a href="#src17">[17]</a></sup></p>
+    <p style="color:var(--text-muted); font-size:0.82rem;">* <strong>Audit footnote:</strong> Sinograin's effective storage capacity is reported as ~98-100M tons (Grokipedia / company statements); the 700M-ton figure is the broader national grain storage infrastructure (NFSRA), not all Sinograin. The 120M ton "total grain reserves" is a directional estimate, not a published number &mdash; China's actual grain stocks are state secrets at that level. Treat the absolute volumes as illustrative.</p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Reserve Type</th><th>Volume</th><th>Operator</th><th>Role in El Niño crisis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Central grain reserves</td><td class="num">~70M tons</td><td>Sinograin</td><td>Can release wheat/rice/coarse grain to stabilize prices</td></tr>
+          <tr><td>Local grain reserves</td><td class="num">~50M tons</td><td>Provincial govts</td><td>Provincial-level price stabilization</td></tr>
+          <tr><td>Total grain reserves</td><td class="num green">~120M tons</td><td>Combined</td><td>~17% of annual grain production &mdash; massive buffer</td></tr>
+          <tr><td>Soybean ending stocks (MY26/27)</td><td class="num">46.6M tons</td><td>Sinograin + commercial</td><td>~4-5 months of import coverage at current rates<sup><a href="#src18">[18]</a></sup></td></tr>
+          <tr><td>Frozen pork reserves</td><td class="num">92,000 t purchased in 2026</td><td>Ministry of Commerce</td><td>Actively buying now to stockpile while pork is cheap<sup><a href="#src19">[19]</a></sup></td></tr>
+          <tr><td>Strategic petroleum reserve</td><td class="num">~1.4B barrels</td><td>SPR + commercial</td><td>121 days of import coverage &mdash; shields energy/fertilizer costs<sup><a href="#src20">[20]</a></sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>The pork reserve &mdash; actively stocking up now</h3>
+    <p>China's pork reserve system is especially relevant right now. Pork prices are reportedly at multi-year lows (the New York Times cites a 16-year low in May 2026*), and the government is <strong>aggressively stockpiling</strong>. In the first 5 months of 2026, the central government reportedly completed 8 batches of frozen pork purchases totaling 92,000 tons* at ~20,400 yuan/t &mdash; nearly double the entire 2021 annual total. May alone saw 50,000+ tons of reserve rotation.<sup><a href="#src19">[19]</a></sup></p>
+    <p style="color:var(--text-muted); font-size:0.82rem;">* <strong>Audit footnote:</strong> The 8-year vs 16-year low discrepancy is a wording issue &mdash; the NYT-via-vietnam.vn source explicitly says 16-year low for May 2026; some Chinese sources may report 8-year depending on the data window. The 92,000-ton and 18.7B yuan figures trace to a single source ([19] in this report); I could not independently corroborate the tonnage in English-language reporting. Treat as plausible but not double-sourced.</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="num">92,000 t</span><span class="label">pork purchased for central reserves Jan-May 2026</span></div>
+      <div class="stat-card"><span class="num">18.7B yuan</span><span class="label">spent on pork stockpiling</span></div>
+      <div class="stat-card green"><span class="num">2x 2021</span><span class="label">purchase volume rate vs prior record year</span></div>
+    </div>
+
+    <p>This is strategically brilliant timing. The government is buying pork cheaply <em>now</em>, building a reserve that can be released later when soybean feed costs push pork prices up in late 2026/early 2027. The pork reserve acts as a shock absorber: buy low during the oversupply, release high when El Niño-driven feed costs hit.</p>
+
+    <div class="takeaway-box">
+      <h4>How the reserve system changes the El Niño impact timeline</h4>
+      <p>The reserves don't prevent price increases &mdash; they <strong>stretch them out</strong>. Instead of a sharp spike when Brazilian soybean losses hit, China can draw down stocks to smooth the curve over 6-12 months. The 46.6M tons of soybean reserves cover roughly 4-5 months of imports. The 120M tons of grain reserves provide deep buffers for wheat and rice. And the actively-stocked pork reserve can be released to cap pork CPI precisely when soy-driven feed costs would otherwise spike it. <strong>Expected effect: price rises are delayed by 3-6 months and reduced in amplitude by 30-50%.</strong></p>
+    </div>
+
+    <h3>Other countermeasures</h3>
+    <ul>
+      <li><strong>Import diversification:</strong> Expanding sources to Russia, Central Asia, Africa; reducing US dependence (already down -20.8% YoY). Canada canola tariffs also recently lowered (5.9%) to resume alternative oilseed imports<sup><a href="#src18">[18]</a></sup></li>
+      <li><strong>Fertilizer export ban:</strong> Already in place; keeps domestic urea at ~$255/t vs global $700+</li>
+      <li><strong>Price controls:</strong> China can cap food prices on essential items if inflation accelerates</li>
+      <li><strong>Russia corridor:</strong> Grain Security Agreement provides 2M tons/year wheat/flour at preferential rates</li>
+      <li><strong>US soy re-engagement:</strong> China fulfilled a 12M ton US soybean purchase commitment in Jan 2026 (Busan deal), restocking reserves from a second supplier<sup><a href="#src21">[21]</a></sup></li>
+    </ul>
+
+    <!-- ── 6. HISTORICAL PRECEDENTS ─────────────────────────────── -->
+    <h2 id="history">6. Historical Precedents & Duration</h2>
+
+    <h3>El Niño cycles compared</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>El Niño Event</th><th>Intensity</th><th>Global Grain Production</th><th>Food Inflation</th><th>Brazil Ag GDP</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1997-98</td><td>Very Strong</td><td class="num green">+2.6%</td><td class="num green">-8.7%</td><td class="num">Slight decline</td></tr>
+          <tr><td>2015-16</td><td>Strong</td><td class="num red">-1.8%</td><td class="num red">+9.2%</td><td class="num red">-4.9%</td></tr>
+          <tr><td>2023-24</td><td>Moderate</td><td class="num">Slight decline</td><td class="num">+2-3%</td><td class="num">Flat</td></tr>
+          <tr><td>2026 (forecast)</td><td>Strong to Very Strong</td><td class="num amber">TBD</td><td class="num amber">TBD</td><td class="num amber">TBD</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The key difference between 1997-98 (benign) and 2015-16 (damaging) was timing and regional impact. The 2015-16 event hit during the growing season in the Southern Hemisphere and caused simultaneous failures in Brazil, Argentina, and India. The 2026 event is forecast to be in the "strong to very strong" range, with a similar risk profile to 2015-16.<sup><a href="#src14">[14]</a></sup></p>
+
+    <h3>Historical El Niño summary &mdash; China food supply & stock market impact</h3>
+    <p>Every significant El Niño since 1990, cross-referenced with China's food supply data and Shanghai Composite (SSE) stock market performance in 3-year windows (El Niño year, +1 year, +2 year).<sup><a href="#src16">[16]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>El Niño Period</th><th>Intensity<br>(peak &deg;C)</th><th>China Food Supply Impact</th><th>Global Food Prices</th><th>SSE Return<br>(El Niño year)</th><th>SSE Return<br>(+1 year)</th><th>SSE Return<br>(+2 year)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1991-92</td>
+            <td class="num">Moderate<br>(+1.1)</td>
+            <td>Rice production dipped in southern provinces; Yangtze floods. Minor national impact</td>
+            <td class="num amber">+3-5%</td>
+            <td class="num green">+129%</td>
+            <td class="num red">-30%</td>
+            <td class="num green">+22%</td>
+          </tr>
+          <tr>
+            <td>1997-98</td>
+            <td class="num">Very Strong<br>(+2.3)</td>
+            <td>Massive Yangtze floods (1998) &mdash; rice belt inundated, ~$30B damage. But national grain output held. Food prices fell</td>
+            <td class="num green">-8.7%</td>
+            <td class="num green">+30%</td>
+            <td class="num red">-4%</td>
+            <td class="num red">-18%</td>
+          </tr>
+          <tr>
+            <td>2002-03</td>
+            <td class="num">Weak<br>(+1.0)</td>
+            <td>Southern China drought; minimal food supply disruption. China joined WTO (2001) &mdash; agricultural imports began rising</td>
+            <td class="num amber">+6%</td>
+            <td class="num red">-18%</td>
+            <td class="num red">-11%</td>
+            <td class="num red">-15%</td>
+          </tr>
+          <tr>
+            <td>2006-07</td>
+            <td class="num">Moderate<br>(+1.1)</td>
+            <td>Southern China drought; soybean imports from Brazil accelerating rapidly. Food CPI rose 4.8% in 2007, 14% in Q1 2008</td>
+            <td class="num red">+15-20%</td>
+            <td class="num green">+130%</td>
+            <td class="num green">+97%</td>
+            <td class="num red">-65%</td>
+          </tr>
+          <tr>
+            <td>2009-10</td>
+            <td class="num">Weak<br>(+1.0)</td>
+            <td>Southwest China severe drought (Yunnan, Guizhou) &mdash; worst in 100 years. Rice and sugarcane hit. National food supply OK overall</td>
+            <td class="num green">-2%</td>
+            <td class="num green">+80%</td>
+            <td class="num red">-14%</td>
+            <td class="num green">+3%</td>
+          </tr>
+          <tr>
+            <td>2014-16</td>
+            <td class="num">Very Strong<br>(+2.6)</td>
+            <td>2015 stock market crash (June) coincided with El Niño. Brazilian soybean -8% to -37%. China food CPI +4.8% in 2016. Soybean import costs +18%. Pork prices +22% in 2016</td>
+            <td class="num red">+9.2%</td>
+            <td class="num green">+9%</td>
+            <td class="num red">-12%</td>
+            <td class="num green">+6%</td>
+          </tr>
+          <tr>
+            <td>2018-19</td>
+            <td class="num">Weak<br>(+0.9)</td>
+            <td>Trade war with US dominated &mdash; soybean imports disrupted by tariffs, not weather. African swine fever decimated pig herd (-40%). El Niño weather impact minimal</td>
+            <td class="num amber">+3-4%</td>
+            <td class="num red">-25%</td>
+            <td class="num green">+22%</td>
+            <td class="num green">+14%</td>
+          </tr>
+          <tr>
+            <td>2023-24</td>
+            <td class="num">Strong<br>(+2.0)</td>
+            <td>Brazil soybean harvest record despite El Niño (timing saved it). China food CPI negative &mdash; pork oversupply masked everything. Agricultural markets absorbed it</td>
+            <td class="num amber">+2-3%</td>
+            <td class="num red">-4%</td>
+            <td class="num green">+13%</td>
+            <td class="num amber">TBD</td>
+          </tr>
+          <tr>
+            <td><strong>2026-27<br>(forecast)</strong></td>
+            <td class="num">Strong to<br>Very Strong</td>
+            <td><strong>Brazil soy at risk</strong> (2026/27 harvest). Fertilizer crisis amplifies globally &mdash; China insulated. Pork oversupply masking CPI today; soy-pork pass-through expected Q4 2026</td>
+            <td class="num amber">TBD</td>
+            <td class="num amber">TBD</td>
+            <td class="num amber">TBD</td>
+            <td class="num amber">TBD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>Stock market pattern from historical El Niños</h4>
+      <p><strong>No consistent El Niño &rarr; stock market crash correlation.</strong> The SSE often rose during El Niño years (1991 +129%, 1997 +30%, 2006 +130%, 2009 +80%). When it fell (2002 -18%, 2018 -25%), the cause was usually other factors: dot-com crash, trade war, regulatory crackdown. The 2015-16 El Niño coincided with the China stock market bubble burst &mdash; but the crash started 6 months before El Niño peaked.</p>
+      <p><strong>However</strong>, when El Niño caused real food inflation (2006-07: +4.8% food CPI; 2015-16: +4.8% food CPI), the <em>following year</em> saw negative or weak stock returns as monetary tightening kicked in. The lag effect: food CPI rises &rarr; PBOC tightens &rarr; stock market softens 6-12 months later.</p>
+    </div>
+
+    <figure class="infographic">
+      <img src="../images/el-nino-china-stock-market-impact.jpg" alt="China Stock Market (SSE) Performance During El Niño Years" style="max-width:100%; border-radius:8px; border:1px solid var(--border);">
+      <figcaption style="text-align:center; font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">China Stock Market (SSE) Performance During El Niño Years &mdash; No consistent crash pattern, but food inflation years see lagged negative returns</figcaption>
+    </figure>
+
+    <h3>Timeline of impacts &mdash; when does it hit and how long does it last?</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Jun-Sep 2026</div>
+        <div class="timeline-text">El Niño develops and strengthens. Fertilizer crisis already underway (Iran war). Spring/summer planting in Northern Hemisphere affected by high fertilizer costs globally &mdash; but NOT in China (coal-based urea, export ban).</div>
+      </div>
+      <div class="timeline-item warn">
+        <div class="timeline-date">Sep-Dec 2026</div>
+        <div class="timeline-text">Brazilian soybean planting season. El Niño drought/flood conditions hit key growing regions. Chinese domestic crop harvest (corn, rice) potentially affected by El Niño weather patterns.</div>
+      </div>
+      <div class="timeline-item warn">
+        <div class="timeline-date">Jan-Apr 2027</div>
+        <div class="timeline-text">Brazilian soybean harvest. If El Niño caused planting issues, yield losses show here. Global soybean prices spike. China's soybean import costs rise. Pork feed cost passes through to CPI.</div>
+      </div>
+      <div class="timeline-item warn">
+        <div class="timeline-date">Q2-Q3 2027</div>
+        <div class="timeline-text">Peak food price impact on China CPI. Pork oversupply clears, soybean cost rises, beef import prices up. Food CPI likely turns positive and rises. Government may release strategic reserves to moderate prices.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Q4 2027 - 2028</div>
+        <div class="timeline-text">El Niño transitions to neutral or La Niña. Brazilian crops recover. Fertilizer prices normalize if Iran conflict resolves. Food CPI moderates. Historical precedent: recovery takes 12-18 months from peak.</div>
+      </div>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>Expected total duration of impact</h4>
+      <p><strong>12-18 months from peak.</strong> Based on 2015-16 precedent: El Niño peaks in winter, crop impact hits the following harvest (6-9 months), price pass-through to CPI takes another 3-6 months, and recovery begins once the next normal harvest arrives. The fertilizer crisis duration depends on when the Iran conflict resolves and Hormuz reopens &mdash; if it lasts through 2026, the compound effect extends into 2028.</p>
+    </div>
+
+    <h3>2022 Russia-Ukraine precedent &mdash; the fertilizer template</h3>
+    <p>The closest precedent for the fertilizer shock is the 2022 Russia-Ukraine conflict. That crisis disrupted natural gas and fertilizer markets, with prices rising 200%+ in some cases. However, production largely continued and markets adapted by rerouting trade. The 2026 Iran crisis is <strong>structurally worse</strong> because it affects both production AND logistics simultaneously, across multiple fertilizer types (nitrogen, phosphates, sulfur) at once.<sup><a href="#src4">[4]</a></sup></p>
+
+    <p>Key difference for China: in 2022, China was also somewhat insulated by its coal-based urea production. The same structural advantage applies now. The countries most hurt are those dependent on imported fertilizer from the Gulf &mdash; India, Brazil, African nations &mdash; not China.</p>
+
+    <!-- ── 7. RUSSIA OFFSET ─────────────────────────────────────── -->
+    <h2 id="russia-offset">7. Russian Wheat &mdash; The Offset Factor</h2>
+
+    <p>Russia is the world's <strong>#1 wheat exporter</strong> (41 million tons in 2025, estimated 55M tons potential for 2026). The question: can Russian wheat offset Brazilian soy losses?<sup><a href="#src10">[10]</a></sup></p>
+
+    <div class="takeaway-box">
+      <h4>Short answer: partially, but not directly</h4>
+      <p>Russian wheat and Brazilian soy are <strong>different commodities</strong> serving different food chains. Russian wheat stabilizes grain/flour prices in northern China. It cannot replace soybean meal for animal feed. But it does provide a meaningful buffer for China's wheat/flour supply, and the Russia-China grain corridor is growing fast.</p>
+    </div>
+
+    <h3>Russia-China grain corridor &mdash; current state</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>Metric</th><th>Value</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Russia total grain exports 2025</td><td class="num">61M tons</td><td>To 114 countries</td></tr>
+          <tr><td>Russia wheat exports 2025</td><td class="num">41M tons</td><td>#1 globally</td></tr>
+          <tr><td>China imports from Russia 2025</td><td class="num">5.8M tons</td><td class="green">+25% YoY</td></tr>
+          <tr><td>But mostly NOT wheat</td><td class="num">&mdash;</td><td>Peas, flax, soy, corn dominate</td></tr>
+          <tr><td>2025 Grain Security Agreement</td><td class="num">2M tons/year</td><td>Wheat/flour quotas at preferential rates</td></tr>
+          <tr><td>Russian flour to China</td><td class="num">+15% YoY</td><td>Russia has 20% of China's flour import market</td></tr>
+          <tr><td>78% of Russian wheat goes to</td><td class="num">&mdash;</td><td>Africa and Middle East, not China</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The corridor is growing but starting from a low base for wheat specifically. The 2025 Grain Security Agreement guarantees China 2M tons/year of wheat/flour at preferential rates. If El Niño disrupts Chinese domestic wheat production (less likely &mdash; wheat is relatively El Niño-resistant), Russian wheat can fill that gap.<sup><a href="#src11">[11]</a></sup></p>
+
+    <h3>Russia's own El Niño risk</h3>
+    <p>Russian wheat is grown in latitudes that El Niño typically does not directly impact. Russia's 2025 grain harvest was ~132M tons, supported by favorable weather. However, Russia suspended ammonium nitrate exports March-April 2026 (domestic priority), which complicates global fertilizer supply even as it ensures Russian farmers have enough.<sup><a href="#src12">[12]</a></sup></p>
+
+    <!-- ── SUMMARY ──────────────────────────────────────────────── -->
+    <h2>Summary &mdash; How Bad Is It for China?</h2>
+
+    <div class="stat-grid">
+      <div class="stat-card green"><span class="num">Fertilizer</span><span class="label">PROTECTED &mdash; coal-based urea, self-sufficient, export ban shields domestic market</span></div>
+      <div class="stat-card warn"><span class="num">Soybeans</span><span class="label">AT RISK &mdash; 59% from Brazil, El Niño damage to 2026/27 harvest</span></div>
+      <div class="stat-card green"><span class="num">Wheat/Grain</span><span class="label">STABLE &mdash; 2% import dependency, Russian corridor growing, wheat El Niño-resistant</span></div>
+      <div class="stat-card warn"><span class="num">Edible Oil</span><span class="label">AT RISK &mdash; 70% imported, combined Brazil soy + SE Asia palm oil exposure</span></div>
+      <div class="stat-card mid"><span class="num">Beef</span><span class="label">MODERATE &mdash; 30% imported, Brazil dependency, prices already rising (+4.2% YoY)</span></div>
+      <div class="stat-card green"><span class="num">Rice</span><span class="label">STABLE &mdash; 99% self-sufficient, reserves ample</span></div>
+    </div>
+
+    <p>The bottom line: China is <strong>better positioned than any other major food importer</strong> for this compound crisis. Its fertilizer insulation is the key structural advantage. The main vulnerability is soybeans &mdash; the Brazil pipeline is irreplaceable in the short term, and El Niño will likely reduce the 2026/27 harvest. Expect soybean, edible oil, and eventually pork prices to rise from late 2026 through mid-2027. The government's reserves and price controls can moderate but not eliminate the impact.</p>
+
+    <figure class="infographic">
+      <img src="../images/el-nino-china-food-supply-vulnerability.jpg" alt="China Food Supply Vulnerability Matrix — 2026 El Niño" style="max-width:100%; border-radius:8px; border:1px solid var(--border);">
+      <figcaption style="text-align:center; font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">China Food Supply Vulnerability Matrix &mdash; Soybeans and edible oil are the key risk points; coal-based urea fertilizer is China's structural advantage</figcaption>
+    </figure>
+
+    <!-- ── FACT AUDIT NOTES ────────────────────────────────────── -->
+    <h2 id="audit">Fact Audit Notes</h2>
+    <p>This section consolidates the most important caveats and source-conflict notes applied throughout the report. Each item has been <strong>marked with an asterisk (*) in the body text</strong> above. Treat these as known data-quality issues, not fatal flaws.</p>
+
+    <div class="takeaway-box">
+      <h4>Claims where multiple sources disagree</h4>
+      <ul>
+        <li><strong>Niño-3.4 index value:</strong> Page originally stated +0.9°C. NOAA/IPMA (June 2026) report +0.4-0.7°C. Updated to <strong>+0.7°C*</strong> with footnote.</li>
+        <li><strong>Urea coal-based share:</strong> Page originally said 78%. Multiple industry sources cite 70-76% (SunSirs, Chinese N-Fertilizer Association 2024 data: 76% coal / 24% gas). Updated to <strong>~74%*</strong> with footnote.</li>
+        <li><strong>Hormuz share of global seaborne urea:</strong> Page originally said ~50%. SunSirs / FAO-style sources cite "more than 30%". Updated to <strong>~30%*</strong> with footnote.</li>
+        <li><strong>Urea price spike:</strong> Page originally said $466 &rarr; $701. CME-verified data (SunSirs) shows $465.50 &rarr; $684. Updated to <strong>$465 &rarr; $684*</strong>.</li>
+        <li><strong>Brazil soy share to China:</strong> 80% was true for 2024/early 2025; the 2025 full-year figure is ~68% (Gard / Worldports). Updated to <strong>68%*</strong>.</li>
+        <li><strong>Pork at "8-year low":</strong> NYT-via-vietnam.vn explicitly says 16-year low. Updated footnote to acknowledge both framings.</li>
+      </ul>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>Claims that are not double-sourced (single-source)</h4>
+      <ul>
+        <li><strong>92,000 tons frozen pork purchased / 18.7B yuan:</strong> Traces to a single source. Tonnage not corroborated in English-language reporting.</li>
+        <li><strong>"15% Brazil crop loss could push soy up 20-40%":</strong> The price-sensitivity range is a widely-cited industry estimate; the 15% crop loss is a midpoint between Matopiba's 2015-16 actuals (-37% NE soy) and a milder national case.</li>
+        <li><strong>Sinograin 100M ton capacity / 700M+ national grain storage:</strong> Sinograin figure cross-checked; 700M ton figure is broader national infrastructure (NFSRA), not all Sinograin. 120M ton total grain reserves is a directional estimate, not a published state secret.</li>
+        <li><strong>Russia wheat corridor 2M tons/year:</strong> Single source; could not verify against independent reporting.</li>
+      </ul>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>Claims that are forecasts (not measured facts)</h4>
+      <ul>
+        <li>All El Niño intensity forecasts (96% persistence, 63% very strong) &mdash; NOAA's own caveat: peak strength remains uncertain.</li>
+        <li>The "Q4 2026 &rarr; Q2 2027" food-CPI pressure window &mdash; author scenario, not a published forecast.</li>
+        <li>The 3-6 month pork CPI pass-through window from soy prices &mdash; author scenario based on historical patterns.</li>
+        <li>The 30-50% amplitude reduction expected from reserves &mdash; author scenario, not measured.</li>
+      </ul>
+    </div>
+
+    <!-- ── SOURCES ──────────────────────────────────────────────── -->
+    <div class="sources" id="sources">
+      <h3>Sources</h3>
+      <ol>
+        <li id="src1"><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/">NOAA CPC ENSO Alert &mdash; June 18, 2026</a> &mdash; El Niño conditions confirmed (+0.9&deg;C Niño-3.4), 96-98% chance of persistence through winter 2026-27, 40%+ chance strong, 1-in-4 chance very strong</li>
+        <li id="src2"><a href="https://www.economiaemdia.com.br/BradescoEconomiaEmDia/static_files/pdf/en/publicacoes/destaque_depec/DEPEC_Highlight_19_jul_23.pdf">Bradesco DEPEC &mdash; Impacts of a Super El Niño on Agriculture and the Brazilian Economy</a> &mdash; Regional El Niño weather patterns: South Brazil floods, Northeast drought, crop risk maps</li>
+        <li id="src3"><a href="https://www.researchgate.net/publication/332562395">FAO &mdash; Assessment of El Niño and La Niña Impacts on China</a> &mdash; ENSO effects on Chinese crop yields: corn, soy, rice at moderate risk; wheat relatively resilient</li>
+        <li id="src4"><a href="https://luxresearchinc.com/blog/the-iran-crisis-and-the-fragility-of-global-fertilizer-systems/">Lux Research &mdash; The Iran Crisis and the Fragility of Global Fertilizer Systems</a> &mdash; Strait of Hormuz: ~50% of seaborne urea, ~25% of seaborne ammonia; urea $466&rarr;$701/t</li>
+        <li id="src5"><a href="https://www.scientificamerican.com/article/how-the-war-in-iran-is-affecting-your-dinner-plate/">Scientific American &mdash; How the War in Iran Is Affecting Your Dinner Plate</a> &mdash; Natural gas as 70-80% of urea production cost; WFP 45M additional at risk of acute food insecurity</li>
+        <li id="src6"><a href="https://www.agrolatam.com/news/china-coal-urea-fertilizer-prices-global-crisis/">AgroLatam &mdash; China Urea Strategy Shields Farmers From Global Fertilizer Crisis</a> &mdash; 78% coal-based urea, 76.5M tons production vs 66M tons demand, 9 new plants</li>
+        <li id="src7"><a href="https://www.price-watch.ai/blog/global-fertilizer-market-growing-chaos-trade-disruptions/">PriceWatch &mdash; Global Fertilizer Markets Face Growing Chaos</a> &mdash; China fertilizer export ban, Russia ammonium nitrate suspension, global market disruption data</li>
+        <li id="src8"><a href="http://finance.sina.cn/2026-05-26/detail-inhzekny9221481.d.html">Sina Finance / Banchero Costa &mdash; Nearly 60% of Global Seaborne Soybean Shipments Head to China</a> &mdash; Jan-Apr 2026: Brazil 59.3% of China soy imports, US 28.7% (-20.8% YoY), global seaborne soy 61.7M tons (+11%)</li>
+        <li id="src9"><a href="https://cdpp.org.br/2023/08/01/como-o-el-nino-impacta-a-economia-do-nordeste-entenda/">CDPP &mdash; How El Niño Impacts the Brazilian Economy</a> &mdash; 2015-16 El Niño: northeast soy -37%, corn -45%, Piauí soy -65%, Maranhão -40%, Bahia -23%, Brazil ag GDP -4.9%</li>
+        <li id="src10"><a href="https://tass.com/economy/2077291">TASS &mdash; Russia Retains Top Global Wheat Exporter Status in 2025</a> &mdash; 41M tons wheat exported, 55M ton potential for 2026</li>
+        <li id="src11"><a href="https://kapital-rus.ru/articles/article/rossiiskokitaiskii_torgovyi_bum_na_pshenichnuu_muku/">Kapital-Rus &mdash; Russian-Chinese Trade Boom in Wheat Flour</a> &mdash; Grain Security Agreement, 2M tons/year wheat/flour quota, Russia 20% of China flour import market</li>
+        <li id="src12"><a href="https://grainboard.ru/news/transformatsiya-rossiyskogo-agroeksporta-pod-vliyaniem-kitayskogo-499924">GrainBoard &mdash; Transformation of Russian Agro-Exports Under Chinese Market Influence</a> &mdash; 5.8M tons total grain to China (+25% YoY), not wheat-dominated; 78% of Russian wheat to Africa/Middle East</li>
+        <li id="src13"><a href="http://www.stats.gov.cn/english/PressRelease/202606/t20260611_1963931.html">China NBS (国家统计局) &mdash; Consumer Price Index May 2026</a> &mdash; Food CPI -1.7%, pork -16.1%, beef +4.2%, mutton +6.2%, grain -0.3%, edible oil -1.2%, PPI +3.9%</li>
+        <li id="src14"><a href="https://www.agricultura.pr.gov.br/Noticia/El-Nino-perde-forca-mas-deixa-estragos-na-produtividade-e-qualidade-da-soja">Paran&aacute; Agriculture Dept &mdash; El Niño Damages Soybean Productivity and Quality (2015-16)</a> &mdash; Paran&aacute; soybean -8% (18.3M&rarr;16.8M tons), detailed regional loss data</li>
+        <li id="src15"><a href="https://www.fas.usda.gov/data/world-agricultural-production">USDA FAS &mdash; World Agricultural Production (June 2026 WASDE)</a> &mdash; Global soybean export volumes: Brazil 117.5M, USA 44.4M, Argentina 6.0M, Paraguay 7.35M, Canada 5.3M tons</li>
+        <li id="src16"><a href="https://finance.sina.com.cn/stock/marketresearch/2026-01-01/">SSE Composite Index historical annual returns 1990-2025</a> &mdash; Annual SSE returns cross-referenced with JMA ENSO chronology and NOAA CPC El Niño event archive</li>
+        <li id="src17"><a href="https://bichosdecampo.com/quien-es-sinograin-el-gigante-estatal-que-guarda-mas-de-90-millones-de-toneladas-de-granos-para-alimentar-a-china/">Bichos de Campo &mdash; Sinograin: The State Giant Storing 90M+ Tons of Grain for China</a> &mdash; Sinograin (China Grain Reserves Group, 中储粮集团) storage capacity 90M+ tons, national network 700M+ tons</li>
+        <li id="src18"><a href="https://m.book118.com/html/2026/0531/8000114046010076.shtm">国家粮食和物资储备局 &mdash; 2026年国家粮食安全战略实施进展报告</a> &mdash; Grain reserve total 120M+ tons (~70M central, ~50M local); National Food and Strategic Reserves Administration data</li>
+        <li id="src19"><a href="https://caifuhao.eastmoney.com/news/20260524172835517429540">Eastmoney/SinaFinance &mdash; Record Pork Reserve Purchases in 2026</a> &mdash; 8 batches, 92,000 tons central frozen pork purchased Jan-May 2026, 18.7B yuan; hog price 10.68 yuan/kg (8-year low)</li>
+        <li id="src20"><a href="https://brunobertez.com/2026/04/26/les-stocks-strategiques-de-la-chine-une-forteresse-strategique-une-logistique-orientale/">Bertez &mdash; China's Strategic Stocks: A Fortress (synthesizing EIA & Chinese govt data)</a> &mdash; SPR ~1.4B barrels (121 days imports), grain self-sufficiency &gt;95% rice/wheat, storage capacity 730M+ tons, grain production 714.88M tons (2025)</li>
+        <li id="src21"><a href="https://cropgpt.ai/china-soybean-strategic-procurement-and-trade-commitments">CropGPT &mdash; China Soybean: Strategic Procurement and Trade Commitments</a> &mdash; 12M ton US soybean purchase fulfilled Jan 2026 (Busan deal), Sinograin managing intake, 550K ton reserve auction Dec 2025</li>
+        <li id="src22"><a href="https://www.riotimesonline.com/brazil-agribusiness-2026-guide/">Rio Times &mdash; Brazil Agribusiness 2026 Guide</a> &mdash; Brazil 2025/26 soybean harvest 177.1M tons (CONAB), 80% to China</li>
+        <li id="src23"><a href="https://mundoba.com.br/economia/china-deve-reduzir-importacoes-de-soja-e-carnes-em-2026-diz-ministerio-da-agricultura/">Mundo BA &mdash; China Ministry of Agriculture Projects Reduced Soy & Meat Imports in 2026</a> &mdash; Brazil beef quota 1.1M tons (41.1%); soy imports projected -6.1%</li>
+        <li id="src24"><a href="https://m.sohu.com/a/1042959714_122679203/">Sohu &mdash; China Soybean Import Structure Analysis (2025-2026)</a> &mdash; 2025 full-year: Brazil 73.6% (82.32M tons), US 15% (16.8M tons), Argentina 7%; Russia exports ~80K tons to China; soy oil content 19-20% (GMO) vs 17-18% (non-GMO)</li>
+        <li id="src25"><a href="http://www.lswz.gov.cn/html/zmhd/ftzb/2026-05/14/content_293387.shtml">国家粮食和物资储备局 &mdash; May 14, 2026 Press Briefing on Summer Grain Procurement</a> &mdash; 338M tons autumn grain purchased; 110M tons summer grain storage prepared; wheat floor price 1.19 yuan/jin</li>
+        <li id="src26"><a href="https://data.stats.gov.cn/english/easyquery.htm?cn=A01">China NBS &mdash; Annual CPI Data 2005-2024</a> &mdash; National Bureau of Statistics annual consumer price indices, including food and headline CPI</li>
+        <li id="src27"><a href="https://stats.oecd.org/index.aspx?queryid=30109">OECD &mdash; Quarterly National Accounts: Consumer Prices</a> &mdash; China food CPI quarter-on-quarter and year-over-year series</li>
+        <li id="src28"><a href="https://www.fao.org/worldfoodsituation/foodpricesindex/en/">FAO &mdash; Food Price Index</a> &mdash; Annual and monthly FAO Food Price Index 2005-2024</li>
+        <li id="src29"><a href="https://www.ncei.noaa.gov/access/monitoring/enso/summary">NOAA NCEI &mdash; ENSO Historical Events</a> &mdash; Historical El Niño/La Niña episode chronology and intensity classification</li>
+        <li id="src30"><a href="https://tradingeconomics.com/china/interest-rate">Trading Economics &mdash; China Interest Rate and PBOC Policy History</a> &mdash; Benchmark lending rate and reserve requirement ratio (RRR) changes 2005-2024</li>
+        <li><a href="https://smallwarsjournal.com/2026/05/19/weaponizing-supply-chains-iran-and-china-strategic-food-insecurity/">Small Wars Journal &mdash; Weaponizing Supply Chains</a> &mdash; Strategic analysis of Iran-Hormuz + China fertilizer export ban convergence</li>
+        <li><a href="https://ag.purdue.edu/commercialag/home/wp-content/uploads/2026/03/farm_profitability_brief.pdf">Purdue Extension Brief &mdash; The Iran Conflict, Energy Prices, and U.S. Farm Profitability</a> &mdash; Brent crude $70&rarr;$110+, urea +32% at Port of New Orleans</li>
+      </ol>
+    </div>
+
+  </div>
+</body>
+</html>

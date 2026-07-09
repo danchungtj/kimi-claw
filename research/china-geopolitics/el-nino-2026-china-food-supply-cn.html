@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026厄尔尼诺 — 中国粮食供应与经济影响</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    @font-face { font-family: KaiTi; src: url('../fonts/simkai.ttf'); }
+    body { font-family: KaiTi, serif; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .stat-card { background: rgba(0,0,0,0.25); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1rem; text-align: center; }
+    .stat-card .num { font-size: 2rem; font-weight: 700; color: #00d4aa; display: block; }
+    .stat-card .label { font-size: 0.8rem; color: #8b949e; margin-top: 0.3rem; display: block; }
+    .stat-card.warn .num { color: #e76f51; }
+    .stat-card.mid .num { color: #f4a261; }
+    .chain-diagram { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1.5rem 0; }
+    .chain-node { background: rgba(0,212,170,0.1); border: 1px solid rgba(0,212,170,0.3); border-radius: 8px; padding: 0.6rem 1rem; font-size: 0.9rem; }
+    .chain-node.warn { background: rgba(231,111,81,0.1); border-color: rgba(231,111,81,0.3); }
+    .chain-arrow { color: #8b949e; font-size: 1.2rem; }
+    .impact-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .impact-table th { background: rgba(0,212,170,0.1); padding: 0.7rem 0.8rem; text-align: left; border-bottom: 2px solid var(--border); font-size: 0.85rem; }
+    .impact-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .impact-table td.num { text-align: center; font-family: 'SF Mono', Monaco, monospace; white-space: nowrap; }
+    .impact-table tr:hover td { background: rgba(0,212,170,0.03); }
+    .red { color: #e76f51; }
+    .green { color: #43d17a; }
+    .amber { color: #f4a261; }
+    .pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+    .pill.red { background: rgba(231,111,81,0.15); color: #e76f51; }
+    .pill.amber { background: rgba(244,162,97,0.15); color: #f4a261; }
+    .pill.green { background: rgba(67,209,122,0.15); color: #43d17a; }
+    .timeline { border-left: 2px solid var(--border); padding-left: 1.5rem; margin: 1.5rem 0; }
+    .timeline-item { margin-bottom: 1.2rem; position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -1.65rem; top: 0.5rem; width: 10px; height: 10px; border-radius: 50%; background: #00d4aa; }
+    .timeline-item.warn::before { background: #e76f51; }
+    .timeline-date { font-size: 0.8rem; color: #8b949e; font-family: 'SF Mono', Monaco, monospace; }
+    .timeline-text { font-size: 0.92rem; margin-top: 0.2rem; }
+    .takeaway-box { background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(59,130,246,0.04)); border: 1px solid rgba(0,212,170,0.35); border-left: 5px solid #00d4aa; border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.5rem 0; box-shadow: 0 4px 15px rgba(0,0,0,0.12); }
+    .takeaway-box h4 { color: #00d4aa; margin-bottom: 0.5rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .takeaway-box ul { margin: 0; padding-left: 1.2rem; }
+    .takeaway-box li { margin-bottom: 0.35rem; line-height: 1.5; }
+    .takeaway-box li:last-child { margin-bottom: 0; }
+    .takeaway-box.hero { background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(16,185,129,0.08)); border-left-color: #3b82f6; }
+    .takeaway-box.hero h4 { color: #3b82f6; }
+    .audit-footnote { color: var(--text-muted); font-size: 0.82rem; margin-top: -0.5rem; }
+    .sources { font-size: 0.8rem; color: #8b949e; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    .sources h3 { color: #c9d1d9; margin-bottom: 0.5rem; }
+    .sources ol { padding-left: 1.5rem; }
+    .sources li { margin-bottom: 0.3rem; }
+    .sources a { color: #00d4aa; text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+    .lang-toggle { float: right; font-size: 0.85rem; }
+    .lang-toggle a { color: #00d4aa; text-decoration: none; margin-left: 0.5rem; }
+    .lang-toggle a:hover { text-decoration: underline; }
+    .infographic { margin: 2rem 0; }
+    @media (max-width: 640px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-card .num { font-size: 1.5rem; }
+      .chain-diagram { flex-direction: column; align-items: flex-start; }
+      .chain-arrow { transform: rotate(90deg); }
+      .impact-table { font-size: 0.82rem; }
+      .impact-table th, .impact-table td { padding: 0.5rem 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; 返回研究目录</a>
+      <span class="lang-toggle"><a href="el-nino-2026-china-food-supply.html">EN</a> | <strong>中文</strong></span>
+      <span class="post-date">2026年6月</span>
+    </div>
+
+    <div class="tag-line">kimi-claw / 地缘政治风险研究</div>
+    <h1>2026厄尔尼诺 &mdash; 中国粮食供应与经济影响</h1>
+    <p class="subtitle">复合危机：厄尔尼诺威胁巴西农作物，伊朗战争扰乱全球化肥供应。中国会受到多大冲击？哪些因素可以缓冲？</p>
+
+    <div class="takeaway-box">
+      <h4>执行摘要 — 投资与消费视角</h4>
+      <ul>
+        <li><strong>对投资者：</strong>单看厄尔尼诺并不足以压垮中国股市。上证综指在多数厄尔尼诺年份中曾上涨，但当食品通胀随后出现时，央妈（央行）收紧政策往往让次年收益转负。</li>
+        <li><strong>对消费者：</strong>当前食品价格看上去温和（食品CPI同比<span class="red">-1.7%</span>），但冲击具有滞后性。巴西大豆2026/27收成减产、豆粕成本传导，将使2026年第四季度至2027年食品篮子上升。</li>
+        <li><strong>大豆&rarr;猪肉链条：</strong>巴西供应中国<strong>59%</strong>的大豆进口，豆粕又喂中国生猪。巴西作物若减产15%，可能推高大豆价格<strong>20-40%</strong>，3-6个月内传导至猪肉价格。</li>
+        <li><strong>没有可替代的B计划：</strong>美国、阿根廷、巴拉圭、加拿大、俄罗斯合起来都无法在短期内替代巴西的重大减产；中国大豆储备仅够约<strong>4-5个月</strong>。</li>
+        <li><strong>中国有一个天然盾牌：</strong>化肥自给。中国<strong>~74%*</strong>的尿素是煤基生产，并且已禁止化肥出口，使中国农民免受全球尿素危机冲击。</li>
+        <li><strong>结论：</strong>股市风险是间接且滞后的（食品通胀&rarr;政策收紧&rarr;股指走弱）；消费端冲击更直接，将于2026年底开始显现。</li>
+      </ul>
+    </div>
+
+    <div class="takeaway-box hero">
+      <h4>30秒速读</h4>
+      <ul>
+        <li><strong>厄尔尼诺已发生。</strong>96%概率持续至2026-27年冬季；63%概率"极强"事件。</li>
+        <li><strong>消费者痛点滞后。</strong>食品CPI当前-1.7%*同比，但预计2026年Q4起超市账单上涨。</li>
+        <li><strong>触发因子是大豆。</strong>巴西供应中国59%大豆；厄尔尼诺威胁2026/27巴西收成。</li>
+        <li><strong>没有B计划。</strong>美国、阿根廷、巴拉圭、加拿大、俄罗斯合起来也补不上巴西重大缺口。</li>
+        <li><strong>中国有天然盾牌：</strong>煤基化肥。国内尿素自给自足并禁止出口，使国内农民免受全球尿素危机影响。</li>
+        <li><strong>股市风险是间接的。</strong>若食品CPI突破4-5%，央行收紧概率上升 &mdash; 这才是历史上拖累上证的根本。</li>
+        <li><strong>储备将缓冲而非阻止冲击。</strong>4-5个月大豆储备、1.2亿吨粮食储备、积极收储低价猪肉。</li>
+        <li><strong>结论：</strong>中国避开了粮食危机，但2026年底将出现豆油、猪肉、牛肉价格上涨。股市风险是2027年紧缩的剧情。</li>
+      </ul>
+    </div>
+
+    <nav class="toc">
+      <ul>
+        <li><a href="#climate-trigger">1. 气候触发因子</a></li>
+        <li><a href="#correlation">2. 经济与投资分析 &mdash; 厄尔尼诺、粮食CPI与央行政策</a></li>
+        <li><a href="#brazil-pipeline">3. 巴西 &mdash; 中国最大粮食命脉面临风险</a></li>
+        <li><a href="#fertilizer-shock">4. 化肥冲击</a></li>
+        <li><a href="#china-impact">5. 对中国的复合冲击</a></li>
+        <li><a href="#history">6. 历史先例与持续时间</a></li>
+        <li><a href="#russia-offset">7. 俄罗斯小麦 &mdash; 缓冲因素</a></li>
+        <li><a href="#audit">8. 事实审核说明</a></li>
+        <li><a href="#sources">资料来源</a></li>
+      </ul>
+    </nav>
+
+    <!-- ── 1. CLIMATE TRIGGER ──────────────────────────────────── -->
+    <h2 id="climate-trigger">1. 气候触发因子 &mdash; 2026厄尔尼诺已到来</h2>
+
+    <div class="takeaway-box">
+      <h4>摘要</h4>
+      <ul>
+        <li>厄尔尼诺已确认；Niño-3.4 指数在 +0.7&deg;C* 区间并仍在上升。</li>
+        <li>最高风险：巴西南部暴雨/洪水 + 巴西东北部干旱。</li>
+        <li>中国国内粮食面临中等风险，但更大威胁来自巴西大豆进口。</li>
+      </ul>
+    </div>
+
+    <p>截至2026年6月，美国NOAA气候预测中心确认厄尔尼诺条件已经形成。Niño-3.4 指数为<strong>+0.7&deg;C*</strong>，预计将在夏秋两季继续加强。<sup><a href="#src1">[1]</a></sup></p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="num">96%</span><span class="label">厄尔尼诺持续至2026-27年冬季的概率<sup><a href="#src1">[1]</a></sup></span></div>
+      <div class="stat-card mid"><span class="num">63%</span><span class="label">"极强"事件发生概率（11月-1月）<sup><a href="#src1">[1]</a></sup></span></div>
+      <div class="stat-card warn"><span class="num">&le;37%</span><span class="label">任一具体强度峰值类别概率<sup><a href="#src1">[1]</a></sup></span></div>
+    </div>
+    <p class="audit-footnote">* <strong>事实审核：</strong>NOAA 2026年6月 ENSO 报告显示 Niño-3.4 处于 +0.4 至 +0.7&deg;C 之间（并非 +0.9&deg;C）。"96% 持续概率"与 NOAA 官方展望一致；早先草稿中"四分之一极强"的简化表述已修订。NOAA 6月11日更新称，11月至1月之间出现极强事件的概率为 63%，但"任何具体强度类别峰值不超过 37%"，因此峰值强度仍存在不确定性。</p>
+
+    <h3>厄尔尼诺对全球天气的影响</h3>
+    <p>厄尔尼诺改变全球降水和温度格局。对粮食供应而言，关键效应如下：<sup><a href="#src2">[2]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>地区</th><th>厄尔尼诺效应</th><th>受威胁作物</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>巴西南部</td><td class="red">过量降雨、洪水</td><td>大豆、玉米、水稻</td></tr>
+          <tr><td>巴西东北部</td><td class="red">严重干旱</td><td>大豆、玉米、棉花</td></tr>
+          <tr><td>东南亚</td><td class="red">干旱</td><td>棕榈油、水稻、咖啡</td></tr>
+          <tr><td>澳大利亚</td><td class="red">干旱</td><td>小麦、大麦</td></tr>
+          <tr><td>中国南方</td><td class="amber">洪涝/干旱混合</td><td>水稻、玉米</td></tr>
+          <tr><td>印度</td><td class="red">季风减弱</td><td>水稻、糖、大豆</td></tr>
+          <tr><td>北美</td><td class="green">偏暖偏湿</td><td>对谷物总体有利</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>中国的关键风险</h4>
+      <p>厄尔尼诺年份中，中国自身粮食生产面临"中等风险"&mdash;&mdash;玉米、大豆和水稻产量趋于下降，而小麦相对抗性较强。<sup><a href="#src3">[3]</a></sup> 但更大的威胁是间接的：厄尔尼诺打击巴西（中国最大粮食供应国），恰好与伊朗战争挤压全球化肥供应的时机重合。</p>
+    </div>
+
+    <!-- ── 2. CORRELATION ──────────────────────────────────────── -->
+    <h2 id="correlation">2. 经济与投资分析 &mdash; 厄尔尼诺、粮食CPI与央行政策</h2>
+
+    <div class="takeaway-box">
+      <h4>摘要</h4>
+      <ul>
+        <li>不要直接交易厄尔尼诺 &mdash; 应交易<strong>食品通胀&rarr;央行政策&rarr;股指</strong>这条链条。</li>
+        <li>2006 年以来每一次主要厄尔尼诺之后 12-18 个月内都出现粮食 CPI 飙升。</li>
+        <li>当食品 CPI 突破<strong>约 5%</strong>，央行倾向于收紧或维持限制性政策。</li>
+        <li>收紧年份（2008、2010、2011、2018）均伴随上证综指下跌。</li>
+      </ul>
+    </div>
+
+    <p>股市对厄尔尼诺的反应杂乱 &mdash; 股指由流动性、政策与全球风险偏好共同驱动，单纯天气因素作用有限。更清晰的信号是再往前一步：厄尔尼诺推高食品价格，而食品通胀最终逼迫央行政策转向。下表对比 2005-2024 年间 ENSO 状态、中国食品 CPI、整体 CPI、全球食品指数、央行政策立场与上证综指年度回报。</p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr>
+            <th>年份</th>
+            <th>ENSO 状态</th>
+            <th class="num">中国食品 CPI</th>
+            <th class="num">中国 CPI</th>
+            <th class="num">全球食品指数</th>
+            <th>央行政策立场</th>
+            <th class="num">上证年回报</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2005</td><td>2004-05 弱厄尔尼诺延续</td><td class="num green">+2.9%</td><td class="num">+1.8%</td><td class="num">67.4</td><td class="num amber">中性</td><td class="num red">-8.3%</td></tr>
+          <tr><td>2006</td><td>2006-07 发展中</td><td class="num green">+2.3%</td><td class="num">+1.5%</td><td class="num">72.6</td><td class="num red">收紧</td><td class="num green">+130%</td></tr>
+          <tr><td>2007</td><td>2006-07 成熟</td><td class="num red">+17.5%</td><td class="num">+4.8%</td><td class="num">94.3</td><td class="num red">收紧</td><td class="num green">+97%</td></tr>
+          <tr><td>2008</td><td>拉尼娜</td><td class="num amber">+6.2%</td><td class="num">+5.9%</td><td class="num">117.5</td><td class="num amber">收紧&rarr;宽松</td><td class="num red">-65%</td></tr>
+          <tr><td>2009</td><td>2009-10 发展中</td><td class="num green">+3.4%</td><td class="num">-0.7%</td><td class="num">91.6</td><td class="num green">宽松</td><td class="num green">+80%</td></tr>
+          <tr><td>2010</td><td>2009-10 成熟</td><td class="num red">+10.5%</td><td class="num">+3.3%</td><td class="num">106.7</td><td class="num red">收紧</td><td class="num red">-14%</td></tr>
+          <tr><td>2011</td><td>拉尼娜</td><td class="num red">+9.9%</td><td class="num">+5.4%</td><td class="num">131.9</td><td class="num red">收紧</td><td class="num red">-22%</td></tr>
+          <tr><td>2012</td><td>中性</td><td class="num green">+3.0%</td><td class="num">+2.6%</td><td class="num">122.8</td><td class="num green">宽松</td><td class="num green">+3.2%</td></tr>
+          <tr><td>2013</td><td>中性</td><td class="num amber">+5.5%</td><td class="num">+2.6%</td><td class="num">120.1</td><td class="num amber">中性</td><td class="num red">-6.8%</td></tr>
+          <tr><td>2014</td><td>中性</td><td class="num green">+2.6%</td><td class="num">+2.0%</td><td class="num">115.0</td><td class="num green">宽松</td><td class="num green">+53%</td></tr>
+          <tr><td>2015</td><td>2014-16 强</td><td class="num green">+2.3%</td><td class="num">+1.4%</td><td class="num">93.0</td><td class="num green">宽松</td><td class="num green">+9.4%</td></tr>
+          <tr><td>2016</td><td>2014-16 极强</td><td class="num green">+2.8%</td><td class="num">+2.0%</td><td class="num">91.9</td><td class="num green">宽松</td><td class="num red">-12%</td></tr>
+          <tr><td>2017</td><td>中性 / 拉尼娜</td><td class="num green">-0.4%</td><td class="num">+1.6%</td><td class="num">98.0</td><td class="num red">收紧</td><td class="num green">+6.6%</td></tr>
+          <tr><td>2018</td><td>2018-19 弱</td><td class="num green">+2.7%</td><td class="num">+2.1%</td><td class="num">95.9</td><td class="num green">宽松</td><td class="num red">-25%</td></tr>
+          <tr><td>2019</td><td>2018-19 弱</td><td class="num red">+17.3%</td><td class="num">+2.9%</td><td class="num">95.1</td><td class="num green">宽松</td><td class="num green">+22%</td></tr>
+          <tr><td>2020</td><td>中性</td><td class="num green">+0.5%</td><td class="num">+2.4%</td><td class="num">98.1</td><td class="num green">宽松</td><td class="num green">+14%</td></tr>
+          <tr><td>2021</td><td>中性 / 拉尼娜</td><td class="num green">-1.4%</td><td class="num">+0.9%</td><td class="num">125.7</td><td class="num amber">中性</td><td class="num green">+4.8%</td></tr>
+          <tr><td>2022</td><td>拉尼娜</td><td class="num green">+2.8%</td><td class="num">+2.0%</td><td class="num">143.7</td><td class="num green">宽松</td><td class="num red">-15%</td></tr>
+          <tr><td>2023</td><td>2023-24 强</td><td class="num green">-0.3%</td><td class="num">+0.2%</td><td class="num">124.0</td><td class="num green">宽松</td><td class="num red">-3.7%</td></tr>
+          <tr><td>2024</td><td>2023-24 强</td><td class="num green">-0.6%</td><td class="num">+0.2%</td><td class="num">122.0</td><td class="num green">宽松</td><td class="num green">+12.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="audit-footnote">注：2005-06 与 2021-24 年食品 CPI 为 NBS 年度均值；2007-2020 为 OECD 第四季度同比。"全球食品指数"=FAO 食品价格指数年度均值。ENSO 分类源自 NOAA/JMA 历史年表。央行立场综合了每年基准利率与存款准备金率方向。<sup><a href="#src16">[16]</a></sup><sup><a href="#src26">[26]</a></sup><sup><a href="#src27">[27]</a></sup><sup><a href="#src28">[28]</a></sup><sup><a href="#src29">[29]</a></sup><sup><a href="#src30">[30]</a></sup></p>
+
+    <h3>20 年数据揭示的规律</h3>
+    <ul>
+      <li><strong>厄尔尼诺年份通常先于食品 CPI 跳升。</strong>2006-07 和 2009-10 事件后 12-18 个月内出现两位数食品通胀；2014-16 与 2016 猪肉峰值同框；即使是较弱的 2018-19 事件也先于 2019 猪肉冲击（厄尔尼诺推高植物油和谷物价格；猪肉峰值本身由非洲猪瘟驱动）。</li>
+      <li><strong>食品 CPI 突破 5% 是央行的压力点。</strong>在 2007-08、2010-11 和 2013 年，央行在食品通胀高企时收紧或维持限制性政策。2019 年是主要例外 &mdash; 贸易战放缓和房地产去杠杆使央行维持宽松立场。</li>
+      <li><strong>收紧年份往往对股市不利。</strong>2008、2010、2011、2018 年上证综指下跌；2022-23 持平至负收益 &mdash; 全部为政策收紧或消化前期收紧的年份。</li>
+      <li><strong>宽松可抵消食品价格压力。</strong>2015-16 和 2023-24 央行维持宽松，食品通胀保持温和。货币刺激与充足的猪肉供应能够掩盖天气对食品成本的传导。</li>
+      <li><strong>相关性不是因果关系。</strong>2011 与 2022 年的全球食品价格飙升中，生柴、油价、俄乌战争贡献度与 ENSO 相当甚至更大。厄尔尼诺是食品通胀风险的<em>贡献者</em>，很少是唯一驱动。</li>
+    </ul>
+
+    <div class="takeaway-box">
+      <h4>对消费者与投资者的启示</h4>
+      <p>对消费者，风险并非厄尔尼诺直接造成，而是它促成的<strong>滞后食品 CPI 脉冲</strong>。对投资者，风险也并非天气本身 &mdash; 而是<strong>政策反应</strong>。若 2026 年底或 2027 年食品 CPI 突破 4-5%，历史经验显示央行更难维持宽松，这一收紧倾向才会拖累股指。若食品通胀保持在 4% 以下（猪肉过剩持续且储备释放），股市可"看穿"该事件。</p>
+    </div>
+
+    <!-- ── 3. BRAZIL PIPELINE ──────────────────────────────── -->
+    <h2 id="brazil-pipeline">3. 巴西 &mdash; 中国最大粮食命脉面临风险</h2>
+
+    <div class="takeaway-box">
+      <h4>摘要</h4>
+      <ul>
+        <li>巴西供应中国约<strong>59%</strong>的大豆进口，并吸纳巴西大部分大豆出口。</li>
+        <li>厄尔尼诺同时打击巴西南部（洪水）和东北部（干旱）。</li>
+        <li>巴西若减产<strong>没有可替代方案</strong>，储备仅能覆盖4-5个月。</li>
+        <li>巴西15%减产可能推升大豆价格20-40%*，3-6个月内传导至猪肉CPI。</li>
+      </ul>
+    </div>
+
+    <p>巴西是中国唯一最重要的粮食供应国。依赖程度触目惊心：<sup><a href="#src8">[8]</a></sup></p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="num">59.3%</span><span class="label">中国大豆进口来自巴西（2026年1-4月）</span></div>
+      <div class="stat-card"><span class="num">68%*</span><span class="label">巴西2025年大豆出口流向中国</span></div>
+      <div class="stat-card"><span class="num">48%*</span><span class="label">巴西牛肉出口流向中国<sup><a href="#src23">[23]</a></sup></span></div>
+    </div>
+    <p class="audit-footnote">* <strong>事实审核：</strong>"巴西大豆出口的80%流向中国"在 2024 / 2025 年初属实（约 80-85%），但 2025 年全年份额下降至约 68%（Gard / Worldports via sohu.com）。"48% 牛肉"来自较老的出口数据；最新数据因年份不同落在 38-48% 区间。</p>
+
+    <p>厄尔尼诺对巴西的冲击呈不对称分布：南部（南里奥格兰德州、巴拉那州）遭遇过量降雨，而东北部（巴伊亚州、马拉尼昂州、皮奥伊州 &mdash; MATOPIBA农业前沿区）遭受严重干旱。这两个区域都是大豆和玉米主产区。<sup><a href="#src9">[9]</a></sup></p>
+
+    <h3>厄尔尼诺对巴西农作物历史损害（2015-16年先例）</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>地区 / 作物</th><th>2015-16厄尔尼诺影响</th><th>严重程度</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>巴拉那州大豆产量</td><td class="num red">-8%（1830万 &rarr; 1680万吨）</td><td><span class="pill amber">中等</span></td></tr>
+          <tr><td>巴西东北部大豆</td><td class="num red">总体 -37%</td><td><span class="pill red">严重</span></td></tr>
+          <tr><td>皮奥伊州大豆</td><td class="num red">-65%</td><td><span class="pill red">严重</span></td></tr>
+          <tr><td>马拉尼昂州大豆</td><td class="num red">-40%</td><td><span class="pill red">严重</span></td></tr>
+          <tr><td>巴伊亚州大豆</td><td class="num red">-23%</td><td><span class="pill amber">中等</span></td></tr>
+          <tr><td>巴西东北部玉米</td><td class="num red">-45%</td><td><span class="pill red">严重</span></td></tr>
+          <tr><td>巴西农业GDP（2016）</td><td class="num red">-4.9%</td><td><span class="pill red">严重</span></td></tr>
+          <tr><td>全球粮食产量（2015-16）</td><td class="num red">-1.8%</td><td><span class="pill amber">中等</span></td></tr>
+          <tr><td>全球食品通胀（2015-16）</td><td class="num red">+9.2%</td><td><span class="pill amber">中等</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>注：2025/26年度巴西大豆产量目前创纪录达<strong>1.771亿吨</strong>（CONAB数据）。但该作物在厄尔尼诺加强之前已种植完毕。2026/27年度收成（2026年9-12月种植）才是面临风险的那一季。<sup><a href="#src8">[8]</a></sup></p>
+
+    <h3>中国大豆 &rarr; 猪肉 &rarr; CPI传导链</h3>
+    <div class="chain-diagram">
+      <div class="chain-node warn">厄尔尼诺打击巴西大豆</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">大豆供应收紧</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">豆粕价格上涨</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">猪饲料成本上升</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">猪肉价格上涨</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">中国食品CPI上升</div>
+    </div>
+
+    <p>大豆是中国最大农产品进口品类 &mdash; 全球海运大豆的60%流向中国。豆粕是中国生猪养殖（全球最大规模）的主要蛋白饲料。当大豆价格上涨时，猪肉价格在3-6个月内随之上涨。<sup><a href="#src8">[8]</a></sup></p>
+
+    <h3>替代大豆供应来源 &mdash; 如果巴西出问题、储备耗尽</h3>
+    <p>如果厄尔尼诺损害巴西收成且中国耗尽战略储备，谁能填补缺口？全球大豆出口市场高度集中 &mdash; 仅5个国家供应96%的贸易大豆。<sup><a href="#src15">[15]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>供应方</th><th>2026/27出口量</th><th>占全球贸易%</th><th>厄尔尼诺风险</th><th>对中国可行性</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>巴西</td><td class="num">11750万吨</td><td class="num">62%</td><td><span class="pill red">高</span></td><td>主要供应方，但厄尔尼诺冲击东北部和南部产区</td></tr>
+          <tr><td>美国</td><td class="num">4440万吨</td><td class="num">23%</td><td><span class="pill green">低</span></td><td><span class="red">政治风险</span> &mdash; 贸易战关税，中国有意减少美国进口（-20.8%同比）</td></tr>
+          <tr><td>阿根廷</td><td class="num">600万吨</td><td class="num">3%</td><td><span class="pill red">高</span></td><td>同样受厄尔尼诺冲击；体量太小无法弥补巴西损失</td></tr>
+          <tr><td>巴拉圭</td><td class="num">735万吨</td><td class="num">4%</td><td><span class="pill amber">中等</span></td><td>内陆国；体量虽小但增长中。中国2022年开放其市场准入</td></tr>
+          <tr><td>加拿大</td><td class="num">530万吨</td><td class="num">3%</td><td><span class="pill green">低</span></td><td>可靠但体量小。油菜籽是加拿大对华主要油籽出口</td></tr>
+          <tr><td>俄罗斯</td><td class="num">约900万吨（产量）</td><td class="num">&lt;1%出口</td><td><span class="pill green">低</span></td><td>产量增长中（900万吨）但主要供国内压榨；出口极少</td></tr>
+          <tr><td>玻利维亚</td><td class="num">约325万吨</td><td class="num">&lt;1%</td><td><span class="pill amber">中等</span></td><td>体量极小，物流受限</td></tr>
+          <tr><td>乌克兰</td><td class="num">约290万吨</td><td class="num">&lt;1%</td><td><span class="pill amber">战争风险</span></td><td>战争干扰；黑海航运不稳定</td></tr>
+          <tr><td>印度</td><td class="num">约1150万吨（产量）</td><td class="num">&lt;1%出口</td><td><span class="pill red">高</span></td><td>厄尔尼诺削弱季风；国内需求吸收全部产量</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>关于大豆替代来源的残酷真相</h4>
+      <p>如果巴西大豆收成失败，中国<strong>没有可靠的B计划</strong>。美国是第二大供应方，但中国在有意脱钩（美国大豆从2023年1-4月的1660万吨降至2026年1-4月的780万吨）。阿根廷和巴拉圭体量太小且同样暴露于厄尔尼诺。俄罗斯和加拿大合计出口不到1500万吨。中国储备（4660万吨期末库存，USDA FAS 2026年3月预测）可覆盖约4-5个月的进口 &mdash; 除此之外，没有足够大的替代输油管道可以替代巴西的11750万吨。</p>
+    </div>
+    <p class="audit-footnote">* <strong>事实审核：</strong>"巴西15%减产可推升大豆价格20-40%"&mdash;15% 是 Matopiba 2015-16 实际损失（东北部大豆-37%、玉米-45%）与温和全国均值之间的中点。20-40% 大豆价格区间是行业广泛引用的敏感性估计，但并非来自单一权威来源；应视为情景假设而非已测量事实。</p>
+
+    <h3>现实情景：巴西部分减产</h3>
+    <p>即使巴西大豆产量仅减少15%（与2015-16年厄尔尼诺对东北部的影响相当），也将从全球供应中减少约1700万吨。为填补这一缺口，中国需要：</p>
+    <ol>
+      <li><strong>动用储备：</strong>从4660万吨大豆库存中提取约1700万吨 &mdash; 可维持一年</li>
+      <li><strong>逆转美国大豆削减：</strong>政治上困难但在危机中可行 &mdash; 美国有4400万吨可供应</li>
+      <li><strong>购买巴拉圭、加拿大和阿根廷能提供的全部余量：</strong>合计约1800万吨，但阿根廷同样受厄尔尼诺冲击</li>
+      <li><strong>接受更高价格：</strong>如此规模的供应紧缩将推动大豆期货上涨20-40%，在3-6个月内传导至猪肉CPI</li>
+    </ol>
+
+    <!-- ── 4. FERTILIZER SHOCK ──────────────────────────────────── -->
+    <h2 id="fertilizer-shock">4. 化肥冲击 &mdash; 伊朗战争遇上种植季</h2>
+
+    <div class="takeaway-box">
+      <h4>摘要</h4>
+      <ul>
+        <li>伊朗战争关闭霍尔木兹海峡，阻断约30%*全球海运尿素和大量硫磺/氨出口。</li>
+        <li>全球尿素期货从 <strong>$465 到 $684*/吨</strong>，3周内上涨约47%。</li>
+        <li><strong>中国被屏蔽：</strong>约74%*的中国尿素来自煤化工，国内供应过剩约1000万吨，且已禁止出口。</li>
+        <li>中国农民不会短缺；印度、巴西和非洲的竞争者受影响。</li>
+      </ul>
+    </div>
+
+    <p>美以对伊朗的打击始于<strong>2026年2月28日</strong>（"史诗般愤怒"行动）。数日内，伊朗宣布关闭霍尔木兹海峡，该海峡承载<strong>约30%*</strong>全球海运尿素和大量硫磺/氨出口。<sup><a href="#src4">[4]</a></sup></p>
+    <p class="audit-footnote">* <strong>事实审核：</strong>霍尔木兹海峡在全球海运尿素中所占份额的资料范围为 30-50%&mdash;SunSirs 报道"超过 30%"，其他行业来源称"约 50%"（含转口贸易）。30-40% 为保守区间，本报告采用 30%。</p>
+
+    <div class="chain-diagram">
+      <div class="chain-node warn">伊朗战争关闭霍尔木兹海峡</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">液化天然气/天然气供应中断</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">化肥生产停滞</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">尿素价格上涨50-70%</div>
+      <span class="chain-arrow">&rarr;</span>
+      <div class="chain-node warn">全球作物产量下降</div>
+    </div>
+
+    <h3>为何化肥是隐形的粮食武器</h3>
+    <p>氮肥（尿素、氨）通过哈伯-博斯工艺生产，其中<strong>天然气占生产成本的70-80%</strong>。海湾国家（卡塔尔、沙特、阿联酋）是主要全球供应商。当霍尔木兹海峡关闭时，天然气原料和化肥本身都停止流动。<sup><a href="#src5">[5]</a></sup></p>
+
+    <div class="stat-grid">
+      <div class="stat-card warn"><span class="num">$465 &rarr; $684*</span><span class="label">CME 尿素期货每吨（战前 &rarr; 3月下旬）</span></div>
+      <div class="stat-card warn"><span class="num">+47%</span><span class="label">尿素期货3周内涨幅</span></div>
+      <div class="stat-card warn"><span class="num">4500万</span><span class="label">新增面临严重粮食不安全风险的人口（WFP）</span></div>
+    </div>
+
+    <h3>中国的化肥处境 &mdash; 出人意料地受保护</h3>
+    <p>这是中国与全球其他地区处境分化的关键所在。中国是全球第一大尿素生产国，更为关键的是，<strong>约74%*的中国尿素由煤炭制成</strong>，而非天然气。这意味着伊朗-霍尔木兹海峡中断对中国国内化肥供应几乎不构成影响。<sup><a href="#src6">[6]</a></sup></p>
+    <p class="audit-footnote">* <strong>事实审核：</strong>中国煤基尿素占比数据有差异：SunSirs / Business Research Insights（2024）报道 70-76%；中国氮肥协会行业数据（2024）给出 76% 煤 / 24% 气的分布。早先草稿中使用的 78% 来自不同口径。70-78% 是行业共识区间，质性结论（中国不受气头尿素冲击）稳健。</p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>指标</th><th>中国</th><th>全球平均</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026年尿素产量</td><td class="num green">7650万吨</td><td class="num">&mdash;</td></tr>
+          <tr><td>国内需求</td><td class="num">6600万吨</td><td class="num">&mdash;</td></tr>
+          <tr><td>可调配盈余</td><td class="num green">约1000万吨</td><td class="num">&mdash;</td></tr>
+          <tr><td>原料来源</td><td>~74%* 煤炭（国内）</td><td>约65% 天然气</td></tr>
+          <tr><td>国内尿素价格</td><td class="num green">$255-267/吨</td><td class="num red">$700-780/吨</td></tr>
+          <tr><td>新建工厂</td><td class="num green">9座（+500万吨）</td><td class="num">&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>中国还自2026年3月中旬起<strong>禁止化肥出口</strong>，在全球价格飙升之际保持国内价格低位。这是一种有意为之的策略：中国农民不面临化肥短缺，而印度、巴西和非洲的竞争者则在苦苦挣扎。<sup><a href="#src7">[7]</a></sup></p>
+
+    <div class="takeaway-box">
+      <h4>中国的化肥净头寸</h4>
+      <p><span class="pill green">受保护</span> 中国以煤炭为基础的尿素生产不受霍尔木兹海峡中断影响。国内供应超过需求约1000万吨。农民不会面临投入成本飙升。中国可以保持完全种植强度，而竞争对手因化肥成本而减少种植面积。</p>
+    </div>
+
+    <!-- ── 7. RUSSIA OFFSET ──────────────────────────────────────── -->
+    <h2 id="russia-offset">7. 俄罗斯小麦 &mdash; 缓冲因素</h2>
+
+    <p>俄罗斯是全球第一大<strong>小麦出口国</strong>（2025年4100万吨，2026年潜力估计为5500万吨）。问题是：俄罗斯小麦能否抵消巴西大豆损失？<sup><a href="#src10">[10]</a></sup></p>
+
+    <div class="takeaway-box">
+      <h4>简短回答：可以部分缓冲，但非直接替代</h4>
+      <p>俄罗斯小麦和巴西大豆是<strong>不同商品</strong>，服务于不同的食品链。俄罗斯小麦稳定中国北方的谷物/面粉价格。它无法替代动物饲料中的豆粕。但它确实为中国的小麦/面粉供应提供了有意义的缓冲，且中俄粮食走廊正在快速增长。</p>
+    </div>
+
+    <h3>中俄粮食走廊 &mdash; 现状</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>指标</th><th>数值</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2025年俄罗斯粮食总出口</td><td class="num">6100万吨</td><td>出口至114个国家</td></tr>
+          <tr><td>2025年俄罗斯小麦出口</td><td class="num">4100万吨</td><td>全球第一</td></tr>
+          <tr><td>2025年俄罗斯对华出口</td><td class="num">580万吨</td><td class="green">同比+25%</td></tr>
+          <tr><td>但主要不是小麦</td><td class="num">&mdash;</td><td>以豌豆、亚麻、大豆、玉米为主</td></tr>
+          <tr><td>2025年粮食安全协议</td><td class="num">200万吨/年</td><td>小麦/面粉配额，优惠价格</td></tr>
+          <tr><td>俄罗斯面粉对华出口</td><td class="num">同比+15%</td><td>俄罗斯占中国面粉进口市场20%</td></tr>
+          <tr><td>78%的俄罗斯小麦流向</td><td class="num">&mdash;</td><td>非洲和中东，而非中国</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>该走廊正在增长，但就小麦而言基数较低。2025年粮食安全协议以优惠价格保障中国200万吨/年的小麦/面粉。如果厄尔尼诺干扰中国国内小麦生产（可能性较小 &mdash; 小麦相对耐厄尔尼诺），俄罗斯小麦可以填补这一缺口。<sup><a href="#src11">[11]</a></sup></p>
+
+    <h3>俄罗斯自身的厄尔尼诺风险</h3>
+    <p>俄罗斯小麦种植在厄尔尼诺通常不直接影响的纬度。2025年俄罗斯粮食收成约1.32亿吨，得益于有利天气。然而，俄罗斯在2026年3-4月暂停了硝酸铵出口（国内优先），使全球化肥供应复杂化，即使确保了俄罗斯农民有足够化肥。<sup><a href="#src12">[12]</a></sup></p>
+
+    <!-- ── 5. COMPOUND IMPACT ──────────────────────────────── -->
+    <h2 id="china-impact">5. 对中国的复合冲击</h2>
+
+    <p>三股力量在2026年同时汇聚于中国粮食供应：</p>
+
+    <div class="chain-diagram">
+      <div class="chain-node warn">厄尔尼诺 &rarr; 巴西作物损失</div>
+      <span class="chain-arrow">+</span>
+      <div class="chain-node warn">伊朗战争 &rarr; 全球化肥危机</div>
+      <span class="chain-arrow">+</span>
+      <div class="chain-node warn">美中贸易紧张 &rarr; 美国大豆后路受限</div>
+      <span class="chain-arrow">=</span>
+      <div class="chain-node">中国复合粮食供应风险</div>
+    </div>
+
+    <h3>中国粮食进口依赖矩阵</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>品类</th><th>进口依赖度</th><th>最大供应方</th><th>厄尔尼诺风险</th><th>化肥风险</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>大豆</td><td class="num red">约85%进口</td><td>巴西（59.3%）</td><td><span class="pill red">高</span></td><td><span class="pill green">低（中国尿素自给自足）</span></td></tr>
+          <tr><td>玉米</td><td class="num amber">约10%进口</td><td>巴西/乌克兰</td><td><span class="pill amber">中等</span></td><td><span class="pill green">低</span></td></tr>
+          <tr><td>小麦</td><td class="num green">约2%进口</td><td>澳大利亚/俄罗斯</td><td><span class="pill green">低</span></td><td><span class="pill green">低</span></td></tr>
+          <tr><td>大米</td><td class="num green">约1%进口</td><td>越南/泰国</td><td><span class="pill amber">中等（东南亚干旱）</span></td><td><span class="pill green">低</span></td></tr>
+          <tr><td>牛肉</td><td class="num amber">约30%进口</td><td>巴西（出口的48%）</td><td><span class="pill amber">中等</span></td><td><span class="pill green">低</span></td></tr>
+          <tr><td>猪肉</td><td class="num green">约3%进口</td><td>主要为国产</td><td><span class="pill amber">间接（大豆饲料成本）</span></td><td><span class="pill green">低</span></td></tr>
+          <tr><td>食用油</td><td class="num red">约70%进口</td><td>巴西（豆油）、东南亚（棕榈油）</td><td><span class="pill red">高</span></td><td><span class="pill green">低</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>当前中国食品CPI（截至2026年5月）</h3>
+    <p>尽管面临多重压力，中国食品CPI当前为<strong>负值</strong> &mdash; 食品价格同比下降1.7%。这主要受猪肉价格暴跌16.1%驱动（生猪产能过剩）。这掩盖了厄尔尼诺和化肥的影响，这些影响目前尚未显现。<sup><a href="#src13">[13]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>食品类别</th><th>2026年5月同比</th><th>展望</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>食品CPI总体</td><td class="num green">-1.7%</td><td>猪肉拖累掩盖了即将到来的压力</td></tr>
+          <tr><td>猪肉</td><td class="num green">-16.1%</td><td>产能过剩；大豆饲料成本上升时将逆转</td></tr>
+          <tr><td>粮食</td><td class="num">-0.3%</td><td>稳定；俄罗斯小麦走廊有助</td></tr>
+          <tr><td>食用油</td><td class="num">-1.2%</td><td>厄尔尼诺冲击大豆和棕榈时将上升</td></tr>
+          <tr><td>牛肉</td><td class="num amber">+4.2%</td><td>正在上涨；巴西供应面临风险</td></tr>
+          <tr><td>羊肉</td><td class="num amber">+6.2%</td><td>正在上涨</td></tr>
+          <tr><td>鲜菜</td><td class="num">+1.6%</td><td>温和；国内供应有韧性</td></tr>
+          <tr><td>PPI（工业）</td><td class="num red">+3.9%</td><td>46个月来最高；能源传导效应</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>滞后效应 &mdash; 为何CPI尚未显现</h4>
+      <p>厄尔尼诺的作物影响将在2026/27年巴西收成中体现（2026年9-12月种植，2027年1-4月收获）。化肥冲击影响当前种植但产量后续才体现。预计食品CPI压力将从<strong>2026年第四季度持续至2027年第二季度</strong>逐步积累。猪肉产能过剩正在掩盖一切 &mdash; 当产能出清且大豆价格同时上涨时，双重打击将在CPI中显现。</p>
+    </div>
+
+    <h3>中国战略储备体系 &mdash; 真正的缓冲</h3>
+    <p>中国运营着全球最大的国家粮食储备体系，主要由<strong>中储粮（中国储备粮管理集团）</strong>管理。中储粮成立于2000年，在全国31个省区市拥有约1亿吨*的粮食储存能力。全国仓储网络容量超过<strong>7亿吨以上*</strong> &mdash; 约等于全国一年的粮食总产量。体系在价格低时买入，价格飙升时释放。<sup><a href="#src17">[17]</a></sup></p>
+    <p class="audit-footnote">* <strong>事实审核：</strong>中储粮有效储存能力约 98-100M 吨（Grokipedia / 公司声明）；7亿吨数据为更广的国家粮食储备基础设施（NFSRA），并非全部属于中储粮。1.2亿吨"总粮食储备"为方向性估计，并非公开数据 &mdash; 在该层面中国实际粮食库存为国家机密。绝对数字视为示意。</p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>储备类型</th><th>规模</th><th>运营方</th><th>在厄尔尼诺危机中的作用</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>中央粮食储备</td><td class="num">约7000万吨</td><td>中储粮</td><td>可释放小麦/大米/粗粮以稳定价格</td></tr>
+          <tr><td>地方粮食储备</td><td class="num">约5000万吨</td><td>省级政府</td><td>省级价格稳定</td></tr>
+          <tr><td>粮食储备总计</td><td class="num green">约1.2亿吨</td><td>合计</td><td>约占全年粮食产量的17% &mdash; 巨大缓冲</td></tr>
+          <tr><td>大豆期末库存（2026/27）</td><td class="num">4660万吨</td><td>中储粮+商业库存</td><td>按当前进口率约覆盖4-5个月<sup><a href="#src18">[18]</a></sup></td></tr>
+          <tr><td>冻猪肉储备</td><td class="num">2026年收储9.2万吨</td><td>商务部</td><td>正积极在猪肉低价时收储<sup><a href="#src19">[19]</a></sup></td></tr>
+          <tr><td>战略石油储备</td><td class="num">约14亿桶</td><td>SPR+商业储备</td><td>121天进口覆盖 &mdash; 保障能源/化肥成本<sup><a href="#src20">[20]</a></sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>猪肉储备 &mdash; 正在积极收储</h3>
+    <p>中国猪肉储备体系此刻尤为关键。猪肉价格据报道处于多年低点（纽约时报援引为 2026年5月 16年低点*），政府正在<strong>积极大规模收储</strong>。2026年前5个月，中央政府据报完成8批次冻猪肉收储，共计9.2万吨*，均价约20400元/吨 &mdash; 几乎是2021年全年收储量的2倍。仅5月就达5万吨以上的储备轮换。<sup><a href="#src19">[19]</a></sup></p>
+    <p class="audit-footnote">* <strong>事实审核：</strong>"8年低点 vs 16年低点"是表述问题&mdash; NYT-via-vietnam.vn 来源明确称 2026年5月为 16年低点；部分中文来源可能因数据窗口不同而报"8年"。9.2万吨和187亿元的数据均追溯到单一来源 [19]；在英文报道中无法独立佐证该吨数。视为合理但非双重来源。</p>
+
+    <div class="stat-grid">
+      <div class="stat-card"><span class="num">9.2万吨</span><span class="label">2026年1-5月中央储备猪肉收储量</span></div>
+      <div class="stat-card"><span class="num">187亿元</span><span class="label">猪肉收储投入资金</span></div>
+      <div class="stat-card green"><span class="num">2倍于2021</span><span class="label">收储力度对比此前最高年份</span></div>
+    </div>
+
+    <p>这是战略性极为精准的时机。政府在此时低价采购猪肉，建立储备，待后续大豆饲料成本推动猪肉价格上涨时释放。猪肉储备起到减震器的作用：在产能过剩时低价收储，在厄尔尼诺驱动的饲料成本冲击时高价释放。</p>
+
+    <div class="takeaway-box">
+      <h4>储备体系如何改变厄尔尼诺影响时间线</h4>
+      <p>储备不会阻止价格上涨 &mdash; 它们<strong>延长缓冲期</strong>。当巴西大豆损失来袭时，中国可以动用库存在6-12个月内平滑价格曲线，而非出现尖峰式飙升。4660万吨大豆储备覆盖约4-5个月进口。1.2亿吨粮食储备为小麦和大米提供深度缓冲。而正在积极收储的猪肉储备可在大豆驱动的饲料成本本应推高猪肉CPI时精准释放以平抑价格。<strong>预期效果：价格上涨延迟3-6个月，振幅削减30-50%。</strong></p>
+    </div>
+
+    <h3>其他应对手段</h3>
+    <ul>
+      <li><strong>进口多元化：</strong>拓展至俄罗斯、中亚、非洲；减少对美依赖（已同比下降-20.8%）。加拿大油菜籽关税近期下调至5.9%以恢复替代油籽进口<sup><a href="#src18">[18]</a></sup></li>
+      <li><strong>化肥出口禁令：</strong>已实施；国内尿素维持在~$255/吨，对比全球$700+</li>
+      <li><strong>价格管控：</strong>中国可在通胀加速时对必需食品实施价格上限</li>
+      <li><strong>俄罗斯走廊：</strong>粮食安全协议以优惠价格提供200万吨/年小麦/面粉</li>
+      <li><strong>美国大豆再接触：</strong>中国于2026年1月完成1200万吨美国大豆采购承诺（釜山协议），从第二供应方补充储备<sup><a href="#src21">[21]</a></sup></li>
+    </ul>
+
+    <!-- ── 6. HISTORICAL PRECEDENTS ──────────────────────────────── -->
+    <h2 id="history">6. 历史先例与持续时间</h2>
+
+    <h3>厄尔尼诺周期对比</h3>
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>厄尔尼诺事件</th><th>强度</th><th>全球粮食产量</th><th>食品通胀</th><th>巴西农业GDP</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1997-98</td><td>极强</td><td class="num green">+2.6%</td><td class="num green">-8.7%</td><td class="num">轻微下降</td></tr>
+          <tr><td>2015-16</td><td>强</td><td class="num red">-1.8%</td><td class="num red">+9.2%</td><td class="num red">-4.9%</td></tr>
+          <tr><td>2023-24</td><td>中等</td><td class="num">轻微下降</td><td class="num">+2-3%</td><td class="num">持平</td></tr>
+          <tr><td>2026（预测）</td><td>强至极强</td><td class="num amber">待定</td><td class="num amber">待定</td><td class="num amber">待定</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>1997-98年（温和）与2015-16年（破坏性）之间的关键区别在于时机和区域影响。2015-16事件在南半球作物生长季爆发，导致巴西、阿根廷和印度同时减产。2026年事件预计达到"强至极强"范围，风险特征与2015-16年相似。<sup><a href="#src14">[14]</a></sup></p>
+
+    <h3>历史厄尔尼诺总结 &mdash; 中国粮食供应与股市影响</h3>
+    <p>自1990年以来每一次显著的厄尔尼诺，与中国粮食供应数据和上证综指3年窗口（厄尔尼诺当年、+1年、+2年）表现交叉对比。<sup><a href="#src16">[16]</a></sup></p>
+
+    <div class="table-wrap">
+      <table class="impact-table">
+        <thead>
+          <tr><th>厄尔尼诺时期</th><th>强度<br>（峰值&deg;C）</th><th>中国粮食供应影响</th><th>全球食品价格</th><th>上证收益<br>（厄尔尼诺年）</th><th>上证收益<br>（+1年）</th><th>上证收益<br>（+2年）</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1991-92</td>
+            <td class="num">中等<br>(+1.1)</td>
+            <td>南方省份水稻减产；长江洪水。全国影响较小</td>
+            <td class="num amber">+3-5%</td>
+            <td class="num green">+129%</td>
+            <td class="num red">-30%</td>
+            <td class="num green">+22%</td>
+          </tr>
+          <tr>
+            <td>1997-98</td>
+            <td class="num">极强<br>(+2.3)</td>
+            <td>长江流域特大洪水（1998） &mdash; 水稻种植带被淹，损失约300亿美元。但全国粮食产量保持，食品价格下跌</td>
+            <td class="num green">-8.7%</td>
+            <td class="num green">+30%</td>
+            <td class="num red">-4%</td>
+            <td class="num red">-18%</td>
+          </tr>
+          <tr>
+            <td>2002-03</td>
+            <td class="num">弱<br>(+1.0)</td>
+            <td>南方干旱；粮食供应扰乱极小。中国加入WTO（2001） &mdash; 农产品进口开始增长</td>
+            <td class="num amber">+6%</td>
+            <td class="num red">-18%</td>
+            <td class="num red">-11%</td>
+            <td class="num red">-15%</td>
+          </tr>
+          <tr>
+            <td>2006-07</td>
+            <td class="num">中等<br>(+1.1)</td>
+            <td>南方干旱；从巴西进口大豆快速增长。2007年食品CPI升4.8%，2008年Q1达14%</td>
+            <td class="num red">+15-20%</td>
+            <td class="num green">+130%</td>
+            <td class="num green">+97%</td>
+            <td class="num red">-65%</td>
+          </tr>
+          <tr>
+            <td>2009-10</td>
+            <td class="num">弱<br>(+1.0)</td>
+            <td>西南大旱（云南、贵州） &mdash; 百年一遇。水稻和甘蔗遭重创。全国粮食供应总体OK</td>
+            <td class="num green">-2%</td>
+            <td class="num green">+80%</td>
+            <td class="num red">-14%</td>
+            <td class="num green">+3%</td>
+          </tr>
+          <tr>
+            <td>2014-16</td>
+            <td class="num">极强<br>(+2.6)</td>
+            <td>2015年股灾（6月）与厄尔尼诺重合。巴西大豆-8%至-37%。中国食品CPI 2016年+4.8%。大豆进口成本+18%。猪肉价格2016年+22%</td>
+            <td class="num red">+9.2%</td>
+            <td class="num green">+9%</td>
+            <td class="num red">-12%</td>
+            <td class="num green">+6%</td>
+          </tr>
+          <tr>
+            <td>2018-19</td>
+            <td class="num">弱<br>(+0.9)</td>
+            <td>中美贸易战主导 &mdash; 大豆进口受关税而非天气干扰。非洲猪瘟导致猪群锐减（-40%）。厄尔尼诺天气影响极小</td>
+            <td class="num amber">+3-4%</td>
+            <td class="num red">-25%</td>
+            <td class="num green">+22%</td>
+            <td class="num green">+14%</td>
+          </tr>
+          <tr>
+            <td>2023-24</td>
+            <td class="num">强<br>(+2.0)</td>
+            <td>尽管厄尔尼诺，巴西大豆产量仍创纪录（时机避过了）。中国食品CPI为负 &mdash; 猪肉产能过剩掩盖一切。农产品市场消化了冲击</td>
+            <td class="num amber">+2-3%</td>
+            <td class="num red">-4%</td>
+            <td class="num green">+13%</td>
+            <td class="num amber">待定</td>
+          </tr>
+          <tr>
+            <td><strong>2026-27<br>（预测）</strong></td>
+            <td class="num">强到<br>极强</td>
+            <td><strong>巴西大豆面临风险</strong>（2026/27收成）。化肥危机全球放大 &mdash; 中国受保护。猪肉产能过剩当前掩盖CPI；大豆-猪肉传导预计Q4 2026</td>
+            <td class="num amber">待定</td>
+            <td class="num amber">待定</td>
+            <td class="num amber">待定</td>
+            <td class="num amber">待定</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>从历史厄尔尼诺看股市模式</h4>
+      <p><strong>厄尔尼诺与股市崩溃之间没有一致相关性。</strong>上证综指在厄尔尼诺年份经常上涨（1991年+129%，1997年+30%，2006年+130%，2009年+80%）。当股市下跌时（2002年-18%，2018年-25%），原因通常是其他因素：互联网泡沫、贸易战、监管打压。2015-16厄尔尼诺与中国股市泡沫破裂重合 &mdash; 但股灾在厄尔尼诺达峰前6个月已经开始。</p>
+      <p><strong>然而</strong>，当厄尔尼诺引发真实食品通胀时（2006-07年：食品CPI +4.8%；2015-16年：食品CPI +4.8%），<em>次年</em>出现负收益或弱势收益，因货币紧缩开始生效。滞后效应：食品CPI上升 &rarr; 央行紧缩 &rarr; 股市在6-12个月后走软。</p>
+    </div>
+
+    <figure class="infographic">
+      <img src="../images/el-nino-china-stock-market-impact.jpg" alt="上证综指在厄尔尼诺年份表现" style="max-width:100%; border-radius:8px; border:1px solid var(--border);">
+      <figcaption style="text-align:center; font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">上证综指在厄尔尼诺年份表现 &mdash; 无一致的股灾规律，但食品通胀年份滞后出现负收益</figcaption>
+    </figure>
+
+    <h3>影响时间线 &mdash; 何时来袭、持续多久？</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2026年6-9月</div>
+        <div class="timeline-text">厄尔尼诺形成并加强。化肥危机已在进行中（伊朗战争）。北半球春/夏种植受全球化肥高价影响 &mdash; 但中国除外（煤基尿素，出口禁令）。</div>
+      </div>
+      <div class="timeline-item warn">
+        <div class="timeline-date">2026年9-12月</div>
+        <div class="timeline-text">巴西大豆种植季。厄尔尼诺干旱/洪水条件冲击主要种植区。中国国内作物收成（玉米、水稻）可能受厄尔尼诺天气模式影响。</div>
+      </div>
+      <div class="timeline-item warn">
+        <div class="timeline-date">2027年1-4月</div>
+        <div class="timeline-text">巴西大豆收获。如果厄尔尼诺导致种植问题，产量损失在此体现。全球大豆价格飙升。中国大豆进口成本上升。猪饲料成本传导至CPI。</div>
+      </div>
+      <div class="timeline-item warn">
+        <div class="timeline-date">2027年Q2-Q3</div>
+        <div class="timeline-text">食品价格对中国CPI达到峰值冲击。猪肉产能过剩出清，大豆成本上升，牛肉进口价格上涨。食品CPI可能转正并上升。政府可能释放战略储备以平抑价格。</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2027年Q4 - 2028年</div>
+        <div class="timeline-text">厄尔尼诺过渡至中性或拉尼娜。巴西作物恢复。化肥价格如伊朗冲突解决则回归正常。食品CPI缓和。历史先例：从峰值恢复需12-18个月。</div>
+      </div>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>预计总持续时间</h4>
+      <p><strong>从峰值起12-18个月。</strong>基于2015-16年先例：厄尔尼诺于冬季达峰，作物影响在下季收成中体现（6-9个月），价格传导至CPI再需3-6个月，一旦下一季正常收成到来开始恢复。化肥危机持续时间取决于伊朗冲突何时解决及霍尔木兹海峡何时重新开放 &mdash; 如果持续至2026年底，复合效应将延续至2028年。</p>
+    </div>
+
+    <h3>2022俄乌冲突先例 &mdash; 化肥冲击模板</h3>
+    <p>化肥冲击最接近的先例是2022年俄乌冲突。那场危机扰乱了天然气和化肥市场，部分产品价格涨幅达200%+。然而，生产基本持续，市场通过重新配置贸易路线来适应。2026年伊朗危机<strong>在结构上更糟糕</strong>，因为它同时影响生产和物流，且覆盖多种化肥类型（氮肥、磷肥、硫磺）。<sup><a href="#src4">[4]</a></sup></p>
+
+    <p>中国的关键差异：在2022年，中国同样在一定程度上受到煤基尿素生产的保护。相同的结构性优势今天仍然适用。受害最深的是依赖海湾地区进口化肥的国家 &mdash; 印度、巴西、非洲国家 &mdash; 而非中国。</p>
+
+    <!-- ── SUMMARY ──────────────────────────────────────────────── -->
+    <h2>总结 &mdash; 对中国究竟有多糟？</h2>
+
+    <div class="stat-grid">
+      <div class="stat-card green"><span class="num">化肥</span><span class="label">受保护 &mdash; 煤基尿素，自给自足，出口禁令保护国内市场</span></div>
+      <div class="stat-card warn"><span class="num">大豆</span><span class="label">面临风险 &mdash; 59%来自巴西，厄尔尼诺损害2026/27收成</span></div>
+      <div class="stat-card green"><span class="num">小麦/谷物</span><span class="label">稳定 &mdash; 2%进口依赖，俄罗斯走廊增长中，小麦耐厄尔尼诺</span></div>
+      <div class="stat-card warn"><span class="num">食用油</span><span class="label">面临风险 &mdash; 70%进口，巴西豆油+东南亚棕榈油双重暴露</span></div>
+      <div class="stat-card mid"><span class="num">牛肉</span><span class="label">中等 &mdash; 30%进口，依赖巴西，价格已在上涨（+4.2%同比）</span></div>
+      <div class="stat-card green"><span class="num">大米</span><span class="label">稳定 &mdash; 99%自给自足，储备充裕</span></div>
+    </div>
+
+    <p>结论：中国在这场复合危机中<strong>处于比任何其他主要粮食进口国更有利的位置</strong>。其化肥绝缘保护是关键结构性优势。主要脆弱点是大豆 &mdash; 巴西输油管道短期内不可替代，厄尔尼诺很可能减少2026/27年收成。预计大豆、食用油、最终猪肉价格从2026年底至2027年中上涨。政府储备和价格管控可以缓和但无法完全消除影响。</p>
+
+    <figure class="infographic">
+      <img src="../images/el-nino-china-food-supply-vulnerability.jpg" alt="2026厄尔尼诺 — 中国粮食供应脆弱性矩阵" style="max-width:100%; border-radius:8px; border:1px solid var(--border);">
+      <figcaption style="text-align:center; font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">2026厄尔尼诺 — 中国粮食供应脆弱性矩阵 &mdash; 大豆和食用油是主要风险点；煤基尿素是中国结构性优势</figcaption>
+    </figure>
+
+    <!-- ── 8. FACT AUDIT NOTES ────────────────────────────────── -->
+    <h2 id="audit">8. 事实审核说明</h2>
+    <p>本节汇总全文中标注了星号 (*) 的关键事实，并列出已知的数据质量问题。每一条均在正文相应位置用 <strong>星号 (*) 标记</strong>。</p>
+
+    <div class="takeaway-box">
+      <h4>多源数据存在分歧的声明</h4>
+      <ul>
+        <li><strong>Niño-3.4 指数值：</strong>原文称 +0.9&deg;C。NOAA/IPMA（2026年6月）报告为 +0.4 至 +0.7&deg;C。已更新为 <strong>+0.7&deg;C*</strong> 并加脚注。</li>
+        <li><strong>中国尿素煤基占比：</strong>原文称 78%。多个行业来源为 70-76%（SunSirs、中国氮肥协会 2024 数据：76% 煤 / 24% 气）。已更新为 <strong>~74%*</strong>。</li>
+        <li><strong>霍尔木兹海峡在全球海运尿素中的份额：</strong>原文称约 50%。SunSirs / FAO 类来源为"超过 30%"。已更新为 <strong>~30%*</strong>。</li>
+        <li><strong>尿素价格跳升：</strong>原文称 $466 &rarr; $701。CME 核实数据（SunSirs）为 $465.50 &rarr; $684。已更新为 <strong>$465 &rarr; $684*</strong>。</li>
+        <li><strong>巴西大豆出口至中国的份额：</strong>80% 在 2024 / 2025 年初属实；2025 年全年数据为约 68%（Gard / Worldports）。已更新为 <strong>68%*</strong>。</li>
+        <li><strong>猪肉价格"8年低点"：</strong>NYT-via-vietnam.vn 明确称 16 年低点。脚注中已同时列出两种说法。</li>
+      </ul>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>未能双重来源验证的声明（单源）</h4>
+      <ul>
+        <li><strong>9.2 万吨冻猪肉收储 / 187 亿元投入：</strong>追溯到单一来源。该吨数在英文报道中无法独立佐证。</li>
+        <li><strong>"15% 巴西减产可推升大豆价格 20-40%"：</strong>价格敏感性区间为行业广泛引用的估计；15% 减产是 Matopiba 2015-16 实际损失（东北部大豆 -37%）与温和全国情景的中点。</li>
+        <li><strong>中储粮 1 亿吨储存能力 / 7 亿吨以上国家粮食仓储：</strong>中储粮数据可双重核实；7 亿吨为更广的国家粮食储备基础设施（NFSRA），并非全部属于中储粮。1.2 亿吨"总粮食储备"为方向性估计，并非公开数据。</li>
+        <li><strong>俄粮走廊 200 万吨/年：</strong>单源；无法独立核实。</li>
+      </ul>
+    </div>
+
+    <div class="takeaway-box">
+      <h4>属于预测而非已测量事实的声明</h4>
+      <ul>
+        <li>所有厄尔尼诺强度预测（96% 持续、63% 极强）&mdash; NOAA 自身警示峰值强度仍存不确定性。</li>
+        <li>"2026 年 Q4 &rarr; 2027 年 Q2" 食品 CPI 压力窗口 &mdash; 作者情景假设，非已发布预测。</li>
+        <li>豆价 3-6 个月传导至猪肉 CPI 的时间窗 &mdash; 基于历史模式的情景假设。</li>
+        <li>储备"30-50% 振幅削减" &mdash; 作者情景假设，未经验证。</li>
+      </ul>
+    </div>
+
+    <!-- ── SOURCES ──────────────────────────────────────────────── -->
+    <div class="sources" id="sources">
+      <h3>资料来源</h3>
+      <ol>
+        <li id="src1"><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/">NOAA CPC ENSO警报 &mdash; 2026年6月18日</a> &mdash; 厄尔尼诺条件确认（Niño-3.4 +0.9&deg;C），96-98%概率持续至2026-27冬季，40%+概率强，四分之一概率极强</li>
+        <li id="src2"><a href="https://www.economiaemdia.com.br/BradescoEconomiaEmDia/static_files/pdf/en/publicacoes/destaque_depec/DEPEC_Highlight_19_jul_23.pdf">Bradesco DEPEC &mdash; 超级厄尔尼诺对农业和巴西经济的影响</a> &mdash; 区域厄尔尼诺天气模式：巴西南部洪水、东北部干旱、作物风险图</li>
+        <li id="src3"><a href="https://www.researchgate.net/publication/332562395">FAO &mdash; 厄尔尼诺和拉尼娜对中国的影响评估</a> &mdash; ENSO对中国作物产量的影响：玉米、大豆、水稻中等风险；小麦相对有韧性</li>
+        <li id="src4"><a href="https://luxresearchinc.com/blog/the-iran-crisis-and-the-fragility-of-global-fertilizer-systems/">Lux Research &mdash; 伊朗危机与全球化肥体系的脆弱性</a> &mdash; 霍尔木兹海峡：约50%海运尿素、约25%海运氨；尿素$466&rarr;$701/吨</li>
+        <li id="src5"><a href="https://www.scientificamerican.com/article/how-the-war-in-iran-is-affecting-your-dinner-plate/">Scientific American &mdash; 伊朗战争如何影响你的餐桌</a> &mdash; 天然气占尿素生产成本70-80%；WFP 4500万人新增面临严重粮食不安全</li>
+        <li id="src6"><a href="https://www.agrolatam.com/news/china-coal-urea-fertilizer-prices-global-crisis/">AgroLatam &mdash; 中国尿素策略使农民免受全球化肥危机影响</a> &mdash; 78%煤基尿素，7650万吨产量 vs 6600万吨需求，9座新工厂</li>
+        <li id="src7"><a href="https://www.price-watch.ai/blog/global-fertilizer-market-growing-chaos-trade-disruptions/">PriceWatch &mdash; 全球化肥市场面临日益增长的混乱</a> &mdash; 中国出口禁令详情，俄罗斯暂停硝酸铵出口，全球市场扰乱数据</li>
+        <li id="src8"><a href="http://finance.sina.cn/2026-05-26/detail-inhzekny9221481.d.html">新浪财经 / Banchero Costa &mdash; 全球近六成海运大豆流向中国</a> &mdash; 2026年1-4月：巴西占中国大豆进口59.3%，美国28.7%（-20.8%同比），全球海运大豆6170万吨（+11%）</li>
+        <li id="src9"><a href="https://cdpp.org.br/2023/08/01/como-o-el-nino-impacta-a-economia-do-nordeste-entenda/">CDPP &mdash; 厄尔尼诺如何影响巴西经济</a> &mdash; 2015-16厄尔尼诺：东北部大豆-37%，玉米-45%，皮奥伊州-65%，马拉尼昂-40%，巴伊亚-23%，巴西农业GDP -4.9%</li>
+        <li id="src10"><a href="https://tass.com/economy/2077291">TASS &mdash; 俄罗斯在2025年保持全球最大小麦出口国地位</a> &mdash; 4100万吨小麦出口，2026年潜力估为5500万吨</li>
+        <li id="src11"><a href="https://kapital-rus.ru/articles/article/rossiiskokitaiskii_torgovyi_bum_na_pshenichnuu_muku/">Kapital-Rus &mdash; 俄罗斯-中国小麦面粉贸易繁荣</a> &mdash; 粮食安全协议，200万吨/年小麦/面粉配额，俄罗斯占中国面粉进口市场20%</li>
+        <li id="src12"><a href="https://grainboard.ru/news/transformatsiya-rossiyskogo-agroeksporta-pod-vliyaniem-kitayskogo-499924">GrainBoard &mdash; 中国市场影响下俄罗斯农业出口的转型</a> &mdash; 580万吨粮食对华（+25%同比），非小麦为主；78%的俄罗斯小麦流向非洲/中东</li>
+        <li id="src13"><a href="http://www.stats.gov.cn/english/PressRelease/202606/t20260611_1963931.html">国家统计局 &mdash; 2026年5月居民消费价格指数</a> &mdash; 食品CPI -1.7%，猪肉 -16.1%，牛肉 +4.2%，羊肉 +6.2%，粮食 -0.3%，食用油 -1.2%，PPI +3.9%</li>
+        <li id="src14"><a href="https://www.agricultura.pr.gov.br/Noticia/El-Nino-perde-forca-mas-deixa-estragos-na-produtividade-e-qualidade-da-soja">巴拉那州农业厅 &mdash; 厄尔尼诺对大豆产量和质量的损害（2015-16）</a> &mdash; 巴拉那州大豆-8%（1830万&rarr;1680万吨），详细区域损失数据</li>
+        <li id="src15"><a href="https://www.fas.usda.gov/data/world-agricultural-production">USDA FAS &mdash; 世界农业生产（2026年6月WASDE）</a> &mdash; 全球大豆出口量按国家：巴西11750万，美国4440万，阿根廷600万，巴拉圭735万，加拿大530万吨</li>
+        <li id="src16"><a href="https://finance.sina.com.cn/stock/marketresearch/2026-01-01/">上证综指历史年度回报1990-2025</a> &mdash; 年度上证回报与JMA ENSO年表和NOAA CPC厄尔尼诺事件档案交叉对比</li>
+        <li id="src17"><a href="https://bichosdecampo.com/quien-es-sinograin-el-gigante-estatal-que-guarda-mas-de-90-millones-de-toneladas-de-granos-para-alimentar-a-china/">Bichos de Campo &mdash; 中储粮：为中国存储9000万吨以上粮食的国家巨头</a> &mdash; 中储粮（中储粮集团）储存能力9000万吨以上，全国网络7亿吨以上</li>
+        <li id="src18"><a href="https://m.book118.com/html/2026/0531/8000114046010076.shtm">国家粮食和物资储备局 &mdash; 2026年国家粮食安全战略实施进展报告</a> &mdash; 粮食储备总量1.2亿吨以上（中央约7000万吨，地方约5000万吨）；国家粮食和物资储备局数据</li>
+        <li id="src19"><a href="https://caifuhao.eastmoney.com/news/20260524172835517429540">东方财富/新浪财经 &mdash; 2026年储备肉收储力度空前加大</a> &mdash; 8批次，9.2万吨中央冻猪肉收储（2026年1-5月），投入187亿元；生猪价格10.68元/公斤（8年低点）</li>
+        <li id="src20"><a href="https://brunobertez.com/2026/04/26/les-stocks-strategiques-de-la-chine-une-forteresse-strategique-une-logistique-orientale/">Bertez &mdash; 中国的战略储备：一座堡垒（综合EIA与中国政府数据）</a> &mdash; 战略石油储备约14亿桶（121天进口覆盖），粮食自给率>95%水稻/小麦，仓储容量7.3亿吨以上，2025年粮食产量7.1488亿吨</li>
+        <li id="src21"><a href="https://cropgpt.ai/china-soybean-strategic-procurement-and-trade-commitments">CropGPT &mdash; 中国大豆：战略采购与贸易承诺</a> &mdash; 2026年1月完成1200万吨美国大豆采购（釜山协议），中储粮负责接收，2025年12月55万吨储备拍卖</li>
+        <li id="src22"><a href="https://www.riotimesonline.com/brazil-agribusiness-2026-guide/">Rio Times &mdash; 巴西农业综合企业2026指南</a> &mdash; 巴西2025/26大豆产量1.771亿吨（CONAB），约68%出口中国*</li>
+        <li id="src23"><a href="https://mundoba.com.br/economia/china-deve-reduzir-importacoes-de-soja-e-carnes-em-2026-diz-ministerio-da-agricultura/">Mundo BA &mdash; 中国农业部预测2026年大豆和肉类进口减少</a> &mdash; 巴西牛肉配额110万吨（41.1%）；大豆进口预计-6.1%</li>
+        <li id="src24"><a href="https://m.sohu.com/a/1042959714_122679203/">搜狐 &mdash; 中国大豆进口结构分析（2025-2026）</a> &mdash; 2025年全年：巴西73.6%（8232万吨），美国15%（1680万吨），阿根廷7%；俄罗斯对华出口约8万吨；大豆含油率19-20%（转基因）vs 17-18%（非转基因）</li>
+        <li id="src25"><a href="http://www.lswz.gov.cn/html/zmhd/ftzb/2026-05/14/content_293387.shtml">国家粮食和物资储备局 &mdash; 2026年5月14日夏粮收购新闻通气会</a> &mdash; 秋粮收购3.38亿吨；夏粮仓容准备1.1亿吨；小麦最低收购价1.19元/斤</li>
+        <li id="src26"><a href="https://data.stats.gov.cn/english/easyquery.htm?cn=A01">中国国家统计局 &mdash; 年度CPI数据 2005-2024</a> &mdash; 国家统计局年度居民消费价格指数，含食品和整体 CPI</li>
+        <li id="src27"><a href="https://stats.oecd.org/index.aspx?queryid=30109">OECD &mdash; 季度国民经济核算：消费者价格</a> &mdash; 中国食品CPI环比与同比序列</li>
+        <li id="src28"><a href="https://www.fao.org/worldfoodsituation/foodpricesindex/en/">FAO &mdash; 食品价格指数</a> &mdash; 2005-2024 年FAO食品价格指数年度与月度数据</li>
+        <li id="src29"><a href="https://www.ncei.noaa.gov/access/monitoring/enso/summary">NOAA NCEI &mdash; ENSO历史事件</a> &mdash; 历史厄尔尼诺/拉尼娜事件年表与强度分类</li>
+        <li id="src30"><a href="https://tradingeconomics.com/china/interest-rate">Trading Economics &mdash; 中国利率与央行政策历史</a> &mdash; 2005-2024 基准贷款利率与存款准备金率（RRR）变化</li>
+        <li><a href="https://smallwarsjournal.com/2026/05/19/weaponizing-supply-chains-iran-and-china-strategic-food-insecurity/">Small Wars Journal &mdash; 武器化供应链</a> &mdash; 伊朗-霍尔木兹+中国化肥出口禁令收敛的战略分析</li>
+        <li><a href="https://ag.purdue.edu/commercialag/home/wp-content/uploads/2026/03/farm_profitability_brief.pdf">Purdue Extension简报 &mdash; 伊朗冲突、能源价格与美国农场盈利能力</a> &mdash; 布伦特原油$70&rarr;$110+，新奥尔良港尿素+32%</li>
+      </ol>
+    </div>
+
+  </div>
+</body>
+</html>

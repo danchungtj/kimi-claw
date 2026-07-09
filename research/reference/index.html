@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reference — Research</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @font-face { font-family: KaiTi; src: url('../fonts/simkai.ttf'); }
+    body {
+      font-family: KaiTi, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 3rem 2rem; }
+    .back-link {
+      display: inline-block;
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-family: 'SF Mono', Monaco, monospace;
+      margin-bottom: 1.5rem;
+    }
+    .back-link:hover { color: #58a6ff; }
+    header { margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 1px solid #21262d; }
+    .tag-line { color: #8b949e; font-size: 0.875rem; font-family: 'SF Mono', Monaco, monospace; margin-bottom: 0.5rem; }
+    h1 { font-size: 2.5rem; font-weight: 800; color: #e6edf3; line-height: 1.2; letter-spacing: -0.02em; }
+    .subtitle { margin-top: 0.75rem; color: #8b949e; font-size: 1.1rem; }
+    h2 { margin-top: 2.5rem; margin-bottom: 1.25rem; font-size: 1.3rem; font-weight: 700; color: #e6edf3; }
+    .card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .card:hover { border-color: #58a6ff; transform: translateY(-2px); }
+    .card-meta { font-size: 0.8rem; color: #6b7280; font-family: 'SF Mono', Monaco, monospace; margin-bottom: 0.5rem; }
+    .card h3 { font-size: 1.2rem; font-weight: 600; color: #58a6ff; margin-bottom: 0.5rem; }
+    .card p { color: #8b949e; margin: 0; font-size: 0.95rem; }
+    .tags { margin-top: 0.75rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      background: rgba(88, 166, 255, 0.1);
+      color: #58a6ff;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .count { color: #8b949e; font-size: 0.875rem; margin-bottom: 1rem; }
+    footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #21262d; font-size: 0.875rem; color: #6b7280; }
+    footer a { color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../index.html" class="back-link">&larr; Research Library</a>
+
+    <header>
+      <div class="tag-line">research / reference</div>
+      <h1>Reference</h1>
+      <p class="subtitle">Quick-lookup tables, calculators, and field guides</p>
+    </header>
+
+    <p class="count">3 posts</p>
+
+    <div class="card" onclick="location.href='poker-math.html'">
+      <div class="card-meta">June 2026 &middot; Reference</div>
+      <h3>Texas Hold'em Poker Math Quick Reference</h3>
+      <p>Starting hand probabilities, flop hit odds, draw outs, combined draws, backdoor equity, and an interactive pot-odds calculator. SVG card illustrations, felt-green theme, built for live play.</p>
+      <div class="tags">
+        <span class="tag">Poker</span>
+        <span class="tag">Texas Hold'em</span>
+        <span class="tag">Probability</span>
+        <span class="tag">Calculator</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='poker-tells.html'">
+      <div class="card-meta">June 2026 &middot; Reference</div>
+      <h3>Live Poker Tells — A Field Guide</h3>
+      <p>16 reliable tells from Caro, Navarro, and Elwood. Named, categorized by reliability tier, with science, detection cues, and clear counter-moves. Includes betting tells and a quick-reference cheat sheet.</p>
+      <div class="tags">
+        <span class="tag">Poker</span>
+        <span class="tag">Live Play</span>
+        <span class="tag">Tells</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='fantasy-football-dynasty-rookie-2026.html'">
+      <div class="card-meta">June 2026 &middot; Fantasy Football</div>
+      <h3>2026 Dynasty Rookie Draft Blueprint — Half PPR, 1QB, 10-Team</h3>
+      <p>Pick-by-pick guide for a 10-team, 1QB, Half PPR dynasty league. Maps the 2026 consensus rookie board (Jeremiyah Love, Carnell Tate, Makai Lemon, Jordyn Tyson, Jadarian Price) to your 5 picks. 24 sources cited.</p>
+      <div class="tags">
+        <span class="tag">Dynasty</span>
+        <span class="tag">Rookie Draft</span>
+        <span class="tag">2026 NFL Draft</span>
+        <span class="tag">Fantasy Football</span>
+      </div>
+    </div>
+
+
+    <footer>
+      <p><a href="../index.html">&larr; Back to Research Library</a></p>
+    </footer>
+  </div>
+</body>
+</html>
