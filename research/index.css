@@ -105,7 +105,8 @@ h2 {
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  margin-bottom: 1.25rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .count {
@@ -134,11 +135,22 @@ h2 {
   border-top: 2px solid var(--border);
   border-radius: 6px;
   padding: 1.5rem 1.5rem 1.25rem;
+  margin-bottom: 1.5rem;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
   transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
   height: 100%;
+}
+
+/* Inside .card-grid, the grid gap controls spacing — drop the margin */
+.card-grid > .card {
+  margin-bottom: 0;
+}
+
+/* Static (non-clickable) cards get the same stack spacing */
+.card-static {
+  margin-bottom: 1.5rem;
 }
 
 .card::before {
