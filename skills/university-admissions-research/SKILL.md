@@ -275,7 +275,7 @@ When supplying downloadable files (past papers, specimen tests, guides), follow 
 - **No CDNs** — all dependencies from `/libs`; Chinese pages use local `/fonts/simkai.ttf`.
 - **Images must be compressed** to <100KB before insertion.
 - **Always audit with research-debunker** before calling the page complete.
-- **Never push without explicit user approval.**
+- **Never push without explicit user approval.** Do not `git push origin` after committing. Commit locally; wait for Dan to say "push" before sending to remote. (Reinforced 2026-07-09: "Don't push to git." — pushes should always be a separate, explicit ask.)
 - **Workflow integration** — for end-to-end student admissions planning, use the workflow at `.agent/workflows/university-admissions-plan.md`. The workflow orchestrates student intake, research, HTML page creation via this skill, infographics, and audit.
 - **Show costs in RMB alongside original currency** — TEHS families budget in CNY. For any cost originally in another currency (GBP, USD, AUD, CAD, EUR, etc.), display the RMB equivalent inline in the format `<original> ≈ ¥<rounded CNY>`. Add a one-line note with the conversion rate and date used. Use approximate spot rate (1 GBP ≈ 9.10 CNY, 1 USD ≈ 7.20 CNY — verify current rate before publishing).
 

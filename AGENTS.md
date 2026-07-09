@@ -201,7 +201,7 @@ Examples:
 ### Hard Rules — Always Codify
 When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immediately. Do not wait. Rules Dan has established:
 - No CDNs — use `/libs` folder
-- Don't push unless asked
+- **Don't push unless asked** — and do not push by default. Dan confirmed 2026-07-09: "Don't push to git." Always commit locally; only `git push origin` after Dan says "push" explicitly. (Refinement of the earlier "Don't push unless asked" rule — pushes are now opt-in only, not opt-out.)
 - Progress updates during long operations
 - Sources required in research documents
 - Invoke relevant skills before specialized work
