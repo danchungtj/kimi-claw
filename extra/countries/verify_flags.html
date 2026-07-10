@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flag Key — Countries Quiz</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #151515;
+    color: #e8e8e8;
+    padding: 20px;
+  }
+  a { color: #56a3ff; }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  p.summary { margin: 0 0 18px; color: #aaa; font-size: 14px; }
+  p.summary .count { color: #f0c040; font-weight: 700; }
+  p.summary .missing { color: #e63946; font-weight: 700; }
+  .controls {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .controls button, .controls input {
+    padding: 7px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08); color: #e8e8e8; font-size: 13px;
+  }
+  .controls input { min-width: 220px; }
+  .controls button:hover { background: rgba(255,255,255,0.16); cursor: pointer; }
+  .region {
+    margin-bottom: 28px;
+  }
+  .region h2 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #f0c040;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding-bottom: 6px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .flag-box {
+    width: 100%; height: 70px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.2);
+    border-radius: 6px;
+  }
+  .flag-box img {
+    max-width: 100%; max-height: 60px;
+    width: auto; height: auto;
+    display: block;
+    border-radius: 3px;
+  }
+  .name {
+    font-size: 12px; font-weight: 600; line-height: 1.25;
+  }
+  .code {
+    font-size: 10px; color: #888; text-transform: uppercase;
+  }
+  .card.missing .flag-box {
+    color: #e63946; font-size: 11px;
+  }
+  .card.missing { border-color: rgba(230,57,70,0.5); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Flag Key</h1>
+<p class="summary">
+  Study all flags by region.
+  Total: <span class="count" id="total-count">0</span> &middot;
+  Missing / broken: <span class="missing" id="missing-count">0</span>
+</p>
+
+<div class="controls">
+  <input type="text" id="filter" placeholder="Filter countries or regions...">
+  <button onclick="showAll()">Show all</button>
+</div>
+
+<div id="regions"></div>
+
+<script src="countries.js"></script>
+<script>
+const regionGroups = [
+  ["North America", [39,230,141]],
+  ["Central America", [29,52,91,97,163,172,198]],
+  ["Caribbean Islands", [13,24,33,53,60,62,89,99,111,120,127,220,233]],
+  ["South America", [8,31,32,42,49,64,94,174,182,204,229,234]],
+  ["Northern Europe", [61,69,71,78,105,108,131,133,166,207]],
+  ["Western Europe", [15,18,41,58,74,128,132,137,165]],
+  ["Southern Europe", [5,6,25,56,68,88,98,110,143,145,147,181,199,202,206,232]],
+  ["Eastern Europe", [22,28,57,100,138,178,187,188,205,227]],
+  ["Middle East", [7,9,16,23,79,106,107,109,113,122,124,170,183,185,190,210,222,241]],
+  ["Central Asia", [115,117,215,217,231]],
+  ["East Asia", [43,114,121,148,180,224]],
+  ["South Asia", [1,21,35,103,129,140,167,171]],
+  ["Southeast Asia", [34,101,118,123,146,156,175,193,214,218,237]],
+  ["North Africa", [63,65,67,126,136,191,221]],
+  ["West Africa", [19,20,44,81,83,85,86,125,144,151,160,162,192,197,213]],
+  ["Central Africa", [38,45,46,47,77,87,203,212]],
+  ["East Africa", [17,50,59,66,70,116,139,150,155,189,200,209,225,226]],
+  ["Southern Africa", [2,37,130,158,208,242,243,244]],
+  ["Oceania", [14,72,76,119,142,168,169,176,177,196,219,223,238,240]]
+];
+
+let countryCodes = {};
+let allCards = [];
+
+function getFlagPath(name) {
+  var code = countryCodes[name];
+  if (!code) return null;
+  return 'flags/' + code.toLowerCase() + '.svg';
+}
+
+function render() {
+  var container = document.getElementById('regions');
+  var html = '';
+  var total = 0;
+  var missing = 0;
+
+  for (var g = 0; g < regionGroups.length; g++) {
+    var regionName = regionGroups[g][0];
+    var idxs = regionGroups[g][1];
+    html += '<div class="region" data-region="' + regionName.toLowerCase() + '">' +
+      '<h2>' + regionName + ' <span style="color:#888;font-size:13px;font-weight:400">(' + idxs.length + ')</span></h2>' +
+      '<div class="grid">';
+
+    for (var i = 0; i < idxs.length; i++) {
+      var idx = idxs[i];
+      var name = countries[idx][2];
+      var path = getFlagPath(name);
+      total++;
+      if (!path) missing++;
+
+      var cardId = 'card-' + idx;
+      var flagHtml = path
+        ? '<img src="' + path + '" alt="" onerror="flagError(' + idx + ')">'
+        : 'NO FLAG FILE';
+
+      html += '<div class="card' + (path ? '' : ' missing') + '" id="' + cardId + '" data-name="' + name.toLowerCase() + '">' +
+        '<div class="flag-box" id="flag-' + idx + '">' + flagHtml + '</div>' +
+        '<div class="name">' + name + '</div>' +
+        '<div class="code">' + (countryCodes[name] || '—') + '</div>' +
+        '</div>';
+    }
+
+    html += '</div></div>';
+  }
+
+  container.innerHTML = html;
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('missing-count').textContent = missing;
+}
+
+function flagError(idx) {
+  var card = document.getElementById('card-' + idx);
+  var box = document.getElementById('flag-' + idx);
+  if (card && !card.classList.contains('missing')) {
+    card.classList.add('missing');
+    var current = parseInt(document.getElementById('missing-count').textContent, 10);
+    document.getElementById('missing-count').textContent = current + 1;
+  }
+  if (box) box.innerHTML = 'SVG FAILED';
+}
+
+function filterCards() {
+  var q = document.getElementById('filter').value.trim().toLowerCase();
+  var regions = document.getElementsByClassName('region');
+  for (var r = 0; r < regions.length; r++) {
+    var regionName = regions[r].getAttribute('data-region');
+    var cards = regions[r].getElementsByClassName('card');
+    var anyVisible = false;
+    for (var i = 0; i < cards.length; i++) {
+      var name = cards[i].getAttribute('data-name');
+      var visible = !q || name.indexOf(q) !== -1 || regionName.indexOf(q) !== -1;
+      cards[i].classList.toggle('hidden', !visible);
+      if (visible) anyVisible = true;
+    }
+    regions[r].classList.toggle('hidden', !anyVisible);
+  }
+}
+
+function showAll() {
+  document.getElementById('filter').value = '';
+  filterCards();
+}
+
+fetch('country_codes.json')
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    countryCodes = data;
+    render();
+    document.getElementById('filter').addEventListener('input', filterCards);
+  })
+  .catch(function(e) {
+    document.getElementById('regions').innerHTML = '<p style="color:#e63946">Failed to load country_codes.json: ' + e.message + '</p>';
+  });
+</script>
+
+</body>
+</html>

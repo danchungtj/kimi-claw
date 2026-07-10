@@ -21,16 +21,25 @@
     font-size: 14px;
     backdrop-filter: blur(6px);
     border: 1px solid rgba(255,255,255,0.12);
+    flex-wrap: wrap;
   }
   #top-bar span { font-weight: 600; }
   #region-name { color: #f0c040; font-size: 15px; }
   #score-display { color: #2bf259; }
   #top-bar button {
-    padding: 5px 14px; border: 1px solid rgba(255,255,255,0.25);
+    padding: 5px 12px; border: 1px solid rgba(255,255,255,0.25);
     border-radius: 6px; background: rgba(255,255,255,0.08);
     color: #e8e8e8; cursor: pointer; font-size: 13px;
   }
   #top-bar button:hover { background: rgba(255,255,255,0.18); }
+  #top-bar button.active {
+    background: rgba(47, 128, 237, 0.45);
+    border-color: rgba(86, 163, 255, 0.7);
+  }
+  #mode-switch { display: flex; gap: 4px; }
+  #mode-switch button { border-radius: 0; }
+  #mode-switch button:first-child { border-radius: 6px 0 0 6px; }
+  #mode-switch button:last-child { border-radius: 0 6px 6px 0; }
 
   /* ── Popup ── */
   #quiz-popup {
@@ -42,13 +51,14 @@
     border-radius: 12px;
     padding: 16px 20px;
     min-width: 280px;
-    max-width: 90vw;
+    max-width: 92vw;
     text-align: center;
     display: none;
     border: 1px solid rgba(255,255,255,0.15);
     backdrop-filter: blur(8px);
   }
   #quiz-popup .prompt { font-size: 14px; margin-bottom: 10px; color: #aaa; }
+  #quiz-popup .prompt strong { color: #f0c040; }
   #quiz-popup .choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
   #quiz-popup .choices button {
     padding: 8px 16px;
@@ -65,10 +75,44 @@
   #quiz-popup .choices button.correct { background: #1a8c3e; border-color: #2bf259; color: #fff; }
   #quiz-popup .choices button.wrong { background: #ad0800; border-color: #e63946; color: #fff; }
 
+  #quiz-popup .choices.flag-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  #quiz-popup .choices.flag-choices button {
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+  }
+  #quiz-popup .choices.flag-choices button img {
+    max-width: 90px;
+    max-height: 60px;
+    width: auto;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  #quiz-popup .choices.flag-choices button.missing {
+    font-size: 11px;
+    color: #aaa;
+  }
+
   .country-label { background: none; border: none; box-shadow: none; font-family: "Segoe UI", system-ui, sans-serif; font-size: 10px; font-weight: 700; color: #1a8c3e; padding: 0; }
   .country-label::before { display: none; }
   .missed-label { color: #ad0800; font-size: 9px; }
   .leaflet-top.leaflet-left { top: 56px; }
+
+  @media (max-width: 480px) {
+    #top-bar { gap: 6px; padding: 6px 10px; font-size: 12px; }
+    #region-name { font-size: 13px; }
+    #quiz-popup { padding: 12px 14px; bottom: 16px; }
+    #quiz-popup .choices.flag-choices { grid-template-columns: repeat(2, 1fr); }
+    #quiz-popup .choices.flag-choices button img { max-width: 72px; max-height: 48px; }
+  }
 </style>
 </head>
 <body>
@@ -79,11 +123,16 @@
   <span>🌍</span>
   <span id="region-name">Click a red dot to start. Scroll to zoom.</span>
   <span id="score-display"></span>
+  <div id="mode-switch">
+    <button id="btn-mode-name" class="active" onclick="setMode('name')" title="Guess the country name">Name</button>
+    <button id="btn-mode-flag" onclick="setMode('flag')" title="Guess the flag">Flag</button>
+  </div>
   <button id="btn-reset" onclick="resetGame()">Reset</button>
+  <a href="verify_flags.html" target="_blank" rel="noopener" style="color:#56a3ff;font-size:13px;text-decoration:none;margin-left:4px;">Flag Key</a>
 </div>
 
 <div id="quiz-popup">
-  <div class="prompt">Which country is this?</div>
+  <div class="prompt" id="popup-prompt">Which country is this?</div>
   <div class="choices" id="choices"></div>
 </div>
 
@@ -178,12 +227,14 @@ var map;
 var countryMarkers = [];
 var countryNames = [];
 var countryLatLons = [];
+var countryCodes = {};      // name → ISO alpha-2 (loaded from country_codes.json)
 var foundCountries = {};
 var activeRegion = null;
-var regionScores = {};    // { region: count }
-var regionTotals = {};     // { region: total }
-var currentQuestion = null; // { countryIdx, correctIdx }
+var regionScores = {};      // { region: count }
+var regionTotals = {};       // { region: total }
+var currentQuestion = null; // { countryIdx, choices }
 var gameStarted = false;
+var currentMode = 'name';   // 'name' or 'flag'
 
 // Build totals
 for (var i = 0; i < countries.length; i++) {
@@ -210,12 +261,42 @@ function shuffle(arr) {
   return a;
 }
 
+function getFlagPath(countryIdx) {
+  var name = countryNames[countryIdx];
+  var code = countryCodes[name];
+  if (!code) return null;
+  return 'flags/' + code.toLowerCase() + '.svg';
+}
+
 function updateScore() {
   var r = activeRegion || '';
   var done = regionScores[r] || 0;
   var total = regionTotals[r] || 0;
   $("#score-display").text(done + "/" + total);
   if (r) $("#region-name").text(r);
+}
+
+function renderNameChoices(choices) {
+  var html = "";
+  for (var k = 0; k < choices.length; k++) {
+    var ci = choices[k];
+    html += '<button onclick="answer(' + ci + ', this)">' + countryNames[ci] + '</button>';
+  }
+  return html;
+}
+
+function renderFlagChoices(choices) {
+  var html = "";
+  for (var k = 0; k < choices.length; k++) {
+    var ci = choices[k];
+    var path = getFlagPath(ci);
+    if (path) {
+      html += '<button onclick="answer(' + ci + ', this)"><img src="' + path + '" alt="" loading="lazy"></button>';
+    } else {
+      html += '<button class="missing" onclick="answer(' + ci + ', this)">' + countryNames[ci] + '</button>';
+    }
+  }
+  return html;
 }
 
 function showPopup(correctIdx, region) {
@@ -225,13 +306,11 @@ function showPopup(correctIdx, region) {
 
   currentQuestion = { countryIdx: correctIdx, choices: choices };
 
-  var html = "";
-  for (var k = 0; k < choices.length; k++) {
-    var ci = choices[k];
-    html += '<button onclick="answer(' + ci + ', this)">' + countryNames[ci] + '</button>';
-  }
-
-  $("#choices").html(html);
+  $("#choices").html(currentMode === 'flag' ? renderFlagChoices(choices) : renderNameChoices(choices));
+  $("#popup-prompt").html(currentMode === 'flag'
+    ? 'You clicked <strong>' + countryNames[correctIdx] + '</strong>. Which flag belongs to it?'
+    : 'Which country is this?');
+  $("#choices").toggleClass("flag-choices", currentMode === 'flag');
   $("#quiz-popup").show();
 }
 
@@ -270,6 +349,14 @@ function answer(chosenIdx, btn) {
     });
     setTimeout(function() { $("#quiz-popup").hide(); currentQuestion = null; }, 900);
   }
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  $("#btn-mode-name").toggleClass("active", mode === 'name');
+  $("#btn-mode-flag").toggleClass("active", mode === 'flag');
+  $("#quiz-popup").hide();
+  currentQuestion = null;
 }
 
 function activateRegion(region) {
@@ -311,6 +398,12 @@ function resetGame() {
 
 // ====================== MAP SETUP ======================
 $(document).ready(function() {
+  // Load country name → flag code mapping
+  fetch('country_codes.json')
+    .then(function(r) { return r.json(); })
+    .then(function(data) { countryCodes = data; })
+    .catch(function(err) { console.error("Failed to load country_codes.json", err); });
+
   map = L.map('map', {
     zoomControl: false, center: [20, -50], zoom: 3
   });
