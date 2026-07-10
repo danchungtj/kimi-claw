@@ -7,15 +7,36 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
+  :root {
+    --bg: #151515;
+    --text: #e8e8e8;
+    --muted: #aaa;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.1);
+    --flag-bg: rgba(0,0,0,0.2);
+    --input-bg: rgba(255,255,255,0.08);
+    --input-border: rgba(255,255,255,0.2);
+  }
+  body.light {
+    --bg: #f5f5f5;
+    --text: #1a1a1a;
+    --muted: #555;
+    --card-bg: #ffffff;
+    --card-border: rgba(0,0,0,0.12);
+    --flag-bg: rgba(0,0,0,0.05);
+    --input-bg: #ffffff;
+    --input-border: rgba(0,0,0,0.2);
+  }
   body {
     font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    background: #151515;
-    color: #e8e8e8;
+    background: var(--bg);
+    color: var(--text);
     padding: 20px;
+    transition: background 0.2s, color 0.2s;
   }
   a { color: #56a3ff; }
   h1 { margin: 0 0 6px; font-size: 22px; }
-  p.summary { margin: 0 0 18px; color: #aaa; font-size: 14px; }
+  p.summary { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
   p.summary .count { color: #f0c040; font-weight: 700; }
   p.summary .missing { color: #e63946; font-weight: 700; }
   .controls {
@@ -23,11 +44,16 @@
     margin-bottom: 22px;
   }
   .controls button, .controls input {
-    padding: 7px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.08); color: #e8e8e8; font-size: 13px;
+    padding: 7px 12px; border-radius: 6px; border: 1px solid var(--input-border);
+    background: var(--input-bg); color: var(--text); font-size: 13px;
   }
   .controls input { min-width: 220px; }
-  .controls button:hover { background: rgba(255,255,255,0.16); cursor: pointer; }
+  .controls button:hover { background: rgba(128,128,128,0.18); cursor: pointer; }
+  #theme-toggle {
+    margin-left: auto;
+    font-size: 16px;
+    line-height: 1;
+  }
   .region {
     margin-bottom: 28px;
   }
@@ -35,7 +61,7 @@
     margin: 0 0 12px;
     font-size: 17px;
     color: #f0c040;
-    border-bottom: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 1px solid var(--card-border);
     padding-bottom: 6px;
   }
   .grid {
@@ -44,17 +70,20 @@
     gap: 10px;
   }
   .card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: 10px;
     padding: 10px;
     text-align: center;
     display: flex; flex-direction: column; align-items: center; gap: 8px;
+    transition: transform 0.1s, border-color 0.15s;
   }
+  .card:hover { transform: translateY(-2px); border-color: rgba(86,163,255,0.5); }
   .flag-box {
     width: 100%; height: 70px;
     display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.2);
+    background: var(--flag-bg);
     border-radius: 6px;
   }
   .flag-box img {
@@ -67,12 +96,45 @@
     font-size: 12px; font-weight: 600; line-height: 1.25;
   }
   .code {
-    font-size: 10px; color: #888; text-transform: uppercase;
+    font-size: 10px; color: var(--muted); text-transform: uppercase;
   }
   .card.missing .flag-box {
     color: #e63946; font-size: 11px;
   }
   .card.missing { border-color: rgba(230,57,70,0.5); }
+  .tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    max-width: 80vw;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(30,30,30,0.96);
+    color: #eee;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: left;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    z-index: 10;
+    white-space: pre-line;
+  }
+  body.light .tooltip {
+    background: rgba(40,40,40,0.96);
+    color: #f5f5f5;
+    border-color: rgba(0,0,0,0.15);
+  }
+  .card:hover .tooltip,
+  .tooltip.active {
+    opacity: 1;
+    visibility: visible;
+  }
   .hidden { display: none; }
 </style>
 </head>
@@ -88,6 +150,7 @@
 <div class="controls">
   <input type="text" id="filter" placeholder="Filter countries or regions...">
   <button onclick="showAll()">Show all</button>
+  <button id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">🌙</button>
 </div>
 
 <div id="regions"></div>
@@ -117,12 +180,19 @@ const regionGroups = [
 ];
 
 let countryCodes = {};
+let flagMeanings = {};
 let allCards = [];
 
 function getFlagPath(name) {
   var code = countryCodes[name];
   if (!code) return null;
   return 'flags/' + code.toLowerCase() + '.svg';
+}
+
+function getMeaning(name) {
+  var code = countryCodes[name];
+  if (!code) return null;
+  return flagMeanings[code.toLowerCase()] || null;
 }
 
 function render() {
@@ -135,13 +205,14 @@ function render() {
     var regionName = regionGroups[g][0];
     var idxs = regionGroups[g][1];
     html += '<div class="region" data-region="' + regionName.toLowerCase() + '">' +
-      '<h2>' + regionName + ' <span style="color:#888;font-size:13px;font-weight:400">(' + idxs.length + ')</span></h2>' +
+      '<h2>' + regionName + ' <span style="color:var(--muted);font-size:13px;font-weight:400">(' + idxs.length + ')</span></h2>' +
       '<div class="grid">';
 
     for (var i = 0; i < idxs.length; i++) {
       var idx = idxs[i];
       var name = countries[idx][2];
       var path = getFlagPath(name);
+      var meaning = getMeaning(name);
       total++;
       if (!path) missing++;
 
@@ -149,8 +220,12 @@ function render() {
       var flagHtml = path
         ? '<img src="' + path + '" alt="" onerror="flagError(' + idx + ')">'
         : 'NO FLAG FILE';
+      var tooltipHtml = meaning
+        ? '<div class="tooltip">' + escapeHtml(meaning) + '</div>'
+        : '';
 
       html += '<div class="card' + (path ? '' : ' missing') + '" id="' + cardId + '" data-name="' + name.toLowerCase() + '">' +
+        tooltipHtml +
         '<div class="flag-box" id="flag-' + idx + '">' + flagHtml + '</div>' +
         '<div class="name">' + name + '</div>' +
         '<div class="code">' + (countryCodes[name] || '—') + '</div>' +
@@ -163,6 +238,23 @@ function render() {
   container.innerHTML = html;
   document.getElementById('total-count').textContent = total;
   document.getElementById('missing-count').textContent = missing;
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function applyTheme() {
+  var isLight = localStorage.getItem('countries-theme') === 'light';
+  document.body.classList.toggle('light', isLight);
+  var btn = document.getElementById('theme-toggle');
+  if (btn) btn.textContent = isLight ? '☀️' : '🌙';
+}
+
+function toggleTheme() {
+  var isLight = localStorage.getItem('countries-theme') === 'light';
+  localStorage.setItem('countries-theme', isLight ? 'dark' : 'light');
+  applyTheme();
 }
 
 function flagError(idx) {
@@ -198,10 +290,15 @@ function showAll() {
   filterCards();
 }
 
-fetch('country_codes.json')
-  .then(function(r) { return r.json(); })
-  .then(function(data) {
-    countryCodes = data;
+applyTheme();
+
+Promise.all([
+  fetch('country_codes.json').then(function(r) { return r.json(); }),
+  fetch('flag_meanings.json').then(function(r) { return r.json(); }).catch(function() { return {}; })
+])
+  .then(function(results) {
+    countryCodes = results[0];
+    flagMeanings = results[1];
     render();
     document.getElementById('filter').addEventListener('input', filterCards);
   })
