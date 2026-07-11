@@ -1,0 +1,12 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1920,
+  "height": 1080,
+  "prompts": [
+    {
+      "name": "moutai-10-year-annotated-chart",
+      "prompt": "Professional annotated stock chart for Kweichow Moutai (600519.SS) covering July 2016 to July 2026. Dark background (#0d1117). A single smooth teal line (#00d4aa) plots the real monthly closing price in Chinese Yuan on the vertical axis from 0 to 2800 CNY. Horizontal axis shows years 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026. Clean white gridlines, Bloomberg/TradingView financial style. Add eight white annotation callouts with thin leader lines pointing to the exact points on the line: (1) Jan 2016 ¥201 - circuit-breaker crash; (2) Dec 2017 ¥697 - +113% annual rally; (3) Oct 2018 ¥549 - deleveraging & trade-war low; (4) Jun 2019 ¥984 - first ¥1000 share; (5) Feb 2021 ¥2123 - all-time high; (6) Oct 2022 ¥1350 - COVID/policy low; (7) Nov 2023 ¥1792 - factory price hike ¥969→¥1169; (8) Jul 2026 ¥1205 - current, -54% from peak. Title at top in large white sans-serif font: 'Kweichow Moutai (600519.SS) — 10-Year Price History'. Subtitle: 'Key events annotated (real monthly close prices, CNY)'. Legend bottom-left: 'Price line = real monthly close'. Crisp, readable, no clutter, high-contrast text, no Chinese characters except the ticker and currency symbol."
+    }
+  ]
+}
