@@ -143,61 +143,66 @@
     .actionable-box li {
       margin-bottom: 0.4rem;
     }
-    .china-table {
+    .timeline-table {
       width: 100%;
       border-collapse: collapse;
       margin: 1.5rem 0;
       font-size: 0.9rem;
     }
-    .china-table th,
-    .china-table td {
+    .timeline-table th,
+    .timeline-table td {
       padding: 0.75rem;
       text-align: left;
       border-bottom: 1px solid #21262d;
       vertical-align: top;
     }
-    .china-table th {
+    .timeline-table th {
       color: #00d4aa;
       font-weight: 600;
       background: rgba(0, 212, 170, 0.05);
     }
-    .china-table td {
+    .timeline-table td {
       color: #c9d1d9;
     }
-    .china-table .era {
+    .timeline-table .turning {
       font-weight: 600;
       white-space: nowrap;
     }
-    .pressure-grid {
+    .evidence-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
       margin: 1.5rem 0;
     }
-    .pressure-card {
+    .evidence-card {
       background: #161b22;
       border: 1px solid #21262d;
       border-radius: 8px;
       padding: 1rem;
     }
-    .pressure-card h4 {
+    .evidence-card.high { border-top: 3px solid #23c55e; }
+    .evidence-card.awakening { border-top: 3px solid #f59e0b; }
+    .evidence-card h4 {
       margin: 0 0 0.5rem 0;
       font-size: 0.9rem;
       color: #e6edf3;
     }
-    .pressure-card p {
+    .evidence-card p {
       margin: 0;
       font-size: 0.8rem;
       color: #8b949e;
       line-height: 1.4;
     }
-    .pressure-card.critical { border-top: 3px solid #f85149; }
-    .pressure-card.elevated { border-top: 3px solid #f59e0b; }
-    .pressure-card.opportunity { border-top: 3px solid #00d4aa; }
+    .source-note {
+      font-size: 0.8rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
     @media (max-width: 640px) {
       .turning-grid { grid-template-columns: 1fr; }
       .archetype-row { grid-template-columns: 1fr 1fr; }
-      .pressure-grid { grid-template-columns: 1fr; }
+      .evidence-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -224,23 +229,23 @@
         <div class="key-concepts">
           <span class="concept-tag">Generational Theory</span>
           <span class="concept-tag">Historical Cycles</span>
-          <span class="concept-tag">Crisis & Renewal</span>
-          <span class="concept-tag">China Lens</span>
+          <span class="concept-tag">US Timeline</span>
+          <span class="concept-tag">China Counter-Reading</span>
         </div>
       </div>
     </div>
 
     <section>
       <h2>Executive Summary</h2>
-      <p>History moves in repeating 80–100 year cycles called <em>saecula</em>. Each cycle has four "turnings" of roughly 20 years: <strong>High, Awakening, Unraveling, Crisis</strong>. These turnings are driven by four generational archetypes — Prophet, Nomad, Hero, Artist — who repeat in sequence and reshape institutions as they age.</p>
-      <p>Strauss and Howe argue the U.S. entered a Fourth Turning around <strong>2008</strong>, a winter-like Crisis era when old institutions break and a new civic order is forged. This summary applies that same lens to <strong>China</strong>: its own 20th-century cycle maps surprisingly cleanly onto the four turnings, and its current economic and political pressures fit the Crisis pattern.</p>
+      <p>History moves in repeating 80–100 year cycles called <em>saecula</em>. Each cycle has four "turnings" of roughly 20 years: <strong>High, Awakening, Unraveling, Crisis</strong>. These are driven by four generational archetypes — Prophet, Nomad, Hero, Artist — who repeat in sequence.</p>
+      <p>The book’s core US argument: America entered a Fourth Turning around <strong>2008</strong>, a winter-like Crisis of institutional breakdown and renewal. This page first lays out the US timeline exactly as Strauss and Howe present it, then tests the theory against <strong>China</strong> — where official data and on-the-ground reality suggest a very different phase.</p>
 
       <div class="actionable-box">
         <h4>Bottom Line</h4>
         <ul>
-          <li>China is already inside its own Fourth Turning: debt, property, demographics, and U.S. rivalry are structural, not cyclical.</li>
-          <li>The likely path out is institutional rebuild: stronger safety nets, consumption-led growth, and state-led technological upgrading.</li>
-          <li>For observers and investors: expect volatility, sector rotation, and a heavier state hand until a new "High" emerges.</li>
+          <li>The US Fourth Turning framework fits US history reasonably well on its own terms.</li>
+          <li>Applying the same dates to China is a Western projection. Chinese sources describe steady growth, social stability, and institutional consolidation — not crisis.</li>
+          <li>A stronger reading: China may be in a <strong>High</strong> (post-reform consolidation) or early <strong>Awakening</strong> (generational value shifts), but not a Crisis.</li>
         </ul>
       </div>
     </section>
@@ -253,7 +258,7 @@
           <ul>
             <li>Institutions are strong</li>
             <li>Collective purpose, conformity</li>
-            <li>Optimism and rebuilding</li>
+            <li>Economic growth, rebuilding</li>
           </ul>
         </div>
         <div class="turning-card awakening">
@@ -261,7 +266,7 @@
           <ul>
             <li>Spiritual / cultural upheaval</li>
             <li>Individualism rises</li>
-            <li>Institutions challenged</li>
+            <li>Institutions questioned</li>
           </ul>
         </div>
         <div class="turning-card unraveling">
@@ -280,11 +285,6 @@
             <li>New civic order forged</li>
           </ul>
         </div>
-      </div>
-
-      <div class="infographic">
-        <img src="images/saeculum-cycle.jpg" alt="The saeculum cycle with US and China timelines">
-        <div class="infographic-caption">The saeculum: four turnings, four archetypes, and parallel U.S. / China timelines</div>
       </div>
     </section>
 
@@ -320,80 +320,127 @@
     </section>
 
     <section>
-      <h2>China’s Saeculum</h2>
-      <p>The Fourth Turning was written for American history, but the cycle maps cleanly onto modern China. The table below applies each turning to China’s 20th–21st century experience.</p>
+      <h2>US Timeline: The Examples in the Book</h2>
+      <p>Strauss and Howe trace Anglo-American history through repeating saecula. The table below summarizes the US examples they give in the book.</p>
 
-      <table class="china-table">
+      <table class="timeline-table">
         <thead>
           <tr>
-            <th>Turning</th>
-            <th>China Period</th>
-            <th>What Happened</th>
+            <th>Saeculum</th>
+            <th>High</th>
+            <th>Awakening</th>
+            <th>Unraveling</th>
+            <th>Crisis</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="era high">High</td>
-            <td>1949–1965</td>
-            <td>PRC founded; land reform; first Five-Year Plans; Korean War; mass mobilization around a shared socialist project.</td>
+            <td><strong>Revolutionary</strong></td>
+            <td>~1693–1733<br><span class="source-note">Colonial consolidation</span></td>
+            <td>~1734–1743<br><span class="source-note">Great Awakening</span></td>
+            <td>~1744–1773<br><span class="source-note">French & Indian War</span></td>
+            <td>~1773–1794<br><span class="source-note">American Revolution</span></td>
           </tr>
           <tr>
-            <td class="era awakening">Awakening</td>
-            <td>1966–1978</td>
-            <td>Cultural Revolution: ideological upheaval, youth rebellion, attack on party/institutional authority, moral crusade.</td>
+            <td><strong>Civil War</strong></td>
+            <td>~1788–1821<br><span class="source-note">Era of Good Feelings</span></td>
+            <td>~1822–1837<br><span class="source-note">Transcendental Awakening</span></td>
+            <td>~1838–1859<br><span class="source-note">Slavery expansion, gold rush</span></td>
+            <td>~1860–1865<br><span class="source-note">Civil War</span></td>
           </tr>
           <tr>
-            <td class="era unraveling">Unraveling</td>
-            <td>1978–2008</td>
-            <td>Reform and Opening; "to get rich is glorious"; Tiananmen and rising cynicism; SOE layoffs; corruption and fragmentation.</td>
+            <td><strong>Great Power</strong></td>
+            <td>~1866–1885<br><span class="source-note">Gilded Age</span></td>
+            <td>~1886–1909<br><span class="source-note">Missionary/Progressive era</span></td>
+            <td>~1909–1929<br><span class="source-note">Roaring Twenties</span></td>
+            <td>~1929–1946<br><span class="source-note">Great Depression & WWII</span></td>
           </tr>
           <tr>
-            <td class="era crisis">Crisis</td>
-            <td>2008–present</td>
-            <td>GFC stimulus → debt/property boom; demographic cliff; U.S. decoupling; tech/AI race; centralization under Xi.</td>
+            <td><strong>Millennial</strong></td>
+            <td>~1946–1964<br><span class="source-note">Superpower America, Korean War</span></td>
+            <td>~1964–1984<br><span class="source-note">Consciousness Revolution, 1960s</span></td>
+            <td>~1984–2008<br><span class="source-note">Reagan/Clinton, individualism</span></td>
+            <td>~2008–present<br><span class="source-note">2008 crash, 2020 pandemic</span></td>
           </tr>
         </tbody>
       </table>
 
-      <div class="highlight">
-        <strong>Key insight:</strong> China’s Crisis began with the 2008 global financial shock, just as the U.S. Millennial Crisis did. The four trillion yuan stimulus kept growth alive but papered over structural problems that are now surfacing: real estate overcapacity, local-government debt, and a shrinking workforce.
+      <div class="infographic">
+        <img src="images/us-saeculum-cycle.jpg" alt="US saeculum cycle and timeline">
+        <div class="infographic-caption">The US saeculum: four cycles from the Revolutionary era to the present Millennial Crisis</div>
       </div>
     </section>
 
     <section>
-      <h2>China’s Fourth Turning Pressure Dashboard</h2>
-      <p>These are the converging forces that make China’s current era a classic Crisis turning — and the areas where institutional rebuild is most urgent.</p>
+      <h2>China: A Counter-Narrative</h2>
+      <p>The original page mapped China onto the same 2008 Crisis date as the US. That assumes the two countries share the same cycle — which is not supported by Chinese sources or by on-the-ground observation.</p>
+      <p>Official Chinese data describe an economy growing around <strong>5%</strong>, with stable employment, rising high-tech manufacturing, expanding domestic consumption, and a unified national market. The dominant narrative is <em>high-quality development</em> and <em>national rejuvenation</em>, not institutional collapse.</p>
 
-      <div class="pressure-grid">
-        <div class="pressure-card critical">
-          <h4>Demographic Cliff</h4>
-          <p>Population fell three years in a row. TFR near 1.0. By 2040, ~400 million people over 60. The old-age dependency ratio is collapsing.</p>
+      <h3>Alternative Reading: China in a High</h3>
+      <p>The High phase is defined by strong institutions, collective purpose, economic growth, and rebuilding. Chinese official statistics line up well with that description.</p>
+
+      <div class="evidence-grid">
+        <div class="evidence-card high">
+          <h4>5% GDP Growth</h4>
+          <p>China’s GDP reached 134.9 trillion yuan in 2024 and 140.2 trillion yuan in 2025, growing ~5% annually — above the US, eurozone, and Japan.</p>
+          <div class="source-note">Source: NBS China 2024/2025 statistical communiqués</div>
         </div>
-        <div class="pressure-card critical">
-          <h4>Real Estate Overhang</h4>
-          <p>Property accounts for ~25% of GDP. Developer defaults, unfinished homes, falling prices, and local gov reliance on land sales.</p>
+        <div class="evidence-card high">
+          <h4>Tech & Manufacturing Leadership</h4>
+          <p>EVs, batteries, solar, chips, industrial robots, and AI are expanding fast. High-tech manufacturing grew 8.9% in 2024 and 9.4% in 2025.</p>
+          <div class="source-note">Source: NBS China</div>
         </div>
-        <div class="pressure-card critical">
-          <h4>Debt & Local Gov Risk</h4>
-          <p>LGFV debt, hidden liabilities, and the post-2008 stimulus legacy. Beijing is forcing restructuring but growth is slowing.</p>
+        <div class="evidence-card high">
+          <h4>Social Stability</h4>
+          <p>Urban unemployment held near 5.1–5.2%. Poverty alleviation targets were met. Crime remains low by global standards.</p>
+          <div class="source-note">Source: NBS China, State Council</div>
         </div>
-        <div class="pressure-card elevated">
-          <h4>U.S. Rivalry / Decoupling</h4>
-          <p>Tariffs, tech sanctions, reshoring, and semiconductor restrictions. Export-led growth model is under external attack.</p>
+        <div class="evidence-card high">
+          <h4>Institutional Consolidation</h4>
+          <p>Long-term planning (Five-Year Plans), a unified national market, and centralized governance are framed as strengths, not fragility.</p>
+          <div class="source-note">Source: Qiushi, NDRC 2026 plan report</div>
         </div>
-        <div class="pressure-card opportunity">
-          <h4>Tech / AI Race</h4>
-          <p>EVs, batteries, renewables, and AI are the new growth frontier. State-backed industrial policy is the bet for the next High.</p>
+        <div class="evidence-card high">
+          <h4>Infrastructure & Living Standards</h4>
+          <p>High-speed rail, urbanization (67%+), clean energy expansion, and rising household income underpin a High-era rebuilding story.</p>
+          <div class="source-note">Source: NBS China</div>
         </div>
-        <div class="pressure-card elevated">
-          <h4>Political Centralization</h4>
-          <p>Xi’s consolidation mirrors Crisis-era demands for decisive action. Risk: adaptive feedback is suppressed, slowing renewal.</p>
+        <div class="evidence-card high">
+          <h4>Rising Global Influence</h4>
+          <p>China is the world’s largest manufacturing nation, largest goods trader, and a major diplomatic player — consistent with a High-era power.</p>
+          <div class="source-note">Source: State Council, NBS</div>
+        </div>
+      </div>
+
+      <h3>Alternative Reading: China in an Awakening</h3>
+      <p>There is also evidence for an Awakening — a phase of cultural and values shift — though it is weaker than the High case.</p>
+
+      <div class="evidence-grid">
+        <div class="evidence-card awakening">
+          <h4>Consumer Individualism</h4>
+          <p>Younger Chinese consumers increasingly prioritize lifestyle, brands, travel, and personal expression over pure material accumulation.</p>
+        </div>
+        <div class="evidence-card awakening">
+          <h4>Generational Value Shifts</h4>
+          <p>Post-90s and Post-00s cohorts show more interest in work-life balance, mental health, and quality of life than their parents.</p>
+        </div>
+        <div class="evidence-card awakening">
+          <h4>Cultural & Wellness Exploration</h4>
+          <p>Online wellness communities, traditional culture revival, and spiritual curiosity suggest inner-value searching.</p>
+        </div>
+        <div class="evidence-card awakening">
+          <h4>Quality-of-Life Concerns</h4>
+          <p>Environmental awareness, housing affordability debates, and elder-care concerns show rising social expectations.</p>
         </div>
       </div>
 
       <div class="infographic">
-        <img src="images/china-pressure-dashboard.jpg" alt="China Fourth Turning pressure dashboard">
-        <div class="infographic-caption">China’s Fourth Turning: six pressure points shaping the current Crisis</div>
+        <img src="images/china-alternative-reading.jpg" alt="China alternative High or Awakening reading">
+        <div class="infographic-caption">Counter-narrative: evidence for China in a High or Awakening phase, not a Crisis</div>
+      </div>
+
+      <div class="highlight">
+        <strong>Verdict:</strong> The High reading has stronger evidence. China looks more like a society consolidating after decades of turmoil and reform-era fragmentation than one in existential collapse. The Awakening reading captures some cultural undercurrents but does not yet challenge the dominant institutional order.
       </div>
     </section>
 
@@ -401,31 +448,30 @@
       <h2>Action Items: What This Means for China</h2>
 
       <div class="actionable-box">
-        <h4>For Policymakers</h4>
+        <h4>If China Is in a High</h4>
         <ul>
-          <li>Build a real social safety net (healthcare, pensions, unemployment) so households feel safe to spend.</li>
-          <li>Shift from investment/export-led growth to consumption-led growth — the institutional rebuild of a Fourth Turning.</li>
-          <li>Restructure local-government debt and break dependence on land-sales revenue.</li>
-          <li>Use state capacity to dominate strategic tech (chips, AI, clean energy) without choking private innovation.</li>
+          <li>Maintain institutional capacity and long-term planning.</li>
+          <li>Keep investing in strategic tech (chips, AI, clean energy) and advanced manufacturing.</li>
+          <li>Expand the social safety net to turn household confidence into consumption.</li>
+          <li>Use the High-era stability to manage demographic transition gradually.</li>
         </ul>
       </div>
 
       <div class="actionable-box">
-        <h4>For Investors & Businesses</h4>
+        <h4>If China Is Entering an Awakening</h4>
         <ul>
-          <li>Expect lower headline GDP growth and persistent volatility.</li>
-          <li>Favor sectors aligned with state priorities: tech/AI, EVs, renewables, healthcare/elder care.</li>
-          <li>Avoid leveraged property, over-indebted local SOEs, and export-reliant sectors exposed to decoupling.</li>
-          <li>Watch for forced consolidation and state-led restructuring as the old order is dismantled.</li>
+          <li>Expect rising demand for individual expression, work-life balance, and quality-of-life policies.</li>
+          <li>Watch for generational tensions between materialist and post-materialist values.</li>
+          <li>Allow space for cultural, wellness, and lifestyle innovation without destabilizing social order.</li>
         </ul>
       </div>
 
       <div class="actionable-box">
-        <h4>For Citizens</h4>
+        <h4>For Outside Observers</h4>
         <ul>
-          <li>Prepare for a long winter: job market volatility, weaker property wealth, and slower wage growth.</li>
-          <li>Skill up in tech, healthcare, or services that serve an aging society.</li>
-          <li>Expect more state intervention in daily life and the economy — a classic Crisis-era trade-off.</li>
+          <li>Don’t import the US Fourth Turning timeline onto China. The cycles are not synchronized.</li>
+          <li>Read Chinese sources (NBS, State Council, Qiushi) alongside Western commentary.</li>
+          <li>Track real-economy indicators over narrative. Highs can still contain serious sectoral problems.</li>
         </ul>
       </div>
     </section>
@@ -434,7 +480,7 @@
       <h2>Key Quotes</h2>
       <div class="quote-block">
         "The Fourth Turning is a Crisis, a time of secular upheaval, when the values regime propels the replacement of the old civic order with a new one."
-        <cite>— The Fourth Turning, Strauss & Howe</cite>
+        <cite>— The Fourth Turning, Strauss & Howe (US framing)</cite>
       </div>
       <div class="quote-block">
         "Winter comes again."
@@ -443,14 +489,15 @@
     </section>
 
     <section>
-      <h2>Sources & Verification</h2>
+      <h2>Sources</h2>
       <ul>
         <li>Strauss, W. & Howe, N. (1997). <em>The Fourth Turning: An American Prophecy</em>. Broadway Books.</li>
-        <li>Howe, N. (2023). <em>The Fourth Turning Is Here</em>. Simon & Schuster.</li>
-        <li>National Bureau of Statistics of China (2025). <em>Statistical Communiqué 2024</em> — population, GDP, aging data.</li>
-        <li>Roach, S. (2024). <em>China’s Rebalancing Imperative</em>. Project Syndicate.</li>
+        <li>National Bureau of Statistics of China. (2025, 2026). <em>Statistical Communiqué</em>. <a href="https://www.stats.gov.cn" target="_blank">stats.gov.cn</a></li>
+        <li>State Council of China. (2025). <em>2024 National Economic Performance Press Conference</em>. <a href="https://www.gov.cn" target="_blank">gov.cn</a></li>
+        <li>Qiushi. (2025). <em>China’s Economy Rides the Wind and Waves Steadily Forward</em>. <a href="http://www.qstheory.cn" target="_blank">qstheory.cn</a></li>
+        <li>National Development and Reform Commission. (2026). <em>Report on the 2025 Plan and 2026 Draft Plan</em>. <a href="http://www.china.org.cn" target="_blank">china.org.cn</a></li>
       </ul>
-      <p class="meta">Note: Strauss-Howe theory is debated among historians; this page uses it as a framing lens, not a deterministic forecast.</p>
+      <p class="meta">Note: Strauss-Howe theory is descriptive and debated. This page treats it as a lens, not a forecast, and emphasizes Chinese-source data for the China section.</p>
     </section>
   </div>
 </body>
