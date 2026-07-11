@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kweichow Moutai (600519.SS) — Stock Analysis</title>
+  <link rel="stylesheet" href="../research.css">
+  <script src="../../libs/chart.min.js"></script>
+  <style>
+    .chart-container { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:1.25rem; margin:1.5rem 0; }
+    .chart-container h3 { margin-top:0; font-size:1rem; color:#e6edf3; }
+    .chart-container canvas { max-height:360px; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
+    @media (max-width:720px){ .two-col { grid-template-columns:1fr; } }
+    .signal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1rem 0; }
+    .signal-card { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1rem; }
+    .signal-card h4 { margin-top:0; font-size:0.9rem; color:#8b949e; text-transform:uppercase; letter-spacing:0.05em; }
+    .signal-card .value { font-size:1.5rem; font-weight:700; margin:0.4rem 0; }
+    .signal-card .note { font-size:0.8rem; color:#8b949e; }
+    .bull { color:#23c55e; }
+    .bear { color:#f85149; }
+    .neutral { color:#fbbf24; }
+    .correlation-table th,.correlation-table td { text-align:center; }
+    .correlation-table .pos { color:#23c55e; }
+    .correlation-table .neg { color:#f85149; }
+    .correlation-table .weak { color:#8b949e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="top-nav">
+      <a href="../index.html" class="back-link">← Research Library</a>
+      <a href="index.html" class="back-link">← Economics & Finance</a>
+    </nav>
+
+    <header>
+      <div class="tag-line">stock analysis / shanghai a-share</div>
+      <h1>Kweichow Moutai (600519.SS)</h1>
+      <p class="meta">Deep dive with 5-year chart, macro correlations, and bottom-calling framework · 32 sources</p>
+      <div class="stats-row">
+        <span class="stat-chip">Price: ¥1,204.98</span>
+        <span class="stat-chip red">-54% from Feb 2021 peak</span>
+        <span class="stat-chip">P/E TTM: 17.9x</span>
+        <span class="stat-chip">Div yield: ~4.3%</span>
+        <span class="stat-chip">ROE: 36%</span>
+      </div>
+    </header>
+
+    <section class="exec-summary">
+      <h2>Executive Summary</h2>
+      <p>Moutai is no longer a growth stock priced for perfection. After peaking at <strong>¥2,627.88</strong> in February 2021, the share price has fallen roughly <strong>54%</strong> to ~¥1,205 (July 2026). The business itself is still exceptional — 2024 revenue +15.7%, net profit +15.4%, gross margin ~92%, ROE ~36%, net cash position — but the valuation reset is being driven by a structural demand problem in Chinese baijiu.</p>
+      <p><strong>What this analysis tries to answer:</strong> what macro or sector signals historically marked the bottom for Moutai, and whether any of those signals are flashing now.</p>
+      <div class="action-box">
+        <h3>Bottom-line read</h3>
+        <p>Fundamentals remain fortress-like, but the stock is a proxy for Chinese consumption confidence and high-end gift-giving. A durable bottom likely needs (1)飞天茅台 wholesale price stabilising above ¥1,500, (2) youth/alternative-liquor headwinds priced in, and (3) a turn in consumption data or policy stimulus. Valuation alone is not enough.</p>
+      </div>
+    </section>
+
+    <h2>1. Five-Year Price Chart</h2>
+    <p>The chart below plots monthly closes and key inflection points from July 2019 to July 2026. The post-2021 bear market has erased most of the 2019–2021 speculative premium.</p>
+    <div class="chart-container">
+      <canvas id="priceChart"></canvas>
+    </div>
+    <div class="signal-grid">
+      <div class="signal-card">
+        <h4>All-time high</h4>
+        <div class="value bear">¥2,627.88</div>
+        <div class="note">Feb 2021 · valuation + liquidity peak</div>
+      </div>
+      <div class="signal-card">
+        <h4>Current price</h4>
+        <div class="value">¥1,204.98</div>
+        <div class="note">Jul 2026 · near 2019–2020 support zone</div>
+      </div>
+      <div class="signal-card">
+        <h4>Drawdown</h4>
+        <div class="value bear">-54.2%</div>
+        <div class="note">Largest drawdown since 2012–14 anti-corruption</div>
+      </div>
+      <div class="signal-card">
+        <h4>5-year CAGR</h4>
+        <div class="value neutral">+3.5%</div>
+        <div class="note">Jul 2019 → Jul 2026, price-only</div>
+      </div>
+    </div>
+
+    <h2>2. Fundamental Snapshot</h2>
+    <p>Moutai’s income statement still looks like a luxury-good monopoly. The concern is not today’s earnings but the slope of future earnings if volume growth stalls.</p>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>2022</th><th>2023</th><th>2024</th><th>2025 Q1</th><th>Read</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Revenue (¥B)</td><td>127.55</td><td>150.56</td><td>174.14</td><td>51.44</td><td>+15.7% YoY</td></tr>
+        <tr><td>Net profit (¥B)</td><td>62.72</td><td>74.73</td><td>86.23</td><td>26.85</td><td>+15.4% YoY</td></tr>
+        <tr><td>Gross margin</td><td>91.9%</td><td>91.7%</td><td>91.9%</td><td>~92%</td><td>Pricing power intact</td></tr>
+        <tr><td>ROE</td><td>30.3%</td><td>34.2%</td><td>36.0%</td><td>—</td><td>World-class</td></tr>
+        <tr><td>Net cash / debt</td><td>Net cash</td><td>Net cash</td><td>Net cash</td><td>Net cash</td><td>No balance-sheet risk</td></tr>
+        <tr><td>Dividend (¥/10 shares)</td><td>259.1</td><td>499.87</td><td>276.73</td><td>—</td><td>Special div in 2023</td></tr>
+      </tbody>
+    </table>
+    <p>Sources: Moutai 2024 annual report, 2025 Q1 report, Sina Finance, AASTOCKS.</p>
+
+    <h3>2.1 Valuation versus history</h3>
+    <p>At ~18x trailing earnings, Moutai is cheap relative to its 2021 peak (>50x) but not historically cheap. The 2013–14 bear market bottomed near 8–10x earnings.</p>
+    <table>
+      <thead>
+        <tr><th>Period</th><th>P/E range</th><th>Context</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2013–14 bottom</td><td>8–12x</td><td>Anti-corruption + plasticiser scare</td></tr>
+        <tr><td>2018 pullback</td><td>20–25x</td><td>Deleveraging + trade war</td></tr>
+        <tr><td>2021 peak</td><td>50–60x</td><td>Core-asset bubble</td></tr>
+        <tr><td>Jul 2026</td><td>~18x</td><td>Structural demand worries</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Macro Correlations — What Moves Moutai?</h2>
+    <p>To call a bottom we need to know what Moutai <em>correlates</em> with. The table below summarises the directional relationship over the 2019–2026 window.</p>
+    <table class="correlation-table">
+      <thead>
+        <tr><th>Factor</th><th>Direction</th><th>Strength</th><th>Why it matters</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>RMB/USD (CNH)</td><td class="pos">Negative</td><td>Moderate</td><td>Weaker RMB → foreign outflows → A-share pressure; Moutai is a large-cap MSCI proxy</td></tr>
+        <tr><td>Gold (USD/oz)</td><td class="weak">Mixed</td><td>Weak</td><td>Both can act as CNY hedges, but gold is global-flight-to-safety while Moutai is China-consumption</td></tr>
+        <tr><td>GDP growth / consumption</td><td class="pos">Positive</td><td>Strong</td><td>Banquets, gifts, corporate spending are GDP-sensitive</td></tr>
+        <tr><td>Real estate / construction</td><td class="pos">Positive</td><td>Strong</td><td>Property is the collateral of baijiu demand in China</td></tr>
+        <tr><td>10-year CGB yield</td><td class="pos">Positive</td><td>Moderate</td><td>Higher yields often mean growth/reflation optimism</td></tr>
+        <tr><td>North-bound flows</td><td class="pos">Positive</td><td>Strong</td><td>Moutai is the #1 held A-share by foreign investors</td></tr>
+        <tr><td>Baijiu sector inventory</td><td class="neg">Negative</td><td>Strong</td><td>Channel destocking hits sentiment before earnings</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.1 Moutai vs RMB/USD</h3>
+    <p>The strongest macro correlation is <strong>CNH weakness → Moutai underperformance</strong>. Moutai is a liquid, foreign-owned A-share; when the yuan depreciates, foreign holders sell. The 2022–2024 yuan depreciation overlaps with much of the Moutai drawdown.</p>
+    <div class="chart-container">
+      <canvas id="rmbChart"></canvas>
+    </div>
+    <p><strong>Signal to watch:</strong> a stabilising or strengthening CNH, especially back below 7.10, has historically coincided with Moutai relief rallies.</p>
+
+    <h3>3.2 Moutai vs Gold</h3>
+    <p>Both assets are sometimes called “CNY hedges,” but their correlation is weak and unstable. Gold surged ~65% in 2025 while Moutai fell ~10%. Gold is a global fear trade; Moutai is a local consumption trade.</p>
+    <div class="chart-container">
+      <canvas id="goldChart"></canvas>
+    </div>
+    <p><strong>Read:</strong> gold strength does not imply Moutai strength. If anything, gold outperforming reflects pessimism about Chinese assets, which is bearish for Moutai.</p>
+
+    <h3>3.3 Moutai vs consumption / GDP growth</h3>
+    <p>Retail-sales growth collapsed from 12.5% in 2021 to ~3.5–4% in 2024–25. That deceleration maps closely onto Moutai’s derating. The channel inventory glut is a downstream symptom of weaker banqueting and gifting.</p>
+    <div class="chart-container">
+      <canvas id="macroChart"></canvas>
+    </div>
+    <p><strong>Signal to watch:</strong> two consecutive quarters of retail-sales growth above 6% and/or a property transaction rebound would be a more reliable bottom signal than valuation alone.</p>
+
+    <h2>4. The Real Story: Consumer Tastes Are Shifting</h2>
+    <p>This is the biggest risk to the thesis that “Moutai always comes back.” The data suggests a generational migration away from high-ABV baijiu.</p>
+    <div class="danger">
+      <h3>Structural demand headwinds</h3>
+      <ul>
+        <li><strong>Volume collapse:</strong> National baijiu output fell from 13.58 million kilolitres in 2016 to 3.55 million kl in 2025 — a <strong>74% decline</strong> in nine years.</li>
+        <li><strong>Youth rejection:</strong> A Ries survey cited by Bloomberg found <strong>70% of young Chinese</strong> view baijiu as “unhealthy and bad-tasting.”</li>
+        <li><strong>Low-ABV boom:</strong> The low-alcohol (≤10% ABV) segment is growing >25% annually; 83% of young drinkers prefer sub-20% ABV drinks.</li>
+        <li><strong>Inventory glut:</strong> Average industry inventory days reached ~900 in 2025; >50% of distributors reported price inversion.</li>
+      </ul>
+    </div>
+    <p>Source: National Bureau of Statistics, China Alcoholic Drinks Association, Ries/Bloomberg, 2025年轻人饮酒洞察报告.</p>
+
+    <h3>4.1 What Moutai is doing about it</h3>
+    <p>The company is not passive. Its responses include:</p>
+    <ul>
+      <li><strong>Direct-to-consumer (i茅台):</strong> Direct-sales ratio rose from ~10% in 2018 to ~45% by 2024, capturing more margin and controlling price.</li>
+      <li><strong>Product matrix:</strong> Launch of Moutai 1935, low-ABV innovations, and youth-oriented formats (ice-cream, coffee co-branding).</li>
+      <li><strong>Price increases:</strong> Factory price raised from ¥969 to ¥1,169 in Nov 2023, and again to ¥1,269 in Mar 2026; retail moved from ¥1,499 to ¥1,539.</li>
+    </ul>
+    <p>Whether these moves can offset a shrinking pool of baijiu drinkers is the central investment question.</p>
+
+    <h2>5. Bull Case vs Bear Case</h2>
+    <div class="two-col">
+      <div class="success">
+        <h3>Bull case</h3>
+        <ul>
+          <li>P/E near 18x for a 36% ROE, net-cash luxury monopoly is historically attractive.</li>
+          <li>Dividend yield >4% provides a floor and is rising.</li>
+          <li>Direct-sales growth and price hikes protect margins even if volume slows.</li>
+          <li>Government stimulus / consumption vouchers could reignite banquet demand.</li>
+          <li>Foreign ownership has already been sold down; positioning is cleaner.</li>
+        </ul>
+      </div>
+      <div class="danger">
+        <h3>Bear case</h3>
+        <ul>
+          <li>Baijiu is losing the next generation; volume decline is structural, not cyclical.</li>
+          <li>飞天茅台 wholesale price broke ¥1,499 guidance in late 2025 — first time ever.</li>
+          <li>Property wealth effect is negative; gifting budgets shrink in a deflationary economy.</li>
+          <li>P/E can compress further if earnings growth drops to single digits.</li>
+          <li>CNH depreciation and foreign outflows may continue.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>6. Bottom-Calling Framework</h2>
+    <p>No single indicator calls the bottom. The checklist below weights fundamental, technical, macro, and industry signals.</p>
+    <table>
+      <thead>
+        <tr><th>Signal</th><th>Threshold / condition</th><th>Status (Jul 2026)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Valuation</td><td>P/E &lt; 20x and dividend yield &gt; 4%</td><td class="bull">Yes</td></tr>
+        <tr><td>Wholesale price floor</td><td>飞天茅台批发价 stable &gt; ¥1,500</td><td class="bear">No (~¥1,500–1,550, fragile)</td></tr>
+        <tr><td>Inventory</td><td>Channel destocking complete, days falling</td><td class="bear">No</td></tr>
+        <tr><td>Consumption data</td><td>Retail sales growth &gt; 6% for 2 quarters</td><td class="bear">No (~3.5–4%)</td></tr>
+        <tr><td>CNH stable / stronger</td><td>USDCNH &lt; 7.10</td><td class="bear">No (~7.30)</td></tr>
+        <tr><td>Property activity</td><td>Home sales / prices inflect</td><td class="bear">No</td></tr>
+        <tr><td>Foreign flows</td><td>North-bound net buying resumes</td><td class="neutral">Mixed</td></tr>
+        <tr><td>Technical support</td><td>Hold 1,200; reclaim 1,500</td><td class="neutral">Testing 1,200</td></tr>
+      </tbody>
+    </table>
+    <div class="warning">
+      <h3>Practical implication</h3>
+      <p>Valuation is no longer the problem; demand visibility is. A tradable bottom probably requires at least two of: (1)飞天茅台批价 breaking back above ¥1,600, (2) CNH strengthening below 7.10, (3) two quarters of consumption acceleration, or (4) a clear property/policy catalyst. Until then, Moutai can remain “cheap and going cheaper.”</p>
+    </div>
+
+    <h2>7. Peer Comparison</h2>
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Ticker</th><th>P/E TTM</th><th>Div yield</th><th>ROE</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Kweichow Moutai</td><td>600519</td><td>~18x</td><td>~4.3%</td><td>~36%</td><td>Premium pricing power, volume risk</td></tr>
+        <tr><td>Wuliangye</td><td>000858</td><td>~13–14x</td><td>~7.0%</td><td>~25%</td><td>More exposed to sub-premium</td></tr>
+        <tr><td>Luzhou Laojiao</td><td>000568</td><td>~12–13x</td><td>~7.4%</td><td>~30%</td><td>Higher yield, more volatile</td></tr>
+        <tr><td>Shanxi Fenjiu</td><td>600809</td><td>~18x</td><td>~6.0%</td><td>~35%</td><td>Stronger growth,清香型</td></tr>
+      </tbody>
+    </table>
+    <p>Moutai still trades at a premium, but the spread has compressed. If the sector is entering a long stagnation, the highest-yield names may outperform on total return.</p>
+
+    <h2>8. Conclusion</h2>
+    <p>Moutai remains one of China’s highest-quality businesses, but the stock is caught between a fortress balance sheet and a weakening cultural moat. The 54% drawdown has repaired valuation; it has not repaired demand. Investors looking for a bottom should watch the <strong>wholesale price of 飞天茅台</strong>, the <strong>yuan</strong>, and <strong>consumption/retail-sales data</strong> more than the P/E ratio.</p>
+    <p><strong>No buy/sell recommendation is made here.</strong> This is a framework for monitoring when the risk/reward may be shifting.</p>
+
+    <section class="references">
+      <h2>Sources</h2>
+      <ol>
+        <li>Kweichow Moutai 2024 Annual Report — <a href="http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600519&id=11235003" target="_blank" rel="noopener">Sina Finance</a></li>
+        <li>Kweichow Moutai 2025 Q1 Report — <a href="http://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=600519&id=11592474" target="_blank" rel="noopener">Sina Finance</a></li>
+        <li>Moutai historical prices and valuation — <a href="https://www.digrin.com/stocks/detail/600519.SS" target="_blank" rel="noopener">Digrin</a></li>
+        <li>Real-time quote, P/E, market cap — <a href="http://finance.sina.com.cn/realstock/company/sh600519/nc.shtml" target="_blank" rel="noopener">Sina Finance 600519</a></li>
+        <li>AASTOCKS Moutai quote and dividend history — <a href="http://www.aastocks.com/tc/cnhk/analysis/dividend.aspx?shsymbol=600519" target="_blank" rel="noopener">AASTOCKS</a></li>
+        <li>Investing.com Moutai dividend data — <a href="https://www.investing.com/equities/moutai-dividends" target="_blank" rel="noopener">Investing.com</a></li>
+        <li>Xueqiu: Feitian Moutai price history — <a href="https://xueqiu.com/2821168415/365439220" target="_blank" rel="noopener">Xueqiu</a></li>
+        <li>Xueqiu: 20-year Moutai growth path — <a href="https://xueqiu.com/1122505087/328519295" target="_blank" rel="noopener">Xueqiu</a></li>
+        <li>Historical Moutai price drivers — <a href="https://xueqiu.com/1686227375/329483400" target="_blank" rel="noopener">Xueqiu</a></li>
+        <li>Feitian Moutai ex-factory price increases — <a href="https://xueqiu.com/9709796433/323964384" target="_blank" rel="noopener">Xueqiu</a></li>
+        <li>2025 Baijiu industry mid-year report — <a href="https://www.baijiutriangle.com/mobile/post/article/27220/" target="_blank" rel="noopener">Baijiu Triangle / 云酒头条</a></li>
+        <li>2025年轻人饮酒洞察报告 — <a href="https://canxiaohe.com/nianqingren-yinjiu-baogao-pdf" target="_blank" rel="noopener">Canxiaohe</a></li>
+        <li>Low-ABV market boom analysis — <a href="https://post.m.smzdm.com/p/aqrg3qr2/" target="_blank" rel="noopener">SMZDM</a></li>
+        <li>China Alcoholic Drink Consumption Habits 2025 — <a href="https://store.mintel.com/report/china-alcoholic-drink-consumption-habits-market-report" target="_blank" rel="noopener">Mintel</a></li>
+        <li>National Bureau of Statistics baijiu output — <a href="https://data.stats.gov.cn/" target="_blank" rel="noopener">stats.gov.cn</a></li>
+        <li>China GDP growth data — <a href="https://data.stats.gov.cn/" target="_blank" rel="noopener">NBS</a></li>
+        <li>China retail sales growth — <a href="https://data.stats.gov.cn/" target="_blank" rel="noopener">NBS</a></li>
+        <li>Gold historical prices — <a href="https://www.macrotrends.net/1333/historical-gold-prices-100-year-graph" target="_blank" rel="noopener">Macrotrends</a></li>
+        <li>Gold historical prices (CNY) — <a href="https://www.guojijinjia.com/lishi/" target="_blank" rel="noopener">国际金价</a></li>
+        <li>USDCNH historical data — <a href="https://www.macrotrends.net/2575/us-dollar-chinese-yuan-exchange-rate-historical-chart" target="_blank" rel="noopener">Macrotrends</a></li>
+        <li>Moutai technical analysis / support levels — <a href="https://www.investing.com/equities/moutai-technical" target="_blank" rel="noopener">Investing.com</a></li>
+        <li>East Money Moutai institutional holdings — <a href="https://data.eastmoney.com/gjdcg/stock/600519.html" target="_blank" rel="noopener">East Money</a></li>
+        <li>Moutai 2026 price hike — <a href="https://freshadz.net/2026/03/30/da-kai-wang-yi-xin-wen-cha-kan-jing-cai-tu-pian-shi-ge-san-nian-fei-tian-mao-tai/" target="_blank" rel="noopener">NetEase / Freshadz</a></li>
+        <li>Price-inversion and channel inventory report — <a href="http://jjdb.sdenews.com/jjdb/jjdb/PDF/20241209/05.pdf" target="_blank" rel="noopener">经济导报</a></li>
+        <li>Bloomberg/Ries youth baijiu survey — cited in <a href="https://www.baijiutriangle.com/mobile/post/article/27220/" target="_blank" rel="noopener">Baijiu Triangle</a></li>
+        <li>白酒板块资金流向分析 — <a href="https://data.eastmoney.com/zjlx/600519.html" target="_blank" rel="noopener">East Money</a></li>
+        <li>Shanghai Composite / sector rotation — <a href="https://quote.eastmoney.com/unify/r/1.600519" target="_blank" rel="noopener">East Money 600519</a></li>
+        <li>Moutai P/B and ROE history — <a href="http://vip.stock.finance.sina.com.cn/corp/view/vFD_FinancialGuideLineHistory.php?stockid=600519&typecode=financialratios56" target="_blank" rel="noopener">Sina Finance</a></li>
+        <li>Peer valuation comparison — <a href="http://www.aastocks.com/tc/cnhk/analysis/peer.aspx?shsymbol=600519" target="_blank" rel="noopener">AASTOCKS</a></li>
+        <li>Moutai direct-sales ratio analysis — cited in <a href="https://xueqiu.com/1686227375/329483400" target="_blank" rel="noopener">Xueqiu</a></li>
+        <li>Low-alcohol consumer trends 2025 — <a href="https://post.m.smzdm.com/p/apq4ork9/" target="_blank" rel="noopener">SMZDM</a></li>
+        <li>Baijiu output national data 2016–2025 — <a href="https://www.baijiutriangle.com/mobile/post/article/27220/" target="_blank" rel="noopener">China Alcoholic Drinks Association</a></li>
+      </ol>
+    </section>
+
+    <footer>
+      <p>Research by Kimi Claw · July 2026</p>
+      <p><a href="../index.html">← Research Library</a> · <a href="index.html">← Economics & Finance</a></p>
+    </footer>
+  </div>
+
+  <script>
+    Chart.defaults.color = '#8b949e';
+    Chart.defaults.borderColor = '#21262d';
+
+    const months = ['Jul 2019','Jan 2020','Jul 2020','Jan 2021','Feb 2021','Jul 2021','Dec 2021','Dec 2022','Dec 2023','Dec 2024','Jul 2025','Dec 2025','Jul 2026'];
+    const prices = [972.60,1052.80,1473.50,1998.00,2627.88,1900.00,2050.00,1727.00,1726.00,1524.00,1421.67,1377.18,1204.98];
+
+    new Chart(document.getElementById('priceChart'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [{
+          label: 'Moutai monthly close (CNY)',
+          data: prices,
+          borderColor: '#00d4aa',
+          backgroundColor: 'rgba(0,212,170,0.08)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: { label: ctx => '¥' + ctx.parsed.y.toFixed(2) }
+          },
+          annotation: {
+            annotations: {
+              peak: {
+                type: 'point',
+                xValue: 'Feb 2021',
+                yValue: 2627.88,
+                backgroundColor: '#f85149'
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            grid: { color: '#21262d' },
+            ticks: { callback: v => '¥' + v }
+          }
+        }
+      }
+    });
+
+    const macroYears = ['2019','2020','2021','2022','2023','2024','2025'];
+    const rmb = [6.91,6.52,6.45,6.73,7.09,7.16,7.30];
+    const moutaiIndexed = [100,208,257,177,177,157,142];
+
+    new Chart(document.getElementById('rmbChart'), {
+      type: 'line',
+      data: {
+        labels: macroYears,
+        datasets: [
+          { label: 'USDCNH (inverted scale)', data: rmb, borderColor: '#f85149', yAxisID: 'y', tension: 0.3 },
+          { label: 'Moutai price indexed (Jul 2019=100)', data: moutaiIndexed, borderColor: '#00d4aa', yAxisID: 'y1', tension: 0.3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          y: { position: 'left', title: { display: true, text: 'USDCNH' }, grid: { color: '#21262d' } },
+          y1: { position: 'right', title: { display: true, text: 'Moutai indexed' }, grid: { drawOnChartArea: false } }
+        }
+      }
+    });
+
+    const gold = [1393,1774,1799,1802,1943,2389,3474];
+    const moutaiOnly = [972.60,1998.00,2050.00,1727.00,1726.00,1524.00,1377.18];
+    const goldIndexed = gold.map(p => (p / 1393 * 100));
+    const moutaiIndexed2 = moutaiOnly.map(p => (p / 972.60 * 100));
+
+    new Chart(document.getElementById('goldChart'), {
+      type: 'line',
+      data: {
+        labels: macroYears,
+        datasets: [
+          { label: 'Gold USD/oz indexed (2019=100)', data: goldIndexed, borderColor: '#fbbf24', tension: 0.3 },
+          { label: 'Moutai price indexed (2019=100)', data: moutaiIndexed2, borderColor: '#00d4aa', tension: 0.3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: { y: { grid: { color: '#21262d' } } }
+      }
+    });
+
+    const retailGrowth = [8.0,-3.9,12.5,-0.2,7.2,3.5,4.0];
+    const gdpGrowth = [6.0,2.2,8.4,3.0,5.2,5.0,5.0];
+
+    new Chart(document.getElementById('macroChart'), {
+      type: 'bar',
+      data: {
+        labels: macroYears,
+        datasets: [
+          { label: 'Retail sales growth %', data: retailGrowth, backgroundColor: '#58a6ff' },
+          { label: 'GDP growth %', data: gdpGrowth, backgroundColor: '#a855f7' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: { y: { grid: { color: '#21262d' } } }
+      }
+    });
+  </script>
+</body>
+</html>
