@@ -426,17 +426,17 @@ function activateRegion(region) {
 
   for (var i = 0; i < countries.length; i++) {
     if (!countryRegions[i]) continue;
-    if (foundCountries[i]) continue;
-    var el = countryMarkers[i].getElement();
+    var marker = countryMarkers[i];
+    var el = marker.getElement();
     if (!el) continue;
     var dot = el.querySelector('.dot');
     if (!dot) continue;
     if (countryRegions[i] === region) {
+      if (foundCountries[i]) continue;
       dot.style.width = '15px';
       dot.style.height = '15px';
     } else {
-      dot.style.width = '12px';
-      dot.style.height = '12px';
+      el.style.display = 'none';
     }
   }
   updateScore();
@@ -458,6 +458,7 @@ function resetGame() {
     if (countryMarkers[i]) {
       var el = countryMarkers[i].getElement();
       if (el) {
+        el.style.display = '';
         var dot = el.querySelector('.dot');
         if (dot) {
           dot.style.width = '12px';
