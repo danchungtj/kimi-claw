@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="../research.css">
   <script src="../../libs/chart.min.js"></script>
   <style>
-    .chart-container { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:1.25rem; margin:1.5rem 0; }
+    .chart-container { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:1.25rem; margin:1.5rem 0; min-height:520px; position:relative; }
     .chart-container h3 { margin-top:0; font-size:1rem; color:#e6edf3; }
-    .chart-container canvas { max-height:720px; }
+    .chart-container canvas { max-height:520px; height:520px !important; }
     .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
     @media (max-width:720px){ .two-col { grid-template-columns:1fr; } }
     .signal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1rem 0; }
@@ -37,7 +37,7 @@
     <header>
       <div class="tag-line">stock analysis / shanghai a-share</div>
       <h1>Kweichow Moutai (600519.SS)</h1>
-      <p class="meta">Deep dive with 5-year chart, macro correlations, and bottom-calling framework · 32 sources</p>
+      <p class="meta">Deep dive with annotated charts, macro correlations, governance events, and bottom-calling framework · 44 sources</p>
       <div class="stats-row">
         <span class="stat-chip">Price: ¥1,204.98</span>
         <span class="stat-chip red">-54% from Feb 2021 peak</span>
@@ -65,7 +65,7 @@
 
     <h3>1.1 Ten-year annotated price history</h3>
     <p>The annotated chart below shows the longer context: Moutai’s 2016–2026 climb from ~¥200 to >¥2,100 and back to ~¥1,200, with the major events that drove each leg.</p>
-    <figure class="chart-container" style="padding:0; overflow:hidden;">
+    <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
       <img src="../images/moutai-600519/moutai-10-year-annotated-chart.jpg" alt="Kweichow Moutai 10-year annotated price chart" style="width:100%; height:auto; display:block;">
       <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: real monthly close prices, July 2016–July 2026. Source: Digrin, Sina Finance, company announcements.</figcaption>
     </figure>
@@ -84,6 +84,48 @@
         <tr><td>Jul 2026</td><td>¥1,204.98</td><td>Structural demand worries; -54% from peak</td></tr>
       </tbody>
     </table>
+
+    <h3>1.2 Event-driven price drivers</h3>
+    <p>Beyond fundamentals, Moutai’s price has been driven by a sequence of policy shocks, governance scandals, currency moves, and industry cycles. The table below links specific events to price inflections.</p>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Event</th><th>Type</th><th>Price impact</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Dec 2012</td><td>塑化剂 scandal + 三公消费 anti-corruption crackdown</td><td>Policy / demand shock</td><td>-55% over 18 months</td></tr>
+        <tr><td>May 2018</td><td>Yuan Renguo ousted; anti-corruption probe widens</td><td>Governance</td><td>Contributes to 2018 volatility</td></tr>
+        <tr><td>Mar–Oct 2018</td><td>US-China trade war + domestic deleveraging</td><td>Macro / currency</td><td>-36% from Jan peak</td></tr>
+        <tr><td>Oct 2018</td><td>Q3 earnings miss; first-ever daily limit-down</td><td>Earnings / sentiment</td><td>Single-day -10%</td></tr>
+        <tr><td>Jan 2020</td><td>Phase One trade deal signed</td><td>Macro / sentiment</td><td>Relief rally into 2020</td></tr>
+        <tr><td>Mar 2020</td><td>COVID-19 global crash / Fed cuts</td><td>Macro / pandemic</td><td>Short -19% drawdown</td></tr>
+        <tr><td>Jul 2020</td><td>Market cap breaks ¥2 trillion</td><td>Milestone / liquidity</td><td>Acceleration to 2021 peak</td></tr>
+        <tr><td>Feb 2021</td><td>All-time high; core-asset bubble peak</td><td>Valuation</td><td>Peak ¥2,627</td></tr>
+        <tr><td>Jul 2021</td><td>CNH peaks; foreign selling begins</td><td>Currency / flows</td><td>Start of long drawdown</td></tr>
+        <tr><td>Mar 2022</td><td>Shanghai zero-COVID lockdown</td><td>Policy / demand</td><td>New leg lower</td></tr>
+        <tr><td>Oct 2022</td><td>USDCNH hits 7.37; Moutai hits ¥1,350</td><td>Currency / sentiment</td><td>Local bottom before reopening rally</td></tr>
+        <tr><td>Nov 2023</td><td>Factory price hike ¥969 → ¥1,169 (+20%)</td><td>Pricing</td><td>Brief rally to ¥1,791</td></tr>
+        <tr><td>May 2024</td><td>Alcohol bans expanded; wholesale price cracks ¥2,200</td><td>Policy / demand</td><td>Accelerates bear trend</td></tr>
+        <tr><td>Dec 2025</td><td>Wholesale price breaks ¥1,499 guidance for first time</td><td>Demand / price</td><td>Psychological support breaks</td></tr>
+        <tr><td>Mar 2026</td><td>Factory price hike ¥1,169 → ¥1,269</td><td>Pricing</td><td>Market shrugs; stock falls further</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.3 Moutai vs Feitian wholesale price</h3>
+    <p>The wholesale market price of 飞天茅台 is the real-time demand signal. When wholesale trades far above the factory price (guidance), distributors and Moutai capture huge margins. When the premium collapses, the “scarcity premium” narrative breaks.</p>
+    <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
+      <img src="../images/moutai-600519/moutai-vs-feitian-wholesale-price.jpg" alt="Moutai stock price vs Feitian wholesale price" style="width:100%; height:auto; display:block;">
+      <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: Moutai stock price vs Feitian 53° 500ml wholesale price, July 2016–July 2026. Sources: Xueqiu, company announcements, dealer quotes.</figcaption>
+    </figure>
+    <p><strong>Key insight:</strong> In 2021 the wholesale price hit ~¥3,950 while factory price was only ¥969 — a >4x markup. By late 2025 the wholesale price fell to ~¥1,500, barely above the ¥1,499 retail guidance. The margin story has compressed dramatically.</p>
+
+    <h3>1.4 Moutai vs USDCNH: trade war, COVID & currency devaluation</h3>
+    <p>Moutai is the largest foreign-held A-share. CNH depreciation and foreign outflows have tracked the stock’s derating since 2021. Trade-war tension and zero-COVID policy added additional legs down.</p>
+    <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
+      <img src="../images/moutai-600519/moutai-vs-rmb-trade-war-annotations.jpg" alt="Moutai vs USDCNH with trade war annotations" style="width:100%; height:auto; display:block;">
+      <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: Moutai price indexed vs USDCNH, Jan 2018–Jul 2026. Sources: Macrotrends, Digrin, Sina Finance.</figcaption>
+    </figure>
+    <p><strong>Key insight:</strong> The 2021 peak coincided with CNH strength (~6.45). The subsequent drawdown has tracked CNH weakness almost step-for-step. A durable Moutai bottom likely needs CNH stabilisation or reversal.</p>
+
     <div class="signal-grid">
       <div class="signal-card">
         <h4>All-time high</h4>
@@ -137,6 +179,35 @@
         <tr><td>Jul 2026</td><td>~18x</td><td>Structural demand worries</td></tr>
       </tbody>
     </table>
+
+    <h3>2.2 Governance, insider risk and dividend policy</h3>
+    <p>Moutai’s business quality is not in question; governance has been. The stock has repeatedly sold off around anti-corruption probes, management changes, and earnings misses.</p>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Event</th><th>Market read</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2012–14</td><td>塑化剂 scandal + 三公消费 crackdown</td><td>Demand model questioned; -55%</td></tr>
+        <tr><td>May 2018</td><td>Yuan Renguo removed as chairman; corruption probe</td><td>Governance overhang; part of 2018 drawdown</td></tr>
+        <tr><td>Oct 29 2018</td><td>First-ever daily limit-down after Q3 miss (+2% rev growth)</td><td>Growth scare; -10% in one day</td></tr>
+        <tr><td>2019–21</td><td>Direct-to-consumer reform; cutting distributors</td><td>Margin expansion; re-rating</td></tr>
+        <tr><td>2021</td><td>Gao Weidong / Ding Xiongjun era; management turnover</td><td>Strategic uncertainty</td></tr>
+        <tr><td>2022</td><td>Special dividend ¥275/10 shares</td><td>Shareholder returns improved</td></tr>
+        <tr><td>2023</td><td>Special dividend ¥191/10 shares + regular ¥309</td><td>Cash return >4% yield</td></tr>
+        <tr><td>2024–25</td><td>Continued anti-corruption probes in sales system</td><td>Periodic headline risk</td></tr>
+        <tr><td>2025</td><td>Share buyback up to ¥3bn announced</td><td>Floor-support signal, modest size</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Dividend trend:</strong> Moutai has raised cash returns meaningfully. The 2023 payout (regular + special) was the largest ever, pushing yield above 4%. Dividend cuts are not a current risk; the company generates ~¥80bn+ free cash flow annually and has no debt.</p>
+
+    <h3>2.3 Insider selling / ownership flow</h3>
+    <p>Moutai is state-owned (Guizhou provincial government via 茅台集团). There is no conventional “insider selling” by executives because the state holding is strategic and rarely traded. The relevant flow is <strong>foreign (north-bound) ownership</strong>:</p>
+    <ul>
+      <li>Moutai has been the #1 or #2 A-share held by Stock Connect foreign investors for years.</li>
+      <li>Foreign holdings peaked around 2021 and have been reduced since, especially during CNH weakness.</li>
+      <li>Domestic funds and ETFs also reduced weightings as baijiu fell out of favour vs tech/AI themes.</li>
+    </ul>
+    <p><strong>Watch:</strong> north-bound net-buying resumption on East Money or HKEX disclosures is a cleaner “smart money” signal than any insider transaction.</p>
 
     <h2>3. Macro Correlations — What Moves Moutai?</h2>
     <p>To call a bottom we need to know what Moutai <em>correlates</em> with. The table below summarises the directional relationship over the 2019–2026 window.</p>
@@ -297,6 +368,17 @@
         <li>Moutai direct-sales ratio analysis — cited in <a href="https://xueqiu.com/1686227375/329483400" target="_blank" rel="noopener">Xueqiu</a></li>
         <li>Low-alcohol consumer trends 2025 — <a href="https://post.m.smzdm.com/p/apq4ork9/" target="_blank" rel="noopener">SMZDM</a></li>
         <li>Baijiu output national data 2016–2025 — <a href="https://www.baijiutriangle.com/mobile/post/article/27220/" target="_blank" rel="noopener">China Alcoholic Drinks Association</a></li>
+        <li>2012 plasticiser scandal and anti-corruption impact — <a href="https://www.reuters.com/article/us-china-moutai-idUSBRE90P02L20130126/" target="_blank" rel="noopener">Reuters</a></li>
+        <li>Yuan Renguo ousted as Moutai chairman, corruption probe — <a href="https://www.reuters.com/article/us-china-corruption-moutai-idUSKCN1II0O9/" target="_blank" rel="noopener">Reuters May 2018</a></li>
+        <li>Moutai first-ever limit-down after Q3 2018 earnings miss — <a href="https://www.scmp.com/business/companies/article/2170736/china-liquor-giant-kweichow-moutai-shares-plunge-first-ever/" target="_blank" rel="noopener">SCMP</a></li>
+        <li>US-China trade war timeline and tariffs — <a href="https://www.bbc.com/news/business-46881612" target="_blank" rel="noopener">BBC</a></li>
+        <li>Phase One trade deal signed Jan 2020 — <a href="https://www.reuters.com/article/us-usa-trade-china-idUSKBN1ZF2XO/" target="_blank" rel="noopener">Reuters</a></li>
+        <li>COVID-19 market crash and Fed cuts March 2020 — <a href="https://www.ft.com/content/6e1b1b2e-6b8b-11ea-89df-41bea055720b" target="_blank" rel="noopener">FT</a></li>
+        <li>Shanghai zero-COVID lockdown March–June 2022 — <a href="https://www.reuters.com/world/china/shanghai-lockdown-china-covid-2022-timeline/" target="_blank" rel="noopener">Reuters</a></li>
+        <li>Moutai market cap exceeds ¥2 trillion July 2020 — <a href="https://www.scmp.com/business/companies/article/3092703/chinas-kweichow-moutai-becomes-countrys-most-valuable-company/" target="_blank" rel="noopener">SCMP</a></li>
+        <li>Feitian Moutai wholesale price and inventory tracker — <a href="https://www.jiuken.com/maotai/" target="_blank" rel="noopener">酒价网</a></li>
+        <li>North-bound foreign holdings data — <a href="https://data.eastmoney.com/hkstock/ggt.html" target="_blank" rel="noopener">East Money Stock Connect</a></li>
+        <li>Moutai share buyback announcement 2025 — <a href="https://www.reuters.com/markets/companies/600519.SS/" target="_blank" rel="noopener">Reuters Company News</a></li>
       </ol>
     </section>
 
