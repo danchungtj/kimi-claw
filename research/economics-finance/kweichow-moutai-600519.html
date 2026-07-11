@@ -24,6 +24,13 @@
     .correlation-table .pos { color:#23c55e; }
     .correlation-table .neg { color:#f85149; }
     .correlation-table .weak { color:#8b949e; }
+    .callout { background:#161b22; border-left:4px solid #00d4aa; border-radius:0 8px 8px 0; padding:0.85rem 1.1rem; margin:1.2rem 0; }
+    .callout p { margin:0; color:#c9d1d9; font-size:0.9rem; }
+    .callout p strong { color:#00d4aa; }
+    .callout.negative { border-left-color:#f85149; }
+    .callout.negative p strong { color:#f85149; }
+    .callout.warning { border-left-color:#fbbf24; }
+    .callout.warning p strong { color:#fbbf24; }
   </style>
 </head>
 <body>
@@ -111,12 +118,13 @@
     </table>
 
     <h3>1.3 Moutai vs Feitian wholesale price</h3>
-    <p>The wholesale market price of 飞天茅台 is the real-time demand signal. When wholesale trades far above the factory price (guidance), distributors and Moutai capture huge margins. When the premium collapses, the “scarcity premium” narrative breaks.</p>
+    <p><strong>Key terms:</strong> 飞天茅台 (Fēitiān Máotái, "Flying Maiden") is the flagship 53%-alcohol 500ml bottle — Moutai's core product. Its <strong>factory price</strong> is what Moutai charges distributors (currently ~¥1,169/bottle as of Nov 2023). Its <strong>wholesale price</strong> is what distributors and dealers charge retailers — this open-market price can diverge wildly from the factory price and is the most sensitive real-time barometer of consumer demand.</p>
+    <p>The wholesale market price of 飞天茅台 is the real-time demand signal. When wholesale trades far above the factory price (guidance), distributors and Moutai capture huge margins. When the premium collapses, the "scarcity premium" narrative breaks.</p>
     <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
       <img src="../images/moutai-600519/moutai-vs-feitian-wholesale-price.jpg" alt="Moutai stock price vs Feitian wholesale price" style="width:100%; height:auto; display:block;">
       <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: Moutai stock price vs Feitian 53° 500ml wholesale price, July 2016–July 2026. Sources: Xueqiu, company announcements, dealer quotes.</figcaption>
     </figure>
-    <p><strong>Key insight:</strong> In 2021 the wholesale price hit ~¥3,950 while factory price was only ¥969 — a >4x markup. By late 2025 the wholesale price fell to ~¥1,500, barely above the ¥1,499 retail guidance. The margin story has compressed dramatically.</p>
+    <div class="callout negative"><p><strong>Key insight:</strong> In 2021 the wholesale price hit ~¥3,950 while factory price was only ¥969 — a >4x markup. By late 2025 the wholesale price fell to ~¥1,500, barely above the ¥1,499 retail guidance. The margin story has compressed dramatically.</p></div>
 
     <h3>1.4 Moutai vs USDCNH: trade war, COVID & currency devaluation</h3>
     <p>Moutai is the largest foreign-held A-share. CNH depreciation and foreign outflows have tracked the stock’s derating since 2021. Trade-war tension and zero-COVID policy added additional legs down.</p>
@@ -124,7 +132,7 @@
       <img src="../images/moutai-600519/moutai-vs-rmb-trade-war-annotations.jpg" alt="Moutai vs USDCNH with trade war annotations" style="width:100%; height:auto; display:block;">
       <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: Moutai price indexed vs USDCNH, Jan 2018–Jul 2026. Sources: Macrotrends, Digrin, Sina Finance.</figcaption>
     </figure>
-    <p><strong>Key insight:</strong> The 2021 peak coincided with CNH strength (~6.45). The subsequent drawdown has tracked CNH weakness almost step-for-step. A durable Moutai bottom likely needs CNH stabilisation or reversal.</p>
+    <div class="callout negative"><p><strong>Key insight:</strong> The 2021 peak coincided with CNH strength (~6.45). The subsequent drawdown has tracked CNH weakness almost step-for-step. A durable Moutai bottom likely needs CNH stabilisation or reversal.</p></div>
 
     <div class="signal-grid">
       <div class="signal-card">
@@ -241,21 +249,21 @@
     <div class="chart-container">
       <canvas id="rmbChart"></canvas>
     </div>
-    <p><strong>Signal to watch:</strong> a stabilising or strengthening CNH, especially back below 7.10, has historically coincided with Moutai relief rallies.</p>
+    <div class="callout"><p><strong>Signal to watch:</strong> a stabilising or strengthening CNH, especially back below 7.10, has historically coincided with Moutai relief rallies.</p></div>
 
     <h3>3.2 Moutai vs Gold</h3>
     <p>Both assets are sometimes called “CNY hedges,” but their correlation is weak and unstable. Gold rose ~45% in 2025 (close $2,389 → ~$3,474) while Moutai fell ~10%. Gold is a global fear trade; Moutai is a local consumption trade.</p>
     <div class="chart-container">
       <canvas id="goldChart"></canvas>
     </div>
-    <p><strong>Read:</strong> gold strength does not imply Moutai strength. If anything, gold outperforming reflects pessimism about Chinese assets, which is bearish for Moutai.</p>
+    <div class="callout negative"><p><strong>Read:</strong> gold strength does not imply Moutai strength. If anything, gold outperforming reflects pessimism about Chinese assets, which is bearish for Moutai.</p></div>
 
     <h3>3.3 Moutai vs consumption / GDP growth</h3>
     <p>Retail-sales growth collapsed from 12.5% in 2021 to ~3.5–4% in 2024–25. That deceleration maps closely onto Moutai’s derating. The channel inventory glut is a downstream symptom of weaker banqueting and gifting.</p>
     <div class="chart-container">
       <canvas id="macroChart"></canvas>
     </div>
-    <p><strong>Signal to watch:</strong> two consecutive quarters of retail-sales growth above 6% and/or a property transaction rebound would be a more reliable bottom signal than valuation alone.</p>
+    <div class="callout"><p><strong>Signal to watch:</strong> two consecutive quarters of retail-sales growth above 6% and/or a property transaction rebound would be a more reliable bottom signal than valuation alone.</p></div>
 
     <h2>4. The Real Story: Consumer Tastes Are Shifting</h2>
     <p>This is the biggest risk to the thesis that “Moutai always comes back.” The data suggests a generational migration away from high-ABV baijiu.</p>
@@ -275,7 +283,7 @@
     <ul>
       <li><strong>Direct-to-consumer (i茅台):</strong> Direct-sales ratio rose from ~10% in 2018 to ~45% by 2024, capturing more margin and controlling price.</li>
       <li><strong>Product matrix:</strong> Launch of Moutai 1935, low-ABV innovations, and youth-oriented formats (ice-cream, coffee co-branding).</li>
-      <li><strong>Price increases:</strong> Factory price raised from ¥969 to ¥1,169 in Nov 2023 (confirmed). A rumoured further hike to ~¥1,269 in Mar 2026 has not been officially confirmed; market reaction suggests scepticism.</li>
+      <li><strong>Price increases:</strong> The <em>factory price</em> (what Moutai charges its distributors) was raised from ¥969 to ¥1,169 in Nov 2023 (confirmed, ~20% hike). A further hike to ~¥1,269 in Mar 2026 has not been officially confirmed; market reaction suggests scepticism. The <em>retail guidance price</em> (茅台官方零售价) remains ¥1,499 per bottle.</li>
     </ul>
     <p>Whether these moves can offset a shrinking pool of baijiu drinkers is the central investment question.</p>
 
@@ -320,7 +328,7 @@
         <tr><td>Technical support</td><td>Hold 1,200; reclaim 1,500</td><td class="neutral">Testing 1,200</td></tr>
       </tbody>
     </table>
-    <div class="warning">
+    <div class="callout warning">
       <h3>Practical implication</h3>
       <p>Valuation is no longer the problem; demand visibility is. A tradable bottom probably requires at least two of: (1)飞天茅台批价 breaking back above ¥1,600, (2) CNH strengthening below 7.10, (3) two quarters of consumption acceleration, or (4) a clear property/policy catalyst. Until then, Moutai can remain “cheap and going cheaper.”</p>
     </div>
