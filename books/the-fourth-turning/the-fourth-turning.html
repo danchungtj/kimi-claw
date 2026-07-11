@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Fourth Turning — Research Summary</title>
+  <link rel="stylesheet" href="../../research/research.css">
+  <link rel="stylesheet" href="../book.css">
+  <style>
+    .book-cover {
+      background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
+      border: 1px solid #21262d;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .turning-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .turning-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .turning-card h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .turning-card.high h3 { color: #23c55e; }
+    .turning-card.awakening h3 { color: #f59e0b; }
+    .turning-card.unraveling h3 { color: #8b949e; }
+    .turning-card.crisis h3 { color: #f85149; }
+    .turning-card ul {
+      margin: 0.75rem 0 0 1.2rem;
+      padding: 0;
+      color: #8b949e;
+      font-size: 0.85rem;
+    }
+    .turning-card li {
+      margin-bottom: 0.35rem;
+    }
+    .archetype-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .archetype-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .archetype-card .role {
+      font-size: 0.75rem;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+    .archetype-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+    .archetype-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .infographic {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .infographic img {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 1px solid #21262d;
+    }
+    .infographic-caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .quote-block {
+      border-left: 3px solid #00d4aa;
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      color: #c9d1d9;
+      font-style: italic;
+    }
+    .quote-block cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+    .key-concepts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .concept-tag {
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+    .actionable-box {
+      background: rgba(0, 212, 170, 0.05);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .actionable-box h4 {
+      margin: 0 0 0.5rem 0;
+      color: #00d4aa;
+      font-size: 0.9rem;
+    }
+    .actionable-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #c9d1d9;
+    }
+    .actionable-box li {
+      margin-bottom: 0.4rem;
+    }
+    .china-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+    .china-table th,
+    .china-table td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #21262d;
+      vertical-align: top;
+    }
+    .china-table th {
+      color: #00d4aa;
+      font-weight: 600;
+      background: rgba(0, 212, 170, 0.05);
+    }
+    .china-table td {
+      color: #c9d1d9;
+    }
+    .china-table .era {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pressure-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .pressure-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .pressure-card h4 {
+      margin: 0 0 0.5rem 0;
+      font-size: 0.9rem;
+      color: #e6edf3;
+    }
+    .pressure-card p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+    .pressure-card.critical { border-top: 3px solid #f85149; }
+    .pressure-card.elevated { border-top: 3px solid #f59e0b; }
+    .pressure-card.opportunity { border-top: 3px solid #00d4aa; }
+    @media (max-width: 640px) {
+      .turning-grid { grid-template-columns: 1fr; }
+      .archetype-row { grid-template-columns: 1fr 1fr; }
+      .pressure-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← Back to Books</a>
+      <div class="lang-toggle">
+        <a href="the-fourth-turning.html" class="active">EN</a>
+      </div>
+    </div>
+
+    <div class="book-header">
+      <div class="book-cover"><img src="../images/the-fourth-turning.jpg" alt="The Fourth Turning"></div>
+      <div class="book-info">
+        <h1>The Fourth Turning: An American Prophecy</h1>
+        <div class="book-author">William Strauss & Neil Howe</div>
+        <div class="book-meta">Broadway Books · 1997 · ~400 pages</div>
+        <div class="book-rating">
+          <span class="rating-stars">★★★★☆</span>
+          <span class="rating-score">3.88</span>
+          <span class="rating-count">Goodreads</span>
+        </div>
+        <div class="key-concepts">
+          <span class="concept-tag">Generational Theory</span>
+          <span class="concept-tag">Historical Cycles</span>
+          <span class="concept-tag">Crisis & Renewal</span>
+          <span class="concept-tag">China Lens</span>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Executive Summary</h2>
+      <p>History moves in repeating 80–100 year cycles called <em>saecula</em>. Each cycle has four "turnings" of roughly 20 years: <strong>High, Awakening, Unraveling, Crisis</strong>. These turnings are driven by four generational archetypes — Prophet, Nomad, Hero, Artist — who repeat in sequence and reshape institutions as they age.</p>
+      <p>Strauss and Howe argue the U.S. entered a Fourth Turning around <strong>2008</strong>, a winter-like Crisis era when old institutions break and a new civic order is forged. This summary applies that same lens to <strong>China</strong>: its own 20th-century cycle maps surprisingly cleanly onto the four turnings, and its current economic and political pressures fit the Crisis pattern.</p>
+
+      <div class="actionable-box">
+        <h4>Bottom Line</h4>
+        <ul>
+          <li>China is already inside its own Fourth Turning: debt, property, demographics, and U.S. rivalry are structural, not cyclical.</li>
+          <li>The likely path out is institutional rebuild: stronger safety nets, consumption-led growth, and state-led technological upgrading.</li>
+          <li>For observers and investors: expect volatility, sector rotation, and a heavier state hand until a new "High" emerges.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Four Turnings</h2>
+      <div class="turning-grid">
+        <div class="turning-card high">
+          <h3>🌱 High (Spring)</h3>
+          <ul>
+            <li>Institutions are strong</li>
+            <li>Collective purpose, conformity</li>
+            <li>Optimism and rebuilding</li>
+          </ul>
+        </div>
+        <div class="turning-card awakening">
+          <h3>☀️ Awakening (Summer)</h3>
+          <ul>
+            <li>Spiritual / cultural upheaval</li>
+            <li>Individualism rises</li>
+            <li>Institutions challenged</li>
+          </ul>
+        </div>
+        <div class="turning-card unraveling">
+          <h3>🍂 Unraveling (Autumn)</h3>
+          <ul>
+            <li>Trust in institutions erodes</li>
+            <li>Cynicism and fragmentation</li>
+            <li>Private gain over public good</li>
+          </ul>
+        </div>
+        <div class="turning-card crisis">
+          <h3>❄️ Crisis (Winter)</h3>
+          <ul>
+            <li>Existential threats converge</li>
+            <li>Old order collapses</li>
+            <li>New civic order forged</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/saeculum-cycle.jpg" alt="The saeculum cycle with US and China timelines">
+        <div class="infographic-caption">The saeculum: four turnings, four archetypes, and parallel U.S. / China timelines</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Four Archetypes</h2>
+      <div class="archetype-row">
+        <div class="archetype-card">
+          <div class="role">Prophet</div>
+          <h4>Idealist</h4>
+          <p>Born in a High; comes of age in an Awakening; provides moral vision in a Crisis.</p>
+        </div>
+        <div class="archetype-card">
+          <div class="role">Nomad</div>
+          <h4>Reactive</h4>
+          <p>Born in an Awakening; comes of age in an Unraveling; pragmatic, get-it-done leaders.</p>
+        </div>
+        <div class="archetype-card">
+          <div class="role">Hero</div>
+          <h4>Civic</h4>
+          <p>Born in an Unraveling; comes of age in a Crisis; collective action, institution builders.</p>
+        </div>
+        <div class="archetype-card">
+          <div class="role">Artist</div>
+          <h4>Adaptive</h4>
+          <p>Born in a Crisis; comes of age in a High; sensitive, consensus-seeking peacemakers.</p>
+        </div>
+      </div>
+
+      <div class="quote-block">
+        "We never solve on bright sunny days when everyone feels comfortable. We always do it on dark stormy nights when our backs are against the wall."
+        <cite>— Neil Howe</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>China’s Saeculum</h2>
+      <p>The Fourth Turning was written for American history, but the cycle maps cleanly onto modern China. The table below applies each turning to China’s 20th–21st century experience.</p>
+
+      <table class="china-table">
+        <thead>
+          <tr>
+            <th>Turning</th>
+            <th>China Period</th>
+            <th>What Happened</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="era high">High</td>
+            <td>1949–1965</td>
+            <td>PRC founded; land reform; first Five-Year Plans; Korean War; mass mobilization around a shared socialist project.</td>
+          </tr>
+          <tr>
+            <td class="era awakening">Awakening</td>
+            <td>1966–1978</td>
+            <td>Cultural Revolution: ideological upheaval, youth rebellion, attack on party/institutional authority, moral crusade.</td>
+          </tr>
+          <tr>
+            <td class="era unraveling">Unraveling</td>
+            <td>1978–2008</td>
+            <td>Reform and Opening; "to get rich is glorious"; Tiananmen and rising cynicism; SOE layoffs; corruption and fragmentation.</td>
+          </tr>
+          <tr>
+            <td class="era crisis">Crisis</td>
+            <td>2008–present</td>
+            <td>GFC stimulus → debt/property boom; demographic cliff; U.S. decoupling; tech/AI race; centralization under Xi.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight">
+        <strong>Key insight:</strong> China’s Crisis began with the 2008 global financial shock, just as the U.S. Millennial Crisis did. The four trillion yuan stimulus kept growth alive but papered over structural problems that are now surfacing: real estate overcapacity, local-government debt, and a shrinking workforce.
+      </div>
+    </section>
+
+    <section>
+      <h2>China’s Fourth Turning Pressure Dashboard</h2>
+      <p>These are the converging forces that make China’s current era a classic Crisis turning — and the areas where institutional rebuild is most urgent.</p>
+
+      <div class="pressure-grid">
+        <div class="pressure-card critical">
+          <h4>Demographic Cliff</h4>
+          <p>Population fell three years in a row. TFR near 1.0. By 2040, ~400 million people over 60. The old-age dependency ratio is collapsing.</p>
+        </div>
+        <div class="pressure-card critical">
+          <h4>Real Estate Overhang</h4>
+          <p>Property accounts for ~25% of GDP. Developer defaults, unfinished homes, falling prices, and local gov reliance on land sales.</p>
+        </div>
+        <div class="pressure-card critical">
+          <h4>Debt & Local Gov Risk</h4>
+          <p>LGFV debt, hidden liabilities, and the post-2008 stimulus legacy. Beijing is forcing restructuring but growth is slowing.</p>
+        </div>
+        <div class="pressure-card elevated">
+          <h4>U.S. Rivalry / Decoupling</h4>
+          <p>Tariffs, tech sanctions, reshoring, and semiconductor restrictions. Export-led growth model is under external attack.</p>
+        </div>
+        <div class="pressure-card opportunity">
+          <h4>Tech / AI Race</h4>
+          <p>EVs, batteries, renewables, and AI are the new growth frontier. State-backed industrial policy is the bet for the next High.</p>
+        </div>
+        <div class="pressure-card elevated">
+          <h4>Political Centralization</h4>
+          <p>Xi’s consolidation mirrors Crisis-era demands for decisive action. Risk: adaptive feedback is suppressed, slowing renewal.</p>
+        </div>
+      </div>
+
+      <div class="infographic">
+        <img src="images/china-pressure-dashboard.jpg" alt="China Fourth Turning pressure dashboard">
+        <div class="infographic-caption">China’s Fourth Turning: six pressure points shaping the current Crisis</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Action Items: What This Means for China</h2>
+
+      <div class="actionable-box">
+        <h4>For Policymakers</h4>
+        <ul>
+          <li>Build a real social safety net (healthcare, pensions, unemployment) so households feel safe to spend.</li>
+          <li>Shift from investment/export-led growth to consumption-led growth — the institutional rebuild of a Fourth Turning.</li>
+          <li>Restructure local-government debt and break dependence on land-sales revenue.</li>
+          <li>Use state capacity to dominate strategic tech (chips, AI, clean energy) without choking private innovation.</li>
+        </ul>
+      </div>
+
+      <div class="actionable-box">
+        <h4>For Investors & Businesses</h4>
+        <ul>
+          <li>Expect lower headline GDP growth and persistent volatility.</li>
+          <li>Favor sectors aligned with state priorities: tech/AI, EVs, renewables, healthcare/elder care.</li>
+          <li>Avoid leveraged property, over-indebted local SOEs, and export-reliant sectors exposed to decoupling.</li>
+          <li>Watch for forced consolidation and state-led restructuring as the old order is dismantled.</li>
+        </ul>
+      </div>
+
+      <div class="actionable-box">
+        <h4>For Citizens</h4>
+        <ul>
+          <li>Prepare for a long winter: job market volatility, weaker property wealth, and slower wage growth.</li>
+          <li>Skill up in tech, healthcare, or services that serve an aging society.</li>
+          <li>Expect more state intervention in daily life and the economy — a classic Crisis-era trade-off.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Quotes</h2>
+      <div class="quote-block">
+        "The Fourth Turning is a Crisis, a time of secular upheaval, when the values regime propels the replacement of the old civic order with a new one."
+        <cite>— The Fourth Turning, Strauss & Howe</cite>
+      </div>
+      <div class="quote-block">
+        "Winter comes again."
+        <cite>— The Fourth Turning, opening thesis</cite>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources & Verification</h2>
+      <ul>
+        <li>Strauss, W. & Howe, N. (1997). <em>The Fourth Turning: An American Prophecy</em>. Broadway Books.</li>
+        <li>Howe, N. (2023). <em>The Fourth Turning Is Here</em>. Simon & Schuster.</li>
+        <li>National Bureau of Statistics of China (2025). <em>Statistical Communiqué 2024</em> — population, GDP, aging data.</li>
+        <li>Roach, S. (2024). <em>China’s Rebalancing Imperative</em>. Project Syndicate.</li>
+      </ul>
+      <p class="meta">Note: Strauss-Howe theory is debated among historians; this page uses it as a framing lens, not a deterministic forecast.</p>
+    </section>
+  </div>
+</body>
+</html>

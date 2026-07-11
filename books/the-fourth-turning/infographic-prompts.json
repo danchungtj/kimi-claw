@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "jpg",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "saeculum-cycle",
+      "prompt": "Clean dark infographic showing the Strauss-Howe saeculum cycle: a large circle divided into four seasons labeled High (Spring), Awakening (Summer), Unraveling (Autumn), Crisis (Winter). Around the circle place four generational archetypes: Prophet, Nomad, Hero, Artist. Add timeline markers for both the United States and China: US High 1946-1964, Awakening 1964-1984, Unraveling 1984-2008, Crisis 2008-present; China High 1949-1965, Awakening 1965-1980, Unraveling 1980-2008, Crisis 2008-present. Use teal, purple, amber, and red accents on a near-black background. Minimal text, professional textbook style, no Chinese characters."
+    },
+    {
+      "name": "china-pressure-dashboard",
+      "prompt": "Clean dark infographic titled China's Fourth Turning Pressure Dashboard. Six labeled panels arranged in a grid: Demographic Cliff (aging population, falling births), Real Estate Overhang (ghost cities, developer debt), Debt & Local Gov Risk (LGFVs, stimulus), US Rivalry/Decoupling (tariffs, tech sanctions), Tech/AI Race (chips, automation), Political Centralization (strong state, common prosperity). Each panel with a simple icon and 2-3 short bullet labels. Color code: red for critical, amber for elevated, teal for opportunity. Near-black background, modern data-viz style, no Chinese characters."
+    }
+  ]
+}
