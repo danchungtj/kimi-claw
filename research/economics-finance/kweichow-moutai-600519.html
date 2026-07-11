@@ -7,9 +7,9 @@
   <link rel="stylesheet" href="../research.css">
   <script src="../../libs/chart.min.js"></script>
   <style>
-    .chart-container { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:1.25rem; margin:1.5rem 0; min-height:720px; position:relative; }
+    .chart-container { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:1.25rem; margin:1.5rem 0; min-height:504px; position:relative; }
     .chart-container h3 { margin-top:0; font-size:1rem; color:#e6edf3; }
-    .chart-container canvas { max-height:720px; height:720px !important; }
+    .chart-container canvas { max-height:504px; height:504px !important; }
     .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; }
     @media (max-width:720px){ .two-col { grid-template-columns:1fr; } }
     .signal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin:1rem 0; }
@@ -24,9 +24,10 @@
     .correlation-table .pos { color:#23c55e; }
     .correlation-table .neg { color:#f85149; }
     .correlation-table .weak { color:#8b949e; }
-    .callout { background:#161b22; border-left:4px solid #00d4aa; border-radius:0 8px 8px 0; padding:0.85rem 1.1rem; margin:1.2rem 0; }
-    .callout p { margin:0; color:#c9d1d9; font-size:0.9rem; }
-    .callout p strong { color:#00d4aa; }
+    .callout { background:#161b22; border-left:4px solid #00d4aa; border-radius:0 8px 8px 0; padding:1rem 1.2rem; margin:1.2rem 0; }
+    .callout h3 { margin:0 0 0.3rem; font-size:0.9rem; text-transform:uppercase; letter-spacing:0.05em; color:#8b949e; }
+    .callout p { margin:0; color:#c9d1d9; font-size:1.05rem; font-weight:600; }
+    .callout p strong { font-weight:700; color:#00d4aa; }
     .callout.negative { border-left-color:#f85149; }
     .callout.negative p strong { color:#f85149; }
     .callout.warning { border-left-color:#fbbf24; }
