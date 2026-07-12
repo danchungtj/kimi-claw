@@ -67,60 +67,10 @@
       </div>
     </section>
 
-    <h2>1. Price History and Correlations</h2>
-    <p>Moutai's price action mirrors three big Chinese macro stories. This section opens with the price history itself, then works through the three correlation lenses that explain most of the moves.</p>
-    <div class="chart-container">
-      <canvas id="priceChart"></canvas>
-    </div>
+    <h2>1. Price Correlations</h2>
+    <p>Moutai's price action mirrors three big Chinese macro stories. Each one is its own lens on the same demand reality — the chart for each correlation is below. The long-run price history itself is in <a href="#section-7-price-history">Section 7</a>.</p>
 
-    <h3>1.1 Ten-year annotated price history</h3>
-    <p>The annotated chart below shows the longer context: Moutai’s 2016–2026 climb from ~¥200 to >¥2,100 and back to ~¥1,200, with the major events that drove each leg.</p>
-    <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
-      <img src="../images/moutai-600519/moutai-10-year-annotated-chart.jpg" alt="Kweichow Moutai 10-year annotated price chart" style="width:100%; height:auto; display:block;">
-      <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: real monthly close prices, July 2016–July 2026. Source: Digrin, Sina Finance, company announcements.</figcaption>
-    </figure>
-    <table>
-      <thead>
-        <tr><th>Date</th><th>Price (real close)</th><th>Event / driver</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Jan 2016</td><td>¥200.77</td><td>A-share circuit-breaker crash; market-wide panic</td></tr>
-        <tr><td>Dec 2017</td><td>¥696.69</td><td>+113% year; consumer-staples bull run</td></tr>
-        <tr><td>Oct 2018</td><td>¥549.09</td><td>Deleveraging + US-China trade war; -27% from Jan peak</td></tr>
-        <tr><td>Jun 2019</td><td>¥983.92</td><td>Approached ¥1,000 mark; first ¥1,000+ close came Sep 2019</td></tr>
-        <tr><td>Feb 2021</td><td>¥2,122.78</td><td>All-time monthly close (intraday high ¥2,627.88); core-asset bubble peak</td></tr>
-        <tr><td>Oct 2022</td><td>¥1,350.00</td><td>Zero-COVID policy drag; foreign selling</td></tr>
-        <tr><td>Nov 2023</td><td>¥1,791.00</td><td>Factory price hike ¥969 → ¥1,169</td></tr>
-        <tr><td>Jul 2026</td><td>¥1,204.98</td><td>Structural demand worries; -54% from peak</td></tr>
-      </tbody>
-    </table>
-
-    <h3>1.2 Event-driven price drivers</h3>
-    <p>Beyond fundamentals, Moutai’s price has been driven by a sequence of policy shocks, governance scandals, currency moves, and industry cycles. The table below links specific events to price inflections.</p>
-    <table>
-      <thead>
-        <tr><th>Date</th><th>Event</th><th>Type</th><th>Price impact</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Dec 2012</td><td>塑化剂 scandal + 三公消费 anti-corruption crackdown</td><td>Policy / demand shock</td><td>-55% over 18 months</td></tr>
-        <tr><td>May 2018</td><td>Yuan Renguo ousted; anti-corruption probe widens</td><td>Governance</td><td>Contributes to 2018 volatility</td></tr>
-        <tr><td>Mar–Oct 2018</td><td>US-China trade war + domestic deleveraging</td><td>Macro / currency</td><td>-36% from Jan peak</td></tr>
-        <tr><td>Oct 2018</td><td>Q3 earnings miss; first-ever daily limit-down</td><td>Earnings / sentiment</td><td>Single-day -10%</td></tr>
-        <tr><td>Jan 2020</td><td>Phase One trade deal signed</td><td>Macro / sentiment</td><td>Relief rally into 2020</td></tr>
-        <tr><td>Mar 2020</td><td>COVID-19 global crash / Fed cuts</td><td>Macro / pandemic</td><td>Short -19% drawdown</td></tr>
-        <tr><td>Jul 2020</td><td>Market cap breaks ¥2 trillion</td><td>Milestone / liquidity</td><td>Acceleration to 2021 peak</td></tr>
-        <tr><td>Feb 2021</td><td>All-time high; core-asset bubble peak</td><td>Valuation</td><td>Peak ¥2,627</td></tr>
-        <tr><td>Jul 2021</td><td>CNH peaks; foreign selling begins</td><td>Currency / flows</td><td>Start of long drawdown</td></tr>
-        <tr><td>Mar 2022</td><td>Shanghai zero-COVID lockdown</td><td>Policy / demand</td><td>New leg lower</td></tr>
-        <tr><td>Oct 2022</td><td>USDCNH hits 7.37; Moutai hits ¥1,350</td><td>Currency / sentiment</td><td>Local bottom before reopening rally</td></tr>
-        <tr><td>Nov 2023</td><td>Factory price hike ¥969 → ¥1,169 (+20%)</td><td>Pricing</td><td>Brief rally to ¥1,791</td></tr>
-        <tr><td>May 2024</td><td>Alcohol bans expanded; wholesale price cracks ¥2,200</td><td>Policy / demand</td><td>Accelerates bear trend</td></tr>
-        <tr><td>Dec 2025</td><td>Wholesale price falls to ~¥1,520, breaking below ¥1,499 guidance for first time</td><td>Demand / price</td><td>Psychological support breaks; ~43% drawdown from Oct 2023</td></tr>
-        <tr><td>Mar 2026</td><td>Rumoured factory price hike to ~¥1,269 (unconfirmed by company)</td><td>Pricing</td><td>Market shrugs; stock falls further</td></tr>
-      </tbody>
-    </table>
-
-    <h3>1.3 Moutai vs Feitian wholesale price</h3>
+    <h3>1.1 Moutai vs Feitian wholesale price</h3>
     <p><strong>Key terms — three prices to know:</strong></p>
     <ul>
       <li><strong>Factory price (¥1,169):</strong> What Moutai charges its distributors. Moutai sets this. It went up 20% in Nov 2023.</li>
@@ -143,7 +93,7 @@
     </div>
     <div class="callout negative"><p><strong>Key insight:</strong> The teal bars are the spread between the two lines (wholesale minus factory). The bigger the bar, the fatter the margins. The bars peaked at ~¥2,000 in 2020–21 and have fallen to ~¥330 in 2025 — the lowest since 2014. The factory line only steps up twice in 20 years; the wholesale line moves constantly. That gap is Moutai's whole business model.</p></div>
 
-    <h3>1.4 Moutai vs the Chinese yuan (USDCNH)</h3>
+    <h3>1.2 Moutai vs the Chinese yuan (USDCNH)</h3>
     <p>Moutai is one of the most internationally owned Chinese stocks. When global investors sell China, they sell both the yuan and Moutai. The chart below shows this — the two have moved almost in lockstep since 2018.</p>
     <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
       <img src="../images/moutai-600519/moutai-vs-rmb-trade-war-annotations.jpg" alt="Moutai vs USDCNH with trade war annotations" style="width:100%; height:auto; display:block;">
@@ -183,7 +133,7 @@
       </div>
     </div>
 
-    <h3>1.5 Moutai vs real estate and consumer spending</h3>
+    <h3>1.3 Moutai vs real estate and consumer spending</h3>
     <p>Real estate has been the largest single driver of Chinese household wealth for two decades. When home prices fall, three things happen at once: households feel poorer, the wedding-and-banquet economy slows, and gift-giving at the high end contracts. All three hit Moutai directly.</p>
     <p>The chart below compares Moutai's price (indexed to 2019=100) with the 100-city second-hand residential price index (二手住宅均价). They have moved together for years — including the 2021–2025 leg down.</p>
     <div class="chart-container">
@@ -349,9 +299,14 @@
       <p>Valuation is no longer the problem; demand visibility is. A tradable bottom probably requires at least two of: (1)飞天茅台批价 breaking back above ¥1,600, (2) CNH strengthening below 7.10, (3) two quarters of consumption acceleration, or (4) a clear property/policy catalyst. Until then, Moutai can remain “cheap and going cheaper.”</p>
     </div>
 
-    <h2>5. Other</h2>
+    <h2>5. Bottom Line</h2>
+    <p>Moutai is one of China's best businesses: 92% gross margins, 36% ROE, zero debt, ~¥80bn free cash flow per year. But the stock is caught between a fortress balance sheet and a weakening cultural moat.</p>
+    <p>The 54% drawdown has made the stock cheap. It has not fixed the demand problem. The most important number to watch is not the P/E ratio — it's the <strong>wholesale price of 飞天茅台</strong>. As long as that price keeps falling, the stock has no floor.</p>
+    <p><strong>No buy/sell recommendation.</strong> This is a framework for monitoring when conditions might be shifting.</p>
 
-    <h3>5.1 Fundamental Snapshot</h3>
+    <h2>6. Other (Appendix)</h2>
+
+    <h3>6.1 Fundamental Snapshot</h3>
     <p>Moutai's income statement still looks like a luxury-good monopoly. The concern is not today's earnings but the slope of future earnings if volume growth stalls.</p>
     <table>
       <thead>
@@ -368,7 +323,7 @@
     </table>
     <p>Sources: Moutai 2024 annual report, 2025 Q1 report, Sina Finance, AASTOCKS, Digrin dividend history.</p>
 
-    <h4>5.1.1 Valuation versus history</h4>
+    <h4>6.1.1 Valuation versus history</h4>
     <p>At ~18x trailing earnings, Moutai is cheap relative to its 2021 peak (>50x) but not historically cheap. The 2013–14 bear market bottomed near 8–10x earnings.</p>
     <table>
       <thead>
@@ -382,7 +337,7 @@
       </tbody>
     </table>
 
-    <h3>5.2 Governance, insider risk and dividend policy</h3>
+    <h3>6.2 Governance, insider risk and dividend policy</h3>
     <p>Moutai's business quality is not in question; governance has been. The stock has repeatedly sold off around anti-corruption probes, management changes, and earnings misses.</p>
     <table>
       <thead>
@@ -410,7 +365,7 @@
       </ul>
     </div>
 
-    <h3>5.3 The anti-corruption / gift-giving crackdown</h3>
+    <h3>6.3 The anti-corruption / gift-giving crackdown</h3>
     <p>Moutai's most brutal historical drawdown was caused not by competition, but by politics. Starting in <strong>late 2012</strong>, Xi Jinping's anti-corruption campaign banned lavish government banquets and tightened rules on official gift-giving. Because Moutai had become the default "prestige gift" for officials and state-owned enterprises, the crackdown directly hit demand.</p>
     <ul>
       <li><strong>三公消费 (sāngōng xiāofèi)</strong> — government spending on official overseas trips, vehicles, and banquets — was capped and audited. Baijiu-fuelled banquets were a primary target.</li>
@@ -422,7 +377,7 @@
       <p>The 2012–14 crackdown is the closest historical match to today's situation. Then, government rules killed demand. Now, young Chinese consumers are walking away from baijiu on their own — no policy required. That makes this wave potentially harder to reverse.</p>
     </div>
 
-    <h3>5.4 Insider selling / ownership flow</h3>
+    <h3>6.4 Insider selling / ownership flow</h3>
     <p>Moutai is state-owned (Guizhou provincial government via 茅台集团). There is no conventional "insider selling" by executives because the state holding is strategic and rarely traded. The relevant flow is <strong>foreign (north-bound) ownership</strong>:</p>
     <ul>
       <li>Moutai has been the #1 or #2 A-share held by Stock Connect foreign investors for years.</li>
@@ -434,14 +389,14 @@
       <p>Track whether foreign investors are buying or selling Moutai shares through Hong Kong Stock Connect. When big foreign funds start buying again, that's a stronger signal than any internal executive transaction — because the state holds most shares anyway.</p>
     </div>
 
-    <h3>5.5 Moutai vs Gold</h3>
+    <h3>6.5 Moutai vs Gold</h3>
     <p>Gold and Moutai are both called "China plays" but they respond to completely different forces. Gold surged ~45% in 2025 while Moutai fell ~10% — they moved in opposite directions.</p>
     <div class="chart-container">
       <canvas id="goldChart"></canvas>
     </div>
     <div class="callout negative"><p><strong>Read:</strong> When gold is outperforming, it usually means investors are worried. That worry often includes concern about China — which is bad for Moutai. Don't treat them as the same trade.</p></div>
 
-    <h3>5.6 Peer Comparison</h3>
+    <h3>6.6 Peer Comparison</h3>
     <p>How does Moutai compare to its peers?</p>
     <table>
       <thead>
@@ -456,10 +411,128 @@
     </table>
     <p>Moutai still trades at a premium, but the gap has narrowed. If baijiu stays weak, the highest-yield peers (Wuliangye, Luzhou Laojiao) may outperform on total return — but none escape the structural demand problem.</p>
 
-    <h2>6. Bottom Line</h2>
-    <p>Moutai is one of China's best businesses: 92% gross margins, 36% ROE, zero debt, ~¥80bn free cash flow per year. But the stock is caught between a fortress balance sheet and a weakening cultural moat.</p>
-    <p>The 54% drawdown has made the stock cheap. It has not fixed the demand problem. The most important number to watch is not the P/E ratio — it's the <strong>wholesale price of 飞天茅台</strong>. As long as that price keeps falling, the stock has no floor.</p>
-    <p><strong>No buy/sell recommendation.</strong> This is a framework for monitoring when conditions might be shifting.</p>
+    <h2 id="section-7-price-history">7. Price History</h2>
+    <p>Long-run share price chart and the event-driven milestones that shaped it. The chart is the simple version; the two subsections below add context.</p>
+    <div class="chart-container">
+      <canvas id="priceChart"></canvas>
+    </div>
+    <div class="callout"><p><strong>Key insight:</strong> The stock went from ~¥970 in mid-2019 to a <strong>¥2,627.88 intraday peak</strong> in February 2021, then fell ~54% to ~¥1,205 by July 2026. Three things drove each leg: a global liquidity surge (2020), a domestic crackdown + youth-shift narrative (2021→2023), and a property/yuan double shock (2022→2025).</p></div>
+
+    <h3>7.1 Ten-year annotated price history</h3>
+    <p>The chart below layers key events on top of the same share-price series — the 2018 deleveraging, the 2020 COVID liquidity wave, the Feb 2021 peak, the 2022 Shanghai lockdown, and the 2024–25 yuan/property shock. Use it to match each price move with a cause.</p>
+    <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
+      <img src="../images/moutai-600519/moutai-10-year-annotated-chart.jpg" alt="Moutai 10-year price history with annotations" style="width:100%; height:auto; display:block;">
+      <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: Moutai 10-year monthly close, Jul 2016–Jul 2026, with macro and policy event markers. Sources: Digrin, Sina Finance, AASTOCKS, company announcements.</figcaption>
+    </figure>
+    <p><strong>The four phases, side by side:</strong></p>
+    <table>
+      <thead>
+        <tr><th>Phase</th><th>Dates</th><th>Price move</th><th>What drove it</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Recovery</td>
+          <td>Jul 2016 – Dec 2018</td>
+          <td>~¥250 → ~¥600 (peak Dec 2018)</td>
+          <td>Post anti-corruption cleanup; supply reform; i茅台 direct-sales ramp</td>
+        </tr>
+        <tr>
+          <td>Liquidity wave</td>
+          <td>Jan 2019 – Feb 2021</td>
+          <td>~¥600 → ¥2,627.88 (intraday peak)</td>
+          <td>Global zero-rates; foreign buying; core-asset mania; USDCNH 6.45</td>
+        </tr>
+        <tr>
+          <td>Reset & crackdown</td>
+          <td>Feb 2021 – Dec 2023</td>
+          <td>¥2,627 → ~¥1,700 (range-bound)</td>
+          <td>Re-rating compression; youth-shift headlines; zero-COVID Shanghai lockdown</td>
+        </tr>
+        <tr>
+          <td>Property & yuan shock</td>
+          <td>Jan 2024 – Jul 2026</td>
+          <td>~¥1,500 → ¥1,204.98</td>
+          <td>Real estate collapse; CNH 7.30; foreign outflows; wholesale price breaks ¥1,499</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 Event-driven price drivers</h3>
+    <p>Each big move in Moutai's price can be tied to a specific catalyst. The table below maps the macro and policy events to the share-price reaction.</p>
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Event</th><th>Moutai price reaction</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2012–14</td>
+          <td>塑化剂 (plasticiser) scandal + 三公消费 (sangong) anti-corruption crackdown on official banquets</td>
+          <td>~¥180 → ~¥80 (-55%)</td>
+          <td>Reuters, 塑化剂 Wikipedia</td>
+        </tr>
+        <tr>
+          <td>May 2018</td>
+          <td>Yuan Renguo removed as chairman; corruption probe; Q3 2018 earnings miss (-10% single-day limit-down)</td>
+          <td>~¥780 → ~¥500 (-36% over 2018)</td>
+          <td>CCDI, Reuters, NBD</td>
+        </tr>
+        <tr>
+          <td>Jan 2020</td>
+          <td>Phase One US-China trade deal signed; COVID hits; Fed cuts to zero</td>
+          <td>~¥1,053 → ¥1,473.50 (Jul 2020)</td>
+          <td>SCMP, Federal Reserve History</td>
+        </tr>
+        <tr>
+          <td>Jul 2020</td>
+          <td>Moutai market cap exceeds ¥2 trillion — first A-share to do so</td>
+          <td>Indexing rebalance; foreign inflows accelerate</td>
+          <td>Yicai Global</td>
+        </tr>
+        <tr>
+          <td>Feb 2021</td>
+          <td>All-time intraday peak ¥2,627.88; core-asset bubble peak; USDCNH 6.45</td>
+          <td>Peak of cycle; subsequent multiple compression</td>
+          <td>Digrin, Macrotrends</td>
+        </tr>
+        <tr>
+          <td>Mar–Jun 2022</td>
+          <td>Shanghai zero-COVID lockdown; supply-chain and banquet disruption</td>
+          <td>¥2,051 → ¥1,727 (-16%)</td>
+          <td>Wikipedia 2022 Shanghai lockdown</td>
+        </tr>
+        <tr>
+          <td>Nov 2023</td>
+          <td>Factory price hike ¥969 → ¥1,169 (~20%); biggest increase in 6 years</td>
+          <td>Short-term optimism; demand concerns dominate by 2024</td>
+          <td>Xueqiu price-hike tracker</td>
+        </tr>
+        <tr>
+          <td>2024–25</td>
+          <td>Real estate collapse accelerates; USDCNH weakens past 7.30; foreign outflows</td>
+          <td>¥1,524 → ¥1,377 (-10%)</td>
+          <td>NBS, Macrotrends, East Money Stock Connect</td>
+        </tr>
+        <tr>
+          <td>Dec 2025</td>
+          <td>飞天茅台 wholesale price breaks below official ¥1,499 guidance — first time on record</td>
+          <td>Re-rating pressure; 2025 close ¥1,377</td>
+          <td>Reportify / 每日经济新闻</td>
+        </tr>
+        <tr>
+          <td>Mar 2026</td>
+          <td>Reported but unconfirmed second factory price hike to ~¥1,269</td>
+          <td>Market sceptical; muted reaction</td>
+          <td>NetEase / Freshadz</td>
+        </tr>
+        <tr>
+          <td>Jul 2026</td>
+          <td>5-year low ¥1,204.98; -54% from peak; testing 2019–2020 support zone</td>
+          <td>Bottoming watch — see Section 4 for signals</td>
+          <td>Sina Finance, Investing.com</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Sources: Reuters, SCMP, Yicai Global, Federal Reserve History, CCDI, Wikipedia, Digrin, Macrotrends, NBS, East Money Stock Connect, Xueqiu, Reportify, 每日经济新闻, NetEase / Freshadz, Sina Finance, AASTOCKS, NBD.</p>
 
     <section class="references">
       <h2>Sources</h2>
@@ -529,7 +602,7 @@
     <footer>
       <p>Research by Kimi Claw · July 2026</p>
       <p><a href="../index.html">← Research Library</a> · <a href="index.html">← Economics & Finance</a></p>
-      <p class="audit-note"><strong>Audit trail (2026-07):</strong> Full page audited vs primary sources. Key corrections: broken Sina/Reuters/SCMP/BBC/FT links replaced with SSE/CCDI/Yicai/Wikipedia/CRS/Fed Reserve History/NBS; Q1 2025 growth: +10.7% revenue / +11.6% net profit (was mislabelled as +15.7%); annual dividend totals corrected (¥547.58/10 shares full 2024); gold gain corrected from ~65% to ~45%; Feb 2021 peak clarified as intraday ¥2,627.88 vs monthly close ¥2,122.78; ¥1,269 Mar 2026 hike hedged as unconfirmed. Additions: youth products table (CEO Wang Li statements, 6 products, phase-out details); CNH explanation expanded with 4 root drivers; CNH moved to section 1.4; layout simplified throughout. <strong>Reorganization (2026-07-12):</strong> Page renumbered to a tighter flow — Section 1 is now "Price History and Correlations" with the three correlation points (1.3 Feitian, 1.4 yuan, <strong>1.5 NEW: real estate + consumer spending</strong>); Section 2 is the Young Chinese story; Section 3 Bull/Bear; Section 4 Signals; Section 5 "Other" hosts fundamentals, governance, anti-corruption, insider, gold and peers; Section 6 Bottom Line. Real estate / property data added with NBS 70-city index, 100-city 2nd-hand residential series, and 2021→2025 sales-area collapse (~51%). Old 3.3 consumer-spending content merged into 1.5; old 3.2 (Gold) and Section 7 (Peers) moved into Section 5. Source count: 58.</p>
+      <p class="audit-note"><strong>Audit trail (2026-07):</strong> Full page audited vs primary sources. Key corrections: broken Sina/Reuters/SCMP/BBC/FT links replaced with SSE/CCDI/Yicai/Wikipedia/CRS/Fed Reserve History/NBS; Q1 2025 growth: +10.7% revenue / +11.6% net profit (was mislabelled as +15.7%); annual dividend totals corrected (¥547.58/10 shares full 2024); gold gain corrected from ~65% to ~45%; Feb 2021 peak clarified as intraday ¥2,627.88 vs monthly close ¥2,122.78; ¥1,269 Mar 2026 hike hedged as unconfirmed. Additions: youth products table (CEO Wang Li statements, 6 products, phase-out details); CNH explanation expanded with 4 root drivers; real estate + consumer spending added as Section 1.3 (NBS 70-city, 100-city 2nd-hand, sales-area collapse). <strong>Reorganization (2026-07-12):</strong> Page flattened for tighter reading. Section 1 = Price Correlations (1.1 Feitian, 1.2 CNH, 1.3 real estate + consumer spending). Section 2 = The Real Story (Young Chinese). Section 3 = Bull vs Bear. Section 4 = Signals to Watch. <strong>Section 5 = Bottom Line</strong> (moved up from 6). <strong>Section 6 = Appendix</strong> (formerly 5: 6.1 Fundamentals, 6.1.1 Valuation history, 6.2 Governance, 6.3 Anti-corruption, 6.4 Insider, 6.5 Gold, 6.6 Peers). <strong>Section 7 = Price History (new)</strong> — main price chart + 7.1 ten-year annotated + 7.2 event-driven price drivers; pulled out of old Section 1 so correlations stay top-level. Real estate chart switched to <strong>dual Y-axis</strong> (Moutai on left in teal, real estate on right in purple) so the two series are visually comparable. Source count: 58.</p>
     </footer>
   </div>
 
@@ -716,8 +789,8 @@
       data: {
         labels: propertyYears,
         datasets: [
-          { label: '100-city 2nd-hand residential (2019=100)', data: propertyIndexed, borderColor: '#a855f7', backgroundColor: 'rgba(168,85,247,0.08)', fill: true, tension: 0.3, pointRadius: 4 },
-          { label: 'Moutai price (2019=100)', data: moutaiPropertyIdx, borderColor: '#00d4aa', backgroundColor: 'transparent', tension: 0.3, pointRadius: 4, borderWidth: 3 }
+          { label: 'Moutai price (2019=100)', data: moutaiPropertyIdx, borderColor: '#00d4aa', backgroundColor: 'rgba(0,212,170,0.08)', fill: true, tension: 0.3, pointRadius: 4, borderWidth: 3, yAxisID: 'y' },
+          { label: '100-city 2nd-hand residential (2019=100)', data: propertyIndexed, borderColor: '#a855f7', backgroundColor: 'transparent', tension: 0.3, pointRadius: 4, borderWidth: 3, yAxisID: 'y1' }
         ]
       },
       options: {
@@ -725,7 +798,20 @@
         maintainAspectRatio: false,
         interaction: { mode: 'index', intersect: false },
         plugins: { legend: { labels: { color: '#c9d1d9' } } },
-        scales: { y: { grid: { color: '#21262d' }, ticks: { callback: v => v } } }
+        scales: {
+          y: {
+            position: 'left',
+            title: { display: true, text: 'Moutai (2019=100)', color: '#00d4aa' },
+            grid: { color: '#21262d' },
+            ticks: { color: '#8b949e', callback: v => v }
+          },
+          y1: {
+            position: 'right',
+            title: { display: true, text: 'Real estate (2019=100)', color: '#a855f7' },
+            grid: { drawOnChartArea: false },
+            ticks: { color: '#8b949e', callback: v => v }
+          }
+        }
       }
     });
   </script>
