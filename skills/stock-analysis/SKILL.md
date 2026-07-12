@@ -1,215 +1,154 @@
 ---
 name: "stock-analysis"
-description: "Analyzes stocks using fundamental and technical frameworks for US, China A-shares, and Hong Kong markets. Invoke when user asks to analyze a stock, ticker, or investment thesis."
+description: "Builds correlation-driven stock research with actionable signals. Invoke when user asks to analyze a stock, ticker, or investment thesis for any market."
 ---
 
-# Stock Analysis
+# Stock Analysis (v2)
 
-Structured stock analysis across US, China A-shares, and Hong Kong markets. Produces an investment memo-style report with valuation, profitability, risk, and bull/bear cases.
+Build the report **correlations-first, signals-last**. The reader should walk away knowing (1) what moves the stock, (2) what the debate is, (3) what to watch next. Skip boilerplate.
 
 ## When to Invoke
 
-**Trigger:** User asks to "analyze [ticker]", "research [stock]", "valuation of [company]", "bull/bear case for [stock]", or "fundamental analysis of [stock]".
+User says: "analyze [ticker]", "research [stock]", "valuation of [company]", "bull/bear case for [stock]", "fundamental analysis of [stock]", "build me a memo on [company]".
 
-## What This Skill Does
+## Core Principle — Lead With What Moves The Stock
 
-- Fundamental analysis (P/E, P/B, ROE, margins, growth, debt)
-- Technical analysis (trend, support/resistance, indicators)
-- Peer comparison and industry positioning
-- Risk assessment and investment thesis
-- Structured report output
+Every equity has 2–3 **macro/asset/peer correlations** that explain >70% of price variance. Surface them first, not the income statement. The income statement is what management controls; the correlations are what the market controls.
 
-## What It Cannot Do
+**Discover correlations before writing a single line of analysis.** Ask:
+- What *physical* thing does this company sell? (luxury goods, oil, semis, real estate, beer)
+- What *human behavior* drives demand? (gifting, commuting, housing wealth, partying)
+- What *macro variable* proxies for that behavior? (consumer confidence, oil price, US10Y, USDCNH, housing index)
 
-- Access real-time prices or live market data
-- Give buy/sell recommendations
-- Guarantee future performance
-- Access proprietary data
+Examples from real analyses:
+- **Kweichow Moutai (600519)** → 飞天批发价 (pricing-power signal) · USDCNH (foreign flows) · 百城二手住宅 (luxury proxy)
+- **AAPL** → 全球智能手机出货量 (demand) · US10Y (long-duration equity) · 美元指数 (translation)
+- **TSLA** → 全球EV销量 (TAM) · 标普500成长/价值比 (factor rotation) · WTI原油 (consumer spending power)
+- **NKE** → 中国社零 (geographic exposure) · 美元DXY (translation) · 棉花/海运指数 (input cost)
 
-## Required Inputs
-
-1. **Ticker / Stock code** — e.g. `AAPL`, `600519.SH`, `0700.HK`, `TSLA`
-2. **Market** — US / China A-shares / Hong Kong
-3. **Analysis type** (optional):
-   - Quick Analysis (default)
-   - Deep Dive
-   - Technical Review
-   - Peer Comparison
-4. **Financial data** — user provides, or assistant researches from public sources
-
-## Analysis Framework
-
-### Valuation Ratios
-
-| Metric | Formula | Interpretation |
-|---|---|---|
-| P/E | Price / EPS | <15 undervalued, >25 expensive |
-| P/B | Price / Book Value | <1 potential value, >3 growth priced in |
-| P/S | Price / Revenue | Useful for unprofitable companies |
-| EV/EBITDA | Enterprise Value / EBITDA | <10 attractive, >15 expensive |
-| PEG | P/E / Growth Rate | <1 undervalued relative to growth |
-
-### Profitability Metrics
-
-| Metric | Formula | Good Benchmark |
-|---|---|---|
-| Gross Margin | Gross Profit / Revenue | >40% strong pricing power |
-| Operating Margin | Operating Income / Revenue | >15% efficient operations |
-| Net Margin | Net Income / Revenue | >10% healthy profitability |
-| ROE | Net Income / Equity | >15% good capital efficiency |
-| ROIC | NOPAT / Invested Capital | > WACC value creation |
-
-### Growth Metrics
-
-| Metric | What to Look For |
-|---|---|
-| Revenue Growth | >10% YoY indicates strong demand |
-| EPS Growth | Should outpace revenue |
-| FCF Growth | Sustainable growth driver |
-
-### Financial Health
-
-| Metric | Formula | Safe Range |
-|---|---|---|
-| Debt/Equity | Total Debt / Equity | <1 for most industries |
-| Current Ratio | Current Assets / Current Liabilities | >1.5 healthy liquidity |
-| Interest Coverage | EBIT / Interest Expense | >5 comfortable |
-| FCF Yield | FCF / Market Cap | >5% attractive |
-
-### Technical Checklist
-
-- **Moving Averages**: 50-day vs 200-day crossovers
-- **MACD**: Momentum and trend direction
-- **RSI**: Overbought (>70) / Oversold (<30)
-- **Support/Resistance**: Key price levels
-- **Patterns**: Head and shoulders, double top/bottom, breakouts
-
-## Workflow
+## Page Structure (use this order)
 
 ```
-USER REQUEST
-    │
-    ├─► Ask for ticker, market, analysis type, horizon
-    │
-    ├─► Research latest financials (web search or user-provided)
-    │
-    ├─► Run framework: valuation + profitability + growth + health
-    │
-    ├─► Technical snapshot (if requested)
-    │
-    ├─► Build bull/bear cases
-    │
-    └─► Output formatted report
+1. Header + at-a-glance stats (price, drawdown, PE, yield, ROE)
+2. Executive Summary — bullets, not prose
+3. Correlations (2–3 macro charts, each with plain-English explainer)
+4. The Story — the secular/structural thesis
+5. Bull vs Bear — two side-by-side cards, max 5 bullets each
+6. Signals to Watch — checklist table with status
+7. Bottom Line — hero card (gold/amber), 2 paragraphs
+8. Appendix — fundamentals, governance, history, peer comp
+9. Price History — long-term chart + event timeline (move to end)
+10. Sources
 ```
 
-## Output Format
+Don't change the order unless the user asks. Bottom Line before Appendix, Price History last.
 
-```markdown
-# Stock Analysis Report: [TICKER]
+## Visual Patterns
 
-**Company**: [Full Name]
-**Market**: [Exchange]
-**Sector**: [Industry]
-**Analysis Date**: [Date]
-**Horizon**: [Short-term / Medium-term / Long-term]
+These are hard-won patterns. Use them.
 
----
+### 1. Spread-as-a-series (most important pattern)
+When the story is "the gap between two prices", chart the gap as its own bar series, not the two lines independently.
+- Moutai example: 飞天批发价 − 出厂价 (¥/瓶), 2006→2025. Peak ~¥2,000 in 2020–21, today ~¥330. The story is the *spread compression*, not the lines.
+- Other candidates: AAPL services gross margin − hardware gross margin, two-year/ten-year Treasury spread, ChinaA−ChinaH premium for dual-listed names.
 
-## Executive Summary
+Implementation: Chart.js mixed `bar` + `line` with two Y-axes. Bar is the spread, lines are the two prices.
 
-[2-3 sentence overview and thesis]
+### 2. Dual Y-axis for cross-unit comparison
+When the two correlated variables have different units (price in ¥ vs index =100, or stock price vs yield %), use dual Y-axes with matching colors.
+- Moutai: stock price on left in teal, 100-city housing index on right in purple. Color-code axes to match datasets.
+- Each axis gets a title stating the unit.
+- Use index normalization (2019=100) when raw magnitudes are incomparable.
 
-**Rating**: [Bullish / Neutral / Bearish]
-**Risk Level**: [Low / Medium / High]
+### 3. Index normalization
+For long-term charts, rebase everything to a common base year (e.g., 2019=100). Drop raw magnitudes. Lets the reader compare slopes, not absolute levels.
 
----
+### 4. Hero Bottom Line card
+The Bottom Line is the report's punchline. Make it visually distinct:
+- Different background (e.g., dark amber gradient `#1f1410 → #3a2a0a`)
+- Thick colored left border (gold `#fbbf24`)
+- Label above the heading (`★ THE BOTTOM LINE` or `★ 核心结论`)
+- Heading in accent color, body in warm cream
+- 2 paragraphs. No more.
 
-## Key Metrics at a Glance
+### 5. Signal-watch checklist
+A 2-column table: signal / status. Status is ✓ (met), ✗ (not met), or ~ (mixed/early). This is the most actionable element in the report — readers screenshot it. Use it.
 
-| Metric | Value | vs Industry | Assessment |
-|--------|-------|-------------|------------|
-| P/E | XX.X | +/-XX% | [Undervalued/Fair/Expensive] |
-| P/B | X.XX | +/-XX% | |
-| ROE | XX.X% | +/-XX% | |
-| Revenue Growth | XX.X% | +/-XX% | |
-| Net Margin | XX.X% | +/-XX% | |
-| Debt/Equity | X.XX | +/-XX% | |
+### 6. Bull vs Bear as cards
+Two side-by-side `<div>`s with `.success` (teal) and `.danger` (red) classes. Max 5 bullets each. No hedging inside either card.
 
----
+### 7. At-a-glance stat chips
+4–5 small stat chips under the header. Price, drawdown from peak, PE, yield, ROE. Color the drawdown red.
 
-## Fundamental Analysis
+### 8. Image charts for annotated history
+For 10-year annotated price history, generate a JPG infographic externally and embed as `<figure><img></figure>`. Don't try to do annotations in Chart.js — it gets messy.
 
-### Business Overview
-[Description, revenue streams, competitive advantages]
+## Plain-English Macro Explaners
 
-### Financial Performance
-[Revenue, profitability, cash flow trends]
+Every macro chart in the report should have a **3-sentence explainer next to it**: (1) what is this thing, (2) what drives it, (3) why does the stock care. **Adjacent to the chart, not in a glossary at the end.**
 
-### Valuation Assessment
-[Fair value estimate, historical and peer comparison]
+Example — for a USDCNH chart:
+> **What is USDCNH?** US dollars per Chinese yuan. Rising = RMB weakening.
+> **What drives it?** US rates · China growth · trade war/tariffs · global risk-off.
+> **Why does Moutai care?** Foreigners are the marginal buyer of A-shares. They sell both at once.
 
----
+Don't make the reader flip pages to learn what USDCNH is.
 
-## Technical Analysis (if requested)
+## Section Numbers (current convention)
 
-### Price Trend
-[Trend, momentum]
+For stock reports, use:
+- 1. Correlations
+- 2. The Story (secular thesis)
+- 3. Bull vs Bear
+- 4. Signals to Watch
+- 5. Bottom Line
+- 6. Appendix (fundamentals, governance, valuation, peers)
+- 7. Price History (moved to the end)
 
-### Key Levels
-- Support: $XX.XX
-- Resistance: $XX.XX
-- 52-week Range: $XX.XX - $XX.XX
-
----
-
-## Risk Factors
-
-1. [Risk 1]
-2. [Risk 2]
-3. [Risk 3]
-
----
-
-## Investment Thesis
-
-### Bull Case
-[Positive scenario]
-
-### Bear Case
-[Negative scenario]
-
----
-
-## Disclaimer
-
-This analysis is for informational purposes only and does not constitute investment advice. Past performance does not guarantee future results.
-```
-
-## Data Sources to Use
-
-- Company investor relations / annual reports
-- Yahoo Finance, Google Finance, Bloomberg
-- SEC filings (10-K, 10-Q) for US stocks
-- HKEXnews.hk for Hong Kong stocks
-- East Money / Sina Finance for China A-shares
-- Industry reports and peer company filings
+Keep numbers tight. Sub-sections 6.1, 6.1.1 only when needed.
 
 ## Hard Rules
 
-1. **Never give buy/sell recommendations.** Use rating language only (Bullish/Neutral/Bearish) with reasoning.
-2. **Always disclose data source and date.** Financials go stale quickly.
-3. **Flag missing data.** If a key metric cannot be found, say so explicitly.
-4. **Use peer context.** A 30x P/E means little without industry comparison.
-5. **Separate facts from forecasts.** Label assumptions clearly.
+1. **Lead with correlations, not with the company.** Don't open with "Apple is a leading technology company." Open with "what moves the stock."
+2. **Chart the spread, not the two lines.** The gap is the story.
+3. **Dual Y-axis when units differ.** Color-code axes to datasets.
+4. **Hero treatment for the Bottom Line.** Make it visually impossible to miss.
+5. **Actionable = signal checklist with status.** Not a "what to watch" essay.
+6. **Plain-English next to chart.** Define technical terms where they appear.
+7. **No buy/sell recommendations.** Use rating language (Bullish/Neutral/Bearish) with reasoning, but do **not** add a disclaimer paragraph or "no investment advice" footer in the report. The user has explicitly removed this boilerplate.
+8. **No "Research by [name]" or dated author footer.** Strip before publishing.
+9. **Bull/Bear = 2 cards, max 5 bullets each.**
+10. **Sources are mandatory.** Every factual claim gets a footnote. Aim for 30+ citations per deep-dive.
+11. **Bilingual (zh) page is a separate file**, e.g. `ticker-zh.html`. Load Kaiti font from `../fonts/simkai.ttf`. Index page only links the English version; the English page has a `中文版` link in top-nav.
 
-## Example User Prompt
+## Skip
 
-> "Analyze Apple (AAPL) stock. Focus on fundamentals and current valuation."
+- Long opening paragraphs explaining what the company does
+- Separate "Glossary" section
+- "Disclaimer" / "No investment advice" boilerplate
+- Author/research-by footer
+- Buy/sell call ("we recommend a Buy")
+- Verbose Conclusion restating the report
+- "What you'll learn in this report" tease
 
-## Example Response Opening
+## Output (HTML, single file)
 
-> # Stock Analysis Report: AAPL
-> **Company**: Apple Inc.  
-> **Market**: NASDAQ  
-> **Sector**: Technology / Consumer Electronics  
-> **Analysis Date**: [Date]
+Use the existing `research/research.css` master stylesheet. Charts via `../../libs/chart.min.js`. Generate annotated images via `scripts/replicate_generate.py` and compress to <100KB via `scripts/compress.py` before embedding.
+
+Page skeleton: `header → executive-summary → sections 1–7 → sources → footer`. Keep `lang-link` for cross-language switch.
+
+## Example Opening (use this style)
+
+> **Header**: `贵州茅台 (600519.SS)` with 5 stat chips below (price, drawdown, PE, yield, ROE).
+> **Executive Summary**: 1 paragraph setup + 5 bullets + a bottom-line read box.
+> **Section 1.1**: Two-line "what is this metric" explainer, then the chart, then a one-sentence "key insight" callout.
+
+Don't write essays. Each section: 1–2 sentences of context, the visual, the callout. Move on.
+
+## Data Sources
+
+- US: SEC EDGAR (10-K/10-Q), Yahoo Finance, FRED (macro)
+- A-shares: 上交所/巨潮资讯 (annual reports), 东方财富 (flows), 国家统计局 (macro), 雪球 (price)
+- Hong Kong: HKEXnews.hk
+- Cross-asset: Macrotrends, Investing.com, TradingView
+- Always prefer primary sources (regulator filings, company IR) over aggregators
