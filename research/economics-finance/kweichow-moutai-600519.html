@@ -141,7 +141,7 @@
     <div class="chart-container" style="min-height:520px;">
       <canvas id="spreadChart"></canvas>
     </div>
-    <div class="callout negative"><p><strong>Key insight:</strong> The bars show the spread (wholesale − factory price). Green = healthy (>¥1,000 per bottle), yellow = squeezed, red = negative (distributors losing money). The spread peaked at ~¥2,000 in 2020–21 and has now fallen to ~¥330 — the lowest since 2014. The factory line only moves twice in 20 years; the wholesale line moves constantly. That gap is Moutai's whole business model.</p></div>
+    <div class="callout negative"><p><strong>Key insight:</strong> The teal bars are the spread between the two lines (wholesale minus factory). The bigger the bar, the fatter the margins. The bars peaked at ~¥2,000 in 2020–21 and have fallen to ~¥330 in 2025 — the lowest since 2014. The factory line only steps up twice in 20 years; the wholesale line moves constantly. That gap is Moutai's whole business model.</p></div>
 
     <h3>1.4 Moutai vs the Chinese yuan (USDCNH)</h3>
     <p>Moutai is one of the most internationally owned Chinese stocks. When global investors sell China, they sell both the yuan and Moutai. The chart below shows this — the two have moved almost in lockstep since 2018.</p>
@@ -513,9 +513,11 @@
         labels: spreadYears,
         datasets: [
           {
-            label: 'Spread = Wholesale − Factory (¥/bottle)',
+            label: 'Spread (¥/bottle)',
             data: spreadData,
-            backgroundColor: spreadData.map(s => s > 1000 ? '#23c55e' : s > 0 ? '#fbbf24' : '#f85149'),
+            backgroundColor: 'rgba(0,212,170,0.5)',
+            borderColor: '#00d4aa',
+            borderWidth: 1,
             type: 'bar',
             yAxisID: 'y1',
             order: 2
@@ -524,22 +526,26 @@
             label: 'Wholesale price (¥/bottle)',
             data: wholesalePrice,
             borderColor: '#f85149',
-            backgroundColor: 'rgba(248,81,73,0.1)',
+            backgroundColor: 'transparent',
+            borderWidth: 3,
             type: 'line',
             yAxisID: 'y',
             tension: 0.3,
             pointRadius: 4,
+            pointBackgroundColor: '#f85149',
             order: 1
           },
           {
             label: 'Factory price (¥/bottle)',
             data: factoryPrice,
-            borderColor: '#00d4aa',
-            backgroundColor: 'rgba(0,212,170,0.1)',
+            borderColor: '#58a6ff',
+            backgroundColor: 'transparent',
+            borderWidth: 3,
             type: 'line',
             yAxisID: 'y',
             tension: 0.3,
             pointRadius: 4,
+            pointBackgroundColor: '#58a6ff',
             order: 1
           }
         ]
