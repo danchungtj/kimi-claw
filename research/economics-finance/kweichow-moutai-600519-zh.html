@@ -71,7 +71,7 @@
       <p>茅台已不再是过去那个"为完美定价"的成长股。股价在2021年2月触顶 <strong>¥2,627.88</strong>（盘中价）后，至今已累计下跌约 <strong>54%</strong>，至2026年7月的约¥1,205。基本面依然优秀 —— 2024年营收增长15.7%（达¥1,740亿），净利润增长15.4%（达¥862亿），毛利率约92%，ROE约36%，净现金状态 —— 但本轮估值杀由白酒行业的结构性需求问题驱动。2025年一季度增速已放缓至营收+10.7%、净利润+11.6%。</p>
       <p><strong>本页内容概览：</strong></p>
       <ul>
-        <li><strong>影响股价的三大宏观相关性</strong> —— 飞天茅台批发价（第1.1节）、人民币/离岸人民币（USDCNH，第1.2节）、中国房地产与消费（第1.3节）。三者与茅台同向波动。</li>
+        <li><strong>影响股价的三大宏观相关性</strong> —— 飞天茅台批发价（第1.1节）、人民币/离岸人民币（USDCNH，第1.2节）、中国房地产与消费（第1.3节）。其中人民币关联近期已断裂：USDCNH已跌破7.10（约6.79），但茅台仍在下跌。</li>
         <li><strong>真正的长期故事：</strong>中国年轻人正在远离白酒（第2节）。全国白酒产量自2016年以来已下滑约74%；70%的年轻消费者认为白酒"不健康且难喝"。</li>
         <li><strong>定价权是先行指标。</strong>2020–2021年批零价差高达约¥2,000时，茅台是复利机器；如今价差仅约¥330，是2014年以来最低。价差是整个商业模式的命脉，正被年轻人偏好变化压缩，而非被竞争对手压制。</li>
         <li><strong>多空对决</strong>（第3节）：估值已便宜，但需求前景未明。</li>
@@ -110,10 +110,11 @@
     <div class="callout negative"><p><strong>核心洞察：</strong>青色柱代表两线之差（批发价减去出厂价）。柱越高，渠道利润越厚。柱子在2020–2021年峰值约¥2,000，到2025年仅约¥330 —— 是2014年以来最低。20年来出厂价只上调过两次，批发价却不断波动。中间的价差，就是茅台整套商业模式的命门。</p></div>
 
     <h3>1.2 茅台 vs 人民币（USDCNH）</h3>
-    <p>茅台是外资持有比例最高的中国股票之一。全球资金卖出中国时，人民币和茅台一起被抛。下图显示，自2018年以来两者几乎同步波动。</p>
-    <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
-      <img src="../images/moutai-600519/moutai-vs-rmb-trade-war-annotations.jpg" alt="茅台 vs USDCNH（含贸易战标注）" style="width:100%; height:auto; display:block;">
-      <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">生成标注图：茅台价格指数 vs USDCNH，2018年1月–2026年7月。来源：Macrotrends、Digrin、新浪财经。</figcaption>
+    <p>茅台是外资持有比例最高的中国股票之一。历史上，全球资金卖出中国时，人民币和茅台往往一起被抛售。2018年至2024年底，两者大体同步：2018年贸易战共同下跌，2020年流动性宽松共同上涨，2022年至2024年底人民币从约6.35贬至约7.30，茅台也随之回落。</p>
+    <p>但2025年初以来，这条关联明显断裂。人民币显著升值——USDCNH从2025年4月约7.30跌至2026年7月约6.79——茅台却继续下跌，从约¥1,547跌至约¥1,205。曾经助涨茅台的货币顺风已在吹，但股价并未回应。</p>
+    <figure class="chart-container">
+      <canvas id="usdcnhChart"></canvas>
+      <figcaption>茅台股价 vs 美元兑人民币月均汇率，2018年1月–2026年7月。来源：The Global Economy / Google Finance（USD/CNY）、Digrin（茅台真实股价）。当前离岸USDCNH≈6.79（TradingView，2026年7月）。</figcaption>
     </figure>
     <p><strong>什么是USDCNH？</strong>即美元兑人民币汇率 —— 1美元能换多少人民币。数字上升（如6.45→7.30）代表人民币贬值；下降代表人民币升值。</p>
     <p><strong>人民币升值或贬值由什么驱动？</strong>四种力量通常同时把汇率推向同一方向：</p>
@@ -124,14 +125,9 @@
       <li><strong>全球风险偏好：</strong>当美国、韩国、日本或巴西出问题时，资金流向美元避险 —— 这也间接拖累人民币。</li>
     </ul>
     <p>这四种力量相互加强，因此USDCNH一个数字就能很好地反映全球资本是否正在流入或流出中国。</p>
-    <div class="callout negative"><p><strong>核心洞察：</strong>2022–2024年，人民币从约6.45跌至约7.30，茅台从¥2,100跌至¥1,200 —— 几乎同步。如果USDCNH回落至7.10以下，意味着全球资金正在回流中国。从历史经验看，这是茅台的喘息信号。</p></div>
+    <div class="callout negative"><p><strong>核心洞察：</strong>2022–2024年，人民币从约6.45跌至约7.30，茅台从¥2,100跌至¥1,200 —— 几乎同步。但"USDCNH回落至7.10以下"这一历史喘息信号已经触发：当前离岸汇率已接近6.79，茅台却没有反弹。这说明股价如今更多受自身需求问题（批发价下跌、房地产低迷、年轻人远离白酒）驱动，而非全球资本流动。比起汇率，更要紧盯飞天茅台批发价。</p></div>
 
     <div class="signal-grid">
-      <div class="signal-card">
-        <h4>历史最高</h4>
-        <div class="value bear">¥2,627.88</div>
-        <div class="note">2021年2月 · 估值与流动性双顶</div>
-      </div>
       <div class="signal-card">
         <h4>当前股价</h4>
         <div class="value">¥1,204.98</div>
@@ -141,11 +137,6 @@
         <h4>回撤幅度</h4>
         <div class="value bear">-54.2%</div>
         <div class="note">2012–2014年反腐以来最大回撤</div>
-      </div>
-      <div class="signal-card">
-        <h4>5年年化</h4>
-        <div class="value neutral">+3.5%</div>
-        <div class="note">2019年7月→2026年7月，仅看价格</div>
       </div>
     </div>
 
@@ -288,7 +279,7 @@
           <li>2025年末飞天批发价跌破¥1,499，史无前例。</li>
           <li>房地产困境未解，楼市跌则白酒礼品跌。</li>
           <li>若利润增速降至个位数，PE还会进一步下杀。</li>
-          <li>人民币贬值与外资流出没有逆转迹象。</li>
+          <li>人民币贬值已逆转（USDCNH已跌破7.10），但茅台自身的需求问题已大于汇率因素。</li>
         </ul>
       </div>
     </div>
@@ -304,7 +295,7 @@
         <tr><td>批发价</td><td>飞天茅台批发价稳定在¥1,500以上</td><td class="bear">✗ 未满足（约¥1,500–1,550，脆弱）</td></tr>
         <tr><td>库存去化</td><td>经销商完成去库存</td><td class="bear">✗ 未满足</td></tr>
         <tr><td>消费支出</td><td>社零增速连续2个季度 &gt; 6%</td><td class="bear">✗ 未满足（约3.5–4%）</td></tr>
-        <tr><td>人民币</td><td>USDCNH 跌破 7.10</td><td class="bear">✗ 未满足（约7.30）</td></tr>
+        <tr><td>人民币</td><td>USDCNH 跌破 7.10</td><td class="bull">✓ 已满足（约6.79）</td></tr>
         <tr><td>房地产</td><td>楼市量价开始修复</td><td class="bear">✗ 未满足</td></tr>
         <tr><td>外资</td><td>外资重新买入</td><td class="neutral">~ 混合</td></tr>
         <tr><td>技术面</td><td>守住¥1,200；重新站上¥1,500</td><td class="neutral">~ 正在测试¥1,200</td></tr>
@@ -312,7 +303,7 @@
     </table>
     <div class="callout warning">
       <h3>实操含义</h3>
-      <p>估值已不是问题；需求前景才是。可交易的底部大概率需要至少以下两条满足：(1) 飞天批价回到¥1,600以上；(2) CNH 走强跌破7.10；(3) 消费连续两个季度加速；(4) 或出现明确的地产/政策催化剂。在那之前，茅台很可能继续"便宜还能更便宜"。</p>
+      <p>估值已不是问题；需求前景才是。CNH走强跌破7.10（约6.79）已经满足，但股价并未反弹——单靠汇率已不够。可交易的底部大概率需要至少以下两条满足：(1) 飞天批价回到¥1,600以上；(2) CNH 持续低于7.10且股价真正跟随上涨；(3) 消费连续两个季度加速；(4) 或出现明确的地产/政策催化剂。在那之前，茅台很可能继续"便宜还能更便宜"。</p>
     </div>
 
     <div class="bottom-line">
@@ -436,6 +427,18 @@
     <div class="callout"><p><strong>核心洞察：</strong>股价从2019年中的约¥970，涨到2021年2月 <strong>¥2,627.88的盘中峰值</strong>，随后跌约54%至2026年7月的约¥1,205。每一段行情背后都有三股力量：2020年全球流动性大潮、2021–2023年的国内整治与年轻人叙事、2022–2025年的地产/人民币双重冲击。</p></div>
 
     <h3>7.1 十年标注价格史</h3>
+    <div class="signal-grid">
+      <div class="signal-card">
+        <h4>历史最高</h4>
+        <div class="value bear">¥2,627.88</div>
+        <div class="note">2021年2月 · 估值与流动性双顶</div>
+      </div>
+      <div class="signal-card">
+        <h4>5年年化</h4>
+        <div class="value neutral">+3.5%</div>
+        <div class="note">2019年7月→2026年7月，仅看价格</div>
+      </div>
+    </div>
     <p>下图在同一条价格曲线上叠加关键事件 —— 2018年去杠杆、2020年新冠流动性、2021年2月峰值、2022年上海封控、2024–25年人民币/地产冲击。用来把每段行情与对应原因一一对照。</p>
     <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
       <img src="../images/moutai-600519/moutai-10-year-annotated-chart.jpg" alt="茅台十年价格史标注图" style="width:100%; height:auto; display:block;">
@@ -498,7 +501,7 @@
         <li>中国社会消费品零售总额 —— <a href="https://data.stats.gov.cn/" target="_blank" rel="noopener">国家统计局</a></li>
         <li>黄金历史价格 —— <a href="https://www.macrotrends.net/1333/historical-gold-prices-100-year-graph" target="_blank" rel="noopener">Macrotrends</a></li>
         <li>黄金历史价格（人民币） —— <a href="https://www.guojijinjia.com/lishi/" target="_blank" rel="noopener">国际金价</a></li>
-        <li>USDCNH历史数据 —— <a href="https://www.macrotrends.net/2575/us-dollar-chinese-yuan-exchange-rate-historical-chart" target="_blank" rel="noopener">Macrotrends</a></li>
+        <li>USDCNH / USD/CNY 历史月均数据 —— <a href="https://www.theglobaleconomy.com/China/Dollar_exchange_rate/" target="_blank" rel="noopener">The Global Economy（Google Finance）</a>；当前USDCNH离岸汇率来自 <a href="https://tw.tradingview.com/symbols/USDCNH/" target="_blank" rel="noopener">TradingView</a></li>
         <li>茅台技术分析/支撑位 —— <a href="https://www.investing.com/equities/moutai-technical" target="_blank" rel="noopener">Investing.com</a></li>
         <li>东方财富 茅台机构持仓 —— <a href="https://data.eastmoney.com/gjdcg/stock/600519.html" target="_blank" rel="noopener">东方财富</a></li>
         <li>茅台2026年提价 —— <a href="https://freshadz.net/2026/03/30/da-kai-wang-yi-xin-wen-cha-kan-jing-cai-tu-pian-shi-ge-san-nian-fei-tian-mao-tai/" target="_blank" rel="noopener">网易 / Freshadz</a></li>
@@ -659,6 +662,76 @@
         scales: {
           y: { position: 'left', title: { display: true, text: '茅台（2019=100）', color: '#00d4aa' }, grid: { color: '#21262d' }, ticks: { color: '#8b949e', callback: v => v } },
           y1: { position: 'right', title: { display: true, text: '房地产（2019=100）', color: '#a855f7' }, grid: { drawOnChartArea: false }, ticks: { color: '#8b949e', callback: v => v } }
+        }
+      }
+    });
+
+    const usdcnhLabels = ['Jan 2018','Feb 2018','Mar 2018','Apr 2018','May 2018','Jun 2018','Jul 2018','Aug 2018','Sep 2018','Oct 2018','Nov 2018','Dec 2018','Jan 2019','Feb 2019','Mar 2019','Apr 2019','May 2019','Jun 2019','Jul 2019','Aug 2019','Sep 2019','Oct 2019','Nov 2019','Dec 2019','Jan 2020','Feb 2020','Mar 2020','Apr 2020','May 2020','Jun 2020','Jul 2020','Aug 2020','Sep 2020','Oct 2020','Nov 2020','Dec 2020','Jan 2021','Feb 2021','Mar 2021','Apr 2021','May 2021','Jun 2021','Jul 2021','Aug 2021','Sep 2021','Oct 2021','Nov 2021','Dec 2021','Jan 2022','Feb 2022','Mar 2022','Apr 2022','May 2022','Jun 2022','Jul 2022','Aug 2022','Sep 2022','Oct 2022','Nov 2022','Dec 2022','Jan 2023','Feb 2023','Mar 2023','Apr 2023','May 2023','Jun 2023','Jul 2023','Aug 2023','Sep 2023','Oct 2023','Nov 2023','Dec 2023','Jan 2024','Feb 2024','Mar 2024','Apr 2024','May 2024','Jun 2024','Jul 2024','Aug 2024','Sep 2024','Oct 2024','Nov 2024','Dec 2024','Jan 2025','Feb 2025','Mar 2025','Apr 2025','May 2025','Jun 2025','Jul 2025','Aug 2025','Sep 2025','Oct 2025','Nov 2025','Dec 2025','Jan 2026','Feb 2026','Mar 2026','Apr 2026','May 2026','Jun 2026','Jul 2026'];
+    const usdcnhPrices = [764.54,725.62,683.62,662.53,751.13,731.46,726.44,659.19,730.00,548.90,565.00,590.01,689.60,755.01,853.99,945.00,890.00,984.00,972.60,1142.00,1150.00,1180.01,1129.00,1183.00,1052.80,1057.00,1111.00,1265.70,1366.60,1462.88,1678.18,1786.50,1668.50,1670.02,1713.91,1998.00,2116.18,2122.78,2009.00,2006.78,2218.00,2056.70,1678.99,1558.00,1830.00,1826.08,1930.77,2050.00,1887.00,1790.40,1719.00,1828.38,1804.03,2045.00,1898.44,1924.00,1872.50,1350.00,1599.00,1727.00,1845.76,1813.74,1820.00,1760.52,1628.90,1691.00,1880.58,1847.00,1798.55,1684.58,1791.50,1726.00,1604.91,1695.00,1702.90,1705.00,1648.45,1467.39,1421.28,1443.19,1748.00,1527.79,1525.74,1524.00,1434.99,1500.79,1561.00,1547.00,1522.00,1409.52,1421.67,1480.00,1443.99,1430.01,1450.50,1377.18,1401.00,1455.02,1450.00,1384.79,1326.00,1185.49,1204.98];
+    const usdcnhRate = [6.425,6.323,6.319,6.300,6.372,6.469,6.719,6.849,6.855,6.921,6.938,6.890,6.789,6.739,6.713,6.717,6.856,6.898,6.881,7.059,7.114,7.094,7.021,7.010,6.924,6.998,7.022,7.072,7.106,7.083,7.010,6.927,6.812,6.720,6.600,6.540,6.472,6.464,6.513,6.523,6.428,6.427,6.475,6.480,6.458,6.421,6.390,6.370,6.355,6.342,6.346,6.430,6.699,6.696,6.733,6.801,7.009,7.190,7.166,6.974,6.792,6.844,6.893,6.887,6.988,7.154,7.188,7.241,7.283,7.267,7.204,7.116,7.113,7.150,7.173,7.199,7.192,7.245,7.257,7.147,7.074,7.087,7.206,7.282,7.293,7.261,7.259,7.297,7.221,7.183,7.172,7.175,7.125,7.120,7.106,7.046,6.973,6.911,6.895,6.840,6.800,6.775,6.780];
+
+    new Chart(document.getElementById('usdcnhChart'), {
+      type: 'line',
+      data: {
+        labels: usdcnhLabels,
+        datasets: [
+          {
+            label: '茅台股价（人民币）',
+            data: usdcnhPrices,
+            borderColor: '#00d4aa',
+            backgroundColor: 'rgba(0,212,170,0.08)',
+            fill: true,
+            tension: 0.2,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            borderWidth: 2,
+            yAxisID: 'y'
+          },
+          {
+            label: 'USD/CNY',
+            data: usdcnhRate,
+            borderColor: '#f85149',
+            backgroundColor: 'transparent',
+            fill: false,
+            tension: 0.2,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            borderWidth: 2,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#c9d1d9' } },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: ${ctx.dataset.yAxisID === 'y' ? '¥' + ctx.parsed.y.toFixed(2) : ctx.parsed.y.toFixed(3)}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: '#21262d' },
+            ticks: { color: '#8b949e', maxTicksLimit: 12 }
+          },
+          y: {
+            position: 'left',
+            title: { display: true, text: '茅台股价（人民币）', color: '#00d4aa' },
+            grid: { color: '#21262d' },
+            ticks: { color: '#8b949e', callback: v => '¥' + v }
+          },
+          y1: {
+            position: 'right',
+            title: { display: true, text: 'USD/CNY', color: '#f85149' },
+            grid: { drawOnChartArea: false },
+            ticks: { color: '#8b949e', callback: v => v.toFixed(2) },
+            min: 6.0,
+            max: 7.5
+          }
         }
       }
     });

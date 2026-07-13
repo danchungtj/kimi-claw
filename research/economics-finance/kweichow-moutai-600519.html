@@ -96,7 +96,7 @@
       <p>Moutai is no longer a growth stock priced for perfection. After peaking at <strong>¥2,627.88</strong> (intraday) in February 2021, the share price has fallen roughly <strong>54%</strong> to ~¥1,205 (July 2026). The business itself is still exceptional — 2024 revenue ¥174B (+15.7%), net profit ¥86.2B (+15.4%), gross margin ~92%, ROE ~36%, net cash — but the valuation reset is being driven by a structural demand problem in Chinese baijiu. 2025 Q1 growth has slowed to +10.7% revenue / +11.6% net profit.</p>
       <p><strong>What this page covers:</strong></p>
       <ul>
-        <li><strong>Three macro correlations that drive the stock</strong> — 飞天 wholesale price (Section 1.1), Chinese yuan / USDCNH (Section 1.2), and Chinese real estate + consumer spending (Section 1.3). Moutai moves with all three.</li>
+        <li><strong>Three macro correlations that have driven the stock</strong> — 飞天 wholesale price (Section 1.1), Chinese yuan / USDCNH (Section 1.2), and Chinese real estate + consumer spending (Section 1.3). The yuan link has recently broken: CNH has strengthened below 7.10, yet Moutai keeps falling.</li>
         <li><strong>The real long-term story:</strong> young Chinese are walking away from baijiu (Section 2). National baijiu output has fallen ~74% since 2016; 70% of young drinkers call baijiu "unhealthy and bad-tasting."</li>
         <li><strong>Pricing power is the canary.</strong> When the spread between wholesale and factory price was ~¥2,000 (2020–21), Moutai was a compounding machine. Today the spread is ~¥330 — the lowest since 2014. That gap is the whole business model, and it is being compressed by the youth shift, not by competitors.</li>
         <li><strong>Bull vs bear</strong> (Section 3): cheap on every valuation metric, but demand visibility is the unsolved problem.</li>
@@ -135,10 +135,11 @@
     <div class="callout negative"><p><strong>Key insight:</strong> The teal bars are the spread between the two lines (wholesale minus factory). The bigger the bar, the fatter the margins. The bars peaked at ~¥2,000 in 2020–21 and have fallen to ~¥330 in 2025 — the lowest since 2014. The factory line only steps up twice in 20 years; the wholesale line moves constantly. That gap is Moutai's whole business model.</p></div>
 
     <h3>1.2 Moutai vs the Chinese yuan (USDCNH)</h3>
-    <p>Moutai is one of the most internationally owned Chinese stocks. When global investors sell China, they sell both the yuan and Moutai. The chart below shows this — the two have moved almost in lockstep since 2018.</p>
-    <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
-      <img src="../images/moutai-600519/moutai-vs-rmb-trade-war-annotations.jpg" alt="Moutai vs USDCNH with trade war annotations" style="width:100%; height:auto; display:block;">
-      <figcaption style="padding:0.75rem 1rem; font-size:0.85rem; color:#8b949e;">Generated annotated chart: Moutai price indexed vs USDCNH, Jan 2018–Jul 2026. Sources: Macrotrends, Digrin, Sina Finance.</figcaption>
+    <p>Moutai is one of the most internationally owned Chinese stocks. When global investors sell China, they have historically sold both the yuan and Moutai together. From 2018 through late 2024 the two moved broadly in sync: both fell during the 2018 trade war, both surged on 2020 liquidity, and both slid again as the yuan weakened from roughly 6.35 to 7.30 between early 2022 and late 2024.</p>
+    <p>Since early 2025 that link has broken. The yuan has strengthened sharply — USD/CNH has fallen from about 7.30 in April 2025 to roughly 6.79 by July 2026 — yet Moutai has kept falling, from ~¥1,547 to ~¥1,205. The currency tailwind that once helped the stock is now blowing, and Moutai is not responding.</p>
+    <figure class="chart-container">
+      <canvas id="usdcnhChart"></canvas>
+      <figcaption>Moutai share price vs USD/CNY monthly average, Jan 2018–Jul 2026. Sources: The Global Economy / Google Finance (USD/CNY), Digrin (Moutai real price). Current USD/CNH offshore rate ≈ 6.79 (TradingView, Jul 2026).</figcaption>
     </figure>
     <p><strong>What is USDCNH?</strong> It is the price of the US dollar in Chinese yuan — how many yuan you need to buy one dollar. When the number goes up (e.g., 6.45 → 7.30), the yuan is getting weaker. When it falls, the yuan is getting stronger.</p>
     <p><strong>What makes the yuan weaker or stronger?</strong> Four forces push it in the same direction at the same time:</p>
@@ -149,14 +150,9 @@
       <li><strong>Global risk appetite:</strong> When the US, Korea, Japan, or Brazil is in trouble, money flows to the dollar as a safe haven — this also hurts China.</li>
     </ul>
     <p>All four reinforce each other, which is why USDCNH is a useful single number for whether global capital is flowing into or out of China.</p>
-    <div class="callout negative"><p><strong>Key insight:</strong> In 2022–2024, the yuan fell from ~6.45 to ~7.30 — and Moutai fell from ¥2,100 to ¥1,200 — almost perfectly in step. If USDCNH falls back below 7.10, it means global money is starting to return to China. That is historically a relief signal for Moutai.</p></div>
+    <div class="callout negative"><p><strong>Key insight:</strong> In 2022–2024, the yuan fell from ~6.45 to ~7.30 — and Moutai fell from ¥2,100 to ¥1,200 — almost perfectly in step. That old "relief signal" — USDCNH falling back below 7.10 — has already happened: the offshore rate is now near 6.79. But Moutai did not rally. The stock is now being driven more by its own demand problems (falling wholesale prices, weak property, youth rejection of baijiu) than by global capital flows. Watch the Feitian wholesale price, not just the exchange rate.</p></div>
 
     <div class="signal-grid">
-      <div class="signal-card">
-        <h4>All-time high</h4>
-        <div class="value bear">¥2,627.88</div>
-        <div class="note">Feb 2021 · valuation + liquidity peak</div>
-      </div>
       <div class="signal-card">
         <h4>Current price</h4>
         <div class="value">¥1,204.98</div>
@@ -166,11 +162,6 @@
         <h4>Drawdown</h4>
         <div class="value bear">-54.2%</div>
         <div class="note">Largest drawdown since 2012–14 anti-corruption</div>
-      </div>
-      <div class="signal-card">
-        <h4>5-year CAGR</h4>
-        <div class="value neutral">+3.5%</div>
-        <div class="note">Jul 2019 → Jul 2026, price-only</div>
       </div>
     </div>
 
@@ -313,7 +304,7 @@
           <li>The wholesale price of 飞天茅台 fell below ¥1,499 in late 2025 — a first.</li>
           <li>Property market is in distress; when property falls, baijiu gifting falls with it.</li>
           <li>If earnings growth drops to single digits, the P/E can fall further.</li>
-          <li>Yuan weakness and foreign outflows show no sign of reversing.</li>
+          <li>Yuan weakness has reversed (USDCNH is below 7.10), but Moutai's own demand problems are now larger than the currency factor.</li>
         </ul>
       </div>
     </div>
@@ -329,7 +320,7 @@
         <tr><td>Wholesale price</td><td>飞天茅台 wholesale price stable above ¥1,500</td><td class="bear">✗ No (~¥1,500–1,550, fragile)</td></tr>
         <tr><td>Inventory clearing</td><td>Distributors have finished destocking</td><td class="bear">✗ No</td></tr>
         <tr><td>Consumer spending</td><td>Retail sales growth &gt; 6% for 2 quarters</td><td class="bear">✗ No (~3.5–4%)</td></tr>
-        <tr><td>Yuan</td><td>USDCNH falls back below 7.10</td><td class="bear">✗ No (~7.30)</td></tr>
+        <tr><td>Yuan</td><td>USDCNH falls back below 7.10</td><td class="bull">✓ Yes (~6.79)</td></tr>
         <tr><td>Property market</td><td>Home sales/prices start recovering</td><td class="bear">✗ No</td></tr>
         <tr><td>Foreign money</td><td>Foreign investors start buying again</td><td class="neutral">~ Mixed</td></tr>
         <tr><td>Technical</td><td>Price holds above ¥1,200; reclaims ¥1,500</td><td class="neutral">~ Testing ¥1,200</td></tr>
@@ -337,7 +328,7 @@
     </table>
     <div class="callout warning">
       <h3>Practical implication</h3>
-      <p>Valuation is no longer the problem; demand visibility is. A tradable bottom probably requires at least two of: (1)飞天茅台批价 breaking back above ¥1,600, (2) CNH strengthening below 7.10, (3) two quarters of consumption acceleration, or (4) a clear property/policy catalyst. Until then, Moutai can remain “cheap and going cheaper.”</p>
+      <p>Valuation is no longer the problem; demand visibility is. CNH has already strengthened below 7.10 (~6.79), but the stock has not bounced — so currency alone is not enough. A tradable bottom probably needs at least two of: (1) 飞天茅台批价 breaking back above ¥1,600, (2) CNH staying below 7.10 and the stock actually following it up, (3) two quarters of consumption acceleration, or (4) a clear property/policy catalyst. Until then, Moutai can remain “cheap and going cheaper.”</p>
     </div>
 
     <div class="bottom-line">
@@ -461,6 +452,18 @@
     <div class="callout"><p><strong>Key insight:</strong> The stock went from ~¥970 in mid-2019 to a <strong>¥2,627.88 intraday peak</strong> in February 2021, then fell ~54% to ~¥1,205 by July 2026. Three things drove each leg: a global liquidity surge (2020), a domestic crackdown + youth-shift narrative (2021→2023), and a property/yuan double shock (2022→2025).</p></div>
 
     <h3>7.1 Ten-year annotated price history</h3>
+    <div class="signal-grid">
+      <div class="signal-card">
+        <h4>All-time high</h4>
+        <div class="value bear">¥2,627.88</div>
+        <div class="note">Feb 2021 · valuation + liquidity peak</div>
+      </div>
+      <div class="signal-card">
+        <h4>5-year CAGR</h4>
+        <div class="value neutral">+3.5%</div>
+        <div class="note">Jul 2019 → Jul 2026, price-only</div>
+      </div>
+    </div>
     <p>The chart below layers key events on top of the same share-price series — the 2018 deleveraging, the 2020 COVID liquidity wave, the Feb 2021 peak, the 2022 Shanghai lockdown, and the 2024–25 yuan/property shock. Use it to match each price move with a cause.</p>
     <figure class="chart-container image-chart" style="padding:0; overflow:hidden; min-height:auto;">
       <img src="../images/moutai-600519/moutai-10-year-annotated-chart.jpg" alt="Moutai 10-year price history with annotations" style="width:100%; height:auto; display:block;">
@@ -598,7 +601,7 @@
         <li>China retail sales growth — <a href="https://data.stats.gov.cn/" target="_blank" rel="noopener">NBS</a></li>
         <li>Gold historical prices — <a href="https://www.macrotrends.net/1333/historical-gold-prices-100-year-graph" target="_blank" rel="noopener">Macrotrends</a></li>
         <li>Gold historical prices (CNY) — <a href="https://www.guojijinjia.com/lishi/" target="_blank" rel="noopener">国际金价</a></li>
-        <li>USDCNH historical data — <a href="https://www.macrotrends.net/2575/us-dollar-chinese-yuan-exchange-rate-historical-chart" target="_blank" rel="noopener">Macrotrends</a></li>
+        <li>USDCNH / USD/CNY historical monthly data — <a href="https://www.theglobaleconomy.com/China/Dollar_exchange_rate/" target="_blank" rel="noopener">The Global Economy (Google Finance)</a>; current USDCNH rate from <a href="https://tw.tradingview.com/symbols/USDCNH/" target="_blank" rel="noopener">TradingView</a></li>
         <li>Moutai technical analysis / support levels — <a href="https://www.investing.com/equities/moutai-technical" target="_blank" rel="noopener">Investing.com</a></li>
         <li>East Money Moutai institutional holdings — <a href="https://data.eastmoney.com/gjdcg/stock/600519.html" target="_blank" rel="noopener">East Money</a></li>
         <li>Moutai 2026 price hike — <a href="https://freshadz.net/2026/03/30/da-kai-wang-yi-xin-wen-cha-kan-jing-cai-tu-pian-shi-ge-san-nian-fei-tian-mao-tai/" target="_blank" rel="noopener">NetEase / Freshadz</a></li>
@@ -851,6 +854,76 @@
             title: { display: true, text: 'Real estate (2019=100)', color: '#a855f7' },
             grid: { drawOnChartArea: false },
             ticks: { color: '#8b949e', callback: v => v }
+          }
+        }
+      }
+    });
+
+    const usdcnhLabels = ['Jan 2018','Feb 2018','Mar 2018','Apr 2018','May 2018','Jun 2018','Jul 2018','Aug 2018','Sep 2018','Oct 2018','Nov 2018','Dec 2018','Jan 2019','Feb 2019','Mar 2019','Apr 2019','May 2019','Jun 2019','Jul 2019','Aug 2019','Sep 2019','Oct 2019','Nov 2019','Dec 2019','Jan 2020','Feb 2020','Mar 2020','Apr 2020','May 2020','Jun 2020','Jul 2020','Aug 2020','Sep 2020','Oct 2020','Nov 2020','Dec 2020','Jan 2021','Feb 2021','Mar 2021','Apr 2021','May 2021','Jun 2021','Jul 2021','Aug 2021','Sep 2021','Oct 2021','Nov 2021','Dec 2021','Jan 2022','Feb 2022','Mar 2022','Apr 2022','May 2022','Jun 2022','Jul 2022','Aug 2022','Sep 2022','Oct 2022','Nov 2022','Dec 2022','Jan 2023','Feb 2023','Mar 2023','Apr 2023','May 2023','Jun 2023','Jul 2023','Aug 2023','Sep 2023','Oct 2023','Nov 2023','Dec 2023','Jan 2024','Feb 2024','Mar 2024','Apr 2024','May 2024','Jun 2024','Jul 2024','Aug 2024','Sep 2024','Oct 2024','Nov 2024','Dec 2024','Jan 2025','Feb 2025','Mar 2025','Apr 2025','May 2025','Jun 2025','Jul 2025','Aug 2025','Sep 2025','Oct 2025','Nov 2025','Dec 2025','Jan 2026','Feb 2026','Mar 2026','Apr 2026','May 2026','Jun 2026','Jul 2026'];
+    const usdcnhPrices = [764.54,725.62,683.62,662.53,751.13,731.46,726.44,659.19,730.00,548.90,565.00,590.01,689.60,755.01,853.99,945.00,890.00,984.00,972.60,1142.00,1150.00,1180.01,1129.00,1183.00,1052.80,1057.00,1111.00,1265.70,1366.60,1462.88,1678.18,1786.50,1668.50,1670.02,1713.91,1998.00,2116.18,2122.78,2009.00,2006.78,2218.00,2056.70,1678.99,1558.00,1830.00,1826.08,1930.77,2050.00,1887.00,1790.40,1719.00,1828.38,1804.03,2045.00,1898.44,1924.00,1872.50,1350.00,1599.00,1727.00,1845.76,1813.74,1820.00,1760.52,1628.90,1691.00,1880.58,1847.00,1798.55,1684.58,1791.50,1726.00,1604.91,1695.00,1702.90,1705.00,1648.45,1467.39,1421.28,1443.19,1748.00,1527.79,1525.74,1524.00,1434.99,1500.79,1561.00,1547.00,1522.00,1409.52,1421.67,1480.00,1443.99,1430.01,1450.50,1377.18,1401.00,1455.02,1450.00,1384.79,1326.00,1185.49,1204.98];
+    const usdcnhRate = [6.425,6.323,6.319,6.300,6.372,6.469,6.719,6.849,6.855,6.921,6.938,6.890,6.789,6.739,6.713,6.717,6.856,6.898,6.881,7.059,7.114,7.094,7.021,7.010,6.924,6.998,7.022,7.072,7.106,7.083,7.010,6.927,6.812,6.720,6.600,6.540,6.472,6.464,6.513,6.523,6.428,6.427,6.475,6.480,6.458,6.421,6.390,6.370,6.355,6.342,6.346,6.430,6.699,6.696,6.733,6.801,7.009,7.190,7.166,6.974,6.792,6.844,6.893,6.887,6.988,7.154,7.188,7.241,7.283,7.267,7.204,7.116,7.113,7.150,7.173,7.199,7.192,7.245,7.257,7.147,7.074,7.087,7.206,7.282,7.293,7.261,7.259,7.297,7.221,7.183,7.172,7.175,7.125,7.120,7.106,7.046,6.973,6.911,6.895,6.840,6.800,6.775,6.780];
+
+    new Chart(document.getElementById('usdcnhChart'), {
+      type: 'line',
+      data: {
+        labels: usdcnhLabels,
+        datasets: [
+          {
+            label: 'Moutai share price (CNY)',
+            data: usdcnhPrices,
+            borderColor: '#00d4aa',
+            backgroundColor: 'rgba(0,212,170,0.08)',
+            fill: true,
+            tension: 0.2,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            borderWidth: 2,
+            yAxisID: 'y'
+          },
+          {
+            label: 'USD/CNY',
+            data: usdcnhRate,
+            borderColor: '#f85149',
+            backgroundColor: 'transparent',
+            fill: false,
+            tension: 0.2,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            borderWidth: 2,
+            yAxisID: 'y1'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { labels: { color: '#c9d1d9' } },
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: ${ctx.dataset.yAxisID === 'y' ? '¥' + ctx.parsed.y.toFixed(2) : ctx.parsed.y.toFixed(3)}`
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: '#21262d' },
+            ticks: { color: '#8b949e', maxTicksLimit: 12 }
+          },
+          y: {
+            position: 'left',
+            title: { display: true, text: 'Moutai share price (CNY)', color: '#00d4aa' },
+            grid: { color: '#21262d' },
+            ticks: { color: '#8b949e', callback: v => '¥' + v }
+          },
+          y1: {
+            position: 'right',
+            title: { display: true, text: 'USD/CNY', color: '#f85149' },
+            grid: { drawOnChartArea: false },
+            ticks: { color: '#8b949e', callback: v => v.toFixed(2) },
+            min: 6.0,
+            max: 7.5
           }
         }
       }
