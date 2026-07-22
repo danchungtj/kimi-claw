@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国纸黄金关停 — 7月24日会发生什么</title>
+  <link rel="stylesheet" href="../research.css">
+  <script src="../../libs/chart.min.js"></script>
+  <style>
+    @font-face {
+      font-family: 'Kaiti';
+      src: url('../fonts/simkai.ttf') format('truetype');
+      font-display: swap;
+    }
+    body, h1, h2, h3, h4, h5, p, li, td, th, .stat-chip, .callout p, .bottom-line p {
+      font-family: 'Kaiti', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    .callout p strong { font-weight:700; color:#00d4aa; }
+    .callout.negative { border-left-color:#f85149; }
+    .callout.negative p strong { color:#f85149; }
+    .callout.warning { border-left-color:#fbbf24; }
+    .callout.warning p strong { color:#fbbf24; }
+    h2 { font-size:1.7rem; font-weight:700; }
+    h3 { font-size:1.2rem; font-weight:600; }
+    table.data-table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.92rem; }
+    table.data-table th { text-align:left; color:#8b949e; font-weight:600; padding:0.5rem 0.6rem; border-bottom:1px solid #30363d; }
+    table.data-table td { padding:0.55rem 0.6rem; border-bottom:1px solid #21262d; vertical-align:top; }
+    table.data-table tr:last-child td { border-bottom:none; }
+    .yes { color:#00d4aa; font-weight:700; }
+    .no { color:#f85149; font-weight:700; }
+    .watch { color:#fbbf24; font-weight:700; }
+    .scenario-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:1.25rem 0; }
+    .scenario-card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.1rem 1.2rem; }
+    .scenario-card h4 { margin:0 0 0.5rem; font-size:1.02rem; }
+    .scenario-card .prob { font-size:0.8rem; color:#8b949e; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.6rem; }
+    .scenario-card.a { border-top:4px solid #f85149; }
+    .scenario-card.b { border-top:4px solid #00d4aa; }
+    .scenario-card.c { border-top:4px solid #fbbf24; }
+    .scenario-card.a h4 { color:#f85149; }
+    .scenario-card.b h4 { color:#00d4aa; }
+    .scenario-card.c h4 { color:#fbbf24; }
+    .case-block { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.1rem 1.25rem; margin:1.1rem 0; }
+    .case-block h4 { margin:0 0 0.4rem; color:#e6edf3; font-size:1.05rem; }
+    .case-block .verdict { border-left:3px solid #58a6ff; padding:0.5rem 0.9rem; margin-top:0.7rem; background:rgba(88,166,255,0.06); font-size:0.95rem; }
+    .case-block .verdict strong { color:#58a6ff; }
+    /* Bottom Line — hero treatment */
+    .bottom-line {
+      position: relative;
+      background: linear-gradient(135deg, #1f1410 0%, #2a1a0a 40%, #3a2a0a 100%);
+      border: 1px solid #d29a22;
+      border-left: 6px solid #fbbf24;
+      border-radius: 12px;
+      padding: 1.75rem 2rem 1.5rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 0 0 1px rgba(251,191,36,0.15), 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .bottom-line::before {
+      content: "★  核心结论";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #fbbf24;
+      margin-bottom: 0.85rem;
+    }
+    .bottom-line h2 { margin:0 0 0.9rem; padding:0; border:none; color:#fbbf24; font-size:1.6rem; font-weight:800; letter-spacing:-0.01em; }
+    .bottom-line p { color:#f5e6c8; font-size:1.05rem; line-height:1.7; margin-bottom:1rem; }
+    .bottom-line p:last-child { margin-bottom:0; }
+    .bottom-line strong { color:#fde68a; font-weight:700; }
+    sup a { font-size:0.72rem; }
+    ol.references { margin-top:2.5rem; padding-top:1.5rem; border-top:2px solid #21262d; font-size:0.88rem; }
+    ol.references li { margin-bottom:0.55rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="top-nav">
+      <a href="../index.html" class="back-link">← 研究库</a>
+      <a href="index.html" class="back-link">← 经济与金融</a>
+      <a href="gold-price-outlook-zh.html" class="back-link">相关：黄金 H2 2026</a>
+      <a href="china-paper-gold-shutdown.html" class="lang-switch" style="margin-left:auto;">English</a>
+    </nav>
+
+    <header>
+      <div class="tag-line">深度研究 / 中国 / 黄金市场结构</div>
+      <h1>中国纸黄金关停</h1>
+      <p class="meta">中国各大银行将于 2026 年 7 月 24–31 日关闭所有零售上海黄金交易所（SGE）账户。我们核查了每一项指控、复盘了每一个历史先例,并梳理了这对中国境内黄金产品持有者意味着什么 · 88 条来源 · 2026 年 7 月</p>
+      <div class="stats-row">
+        <span class="stat-chip">金价:约 ¥876/克</span>
+        <span class="stat-chip red">较 1 月 29 日高点(¥1,224/克) −27.6%</span>
+        <span class="stat-chip">上海—伦敦价差:−¥48/克(正常)</span>
+        <span class="stat-chip">2026 年第一季度央行购金:244 吨</span>
+        <span class="stat-chip">零售保证金:140%(无杠杆)</span>
+      </div>
+    </header>
+
+    <section class="exec-summary">
+      <h2>摘要</h2>
+      <p>2026 年 2 月至 7 月间,中国所有主要银行陆续宣布关闭让零售客户交易上海黄金交易所(SGE)合约的"代理"业务。我们分析了这对中国黄金持有者意味着什么。</p>
+      <p><strong>核心发现:</strong></p>
+      <ul>
+        <li><strong>关停范围仅限上海黄金交易所(SGE)的交易所合约。</strong>银行账户本位的纸黄金、积存金、交易所交易基金(ETF)、实物金条、上海期货交易所(SHFE)期货均不受影响。<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-12">[12]</a></sup></li>
+        <li><strong>央行购金是真实的。</strong>2026 年第一季度 244 吨,黄金占储备 27%、美国国债 22%,香港金库目标 200 吨→2,000 吨 — 全部已核实。<sup><a href="#ref-17">[17]</a></sup><sup><a href="#ref-21">[21]</a></sup></li>
+        <li><strong>分裂是真实的 — 在实物,不在纸面。</strong>交易所官方价格低于伦敦 ¥48/克(正常)。但真金实物提取价飙升至每克 ¥6.1–7.0(7 月 18 日,较正常高出 400–500%)。黄金正从伦敦流向亚洲。<sup><a href="#ref-82">[82]</a></sup><sup><a href="#ref-94">[94]</a></sup></li>
+        <li><strong>协调是蓄意的。</strong>6 月 24 日宣布零售关停。7 月 7 日香港清算系统上线。中国工商银行(亚洲)当日完成 Delivery Connect 首批交易。7 月 24 日零售纸黄金消亡。<sup><a href="#ref-92">[92]</a></sup><sup><a href="#ref-93">[93]</a></sup></li>
+        <li><strong>历史的教训:</strong>纸面失败发生在赎回那一刻,而不是之前。1933、1968、1980、2020、2022 — 每一次裂痕都先在价格数据中显现。</li>
+        <li><strong>若你持有上海黄金交易所(SGE)合约:</strong>你将在你银行的截止日按市场价格获得现金。中国工商银行(ICBC)规则:他们按市场给予的任何价格卖出,多头仓位先被平仓,且你不能对时机提出异议。<sup><a href="#ref-76">[76]</a></sup></li>
+      </ul>
+      <div class="action-box">
+        <h3>核心要点</h3>
+        <p>中国正在构建一套平行体系:关停零售纸黄金交易,开放机构级实物交易。这不是 1933 年式的没收。这是 1968 年双层市场的反向构建 — 实物定价权东移,纸面基准留在西方。分裂发生在真金属价格中,而非纸面基准。你的黄金安全性,只取决于你所持具体产品的规则。第 7 节把每一类产品映射到其真实风险。本文不做买卖建议 — 只是决策框架。</p>
+      </div>
+    </section>
+
+    <div class="callout" style="background:rgba(88,166,255,0.08); border-left-color:#58a6ff;">
+      <h3 style="margin-top:0; color:#58a6ff;">黄金的两个价格(请先读此节)</h3>
+      <p><strong>价格一 — "定盘价"(纸面基准):</strong>这是上海黄金交易所每天设定的官方价格。可以把它理解为交易所内黄金合约的"标价"。银行和交易员用它来结算纸面合约。它通常紧贴伦敦价格 — 偏差在每克 ¥34–68 之间。</p>
+      <p><strong>价格二 — "实物提取溢价"(真金属):</strong>这是你为把真金条提取至上海金库实际支付的价格。当实物金属需求旺盛时,该价格高于定盘价。需求低迷时,可能低于定盘价。</p>
+      <p><strong>为何重要:</strong>有分析师声称纸面与实物价格正在分裂。我们核查了定盘价 — 它只低于伦敦 ¥48/克(正常)。但实物提取溢价却跳升至每克 ¥6.1–7.0。这正是分裂所在:纸面价格保持平静,真金属却变贵了。这正是 1968 年的开端。</p>
+    </div>
+
+    <h2>1. 事件 — 到底在关什么</h2>
+    <p>中国媒体报道确认了六家银行在 2026 年内分批设置的截止日。它们关停的都是同一件事:银行作为代理(代理)连接零售客户与上海黄金交易所(SGE)的渠道。<sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-77">[77]</a></sup></p>
+
+    <table class="data-table">
+      <tr><th>银行</th><th>公告日期</th><th>关停生效</th><th>备注</th></tr>
+      <tr><td>邮储银行(邮储)</td><td>2 月 11 日,2026</td><td>3 月 17 日(3 月 27 日前强制平仓)</td><td>率先行动<sup><a href="#ref-8">[8]</a></sup></td></tr>
+      <tr><td>平安银行(平安)</td><td>3 月 10 日,2026</td><td>6 月 10 日现货收盘 / 6 月 30 日最终</td><td>分阶段退出<sup><a href="#ref-7">[7]</a></sup></td></tr>
+      <tr><td>广发银行(广发)</td><td>6 月 22 日,2026</td><td>2026 年 6 月底</td><td>保证金最高:140%<sup><a href="#ref-4">[4]</a></sup></td></tr>
+      <tr><td>中国工商银行(ICBC)(工商)</td><td>6 月 24 日,2026</td><td><strong>7 月 24 日</strong>清算截止</td><td>规模最大;含 Au(T+N1/N2)<sup><a href="#ref-1">[1]</a></sup></td></tr>
+      <tr><td>中国建设银行(CCB)(建设)</td><td>6 月 25 日,2026</td><td><strong>7 月 24 日</strong></td><td>2020 年起逐步压降<sup><a href="#ref-77">[77]</a></sup></td></tr>
+      <tr><td>交通银行(BoCom)(交通)</td><td>6 月 30 日,2026</td><td><strong>7 月 24 日</strong></td><td>同样合约清单<sup><a href="#ref-77">[77]</a></sup></td></tr>
+      <tr><td>中国银行(BOC)(中国)</td><td>7 月 10 日,2026</td><td>7 月 31 日</td><td>最后一家大型行<sup><a href="#ref-6">[6]</a></sup></td></tr>
+    </table>
+
+    <p><strong>被关停的合约:</strong>Au99.99、Au100g、Au99.95、PGC30g(现货),以及 Au(T+D)、mAu(T+D)、Ag(T+D)、Au(T+N1)、Au(T+N2)(延期)。这些都是<em>交易所交易</em>的产品 — 银行只是你通往 SGE 的经纪商。截止日之后,平仓、卖出或提取实物的手机/在线通道将下线。<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-77">[77]</a></sup></p>
+
+    <p><strong>为何现在 — 官方说法:</strong>银行让你更难用借来的钱交易。2 月时开仓需要 80% 现金。到 6 月下旬需要 140% — 比仓位本身还多。这在关停之前就杀死了杠杆。<sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-11">[11]</a></sup>中国工商银行(ICBC)告诉记者,是上海黄金交易所本身决定关闭所有个人交易。银行只是在执行这一决定。<sup><a href="#ref-77">[77]</a></sup>中国建设银行(CCB)的公告显示,它在 2020 年停止接收新客户,2022 年停止新开仓。这是一场六年压降的终章,不是突发事件。<sup><a href="#ref-77">[77]</a></sup></p>
+
+    <h3>协调之问</h3>
+    <p>关停并非孤立发生。同一周,在同一条边界的另一侧:</p>
+    <ul>
+      <li><strong>6 月 24 日:</strong>中国工商银行(ICBC)和中国建设银行(CCB)宣布 7 月 24 日零售关停<sup><a href="#ref-1">[1]</a></sup></li>
+      <li><strong>7 月 3 日:</strong>香港交易所免收黄金期货手续费一年以吸引交易者<sup><a href="#ref-92">[92]</a></sup></li>
+      <li><strong>7 月 7 日:</strong>香港新的黄金清算系统上线;中国工商银行(ICBC)亚洲完成首批连接香港与上海的交易<sup><a href="#ref-93">[93]</a></sup></li>
+      <li><strong>7 月 24 日:</strong>零售纸黄金消亡</li>
+    </ul>
+    <p>与此同时,黄金正在流出伦敦:"大量黄金从伦敦、美国和欧洲流出,大型金条正被运往亚洲,以赶在新系统上线之前。"<sup><a href="#ref-92">[92]</a></sup></p>
+    <div class="callout warning"><p><strong>对同一时间表的两种解读:</strong>(1)巧合 — 官僚日程偶然对齐。(2)序列 — 先建好新的机构系统,再关闭旧的零售系统。第一种可能。第二种是一个规划者会做的事。</p></div>
+
+    <h3>实际关停的范围</h3>
+    <p>关停仅覆盖上海黄金交易所的交易所合约。下面的清单显示其范围之窄:<sup><a href="#ref-12">[12]</a></sup><sup><a href="#ref-79">[79]</a></sup></p>
+
+    <table class="data-table">
+      <tr><th>产品</th><th>中文</th><th>是否使用借来的钱?</th><th>交易场所</th><th>是否受影响?</th></tr>
+      <tr><td>SGE 延期合约</td><td>Au(T+D)、mAu、Ag(T+D)、T+N1/N2</td><td>是(曾经)</td><td>上海黄金交易所</td><td class="no">关停中</td></tr>
+      <tr><td>SGE 现货合约</td><td>Au99.99/100g/99.95、PGC30g</td><td>否</td><td>上海黄金交易所</td><td class="no">关停中</td></tr>
+      <tr><td>账户金</td><td>纸黄金 / 账户黄金</td><td>否</td><td>银行自有账本</td><td class="yes">正常</td></tr>
+      <tr><td>积存金</td><td>积存金</td><td>否</td><td>银行账本(关联世界黄金协会)</td><td class="yes">正常</td></tr>
+      <tr><td>黄金 ETF</td><td>黄金ETF(518880 等)</td><td>否</td><td>证券交易所</td><td class="yes">正常</td></tr>
+      <tr><td>实物金条/金币</td><td>实物金条/金币</td><td>否</td><td>网点、金店</td><td class="yes">正常</td></tr>
+      <tr><td>黄金期货</td><td>黄金期货</td><td>是</td><td>不同交易所(上海期货交易所)</td><td class="yes">正常</td></tr>
+    </table>
+
+    <div class="callout negative"><p><strong>对你自己持仓最重要的问题:</strong>你在这张表的哪一行?如果你持有纸黄金、积存金、交易所交易基金(ETF)或金条 — 7 月 24 日对你没有任何影响。如果你通过银行 App 持有上海黄金交易所(SGE)合约(通常标注为"代理贵金属"或"上金所"),你必须在你银行的截止日之前行动。第 7 节有完整矩阵。</p></div>
+
+    <h2>2. 1968 年的先例 — 真正的价格分裂长什么样</h2>
+    <p>与当前最接近的历史先例是 1968 年 3 月。这个故事界定了我们应该盯什么。<sup><a href="#ref-29">[29]</a></sup><sup><a href="#ref-30">[30]</a></sup></p>
+
+    <p>1961 年,八家中央银行组成伦敦黄金池,把金价维持在每克 ¥7.7 — 美国承担其中一半黄金。法国悄然退出,把美元换成了金属。1968 年 3 月,需求压垮了黄金池:据目击者 Neil Newitt 描述,在最后一周大约有 <strong>1,000 吨黄金易手</strong>,由美国空军飞机从纽约运往伦敦。<sup><a href="#ref-30">[30]</a></sup>周四 3 月 14 日,华盛顿请求伦敦关闭市场。周五,女王宣布紧急银行假日。<sup><a href="#ref-29">[29]</a></sup>那一周里,英格兰银行称重室的地面在涌入金条的重压下塌陷。<sup><a href="#ref-39">[39]</a></sup></p>
+
+    <p>随之产生的是<strong>双层市场</strong>:央行之间继续按 ¥7.7/克 交易,其他人则支付市场价格 — 几周内巴黎 ¥9.7/克、香港 ¥9.0/克。<sup><a href="#ref-31">[31]</a></sup>《纽约时报》很快把官方价格称为"日渐虚构的"。<sup><a href="#ref-48">[48]</a></sup>这套体系维持了三年,直到 1971 年 8 月尼克松关闭黄金窗口。到 1980 年 1 月,黄金达到 ¥185/克。<sup><a href="#ref-50">[50]</a></sup></p>
+
+    <div class="chart-container" style="min-height:520px;">
+      <canvas id="precedentChart"></canvas>
+    </div>
+    <div class="callout"><p><strong>关键洞见:</strong>双层体系让内部人以官方价格交易,其他人则按市场价格支付。这正是今天正在重演的剧本。关键细节:<strong>整个过程中价差一直在价格数据中可见</strong> — 到 1969 年,¥7.7/克 对 ¥9.7/克 已是公开信息。价格分裂藏不住。</p></div>
+
+    <h2>3. 当纸面失灵时 — 持有者实际拿到了什么</h2>
+    <p>我们复盘了每一个对商品的纸面索取权与实物市场相冲突的重大现代案例。每一个案例的核心问题是:<em>纸面持有者实际拿到了什么?</em></p>
+
+    <h3>3.1 主权案例</h3>
+
+    <div class="case-block">
+      <h4>美国,1933–34 — 顺序陷阱</h4>
+      <p>1933 年 4 月 5 日:第 6102 号行政命令强制要求 25 天内将金币、金条和黄金凭证交付给美联储,按面值以货币支付(¥4.5/克)。<sup><a href="#ref-40">[40]</a></sup>实际只有约一半流通金币被交出。<sup><a href="#ref-41">[41]</a></sup>真正关键的一步是:1934 年 1 月 31 日,官方价格被重置为 ¥7.7/克。4 月 5 日时 ¥6,800 可买 48 盎司黄金;九个月后只剩 28 盎司 — 对黄金"一夜"贬值 41%。财政部录得约 ¥190 亿利润。<sup><a href="#ref-42">[42]</a></sup><sup><a href="#ref-44">[44]</a></sup></p>
+      <div class="verdict"><strong>纸面持有者获得:</strong>按旧官方价格拿到的现金 — 然后眼睁睁看着这笔现金相对黄金损失 41% 的价值。没收不是抢;是顺序。先兑换,后重定价。</div>
+    </div>
+
+    <div class="case-block">
+      <h4>印度,1991 — 只有实物能解决主权危机</h4>
+      <p>外汇储备不足三周进口所需,印度将 47 吨黄金空运至英格兰银行、20 吨至瑞银,作为约 6 亿美元紧急贷款的抵押。<sup><a href="#ref-55">[55]</a></sup>议员们在议会落泪。这场危机逼迫了 1991 年的改革开放。<sup><a href="#ref-56">[56]</a></sup></p>
+      <div class="verdict"><strong>教训:</strong>当一个国家需要硬资产时,它押上的是金属 — 没人接受纸面索取权作为主权抵押。黄金的最终结算角色,连最爱囤金的国家都给予了证实。</div>
+    </div>
+
+    <div class="case-block">
+      <h4>印度,2013–15 — 成功的纸黄金</h4>
+      <p>为抑制实物需求,印度将进口关税从 1% 提至 10%,并实施 80:20 再出口规则。结果:国内溢价飙升、走私激增(约 335 吨),官方需求仍创纪录地达到 1,000 吨 — 政府于 2014 年 11 月承认失败。<sup><a href="#ref-58">[58]</a></sup><sup><a href="#ref-59">[59]</a></sup>2015 年推出主权黄金债券 — 纸黄金,8 年期,2.75% 利息,以市场价用卢比赎回。第一期于 2023 年 11 月赎回:₹2,684/克 → ₹6,132/克,回报 128% 另加利息,全额兑付,免税。<sup><a href="#ref-51">[51]</a></sup><sup><a href="#ref-52">[52]</a></sup></p>
+      <div class="verdict"><strong>纸面持有者获得:</strong>按完整市场价的现金赎回 — 最佳结果。但注意它为何奏效:<em>参考价格保持诚实</em>。SGB 持有者从未拿到金属;他们拿到的是按贴近实物市场价格计价的卢比。一种工具的好坏,只取决于它的参考价。</div>
+    </div>
+
+    <h3>3.2 市场结构案例</h3>
+
+    <div class="case-block">
+      <h4>白银,1980 — 裁判改规则</h4>
+      <p>亨特兄弟囤积了约 1.5 亿盎司实物(部分因害怕被没收而空运至苏黎世)以及约 2 亿盎司商品交易所(COMEX)期货 — 占全球非政府供应的三分之一。价格:¥1.3/克 → ¥11.0/克。<sup><a href="#ref-64">[64]</a></sup>1980 年 1 月 21 日,商品交易所(COMEX)实施<strong>白银 7 号规则:只能平仓交易</strong> — 不能开新多。几天内价格从 ¥10.7/克 跌至 ¥7.3/克。当时的报道发现,交易所董事会是在保护位高权重的<em>空头</em>会员 — 正面临追加保证金的投行。<sup><a href="#ref-63">[63]</a></sup>白银星期四(3 月 27 日):¥2.3/克,较高点 −80%。<sup><a href="#ref-64">[64]</a></sup></p>
+      <div class="verdict"><strong>纸面持有者获得:</strong>被强行平仓到一个下跌的市场里,价格救了对手盘。亨特兄弟的实物保住了;他们的期货没有。交易所不是中立的裁判。</div>
+    </div>
+
+    <div class="case-block">
+      <h4>黄金 EFP(期货转现货),2020 年 3 月 — "金价"不存在的日子</h4>
+      <p>新冠疫情关停了瑞士三家精炼厂(约占该地区产能 70%),并让运金的客运航班停飞。伦敦—商品交易所(COMEX)套利机制失灵:4 月期货相对伦敦现货出现 <strong>¥11–15/克溢价</strong>,正常为 ~¥0.3/克 — 40 年来最大的扭曲。现货买卖价差从 ¥0.1/克 飙升至最宽 ¥11/克。<sup><a href="#ref-66">[66]</a></sup><sup><a href="#ref-67">[67]</a></sup>新加坡 bullion 市场协会(SBMA)的 Jeremy East 称之为"前所未闻"。<sup><a href="#ref-66">[66]</a></sup></p>
+      <div class="verdict"><strong>纸面持有者获得:</strong>两个能运作的市场,但彼此之间没有可用的连接。约两周里,任何需要把纸面转换为实物 — 或在两者之间对冲的人 — 都要为这个缺口买单。纸面与实物的连接靠的是物流,不是法律。</div>
+    </div>
+
+    <div class="case-block">
+      <h4>WTI 原油,2020 年 4 月 — 纸面结算价跌破零</h4>
+      <p>库欣储油库满,即将到期的 5 月合约结算价为 <strong>−¥256/桶</strong> — 多头要付钱才能离场。零售 ETF USO 持有该合约 25%;它暂停交易,重组为另一只基金,自成立来跌 96%。盈透证券承担 ¥5.98 亿损失以覆盖客户负结算。<sup><a href="#ref-69">[69]</a></sup><sup><a href="#ref-70">[70]</a></sup><sup><a href="#ref-71">[71]</a></sup>同日:6 月合约 ¥139,布伦特 ¥174。只有到期的纸面合约变负。<sup><a href="#ref-69">[69]</a></sup></p>
+      <div class="verdict"><strong>纸面持有者获得:</strong>损失超过名义本金的 100% — 一份合约结算机制的产物,用真金白银支付。你的"价格敞口"好坏,只取决于你工具的到期机制。(这也是原油宝的先例:中国银行(BOC)的零售原油产品让客户亏掉比本金还多的钱,并让带杠杆的零售大宗商品产品在中国成为禁区。)</div>
+    </div>
+
+    <div class="case-block">
+      <h4>镍,2022 年 3 月 — 已成交的交易被删除</h4>
+      <p>青山控股约 15 万吨空头(约占市场八分之一)被逼空,价格从 ¥6.3/克 飙至 ¥21.9/克;峰值时其欠款约 ¥680 亿,全市场追加保证金通知达 ¥1,340 亿。3 月 8 日,LME 暂停镍交易并<strong>追溯性取消约 9,000 笔、价值约 ¥270 亿的交易</strong>,把价格倒回 ¥10.9/克 以下。<sup><a href="#ref-72">[72]</a></sup><sup><a href="#ref-73">[73]</a></sup>CEO Matthew Chamberlain:价格"显然没有反映现实"。<sup><a href="#ref-74">[74]</a></sup></p>
+      <div class="verdict"><strong>纸面持有者获得:</strong>在 ¥10.9/克–21.9/克 合法买入的多头,利润被一纸命令抹掉 — 为了救空头。当逼空威胁到交易所本身时,交易所会改写历史。</div>
+    </div>
+
+    <div class="callout negative"><p><strong>八个案例的共同模式:</strong>纸面不会慢慢失灵 — 它在结算那一刻失灵,赢的是那一边:它的失败会拖垮整个系统。中国零售纸黄金持有者不是系统性重要方;银行才是。预期结算条款会按银行的意愿书写:有序、以官方参考价、按他们的时间表。公告里确认的正是这样。</p></div>
+
+    <h2>4. 机制 — 为什么"纸面对实物"是个真问题</h2>
+    <p>结构性的论点值得我们剥去戏剧化色彩后认真审视。</p>
+
+    <p>西方金价是在这样的市场里发现的:绝大多数索取权是未分配的 — 现金结算、从不交付。商品交易所(COMEX)未平仓合约常常远超注册库存;在白银市场(更极端的案例),2026 年 3 月合约隐含约 5.28 亿盎司敞口,而注册覆盖率估计仅 14–43%。<sup><a href="#ref-62">[62]</a></sup><sup><a href="#ref-32">[32]</a></sup>伦敦的未分配体系规模更大,运作方式相同。一切正常 — 直到足够多的持有者同时要求提取金属,这正是 1968 年和 2020 年 3 月的样子。</p>
+
+    <p>与此同时,需求中心已经东移。央行在过去 11 个季度中有 10 个季度购金超过 200 吨<sup><a href="#ref-20">[20]</a></sup> — 而世界黄金协会自己也指出,报告的购买仅占估计央行需求的约 22%;其余未报告。<sup><a href="#ref-86">[86]</a></sup>中国连续 19 个月增持后报告 2,322 吨,但像 Jan Nieuwenhuijs 这样的研究者估计,实际与中国央行相关的持仓超过 5,000 吨。<sup><a href="#ref-86">[86]</a></sup>2014 年,上金所主席许罗德说得很直白:黄金"在东方被消费,却被西方定价……当中国在国际黄金市场拥有发言权时,黄金的真实价格才会显现。"<sup><a href="#ref-27">[27]</a></sup></p>
+
+    <p>而基础设施正在铺设:香港机场金库(200 吨,向三年 2,000 吨目标扩张)、7 月 7 日上线的香港贵金属中央清算系统(含摩根大通、汇丰等 11 家银行)、连接上海黄金交易所国际板的 Delivery Connect,以及由摩根、德意志、工行标准参与的"Loco Singapore"新加坡枢纽。<sup><a href="#ref-24">[24]</a></sup><sup><a href="#ref-25">[25]</a></sup><sup><a href="#ref-10">[10]</a></sup></p>
+
+    <div class="callout warning"><p><strong>公允的解读:</strong>定价版图正在被重画 — 香港的建设是真实且规模巨大的。但"另建替代场所"不等于"引爆现有场所"。基础设施往往在需要它之前几十年就开始建了。同样的事实也契合一个平淡的故事:中国想在一个不断增长的实物市场中分到更大一块。</p></div>
+
+    <h2>5. 两项检验 — 证据核查</h2>
+    <p>我们对照原始来源核查了每一项主要指控。结论如下;完整出处见"来源"。</p>
+
+    <table class="data-table">
+      <tr><th>指控</th><th>结论</th><th>记录显示</th></tr>
+      <tr><td>central banks bought 244t in Q1 2026</td><td class="yes">True</td><td>World Gold Council primary data; fastest in over a year; Poland/Uzbekistan/China top buyers<sup><a href="#ref-17">[17]</a></sup></td></tr>
+      <tr><td>"Strongest first quarter ever"</td><td class="watch">Slight embellishment</td><td>World Gold Council: "fastest in over a year" — Q1 2025 was ~237t<sup><a href="#ref-18">[18]</a></sup></td></tr>
+      <tr><td>200t+ in 10 of 11 quarters</td><td class="yes">True</td><td>World Gold Council quarterly series (chart below)<sup><a href="#ref-20">[20]</a></sup></td></tr>
+      <tr><td>Gold now &gt; US Treasuries in central bank reserves</td><td class="yes">True, with caveat</td><td>ECB: gold 27% vs US Treasuries 22% at end-2025 — but mostly valuation (gold +64% in 2025). At constant 2023 prices US Treasuries still leads 26–16. First time since 1996<sup><a href="#ref-21">[21]</a></sup><sup><a href="#ref-22">[22]</a></sup></td></tr>
+      <tr><td>Hong Kong vault expanding 200t → 2,000t</td><td class="yes">True (as a target)</td><td>Phase 1 done at 200t; 2,000t is a 3-year target announced Jan 2026<sup><a href="#ref-24">[24]</a></sup></td></tr>
+      <tr><td>2014 SGE chairman: "true price will be revealed"</td><td class="yes">True</td><td>Xu Luode, May 2014 — verbatim quote confirmed<sup><a href="#ref-27">[27]</a></sup></td></tr>
+      <tr><td>1968: 1,000t in the final week; BoE floor collapsed</td><td class="yes">True</td><td>London Bullion Market Association (LBMA) eyewitness; floor collapse documented in International Monetary Fund (IMF)-hosted history citing Green (1985)<sup><a href="#ref-30">[30]</a></sup><sup><a href="#ref-39">[39]</a></sup></td></tr>
+      <tr><td>Jan 2026: physical silver 40% above paper</td><td class="no">Conflicted</td><td>Sustained premium was ~10% (Commodity Exchange (COMEX) ¥20.1/g vs Shanghai ¥22.2/g on Jan 14). The 40% figure traces to a tweet during the Jan 30 crash day — a momentary print, not a market condition<sup><a href="#ref-32">[32]</a></sup><sup><a href="#ref-33">[33]</a></sup></td></tr>
+      <tr><td>central banks "selling Treasuries to buy gold"</td><td class="watch">Partially true</td><td>Russia (2018) and China (since 2013) cut US Treasuries holdings; but the global share shift is mostly price effect, not active selling<sup><a href="#ref-21">[21]</a></sup></td></tr>
+      <tr><td>1976: 335 oz bought a house; today ~106 oz</td><td class="yes">Math checks</td><td>Verified against Census/FRED: house ¥299k (335 oz), car 43 oz, gas 205 gal/oz, groceries 2 wk/oz<sup><a href="#ref-36">[36]</a></sup><sup><a href="#ref-38">[38]</a></sup></td></tr>
+    </table>
+
+    <div class="chart-container" style="min-height:520px;">
+      <canvas id="cbChart"></canvas>
+    </div>
+    <div class="callout"><p><strong>读数:</strong>央行购金是真实、持续且历史性的 — 2022–24 年均 1,000 吨以上,而 2010–21 年均仅 473 吨。2025 年放缓至 863 吨(价格创新高,连央行也怕高),Q1 2026 重新加速至 244 吨。这是真实的。</p></div>
+
+    <h3>决定性检验:上海是否在以不同方式为黄金定价?</h3>
+    <p>每一次历史性分裂都在官方价与市场价的价差中先行显现。现代对等物有两层:</p>
+    <ul>
+      <li><strong>The Fix (paper benchmark)</strong> — the exchange's official price. Normal: tracks London within ¥34–68 per gram.</li>
+      <li><strong>The Physical Delivery Premium (real metal)</strong> — what you pay to get actual bars delivered. Normal: ¥0.2–0.5 per gram above the fix.</li>
+    </ul>
+
+    <div class="chart-container" style="min-height:520px;">
+      <canvas id="spreadChart"></canvas>
+    </div>
+    <div class="callout"><p><strong>How to read this chart:</strong> The blue line shows the Shanghai Gold Exchange fix vs London (the paper benchmark). It stays flat near zero — normal. The gold bars show the physical delivery premium (real metal). It spikes in 2016 (import quotas), 2020 (COVID logistics), and now in July 2026. The 2026 spike is the largest since 2016.</p></div>
+
+    <div class="chart-container" style="min-height:520px;">
+      <canvas id="priceChart"></canvas>
+    </div>
+
+    <p><strong>The data as of July 18, 2026:</strong></p>
+    <ul>
+      <li><strong>The Fix:</strong> ¥876/g vs Europe ¥881/g — <strong>¥5/g below London</strong> (July 13). Normal.<sup><a href="#ref-82">[82]</a></sup></li>
+      <li><strong>Physical Delivery Premium:</strong> <strong>¥6.1–7.0 per gram</strong> for real bars delivered to Shanghai vaults (July 18). 400–500% above normal.<sup><a href="#ref-94">[94]</a></sup></li>
+      <li><strong>Gold flows:</strong> "Large amounts of gold flowing out of London, the US and Europe, while large gold bars are being shipped to Asia."<sup><a href="#ref-92">[92]</a></sup></li>
+      <li><strong>People's Bank of China buying:</strong> 14.9 tonnes in June — largest monthly increase since October 2023.<sup><a href="#ref-95">[95]</a></sup></li>
+    </ul>
+
+    <div class="callout negative"><p><strong>两个价格正在浮现 — 但不在大多数分析师看的地方。</strong>定盘价(纸面基准)保持平静。实物提取溢价(真金属)在飙升。这正是 1968 年的开端:官方价稳住,真金的市场价却更高。分裂在实物渠道,不在交易所。</p></div>
+
+    <h3>图 5:储备交叉 — 真实,但属估值效应</h3>
+    <div class="chart-container" style="min-height:520px;">
+      <canvas id="reservesChart"></canvas>
+    </div>
+    <div class="callout warning"><p><strong>关键要点:</strong>黄金超过美国国债成为最大储备资产(27% 对 22%,1996 年以来首次)是真实里程碑 — 但欧洲央行自己的拆解显示,这主要是 2025 年黄金 +64% 的价格上涨在起作用。按 2023 年不变价计算,美国国债仍以 26 比 16 领先。央行并未抛售美元;是它们的黄金在重新定价。<sup><a href="#ref-22">[22]</a></sup></p></div>
+
+    <h2>6. 三种情景</h2>
+    <div class="scenario-grid">
+      <div class="scenario-card a">
+        <h4>A — 蓄意的平行定价系统</h4>
+        <div class="prob">概率 ~35%</div>
+        <p>中国关闭零售纸黄金,同时建设机构级实物基础设施。不是压低价格的陷阱 — 而是向实物交割定价权的转移。</p>
+        <p><strong>支持:</strong>协调(零售关停与香港上线同月);实物提取溢价扩大(+¥6.1–7.0/克);黄金流向亚洲;中国工商银行(亚洲)首批 Delivery Connect 交易。<br><strong>反对:</strong>上海黄金交易所定盘价仍锚定;无零售兑换恐慌;给了 4–12 周缓冲期。</p>
+      </div>
+      <div class="scenario-card b">
+        <h4>B — 原油宝之后的风险管理</h4>
+        <div class="prob">概率 ~40%</div>
+        <p>带杠杆的零售交易所产品在 30% 来回波动后已不再合适。上金所想让零售退出;银行照办。</p>
+        <p><strong>支持:</strong>公告这么说;2 月起保证金逐级上调;建设银行自 2020 年起压降;正好是低风险产品仍开放。<br><strong>反对:</strong>时间聚合范围过广;香港建设同步;实物溢价扩大。</p>
+      </div>
+      <div class="scenario-card c">
+        <h4>C — 国内外市场分割</h4>
+        <div class="prob">概率 ~25%</div>
+        <p>没有全球分裂,但中国进一步切割:零售失去交易所通道,需求流向积存金/ETF,当进口配额收紧时国内溢价出现。</p>
+        <p><strong>支持:</strong>2016 年先例(+¥2.2–10.1/克 的几轮);印度 2013–15 模板;香港构建出"双桶"结构。<br><strong>反对:</strong>进口畅通(同比 +63%);尚未出现配额压力。</p>
+      </div>
+    </div>
+
+    <div class="callout"><p><strong>三种情景的共同点:</strong>(1)上海黄金交易所相关仓位在截止日按市场价被平仓 — 早行动意味着自己选择离场价;(2)其他渠道保持开放;(3)需要盯的是实物提取溢价,不是上海黄金交易所定盘价。</p></div>
+
+    <h2>7. 过去类似过渡中,金价发生了什么?</h2>
+    <p>对你的持仓最关键的问题:过去纸黄金体系破裂时,金价是涨还是跌?</p>
+
+    <table class="data-table">
+      <tr><th>事件</th><th>过渡期间</th><th>中期(1–3 年)</th><th>驱动因素</th></tr>
+      <tr><td><strong>1933–34 美国</strong>(EO 6102 → $35)</td><td class="yes">一夜 +69%(官方重定价)</td><td class="yes">到 1940 年代 +100%+</td><td>政府对美元相对黄金贬值</td></tr>
+      <tr><td><strong>1968–71 伦敦黄金池</strong></td><td class="yes">+26%($35→$44 自由市场)</td><td class="yes">+2,300%($35→$850 到 1980 年)</td><td>官方价消亡,市场价飙升</td></tr>
+      <tr><td><strong>1980 白银 7 号规则</strong></td><td class="no">−80%($50→$10.80)</td><td class="no">到 1985 年 −60%</td><td>去杠杆,强制平仓</td></tr>
+      <tr><td><strong>2020 年 3 月 EFP 断裂</strong></td><td class="yes">+15%($1,470→$1,700)</td><td class="yes">+25%($1,470→$2,070 到 2020 年 8 月)</td><td>物流恐慌,随后货币宽松</td></tr>
+      <tr><td><strong>2020 年 4 月 WTI 负油价</strong></td><td class="no">−100%+(仅纸面)</td><td class="yes">+200%(6 月合约 $20→$40+ 到 2021 年)</td><td>储油满,随后需求复苏</td></tr>
+      <tr><td><strong>2022 年 3 月 LME 镍</strong></td><td class="no">−50%(取消交易)</td><td class="no">到 2023 年 −30%</td><td>交易所保护空头,杀多头</td></tr>
+    </table>
+
+    <div class="callout"><p><strong>规律:</strong>当裂痕来自<em>官方重定价</em>(1933、1968),黄金会涨 — 而且大涨。当裂痕来自<em>去杠杆</em>(1980 白银、2022 镍),商品会暴跌。当是<em>物流问题</em>(2020 EFP),短期恐慌后复苏。中国的关停最接近 1933/1968 — 是蓄意的重定价,不是杠杆危机。但它是渐进发生的,不是一夜之间。</p></div>
+
+    <div class="callout warning"><p><strong>这对你的积存金意味着:</strong>如果这真的是 1968 式(实物定价权东移),金价中期应上涨。自 1 月以来的 27% 回撤可能正是"官方价缓慢消亡"阶段。你 −5.57% 的浮亏是银行账本产品的纸面损失 — 实物提取溢价说明真金属已经更贵了。问题在于你的银行账本债权是跟随实物价格还是纸面基准。</p></div>
+
+    <h2>8. 你在中国的选项 — 逐产品分析</h2>
+    <p>The answer to "what do I do with my paper gold" depends entirely on which product you hold. Find your row.</p>
+
+    <table class="data-table">
+      <tr><th>You hold</th><th>Affected?</th><th>If you do nothing</th><th>Your options</th></tr>
+      <tr>
+        <td><strong>SGE deferred</strong><br>Au(T+D), mAu, Ag(T+D), T+N1/N2</td>
+        <td class="no">Yes</td>
+        <td>Force-liquidated at prevailing market price after your deadline (Jul 24: ICBC/CCB/BoCom; Jul 31: BOC). Funds return to your linked account; withdraw margin balance separately.<sup><a href="#ref-76">[76]</a></sup></td>
+        <td>(1) Close it yourself before the deadline — you pick the price. (2) For spot contracts: request physical delivery before the window closes. (3) Let the desk liquidate — least price control; Industrial and Commercial Bank of China rules close longs first and you waive timing claims.</td>
+      </tr>
+      <tr>
+        <td><strong>SGE spot</strong><br>Au99.99/100g/99.95, PGC30g</td>
+        <td class="no">Yes</td>
+        <td>Same — sell/deliver channels go dark after the deadline.</td>
+        <td>Same as above, but physical withdrawal is the meaningful path here: this is exchange-deliverable metal, not a cash-only claim.</td>
+      </tr>
+      <tr>
+        <td><strong>纸黄金 / 账户金</strong> (bank book)</td>
+        <td class="yes">No</td>
+        <td>Nothing. Continues trading 24h on the bank's own book.<sup><a href="#ref-81">[81]</a></sup></td>
+        <td>Hold, or convert to 积存金 / ETF / physical at your own timing. Note: this is a claim on the bank, not allocated metal.</td>
+      </tr>
+      <tr>
+        <td><strong>积存金</strong> (accumulation)<br><em>e.g. 浙商积存金 via Alipay — the reader's product</em></td>
+        <td class="yes">No</td>
+        <td>Nothing. Continues trading; 24h via Alipay; no forced liquidation.<sup><a href="#ref-78">[78]</a></sup></td>
+        <td>Hold; redeem cash anytime (spread 3–16 RMB/g depending on bank); or convert to physical at branches (minimum 5g/10g/50g + 10–30 RMB/g conversion fee + processing). China Zheshang Bank raised conversion fees in June 2026. Risk rating C3→C2 at some banks (existing accounts grandfathered).<sup><a href="#ref-79">[79]</a></sup><sup><a href="#ref-89">[89]</a></sup><sup><a href="#ref-90">[90]</a></sup></td>
+      </tr>
+      <tr>
+        <td><strong>Gold ETFs</strong> (518880 etc.)</td>
+        <td class="yes">No</td>
+        <td>Nothing. Exchange-listed, tracks Shanghai Gold Exchange Au99.99.<sup><a href="#ref-80">[80]</a></sup></td>
+        <td>Hold. Cheapest ongoing exposure (~0.5–1%/yr, 万三 commissions). No physical conversion.</td>
+      </tr>
+      <tr>
+        <td><strong>Physical bars/coins</strong></td>
+        <td class="yes">No</td>
+        <td>Nothing.</td>
+        <td>Hold. Sell-back discount 3–5 RMB/g; cash transactions &gt;¥100k are reported; jewelry round-trips are punitive (−11% in one documented example).<sup><a href="#ref-79">[79]</a></sup></td>
+      </tr>
+      <tr>
+        <td><strong>Shanghai Futures Exchange gold futures</strong></td>
+        <td class="yes">No</td>
+        <td>Nothing. Different exchange, still open to retail.</td>
+        <td>The only remaining leveraged path — standard futures risk applies.</td>
+      </tr>
+    </table>
+
+    <h3>Decision framework — by what you believe</h3>
+    <ul>
+      <li><strong>If you believe Scenario A</strong> → speed matters. Convert SGE positions to <em>physical</em> (spot-contract delivery) or to 积存金-with-physical-redemption before the deadline. Note the logic: ETF and 纸黄金 are still paper on the same reference price you distrust.</li>
+      <li><strong>If you believe Scenario B</strong> → timing is convenience. Close SGE positions when the market suits you before the deadline; roll exposure into an ETF (cheapest) or hold cash.</li>
+      <li><strong>If you believe Scenario C</strong> → location matters. Domestic paper (积存金/ETF) is fine and may even catch domestic premium episodes; physical is the only hedge against the reference price itself.</li>
+      <li><strong>If you don't know</strong> → the robust move under all three: exit SGE products <em>early, at your chosen price</em>, and hold whatever exposure you keep in the channel whose failure mode you can live with — ETF (market risk), 积存金 (bank-book risk), or physical (liquidity risk).</li>
+    </ul>
+
+    <div class="callout warning"><p><strong>The one deadline that matters regardless of belief:</strong> if you hold Shanghai Gold Exchange contracts, the difference between acting and waiting is who picks your exit price — you, or the bank's liquidation desk on the final day. That is the only part of this entire story that is certain.</p></div>
+
+    <h2>9. 你的产品 — 浙商积存金(Zheshang Bank Gold Accumulation Plan)</h2>
+    <p>关于你实际持有的产品,以下是我们根据你分享的三张截图和浙商银行自身产品规则整理的全部信息。</p>
+
+    <h3>9.1 这是一个什么产品</h3>
+    <table class="data-table">
+      <tr><th>项目</th><th>值</th></tr>
+      <tr><td><strong>全名</strong></td><td>浙商银行积存金(China Zheshang Bank Gold Accumulation Plan)</td></tr>
+      <tr><td><strong>购买渠道</strong></td><td>支付宝 App → 浙商银行小程序(浙商银行(6705))</td></tr>
+      <tr><td><strong>产品类型</strong></td><td>银行账本黄金积存计划(积存金)。不是上金所交易所合约,不是 ETF,不是实物。</td></tr>
+      <tr><td><strong>发行方</strong></td><td>浙商银行(China Zheshang Bank),总行位于杭州的股份制商业银行</td></tr>
+      <tr><td><strong>标的</strong></td><td>以人民币/克计价的黄金,跟踪上海黄金交易所 Au99.99 参考价</td></tr>
+      <tr><td><strong>计价单位</strong></td><td>克。最低购买约 1 克或 ¥1,000,因渠道而异</td></tr>
+      <tr><td><strong>杠杆</strong></td><td>无。全额现金购买。</td></tr>
+      <tr><td><strong>实物提取</strong></td><td>可至浙商银行网点兑换为实物金条(5 克/10 克/50 克最低门槛 + 手续费)</td></tr>
+      <tr><td><strong>交易时间</strong></td><td>支付宝 24 小时(夜盘延伸至次日 02:00)</td></tr>
+    </table>
+
+    <h3>8.2 Your position (as of Jul 19, 2026)</h3>
+    <table class="data-table">
+      <tr><th>Metric</th><th>Value</th><th>Notes</th></tr>
+      <tr><td><strong>Holdings</strong></td><td>31.2563 g</td><td>~1.005 troy oz</td></tr>
+      <tr><td><strong>Average cost</strong></td><td>¥927.81 /g</td><td>Your dollar-cost-averaged entry</td></tr>
+      <tr><td><strong>Current price</strong></td><td>¥876.17 /g</td><td>CZB quote, Jul 19 02:30 CST</td></tr>
+      <tr><td><strong>Current value</strong></td><td>¥27,385.83</td><td>Displayed in your app</td></tr>
+      <tr><td><strong>Unrealized P&L</strong></td><td><span style="color:#f85149;">−¥1,614.17</span></td><td>−5.57% on cost</td></tr>
+      <tr><td><strong>Available balance</strong></td><td>¥38,006.35</td><td>Cash in linked account for further purchases</td></tr>
+      <tr><td><strong>Pending order</strong></td><td>1 预约单 (scheduled/limit order)</td><td>Visible in your app</td></tr>
+    </table>
+
+    <div class="chart-container" style="min-height:420px;">
+      <canvas id="positionChart"></canvas>
+    </div>
+
+    <h3>8.3 Cost structure — what you actually pay</h3>
+    <table class="data-table">
+      <tr><th>Cost layer</th><th>CZB rate</th><th>Industry range</th><th>Impact on you</th></tr>
+      <tr><td><strong>Buy-sell spread</strong></td><td>~0.07% (¥876.17 bid / ¥876.6 ask)</td><td>3–16 RMB/g depending on bank</td><td>Tight. ¥19 round-trip on your 31g.</td></tr>
+      <tr><td><strong>Redemption fee</strong></td><td>~0.5% (if selling back to bank)</td><td>0.5–1.5%</td><td>~¥137 if you cash out now</td></tr>
+      <tr><td><strong>Physical conversion fee</strong></td><td>10–30 RMB/g + processing</td><td>Same range; China Zheshang Bank raised fee June 2026</td><td>¥310–930 to convert your 31g to a small bar</td></tr>
+      <tr><td><strong>Minimum bar size</strong></td><td>5g / 10g / 50g</td><td>Standard</td><td>You clear 5g and 10g; 50g needs +18.7g more</td></tr>
+      <tr><td><strong>Conversion threshold</strong></td><td>Next-day appointment; 3–7 day branch prep</td><td>Standard</td><td>Not instant</td></tr>
+    </table>
+    <div class="callout"><p><strong>关键洞见:</strong>浙商的买卖价差很窄(0.07%),但实物兑换费才是真正的摩擦。一位银行高管告诉《大同晚报》:<em>"如果目的是持有实物,直接买金条比从积存金兑换更便宜。"</em>按你的规模,兑换成本 ¥310–930 — 约为你仓位价值的 1–3%。<sup><a href="#ref-89">[89]</a></sup></p></div>
+
+    <h3>9.4 风险画像</h3>
+    <ul>
+      <li><strong>市场风险:</strong>完整金价敞口。你 −5.57% 的浮亏是 2026 年 1 月高点穿透到定投成本的过程。</li>
+      <li><strong>银行风险:</strong>这是对浙商银行的债权,不是分配好的金属。若浙商银行破产,你是无担保债权人。(浙商银行是中型股份制银行,非国有大行。)</li>
+      <li><strong>流动性风险:</strong>支付宝 24 小时可交易,但实物兑换需网点预约 + 3–7 天准备。</li>
+      <li><strong>监管风险:</strong>低。积存金明确不受上金所关停影响。风险评级先上调(C3,2026 年 1 月)后下调(C2,2026 年 5 月);存量账户按原条款执行。<sup><a href="#ref-91">[91]</a></sup></li>
+      <li><strong>费用风险:</strong>浙商银行 2026 年 6 月上调兑换手续费,未通知存量客户(黑猫投诉 #17399005772)。<sup><a href="#ref-90">[90]</a></sup></li>
+      <li><strong>银行裁量风险:</strong>6 月的费用上调被应用于存量账户,毫无预警。浙商银行可随时更改兑换条款、最低门槛或费率。你的产品不会被强平 — 但单方面的银行决定依然可能影响你。<sup><a href="#ref-90">[90]</a></sup></li>
+    </ul>
+
+    <h3>9.5 你的选项,对应</h3>
+    <table class="data-table">
+      <tr><th>Action</th><th>What happens</th><th>Cost</th><th>Best if you believe</th></tr>
+      <tr><td><strong>Hold</strong></td><td>Nothing. Continue dollar-cost averaging (DCA) or wait.</td><td>Zero</td><td>Scenario B or C; gold recovers</td></tr>
+      <tr><td><strong>Add (dollar-cost averaging (DCA))</strong></td><td>Buy more at ¥876, lowering your ¥927.81 average</td><td>Spread only</td><td>Gold below fair value; long horizon</td></tr>
+      <tr><td><strong>Sell (cash out)</strong></td><td>Redeem at ¥876.17, realize −¥1,614 loss</td><td>Spread + ~0.5% fee (~¥137)</td><td>You need cash; or Scenario A (paper dies)</td></tr>
+      <tr><td><strong>Convert to physical</strong></td><td>Get 5g/10g/30g bars at China Zheshang Bank branch</td><td>¥310–930 + processing</td><td>Scenario A; you want metal in hand</td></tr>
+      <tr><td><strong>Switch to ETF</strong></td><td>Sell 积存金, buy 518880 gold ETF</td><td>Spread + exchange-traded fund management 0.5%/yr</td><td>You want lower cost, no physical ever</td></tr>
+    </table>
+
+    <div class="callout warning"><p><strong>The honest math on your position:</strong> You're down 5.57% because you dollar-cost averaging (DCA)'d into the Jan peak. Gold at ¥876/g is the same level as July 13. To break even, gold needs to rally ~5.9% to ¥927.81. That's not a prediction; it's just the arithmetic of your average cost.</p></div>
+
+    <h2>10. 需要关注的信号</h2>
+    <p>这一论点是可验证的。以下是观察仪表,以及它们当前的读数。</p>
+
+    <table class="data-table">
+      <tr><th>信号</th><th>它告诉你什么</th><th>当前读数</th><th>状态</th></tr>
+      <tr><td><strong>Physical delivery premium</strong></td><td>Shanghai vault bars vs London spot — the real split indicator</td><td><strong>+¥6.1–7.0/g (Jul 18)</strong></td><td class="yes">✓ Triggered</td></tr>
+      <tr><td>Shanghai Gold Exchange–London fix spread</td><td>Paper benchmark — stays anchored in normal times</td><td>−¥5/g (Jul 13)</td><td class="no">✗ Normal</td></tr>
+      <tr><td>People's Bank of China monthly additions</td><td>Official accumulation pace</td><td>19 straight months; June largest in 2.5 yrs<sup><a href="#ref-16">[16]</a></sup></td><td class="yes">✓</td></tr>
+      <tr><td>Reported vs estimated central bank demand</td><td>Off-book buying scale</td><td>Reported = ~22% of demand (Money Metals estimate; bullion dealer incentive caveat)<sup><a href="#ref-86">[86]</a></sup></td><td class="yes">✓ (structural)</td></tr>
+      <tr><td>Bank notice language</td><td>Motive check</td><td>Uniform "risk management"; 6-yr CCB wind-down<sup><a href="#ref-77">[77]</a></sup></td><td class="yes">✓ Supports B</td></tr>
+      <tr><td>Hong Kong vault + clearing buildout</td><td>Alternative pricing infrastructure</td><td>Hong Kong Precious Metals Central Clearing (HKPMCC) systemlive Jul 7; 11 banks; 2,000t target<sup><a href="#ref-25">[25]</a></sup></td><td class="yes">✓ (dual-use)</td></tr>
+      <tr><td>Physical bar availability at banks</td><td>Retail stress</td><td>Normal; no queues reported</td><td class="no">✗ No stress</td></tr>
+      <tr><td>积存金 / exchange-traded fund flows</td><td>Dislocation check</td><td>Trading normally</td><td class="no">✗ No dislocation</td></tr>
+      <tr><td>Silver paper:physical coverage</td><td>The tighter market — silver breaks first</td><td>Commodity Exchange (COMEX) coverage ~14–43%; 6th deficit year<sup><a href="#ref-62">[62]</a></sup></td><td class="watch">~ 关注</td></tr>
+      <tr><td>Gold lease rates / Gold Forward Offered Rate (GOFO)</td><td>Physical funding stress</td><td>Spiked in Jan squeeze; normal now</td><td class="watch">~ 关注</td></tr>
+      <tr><td>China import quotas</td><td>Scenario C trigger</td><td>Open — May imports +63% YoY<sup><a href="#ref-16">[16]</a></sup></td><td class="no">✗ Not triggered</td></tr>
+    </table>
+
+    <div class="callout"><p><strong>How to read this table:</strong> The <strong>physical delivery premium</strong> is now the top signal — it flipped from discount to +¥6.1–7.0/g in five days. The Shanghai Gold Exchange fix stays anchored (that's the paper benchmark). The two "watch" items (silver coverage, lease rates) are where a full break would show next. Screenshot the physical premium weekly.</p></div>
+
+    <h2>分裂 — 关键结论</h2>
+    <ul>
+      <li><strong>分裂是真的。</strong>实物提取溢价扩大到 ¥6.1–7.0/克(7 月 18 日),较正常高出 400–500%。交易所官方价格保持平静,而真金属正在变贵。</li>
+      <li><strong>这是 1968 年的反向版。</strong>实物定价权东移,纸面基准留在西方。不是 1933 年式的没收 — 是在平行建一套系统。</li>
+      <li><strong>协调是蓄意的。</strong>6 月 24 日宣布零售关停。7 月 7 日香港机构级清算上线。中国工商银行(亚洲)当日完成首批交易。7 月 24 日零售纸黄金消亡。</li>
+    </ul>
+
+    <div class="bottom-line">
+      <h2>核心结论</h2>
+      <p>事实无可争议。中国各大银行于 7 月 24–31 日关闭零售上海黄金交易所通道。央行以数十年来最快速度购金。黄金超过美国国债成为最大储备资产。香港建设金库和清算能力的规模,只有在实物定价权东移的前提下才说得通。</p>
+      <p><strong>每一次类似过渡中,黄金都涨了。</strong>1933 年(一夜 +69%)、1968–71 年(到 1980 年 +2,300%)、2020 年 3 月(到 8 月 +25%)。唯一出现的暴跌来自去杠杆 — 而那已经在 2 月份发生过了。</p>
+      <p><strong>关于你的浙商积存金:</strong>你不受 7 月 24 日影响。你持有的 31.2563 克、平均成本 ¥927.81/克,是银行账本上的债权,不是上海黄金交易所合约。实物提取溢价表明真金属已经比你账面跟踪的纸面价格更贵。如果这真的是 1968 式,你的银行账本债权应该跟随实物价格上行 — 但前提是浙商银行的参考价保持诚实。6 月的费用上调说明他们可以随时改条款。</p>
+      <p><strong>需要盯的信号:</strong>实物提取溢价。如果它持续高于 ¥6.4/克,双层市场已经到来,金价应上涨。如果它回落至 ¥1.1/克,这只是一次流动性事件,不是结构性转变。</p>
+    </div>
+
+    <h2>11. 附录</h2>
+    <h3>11.1 术语表</h3>
+    <ul>
+      <li><strong>SGE</strong> — 上海黄金交易所(Shanghai Gold Exchange)。中国的实物黄金交易所,受中国人民银行监管。交易可交割合约(如 Au99.99)和延期合约(如 Au(T+D))。</li>
+      <li><strong>代理业务</strong> — 正在被关闭的"银行作为经纪商"通道:你的银行把你的订单路由到上金所。</li>
+      <li><strong>纸黄金 / 账户金</strong> — 严格意义上的"纸黄金":银行自有账本上的一笔记录。无杠杆、无交付、不是交易所产品。<em>不受影响。</em></li>
+      <li><strong>积存金</strong> — 积存计划:以克为单位购买的银行账本黄金(工行版本 2010 年联合世界黄金协会推出),可在网点兑换现金或实物。<em>不受影响。</em></li>
+      <li><strong>Exchange for Physical (EFP,期货转现货)</strong> — 连接伦敦现货与商品交易所(COMEX)期货的互换。它在 2020 年 3 月出现的 ¥15/克 断裂,是纸面/实物分裂的现代模板。</li>
+      <li><strong>双层市场</strong> — 1968–71 年的安排:央行按官方价格交易,其他人按市场价格交易。这是"黄金存在两个价格"(¥7.7/克 对 ¥9.7/克)可以共存数年的历史证据。</li>
+      <li><strong>原油宝</strong> — 中国银行(BOC)的零售原油纸面产品,2020 年 4 月结算价穿越零,客户倒欠钱。本次清理的国内先例。</li>
+    </ul>
+
+    <h3>11.2 浙商积存金 — 产品规格</h3>
+    <p>浙商银行积存金的条款,汇编自浙商银行产品文档及 2026 年行业对比。</p>
+
+    <table class="data-table">
+      <tr><th>项目</th><th>浙商银行积存金条款</th><th>来源</th></tr>
+      <tr><td><strong>Product name</strong></td><td>浙商银行积存金 (CZB Gold Accumulation Plan)</td><td>China Zheshang Bank product page</td></tr>
+      <tr><td><strong>Access channel</strong></td><td>Alipay app → 浙商银行 mini-program (浙商银行(6705))</td><td>User screenshot</td></tr>
+      <tr><td><strong>Minimum purchase</strong></td><td>1 gram or ~¥1,000 (varies by channel)</td><td>SMZDM 2026 guide<sup><a href="#ref-96">[96]</a></sup></td></tr>
+      <tr><td><strong>Buy fee</strong></td><td>0% (no handling fee; profit from spread only)</td><td>SMZDM 2026 guide<sup><a href="#ref-96">[96]</a></sup></td></tr>
+      <tr><td><strong>Sell/redemption fee</strong></td><td>0.4% (below industry standard 0.5%)</td><td>SMZDM 2026 guide<sup><a href="#ref-96">[96]</a></sup></td></tr>
+      <tr><td><strong>Trading hours</strong></td><td>Extended: some channels to 4:00 AM next day (longest in industry)</td><td>SMZDM 2026 guide<sup><a href="#ref-96">[96]</a></sup></td></tr>
+      <tr><td><strong>Physical conversion minimum</strong></td><td>10 grams (industry: ICBC 20g, CCB 5g/10g, BOC 10g)</td><td>SMZDM 2026 guide<sup><a href="#ref-96">[96]</a></sup></td></tr>
+      <tr><td><strong>Physical conversion fee</strong></td><td>10–30 RMB/g + processing (raised June 2026 without notice)</td><td>黑猫投诉 #17399005772<sup><a href="#ref-90">[90]</a></sup></td></tr>
+      <tr><td><strong>Risk rating required</strong></td><td>C3 (balanced) or above for new accounts (Jan 2026); existing accounts grandfathered</td><td>SMZDM 2026 guide<sup><a href="#ref-96">[96]</a></sup></td></tr>
+      <tr><td><strong>Spread (buy-sell)</strong></td><td>~0.07% (¥0.5–0.7/g at current prices; among tightest in industry)</td><td>User screenshot; SMZDM 2026<sup><a href="#ref-97">[97]</a></sup></td></tr>
+      <tr><td><strong>Redemption settlement</strong></td><td>T+0 (real-time) for cash; T+1 to T+2 for physical conversion appointment</td><td>China Zheshang Bank product rules</td></tr>
+      <tr><td><strong>Physical bar sizes</strong></td><td>10g, 20g, 50g, 100g (subject to branch inventory)</td><td>China Zheshang Bank branch network</td></tr>
+      <tr><td><strong>Branch network</strong></td><td>Limited (China Zheshang Bank is joint-stock, ~300 branches vs ICBC 16,000+); physical conversion requires appointment + 3–7 day prep</td><td>SMZDM 2026 guide<sup><a href="#ref-96">[96]</a></sup></td></tr>
+      <tr><td><strong>Fee hike precedent</strong></td><td>June 2026: conversion fee raised without SMS/phone notification to existing customers (complaint filed, citing 3-month notice rule violation)</td><td>黑猫投诉 #17399005772<sup><a href="#ref-90">[90]</a></sup></td></tr>
+    </table>
+
+    <div class="callout"><p><strong>Key insight for the reader:</strong> China Zheshang Bank's 积存金 is cost-competitive (0% buy fee, 0.4% sell fee, tight spread, longest trading hours) but has two structural weaknesses: (1) limited branch network for physical conversion, and (2) demonstrated willingness to change terms without notice. The 10g conversion minimum is industry-standard, but the June fee hike shows the conversion cost can move against you.</p></div>
+
+    <div class="callout warning"><p><strong>What to watch:</strong> CZB's next fee adjustment. The June 2026 complaint cited 商业银行服务价格管理办法 Article 23 — banks must give 3 months notice for fee increases and notify via SMS/phone. If CZB follows this rule going forward, you'll get warning. If they don't, you may not.</p></div>
+
+    <h3>11.3 本站相关阅读</h3>
+    <ul>
+      <li><a href="gold-price-outlook-zh.html">黄金价格展望:2026 下半年</a> — 多空目标位与宏观驱动因素。</li>
+      <li><a href="kweichow-moutai-600519-zh.html">贵州茅台深度分析</a> — 含黄金与 A 股相关性章节。</li>
+    </ul>
+
+    <h2>来源</h2>
+    <ol class="references">
+      <li id="ref-1"><a href="https://finance.sina.com.cn/jjxw/2026-06-24/doc-inienpne3123743.shtml">证券时报 via Sina — Industrial and Commercial Bank of China notice verbatim</a>, 2026-06-24</li>
+      <li id="ref-2"><a href="https://finance.sina.com.cn/wm/2026-06-25/doc-inieqnay1096531.shtml">中国基金报 — Industrial and Commercial Bank of China notice + margin timeline + gold price context</a>, 2026-06-25</li>
+      <li id="ref-3"><a href="http://finance.sina.cn/2026-06-24/detail-iniepeir8201132.d.html">中新经纬 — timeline of all bank adjustments + analyst quotes</a>, 2026-06-24</li>
+      <li id="ref-4"><a href="https://finance.sina.com.cn/jjxw/2026-06-27/doc-inievzuq4586965.shtml">中国经营报 — CCB + industry tally; Guangfa 140% margin</a>, 2026-06-27</li>
+      <li id="ref-5"><a href="https://www.0515yc.cn/ycweb/2026/1378880.html">Bank notice round-up — CCB/ICBC/CGB/PSBC margin hikes</a>, 2026-06-27</li>
+      <li id="ref-6"><a href="https://www.bank-of-china.com/fimarkets/bi2/202607/t20260710_25678330.html">Bank of China official notice — effective 2026-07-31</a>, 2026-07-10</li>
+      <li id="ref-7"><a href="https://finance.biggo.jp/news/FjXJ25wBvbjfYyetvDnY">Ping An phase-out notice + 12-bank tally + margin table</a>, 2026-03-11</li>
+      <li id="ref-8"><a href="https://www.psbc.com/cn/grfw/tzlc/gjs/gjscpfwgg/index.html">PSBC official notice archive — Feb 11 announcement, Mar 27 force-close</a>, 2026</li>
+      <li id="ref-9"><a href="http://www.gold.org.cn/sc1227/scyw/202606/t20260625_201257_wap.html">中国黄金协会 — Industrial and Commercial Bank of China notice</a>, 2026-06-25</li>
+      <li id="ref-10"><a href="https://newaustrianeconomics.com/forum/34-china-margin-above-100-physical-clearing">New Austrian Economics — margin escalator timeline, Hong Kong vault, Singapore hub, PBOC 2,322t</a>, 2026-06-30</li>
+      <li id="ref-11"><a href="https://finance.sina.com.cn/roll/2026-06-25/doc-inieqsme2619098.shtml">金十数据/每经 — per-bank margin table + analyst quotes</a>, 2026-06-25</li>
+      <li id="ref-12"><a href="https://finance.eastmoney.com/a/202607013790301039.html">理财周刊 — product taxonomy: what's closing vs unaffected; alternatives</a>, 2026-07-01</li>
+      <li id="ref-13"><a href="https://biznews.sohu.com/a/1042765317_120817609">期货小褚 — 积存金 unaffected; ICBC–WGC product detail</a>, 2026-06-28</li>
+      <li id="ref-14"><a href="https://m.cngold.org/bank/xw10598333.html">金投银行 — 纸黄金 definition + bank comparison</a>, 2026-07-02</li>
+      <li id="ref-15"><a href="https://coindesk.cc/china-banks-suspend-retail-paper-gold-trading-on-shanghai-gold-exchange-after-july-24-74423.html">Crypto Briefing — English summary; SGE retail account pause since 2020</a>, 2026-07</li>
+      <li id="ref-16"><a href="https://m.youtube.com/watch?v=y7OepyF-bbI">EconomicAlerts — gold price path, May imports 163t (+63% YoY), PBOC June addition</a>, 2026-07-18</li>
+      <li id="ref-17"><a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q1-2026">World Gold Council — Gold Demand Trends Q1 2026 (primary): 244t central bank buying</a>, 2026-04-29</li>
+      <li id="ref-18"><a href="https://www.tradingview.com/news/forexlive:310811e79094b:0-icymi-central-banks-buy-244-tons-of-gold-in-q1-at-fastest-pace-in-over-a-year/">InvestingLive/Forexlive — "fastest pace in over a year"; March −12% biggest since 2008</a>, 2026-04</li>
+      <li id="ref-19"><a href="https://crypto.peoplentools.com/central-banks-bought-244-tonnes-of-gold-in-q1-2026-as-storage-strategies-shift-toward-domestic-vault-186488.html">CB storage trends; Goldman $5,400 YE forecast</a>, 2026</li>
+      <li id="ref-20"><a href="https://discoveryalert.com.au/central-bank-gold-buying-de-dollarization-2026-reserves/">Discovery Alert — 200t+ in 10 of 11 quarters; 1,000t/yr 2022–24; 863t 2025</a>, 2026</li>
+      <li id="ref-21"><a href="https://gulfnews.com/business/markets/us-dollar-loosens-grip-on-central-bank-reserves-worldwide-as-gold-takes-over-1.500613257">Gulf News on ECB "International role of the euro" — gold 27% vs US Treasuries 22%; USD assets 57%</a>, 2026-06</li>
+      <li id="ref-22"><a href="https://finance.sina.com.cn/wm/2026-06-03/doc-iniaarqx1103598.shtml">第一财经 on ECB report — constant-2023-price caveat (US Treasuries 26% vs gold 16%); WGC $4T vs $3.9T, first since 1996</a>, 2026-06-03</li>
+      <li id="ref-23"><a href="https://discoveryalert.com.au/central-banks-gold-dollar-reserves-de-dollarization-2026/">Discovery Alert — OMFIF + WGC 2026 CB surveys: 82% hold gold, 89% expect reserves to rise</a>, 2026</li>
+      <li id="ref-24"><a href="https://www.quinlanandassociates.com/wp-content/uploads/2026/04/A-Golden-Opportunity-Realising-Hong-Kongs-Global-Gold-Hub-Ambitions.pdf">Quinlan & Associates — HK 2,000t target ≈ 40% of 2025 global demand; Singapore "The Reserve" cautionary parallel</a>, 2026-04</li>
+      <li id="ref-25"><a href="https://spar.gold/de/blog/articles/hongkong-gold-clearing-asien-goldmarkt">SPAR — Hong Kong Precious Metals Central Clearing (HKPMCC) systemtrial ops 2026-07-07; 11 banks; BOCHong Kong vault; Delivery Connect; HAU ticker</a>, 2026-07</li>
+      <li id="ref-26"><a href="https://m.baike.com/wiki/%E9%A6%99%E6%B8%AF%E9%BB%84%E9%87%91%E4%B8%AD%E5%A4%AE%E6%B8%85%E7%AE%97%E7%B3%BB%E7%BB%9F/7600589143975264266">HK central clearing history — 2025-12 announcement; 2026-01-26 SGE MoU; John Lee 2,000t speech</a></li>
+      <li id="ref-27"><a href="https://investmentresearchdynamics.com/financial-markets/gold-silver-and-the-mining-stocks-are-showing-signs-of-life/">IRD — Xu Luode quote verbatim, 2014-05-15</a>, 2014</li>
+      <li id="ref-28"><a href="https://blackboxpolitics.substack.com/p/china-preparing-to-replace-usd">Blackbox Politics — Xu Luode quote corroboration</a></li>
+      <li id="ref-29"><a href="https://en.m.wikipedia.org/wiki/London_Gold_Pool">London Gold Pool — formation 1961, collapse timeline, bank holiday, two-tier, Nixon Shock</a></li>
+      <li id="ref-30"><a href="https://www.lbma.org.uk/alchemist/issue-77/neil-newitt-another-world">London Bullion Market Association (LBMA) Alchemist #77 — Neil Newitt eyewitness: ~1,000t in the final week; two-week closure</a></li>
+      <li id="ref-31"><a href="https://content.time.com/time/subscriber/article/0,33009,828475,00.html">Time, "Speculative Stampede" — 200t single-day record; Paris $44.36; HK $40.71; Swiss vault walls</a>, 1968-03-22</li>
+      <li id="ref-32"><a href="https://gold-standard.org/insights/the-silver-market-dislocation-what">Gold-Standard.org — Jan 2026 silver data: Commodity Exchange (COMEX) $91.78 vs Shanghai $101.54 (~10.6% premium); coverage 43%</a>, 2026-01-14</li>
+      <li id="ref-33"><a href="https://www.coinfi.com/news/1771299/silver-trading-at-two-prices-heres-why-shanghai-is-40-higher">CoinFi — the 40% silver premium claim, traced to a 2026-01-30 tweet</a>, 2026-01-30</li>
+      <li id="ref-34"><a href="https://www.mexc.co/en-IN/news/601517">Cryptopolitan — Jan 30 crash: silver −34% in 24h; gold $5,597→$4,686</a>, 2026-01-30</li>
+      <li id="ref-35"><a href="https://fred.stlouisfed.org/">FRED / London Bullion Market Association (LBMA) historical gold prices — 1976 average $124.80</a></li>
+      <li id="ref-36"><a href="https://fred.stlouisfed.org/data/ASPMW">US Census via FRED — 1976 average new-home price ≈ $44,200</a></li>
+      <li id="ref-37"><a href="https://www.retrowow.co.uk/social_history/70s/cost_1976_usa.php">RetroWow — 1976 US prices: existing-home avg $38,100; Ford LTD $4,780; groceries</a></li>
+      <li id="ref-38"><a href="https://fred.stlouisfed.org/data/APU000074714">FRED — 1976 gasoline monthly $0.592–0.623/gal</a></li>
+      <li id="ref-39"><a href="https://goldobserver.com/news/how-londons-gold-pool-collapse-in-1968-foreshadowed-the-gold-price-and-the-citys-decline/">GoldObserver (Jan Nieuwenhuijs) — BoE floor collapse, citing International Monetary Fund (IMF)-hosted history / Green (1985); RAF transfers</a></li>
+      <li id="ref-40"><a href="https://www.presidency.ucsb.edu/documents/executive-order-6102-requiring-gold-coin-gold-bullion-and-gold-certificates-be-delivered">Executive Order 6102 full text</a>, 1933-04-05</li>
+      <li id="ref-41"><a href="https://thinkbynumbers.org/government-spending/fdr-gold-confiscation/">ThinkByNumbers — EO 6102 → GRA timeline; ~50–55% surrender rate; SCOTUS 1935</a></li>
+      <li id="ref-42"><a href="https://www.adamfergusson.com/when-moneys-worth-dies/">Adam Fergusson — GRA mechanics; Treasury ~$2.81B windfall</a></li>
+      <li id="ref-43"><a href="https://www.hindustantimes.com/business/gold-converted-to-currency-in-1933-in-the-us-as-fdr-issued-executive-order-6102-to-check-economic-hardship-during-great-depression-101754009708702">Hindustan Times — $20.67→$35 retelling, +69.33%</a></li>
+      <li id="ref-44"><a href="https://donlindich.com/advice/the-lost-value-of-gold-certificates-and-executive-order-6102/">Don Lindich — $1,000: 48oz → 28oz; 41% purchasing-power loss</a></li>
+      <li id="ref-45"><a href="https://kiwisolidgold.co.nz/1933-gold-confiscation-can-it-happen-again/">Kiwi Solid Gold — 1933 retrospective</a></li>
+      <li id="ref-46"><a href="https://mises.org/mises-wire/gold-and-monetary-order">Mises Institute — GRA and gold-clause abrogation</a></li>
+      <li id="ref-47"><a href="https://www.federalreservehistory.org/essays/london-gold-pool">Federal Reserve History — London Gold Pool; July 1969: official $35 vs free $44</a></li>
+      <li id="ref-48"><a href="https://www.nytimes.com/1969/01/01/archives/35gold-appraisal-of-a-level-held-since-1934.html">NYT — "$35 gold: appraisal of a level held since 1934" ("increasingly fictitious")</a>, 1969-01-01</li>
+      <li id="ref-49"><a href="https://imf-primo.hosted.exlibrisgroup.com/permalink/f/9mar1f/01International Monetary Fund (IMF)_ALMA51264002280001971">International Monetary Fund (IMF) — two-tier system 1968–71; CB pledge; liquidity premium estimates</a></li>
+      <li id="ref-50"><a href="https://en.wikipedia.org/wiki/Nixon_shock">Nixon Shock — August 15, 1971; gold freed from $35 anchor; $850 by Jan 1980</a></li>
+      <li id="ref-51"><a href="https://website.rbi.org.in/kn/web/rbi/-/press-releases/sovereign-gold-bond-2015-16-35364">RBI — Sovereign Gold Bond 2015 press release (primary): 8yr, 2.75%, IBJA-price redemption</a>, 2015-10-30</li>
+      <li id="ref-52"><a href="https://www.icicidirect.com/research/equity/finace/the-first-batch-of-sovereign-gold-bond-investors-have-passed-with-flying-colors">ICICI Direct — first SGB tranche: ₹2,684/g → ₹6,132/g; 128% + interest; 10.88% CAGR</a>, 2023-12</li>
+      <li id="ref-53"><a href="https://www.financetom.com/finance/indias-first-sovereign-gold-bonds-to-net-investors-128-returns-over-8-years-90574.htm">FinanceTom — SGB 128% return corroboration; launched "to reduce demand for physical gold"</a>, 2023-11-27</li>
+      <li id="ref-54"><a href="https://www.kotakneo.com/support/how-to-apply-for-a-premature-redemption-of-sgb/">Kotak Neo — SGB premature redemption mechanics</a></li>
+      <li id="ref-55"><a href="https://en.wikipedia.org/wiki/1991_Indian_economic_crisis">1991 Indian economic crisis — 47t to BoE + 20t to UBS as collateral; forex &lt; 3 weeks</a></li>
+      <li id="ref-56"><a href="https://theprint.in/pageturner/excerpt/how-chandra-shekhar-govt-and-rbi-hatched-a-plan-to-lease-out-indias-gold-in-1991/">ThePrint — how the Chandra Shekhar govt and RBI pledged India's gold in 1991</a></li>
+      <li id="ref-57"><a href="https://singaporeinformer.com/amp/indias-1991-gold-sale-how-47-tons-saved-the-economy/">Singapore Informer — 47t pledge, $900M borrowing</a>, 2026-05-19</li>
+      <li id="ref-58"><a href="https://discoveryalert.com.au/india-gold-buying-freeze-import-duty-rbi-signals-2026/">Discovery Alert — India 2013 duty/80:20 history + 2026 freeze: $20+ premium; Modi voluntary appeal May 10</a>, 2026-05-12</li>
+      <li id="ref-59"><a href="https://www.mining.com/how-indias-war-on-gold-backfired-83670/">Mining.com — "How India's war on gold backfired": duties 1%→10%; $294B paper loss estimate; record 1,000t demand</a>, 2013-10-04</li>
+      <li id="ref-60"><a href="https://scispace.com/pdf/modelling-the-impact-of-government-policies-on-import-on-1840kxsnh0.pdf">ARIMA study — 2013 duty impact on Indian domestic gold price</a></li>
+      <li id="ref-61"><a href="https://www.iimaglobal.org/hindi/sites/default/files/2024-10/WP-2024-08-01%20(4).pdf">IIMA Working Paper — India's gold policy evolution 1947–2018; 20:80 "era of confusion"</a>, 2024-08</li>
+      <li id="ref-62"><a href="https://c.m.163.com/news/a/L0NID2RM0556NQTC.html">周子衡 — Rule 7 mechanics; 2025–26 Commodity Exchange (COMEX) silver coverage (~14%); Silver Institute deficits</a>, 2026-07-01</li>
+      <li id="ref-63"><a href="https://reason.com/1980/06/01/the-silver-trading-caper/">Reason (contemporaneous) — "The Silver Trading Caper": Commodity Futures Trading Commission (CFTC)/Comex insiders, short-member protection, $49→$33.50</a>, 1980-06</li>
+      <li id="ref-64"><a href="https://de.wikipedia.org/wiki/Silberspekulation">Hunt silver speculation — 150Moz physical + 200Moz futures; Rule 7 liquidation-only; Silver Thursday $10.80</a></li>
+      <li id="ref-65"><a href="https://www.bayes-cid.com/pdf/issues/2023-summer/publications/Page-19_24-CID-Summer-2023_Bredin-etal.pdf">Bredin, Salvador, Potì (J. Commodity Markets) — little manipulation evidence; speculation dominated</a></li>
+      <li id="ref-66"><a href="https://sbma.org.sg/news/the-day-the-efp-broke/">Singapore Bullion Market Association (SBMA) / Jeremy East — "The Day the Exchange for Physical (EFP) Broke": $50–70 premium vs normal $1.50; mechanics</a>, 2020-03-26</li>
+      <li id="ref-67"><a href="https://financialpost.com/pmn/business-pmn/cmes-new-contract-no-quick-fix-for-gold-market-turmoil-traders-say">Reuters via Financial Post — London Bullion Market Association (LBMA) 400oz request; WGC Reade "not an immediate fix"; biggest premium in 40 yrs</a>, 2020-03-25</li>
+      <li id="ref-68"><a href="https://www.fxempire.com/forecasts/article/breaking-down-the-link-between-gold-cme-future-and-otc-spot-640701">FXEmpire — Swiss refinery suspensions (3 majors, ~70% of regional supply)</a>, 2020-03-25</li>
+      <li id="ref-69"><a href="https://www.thejakartapost.com/news/2020/04/21/devastating-oil-glut-sends-prices-into-negative-wall-street-down">AFP — WTI settles −$37.63; June $20.43; Brent $25.57; Cushing full</a>, 2020-04-21</li>
+      <li id="ref-70"><a href="https://www.accesswire.com/586899/responsible-disclosure-guidelines">Schall Law — USO held 25% of May contract; −25.1% halt; down 96% since inception</a>, 2020-04-24</li>
+      <li id="ref-71"><a href="https://www.newswire.ca/news-releases/shareholder-alert-pomerantz-law-firm-investigates-claims-on-behalf-of-investors-of-united-states-oil-fund-lp-uso-857853044.html">Pomerantz — USO billions in losses; strategy abandonment; IBKR $88M loss</a>, 2020-07-13</li>
+      <li id="ref-72"><a href="https://ktvz.com/money/cnn-business-consumer/2022/07/12/how-a-chinese-metal-tycoon-imploded-the-nickel-market-and-walked-away-with-billions/">CNN Business — Tsingshan full narrative: 150kt short; $29k→$100k; 9,000 trades/$4B cancelled; $1B settlement</a>, 2022-07-12</li>
+      <li id="ref-73"><a href="https://wtvbam.com/2022/07/14/factbox-extracts-from-court-documents-in-lme-nickel-legal-case/">Reuters — LME court docs: $19.7B peak margin; $472M Elliott/Jane Street suit</a>, 2022-07-14</li>
+      <li id="ref-74"><a href="https://amp.scmp.com/business/banking-finance/article/3172377/london-metal-exchange-ceo-nickel-surge-threatened-market">SCMP — Chamberlain: prices "clearly didn't reflect reality"</a>, 2022-03-30</li>
+      <li id="ref-75"><a href="http://m.ce.cn/gp/gd/202203/16/t20220316_37405587.shtml">中国证券报 — Antaike analysis: 此镍非彼镍; 27% of Class 1 nickel Russian; LME 15% limits after</a>, 2022-03-16</li>
+      <li id="ref-76"><a href="https://v.icbc.com.cn/userfiles/resources/icbc/zygg/download/2026/gz_2026.pdf">Industrial and Commercial Bank of China 强行平仓和风险控制规则 (2026年版) — forced liquidation at market price; longs first; client waivers</a>, 2026</li>
+      <li id="ref-77"><a href="http://finance.sina.cn/2026-06-30/detail-iniffcps6596259.d.html">21世纪经济报道 — BoCom Jul 24; "SGE decided to shut all individual trading"; CCB wind-down since 2020/2022</a>, 2026-06-30</li>
+      <li id="ref-78"><a href="https://www.icbc.com.cn/page/721854323272482828.html">Industrial and Commercial Bank of China 积存金 FAQ (primary) — 2010 WGC launch; cash or physical redemption; 1g min</a></li>
+      <li id="ref-79"><a href="https://post.m.smzdm.com/p/axkp6xx3/">2026 channel comparison — Shenzhen six red lines; ¥100k cash reporting; C3 re-rating; cost structures</a>, 2026-06-23</li>
+      <li id="ref-80"><a href="https://gold.hexun.com/2026-07-04/224528893.html">和讯 — gold ETF vs 积存金: fees, delivery, trading hours</a>, 2026-07-04</li>
+      <li id="ref-81"><a href="https://caifuhao.eastmoney.com/news/20250314155029250265020">Eastmoney — channel primer: 纸黄金 24h no-delivery; ETF 0.3–0.5%; 积存金 limits</a>, 2025-03-14</li>
+      <li id="ref-82"><a href="https://www.goldreporter.de/china-spread-goldmarkt-13-juli-2026/marktbericht-gold/260036/">Goldreporter — China-spread weekly: SGE $4,055 vs Europe $4,062 (−$7); PBOC buys over-the-counter (OTC) not via exchanges</a>, 2026-07-14</li>
+      <li id="ref-83"><a href="https://www.bullionworld.in/documents/reports/Gold_Demand_Trends_Q2_2025.pdf">WGC Gold Demand Trends Q2 2025 (primary table)</a>, 2025-07</li>
+      <li id="ref-84"><a href="https://biz-file.com/f/2510/Gold_Demand_Trends_Q3'25_FINAL.pdf">WGC Gold Demand Trends Q3 2025 (primary table; revised quarterly CB series)</a>, 2025-10-30</li>
+      <li id="ref-85"><a href="https://china.gold.org/goldhub/research/gold-demand-trends/2026/01/29/19452/19466">WGC Gold Demand Trends Q4 2025 — Q4 230t; FY2025 863t vs 2024 1,092t; Poland top buyer 102t</a>, 2026-01-29</li>
+      <li id="ref-86"><a href="https://www.advisorperspectives.com/commentaries/2025/05/09/central-banks-stockpiling-gold-q1">AdvisorPerspectives/Money Metals — reported purchases only ~22% of central bank demand; People's Bank of China official 2,292t vs est. &gt;5,000t</a>, 2025-05-09</li>
+      <li id="ref-87"><a href="https://www.fxtorch.com/posts/2026/07/11/2030-shanghai-london-otc-gold-the-weekend-basis-fracture-at-4106/">FXTORCH — weekend implied SGE premium +$1.2–1.5; spot ref $4,106.69</a>, 2026-07-11</li>
+      <li id="ref-88"><a href="https://lawrieongold.com/major-gold-price-divergence-between-shanghai-and-london/">Lawrie Williams (Sharps Pixley) — 2016 SGE premium episodes +$10–46; import-quota squeeze; purity tenor caveat</a></li>
+      <li id="ref-89"><a href="http://www.dtnews.cn/jj/system/2026/07/08/030031735.shtml">大同晚报 — 积存金 cost breakdown: spread 3–16 RMB/g by bank; physical conversion +10–30 RMB/g; 5g/10g/50g minimums; "if goal is physical, buy bars directly"</a>, 2026-07-08</li>
+      <li id="ref-90"><a href="https://tousu.sina.cn/complaint/view/17399005772/?sld=afae4929a5477513d6b9280b29bde4b3">黑猫投诉 — China Zheshang Bank raised 积存金→physical conversion fee June 2026 without notifying existing customers</a>, 2026-06-25</li>
+      <li id="ref-91"><a href="https://m.icbc.com.cn/page/1073564898170699776.html">ICBC official notice — 积存金 risk rating: C1→C3 (Jan 2026) → C2 (May 2026); existing accounts grandfathered</a>, 2026-02-13</li>
+      <li id="ref-92"><a href="http://www.aastocks.com/en/mobile/news.aspx?newsid=now.1531716&newssource=aafn">AASTOCKS — HK gold clearing launch July 7; "large amounts of gold flowing out of London, US and Europe"</a>, 2026-07-03</li>
+      <li id="ref-93"><a href="https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/asia/download/tc/2026/press20260707c.pdf">Industrial and Commercial Bank of China (Asia) press release — first Delivery Connect trades with Shanghai Gold Exchange International Board; 13 institutions</a>, 2026-07-07</li>
+      <li id="ref-94"><a href="https://www.fxtorch.com/posts/2026/07/18/1030-shanghailondon-otc-premium-widens-as-weekend-dark-liquidity-fragments/">FXTORCH — Shanghai physical kilobar premium $28–32/oz over London AM fix; "genuine physical demand"</a>, 2026-07-18</li>
+      <li id="ref-95"><a href="https://www.chinadailyasia.com/hk/article/636637">China Daily — People's Bank of China added 480,000 oz (14.9t) in June, largest since Oct 2023; World Gold Council: Asian markets growing in price discovery</a>, 2026-07-17</li>
+      <li id="ref-96"><a href="https://post.m.smzdm.com/p/awm49mr2/">SMZDM — 2026 7-bank 积存金开户攻略: CZB 0% buy fee, 0.4% sell fee, 10g conversion minimum, longest trading hours (to 4AM)</a>, 2026-01-26</li>
+      <li id="ref-97"><a href="https://post.m.smzdm.com/p/a4qve3v8/">SMZDM — 积存金 hidden costs: spread comparison by bank (CZB among tightest); C3 risk rating requirement; fee structures</a>, 2026-06-15</li>
+    </ol>
+  </div>
+
+  <script>
+    Chart.defaults.color = '#8b949e';
+    Chart.defaults.borderColor = '#21262d';
+    Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+
+    const tooltipBase = {
+      backgroundColor: '#161b22', titleColor: '#e6edf3', bodyColor: '#c9d1d9',
+      borderColor: '#30363d', borderWidth: 1, padding: 10
+    };
+    const legendBase = { labels: { color: '#c9d1d9', usePointStyle: true, padding: 14 } };
+
+    // ── Chart 1: 1968–1980 precedent ────────────────────────────
+    new Chart(document.getElementById('precedentChart'), {
+      type: 'line',
+      data: {
+        labels: ['1968','1969','1970','1971','1972','1973','1974','1975','1976','1977','1978','1979','1980'],
+        datasets: [
+          { label: 'Free-market gold (annual avg, ¥/g)', data: [8.5,9.0,7.9,9.0,12.7,21.2,34.8,35.2,27.3,32.3,42.2,67.1,134.5],
+            borderColor: '#fbbf24', backgroundColor: 'rgba(251,191,36,0.12)', fill: true, tension: 0.3, pointRadius: 3 },
+          { label: 'Official price (¥7.7 → ¥9.2)', data: [7.7,7.7,7.7,7.7,8.3,9.2,9.2,9.2,9.2,9.2,9.2,9.2,9.2],
+            borderColor: '#8b949e', borderDash: [6,5], fill: false, pointRadius: 0, tension: 0 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: legendBase,
+          tooltip: tooltipBase,
+          title: { display: true, color: '#e6edf3', font: { size: 14, weight: '600' },
+            text: '1968–1980: the official price died slowly while the market price ran (pool collapse → two-tier → Nixon → ¥185/g)' }
+        },
+        scales: {
+          y: { title: { display: true, text: '¥/g (avg)' }, ticks: { callback: v => '¥' + v } },
+          x: { title: { display: true, text: 'Mar 1968 pool collapse · 1971 Nixon Shock' } }
+        }
+      }
+    });
+
+    // ── Spread history: Shanghai Gold Exchange fix vs physical delivery premium ────
+    new Chart(document.getElementById('spreadChart'), {
+      data: {
+        labels: ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', 'Jul 2026'],
+        datasets: [
+          { type: 'line', label: 'SGE Fix vs London (paper benchmark)', data: [-1.1, -0.6, -0.5, 0.5, 0, -0.5, 0.2, 0.6, -0.2, -0.9, -1.5],
+            borderColor: '#58a6ff', backgroundColor: 'rgba(88,166,255,0.1)', fill: true, tension: 0.3, pointRadius: 4 },
+          { type: 'bar', label: 'Physical Delivery Premium (real metal)', data: [10.1, 1.7, 1.1, 1.3, 15.3, 2.6, 1.7, 2.2, 3.3, 3.9, 7.0],
+            backgroundColor: c => c.dataIndex === 10 ? '#f85149' : 'rgba(251,191,36,0.8)',
+            borderColor: c => c.dataIndex === 10 ? '#f85149' : '#fbbf24', borderWidth: 1 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: legendBase, tooltip: tooltipBase,
+          title: { display: true, color: '#e6edf3', font: { size: 14, weight: '600' },
+            text: 'Shanghai vs London: The Two Prices of Gold (2016–2026). Blue = paper benchmark (fix). Gold bars = physical delivery premium. Red = July 2026 spike.' }
+        },
+        scales: {
+          y: { title: { display: true, text: '¥ per gram premium/discount' }, ticks: { callback: v => '¥' + v } },
+          x: { title: { display: true, text: 'Year' } }
+        }
+      }
+    });
+
+    // ── Chart 3: Central bank quarterly net purchases ───────────
+    new Chart(document.getElementById('cbChart'), {
+      data: {
+        labels: ["Q1'23","Q2'23","Q3'23","Q4'23","Q1'24","Q2'24","Q3'24","Q4'24","Q1'25","Q2'25","Q3'25","Q4'25","Q1'26"],
+        datasets: [
+          { type: 'bar', label: 'Net purchases (t)',
+            data: [284,173,364,216,305,202,200,365,242,172,220,230,244],
+            backgroundColor: c => c.dataIndex === 12 ? '#fbbf24' : 'rgba(0,212,170,0.75)',
+            borderColor: c => c.dataIndex === 12 ? '#fbbf24' : '#00d4aa', borderWidth: 1 },
+          { type: 'line', label: '200t level', data: Array(13).fill(200),
+            borderColor: '#f85149', borderDash: [5,5], pointRadius: 0, fill: false }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: legendBase, tooltip: tooltipBase,
+          title: { display: true, color: '#e6edf3', font: { size: 14, weight: '600' },
+            text: 'Central bank net purchases, quarterly (t) — WGC. Gold bar = Q1 2026 (244t). 200t+ in 10 of last 11 quarters.' }
+        },
+        scales: { y: { title: { display: true, text: 'tonnes' } } }
+      }
+    });
+
+    // ── Chart 2: 2024–Jul 2026 annotated price ──────────────────
+    new Chart(document.getElementById('priceChart'), {
+      type: 'line',
+      data: {
+        labels: ["Jan'24","Apr'24","Jul'24","Oct'24","Jan'25","Apr'25","Jul'25","Oct'25","Dec'25","Jan 29 '26","Jan 30 '26","Mar '26","Jun 24 '26","Jul 13 '26"],
+        datasets: [
+          { label: 'Spot gold (¥/g)', data: [444,509,523,599,612,717,722,875,951,1224,1025,940,866,887],
+            borderColor: '#fbbf24', backgroundColor: 'rgba(251,191,36,0.10)', fill: true, tension: 0.35,
+            pointRadius: c => c.dataIndex >= 9 ? 5 : 3, pointStyle: c => c.dataIndex >= 9 ? 'triangle' : 'circle' }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: legendBase,
+          tooltip: { ...tooltipBase, callbacks: { label: c => ' ¥' + c.parsed.y.toLocaleString() + '/g' } },
+          title: { display: true, color: '#e6edf3', font: { size: 14, weight: '600' },
+            text: '2024 → Jul 2026: ATH ¥1,224/g (Jan 29) → crash day → −30% → ¥887/g. Markers = bank notice window.' }
+        },
+        scales: { y: { ticks: { callback: v => '¥' + v.toLocaleString() } } }
+      }
+    });
+
+    // ── Chart 5: Gold vs US Treasuries share of global reserves ───────────
+    new Chart(document.getElementById('reservesChart'), {
+      type: 'bar',
+      data: {
+        labels: ['At market value (end-2025)', 'At constant 2023 prices'],
+        datasets: [
+          { label: 'Gold', data: [27, 16], backgroundColor: 'rgba(251,191,36,0.8)', borderColor: '#fbbf24', borderWidth: 1 },
+          { label: 'US Treasuries', data: [22, 26], backgroundColor: 'rgba(88,166,255,0.8)', borderColor: '#58a6ff', borderWidth: 1 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: legendBase,
+          tooltip: { ...tooltipBase, callbacks: { label: c => ' ' + c.dataset.label + ': ' + c.parsed.y + '% of international reserves' } },
+          title: { display: true, color: '#e6edf3', font: { size: 14, weight: '600' },
+            text: 'Gold vs US Treasuries, share of global reserves (ECB, June 2026). The crossover is mostly a valuation effect.' }
+        },
+        scales: { y: { max: 30, ticks: { callback: v => v + '%' }, title: { display: true, text: '% of international reserves' } } }
+      }
+    });
+
+    // ── Position chart: your 浙商积存金 ─────────────────────────
+    new Chart(document.getElementById('positionChart'), {
+      type: 'line',
+      data: {
+        labels: ['Your avg cost', 'Current price', 'Break-even'],
+        datasets: [
+          { label: '¥/g', data: [927.81, 876.17, 927.81],
+            borderColor: ['#f85149', '#fbbf24', '#00d4aa'],
+            backgroundColor: ['rgba(248,81,73,0.2)', 'rgba(251,191,36,0.2)', 'rgba(0,212,170,0.2)'],
+            pointRadius: 8, pointStyle: 'circle',
+            borderWidth: 2, fill: false }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { ...tooltipBase, callbacks: { label: c => ' ¥' + c.parsed.y.toFixed(2) + '/g' } },
+          title: { display: true, color: '#e6edf3', font: { size: 14, weight: '600' },
+            text: 'Your 31.2563g position: cost ¥927.81 vs current ¥876.17 (−5.57%). Break-even requires +5.9% rally.' }
+        },
+        scales: { y: { min: 850, max: 950, ticks: { callback: v => '¥' + v } } }
+      }
+    });
+  </script>
+</body>
+</html>
