@@ -29,10 +29,13 @@
     .yes { color:#00d4aa; font-weight:700; }
     .no { color:#f85149; font-weight:700; }
     .watch { color:#fbbf24; font-weight:700; }
-    .scenario-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1rem; margin:1.25rem 0; }
+    .scenario-grid { display:flex; flex-direction:column; gap:1rem; margin:1.25rem 0; }
     .scenario-card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.1rem 1.2rem; }
-    .scenario-card h4 { margin:0 0 0.5rem; font-size:1.02rem; }
+    .scenario-card h4 { margin:0 0 0.5rem; font-size:1.05rem; }
     .scenario-card .prob { font-size:0.8rem; color:#8b949e; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.6rem; }
+    .scenario-card p { margin-bottom:0.4rem; }
+    .scenario-card ul { margin:0.3rem 0 0.6rem 1.1rem; padding:0; }
+    .scenario-card li { margin-bottom:0.3rem; line-height:1.5; }
     .scenario-card.a { border-top:4px solid #f85149; }
     .scenario-card.b { border-top:4px solid #00d4aa; }
     .scenario-card.c { border-top:4px solid #fbbf24; }
@@ -271,7 +274,7 @@
     <div class="chart-container" style="min-height:520px;">
       <canvas id="spreadChart"></canvas>
     </div>
-    <div class="callout"><p><strong>How to read this chart:</strong> The blue line shows the Shanghai Gold Exchange fix vs London (the paper benchmark). It stays flat near zero — normal. The gold bars show the physical delivery premium (real metal). It spikes in 2016 (import quotas), 2020 (COVID logistics), and now in July 2026. The 2026 spike is the largest since 2016.</p></div>
+    <div class="callout"><p><strong>如何读这张图:</strong>蓝线为上海黄金交易所定盘价对伦敦的价差(纸面基准)。它保持在零附近 — 正常。金色柱为实物提取溢价(真金属)。它在 2016 年(进口配额)、2020 年(新冠物流)以及本次 2026 年 7 月飙升。2026 年的飙升是 2016 年以来最大的一次。</p></div>
 
     <div class="chart-container" style="min-height:520px;">
       <canvas id="priceChart"></canvas>
@@ -298,24 +301,84 @@
       <div class="scenario-card a">
         <h4>A — 中国想自己定黄金的真实价格</h4>
         <div class="prob">概率 ~35%</div>
-        <p>现在的黄金"官方"价格是在伦敦和纽约定的 — 主要是交易纸面合约的人在定,不是真正拿金属的人在定。中国正在香港和上海建一套自己的系统,在那里是真金白银地交割。通过关闭零售纸黄金交易通道,中国把人往实物方向赶。如果中国成功了,黄金价格将由真正手里有实物的人来定 — 而不是由拿着纸面合约的人来定。这可能推高金价。</p>
-        <p><strong>为什么说得通:</strong>零售关停和香港上线发生在同一个月。上海实物提取溢价跳升了 400–500%。黄金正从伦敦流向亚洲。<br><strong>为什么可能不对:</strong>交易所官方价格还是正常的。没有人恐慌。银行给了 4–12 周缓冲期 — 这不像是要困住你的做法。</p>
+        <p><strong>这是什么意思:</strong></p>
+        <ul>
+          <li>现在的黄金"官方"价格是在伦敦和纽约定的 — 主要是交易纸面合约的人在定,不是真正拿金属的人在定。</li>
+          <li>中国正在香港和上海建一套自己的系统,在那里是真金白银地交割。</li>
+          <li>通过关闭零售纸黄金交易通道,中国把人往实物方向赶。</li>
+          <li>如果中国成功了,黄金价格将由真正手里有实物的人来定 — 而不是由拿着纸面合约的人来定。这可能推高金价。</li>
+        </ul>
+        <p><strong>为什么说得通:</strong></p>
+        <ul>
+          <li>零售关停和香港上线发生在同一个月。</li>
+          <li>上海实物提取溢价跳升了 400–500%。</li>
+          <li>黄金正从伦敦流向亚洲。</li>
+        </ul>
+        <p><strong>为什么可能不对:</strong></p>
+        <ul>
+          <li>交易所官方价格还是正常的。</li>
+          <li>没有人恐慌。</li>
+          <li>银行给了 4–12 周缓冲期 — 这不像是要困住你的做法。</li>
+        </ul>
       </div>
       <div class="scenario-card b">
         <h4>B — 银行在原油宝之后自保</h4>
         <div class="prob">概率 ~40%</div>
-        <p>2020 年原油宝灾难让零售客户亏掉了比本金还多的钱 — 因为那个产品用了借来的钱(杠杆)。之后,中国监管层让银行把高风险产品的现金门槛从 80% 提到 140% — 意思是你要拿出的现金比仓位本身还多。零售客户不交易了。银行一看交易量空了,就想:"我们还开着干嘛?"于是就关了。这不过是一个银行在砍一条亏钱的产品线。</p>
-        <p><strong>为什么说得通:</strong>银行公告白纸黑字写着"风险管理"。2 月起现金要求就涨了。建设银行从 2020 年就在压降。刚好是那些简单、安全的产品(比如你的积存金)还开着。<br><strong>为什么可能不对:</strong>六家银行同月关闭。香港新金交所同期上线。实物溢价在扩大。对于一个简单的产品清理来说,这协调得太好了。</p>
+        <p><strong>这是什么意思:</strong></p>
+        <ul>
+          <li>2020 年原油宝灾难让零售客户亏掉了比本金还多的钱 — 因为那个产品用了借来的钱(杠杆)。</li>
+          <li>之后,中国监管层让银行把高风险产品的现金门槛从 80% 提到 140% — 意思是你要拿出的现金比仓位本身还多。</li>
+          <li>零售客户不交易了。银行一看交易量空了,就想:"我们还开着干嘛?"于是就关了。</li>
+          <li>这不过是一个银行在砍一条亏钱的产品线。</li>
+        </ul>
+        <p><strong>为什么说得通:</strong></p>
+        <ul>
+          <li>银行公告白纸黑字写着"风险管理"。</li>
+          <li>2 月起现金要求就涨了。</li>
+          <li>建设银行从 2020 年就在压降。</li>
+          <li>刚好是那些简单、安全的产品(比如你的积存金)还开着。</li>
+        </ul>
+        <p><strong>为什么可能不对:</strong></p>
+        <ul>
+          <li>六家银行同月关闭。</li>
+          <li>香港新金交所同期上线。</li>
+          <li>实物溢价在扩大。</li>
+          <li>对于一个简单的产品清理来说,这协调得太好了。</li>
+        </ul>
       </div>
       <div class="scenario-card c">
         <h4>C — 中国在把自己的黄金市场围起来</h4>
         <div class="prob">概率 ~25%</div>
-        <p>中国不是想改变全球金价。它是在把自己的国内市场和世界隔开。普通人失去交易所通道,只能通过银行(积存金)或 ETF 买黄金 — 这些都是中国完全控制的产品。如果中国限制进入国内的黄金量,国内价格就可能高于国际价格。印度 2013 年干过这事,中国 2016 年也短暂出现过。香港系统可能是个"泄压阀" — 让大机构可以受控地参与国际交易,而普通人留在中国自己的围墙里。</p>
-        <p><strong>为什么说得通:</strong>2016 年国内溢价曾达 +¥2.2–10.1/克。印度 2013–15 年做过同样的事。香港构建出"双桶"结构:机构国际 vs. 零售国内。<br><strong>为什么可能不对:</strong>目前黄金进口畅通(同比 +63%)。还没有任何进口限制的迹象。</p>
+        <p><strong>这是什么意思:</strong></p>
+        <ul>
+          <li>中国不是想改变全球金价。它是在把自己的国内市场和世界隔开。</li>
+          <li>普通人失去交易所通道,只能通过银行(积存金)或 ETF 买黄金 — 这些都是中国完全控制的产品。</li>
+          <li>如果中国限制进入国内的黄金量,国内价格就可能高于国际价格。</li>
+          <li>印度 2013 年干过这事,中国 2016 年也短暂出现过。</li>
+          <li>香港系统可能是个"泄压阀" — 让大机构可以受控地参与国际交易,而普通人留在中国自己的围墙里。</li>
+        </ul>
+        <p><strong>为什么说得通:</strong></p>
+        <ul>
+          <li>2016 年国内溢价曾达 +¥2.2–10.1/克。</li>
+          <li>印度 2013–15 年做过同样的事。</li>
+          <li>香港构建出"双桶"结构:机构国际 vs. 零售国内。</li>
+        </ul>
+        <p><strong>为什么可能不对:</strong></p>
+        <ul>
+          <li>目前黄金进口畅通(同比 +63%)。</li>
+          <li>还没有任何进口限制的迹象。</li>
+        </ul>
       </div>
     </div>
 
-    <div class="callout"><p><strong>三种说法的共同点:</strong>(1)如果你通过银行 App 持有上海黄金交易所合约,截止日会按市场价被卖掉 — 早行动意味着你自己选离场价,而不是银行选。(2)其他黄金产品(积存金、ETF、实物金条)照常开放。(3)要盯的数字是实物提取溢价(拿到真金条要多付的钱),不是交易所官方价。如果溢价持续高,说明情景 A 在赢。如果溢价回落到正常,说明情景 B 在赢。</p></div>
+    <div class="callout"><p><strong>三种说法的共同点:</strong></p>
+      <ul>
+        <li>如果你通过银行 App 持有上海黄金交易所合约,截止日会按市场价被卖掉 — 早行动意味着你自己选离场价,而不是银行选。</li>
+        <li>其他黄金产品(积存金、ETF、实物金条)照常开放。</li>
+        <li>要盯的数字是实物提取溢价(拿到真金条要多付的钱),不是交易所官方价。</li>
+        <li>如果溢价持续高,说明情景 A 在赢。如果溢价回落到正常,说明情景 B 在赢。</li>
+      </ul>
+    </div>
 
     <h2>7. 过去类似过渡中,金价发生了什么?</h2>
     <p>对你的持仓最关键的问题:过去纸黄金体系破裂时,金价是涨还是跌?</p>
@@ -531,12 +594,6 @@
 
     <div class="callout warning"><p><strong>需要关注:</strong>浙商银行下一次费用调整。2026 年 6 月的投诉引用了《商业银行服务价格管理办法》第二十三条 — 银行对费用上调须提前 3 个月通知,并通过短信/电话告知。如果浙商银行今后遵守此规则,你会收到预警。如果不遵守,你可能不会。</p></div>
 
-    <h3>11.3 本站相关阅读</h3>
-    <ul>
-      <li><a href="gold-price-outlook-zh.html">黄金价格展望:2026 下半年</a> — 多空目标位与宏观驱动因素。</li>
-      <li><a href="kweichow-moutai-600519-zh.html">贵州茅台深度分析</a> — 含黄金与 A 股相关性章节。</li>
-    </ul>
-
     <h2>来源</h2>
     <ol class="references">
       <li id="ref-1"><a href="https://finance.sina.com.cn/jjxw/2026-06-24/doc-inienpne3123743.shtml">证券时报 via Sina — Industrial and Commercial Bank of China notice verbatim</a>, 2026-06-24</li>
@@ -742,7 +799,7 @@
         responsive: true, maintainAspectRatio: false,
         plugins: {
           legend: legendBase,
-          tooltip: { ...tooltipBase, callbacks: { label: c => ' ¥' + c.parsed.y.toLocaleString() + '/g' } },
+          tooltip: { ...tooltipBase, callbacks: { label: c => ' ¥' + c.parsed.y.toLocaleString() + '/克' } },
           title: { display: true, color: '#e6edf3', font: { size: 14, weight: '600' },
             text: '2024 → 2026 年 7 月:历史高点 ¥1,224/克(1 月 29 日)→ 暴跌日 → −30% → ¥887/克。标记 = 银行公告窗口。' }
         },
