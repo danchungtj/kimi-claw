@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>四位华裔菲尔兹奖得主——学生指南</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    /* Kaiti renders smaller than Georgia — bump root font-size to compensate */
+    html { font-size: 112%; }
+    :root {
+      --cream-bg: #fbf6e9;
+      --cream-card: #fffaf0;
+      --ink: #2a2620;
+      --ink-soft: #5a5248;
+      --gold: #c28e2a;
+      --gold-deep: #8b6420;
+      --red-china: #b9232e;
+      --red-soft: #d44753;
+      --border-warm: #e6d8b8;
+      --shadow-warm: 0 4px 14px rgba(139, 100, 32, 0.10);
+      --shadow-soft: 0 2px 8px rgba(139, 100, 32, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    @font-face {
+      font-family: 'SimKai';
+      src: url('../../fonts/simkai.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    /* Kaiti font stack for Chinese text — loaded via @font-face in research.css if available */
+    body {
+      font-family: 'SimKai', 'Kaiti', 'STKaiti', 'FangSong', 'STFangsong',
+                   'PingFang SC', 'Microsoft YaHei', 'Source Han Sans CN', serif;
+    }
+
+    /* Override research.css global img margin (1.5rem 0) inside photo cards */
+    .portrait img,
+    .story-photo img,
+    .inline-photo img {
+      margin: 0;
+    }
+
+    body {
+      background: var(--cream-bg);
+      color: var(--ink);
+      font-family: 'SimKai', 'Kaiti', 'STKaiti', 'FangSong', 'STFangsong',
+                   'PingFang SC', 'Microsoft YaHei', 'Source Han Sans CN', serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    a { color: var(--gold-deep); }
+    a:hover { color: var(--red-china); }
+
+    /* Top nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.88rem;
+    }
+    .top-nav .back-link { color: var(--ink-soft); text-decoration: none; }
+    .top-nav .lang-link {
+      color: var(--red-china);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border-warm);
+      border-radius: 6px;
+      background: var(--cream-card);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #fff5dc 0%, #ffe5b8 100%);
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin: 0 0 2.5rem;
+      box-shadow: var(--shadow-warm);
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    .hero-title {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .hero-title .accent { color: var(--red-china); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 34rem;
+      margin: 0 auto 1.5rem;
+      font-style: italic;
+    }
+    .hero-portraits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .portrait {
+      background: var(--cream-card);
+      border: 2px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 0.45rem 0.45rem 0.6rem;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .portrait img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+      display: block;
+      background: #ddd;
+    }
+    .portrait-name {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0.45rem;
+      line-height: 1.25;
+    }
+    .portrait-year {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.74rem;
+      color: var(--gold-deep);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .portrait-birth {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+
+    /* Section headers */
+    h2.section-title {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 1.65rem;
+      color: var(--ink);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+      margin: 3rem 0 1.2rem;
+      font-weight: 700;
+    }
+    h3.subhead {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--red-china);
+      margin: 1.6rem 0 0.6rem;
+      font-weight: 700;
+    }
+
+    /* Intro callout */
+    .intro-box {
+      background: var(--cream-card);
+      border-left: 4px solid var(--gold);
+      padding: 1.2rem 1.4rem;
+      border-radius: 0 8px 8px 0;
+      box-shadow: var(--shadow-soft);
+      margin: 1.5rem 0 2.5rem;
+      font-size: 1.05rem;
+    }
+    .intro-box p { margin: 0.6rem 0; }
+    .intro-box p:first-child { margin-top: 0; }
+    .intro-box p:last-child { margin-bottom: 0; }
+
+    /* Country ranking block */
+    .country-ranking {
+      background: linear-gradient(135deg, #fff5dc 0%, #ffe5b8 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .country-ranking-title {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.95rem;
+    }
+    .country-cell {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: var(--cream-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.88rem;
+    }
+    .country-cell.china {
+      background: linear-gradient(135deg, #ffe1b0 0%, #ffc880 100%);
+      border: 2px solid var(--red-china);
+      font-weight: 700;
+    }
+    .country-cell .country-name { color: var(--ink); }
+    .country-cell.china .country-name { color: var(--red-china); }
+    .country-cell .country-count {
+      font-weight: 800;
+      color: var(--gold-deep);
+      font-size: 1rem;
+    }
+    .country-cell.china .country-count { color: var(--red-china); }
+    .country-note {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin: 0.6rem 0 0;
+      line-height: 1.55;
+    }
+    .country-note strong { color: var(--red-china); }
+
+    @media (max-width: 720px) {
+      .country-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0 3rem;
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 28px;
+      height: 3px;
+      background: var(--gold);
+      z-index: 0;
+    }
+    .tl-item {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tl-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red-china);
+      border: 3px solid var(--gold);
+      margin: 0 auto 0.65rem;
+      box-shadow: 0 0 0 4px var(--cream-bg);
+    }
+    .tl-year {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--red-china);
+      line-height: 1.1;
+    }
+    .tl-name {
+      font-size: 0.92rem;
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+    .tl-place {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+
+    /* Story card */
+    .story {
+      background: var(--cream-card);
+      border-radius: 14px;
+      padding: 2rem 2rem 1.6rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow-warm);
+      border-top: 5px solid var(--red-china);
+    }
+    .story.gold-top { border-top-color: var(--gold); }
+    .story-header {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+    .story-photo {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-warm);
+      background: #ddd;
+    }
+    .story-photo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .story-photo-caption {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      padding: 0.25rem 0.55rem 0.32rem;
+      background: var(--cream-card);
+      line-height: 1.3;
+      font-style: italic;
+      border-top: 1px solid var(--border-warm);
+    }
+    .story-title-block .story-year {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+    }
+    .story-title-block h2 {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 1.85rem;
+      color: var(--ink);
+      margin: 0.2rem 0 0.4rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .story-title-block .chinese-name {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--red-china);
+      margin-bottom: 0.5rem;
+    }
+    .story-born {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin-top: 0.5rem;
+    }
+    .story-born strong { color: var(--ink); }
+
+    /* Pull quote */
+    .pull-quote {
+      background: linear-gradient(90deg, rgba(194, 142, 42, 0.10) 0%, rgba(194, 142, 42, 0.04) 100%);
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0;
+      font-family: 'SimKai', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink);
+      border-radius: 0 6px 6px 0;
+    }
+    .pull-quote .attr {
+      display: block;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--gold-deep);
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
+
+    /* Story body */
+    .story-body { font-size: 1.02rem; color: var(--ink); }
+    .story-body p { margin: 0.7rem 0; }
+    .story-body p.lead {
+      font-size: 1.12rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .story-body .lede {
+      font-weight: 700;
+      color: var(--red-china);
+    }
+
+    /* Inline photos within story text */
+    .inline-photo {
+      float: right;
+      width: 200px;
+      margin: 0.1rem 0 0.4rem 1.2rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-soft);
+      background: var(--cream-card);
+      line-height: 0;
+    }
+    .inline-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .inline-photo .inline-caption {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      padding: 0.25rem 0.5rem 0.32rem;
+      line-height: 1.3;
+      font-style: italic;
+      border-top: 1px solid var(--border-warm);
+    }
+    .inline-photo.left { float: left; margin: 0.1rem 1.2rem 0.4rem 0; }
+    @media (max-width: 720px) {
+      .inline-photo { width: 140px; margin: 0.1rem 0 0.3rem 0.8rem; }
+      .inline-photo.left { margin: 0.1rem 0.8rem 0.3rem 0; }
+    }
+
+    /* Lightbox overlay */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 14, 8, 0.82);
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-figure {
+      margin: 0;
+      max-width: min(90vw, 960px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      background: #111;
+    }
+    .lightbox-caption {
+      margin-top: 0.7rem;
+      max-width: 46rem;
+      color: #f3ead8;
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: center;
+      font-style: italic;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 250, 240, 0.92);
+      color: #2a2620;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    .lightbox-close:hover { background: #fff; }
+    @media (max-width: 720px) {
+      .lightbox { padding: 1rem; }
+      .lightbox-caption { font-size: 0.75rem; }
+    }
+
+    /* Mini timeline inside story */
+    .mini-timeline {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0.5rem 1rem;
+      background: rgba(194, 142, 42, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.4rem 0;
+      font-size: 0.92rem;
+      clear: both;
+    }
+    .mini-timeline dt {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      color: var(--gold-deep);
+      text-align: right;
+    }
+    .mini-timeline dd {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Research box */
+    .research-box {
+      background: linear-gradient(135deg, #fef7e3 0%, #fdf0c8 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      margin: 1.8rem 0 1rem;
+      box-shadow: var(--shadow-soft);
+      clear: both;
+    }
+    .research-box .research-title {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px dashed var(--border-warm);
+      padding-bottom: 0.4rem;
+    }
+    .research-box .research-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 0.8rem 1.2rem;
+      font-size: 0.97rem;
+      margin-bottom: 0.85rem;
+      align-items: start;
+    }
+    .research-box .research-row:last-child { margin-bottom: 0; }
+    .research-box .research-label {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+      padding-top: 0.15rem;
+    }
+    .research-box .research-text p { margin: 0 0 0.55rem; }
+    .research-box .research-text p:last-child { margin-bottom: 0; }
+    .research-box .analogy {
+      background: rgba(185, 35, 46, 0.06);
+      border-left: 3px solid var(--red-china);
+      padding: 0.65rem 0.9rem;
+      margin-top: 0.7rem;
+      border-radius: 0 5px 5px 0;
+      font-style: italic;
+      color: var(--red-soft);
+      font-size: 0.94rem;
+    }
+    .research-box .analogy strong { font-style: normal; color: var(--red-china); }
+
+    /* Student message callout */
+    .student-msg {
+      background: linear-gradient(90deg, rgba(185, 35, 46, 0.08) 0%, rgba(185, 35, 46, 0.02) 100%);
+      border-left: 5px solid var(--red-china);
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0 0.5rem;
+      border-radius: 0 8px 8px 0;
+      clear: both;
+    }
+    .student-msg .msg-label {
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red-china);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .student-msg .msg-body {
+      font-family: 'SimKai', Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Common threads section */
+    .threads {
+      background: var(--cream-card);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow-warm);
+    }
+    .threads h3 {
+      font-family: 'SimKai', Georgia, serif;
+      color: var(--gold-deep);
+      margin: 0 0 1rem;
+      font-size: 1.3rem;
+    }
+    .threads ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.8rem;
+    }
+    .threads li {
+      padding-left: 1.6rem;
+      position: relative;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .threads li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--red-china);
+      font-size: 0.9rem;
+    }
+    .threads li strong { color: var(--ink); }
+
+    /* Sources */
+    .sources {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-warm);
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .sources h3 {
+      font-family: 'SimKai', Georgia, serif;
+      color: var(--ink);
+      font-size: 1.1rem;
+      margin: 0 0 0.8rem;
+    }
+    .sources ul {
+      list-style: disc;
+      padding-left: 1.4rem;
+      margin: 0;
+      line-height: 1.7;
+    }
+    .sources a { color: var(--gold-deep); }
+    .sources .image-credit {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border-warm);
+      font-size: 0.76rem;
+      font-style: italic;
+    }
+
+    /* Footer note */
+    .page-footer {
+      text-align: center;
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    /* TOC */
+    .toc {
+      background: var(--cream-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0 2.5rem;
+      font-family: 'SimKai', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.88rem;
+    }
+    .toc-label {
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 0.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.25rem 1.5rem;
+    }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .toc a:hover { color: var(--red-china); text-decoration: underline; }
+
+    /* What is the Fields Medal callout */
+    .fields-explainer {
+      background: linear-gradient(135deg, #fdf5e1 0%, #fae8b8 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.5rem 0 2.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .fields-explainer p { margin: 0.6rem 0; }
+    .fields-explainer p:first-child { margin-top: 0; }
+    .fields-explainer p:last-child { margin-bottom: 0; }
+    .fields-explainer .lead-line {
+      font-family: 'SimKai', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--red-china);
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .medal-line {
+      font-style: italic;
+      color: var(--gold-deep);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .page { padding: 1.2rem 1rem 3rem; }
+      .hero { padding: 1.6rem 1rem; }
+      .hero-title { font-size: 1.6rem; }
+      .hero-portraits { grid-template-columns: repeat(2, 1fr); }
+      .portrait img { height: 130px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .timeline::before { display: none; }
+      .story { padding: 1.4rem 1.2rem; }
+      .story-header { grid-template-columns: 1fr; }
+      .story-photo img { height: 320px; }
+      .research-box .research-row { grid-template-columns: 1fr; gap: 0.3rem; }
+      .research-box .research-label { padding-top: 0; }
+      .threads ul { grid-template-columns: 1fr; }
+      .toc ul { grid-template-columns: 1fr; }
+      .mini-timeline { grid-template-columns: 80px 1fr; }
+      h2.section-title { font-size: 1.4rem; }
+      .story-title-block h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-nav">
+
+      <a href="fields-medal-chinese-winners.html" class="lang-link">English →</a>
+    </div>
+
+    <!-- ─── HERO ─────────────────────────────────────────── -->
+    <div class="hero">
+      <div class="hero-eyebrow">学生指南</div>
+      <h1 class="hero-title">四位华裔数学家<br>荣获<span class="accent">菲尔兹奖</span></h1>
+      <p class="hero-sub">被誉为"数学界诺贝尔奖"的菲尔兹奖，90年来仅颁发给约64人。其中四位是华裔。以下是他们的故事——以及他们的突破到底解决了什么问题。</p>
+
+      <div class="hero-portraits">
+        <div class="portrait">
+          <img src="../images/fields-medal/wang-hong-2025.jpg" alt="王虹">
+          <div class="portrait-name">王虹<br>Wáng Hóng</div>
+          <div class="portrait-year">2026</div>
+          <div class="portrait-birth">广西桂林</div>
+        </div>
+        <div class="portrait">
+          <img src="../images/fields-medal/deng-yu-uchicago.jpg" alt="邓煜">
+          <div class="portrait-name">邓煜<br>Dèng Yù</div>
+          <div class="portrait-year">2026</div>
+          <div class="portrait-birth">广东深圳</div>
+        </div>
+        <div class="portrait">
+          <img src="../images/fields-medal/tao-terence-icm2006.jpg" alt="陶哲轩">
+          <div class="portrait-name">陶哲轩<br>Táo Zhéxuān</div>
+          <div class="portrait-year">2006</div>
+          <div class="portrait-birth">澳大利亚阿德莱德</div>
+        </div>
+        <div class="portrait">
+          <img src="../images/fields-medal/yau-chalkboard-lecture.jpg" alt="丘成桐">
+          <div class="portrait-name">丘成桐<br>Qiū Chéngtóng</div>
+          <div class="portrait-year">1982</div>
+          <div class="portrait-birth">广东汕头</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="目录">
+      <div class="toc-label">本页目录</div>
+      <ul>
+        <li><a href="#what-is">什么是菲尔兹奖？</a></li>
+        <li><a href="#timeline">四十年时间线</a></li>
+        <li><a href="#wang-hong">故事一 — 王虹（2026）</a></li>
+        <li><a href="#deng-yu">故事二 — 邓煜（2026）</a></li>
+        <li><a href="#tao">故事三 — 陶哲轩（2006）</a></li>
+        <li><a href="#yau">故事四 — 丘成桐（1982）</a></li>
+        <li><a href="#threads">共同之处</a></li>
+        <li><a href="#sources">参考资料与延伸阅读</a></li>
+      </ul>
+    </nav>
+
+    <!-- ─── WHAT IS THE FIELDS MEDAL ─────────────────────── -->
+    <div class="fields-explainer" id="what-is">
+      <p class="lead-line">什么是菲尔兹奖？</p>
+      <p>菲尔兹奖每四年颁发一次，授予两到四位年龄在40岁以下的数学家。该奖创立于1936年，因其在数学界的崇高地位而被广泛称为"数学界的诺贝尔奖"——因为诺贝尔奖中并未设立数学奖。近一个世纪以来，仅有约64人获此殊荣，远比诺贝尔奖得主更为稀少。</p>
+      <p class="medal-line">获奖者将获得一枚14K金质奖章（正面刻有阿基米德头像）以及约15,000加元的奖金。真正重要的是荣誉，而非金钱。</p>
+    </div>
+
+    <!-- ─── TIMELINE ─────────────────────────────────────── -->
+    <h2 class="section-title" id="timeline">华裔数学家四十年历程</h2>
+    <p style="font-size: 1.02rem;">一切始于1982年的一个人。之后沉寂了24年。然后，在2026年，两位中国公民在同一年获奖——使中国成为该奖历史上第五个同年有两位获奖者的国家。</p>
+
+    <div class="country-ranking">
+      <div class="country-ranking-title">菲尔兹奖历年获奖者按国家排名</div>
+      <div class="country-grid">
+        <div class="country-cell"><span class="country-name">美国</span><span class="country-count">14</span></div>
+        <div class="country-cell"><span class="country-name">法国</span><span class="country-count">10</span></div>
+        <div class="country-cell"><span class="country-name">英国</span><span class="country-count">7</span></div>
+        <div class="country-cell"><span class="country-name">俄罗斯</span><span class="country-count">6</span></div>
+        <div class="country-cell china"><span class="country-name">★ 中国</span><span class="country-count">4</span></div>
+        <div class="country-cell"><span class="country-name">日本</span><span class="country-count">3</span></div>
+        <div class="country-cell"><span class="country-name">德国</span><span class="country-count">3</span></div>
+        <div class="country-cell"><span class="country-name">苏联</span><span class="country-count">3</span></div>
+      </div>
+      <p class="country-note">四位获奖者使<strong>中国目前排名世界第五</strong>——仅次于美国、法国、英国和俄罗斯。而中国故事才刚刚开始：四枚奖章跨越40年，其中两枚在同一天诞生。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1982</div>
+        <div class="tl-name">丘成桐</div>
+        <div class="tl-place">出生于汕头</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2006</div>
+        <div class="tl-name">陶哲轩</div>
+        <div class="tl-place">出生于阿德莱德</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2026</div>
+        <div class="tl-name">王虹</div>
+        <div class="tl-place">出生于桂林</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2026</div>
+        <div class="tl-name">邓煜</div>
+        <div class="tl-place">出生于深圳</div>
+      </div>
+    </div>
+
+    <!-- ─── STORY 1: HONG WANG ───────────────────────────── -->
+    <article class="story" id="wang-hong">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/wang-hong-2025.jpg" alt="王虹，2025年肖像">
+          <div class="story-photo-caption">王虹，纽约大学库朗研究所及法国高等科学研究所（IHÉS）教授。图片来源：Wikipedia / CC BY-SA。</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">故事一 · 2026年菲尔兹奖</div>
+          <h2>破解百年难题的绘画者</h2>
+          <div class="chinese-name">王虹 — Wáng Hóng</div>
+          <div class="story-born">
+            <strong>出生：</strong>1991年，广西桂林市平乐县沙子镇<br>
+            <strong>所属机构：</strong>纽约大学库朗研究所 &amp; 法国高等科学研究所（IHÉS）<br>
+            <strong>获奖原因：</strong>解决三维挂谷猜想
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">王虹是菲尔兹奖90年历史上</span>仅有的第三位女性获奖者——也是第一位获此殊荣的中国女性。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/wang-crm-portrait-2026.jpg" alt="王虹在巴塞罗那数学研究中心，2026年">
+          <div class="inline-caption">王虹在巴塞罗那数学研究中心（CRM），2026年——她获得菲尔兹奖的这一年。图片来源：CRM。</div>
+        </div>
+
+        <p>她于1991年出生在广西桂林平乐县沙子镇——一个云雾缭绕的农业山区，父母以种植柿子为生。父母都是当地中学的教师：父亲王英文教数学，母亲肖润鸾教英语。王虹从小就在学校大院里长大。</p>
+
+        <p>四岁那年，王虹不小心打翻了一盆开水，右臂严重烫伤。康复和治疗持续了数年，三年级时还做了一次植皮手术。大约同一时期，她的父亲获得了一个在平乐县政府部门工作的好机会——但他拒绝了，因为女儿仍在康复中。他选择继续留在中学教书。</p>
+
+        <p>康复期间无法正常上学，父母做了一件平凡却了不起的事：他们把一年级和二年级的课本带到她的病床边。这个女孩出奇地专注，在医院里自学完一年级课程，直接跳到了二年级。同样的事发生在三年级——植皮手术后卧病在床，她自学了整整一个学期，又跳过了四年级。这两次"跳级"使王虹一直比同班同学小两三岁。她十六岁就考入了北京大学。</p>
+
+        <p>她进入北大数学系的道路也并不平坦。广西全省只有一个数学专业名额，她的高考成绩653分（满分750分）刚好差了一点点。学校把她安排到了地球与空间科学学院。<strong>"我从小就想学数学，"</strong>她说。一年后她通过了转专业考试——终于回到了属于自己的地方。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/wang-hong-2007-family.jpg" alt="王虹与父母，2007年">
+          <div class="inline-caption">2007年8月——王虹（16岁）与父母，在收到北京大学录取通知书后。陶彩忠摄于桂林平乐县沙子镇。</div>
+        </div>
+
+        <div class="pull-quote">
+          "数学研究没有国界。我真心希望世界各地的研究人员和学者能够不受任何限制地交流思想。"
+          <span class="attr">——王虹，获得菲尔兹奖后</span>
+        </div>
+
+        <p>她的求学之路从北京大学到巴黎综合理工学院，再到巴黎南大学攻读硕士，最后在麻省理工学院取得博士学位。2024年，她成为首位被法国传奇的法国高等科学研究所（IHÉS）——就是曾拥有亚历山大·格罗滕迪克的那个研究所——聘为终身教授的中国女性。她同时在纽约大学库朗研究所任教授。</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/wang-nyu-icm-2026.jpg" alt="王虹在2026年国际数学家大会上获得菲尔兹奖">
+          <div class="inline-caption">王虹在费城2026年国际数学家大会上获得菲尔兹奖——历史上第三位女性、第一位中国女性获奖者。© Olivo / Courtesy of NYU Photo Bureau。</div>
+        </div>
+
+        <p>数学之外，王虹一生热爱绘画。她经常在思考难题时随手素描，说画画能帮她理清问题的结构。对她而言，绘画和数学之间存在一种"内在的共通性"。当研究陷入死胡同时，她就去运动，清空大脑，重新出发。</p>
+
+        <p>她在桂林读高中时，听到陶哲轩获得菲尔兹奖的消息。"我当时很激动，"她回忆道。"所以今天我也很激动。"获奖后，法国总统马克龙亲自打电话祝贺她，对她说："这是你当之无愧的荣誉。"</p>
+
+        <dl class="mini-timeline">
+          <dt>1991</dt><dd>出生于广西桂林平乐县沙子镇——父母均为中学教师</dd>
+          <dt>1995</dt><dd>4岁：右臂严重烫伤；康复持续数年</dd>
+          <dt>~1996–2000</dt><dd>病床上自学，两次跳级（一升二、三升五）</dd>
+          <dt>~1998</dt><dd>父亲为照顾她康复，拒绝政府职位</dd>
+          <dt>2007</dt><dd>16岁考入北京大学（高考653/750分）——地球与空间科学学院</dd>
+          <dt>2008</dt><dd>通过转专业考试转入北大数学系</dd>
+          <dt>2011</dt><dd>获巴黎综合理工学院工程师文凭</dd>
+          <dt>2014</dt><dd>巴黎南大学硕士</dd>
+          <dt>2019</dt><dd>麻省理工学院博士，导师Larry Guth</dd>
+          <dt>2022</dt><dd>获玛丽安·米尔扎哈尼新前沿奖</dd>
+          <dt>2024</dt><dd>首位被法国IHÉS聘为终身教授的中国女性</dd>
+          <dt>2025</dt><dd>获萨勒姆奖和奥斯特洛夫斯基奖</dd>
+          <dt>2026年7月</dt><dd>35岁获菲尔兹奖——历史上第三位女性</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ 她的研究解决了什么  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">问题</div>
+            <div class="research-text">
+              <p>想象一根像点一样细的针，平放在桌面上。你让它缓慢旋转，穿过每一个可能的方向——南北、东西、东北等等——每转一个方向画一条细线。问题最早在1917年提出：<strong>让这根针扫过所有方向所需的最小面积是多少？</strong></p>
+              <p>一个多世纪以来，数学家只能猜测。在三维空间中，答案完全未知。针的问题实际上是在探问："薄"的东西——比如波、信号或曲面——如何在不消失的情况下相互重叠？</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">解答</div>
+            <div class="research-text">
+              <p>在一篇与Joshua Zahl合写的127页论文中，王虹证明了在三维空间中，针的路径不可能任意小——存在一个真实的、非零的最小值。为此，她发明了新的"多尺度"方法，将困难的三维问题分解为许多较简单的二维问题，然后仔细地将答案拼接在一起。</p>
+              <p>这一结果终结了一个110年的谜题，并为数学家提供了攻克其他难题的强大新工具。</p>
+              <div class="analogy"><strong>现实影响：</strong>针的问题恰好与描述无线电波、雷达和手机信号如何相互作用的数学相同。王虹的突破有望改进工程师设计天线、压缩感知相机以及能够"穿透"雾或组织的医学成像设备的方式。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ 给学生的话</div>
+          <div class="msg-body">"当研究遇到死胡同时，我就去运动，清空大脑，重新开始。与他人合作可以带来不同的视角，在问题陷入僵局时互相鼓励。"</div>
+        </div>
+
+        <h3 style="font-family: 'SimKai', Georgia, serif; font-size: 1.05rem; color: var(--gold-deep); margin: 1.5rem 0 0.8rem; font-weight: 700;">相关视频 — 王虹</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 0.5rem;">
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116970548629912&bvid=BV1Sbgt6pEYX&cid=40236155679&page=1&autoplay=0&high_quality=1&danmaku=0" title="王虹视频 1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116969944647983&bvid=BV1dTgx6fEQj&cid=40233206449&page=1&autoplay=0&high_quality=1&danmaku=0" title="王虹视频 2" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── STORY 2: YU DENG ─────────────────────────────── -->
+    <article class="story gold-top" id="deng-yu">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/deng-yu-uchicago.jpg" alt="邓煜，芝加哥大学教授">
+          <div class="story-photo-caption">邓煜，芝加哥大学教授。图片来源：Jean Lachat / UChicago News。</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">故事二 · 2026年菲尔兹奖</div>
+          <h2>连接两个世界的围棋少年</h2>
+          <div class="chinese-name">邓煜 — Dèng Yù</div>
+          <div class="story-born">
+            <strong>出生：</strong>1989年，广东深圳<br>
+            <strong>所属机构：</strong>芝加哥大学<br>
+            <strong>获奖原因：</strong>解决希尔伯特第六问题（狭义形式）
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">邓煜读初中时，</span>距离成为职业围棋选手只差一盘棋。他选择了数学——20年后，他破解了一个悬置了125年的难题。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/deng-icm-2026.jpg" alt="邓煜在2026年国际数学家大会颁奖典礼上">
+          <div class="inline-caption">邓煜在费城2026年国际数学家大会开幕式上被授予菲尔兹奖。图片来源：深圳高级中学 / 搜狐。</div>
+        </div>
+
+        <p>邓煜1989年出生于深圳——当时还是香港附近一个快速发展的城市。他的父亲是一名计算机程序员，经常带他在华南亚热带的山间徒步，边走边出一些组合数学的小谜题——就是专门研究"数东西"的那门数学。这个男孩爱上了这些题。</p>
+
+        <p>他先后就读于蛇口育才小学和深圳高级中学——学生们给后者取了个绰号叫"<strong>紫堡</strong>"，因为学校的建筑被刷成了紫色。少年时代，他同时在两项智力竞赛中展现出非凡天赋——数学和中国古老的棋盘游戏围棋，在19×19的棋盘上用黑白棋子对决。他参加了全国围棋定段赛，距离成为职业棋手仅差一盘棋。</p>
+
+        <p>2001年夏天，刚刚失去围棋梦想的12岁邓煜，出现在深圳高级中学举办的数学奥林匹克夏令营中。他又矮又圆，沉默寡言。一位35岁的特级教师<strong>冯跃峰</strong>——当时已经是多位IMO金牌得主的资深教练——注意到这个安静的男孩在做其他学生解不出的题，而且用的是从未有人教过他的独到思路。冯老师当场决定单独带他。</p>
+
+        <p>此后五年，每个周末、每个寒暑假，邓煜都坐公交车去冯老师家。师徒二人坐在冯老师的书房里——堆满了数学书和草稿纸——一年又一年，攻克代数、几何、数论、组合数学。冯老师将邓煜的手写作业分门别类、精心保存，保留了一个日后将震动数学界的少年的原始解答。数十年后，冯老师说：<strong>"我教过无数优秀的学生。邓煜是其中最专注的一个——没有之一。"</strong></p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/deng-with-feng.jpg" alt="邓煜与恩师冯跃峰">
+          <div class="inline-caption">邓煜与恩师、特级教师冯跃峰——五年的周末和假期辅导，奠定了邓煜的数学根基。图片来源：深圳高级中学 / 搜狐。</div>
+        </div>
+
+        <p>邓煜自己将一切归功于紫堡。"如果我没有去深圳高级中学，"他说，"我高考可能也会考得不错，但绝对不可能在竞赛上有所突破——也不会真正爱上数学。"</p>
+
+        <p>真正的突破发生在2006年福州全国冬令营。邓煜创下了该营20年历史上前所未有的纪录：满分，领先第二名21分；解出了全国没有第二个人能做出的数论题；在另一道题上，他找到了一种出题人自己都没有想到的精妙解法，获得了冬令营特别奖——20年来第二位获此殊荣的学生。三项纪录，全在一场比赛中。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/deng-manuscript-1.jpg" alt="邓煜少年时代的手写解题稿">
+          <div class="inline-caption">邓煜少年时代解题手稿中的一页，由恩师冯跃峰精心保存——未来菲尔兹奖得主的原始笔迹，定格在发现新解法的瞬间。图片来源：深圳高级中学 / 搜狐。</div>
+        </div>
+
+        <p>那年夏天，在第47届国际数学奥林匹克竞赛中，他获得世界第六名和金牌。围棋从此成了业余爱好，他正式转向了数学。</p>
+
+        <div class="pull-quote">
+          "天赋有些难以捉摸——它不是一个完全定义清晰的概念。努力永远是必需的。如果你努力并最终成功，这本身就证明了你在某种程度上拥有天赋。但没有努力，天赋就始终隐而不显。"
+          <span class="attr">——邓煜，谈被称作"天才少年"</span>
+        </div>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/deng-manuscript-2.jpg" alt="邓煜少年时代手写解题稿第二页">
+          <div class="inline-caption">邓煜少年时代的另一页数学手稿——深圳高级中学期间（2001–2007年）的解题记录，现珍藏于母校。图片来源：深圳高级中学 / 搜狐。</div>
+        </div>
+
+        <p>次年——2007年——他考入北京大学数学科学学院，同学们给他取了个绰号叫"<strong>邓神</strong>"。这批2007级的同学中，还有另一位来自中国南方的奖学金学生：一个来自桂林叫王虹的女孩。二十年后，他们一起获得了菲尔兹奖。</p>
+
+        <p>邓煜从北大转学到麻省理工学院，2010年成为普特南会士——北美最负盛名的本科生数学竞赛前五名之一。2015年在普林斯顿大学获得博士学位。在先后任教于南加州大学和加州理工学院后，2024年他加入了芝加哥大学。</p>
+
+        <p>为他赢得菲尔兹奖的突破，有着一个意想不到的开端。2021年，他在布朗大学计算与实验数学研究所访学。他当时并没在想新项目。他正在罗德岛普罗维登斯的一家韩国炸鸡小店里吃着炸鸡——就在那一刻，一个灵感击中了他。它成为那篇他与Zaher Hani和马骁合写的200页论文的种子，于2025年发布在arXiv上。</p>
+
+        <dl class="mini-timeline">
+          <dt>1989</dt><dd>出生于广东深圳</dd>
+          <dt>~1995</dt><dd>蛇口育才小学；父亲在徒步中出组合数学谜题</dd>
+          <dt>2001</dt><dd>12岁几乎成为职业围棋手；仅差一局；进入紫堡数学夏令营</dd>
+          <dt>2001–06</dt><dd>跟随特级教师冯跃峰每周辅导五年</dd>
+          <dt>2006</dt><dd>福州冬令营：满分，领先第二名21分；解出无人能破的数论题；获特别奖（20年来第二人）</dd>
+          <dt>2006</dt><dd>16岁获IMO金牌（世界第六名）</dd>
+          <dt>2007</dt><dd>考入北京大学数学系；与同班同学王虹相识；同学昵称"邓神"</dd>
+          <dt>2009</dt><dd>转学到麻省理工学院</dd>
+          <dt>2010</dt><dd>普特南会士——北美前五</dd>
+          <dt>2011</dt><dd>MIT学士</dd>
+          <dt>2015</dt><dd>普林斯顿大学博士</dd>
+          <dt>2021</dt><dd>普罗维登斯韩国炸鸡店中灵光一现</dd>
+          <dt>2024</dt><dd>加入芝加哥大学</dd>
+          <dt>2025</dt><dd>发布200页论文解决希尔伯特第六问题（狭义形式）</dd>
+          <dt>2026年7月</dt><dd>37岁获菲尔兹奖</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ 他的研究解决了什么  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">问题</div>
+            <div class="research-text">
+              <p>1900年，德国数学家大卫·希尔伯特列出了23个他认为将塑造下个世纪数学发展的问题。第六问题提出了一个看似简单的问题：<strong>我们能否以完全严格的数学方式证明，流体和气体的日常规律来自于微小粒子的运动？</strong></p>
+              <p>每个物理学家都"知道"气体是由分子按照牛顿定律互相碰撞而成的——并且这些数万亿次的微小碰撞以某种方式累加成了风、气动阻力和我们肺中的空气。但证明这座从微观到宏观的桥梁，困扰了数学家125年。</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">解答</div>
+            <div class="research-text">
+              <p>在一篇与Zaher Hani和马骁合写的200页论文中，邓煜完成了<strong>牛顿定律→玻尔兹曼方程→流体方程</strong>的数学链条，针对硬球粒子组成的理想气体。这个证明引入了追踪微观随机性如何平滑化为宏观规律性的全新技巧，为数学家提供了强大的新工具箱。</p>
+              <div class="analogy"><strong>现实影响：</strong>同样的方程描述了灰尘和气体在喷气发动机内部的行为、热量在微芯片中扩散的方式，以及卫星再入大气层时等离子体如何在航天器周围流动。邓煜的严格基础将使工程师能够设计更高效的喷气涡轮机、更精确的气候模型和更好的航天器热防护罩——因为支撑这一切的数学第一次得到了证明，而不是猜测。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ 给学生的话</div>
+          <div class="msg-body">"最重要的是享受数学。没有努力，天赋就始终隐而不显。"</div>
+        </div>
+
+        <h3 style="font-family: 'SimKai', Georgia, serif; font-size: 1.05rem; color: var(--gold-deep); margin: 1.5rem 0 0.8rem; font-weight: 700;">相关视频 — 邓煜</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 0.5rem;">
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116969709768743&bvid=BV1yvgx66ErM&cid=40233799430&page=1&autoplay=0&high_quality=1&danmaku=0" title="邓煜视频 1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116969592325637&bvid=BV1xgg462EmK&cid=40250770183&page=1&autoplay=0&high_quality=1&danmaku=0" title="邓煜视频 2" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── STORY 3: TERENCE TAO ─────────────────────────── -->
+    <article class="story" id="tao">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/tao-terence-child-erdos.jpg" alt="陶哲轩，10岁时与保罗·埃尔德什，1985年">
+          <div class="story-photo-caption">陶哲轩，10岁时由传奇数学家保罗·埃尔德什在阿德莱德大学亲自教授，1985年。图片来源：Billy and Grace Tao / Wikipedia。</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">故事三 · 2006年菲尔兹奖</div>
+          <h2>父母离开中国的阿德莱德男孩</h2>
+          <div class="chinese-name">陶哲轩 — Táo Zhéxuān（Terence Tao）</div>
+          <div class="story-born">
+            <strong>出生：</strong>1975年，澳大利亚阿德莱德<br>
+            <strong>父母：</strong>陶象国（Billy Tao，上海→香港）&amp; 梁蕙兰（Grace Tao，香港）<br>
+            <strong>所属机构：</strong>加州大学洛杉矶分校（UCLA）<br>
+            <strong>获奖原因：</strong>偏微分方程、组合数学、调和分析、数论
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">1985年，一个10岁的男孩</span>坐在20世纪最著名的数学家之一脚边听课。那张拍摄于阿德莱德大学的照片已经成为经典。这个男孩长大后被称为"数学界的莫扎特"。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/tao-2026-fireside.jpg" alt="陶哲轩在2026年IPAM炉边对话中">
+          <div class="inline-caption">今天的陶哲轩——在2026年IPAM炉边对话中发言，距开篇那张与埃尔德什的经典合影已过去四十年。图片来源：IPAM / Wikipedia Commons。</div>
+        </div>
+
+        <p>他叫陶哲轩。父母都出生在中国：父亲陶象国（Billy Tao）是上海出生的儿科医生，七岁移居香港；母亲梁蕙兰（Grace Tao）在香港出生，教授物理和数学。他们在香港大学相识，之后移民澳大利亚。陶哲轩于1975年出生在阿德莱德。</p>
+
+        <p>陶家是一个华裔澳大利亚家庭。陶的父母一开始跟他说英语——但家庭与文化根源保持着紧密联系。陶哲轩两岁时，父母发现他在托儿所用磁性字母教大孩子数数。七岁时，他已经在读高中水平的数学课。八岁时，他的SAT数学考了760分——满分800分——这是大多数18岁学生都达不到的成绩。</p>
+
+        <div class="pull-quote">
+          "我非常幸运，我的父母没有对我施加太大压力。他们让我尝试各种各样的东西，看我喜欢什么——而数学恰恰是我最爱的那一个。"
+          <span class="attr">——陶哲轩</span>
+        </div>
+
+        <p>十岁时，著名游方数学家保罗·埃尔德什造访阿德莱德，见到了这个男孩。他们聊数学。埃尔德什被迷住了。那张小小的华裔男孩与年迈的匈牙利天才的合影，至今仍是现代数学中最受人喜爱的影像之一。</p>
+
+        <p>陶哲轩十岁时首次参加国际数学奥林匹克竞赛——史上最年轻参赛者——获得铜牌。十三岁时成为史上最年轻的IMO金牌得主。他十六岁在阿德莱德弗林德斯大学完成学士和硕士学位，二十岁在普林斯顿大学取得博士学位，二十四岁成为UCLA的正教授。</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/tao-with-students.jpg" alt="陶哲轩与他UCLA的研究生">
+          <div class="inline-caption">陶哲轩与他在UCLA的研究生们——自24岁成为正教授以来，他已指导了数十名博士生。图片来源：Wikipedia Commons。</div>
+        </div>
+
+        <p>他2006年的菲尔兹奖表彰了跨越四个数学领域的工作：偏微分方程、组合数学、加法数论和调和分析。他最著名的单一成果——<strong>格林-陶定理</strong>——证明了素数序列包含任意长度的等差数列。也就是说，你可以找到像5, 11, 17, 23这样等间距排列的素数，想要多长就有多长。这一成果震惊了数学界。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/tao-teaching-2025.jpg" alt="陶哲轩在UCLA授课，2025年1月">
+          <div class="inline-caption">陶哲轩2025年1月在UCLA教授解析素数数论——获得菲尔兹奖二十年后，49岁的他依然站在讲台上。图片来源：Wikipedia Commons。</div>
+        </div>
+
+        <p>陶哲轩也是数学界最杰出的公共传播者之一。他的博客<a href="https://terrytao.wordpress.com/">What's New</a>有数千篇文章，用慷慨、通俗的声音解释最深奥的数学思想。他在网上回答学生和爱好者的问题。他是最真实意义上的教师的教师。</p>
+
+        <dl class="mini-timeline">
+          <dt>1975</dt><dd>出生于澳大利亚阿德莱德</dd>
+          <dt>1985</dt><dd>10岁遇见保罗·埃尔德什；合影成为经典</dd>
+          <dt>1986</dt><dd>史上最年轻IMO参赛者——10岁获铜牌</dd>
+          <dt>1988</dt><dd>13岁成为史上最年轻IMO金牌得主</dd>
+          <dt>1991</dt><dd>16岁获弗林德斯大学学士和硕士学位</dd>
+          <dt>1996</dt><dd>20岁获普林斯顿大学博士，导师Elias Stein</dd>
+          <dt>1999</dt><dd>加入UCLA教职</dd>
+          <dt>2004</dt><dd>与Ben Green共同发表格林-陶定理</dd>
+          <dt>2006</dt><dd>31岁获菲尔兹奖</dd>
+          <dt>2007</dt><dd>麦克阿瑟"天才"奖</dd>
+          <dt>2025</dt><dd>澳大利亚同伴勋章</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ 他的研究解决了什么  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">问题</div>
+            <div class="research-text">
+              <p>素数——2, 3, 5, 7, 11, 13, …——是所有数字的构建基石，但它们看起来完全随机。没有简单的公式能给出下一个素数。几个世纪以来，数学家一直在追问：<strong>素数中是否隐藏着规律？</strong></p>
+              <p>例如：是否存在三个等间距排列的素数？四个？五个？五百个？大多数数学家相信"是"，但没人能证明。</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">解答</div>
+            <div class="research-text">
+              <p>陶哲轩与Ben Green共同证明了<strong>格林-陶定理</strong>：素数包含<em>任意长度</em>的等差数列。五个等间距的素数？有。一百个？有。一千万个？也有。他通过证明素数在深层统计意义上表现得像一个更"密集"的数字集合，从而得出了这一结论。</p>
+              <p>他的其他工作涉及波的传播（偏微分方程）、信号压缩（压缩感知）以及数字群中规律的形成。</p>
+              <div class="analogy"><strong>现实影响：</strong>陶哲轩在压缩感知方面的工作已实际应用于核磁共振成像（MRI）——让医院能够以5到10倍的速度进行脑部扫描，使生病的孩子能够坚持足够长的时间不动。他在素数方面的工作支撑着现代密码学——正是保护你的银行信息和在线消息隐私的数学基础。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ 给学生的话</div>
+          <div class="msg-body">"不要害怕出错。数学大部分时候都是错的，几乎一直都是错的，然后偶尔才会做对一件小事。"</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── STORY 4: SHING-TUNG YAU ─────────────────────── -->
+    <article class="story gold-top" id="yau">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/yau-chalkboard-lecture.jpg" alt="丘成桐在黑板上讲授弦论方程">
+          <div class="story-photo-caption">丘成桐在讲授弦论的数学黑板前——他的卡拉比-丘流形帮助创建了这一领域。图片来源：澎湃新闻 / 清华大学。</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">故事四 · 1982年菲尔兹奖</div>
+          <h2>第一位站上领奖台的华裔数学家</h2>
+          <div class="chinese-name">丘成桐 — Qiū Chéngtóng（Shing-Tung Yau）</div>
+          <div class="story-born">
+            <strong>出生：</strong>1949年，广东汕头<br>
+            <strong>祖籍：</strong>广东蕉岭<br>
+            <strong>所属机构：</strong>清华大学丘成桐数学科学中心<br>
+            <strong>获奖原因：</strong>解决卡拉比猜想及正质量猜想
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">1982年。</span>一位来自香港的年轻数学家——出生在中国大陆——走向领奖台，接受菲尔兹奖——有史以来第一位华裔获奖者。他叫丘成桐。通往那里的路，坎坷艰辛。</p>
+
+        <p>丘成桐于1949年4月4日出生在汕头——广东的一个港口城市。他的祖籍在同省的蕉岭县——他的父亲和祖父都出生在那里。家族的姓，汉语拼音是Qiū。</p>
+
+        <p>他的父亲，<strong>丘镇英</strong>，是一位哲学家、诗人，也是一位具有非凡气节的知识分子。他在广东东部蕉岭的农村长大，在厦门大学攻读政治经济学，之后东渡日本早稻田大学深造。日本侵华时，他辗转于广东、福建、江西三省的三十多个地方，投身于抵抗侵略的工作。战后，他在联合国善后救济总署工作，负责在潮汕地区分发援助物资——这是一个可以让他发财的位置，但他拒绝收取任何贿赂。</p>
+
+        <p>1949年，全家迁往香港。头两年，父亲试着在新界办农场，结果农场倒闭，耗尽了家中所有积蓄。此后他就靠教书为生——在包括崇基学院（日后并入香港中文大学）在内的几所院校按小时计酬授课，养活一家十口。即便如此，他仍然通宵达旦地撰写哲学论文，每逢周日还在家为学生们煮茶。他的小儿子被允许安静地坐在角落里旁听。这个男孩就在旁听中长大，看着那些关乎思想的大问题如何在一杯清茶间被彬彬有礼地讨论。</p>
+
+        <p>丘成桐十四岁那年，父亲因癌症骤然离世。全家陷入贫困。母亲<strong>梁若琳</strong>独自抚养八个孩子，做手工活，做出了一切能想到的牺牲，只为让小成桐和他的兄弟姐妹们能继续读书。父亲的一位学生后来透露，丘教授生前曾悄悄为她代付学费，当时她家无力承担——这份善意她直到丘教授去世后才得知。小学老师潘宝霞也注意到瘦小怕冷的丘成桐，给他带来奶粉。几十年后，丘成桐称她为改变了自己一生的老师。</p>
+
+        <div class="pull-quote">
+          "我就是中国人，我在海外的数学家朋友们也认为我是中国人。我非常自豪。"
+          <span class="attr">——丘成桐，回忆1982年菲尔兹奖颁奖典礼</span>
+        </div>
+
+        <p>他就读于培正中学——香港一所基督教学校，以数学传统著称——并由此考入崇基学院，后来成为香港中文大学的一部分。</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/yau-1969-graduation.jpg" alt="丘成桐崇基学院毕业，1969年">
+          <div class="inline-caption">1969年——丘成桐从香港崇基学院毕业。这位曾经跑遍九龙为学生补课的失怙少年，如今成了一位数学毕业生——即将引起陈省身的注意。</div>
+        </div>
+
+        <p>一位来访的美国数学家——陈省身（他本人也是20世纪最伟大的数学家之一）——发现了这位年轻人的才华。陈省身将丘成桐带到加州大学伯克利分校攻读博士。丘成桐用了两年就完成了博士学位。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/yau-chern-book.jpg" alt="陈省身题赠丘成桐的教材">
+          <div class="inline-caption">陈省身的经典教材《复流形无位势理论》，由陈省身亲笔题赠学生丘成桐（成桐）。1969年陈省身将丘成桐从香港带到伯克利——这段师徒情改变了现代几何学。</div>
+        </div>
+
+        <p>1976年，丘成桐解决了<strong>卡拉比猜想</strong>——这个问题关乎高维空间中某些"隐藏形状"是否真实存在。他证明的卡拉比-丘流形几乎一夜之间成为<strong>弦论</strong>的核心构件——而弦论是统一物理学的主要候选理论。几十年后，当弦论学家需要一个数学形状来描述宇宙的微小维度时，卡拉比-丘流形早已在那里等候。在现代数学中，很少有哪个时刻像这样直接塑造了物理学家理解现实的方式。</p>
+
+        <p>凭借这项工作，丘成桐于1982年获得菲尔兹奖——尽管当时政治局势使得颁奖典礼推迟到了1983年。他还与Richard Schoen共同证明了广义相对论中的<strong>正质量猜想</strong>——证明时空能量不可能为负，这是一个关于引力的深层事实，爱因斯坦曾假定它成立但从未证明。</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/yau-america-award.jpg" alt="丘成桐在美国时期接受颁奖">
+          <div class="inline-caption">丘成桐在美国期间，他曾先后任职于普林斯顿高等研究院、斯坦福大学、加州大学圣地亚哥分校和哈佛大学。</div>
+        </div>
+
+        <p>丘成桐先后任职于普林斯顿高等研究院、斯坦福大学、加州大学圣地亚哥分校和哈佛大学。2022年，73岁的他离开哈佛，移居北京清华大学，领导丘成桐数学科学中心——用他自己的话说，回馈他的出生的国家。2024年，他将自己的100万美元个人积蓄捐赠给清华，设立了两项以父母名字命名的捐赠基金：<strong>丘镇英数学教育基金</strong>和<strong>梁若琳数学英才基金</strong>。"父亲去世时，"他说，"我就知道，纪念他最好的方式就是完成他开创的事业——从零开始建设中国的数学。"</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/yau-tsinghua-students.jpg" alt="丘成桐在清华大学与学生">
+          <div class="inline-caption">丘成桐在北京清华大学——2022年73岁时回归，领导丘成桐数学科学中心，培养下一代中国数学家。</div>
+        </div>
+
+        <dl class="mini-timeline">
+          <dt>1949</dt><dd>出生于广东汕头；全家迁往香港</dd>
+          <dt>1963</dt><dd>14岁丧父——母亲独自抚养八个孩子</dd>
+          <dt>1966</dt><dd>考入香港中文大学崇基学院</dd>
+          <dt>1969</dt><dd>陈省身发现其才华，带到加州大学伯克利分校</dd>
+          <dt>1971</dt><dd>获伯克利博士学位</dd>
+          <dt>1976</dt><dd>解决卡拉比猜想</dd>
+          <dt>1979</dt><dd>与Richard Schoen共同证明正质量猜想</dd>
+          <dt>1982</dt><dd>获菲尔兹奖——首位华裔数学家</dd>
+          <dt>1987</dt><dd>加入哈佛大学</dd>
+          <dt>2010</dt><dd>沃尔夫数学奖</dd>
+          <dt>2022</dt><dd>移居清华大学，创建丘成桐数学科学中心</dd>
+          <dt>2023</dt><dd>邵逸夫数学科学奖</dd>
+          <dt>2024</dt><dd>捐赠100万美元给清华——以父母丘镇英和梁若琳命名两项基金</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ 他的研究解决了什么  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">问题</div>
+            <div class="research-text">
+              <p>想象你在看一张在三维空间中拉伸的橡胶片。现在问：<strong>这块橡胶能否以一种"远看是平的，近看却是真正弯曲的"方式弯曲和变形——而不撕裂？</strong>欧金尼奥·卡拉比在1957年猜想是的，在高维空间中存在某些奇异的形状，它们满足一个优美的几何原理。</p>
+              <p>近二十年间，没人能证明他是对的（或错的）。大多数几何学家认为这个猜想是错的。卡拉比自己说他有50%的把握。</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">解答</div>
+            <div class="research-text">
+              <p>1976年，丘成桐证明了卡拉比是对的。他证明了<strong>卡拉比-丘流形</strong>——这些看似不可能的卷曲形状——确实存在。该证明引入了数学家至今仍在使用的强大新技术。</p>
+              <p>震撼在十几年后才到来。当弦论学家提出宇宙有10个维度——3个空间+1个时间+6个微小卷曲的维度——时，卡拉比-丘流形恰好是他们描述这6个额外维度所需的形状。</p>
+              <div class="analogy"><strong>现实影响：</strong>丘成桐的形状是今天物理学家描述空间本身最小结构的方式。它们还支撑着光学（光如何通过特殊晶体弯曲）、材料科学（新型超导体的建模方式），乃至数据压缩的数学基础。正质量猜想的证明以完全严格的方式告诉我们为什么引力总是吸引——从不排斥。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ 给学生的话</div>
+          <div class="msg-body">"等你长大了，一定要为中国做点事。"——这是父亲在丘成桐小时候对他说的话。他信守了承诺：73岁那年，他回到清华，创建丘成桐数学科学中心，培养下一代。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── COMMON THREADS ──────────────────────────────── -->
+    <h2 class="section-title" id="threads">共同之处</h2>
+    <p style="font-size: 1.02rem;">四个人。不同的年代。不同的研究所在国。但这些故事之间共享着一些引人注目的规律。</p>
+
+    <div class="threads">
+      <h3>★ 四位数学家的共同特质 ★</h3>
+      <ul>
+        <li><strong>一位点燃火种的父母。</strong>邓煜的父亲在徒步中出组合数学题。陶的父母发现一个两岁的孩子在教别人数数。丘的父亲为学生煮茶，让儿子旁听。王的父母在她转专业时全力支持。这些父母自己都不是数学家——他们只是用心观察。</li>
+        <li><strong>早期的热爱，而不仅仅是早期的天赋。</strong>四个人都描述自己从小爱上了数学——而不是被推着走。"我从小就想学数学，"王虹说。"数学大部分时候都是错的，"陶哲轩说。快乐先于成就。</li>
+        <li><strong>一个打开大门的老师或导师。</strong>陈省身在伯克利发现了丘成桐。埃尔德什与十岁的陶成为朋友。王的博士导师给了她一个没人相信能解决的问题。邓煜的合作者把炸鸡店里的灵感变成了200页的证明。</li>
+        <li><strong>愿意离开家——也愿意回来。</strong>四人中有三人漂洋过海去求学。丘成桐73岁时回到清华。离散是故事的一部分。</li>
+        <li><strong>根在中国。</strong>四个人的家族根源都追溯到广东或广西。四人中有三人在中国内地出生。四个人都承认中国教育——以及中国老师——塑造了他们的早期发展。</li>
+        <li><strong>广泛的兴趣。</strong>邓煜写诗。王虹画画、跑步。陶在网上回答学生的问题。丘喝茶、写文章。数学从来不是完整的人。</li>
+        <li><strong>努力胜过天赋。</strong>邓煜明确拒绝"天才"这个词："没有努力，天赋就始终隐而不显。"陶与他共鸣。王说研究会遇到死胡同，你必须重新来过。没有捷径。</li>
+        <li><strong>回馈的愿望。</strong>丘搬回了北京。陶写公开博客。王希望研究无国界。邓感谢他的合作者和他的领域。他们都希望下一代能追随他们。</li>
+      </ul>
+    </div>
+
+    <!-- ─── SOURCES ─────────────────────────────────────── -->
+    <div class="sources" id="sources">
+      <h3>参考资料与延伸阅读</h3>
+      <ul>
+        <li>International Mathematical Union — <a href="https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026">Fields Medals 2026 Official Citations</a></li>
+        <li>Wikipedia (English): <a href="https://en.wikipedia.org/wiki/Hong_Wang_(mathematician)">Hong Wang</a> · <a href="https://en.wikipedia.org/wiki/Terence_Tao">Terence Tao</a> · <a href="https://en.wikipedia.org/wiki/Shing-Tung_Yau">Shing-Tung Yau</a></li>
+        <li>University of Chicago News: "<a href="https://news.uchicago.edu/story/uchicago-prof-yu-deng-receives-fields-medal-highest-honor-mathematics">UChicago Prof. Yu Deng receives Fields Medal</a>" (Jul 23, 2026)</li>
+        <li>CGTN: "<a href="https://news.cgtn.com/news/2026-07-24/Who-are-they-The-journeys-of-China-s-Fields-Medalists-1P2xPbzMO7S/p.html">Who are they? The journeys of China's Fields Medalists</a>"</li>
+        <li>Xinhua via China.org.cn: "<a href="http://www.china.org.cn/2026-07/24/content_118615411.shtml">Chinese mathematicians Deng Yu, Wang Hong awarded Fields Medals</a>"</li>
+        <li>National Business Daily (NBD): "The Most Important Thing Is to Enjoy Mathematics" — Exclusive Interview with Deng Yu</li>
+        <li>Shenzhen Daily: "<a href="https://www.amazingshenzhen.com.cn/content/2026-07/24/content_32131619.htm">Shenzhen-born mathematician wins Fields Medal</a>"</li>
+        <li>Tao's blog: <a href="https://terrytao.wordpress.com/">What's New</a> — public explanations of graduate-level math</li>
+        <li>Yau, Shing-Tung. <em>The Shape of a Life: One Mathematician's Search for the Universe's Hidden Geometry.</em> Yale University Press, 2019.</li>
+      </ul>
+
+      <p class="image-credit">图片来源：所有照片均来自Wikimedia Commons（CC BY-SA许可）、芝加哥大学新闻、澎湃新闻/清华大学以及搜狐/深圳高级中学，仅用于教育非商业用途。肖像归属：王虹（Wikipedia，2025年照片，CC BY-SA）；陶哲轩2006年ICM由Gert-Martin Greuel / MFO拍摄（CC BY-SA 2.0 Germany）；陶哲轩10岁时与保罗·埃尔德什合影（1985年）由Billy and Grace Tao拍摄（CC BY-SA 2.0）；陶哲轩2026年IPAM炉边对话（Wikipedia Commons，CC BY-SA）；陶哲轩2025年授课及与学生合影（Wikipedia Commons，CC BY-SA）；丘成桐黑板讲座、1969年崇基学院毕业照、陈省身题赠教材及学术生涯照（澎湃新闻/清华大学）；邓煜肖像由Jean Lachat为芝加哥大学新闻拍摄；邓煜ICM 2026、与恩师冯跃峰合影及少年手稿（深圳高级中学，通过搜狐）。如果您是任何照片的拍摄者并希望不同的署名方式，请联系我们。</p>
+    </div>
+
+    <div class="page-footer">
+      一份学生指南。致每一位曾怀疑数学是否有自己一席之地的中国学生——有的，而且一直都有。
+    </div>
+  </div>
+
+  <!-- Lightbox overlay for image preview -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    // Lightbox: click any image to preview it in an overlay with an X to close
+    (function() {
+      var lightbox   = document.getElementById('lightbox');
+      var lightImg   = document.getElementById('lightbox-img');
+      var lightCap   = document.getElementById('lightbox-caption');
+      var lightClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, caption) {
+        lightImg.src = src;
+        lightImg.alt = caption || '';
+        lightCap.textContent = caption || '';
+        lightCap.style.display = caption ? 'block' : 'none';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('img').forEach(function(img) {
+        if (img.closest('a') || img.closest('.lightbox')) return;
+        if (img.hasAttribute('data-no-zoom')) return;
+        if (!img.src) return;
+
+        img.style.cursor = 'zoom-in';
+        if (!img.title) img.title = 'Click to enlarge';
+        img.addEventListener('click', function() {
+          // Use the image's visible caption, if one sits in the same card
+          var card = img.closest('.inline-photo, .story-photo, .portrait');
+          var caption = '';
+          if (card) {
+            var cap = card.querySelector('.inline-caption, .story-photo-caption');
+            if (cap) caption = cap.textContent.trim();
+          }
+          openLightbox(img.src, caption || img.alt);
+        });
+      });
+
+      lightClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>

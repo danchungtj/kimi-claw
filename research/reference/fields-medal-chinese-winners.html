@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four Chinese Mathematicians Who Won the Fields Medal — A Student's Guide</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    :root {
+      --cream-bg: #fbf6e9;
+      --cream-card: #fffaf0;
+      --ink: #2a2620;
+      --ink-soft: #5a5248;
+      --gold: #c28e2a;
+      --gold-deep: #8b6420;
+      --red-china: #b9232e;
+      --red-soft: #d44753;
+      --border-warm: #e6d8b8;
+      --shadow-warm: 0 4px 14px rgba(139, 100, 32, 0.10);
+      --shadow-soft: 0 2px 8px rgba(139, 100, 32, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    @font-face {
+      font-family: 'SimKai';
+      src: url('../../fonts/simkai.ttf') format('truetype');
+      unicode-range: U+4E00-9FFF, U+3400-4DBF, U+3000-303F, U+FF00-FFEF;
+      font-display: swap;
+    }
+
+    /* Override research.css global img margin (1.5rem 0) inside photo cards */
+    .portrait img,
+    .story-photo img,
+    .inline-photo img {
+      margin: 0;
+    }
+
+    body {
+      background: var(--cream-bg);
+      color: var(--ink);
+      font-family: Georgia, 'Times New Roman', serif, 'SimKai';
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    a { color: var(--gold-deep); }
+    a:hover { color: var(--red-china); }
+
+    /* Top nav */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.88rem;
+    }
+    .top-nav .back-link { color: var(--ink-soft); text-decoration: none; }
+    .top-nav .lang-link {
+      color: var(--red-china);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border-warm);
+      border-radius: 6px;
+      background: var(--cream-card);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #fff5dc 0%, #ffe5b8 100%);
+      border: 3px solid var(--gold);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin: 0 0 2.5rem;
+      box-shadow: var(--shadow-warm);
+      text-align: center;
+    }
+    .hero-eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    .hero-title {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 2.2rem;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+    .hero-title .accent { color: var(--red-china); }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 34rem;
+      margin: 0 auto 1.5rem;
+      font-style: italic;
+    }
+    .hero-portraits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .portrait {
+      background: var(--cream-card);
+      border: 2px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 0.45rem 0.45rem 0.6rem;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+    .portrait img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+      display: block;
+      background: #ddd;
+    }
+    .portrait-name {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 0.45rem;
+      line-height: 1.25;
+    }
+    .portrait-year {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.74rem;
+      color: var(--gold-deep);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .portrait-birth {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.7rem;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+
+    /* Section headers */
+    h2.section-title {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 1.65rem;
+      color: var(--ink);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 0.5rem;
+      margin: 3rem 0 1.2rem;
+      font-weight: 700;
+    }
+    h3.subhead {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 1.2rem;
+      color: var(--red-china);
+      margin: 1.6rem 0 0.6rem;
+      font-weight: 700;
+    }
+
+    /* Intro callout */
+    .intro-box {
+      background: var(--cream-card);
+      border-left: 4px solid var(--gold);
+      padding: 1.2rem 1.4rem;
+      border-radius: 0 8px 8px 0;
+      box-shadow: var(--shadow-soft);
+      margin: 1.5rem 0 2.5rem;
+      font-size: 1.05rem;
+    }
+    .intro-box p { margin: 0.6rem 0; }
+    .intro-box p:first-child { margin-top: 0; }
+    .intro-box p:last-child { margin-bottom: 0; }
+
+    /* Country ranking block */
+    .country-ranking {
+      background: linear-gradient(135deg, #fff5dc 0%, #ffe5b8 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .country-ranking-title {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 1.05rem;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.95rem;
+    }
+    .country-cell {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: var(--cream-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.88rem;
+    }
+    .country-cell.china {
+      background: linear-gradient(135deg, #ffe1b0 0%, #ffc880 100%);
+      border: 2px solid var(--red-china);
+      font-weight: 700;
+    }
+    .country-cell .country-name { color: var(--ink); }
+    .country-cell.china .country-name { color: var(--red-china); }
+    .country-cell .country-count {
+      font-weight: 800;
+      color: var(--gold-deep);
+      font-size: 1rem;
+    }
+    .country-cell.china .country-count { color: var(--red-china); }
+    .country-note {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      margin: 0.6rem 0 0;
+      line-height: 1.55;
+    }
+    .country-note strong { color: var(--red-china); }
+
+    @media (max-width: 720px) {
+      .country-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0 3rem;
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 28px;
+      height: 3px;
+      background: var(--gold);
+      z-index: 0;
+    }
+    .tl-item {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+    }
+    .tl-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--red-china);
+      border: 3px solid var(--gold);
+      margin: 0 auto 0.65rem;
+      box-shadow: 0 0 0 4px var(--cream-bg);
+    }
+    .tl-year {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--red-china);
+      line-height: 1.1;
+    }
+    .tl-name {
+      font-size: 0.92rem;
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+    .tl-place {
+      font-size: 0.74rem;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+
+    /* Story card */
+    .story {
+      background: var(--cream-card);
+      border-radius: 14px;
+      padding: 2rem 2rem 1.6rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow-warm);
+      border-top: 5px solid var(--red-china);
+    }
+    .story.gold-top { border-top-color: var(--gold); }
+    .story-header {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+    .story-photo {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-warm);
+      background: #ddd;
+    }
+    .story-photo img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .story-photo-caption {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.68rem;
+      color: var(--ink-soft);
+      padding: 0.25rem 0.55rem 0.32rem;
+      background: var(--cream-card);
+      line-height: 1.3;
+      font-style: italic;
+      border-top: 1px solid var(--border-warm);
+    }
+    .story-title-block .story-year {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+    }
+    .story-title-block h2 {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 1.85rem;
+      color: var(--ink);
+      margin: 0.2rem 0 0.4rem;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .story-title-block .chinese-name {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 1.3rem;
+      color: var(--red-china);
+      margin-bottom: 0.5rem;
+    }
+    .story-born {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      margin-top: 0.5rem;
+    }
+    .story-born strong { color: var(--ink); }
+
+    /* Pull quote */
+    .pull-quote {
+      background: linear-gradient(90deg, rgba(194, 142, 42, 0.10) 0%, rgba(194, 142, 42, 0.04) 100%);
+      border-left: 4px solid var(--gold);
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0;
+      font-family: Georgia, serif, 'SimKai';
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink);
+      border-radius: 0 6px 6px 0;
+    }
+    .pull-quote .attr {
+      display: block;
+      font-style: normal;
+      font-size: 0.85rem;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      color: var(--gold-deep);
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
+
+    /* Story body */
+    .story-body { font-size: 1.02rem; color: var(--ink); }
+    .story-body p { margin: 0.7rem 0; }
+    .story-body p.lead {
+      font-size: 1.12rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .story-body .lede {
+      font-weight: 700;
+      color: var(--red-china);
+    }
+
+    /* Inline photos within story text */
+    .inline-photo {
+      float: right;
+      width: 200px;
+      margin: 0.1rem 0 0.4rem 1.2rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-soft);
+      background: var(--cream-card);
+      line-height: 0;
+    }
+    .inline-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .inline-photo .inline-caption {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      padding: 0.25rem 0.5rem 0.32rem;
+      line-height: 1.3;
+      font-style: italic;
+      border-top: 1px solid var(--border-warm);
+    }
+    .inline-photo.left { float: left; margin: 0.1rem 1.2rem 0.4rem 0; }
+    @media (max-width: 720px) {
+      .inline-photo { width: 140px; margin: 0.1rem 0 0.3rem 0.8rem; }
+      .inline-photo.left { margin: 0.1rem 0.8rem 0.3rem 0; }
+    }
+
+    /* Lightbox overlay */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(20, 14, 8, 0.82);
+      padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-figure {
+      margin: 0;
+      max-width: min(90vw, 960px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+      background: #111;
+    }
+    .lightbox-caption {
+      margin-top: 0.7rem;
+      max-width: 46rem;
+      color: #f3ead8;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: center;
+      font-style: italic;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 250, 240, 0.92);
+      color: #2a2620;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    .lightbox-close:hover { background: #fff; }
+    @media (max-width: 720px) {
+      .lightbox { padding: 1rem; }
+      .lightbox-caption { font-size: 0.75rem; }
+    }
+
+    /* Mini timeline inside story */
+    .mini-timeline {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 0.5rem 1rem;
+      background: rgba(194, 142, 42, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.2rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1.4rem 0;
+      font-size: 0.92rem;
+      clear: both;
+    }
+    .mini-timeline dt {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-weight: 700;
+      color: var(--gold-deep);
+      text-align: right;
+    }
+    .mini-timeline dd {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* Research box */
+    .research-box {
+      background: linear-gradient(135deg, #fef7e3 0%, #fdf0c8 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
+      margin: 1.8rem 0 1rem;
+      box-shadow: var(--shadow-soft);
+      clear: both;
+    }
+    .research-box .research-title {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 1.15rem;
+      color: var(--gold-deep);
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px dashed var(--border-warm);
+      padding-bottom: 0.4rem;
+    }
+    .research-box .research-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 0.8rem 1.2rem;
+      font-size: 0.97rem;
+      margin-bottom: 0.85rem;
+      align-items: start;
+    }
+    .research-box .research-row:last-child { margin-bottom: 0; }
+    .research-box .research-label {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      font-weight: 700;
+      padding-top: 0.15rem;
+    }
+    .research-box .research-text p { margin: 0 0 0.55rem; }
+    .research-box .research-text p:last-child { margin-bottom: 0; }
+    .research-box .analogy {
+      background: rgba(185, 35, 46, 0.06);
+      border-left: 3px solid var(--red-china);
+      padding: 0.65rem 0.9rem;
+      margin-top: 0.7rem;
+      border-radius: 0 5px 5px 0;
+      font-style: italic;
+      color: var(--red-soft);
+      font-size: 0.94rem;
+    }
+    .research-box .analogy strong { font-style: normal; color: var(--red-china); }
+
+    /* Student message callout */
+    .student-msg {
+      background: linear-gradient(90deg, rgba(185, 35, 46, 0.08) 0%, rgba(185, 35, 46, 0.02) 100%);
+      border-left: 5px solid var(--red-china);
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0 0.5rem;
+      border-radius: 0 8px 8px 0;
+      clear: both;
+    }
+    .student-msg .msg-label {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red-china);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .student-msg .msg-body {
+      font-family: Georgia, serif, 'SimKai';
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Common threads section */
+    .threads {
+      background: var(--cream-card);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow-warm);
+    }
+    .threads h3 {
+      font-family: Georgia, serif, 'SimKai';
+      color: var(--gold-deep);
+      margin: 0 0 1rem;
+      font-size: 1.3rem;
+    }
+    .threads ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.8rem;
+    }
+    .threads li {
+      padding-left: 1.6rem;
+      position: relative;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .threads li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--red-china);
+      font-size: 0.9rem;
+    }
+    .threads li strong { color: var(--ink); }
+
+    /* Sources */
+    .sources {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-warm);
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .sources h3 {
+      font-family: Georgia, serif, 'SimKai';
+      color: var(--ink);
+      font-size: 1.1rem;
+      margin: 0 0 0.8rem;
+    }
+    .sources ul {
+      list-style: disc;
+      padding-left: 1.4rem;
+      margin: 0;
+      line-height: 1.7;
+    }
+    .sources a { color: var(--gold-deep); }
+    .sources .image-credit {
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border-warm);
+      font-size: 0.76rem;
+      font-style: italic;
+    }
+
+    /* Footer note */
+    .page-footer {
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    /* TOC */
+    .toc {
+      background: var(--cream-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 1rem 1.4rem;
+      margin: 1.5rem 0 2.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif, 'SimKai';
+      font-size: 0.88rem;
+    }
+    .toc-label {
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 0.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.25rem 1.5rem;
+    }
+    .toc a { text-decoration: none; color: var(--ink); }
+    .toc a:hover { color: var(--red-china); text-decoration: underline; }
+
+    /* What is the Fields Medal callout */
+    .fields-explainer {
+      background: linear-gradient(135deg, #fdf5e1 0%, #fae8b8 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.5rem 0 2.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .fields-explainer p { margin: 0.6rem 0; }
+    .fields-explainer p:first-child { margin-top: 0; }
+    .fields-explainer p:last-child { margin-bottom: 0; }
+    .fields-explainer .lead-line {
+      font-family: Georgia, serif, 'SimKai';
+      font-size: 1.2rem;
+      color: var(--red-china);
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .medal-line {
+      font-style: italic;
+      color: var(--gold-deep);
+      font-size: 0.95rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .page { padding: 1.2rem 1rem 3rem; }
+      .hero { padding: 1.6rem 1rem; }
+      .hero-title { font-size: 1.6rem; }
+      .hero-portraits { grid-template-columns: repeat(2, 1fr); }
+      .portrait img { height: 130px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+      .timeline::before { display: none; }
+      .story { padding: 1.4rem 1.2rem; }
+      .story-header { grid-template-columns: 1fr; }
+      .story-photo img { height: 320px; }
+      .research-box .research-row { grid-template-columns: 1fr; gap: 0.3rem; }
+      .research-box .research-label { padding-top: 0; }
+      .threads ul { grid-template-columns: 1fr; }
+      .toc ul { grid-template-columns: 1fr; }
+      .mini-timeline { grid-template-columns: 80px 1fr; }
+      h2.section-title { font-size: 1.4rem; }
+      .story-title-block h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-nav">
+
+      <a href="fields-medal-chinese-winners-zh.html" class="lang-link">中文版 →</a>
+    </div>
+
+    <!-- ─── HERO ─────────────────────────────────────────── -->
+    <div class="hero">
+      <div class="hero-eyebrow">A Student's Guide</div>
+      <h1 class="hero-title">Four Chinese Mathematicians<br>Who Won the <span class="accent">Fields Medal</span></h1>
+      <p class="hero-sub">The "Nobel Prize of Mathematics" has been awarded to only about 64 people in 90 years. Four of them are Chinese. Here are their stories — and what their breakthroughs actually do.</p>
+
+      <div class="hero-portraits">
+        <div class="portrait">
+          <img src="../images/fields-medal/wang-hong-2025.jpg" alt="Hong Wang">
+          <div class="portrait-name">Hong Wang<br>王虹</div>
+          <div class="portrait-year">2026</div>
+          <div class="portrait-birth">Guilin, Guangxi</div>
+        </div>
+        <div class="portrait">
+          <img src="../images/fields-medal/deng-yu-uchicago.jpg" alt="Yu Deng">
+          <div class="portrait-name">Yu Deng<br>邓煜</div>
+          <div class="portrait-year">2026</div>
+          <div class="portrait-birth">Shenzhen, Guangdong</div>
+        </div>
+        <div class="portrait">
+          <img src="../images/fields-medal/tao-terence-icm2006.jpg" alt="Terence Tao">
+          <div class="portrait-name">Terence Tao<br>陶哲轩</div>
+          <div class="portrait-year">2006</div>
+          <div class="portrait-birth">Adelaide, Australia</div>
+        </div>
+        <div class="portrait">
+          <img src="../images/fields-medal/yau-chalkboard-lecture.jpg" alt="Shing-Tung Yau">
+          <div class="portrait-name">Shing-Tung Yau<br>丘成桐</div>
+          <div class="portrait-year">1982</div>
+          <div class="portrait-birth">Shantou, Guangdong</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <div class="toc-label">On this page</div>
+      <ul>
+        <li><a href="#what-is">What is the Fields Medal?</a></li>
+        <li><a href="#timeline">A 40-Year Timeline</a></li>
+        <li><a href="#wang-hong">Story 1 — Hong Wang (2026)</a></li>
+        <li><a href="#deng-yu">Story 2 — Yu Deng (2026)</a></li>
+        <li><a href="#tao">Story 3 — Terence Tao (2006)</a></li>
+        <li><a href="#yau">Story 4 — Shing-Tung Yau (1982)</a></li>
+        <li><a href="#threads">The Common Threads</a></li>
+        <li><a href="#sources">Sources &amp; Further Reading</a></li>
+      </ul>
+    </nav>
+
+    <!-- ─── WHAT IS THE FIELDS MEDAL ─────────────────────── -->
+    <div class="fields-explainer" id="what-is">
+      <p class="lead-line">What is the Fields Medal?</p>
+      <p>The Fields Medal is awarded every four years to between two and four mathematicians under the age of 40. First given in 1936, it is widely called the "Nobel Prize of Mathematics" because there is no Nobel Prize in math. Over nearly a century, only about 64 people have ever received one — far rarer than Nobel laureates.</p>
+      <p class="medal-line">Winners receive a 14-karat gold medal engraved with the head of Archimedes and a small prize of about CAD $15,000. The honor, not the money, is what matters.</p>
+    </div>
+
+    <!-- ─── TIMELINE ─────────────────────────────────────── -->
+    <h2 class="section-title" id="timeline">A 40-Year Timeline of Chinese Excellence</h2>
+    <p style="font-size: 1.02rem;">It began with one man in 1982. Then nothing for 24 years. Then, in 2026, two Chinese citizens won in the same year — making China only the fifth country in the medal's history to have two winners in a single year.</p>
+
+    <div class="country-ranking">
+      <div class="country-ranking-title">All-Time Fields Medal Winners by Country</div>
+      <div class="country-grid">
+        <div class="country-cell"><span class="country-name">United States</span><span class="country-count">14</span></div>
+        <div class="country-cell"><span class="country-name">France</span><span class="country-count">10</span></div>
+        <div class="country-cell"><span class="country-name">United Kingdom</span><span class="country-count">7</span></div>
+        <div class="country-cell"><span class="country-name">Russia</span><span class="country-count">6</span></div>
+        <div class="country-cell china"><span class="country-name">★ China</span><span class="country-count">4</span></div>
+        <div class="country-cell"><span class="country-name">Japan</span><span class="country-count">3</span></div>
+        <div class="country-cell"><span class="country-name">Germany</span><span class="country-count">3</span></div>
+        <div class="country-cell"><span class="country-name">Soviet Union</span><span class="country-count">3</span></div>
+      </div>
+      <p class="country-note">With four winners, <strong>China now ranks 5th in the world</strong> — behind only the United States, France, the United Kingdom, and Russia. And the Chinese story has only just begun: the four medals span 40 years, but two came in a single day.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">1982</div>
+        <div class="tl-name">Shing-Tung Yau</div>
+        <div class="tl-place">Born Shantou</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2006</div>
+        <div class="tl-name">Terence Tao</div>
+        <div class="tl-place">Born Adelaide</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2026</div>
+        <div class="tl-name">Hong Wang</div>
+        <div class="tl-place">Born Guilin</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2026</div>
+        <div class="tl-name">Yu Deng</div>
+        <div class="tl-place">Born Shenzhen</div>
+      </div>
+    </div>
+
+    <!-- ─── STORY 1: HONG WANG ───────────────────────────── -->
+    <article class="story" id="wang-hong">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/wang-hong-2025.jpg" alt="Hong Wang, 2025 portrait">
+          <div class="story-photo-caption">Hong Wang (王虹), professor at NYU Courant and IHÉS. Photo: Wikipedia / CC BY-SA.</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">Story 1 · 2026 Fields Medal</div>
+          <h2>The Painter Who Solved a 110-Year-Old Puzzle</h2>
+          <div class="chinese-name">王虹 — Wáng Hóng</div>
+          <div class="story-born">
+            <strong>Born:</strong> 1991, Guilin, Guangxi, China<br>
+            <strong>Affiliation:</strong> NYU Courant Institute &amp; IHÉS (France)<br>
+            <strong>Medal for:</strong> Solving the 3D Kakeya Conjecture
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">Hong Wang is only the third woman</span> in the 90-year history of the Fields Medal — and the first Chinese woman to ever win it.</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/wang-crm-portrait-2026.jpg" alt="Hong Wang at the Centre de Recerca Matemàtica, 2026">
+          <div class="inline-caption">Hong Wang (王虹) at the Centre de Recerca Matemàtica (CRM) in Barcelona, 2026 — the year of her Fields Medal. Photo: CRM.</div>
+        </div>
+
+        <p>She was born in 1991 in Shazi Town, Pingle County, Guilin — a farming region in the misty mountains of Guangxi, where parents work the persimmon orchards. Both her parents were teachers at the local middle school: her father, Wang Yingwen, taught mathematics; her mother, Xiao Runluan, taught English. Hong grew up living inside the school grounds.</p>
+
+        <p>When Hong was four years old, she accidentally knocked over a pot of boiling water and severely burned her right arm. The recovery and treatment took several years, with a skin graft surgery in the third grade. Her father, around this same time, was offered a promising position at the Pingle county government office — but he turned it down because his daughter was still recovering. He stayed at the middle school.</p>
+
+        <p>Unable to attend regular classes during her recovery, Hong's parents did something quietly extraordinary: they brought her first- and second-grade textbooks to her hospital bed. The little girl turned out to be so focused that she completed first grade in the hospital and jumped straight to second. The same thing happened in third grade — bed-bound after her skin graft, she taught herself an entire semester and skipped fourth grade altogether. Those two early jumps are why Wang Hong was always two or three years younger than her classmates. She would be sixteen when she entered Peking University.</p>
+
+        <p>Her path to mathematics at Peking was also not straightforward. With a single math-major slot reserved for her province, her Gaokao score of 653 — out of 750 — fell just short. The university placed her in Earth &amp; Space Sciences instead. <strong>"I always wanted to study mathematics when I was a child,"</strong> she said. After a year she passed the transfer exam — and she was finally home.</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/wang-hong-2007-family.jpg" alt="Wang Hong with parents in 2007">
+          <div class="inline-caption">August 2007 — Wang Hong (age 16) with her parents, after receiving her Peking University admission letter. Photo by Tao Caizhong, Shazi Town, Guilin.</div>
+        </div>
+
+        <div class="pull-quote">
+          "Mathematical research has no borders. I really hope that researchers and scholars around the world can exchange their ideas without any restrictions."
+          <span class="attr">— Hong Wang, after receiving the Fields Medal</span>
+        </div>
+
+        <p>Her journey took her from Peking University to the École Polytechnique in Paris, then to Paris-Sud University for a master's, and finally to MIT for her PhD. In 2024 she became the first Chinese woman to be appointed a permanent professor at France's legendary Institut des Hautes Études Scientifiques (IHÉS) — the same institute that hosted Alexander Grothendieck. She is jointly a professor at NYU's Courant Institute.</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/wang-nyu-icm-2026.jpg" alt="Hong Wang at ICM 2026, receiving the Fields Medal in Philadelphia">
+          <div class="inline-caption">Wang Hong at the International Congress of Mathematicians in Philadelphia, July 2026, where she received the Fields Medal — the third woman ever to win it, and the first Chinese woman. Photo: © Olivo / Courtesy of NYU Photo Bureau.</div>
+        </div>
+
+        <p>Outside mathematics, Wang has had a lifelong love of drawing. She often sketches while thinking through a difficult problem, saying the drawings help her visualize its structure. For her, the connection between drawing and math is an "implicit commonality." When research hits a dead end, she turns to exercise to clear her mind and start fresh.</p>
+
+        <p>When she was a high school student in Guilin, she heard the news that Terence Tao had won the Fields Medal. "I was quite excited (then)," she recalled. "So I'm also excited today." After her own win, French President Emmanuel Macron called her personally to congratulate her, telling her, "It is an honor you truly deserve."</p>
+
+        <dl class="mini-timeline">
+          <dt>1991</dt><dd>Born in Shazi Town, Pingle County, Guilin, Guangxi — to two middle-school teachers</dd>
+          <dt>1995</dt><dd>Age 4: severely burns right arm; recovers over years</dd>
+          <dt>~1996–2000</dt><dd>Skips two grades by studying from hospital bed (1st → 2nd, 3rd → 5th)</dd>
+          <dt>~1998</dt><dd>Father declines government job offer to care for her recovery</dd>
+          <dt>2007</dt><dd>Enters Peking University at age 16 (Gaokao 653/750) — Earth &amp; Space Sciences</dd>
+          <dt>2008</dt><dd>Transfers into mathematics at Peking University by passing the exam</dd>
+          <dt>2011</dt><dd>Receives Engineer diploma from École Polytechnique (Paris)</dd>
+          <dt>2014</dt><dd>Master's from Paris-Sud University</dd>
+          <dt>2019</dt><dd>PhD from MIT under Larry Guth</dd>
+          <dt>2022</dt><dd>Awarded Maryam Mirzakhani New Frontiers Prize</dd>
+          <dt>2024</dt><dd>First Chinese woman appointed permanent professor at IHÉS (France)</dd>
+          <dt>2025</dt><dd>Awarded the Salem Prize and Ostrowski Prize</dd>
+          <dt>Jul 2026</dt><dd>Receives the Fields Medal at age 35 — only the third woman ever</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ What Her Research Does  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">The Problem</div>
+            <div class="research-text">
+              <p>Imagine a needle as thin as a single point, lying flat on a table. You rotate it slowly through every possible direction — north, east, northeast, and so on — drawing a tiny line for each one. The question, first asked in 1917, is: <strong>what is the smallest possible area you need to sweep the needle through every direction?</strong></p>
+              <p>For more than a century, mathematicians could only guess. In 3D, the answer was completely unknown. The needle problem is about the deeper question of how "thin" things — like waves, signals, or surfaces — can overlap without disappearing.</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">The Solution</div>
+            <div class="research-text">
+              <p>In a 127-page paper written with Joshua Zahl, Hong Wang proved that in three dimensions, the needle's path cannot be made arbitrarily small — there is a real, non-zero minimum. To do it, she invented new "multi-scale" techniques that break a hard 3D problem into many easier 2D problems, then carefully stitch the answers back together.</p>
+              <p>The result ends a 110-year-old puzzle and gives mathematicians powerful new tools to attack other hard problems.</p>
+              <div class="analogy"><strong>Real-world impact:</strong> The needle problem turns out to be the same math that describes how radio waves, radar, and cell-tower signals interact with each other. Wang's breakthrough is expected to improve how engineers design antennas, compressive-sensing cameras, and medical imaging devices that "see" through fog or tissue.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ A Message for Students</div>
+          <div class="msg-body">"When research hits a dead end, I turn to exercise to clear my mind and start afresh. Working with others can bring different perspectives and mutual encouragement when a problem seems stuck."</div>
+        </div>
+
+        <h3 style="font-family: Georgia, serif, 'SimKai'; font-size: 1.05rem; color: var(--gold-deep); margin: 1.5rem 0 0.8rem; font-weight: 700;">Related Videos — Wang Hong</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 0.5rem;">
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116970548629912&bvid=BV1Sbgt6pEYX&cid=40236155679&page=1&autoplay=0&high_quality=1&danmaku=0" title="Wang Hong video 1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116969944647983&bvid=BV1dTgx6fEQj&cid=40233206449&page=1&autoplay=0&high_quality=1&danmaku=0" title="Wang Hong video 2" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── STORY 2: YU DENG ─────────────────────────────── -->
+    <article class="story gold-top" id="deng-yu">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/deng-yu-uchicago.jpg" alt="Yu Deng, professor at University of Chicago">
+          <div class="story-photo-caption">Yu Deng (邓煜), professor at the University of Chicago. Photo: Jean Lachat / UChicago News.</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">Story 2 · 2026 Fields Medal</div>
+          <h2>The Go Player Who Bridged Two Worlds</h2>
+          <div class="chinese-name">邓煜 — Dèng Yù</div>
+          <div class="story-born">
+            <strong>Born:</strong> 1989, Shenzhen, Guangdong, China<br>
+            <strong>Affiliation:</strong> University of Chicago<br>
+            <strong>Medal for:</strong> Solving Hilbert's Sixth Problem (narrow form)
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">When Yu Deng was in middle school,</span> he came within a single game of becoming a professional Go player. He chose mathematics instead — and 20 years later, he cracked a problem that had stood open for 125 years.</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/deng-icm-2026.jpg" alt="Deng Yu at ICM 2026 award ceremony">
+          <div class="inline-caption">Deng Yu (邓煜) at the ICM 2026 opening ceremony in Philadelphia, where he was awarded the Fields Medal. Photo: Shenzhen Senior High School / Sohu.</div>
+        </div>
+
+        <p>Deng was born in 1989 in Shenzhen, then a fast-growing city near Hong Kong. His father, a computer programmer, would take him hiking in the subtropical hills of southern China and pose little combinatorics puzzles along the way — the branch of math that involves counting things. The boy loved them.</p>
+
+        <p>He attended Yucai Primary School in the Shekou district, then Shenzhen Senior High School — a young school that students nicknamed "<strong>the Purple Castle</strong>" (紫堡) because its buildings were painted purple. As a teenager he showed extraordinary gift in two intellectual competitions at once — mathematics and the ancient Chinese board game Go, played with black and white stones on a 19×19 grid. He competed in China's national Go qualification tournament and missed becoming a professional by a single game.</p>
+
+        <p>In the summer of 2001, just after losing his Go dream, twelve-year-old Deng showed up at a math Olympiad summer camp hosted at Shenzhen Senior High School. He was small, round-faced, and quiet. A thirty-five-year-old special-grade teacher named <strong>Feng Yuefeng</strong> — already a veteran coach of multiple IMO gold medalists — noticed that this quiet boy was solving problems the other students couldn't, with original approaches nobody had taught him. Feng decided on the spot to mentor him individually.</p>
+
+        <p>For the next five years, every weekend and every school holiday, Deng took the bus to Feng's home. They sat together in Feng's study — piled high with math books and scrap paper — and worked through algebra, geometry, number theory, combinatorics, year after year. Feng kept carefully categorized folders of Deng's hand-written homework, preserving the original solutions of a boy who would one day shake mathematics. Decades later, Feng would say: <strong>"I have taught countless outstanding students. Deng Yu is the most focused of them all — bar none."</strong></p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/deng-with-feng.jpg" alt="Deng Yu with teacher Feng Yuefeng">
+          <div class="inline-caption">Deng Yu (邓煜) with his mentor, special-grade teacher Feng Yuefeng (冯跃峰), whose five years of weekend and holiday tutoring built the foundation of Deng's mathematics. Photo: Shenzhen Senior High School / Sohu.</div>
+        </div>
+
+        <p>Deng himself credits the Purple Castle with everything that followed. "If I hadn't gone to Shenzhen Senior High," he said, "I might have done well on the Gaokao, but I definitely wouldn't have broken through in competitions — and I wouldn't have truly fallen in love with math."</p>
+
+        <p>The breakthrough came at the 2006 National Winter Camp in Fuzhou. Deng did something the Camp had never seen in its twenty-year history: he took a perfect score, twenty-one points ahead of the runner-up; he solved a number theory problem that <em>no one else in the country</em> could solve; and on another problem he found an elegant alternative solution the question authors themselves hadn't imagined, winning the Winter Camp Special Award — only the second student in twenty years to receive it. All three records in one competition.</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/deng-manuscript-1.jpg" alt="Deng Yu's handwritten problem-solving manuscript">
+          <div class="inline-caption">A page from Deng's teenage problem-solving manuscripts, carefully preserved by his teacher Feng Yuefeng — the original handwriting of a future Fields Medalist, caught in the act of finding a new solution. Photo: Shenzhen Senior High School / Sohu.</div>
+        </div>
+
+        <p>At the 47th International Mathematical Olympiad that summer, he scored World #6 and won gold. He kept Go as a hobby and turned seriously to math.</p>
+
+        <div class="pull-quote">
+          "Talent is somewhat elusive — it's not a fully well-defined concept. Effort is always necessary. If you strive and ultimately succeed, that in itself is proof that you possess some degree of talent. But without effort, talent remains invisible and unmanifested."
+          <span class="attr">— Yu Deng, on being called a child prodigy</span>
+        </div>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/deng-manuscript-2.jpg" alt="Deng Yu's handwritten problem-solving manuscript, page 2">
+          <div class="inline-caption">Another page of Deng's teenage mathematics — solutions from his Shenzhen Senior High School years (2001–2007), now archived at his alma mater. Photo: Shenzhen Senior High School / Sohu.</div>
+        </div>
+
+        <p>The next year — 2007 — he entered Peking University's School of Mathematical Sciences, where classmates nicknamed him "<strong>Deng Shen</strong>" (God Deng). His classmate in that 2007 cohort was another scholarship kid from southern China: a girl from Guilin named Hong Wang. Twenty years later, they would win Fields Medals together.</p>
+
+        <p>Deng transferred from Peking to MIT, where in 2010 he became a Putnam Fellow — one of the top five scorers in North America's most prestigious undergraduate math competition. He earned his PhD from Princeton in 2015. After stints at USC and Caltech, he joined the University of Chicago in 2024.</p>
+
+        <p>The breakthrough that won him the Fields Medal had an unexpected beginning. In 2021, he was spending a semester at Brown University's Institute for Computational and Experimental Research in Mathematics. He wasn't thinking about a new project. He was eating Korean fried chicken in a small stall in Providence, Rhode Island — and in a moment of chicken-fueled insight, an idea struck him. It became the seed of the 200-page paper he wrote with Zaher Hani and Ma Xiao, posted to arXiv in 2025.</p>
+
+        <dl class="mini-timeline">
+          <dt>1989</dt><dd>Born in Shenzhen, Guangdong</dd>
+          <dt>~1995</dt><dd>Yucai Primary School (Shekou); father poses combinatorics puzzles on hikes</dd>
+          <dt>2001</dt><dd>Almost turns pro Go player at age 12; loses by one game; enters Purple Castle math camp</dd>
+          <dt>2001–06</dt><dd>Mentored by special-grade teacher Feng Yuefeng every weekend for 5 years</dd>
+          <dt>2006</dt><dd>Winter Camp in Fuzhou: perfect score, 21 pts ahead of 2nd; solves uncracked # theory problem; wins Special Award (2nd person in 20 yrs)</dd>
+          <dt>2006</dt><dd>IMO gold medal (World #6) at age 16</dd>
+          <dt>2007</dt><dd>Enters Peking U math; meets classmate Hong Wang; nicknamed "Deng Shen"</dd>
+          <dt>2009</dt><dd>Transfers to MIT</dd>
+          <dt>2010</dt><dd>Putnam Fellow — top 5 in North America</dd>
+          <dt>2011</dt><dd>Bachelor's from MIT</dd>
+          <dt>2015</dt><dd>PhD from Princeton University</dd>
+          <dt>2021</dt><dd>Korean fried chicken insight in Providence plants the seed</dd>
+          <dt>2024</dt><dd>Joins the University of Chicago</dd>
+          <dt>2025</dt><dd>Posts 200-page paper solving Hilbert's Sixth (narrow form)</dd>
+          <dt>Jul 2026</dt><dd>Receives the Fields Medal at age 37</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ What His Research Does  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">The Problem</div>
+            <div class="research-text">
+              <p>In 1900, the German mathematician David Hilbert listed 23 problems he thought would shape the next century of mathematics. Problem #6 asked a deceptively simple question: <strong>can we prove, with full mathematical rigor, that the everyday rules of fluids and gases come from the motion of tiny particles?</strong></p>
+              <p>Every physicist "knows" a gas is made of molecules bouncing off each other according to Newton's laws — and that these trillions of tiny collisions somehow add up to the wind, to aerodynamic drag, to the air in our lungs. But proving that bridge, from the microscopic to the macroscopic, had resisted mathematicians for 125 years.</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">The Solution</div>
+            <div class="research-text">
+              <p>In a 200-page paper with Zaher Hani and Ma Xiao, Yu Deng completed the mathematical chain <strong>Newton's laws → Boltzmann equation → fluid equations</strong> for an idealized gas of hard-sphere particles. The proof introduces entirely new techniques for tracking how microscopic randomness smooths out into macroscopic regularity — giving mathematicians a powerful new toolkit.</p>
+              <div class="analogy"><strong>Real-world impact:</strong> The same equations describe how dust and gases behave inside jet engines, the way heat spreads through a microchip, and how satellite re-entry plasma flows around a spacecraft. Deng's rigorous foundation will let engineers design more efficient jet turbines, more accurate climate models, and better spacecraft heat shields — because for the first time, the math underneath is proven, not guesswork.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ A Message for Students</div>
+          <div class="msg-body">"The most important thing is to enjoy mathematics. Without effort, talent remains invisible and unmanifested."</div>
+        </div>
+
+        <h3 style="font-family: Georgia, serif, 'SimKai'; font-size: 1.05rem; color: var(--gold-deep); margin: 1.5rem 0 0.8rem; font-weight: 700;">Related Videos — Yu Deng</h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 0.5rem;">
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116969709768743&bvid=BV1yvgx66ErM&cid=40233799430&page=1&autoplay=0&high_quality=1&danmaku=0" title="Yu Deng video 1" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+          <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-warm);">
+            <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=116969592325637&bvid=BV1xgg462EmK&cid=40250770183&page=1&autoplay=0&high_quality=1&danmaku=0" title="Yu Deng video 2" loading="lazy" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── STORY 3: TERENCE TAO ─────────────────────────── -->
+    <article class="story" id="tao">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/tao-terence-child-erdos.jpg" alt="Terence Tao as a 10-year-old with Paul Erdős, 1985">
+          <div class="story-photo-caption">Terence Tao (陶哲轩) at age 10, being taught by the legendary mathematician Paul Erdős at the University of Adelaide, 1985. Photo: Billy and Grace Tao / Wikipedia.</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">Story 3 · 2006 Fields Medal</div>
+          <h2>The Boy from Adelaide Whose Parents Left China</h2>
+          <div class="chinese-name">陶哲轩 — Táo Zhéxuān (Terence Tao)</div>
+          <div class="story-born">
+            <strong>Born:</strong> 1975, Adelaide, Australia<br>
+            <strong>Parents:</strong> Billy Tao (Shanghai → Hong Kong) &amp; Grace Tao (Hong Kong)<br>
+            <strong>Affiliation:</strong> UCLA<br>
+            <strong>Medal for:</strong> PDEs, combinatorics, harmonic analysis, number theory
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">In 1985, a 10-year-old boy</span> sat at the feet of one of the most famous mathematicians of the 20th century. The photograph of that moment — taken at the University of Adelaide — has become iconic. The boy grew up to be called "the Mozart of Mathematics."</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/tao-2026-fireside.jpg" alt="Terence Tao at IPAM Fireside Chat 2026">
+          <div class="inline-caption">Tao today — speaking at the IPAM Fireside Chat in 2026, four decades after the iconic photo with Erdős that opens this story. Photo: IPAM / Wikipedia Commons.</div>
+        </div>
+
+        <p>His name is Terence Tao. His parents were both born in China: his father, Billy Tao, was a pediatrician born in Shanghai who moved to Hong Kong at age seven; his mother, Grace Tao, was born in Hong Kong and taught physics and mathematics. They met at Hong Kong University and emigrated to Australia, where Terence was born in Adelaide in 1975.</p>
+
+        <p>The Tao household was a Chinese-Australian home. Terence's parents spoke English to him at first — but the family kept tight ties to their cultural roots. When Terence was two years old, his parents noticed he was teaching older children at his playgroup to count using magnetic alphabet letters. By age seven, he was taking high-school-level math classes. At age eight, he scored 760 on the SAT math section — out of 800 — a score most 18-year-olds cannot reach.</p>
+
+        <div class="pull-quote">
+          "I was very lucky that my parents didn't push me too hard. They tried lots of different things to see what I'd enjoy — and math was just the one I loved the most."
+          <span class="attr">— Terence Tao</span>
+        </div>
+
+        <p>At age ten, the famous itinerant mathematician Paul Erdős visited Adelaide and met the boy. They talked math. Erdős was charmed. The photo of the small Chinese-Australian boy with the elderly Hungarian genius remains one of the most beloved images in modern mathematics.</p>
+
+        <p>Tao entered the International Mathematical Olympiad at age ten — the youngest ever — winning a bronze medal. At thirteen he became the youngest ever IMO gold medalist. He finished his bachelor's and master's degrees at Flinders University in Adelaide at sixteen, earned his PhD from Princeton at twenty, and was appointed a full professor at UCLA at twenty-four.</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/tao-with-students.jpg" alt="Terence Tao with his devoted students">
+          <div class="inline-caption">Tao with his devoted graduate students at UCLA, where he has mentored dozens of PhDs since becoming a full professor at age 24. Photo: Wikipedia Commons.</div>
+        </div>
+
+        <p>His 2006 Fields Medal honored work spanning four different fields of mathematics: partial differential equations, combinatorics, additive number theory, and harmonic analysis. His most famous single result, the <strong>Green-Tao Theorem</strong>, proved that the sequence of prime numbers contains arithmetic progressions of any length — that is, you can find primes evenly spaced like 5, 11, 17, 23, for as many primes as you like. It stunned the mathematical world.</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/tao-teaching-2025.jpg" alt="Terence Tao teaching at UCLA in January 2025">
+          <div class="inline-caption">Tao teaching Analytic Prime Number Theory at UCLA in January 2025 — still in the classroom at age 49, two decades after his Fields Medal. Photo: Wikipedia Commons.</div>
+        </div>
+
+        <p>Tao is also one of mathematics' great public communicators. His blog <a href="https://terrytao.wordpress.com/">What's New</a> has thousands of posts explaining ideas from the deepest levels of math in a generous, accessible voice. He answers questions from students and amateurs online. He is, in the truest sense, a teacher's teacher.</p>
+
+        <dl class="mini-timeline">
+          <dt>1975</dt><dd>Born in Adelaide, Australia</dd>
+          <dt>1985</dt><dd>Meets Paul Erdős at age 10; photo becomes iconic</dd>
+          <dt>1986</dt><dd>Youngest ever IMO contestant — wins bronze at age 10</dd>
+          <dt>1988</dt><dd>Youngest ever IMO gold medalist at age 13</dd>
+          <dt>1991</dt><dd>Bachelor's and Master's from Flinders University at age 16</dd>
+          <dt>1996</dt><dd>PhD from Princeton at age 20, under Elias Stein</dd>
+          <dt>1999</dt><dd>Joins UCLA faculty</dd>
+          <dt>2004</dt><dd>Green-Tao Theorem published with Ben Green</dd>
+          <dt>2006</dt><dd>Receives the Fields Medal at age 31</dd>
+          <dt>2007</dt><dd>MacArthur "Genius" Fellowship</dd>
+          <dt>2025</dt><dd>Companion of the Order of Australia</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ What His Research Does  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">The Problem</div>
+            <div class="research-text">
+              <p>Prime numbers — 2, 3, 5, 7, 11, 13, … — are the building blocks of all numbers, but they look completely random. There is no simple formula that gives the next prime. For centuries, mathematicians wondered: <strong>can you find patterns hiding inside the primes?</strong></p>
+              <p>For example: are there three primes in a row equally spaced? Four? Five? Five hundred? Most mathematicians believed "yes," but no one could prove it.</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">The Solution</div>
+            <div class="research-text">
+              <p>With Ben Green, Tao proved the <strong>Green-Tao Theorem</strong>: the primes contain arithmetic progressions of <em>any length you want</em>. Five primes equally spaced? Yes. A hundred? Yes. Ten million? Yes. He did this by showing that the primes behave, in a deep statistical sense, like a much "denser" set of numbers.</p>
+              <p>His other work spans how waves propagate (PDEs), how signals can be compressed (compressed sensing), and how patterns form in groups of numbers.</p>
+              <div class="analogy"><strong>Real-world impact:</strong> Tao's work on compressed sensing is literally used in MRI machines — letting hospitals take brain scans 5–10× faster, so sick children can hold still long enough. His prime-number work underpins modern cryptography — the math that keeps your bank details and messages private online.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ A Message for Students</div>
+          <div class="msg-body">"Don't be afraid to be wrong. Math is mostly about being wrong, almost all the time, and then occasionally getting one small thing right."</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── STORY 4: SHING-TUNG YAU ─────────────────────── -->
+    <article class="story gold-top" id="yau">
+      <div class="story-header">
+        <div class="story-photo">
+          <img src="../images/fields-medal/yau-chalkboard-lecture.jpg" alt="Shing-Tung Yau lecturing at a chalkboard of string theory equations">
+          <div class="story-photo-caption">Shing-Tung Yau (丘成桐) lecturing on the mathematics of string theory — the field his Calabi–Yau manifolds helped create. Photo: ThePaper.cn / Tsinghua University.</div>
+        </div>
+        <div class="story-title-block">
+          <div class="story-year">Story 4 · 1982 Fields Medal</div>
+          <h2>The First Chinese Mathematician on the Podium</h2>
+          <div class="chinese-name">丘成桐 — Qiū Chéngtóng (Shing-Tung Yau)</div>
+          <div class="story-born">
+            <strong>Born:</strong> 1949, Shantou, Guangdong, Republic of China<br>
+            <strong>Ancestral home:</strong> Jiaoling, Guangdong<br>
+            <strong>Affiliation:</strong> Yau Mathematical Sciences Center, Tsinghua University<br>
+            <strong>Medal for:</strong> Solving the Calabi Conjecture &amp; the Positive Mass Conjecture
+          </div>
+        </div>
+      </div>
+
+      <div class="story-body">
+        <p class="lead"><span class="lede">It is 1982.</span> A young mathematician from Hong Kong, born in mainland China, walks to the podium to receive the Fields Medal — the first ethnic Chinese person ever to do so. His name is Shing-Tung Yau. The path there had been hard.</p>
+
+        <p>Yau was born on April 4, 1949, in Shantou, a port city in Guangdong. His ancestral roots are in Jiaoling county in the same province — his father and grandfather were both born there. The family name, in Mandarin pinyin, is Qiū.</p>
+
+        <p>His father, <strong>Yau Chen Ying (丘镇英)</strong>, was a philosopher, poet, and intellectual of extraordinary integrity. He grew up poor in the countryside of Jiaoling, in eastern Guangdong, studied political economy at Xiamen University, and then crossed to Waseda University in Japan. When the Japanese invaded China, he spent the war years tramping through thirty places in Guangdong, Fujian, and Jiangxi provinces, working to resist the occupation. After the war, he served with the United Nations Relief and Rehabilitation Administration, distributing aid in the Chaoshan region — a position that could have made him rich, but he refused to take a single bribe.</p>
+
+        <p>In 1949, the family moved to Hong Kong. For the first two years, the father tried to start a farm in the New Territories; it folded and consumed all the family savings. He then took up teaching — at several colleges, including Chung Chi College, which would one day be part of the Chinese University of Hong Kong, paid by the hour to support a family of ten. Through all of this, he continued writing philosophy through the night, and on Sundays he brewed tea at home for his students. His small son was allowed to sit quietly in the corner and listen to the conversation. The boy grew up watching how the great questions of the mind were discussed with civility over a single cup of tea.</p>
+
+        <p>When Yau was fourteen years old, his father died suddenly of cancer. The family was plunged into poverty. His mother, <strong>Liang Ruolin (梁若琳)</strong>, with eight children to raise alone, took in handwork and made every sacrifice imaginable to keep young Shing-Tung and his siblings in school. One of his father's former students later revealed that Professor Yau had been quietly paying her tuition when her family could not afford it — a kindness she only learned after his death. A primary school teacher, Pan Baoxia, also noticed that the small Yau was thin and cold, and brought him milk powder. Decades later, Yau would name her as the teacher who turned his life around.</p>
+
+        <div class="pull-quote">
+          "I was simply Chinese, and my overseas mathematician friends also considered me a Chinese. I was very proud."
+          <span class="attr">— Shing-Tung Yau, recalling the 1982 Fields Medal ceremony</span>
+        </div>
+
+        <p>He attended Pui Ching Middle School — a Christian school in Hong Kong with a strong math tradition — and from there won entry to Chung Chi College at the Chinese University of Hong Kong.</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/yau-1969-graduation.jpg" alt="Yau at his Chung Chi College graduation, 1969">
+          <div class="inline-caption">1969 — Yau's graduation from Chung Chi College, Hong Kong. The fatherless boy who had tutored students across Kowloon was now a mathematics graduate — and about to catch the eye of Shiing-Shen Chern.</div>
+        </div>
+
+        <p>A visiting American mathematician, Shiing-Shen Chern (himself one of the greatest mathematicians of the 20th century), recognized the young man's talent. Chern brought Yau to the University of California, Berkeley, for doctoral study. Yau finished his PhD in two years.</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/yau-chern-book.jpg" alt="Chern's textbook inscribed to Yau">
+          <div class="inline-caption">Shiing-Shen Chern's classic textbook <em>Complex Manifolds Without Potential Theory</em>, personally inscribed to his student Yau (成桐). Chern brought Yau from Hong Kong to Berkeley in 1969 — a mentorship that changed modern geometry.</div>
+        </div>
+
+        <p>In 1976, Yau solved the <strong>Calabi Conjecture</strong> — a problem about whether certain "hidden shapes" in higher-dimensional space actually exist. The Calabi-Yau manifolds that he proved exist became, almost overnight, the centerpiece of <strong>string theory</strong> — the leading candidate for a unified theory of physics. When string theorists decades later needed a mathematical shape to describe the small dimensions of the universe, the Calabi-Yau manifold was waiting. Few moments in modern mathematics have so directly shaped the way physicists understand reality.</p>
+
+        <p>For this work, Yau received the Fields Medal in 1982 — though the political situation meant the ceremony was postponed until 1983. He also proved the <strong>Positive Mass Conjecture</strong> in general relativity, with Richard Schoen — showing that spacetime energy cannot be negative, a deep fact about gravity that Einstein had assumed but never proven.</p>
+
+        <div class="inline-photo">
+          <img src="../images/fields-medal/yau-america-award.jpg" alt="Yau receiving an award during his years in America">
+          <div class="inline-caption">Yau during his years in America, where he held positions at the Institute for Advanced Study, Stanford, UC San Diego, and Harvard.</div>
+        </div>
+
+        <p>Yau held positions at the Institute for Advanced Study in Princeton, Stanford, UC San Diego, and Harvard. In 2022, at age 73, he stepped down from Harvard and moved to Tsinghua University in Beijing to lead the Yau Mathematical Sciences Center — returning, in his own words, to give back to the country of his birth. In 2024, he donated US$1 million of his personal savings to Tsinghua, set up as two endowment funds named for his parents: the <strong>Yau Chen Ying Mathematics Education Fund</strong> and the <strong>Liang Ruolin Mathematics Talent Fund</strong>. "When my father died," he said, "I knew that honoring him meant finishing the work he had started — building Chinese mathematics from the ground up."</p>
+
+        <div class="inline-photo left">
+          <img src="../images/fields-medal/yau-tsinghua-students.jpg" alt="Yau with students at Tsinghua University">
+          <div class="inline-caption">Yau at Tsinghua University, Beijing, where he returned in 2022 at age 73 to lead the Yau Mathematical Sciences Center and train the next generation of Chinese mathematicians.</div>
+        </div>
+
+        <dl class="mini-timeline">
+          <dt>1949</dt><dd>Born in Shantou, Guangdong; family moves to Hong Kong</dd>
+          <dt>1963</dt><dd>Father dies when Yau is 14 — mother raises 8 children alone</dd>
+          <dt>1966</dt><dd>Enters Chung Chi College, Chinese University of Hong Kong</dd>
+          <dt>1969</dt><dd>Recruited to UC Berkeley by Shiing-Shen Chern</dd>
+          <dt>1971</dt><dd>PhD from Berkeley</dd>
+          <dt>1976</dt><dd>Solves the Calabi Conjecture</dd>
+          <dt>1979</dt><dd>Proves Positive Mass Conjecture with Richard Schoen</dd>
+          <dt>1982</dt><dd>Receives the Fields Medal — first ethnic Chinese mathematician</dd>
+          <dt>1987</dt><dd>Joins Harvard faculty</dd>
+          <dt>2010</dt><dd>Wolf Prize in Mathematics</dd>
+          <dt>2022</dt><dd>Moves to Tsinghua University, Beijing, founding YMSC</dd>
+          <dt>2023</dt><dd>Shaw Prize in Mathematical Sciences</dd>
+          <dt>2024</dt><dd>Donates US$1M to Tsinghua — funds named for his parents (丘镇英 &amp; 梁若琳)</dd>
+        </dl>
+
+        <!-- Research box -->
+        <div class="research-box">
+          <div class="research-title">★ What His Research Does  ★</div>
+
+          <div class="research-row">
+            <div class="research-label">The Problem</div>
+            <div class="research-text">
+              <p>Imagine you are looking at a sheet of rubber stretched in three dimensions. Now ask: <strong>can this rubber be bent and curved in a way that "looks flat" from far away, but is genuinely curved up close — without tearing?</strong> Eugenio Calabi conjectured in 1957 that yes, certain exotic shapes exist in higher dimensions, and that they satisfy a beautiful geometric principle.</p>
+              <p>For nearly twenty years, no one could prove him right (or wrong). Most geometers suspected the conjecture was false. Calabi himself said he was 50% sure.</p>
+            </div>
+          </div>
+
+          <div class="research-row">
+            <div class="research-label">The Solution</div>
+            <div class="research-text">
+              <p>In 1976, Yau proved Calabi right. He showed that the <strong>Calabi-Yau manifolds</strong> — these impossible-looking curled shapes — really do exist. The proof introduced powerful new techniques that mathematicians still use today.</p>
+              <p>The shock came a decade later. When string theorists proposed that the universe has 10 dimensions — 3 of space + 1 of time + 6 tiny curled-up ones — the Calabi-Yau manifold was exactly the shape they needed to model those 6 extra dimensions.</p>
+              <div class="analogy"><strong>Real-world impact:</strong> Yau's shapes are how physicists today describe the smallest structure of space itself. They also underlie advances in optics (how light bends through special crystals), materials science (how new superconductors are modeled), and even the mathematics of how data is compressed. The Positive Mass Conjecture proof tells us, with full rigor, why gravity always attracts — never repels.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="student-msg">
+          <div class="msg-label">★ A Message for Students</div>
+          <div class="msg-body">"When you grow up, you must do something for China." — words Yau's father told him as a boy. He kept his promise: at 73, he returned to build the Yau Mathematical Sciences Center at Tsinghua, training the next generation.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ─── COMMON THREADS ──────────────────────────────── -->
+    <h2 class="section-title" id="threads">The Common Threads</h2>
+    <p style="font-size: 1.02rem;">Four people. Different decades. Different countries where they did the work. But the stories share some striking patterns.</p>
+
+    <div class="threads">
+      <h3>★ What These Four Mathematicians Share ★</h3>
+      <ul>
+        <li><strong>A parent who lit the spark.</strong> Deng's father posed combinatorics puzzles on hikes. Tao's parents noticed a two-year-old teaching other kids to count. Yau's father brewed tea for scholars and let his son listen. Wang's parents supported her through a transfer exam. None of these parents were mathematicians themselves — they just paid attention.</li>
+        <li><strong>An early love, not just early talent.</strong> All four describe falling in love with math as children — not being pushed into it. "I always wanted to study mathematics," said Wang. "It's mostly about being wrong almost all the time," said Tao. Joy came first.</li>
+        <li><strong>A teacher or mentor who opened the door.</strong> Chern spotted Yau at Berkeley. Erdős befriended ten-year-old Tao. Wang's PhD advisors gave her a hard problem nobody believed could be solved. Deng's collaborators turned a fried-chicken insight into a 200-page proof.</li>
+        <li><strong>A willingness to leave home — and to return.</strong> Three of the four crossed oceans to study. Yau returned to Tsinghua at 73. The diaspora is part of the story.</li>
+        <li><strong>The roots are in China.</strong> All four trace their family roots to Guangdong or Guangxi. Three of the four were born in mainland China. All four credit a Chinese education — and Chinese teachers — with shaping their early development.</li>
+        <li><strong>A wider interest.</strong> Deng writes poetry. Wang draws and jogs. Tao answers student questions online. Yau drinks tea and writes essays. Math was never the whole person.</li>
+        <li><strong>Hard work over raw talent.</strong> Deng explicitly rejected the word "prodigy": "without effort, talent remains invisible." Tao echoes him. Wang says research hits dead ends and you must try again. There is no shortcut.</li>
+        <li><strong>A wish to give back.</strong> Yau moved back to Beijing. Tao writes a public blog. Wang hopes for borderless research. Deng credits his collaborators and his field. They all want the next generation to follow them.</li>
+      </ul>
+    </div>
+
+    <!-- ─── SOURCES ─────────────────────────────────────── -->
+    <div class="sources" id="sources">
+      <h3>Sources &amp; Further Reading</h3>
+      <ul>
+        <li>International Mathematical Union — <a href="https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026">Fields Medals 2026 Official Citations</a></li>
+        <li>Wikipedia (English): <a href="https://en.wikipedia.org/wiki/Hong_Wang_(mathematician)">Hong Wang</a> · <a href="https://en.wikipedia.org/wiki/Terence_Tao">Terence Tao</a> · <a href="https://en.wikipedia.org/wiki/Shing-Tung_Yau">Shing-Tung Yau</a></li>
+        <li>University of Chicago News: "<a href="https://news.uchicago.edu/story/uchicago-prof-yu-deng-receives-fields-medal-highest-honor-mathematics">UChicago Prof. Yu Deng receives Fields Medal</a>" (Jul 23, 2026)</li>
+        <li>CGTN: "<a href="https://news.cgtn.com/news/2026-07-24/Who-are-they-The-journeys-of-China-s-Fields-Medalists-1P2xPbzMO7S/p.html">Who are they? The journeys of China's Fields Medalists</a>"</li>
+        <li>Xinhua via China.org.cn: "<a href="http://www.china.org.cn/2026-07/24/content_118615411.shtml">Chinese mathematicians Deng Yu, Wang Hong awarded Fields Medals</a>"</li>
+        <li>National Business Daily (NBD): "The Most Important Thing Is to Enjoy Mathematics" — Exclusive Interview with Deng Yu</li>
+        <li>Shenzhen Daily: "<a href="https://www.amazingshenzhen.com.cn/content/2026-07/24/content_32131619.htm">Shenzhen-born mathematician wins Fields Medal</a>"</li>
+        <li>Tao's blog: <a href="https://terrytao.wordpress.com/">What's New</a> — public explanations of graduate-level math</li>
+        <li>Yau, Shing-Tung. <em>The Shape of a Life: One Mathematician's Search for the Universe's Hidden Geometry.</em> Yale University Press, 2019.</li>
+      </ul>
+
+      <p class="image-credit">Image credits: All photographs sourced from Wikimedia Commons (CC BY-SA), University of Chicago News, ThePaper.cn / Tsinghua University, and Sohu / Shenzhen Senior High School, used for educational non-commercial purposes. Portrait attributions: Hong Wang (Wikipedia, 2025 photo, CC BY-SA); Terence Tao at ICM 2006 by Gert-Martin Greuel / MFO (CC BY-SA 2.0 Germany); Terence Tao at age 10 with Paul Erdős (1985) by Billy and Grace Tao (CC BY-SA 2.0); Terence Tao at IPAM Fireside Chat 2026 (Wikipedia Commons, CC BY-SA); Terence Tao teaching 2025 and with students (Wikipedia Commons, CC BY-SA); Shing-Tung Yau chalkboard lecture, 1969 Chung Chi College graduation, Chern's inscribed textbook, and academic career photos (ThePaper.cn / Tsinghua University); Yu Deng portrait by Jean Lachat for UChicago News; Yu Deng ICM 2026, with mentor Feng Yuefeng, and teenage manuscripts (Shenzhen Senior High School via Sohu). If you are the photographer of any image and wish for different attribution, please contact us.</p>
+    </div>
+
+    <div class="page-footer">
+      A student's guide. For every Chinese student who ever wondered if mathematics had a place for them — it does, and it always has.
+    </div>
+  </div>
+
+  <!-- Lightbox overlay for image preview -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    // Lightbox: click any image to preview it in an overlay with an X to close
+    (function() {
+      var lightbox   = document.getElementById('lightbox');
+      var lightImg   = document.getElementById('lightbox-img');
+      var lightCap   = document.getElementById('lightbox-caption');
+      var lightClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, caption) {
+        lightImg.src = src;
+        lightImg.alt = caption || '';
+        lightCap.textContent = caption || '';
+        lightCap.style.display = caption ? 'block' : 'none';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightImg.src = '';
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('img').forEach(function(img) {
+        if (img.closest('a') || img.closest('.lightbox')) return;
+        if (img.hasAttribute('data-no-zoom')) return;
+        if (!img.src) return;
+
+        img.style.cursor = 'zoom-in';
+        if (!img.title) img.title = 'Click to enlarge';
+        img.addEventListener('click', function() {
+          // Use the image's visible caption, if one sits in the same card
+          var card = img.closest('.inline-photo, .story-photo, .portrait');
+          var caption = '';
+          if (card) {
+            var cap = card.querySelector('.inline-caption, .story-photo-caption');
+            if (cap) caption = cap.textContent.trim();
+          }
+          openLightbox(img.src, caption || img.alt);
+        });
+      });
+
+      lightClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
