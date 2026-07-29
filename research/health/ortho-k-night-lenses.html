@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ortho-K Night Lenses for Kids — Is the Cost Justified? Research Report</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active {
+      background: rgba(0, 212, 170, 0.2);
+      color: #00d4aa;
+    }
+    .back-link {
+      display: inline-block;
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+    .back-link:hover { color: #00d4aa; }
+    .post-date {
+      font-size: 0.875rem;
+      color: #8b949e;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    h1 {
+      margin-top: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #e6edf3;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e6edf3;
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 0.5rem;
+    }
+    h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    p { margin-bottom: 1.2rem; }
+    a { color: #58a6ff; }
+    sup a { font-size: 0.75rem; }
+
+    /* ── Callouts ──────────────────────────────────────────── */
+    .highlight {
+      background: rgba(88, 166, 255, 0.1);
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .success {
+      background: rgba(35, 197, 94, 0.1);
+      border-left: 3px solid #23c55e;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .warning {
+      background: rgba(255, 177, 0, 0.1);
+      border-left: 3px solid #FFB100;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .danger {
+      background: rgba(248, 81, 73, 0.1);
+      border-left: 3px solid #f85149;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* ── Gold Bottom-Line hero ─────────────────────────────── */
+    .bottom-line {
+      background: linear-gradient(135deg, #1a1408 0%, #2a1f0e 60%, #1a1408 100%);
+      border: 1px solid #FFB100;
+      border-left: 5px solid #FFB100;
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 0 24px rgba(255, 177, 0, 0.12);
+    }
+    .bottom-line .bl-label {
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #FFB100;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+    .bottom-line h2 {
+      color: #ffd980;
+      border: none;
+      padding: 0;
+      margin: 0 0 0.75rem 0;
+      font-size: 1.4rem;
+    }
+    .bottom-line p {
+      color: #f0e6d2;
+      margin-bottom: 0.75rem;
+    }
+    .bottom-line p:last-child { margin-bottom: 0; }
+    .bottom-line strong { color: #ffe9a8; }
+
+    /* ── Executive summary teal card ───────────────────────── */
+    .exec-summary {
+      background: #161b22;
+      border: 1px solid #00d4aa;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .exec-summary h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      color: #00d4aa;
+      border: none;
+      padding: 0;
+    }
+    .exec-summary p { margin: 0.5rem 0; }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0 0.3rem;
+    }
+    .stat-chip {
+      background: rgba(0, 212, 170, 0.1);
+      color: #00d4aa;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+
+    /* ── Tables ───────────────────────────────────────────── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #21262d;
+      vertical-align: top;
+    }
+    th {
+      background: #161b22;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    tr:hover { background: rgba(88, 166, 255, 0.05); }
+
+    /* ── Images ───────────────────────────────────────────── */
+    .figure {
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .figure img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #21262d;
+    }
+    .figure .caption {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 0.6rem;
+      font-style: italic;
+    }
+
+    /* ── Dosage / info box ────────────────────────────────── */
+    .info-box {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .info-box h4 {
+      color: #00d4aa;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    /* ── Misc ─────────────────────────────────────────────── */
+    .meta {
+      color: #8b949e;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+    ul, ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+    li { margin-bottom: 0.5rem; }
+
+    .references {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 2px solid #21262d;
+    }
+    .references li {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+    .references a { word-break: break-all; }
+
+    .disclaimer {
+      background: #161b22;
+      border: 1px dashed #30363d;
+      border-radius: 6px;
+      padding: 1rem 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #8b949e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; Back to Research Index</a>
+      <div class="lang-toggle">
+        <a href="ortho-k-night-lenses.html" class="active">English</a>
+        <a href="ortho-k-night-lenses-zh.html">中文</a>
+      </div>
+      <span class="post-date">July 29, 2026</span>
+    </div>
+
+    <h1>Ortho-K Night Lenses for Kids: Is the Cost Justified, or a Scam?</h1>
+    <div class="meta">Orthokeratology (CRT / VST) &middot; History, Mechanism, Cost, Safety, Efficacy, Study Bias &middot; 18 Sources Cited</div>
+
+    <div class="exec-summary">
+      <h2>Executive Summary</h2>
+      <p>Your son wears rigid gas-permeable contact lenses <strong>only at night</strong> that temporarily reshape his cornea &mdash; giving him clear daytime vision without glasses, and (more importantly) <strong>slowing the progression of his nearsightedness</strong> while he wears them. This treatment is called <strong>orthokeratology (Ortho-K)</strong>, also sold as Corneal Refractive Therapy (CRT) or Vision Shaping Treatment (VST).</p>
+      <p><strong>Your mental model is partly right:</strong> the lens does put pressure on the eye &mdash; but on the <em>cornea</em> (the clear front window), not the whole eyeball. It does <em>not</em> "hold the eye in shape." Instead, the reshaped cornea creates a <strong>biochemical signal</strong> (peripheral myopic defocus) that tells the eye to <strong>slow its growth</strong>. This is why a precise fit matters so much.</p>
+      <p style="color:#00d4aa;font-weight:700;">Not a scam &mdash; genuinely justified, with two caveats.</p>
+      <p><strong>Bottom line:</strong> The high price reflects a <em>custom medical service</em> (corneal mapping + micron-precision manufacturing + multiple follow-up visits), not a marked-up piece of plastic. Evidence for both temporary vision correction and myopia control is strong (multiple meta-analyses, including one covering 4,267 children). The one serious risk &mdash; corneal infection &mdash; is <em>rare</em> and almost always caused by poor hygiene, not the lens itself.</p>
+      <div class="stats-row">
+        <span class="stat-chip">80-yr history</span>
+        <span class="stat-chip">$2,000&ndash;$4,000 yr 1</span>
+        <span class="stat-chip">~30&ndash;50% myopia control</span>
+        <span class="stat-chip">0.16 mm less eye growth/yr</span>
+        <span class="stat-chip">MK risk: ~7 / 10,000 pt-yrs</span>
+      </div>
+    </div>
+
+    <!-- HERO IMAGE: how it works -->
+    <div class="figure">
+      <img src="../images/ortho-k-night-lenses/how-ortho-k-works.jpg" alt="How Ortho-K works: before and after corneal reshaping, plus two effects">
+      <div class="caption">Figure 1. The two effects of Ortho-K: (1) clear day vision via corneal flattening, (2) slowed eye growth via peripheral myopic defocus.</div>
+    </div>
+
+    <!-- BOTTOM LINE hero -->
+    <div class="bottom-line">
+      <span class="bl-label">Bottom Line</span>
+      <h2>Justified &mdash; if his myopia is progressing and he's hygienic.</h2>
+      <p>You're paying for (1) a <strong>proven myopia-control effect</strong> that lowers his lifetime risk of retinal detachment, glaucoma, and maculopathy from high myopia; (2) daytime freedom from glasses; and (3) a <strong>custom medical service</strong> &mdash; not a marked-up commodity.</p>
+      <p><strong>Not justified if</strong> his prescription is stable, hygiene is iffy, or the clinic cannot show you topography data and a clear follow-up plan.</p>
+    </div>
+
+    <h2>1. What is this treatment, and its history?</h2>
+
+    <p><strong>The treatment:</strong> Orthokeratology = rigid gas-permeable contact lenses worn <strong>only at night</strong> that temporarily flatten the cornea, giving clear <strong>daytime vision without glasses</strong>, and &mdash; critically for kids &mdash; <strong>slowing the progression of nearsightedness</strong> while in use. It is <em>reversible</em>: stop wearing the lenses and the cornea returns to its original shape within days to weeks.</p>
+
+    <p><strong>How it differs from regular contacts:</strong> Soft daily lenses correct vision by bending light <em>while</em> they're on the eye. Ortho-K lenses instead <em>reshape the cornea itself</em> overnight, so the correction persists through the next day with nothing in the eye.</p>
+
+    <div class="success">
+      <strong>Key history (in plain English):</strong>
+      <ul style="margin-bottom:0">
+        <li><strong>1940s</strong> &mdash; Doctors noticed glass lenses accidentally altered corneal shape.</li>
+        <li><strong>1960s</strong> &mdash; George Jessen created "Orthofocus" (PMMA material); his partner Newton Wesley coined the term "orthokeratology." Results were unpredictable.</li>
+        <li><strong>1970s</strong> &mdash; Gas-permeable materials improved safety for overnight wear.</li>
+        <li><strong>1980s</strong> &mdash; CNC lathes enabled the <strong>reverse-curve lens design</strong> (Wlodyga, Hanisch, Stoyan) &mdash; the breakthrough that let <em>one</em> lens achieve full correction.</li>
+        <li><strong>1990s</strong> &mdash; Computerized corneal topography + high-oxygen materials made overnight wear viable; "accelerated Ortho-K" (~1 diopter/night).</li>
+        <li><strong>1994</strong> &mdash; FDA first daily-wear approval (Contex OK-Lens).</li>
+        <li><strong>June 2002</strong> &mdash; FDA approved overnight wear (CRT) &mdash; 15+ years after Europe.</li>
+        <li><strong>Today</strong> &mdash; ~1.4 million wearers in China alone (2016 data); the dominant pediatric myopia-control tool in East Asia.<sup><a href="#ref-wiki">[1]</a></sup><sup><a href="#ref-abdo">[2]</a></sup></li>
+      </ul>
+    </div>
+
+    <div class="figure">
+      <img src="../images/ortho-k-night-lenses/ortho-k-history-timeline.jpg" alt="Orthokeratology timeline from 1940s to present">
+      <div class="caption">Figure 2. Eighty years from accidental discovery to standard pediatric care.</div>
+    </div>
+
+    <h2>2. Is the custom fitting necessary? Is the high cost a scam?</h2>
+
+    <div class="warning">
+      <strong>Not a scam.</strong> Custom fitting is genuinely necessary &mdash; for <em>safety</em>, not just marketing. An ill-fitting Ortho-K lens can decenter, cause corneal epithelial damage, and fail to create the defocus ring that slows myopia. You are paying for a <strong>custom medical service</strong>, not a piece of plastic.
+    </div>
+
+    <p><strong>US cost range:</strong> ~$1,000&ndash;$2,000 <em>per eye</em> initial ($2,000&ndash;$4,000 both eyes; complex cases up to $5,000); ~$300&ndash;$800/year after.<sup><a href="#ref-cost">[3]</a></sup><sup><a href="#ref-cost2">[4]</a></sup></p>
+
+    <p><strong>Where the money actually goes:</strong></p>
+
+    <table>
+      <tr><th>Cost driver</th><th>Why it's real</th></tr>
+      <tr>
+        <td><strong>Corneal topography scan</strong></td>
+        <td>Maps your son's eye curvature in micron-level detail &mdash; no two eyes are the same.</td>
+      </tr>
+      <tr>
+        <td><strong>CNC custom manufacturing</strong></td>
+        <td>Lenses cut to <em>sub-micrometer</em> accuracy from his unique scan.</td>
+      </tr>
+      <tr>
+        <td><strong>Multiple follow-up visits</strong></td>
+        <td>3&ndash;6 visits in first 6&ndash;12 months to verify safe reshaping &amp; adjust fit.</td>
+      </tr>
+      <tr>
+        <td><strong>Practitioner expertise</strong></td>
+        <td>Not all eye doctors do Ortho-K &mdash; requires specialized training &amp; equipment.</td>
+      </tr>
+    </table>
+
+    <div class="figure">
+      <img src="../images/ortho-k-night-lenses/ortho-k-cost-breakdown.jpg" alt="Ortho-K cost breakdown infographic">
+      <div class="caption">Figure 3. Why the first year costs $2,000&ndash;$4,000, and what each segment pays for.</div>
+    </div>
+
+    <div class="info-box">
+      <h4>Watch-outs when picking a provider</h4>
+      <ul style="margin-bottom:0">
+        <li><strong>Get 2&ndash;3 quotes</strong> &mdash; prices swing widely by region and clinic.</li>
+        <li><strong>Vision insurance rarely covers it</strong> (labeled "elective"), but <strong>FSA/HSA pre-tax dollars</strong> work.</li>
+        <li><strong>"Fitting set" discount fittings</strong> (common in China) carry more risk than topography-based custom fits &mdash; the clinic should be able to <em>show you the topography map</em>.</li>
+        <li><strong>Red flag:</strong> a clinic that can't explain the defocus ring, or that promises "permanent cure" or "no follow-up needed."</li>
+      </ul>
+    </div>
+
+    <h2>3. Side effects &mdash; short and long term</h2>
+
+    <h3>Short-term (common, usually mild &amp; reversible)</h3>
+    <ul>
+      <li><strong>Corneal staining / epithelial defects</strong> (the most frequent finding on exam)</li>
+      <li><strong>Redness</strong> (conjunctival hyperaemia), dry eye, foreign-body sensation</li>
+      <li><strong>Halos &amp; glare at night</strong> (especially in the first few weeks)</li>
+      <li>Lens binding, mild corneal edema if oxygen transmission is low</li>
+    </ul>
+
+    <h3>Long-term / serious (rare but real)</h3>
+
+    <div class="danger">
+      <strong>The one to respect: Microbial Keratitis (MK)</strong> &mdash; a vision-threatening corneal infection (Pseudomonas, Acanthamoeba). It is <em>rare</em> and almost always tied to <strong>poor hygiene / non-sterile water exposure</strong>, not the lens itself. The 18-year follow-up study found <strong>1 MK case in adults (6.8 per 10,000 patient-years), zero in children.</strong><sup><a href="#ref-18yr">[5]</a></sup>
+    </div>
+
+    <ul>
+      <li><strong>Rebound effect:</strong> when lens wear stops, axial elongation <em>accelerates again</em> &mdash; the myopia-control benefit only holds <em>while in use</em>.<sup><a href="#ref-meta">[6]</a></sup></li>
+      <li>Overall adverse-event rate ~<strong>3.79&times; higher</strong> than standard soft lenses in meta-analysis &mdash; but events are mostly benign and reversible.<sup><a href="#ref-meta">[6]</a></sup></li>
+      <li>A Chinese multicenter study (2025) found <strong>4.8%</strong> device-related events, of which <strong>96% were mild</strong>.<sup><a href="#ref-china">[7]</a></sup></li>
+    </ul>
+
+    <div class="success">
+      <strong>Hygiene is the #1 risk lever.</strong> Strict nightly cleaning with the prescribed solution, <em>never</em> tap water, and regular case replacement slash the MK risk dramatically. Most serious cases trace back to non-sterile water or skipped cleaning.
+    </div>
+
+    <h2>4. Efficacy &mdash; has this been shown to work?</h2>
+
+    <div class="success">
+      <strong>Yes &mdash; for two things, with strong evidence:</strong> (a) <strong>temporary daytime vision correction</strong> (works within ~1 week) and (b) <strong>slowing pediatric myopia progression</strong> (~30&ndash;50% reduction in axial elongation vs. glasses). It does <em>not</em> permanently cure myopia; it controls it <em>while worn</em>.
+    </div>
+
+    <h3>Hard numbers from meta-analyses</h3>
+    <ul>
+      <li><strong>Axial elongation:</strong> ~<strong>0.16 mm less</strong> eye growth vs. spectacles over 1 year (2024 meta-analysis, 45 papers<sup><a href="#ref-meta">[6]</a></sup>; 2026 meta-analysis, 25 studies / 4,267 patients, p&lt;0.00001<sup><a href="#ref-meta2">[8]</a></sup>).</li>
+      <li><strong>Predictability:</strong> 88.7% children / 95.9% adults landed within 0.5 D of target (18-year study<sup><a href="#ref-18yr">[5]</a></sup>).</li>
+      <li><strong>Comparative efficacy:</strong> &asymp; multifocal soft contact lenses; <em>inferior to</em> Ortho-K + atropine combo or "enhanced OK" designs.<sup><a href="#ref-meta2">[8]</a></sup></li>
+      <li><strong>Caveat:</strong> evidence quality is "moderate certainty" with selection bias favoring Ortho-K in some studies, and a <strong>rebound on discontinuation</strong>.<sup><a href="#ref-meta">[6]</a></sup></li>
+    </ul>
+
+    <div class="figure">
+      <img src="../images/ortho-k-night-lenses/ortho-k-efficacy-safety.jpg" alt="Ortho-K efficacy and safety evidence infographic">
+      <div class="caption">Figure 4. What the meta-analyses show on efficacy (left) and safety (right).</div>
+    </div>
+
+    <h2>5. The Studies, Up Close: Real Measurements, Bias &amp; Conflicts of Interest</h2>
+
+    <p>Headline numbers are useful, but they hide a messy reality: not every Ortho-K study was designed well, and several were paid for by the companies that make the lenses. Below are five key studies and one meta-analysis that pools them &mdash; with the actual measurements, the conflict-of-interest disclosures, and the bias red flags called out honestly. <strong>Good news first: even after you discount for the biased studies, the effect is real. But the size of the effect is probably smaller than the most optimistic numbers suggest.</strong></p>
+
+    <h3>5.1 ROMIO (2012) &mdash; The landmark randomized trial</h3>
+    <p><strong>What they did:</strong> 102 Hong Kong children (ages 6&ndash;10, myopia 0.50&ndash;4.00 D) were <em>randomly</em> assigned to Ortho-K or single-vision glasses for 2 years. Axial length was measured by a <em>masked</em> examiner (they didn't know which group the child was in) using IOLMaster optical biometry &mdash; the gold-standard, non-touch method.<sup><a href="#ref-romio">[9]</a></sup></p>
+    <p><strong>Real measurement:</strong> Over 2 years, the eyeball grew <strong>0.36 &plusmn; 0.24 mm</strong> in the Ortho-K group vs. <strong>0.63 &plusmn; 0.26 mm</strong> in the glasses group. That's a <strong>43% slowing</strong> of eye growth (p&lt;0.01).</p>
+    <p><strong>Design quality:</strong> <span style="color:#23c55e;font-weight:600;">GOOD</span> &mdash; single-masked RCT, stratified randomization by age/sex/refraction, masked outcome assessment, registered on ClinicalTrials.gov (NCT00962208).</p>
+    <div class="warning">
+      <strong>Conflict of interest:</strong> Lead author Pauline Cho's lab at Hong Kong Polytechnic University received <em>Collaborative Research Agreements</em> from Menicon Co. Ltd. (the lens manufacturer) for related work (PolyU grants ZG50, ZG7X).<sup><a href="#ref-cho-coi">[12]</a></sup> The ROMIO paper itself does not list industry funding, but the same research group's other Ortho-K studies do. This is a <strong>moderate</strong> red flag: the relationship exists, but the design (randomized, masked) makes it hard to game the outcome.
+    </div>
+
+    <h3>5.2 The 11-Year Follow-Up (Santodomingo-Rubido et al., 2025) &mdash; Longest ever</h3>
+    <p><strong>What they did:</strong> Followed European children (ages 6&ndash;12 at start) for <strong>11 years</strong>, comparing Ortho-K wearers vs. single-vision glasses. Axial length measured by IOLMaster at 6-month intervals for the first 2 years, then again at years 7 and 11.<sup><a href="#ref-11yr">[13]</a></sup></p>
+    <p><strong>Real measurements (cumulative reduction in eye growth):</strong></p>
+    <ul>
+      <li>6 months: <strong>&minus;0.04 mm</strong> (tiny)</li>
+      <li>1 year: <strong>&minus;0.10 mm</strong></li>
+      <li>2 years: <strong>&minus;0.22 mm</strong></li>
+      <li>7 years: <strong>&minus;0.45 mm</strong></li>
+      <li><strong>11 years: &minus;0.69 mm</strong> (substantial &mdash; ~2 diopters of myopia avoided)</li>
+    </ul>
+    <p><strong>Design quality:</strong> <span style="color:#FFB100;font-weight:600;">MIXED</span> &mdash; prospective allocation but <strong>not randomized</strong> (children chose or were assigned). <strong>Massive attrition:</strong> 31 started in Ortho-K, only <strong>10 remained at year 11</strong> (32% retention). This is the biggest weakness &mdash; the families who stayed may be the "success stories."</p>
+    <div class="danger">
+      <strong>Conflict of interest: HIGH.</strong> Four of six authors (Santodomingo-Rubido, Sugimoto, Nishimura, Newman) are <strong>full-time employees of Menicon Co. Ltd.</strong>, the lens manufacturer. Menicon also funded the publication costs. This is the most conflicted paper in the list &mdash; treat the 0.69 mm headline as optimistic. <em>However</em>, even if you discount the number by half, 0.35 mm of avoided eye growth over 11 years is still clinically meaningful.
+    </div>
+
+    <h3>5.3 Kinoshita et al. (2020) &mdash; Ortho-K + Atropine combo (RCT)</h3>
+    <p><strong>What they did:</strong> 80 Japanese children (ages 8&ndash;12) <strong>randomly</strong> assigned to Ortho-K alone vs. Ortho-K + 0.01% atropine drops, for 2 years.<sup><a href="#ref-combo">[14]</a></sup></p>
+    <p><strong>Real measurements (2-year axial growth):</strong></p>
+    <ul>
+      <li>Ortho-K alone: <strong>0.40 &plusmn; 0.23 mm</strong></li>
+      <li>Ortho-K + atropine: <strong>0.29 &plusmn; 0.20 mm</strong> (p = 0.03)</li>
+      <li>In low myopes (&minus;1 to &minus;3 D): combo 0.30 mm vs. mono 0.48 mm (p = 0.005) &mdash; the combo helped most here</li>
+    </ul>
+    <p><strong>Design quality:</strong> <span style="color:#23c55e;font-weight:600;">GOOD</span> &mdash; randomized, intention-to-treat analysis, 2-year follow-up, published in <em>Scientific Reports</em> (Nature family).</p>
+    <p><strong>Conflict of interest:</strong> <span style="color:#23c55e;font-weight:600;">LOW</span> &mdash; authors are from Jichi Medical University and private eye clinics; no industry funding or manufacturer affiliations disclosed. This is one of the cleanest studies in the field.</p>
+
+    <h3>5.4 Nordin (2025) &mdash; Independent small US practice study</h3>
+    <p><strong>What they did:</strong> Retrospective chart review of <strong>45 adolescents (90 eyes)</strong> at a rural Appalachian optometry practice, treated with Ortho-K for &ge;6 months.<sup><a href="#ref-nordin">[15]</a></sup></p>
+    <p><strong>Real measurement:</strong> Mean myopia progression <strong>&minus;0.227 &plusmn; 0.351 D/year</strong> with Ortho-K, vs. the published untreated rate of &minus;0.50 D/year (p&lt;0.001). A subgroup with measurable corneal flattening did even better: <strong>&minus;0.028 D/year</strong> (essentially stopped).</p>
+    <p><strong>Design quality:</strong> <span style="color:#FFB100;font-weight:600;">LIMITED</span> &mdash; retrospective, no concurrent control group (compared to a published average), small sample, short follow-up. Useful as real-world corroboration, <strong>not</strong> as primary evidence.</p>
+    <div class="success">
+      <strong>Conflict of interest: NONE.</strong> All authors explicitly declared no financial support, no industry relationships, and no competing interests. This is the kind of independent, small-practice study that helps confirm the effect isn't purely a manufacturer-driven mirage.
+    </div>
+
+    <h3>5.5 Sartor et al. (2024) Meta-Analysis &mdash; The skeptical overview</h3>
+    <p><strong>What they did:</strong> Pooled <strong>45 papers</strong> (17 RCTs + 28 non-randomized) using the GRADE framework and Cochrane Risk-of-Bias 2.0 tool. This is the most methodologically rigorous summary of the field.<sup><a href="#ref-sartor">[6]</a></sup></p>
+    <p><strong>Key finding:</strong> Ortho-K reduced 1-year axial elongation by <strong>&minus;0.16 mm</strong> (95% CI &minus;0.25 to &minus;0.07) vs. other treatments. <strong>Rebound confirmed:</strong> when Ortho-K stopped, eyes grew faster again (+0.10 mm, p&lt;0.05).</p>
+    <div class="danger">
+      <strong>Bias findings (their exact words):</strong>
+      <ul style="margin-bottom:0.5rem">
+        <li>"No included studies reporting on adverse events had <strong>low risk of bias</strong>."</li>
+        <li><strong>4</strong> studies had moderate risk; <strong>9</strong> had <strong>serious</strong> risk; 3 were unclassifiable.</li>
+        <li>For biometric outcomes: only <strong>2 non-randomized</strong> studies had <strong>low</strong> risk; <strong>17 had serious</strong> risk of bias.</li>
+        <li><strong>"Selection bias likely skewed the results towards a relative benefit for OK."</strong></li>
+        <li><strong>8 studies received industry funding</strong>, "which increased the likelihood of studies reporting the positive effect."</li>
+        <li><strong>Six RCT papers had high risk of bias for missing outcome data</strong> (dropouts / non-responders excluded).</li>
+      </ul>
+    </div>
+    <p><strong>Conflict of interest:</strong> <span style="color:#23c55e;font-weight:600;">NONE</span> &mdash; Sartor, Hunter, Vo, and Samarawickrama are at the University of Sydney / Westmead Institute, funded by Australian government research grants. No lens-industry money. <strong>This is the most trustworthy source in the list.</strong></p>
+
+    <h3>5.6 What about the wider industry-funding picture?</h3>
+    <p>A 2025 study in the <em>British Journal of Ophthalmology</em> specifically tested whether industry-sponsored myopia-control trials produce more favorable results.<sup><a href="#ref-bjo-coi">[16]</a></sup> They pooled <strong>93 RCTs</strong> (43 industry-sponsored, 50 not). Result: industry sponsorship was <strong>not</strong> statistically associated with more favorable outcomes (RR 0.98, 95% CI 0.85&ndash;1.13) &mdash; <em>but</em> in <strong>2 industry-sponsored studies the written conclusions disagreed with the actual data</strong> (reporting bias), and "such reporting bias was not detected among studies without industry funding." Also, only 10 of 93 studies had negative results &mdash; suggesting <strong>publication bias</strong> (negative studies may simply not get published).</p>
+
+    <div class="bottom-line">
+      <span class="bl-label">Reading the evidence honestly</span>
+      <h2>The effect is real. The magnitude is probably overstated by the most-quoted numbers.</h2>
+      <p>If you <em>only</em> trust the independent, well-designed studies (ROMIO's RCT design, Kinoshita's RCT, Nordin's small independent chart review, and Sartor's industry-free meta-analysis), Ortho-K still produces a <strong>real, measurable slowing of eye growth</strong> &mdash; roughly <strong>0.10&ndash;0.16 mm less per year</strong> in the first 1&ndash;2 years, growing to a cumulative benefit over years of wear. The 43% and 50% headlines come from studies with industry ties and should be discounted toward <strong>~30% in real-world use</strong>.</p>
+      <p><strong>The honest bottom line for parents:</strong> the treatment works, but (a) the benefit only lasts while lenses are worn, (b) it works best in younger, faster-progressing children, and (c) the most impressive long-term numbers come from a manufacturer-employed author team with 68% of their subjects dropping out &mdash; so treat "0.69 mm over 11 years" as a best case, not an average.</p>
+    </div>
+
+    <h2>So &mdash; is the extra cost justified for your son?</h2>
+
+    <table>
+      <tr><th>If YES &rarr; cost is justified</th><th>If NO &rarr; save your money</th></tr>
+      <tr>
+        <td>His myopia is <strong>progressing</strong> (ask his doctor to show axial-length growth curves)</td>
+        <td>His prescription has been <strong>stable</strong> for 12+ months</td>
+      </tr>
+      <tr>
+        <td>He's <strong>compliant with hygiene</strong> (or you can supervise it nightly)</td>
+        <td>Hygiene is iffy, or he's too young to follow a rigid routine</td>
+      </tr>
+      <tr>
+        <td>The clinic shows you topography data + a clear follow-up plan</td>
+        <td>The clinic can't explain the defocus ring or promises "permanent cure"</td>
+      </tr>
+      <tr>
+        <td>He values daytime freedom from glasses (sports, swimming)</td>
+        <td>Glasses work fine and he doesn't mind wearing them</td>
+      </tr>
+    </table>
+
+    <div class="bottom-line">
+      <span class="bl-label">Verdict</span>
+      <h2>Justified for most progressing myopic kids &mdash; but it's a commitment, not a one-time purchase.</h2>
+      <p>If your son's nearsightedness is still climbing (which is typical through the early teens), the myopia-control benefit alone is worth the price: it measurably reduces his lifetime risk of retinal detachment, glaucoma, and myopic maculopathy &mdash; conditions that arrive decades later and have no cure. The cornea-reshaping "free glasses-free day" is the secondary benefit.</p>
+      <p>The lens itself is not a scam. The one thing you <em>should</em> question is the <strong>clinic's fitting process</strong>: ask to see the topography map, ask how many kids they fit per year, and ask what their MK rate is. A good provider will answer all three transparently.</p>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Disclaimer:</strong> This is a research summary for general education, not medical advice. Decisions about your son's care should be made with his optometrist or ophthalmologist, ideally one who specializes in pediatric myopia management. Do not start, stop, or change any treatment based solely on this document.
+    </div>
+
+    <div class="references">
+      <h2>References</h2>
+      <ol>
+        <li id="ref-wiki">Wikipedia. <em>Orthokeratology</em>. <a href="https://en.wikipedia.org/wiki/Orthokeratology">https://en.wikipedia.org/wiki/Orthokeratology</a></li>
+        <li id="ref-abdo">Conway M. <em>An introduction to orthokeratology</em>. Dispensing Optics, ABDO, Nov 2017. <a href="https://www.abdo.org.uk/wp-content/uploads/2012/06/CET189.pdf">PDF</a></li>
+        <li id="ref-cost">Biology Insights. <em>How Much Do Ortho-K Lenses Cost?</em> <a href="https://biologyinsights.com/how-much-do-ortho-k-lenses-cost-2/">https://biologyinsights.com/how-much-do-ortho-k-lenses-cost-2/</a></li>
+        <li id="ref-cost2">See &amp; Co. <em>Ortho-K Lenses Cost Explained: What You're Really Paying For</em>. <a href="https://seeandcoinc.com/ortho-k-lenses-cost-explained-what-youre-really-paying-for/">https://seeandcoinc.com/ortho-k-lenses-cost-explained-what-youre-really-paying-for/</a></li>
+        <li id="ref-18yr">Gispets J, Y&eacute;bana P, Lup&oacute;n N, et al. <em>Efficacy, predictability and safety of long-term orthokeratology: an 18-year follow-up study</em>. Contact Lens and Anterior Eye. 2021;45(2):101530. <a href="https://www.researchgate.net/publication/356200859_Efficacy_predictability_and_safety_of_long-term_orthokeratology_An_18-year_follow-up_study">DOI: 10.1016/j.clae.2021.101530</a></li>
+        <li id="ref-meta"><a id="ref-sartor"></a>Sartor L, Hunter DS, Vo ML, Samarawickrama C. <em>Benefits and risks of orthokeratology treatment: a systematic review and meta-analysis</em>. Int Ophthalmol. 2024;44:239. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11192849/pdf/10792_2024_Article_3175.pdf">PMC11192849</a></li>
+        <li id="ref-china">Li L, Vega J, Jiang J, et al. <em>Safety and ocular health with an orthokeratology lens in Chinese myopes: a retrospective, multicentre study</em>. Clin Exp Optom. 2025;109(5):893&ndash;903. <a href="https://www.tandfonline.com/doi/full/10.1080/08164622.2025.2596188">DOI: 10.1080/08164622.2025.2596188</a></li>
+        <li id="ref-meta2">Queir&oacute;s A, Mota-Silva I, Pinheiro I. <em>Efficacy of Orthokeratology in Controlling Axial Elongation in Myopic Children and Adolescents: A Systematic Review and Meta-Analysis</em>. J Clin Med. 2026;15(15):5776. <a href="https://www.mdpi.com/2077-0383/15/15/5776">DOI: 10.3390/jcm15155776</a></li>
+        <li>Li X, Xu M, San S, et al. <em>Orthokeratology in controlling myopia of children: a meta-analysis of randomized controlled trials</em>. BMC Ophthalmol. 2023;23:441. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10617145/">PMC10617145</a></li>
+        <li>Xi W, Li H, Qi W, et al. <em>Long-Term Efficacy of CRT, Lucid, Euclid, and IBright Orthokeratology Lenses in Controlling Myopia Progression in Children and Adolescents: A 36-Month Retrospective Cohort Study</em>. Clin Ophthalmol. 2025;19:2423&ndash;2430. <a href="https://pdfs.semanticscholar.org/d980/e4e017f8e5c928c8470899dc3abe937d4593.pdf">PDF</a></li>
+        <li>Kikuchi Y, Toshida H, Ono J. <em>A Case of Bacterial Keratitis in a Patient Using Orthokeratology and Soft Contact Lenses</em>. Cureus. 2024;16(9):e68717. <a href="https://pdfs.semanticscholar.org/6df3/135ea0fc156ac0bc21418da0b5609b9c58a9.pdf">DOI: 10.7759/cureus.68717</a></li>
+        <li>EMME Visioncare. <em>History of Orthokeratology (Ortho-K): Origins to Today</em>. <a href="https://www.emmevisioncare.com/history-of-orthok">https://www.emmevisioncare.com/history-of-orthok</a></li>
+        <li id="ref-romio">Cho P, Cheung S-W. <em>Retardation of myopia in Orthokeratology (ROMIO) study: a 2-year randomized clinical trial</em>. Invest Ophthalmol Vis Sci. 2012;53(11):7077&ndash;7085. <a href="https://iovs.arvojournals.org/data/journals/iovs/932976/i1552-5783-53-11-7077.pdf">DOI: 10.1167/iovs.12-10565</a> (ClinicalTrials.gov NCT00962208)</li>
+        <li id="ref-11yr">Santodomingo-Rubido J, Villa-Collar C, Guti&eacute;rrez-Ortega R, Sugimoto K, Nishimura S, Newman S. <em>Eleven years of orthokeratology contact lens wear for slowing myopia progression in children</em>. Optom Vis Sci. 2025;102(5):346&ndash;352. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12101883/">DOI: 10.1097/OPX.0000000000002255</a></li>
+        <li id="ref-combo">Kinoshita N, Konno Y, Hamada N, et al. <em>Efficacy of combined orthokeratology and 0.01% atropine solution for slowing axial elongation in children with myopia: a 2-year randomised trial</em>. Sci Rep. 2020;10:12750. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7391648/">DOI: 10.1038/s41598-020-69710-8</a></li>
+        <li id="ref-nordin">Nordin BA. <em>Slowing Myopia Progression in Adolescents Using Orthokeratology: A Retrospective Chart Review</em>. Cureus. 2025;17(6):e87073. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12208949/">DOI: 10.7759/cureus.87073</a></li>
+        <li id="ref-cho-coi">Cho P, Cheung S-W, Boost MV. <em>Categorisation of myopia progression by change in refractive error and axial elongation and their impact on benefit of myopia control using orthokeratology</em>. PLoS ONE. 2020;15(12):e0243416. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7771698/">Funding disclosure: PolyU&ndash;Menicon Collaborative Research Agreements (ZG50, ZG7X)</a></li>
+        <li id="ref-bjo-coi">Li Z, et al. <em>Role of industry sponsorship and research outcomes of myopia control interventions</em>. Br J Ophthalmol. 2025;109(8):949. <a href="https://bjo.bmj.com/content/109/8/949.full">DOI: 10.1136/bjo-2024-326347</a></li>
+      </ol>
+    </div>
+
+    <footer style="margin-top:3rem; padding-top:1.5rem; border-top:1px solid #21262d;">
+      <p><a href="../index.html" class="back-link">&larr; Back to Research Index</a></p>
+    </footer>
+  </div>
+</body>
+</html>
