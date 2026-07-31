@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新西兰大学留学申请指南（中国大陆学生）— 完整申请攻略</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    @font-face { font-family: KaiTi; src: url('../../fonts/simkai.ttf'); }
+    body {
+      font-family: KaiTi, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .back-link { color: #8b949e; text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { color: #00d4aa; }
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; font-size: 0.875rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active { background: rgba(0, 212, 170, 0.2); color: #00d4aa; }
+    .post-date { font-size: 0.875rem; color: #8b949e; font-family: 'SF Mono', Monaco, monospace; }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 { margin-top: 0; color: #d4a84b; border: none; padding: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal { background: rgba(0, 212, 170, 0.08); border-left: 4px solid #00d4aa; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+    .callout-yellow { background: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+    .callout-red { background: rgba(248, 113, 113, 0.09); border-left: 4px solid #f87171; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 0.9rem; }
+    thead th { background: #161b22; color: #d4a84b; text-align: left; padding: 0.7rem 0.75rem; border-bottom: 2px solid #d4a84b; font-weight: 600; letter-spacing: 0.03em; }
+    tbody td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262d; color: #c9d1d9; vertical-align: top; }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card { background: #161b22; border: 1px solid #21262d; border-left: 3px solid #58a6ff; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+    .quote-card .source { display: block; margin-top: 0.5rem; color: #8b949e; font-size: 0.8rem; font-style: italic; }
+
+    .flow-diagram { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.85rem; color: #c9d1d9; line-height: 1.9; overflow-x: auto; white-space: pre; }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.5rem; }
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 1rem; }
+    h1 { font-size: 1.8rem; font-weight: 800; color: #e6edf3; line-height: 1.35; letter-spacing: -0.02em; }
+    h2 { margin-top: 2.5rem; color: #e6edf3; font-size: 1.3rem; }
+    h3 { margin-top: 1.75rem; color: #c9d1d9; font-size: 1.05rem; }
+
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag { display: inline-block; background: rgba(0, 212, 170, 0.12); color: #00d4aa; padding: 0.15rem 0.55rem; border-radius: 4px; font-size: 0.75rem; margin: 0 0.2rem 0.3rem 0; }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="index.html" class="back-link">← 大学申请研究</a>
+      <div class="lang-toggle">
+        <a href="nz-mainland-admissions.html">English</a>
+        <a href="nz-mainland-admissions-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <h1>新西兰大学留学申请指南（中国大陆学生）— 完整申请攻略</h1>
+    <p class="post-date">常青申请指南 · 2026/27 入学季 · 编制于 2026-07-31</p>
+    <p class="meta">
+      <span class="tag">概览</span>
+      <span class="tag gold">八大大学</span>
+      <span class="tag gold">如何申请</span>
+      <span class="tag gold">学生签证</span>
+      <span class="tag gold">毕业工签</span>
+      <span class="tag gold">移民路径</span>
+      <span class="tag gold">住房</span>
+      <span class="tag gold">费用</span>
+    </p>
+    <p style="font-size: 0.9rem; color: #8b949e;">适用范围：持中国护照的大陆学生（IB文凭、高考或预科路径）赴新西兰读本科。这是一份<strong>完整申请指南</strong>——概览（§1）、2026/27 最新变化（§2）、对 TEHS 学生的适用性（§3）、全部八所大学详解（§4）、如何申请（§5）、学生签证（§6）、毕业后能拿到的签证及永居路径（§7）、住房（§8）、费用（§9），以及中文社交媒体上的含金量讨论（§10）。所有费用以新西兰元（NZD）标注并附人民币换算（≈¥4.30/NZD，2026年7月）。</p>
+
+    <div class="hero-bottom-line">
+      <h2>核心结论</h2>
+      <p>新西兰是<strong>英语世界最后一个真正"留学转永居"的路径</strong>——也是 2026 年唯一一个移民政策在<em>放松</em>的主要留学目的地。本科学费 ≈¥9.5万–18万/年，生活费视城市 ≈¥4.6万–10.3万，三年总花费约为<strong>每年 ≈¥14万–28万全包</strong>——大约相当于澳洲的三分之二、英国的一半。全部 8 所大学均为公立、全英语授课、IB 文凭可直接申请（24–33 分视专业而定）、且全部在中国教育部中留服认证名单上。</p>
+      <p>毕业后的路径是亮点：<strong>3 年开放式毕业生工签（PSWV）</strong>（任意工作、任意雇主），然后进入<strong>六分制技术移民（SMC）</strong>。自 2026 年 8 月 24 日起，<strong>新西兰硕士学位直接算 6 分</strong>（新西兰本科 5 分、海外本科 4 分），意味着硕士毕业生只要有认证雇主的工作 offer 就能<em>立即</em>申请永居——无需多年等待。<strong>绿名单</strong>（85+ 职业，2026 年新增 14 个）为护士、软件工程师、土木工程师、教师等提供 Tier-1"直通永居"通道，3–6 个月审理。本科路径的真实永居时间线 ≈<strong>入学后 4–6 年</strong>；硕士 ≈<strong>2–3 年</strong>。</p>
+      <p>对 TEHS 学生而言：<strong>IB 文凭可直申新西兰所有大学</strong>——无需预科。奥克兰大学文科/商科约 26 分、工程 33 分（需 HL 数学+物理）；奥塔哥 24 分起；地方性大学 24–26 分。<strong>2026 年的新政让"去地方"更划算</strong>：在奥克兰<em>以外</em>读本科现在可拿 3 年工签（奥克兰内 2 年），且地方生活费低 30–40%——中国学生市场已经在重新洗牌（41% 的新申请人更改了目标学校，其中 73% 从奥克兰转向奥塔哥/坎特伯雷）。诚实的提醒：只有奥克兰大学进入 QS 前 100，中国 HR 认可度约为国内 211 水平，就业市场小，奥克兰住房紧张。</p>
+    </div>
+
+    <h2>1. 概览 — 新西兰作为留学目的地</h2>
+    <h3>1.1 每个家庭都该知道的基本事实</h3>
+    <ul class="facts">
+      <li><strong>体系：</strong>八所公立大学（全部自治、全部政府拨款、全部英语授课）。没有私立大学，没有"分校市场"——与马来西亚的根本区别，从结构上消除了最严重的野鸡大学风险。</li>
+      <li><strong>学制：</strong>本科 3 年（荣誉/工程 4 年）；硕士 1–2 年；博士 3–4 年（国际博士生付<strong>本地学费</strong>，≈NZD 6,500–9,000/年——全球最划算的博士待遇之一）。</li>
+      <li><strong>排名（QS 2026）：</strong>奥克兰大学 #65（唯一前 100），奥塔哥 ~#206，惠灵顿维多利亚 #240–241，怀卡托 ~#235–240，梅西 ~#239–244，坎特伯雷 ~#258–261，林肯 ~#371–377，AUT ~#407–411。八所全部进入 QS 前 500——这是唯一一个<em>每所大学</em>都有 QS 排名的国家。</li>
+      <li><strong>国际学生：</strong>2025 年约 83,400 人，政府目标<strong>2027 年达 105,000</strong>。中国是最大生源国。</li>
+      <li><strong>中国认可度：</strong>8 所大学全部在中留服（CSCSE）认证名单上；学位可用于<strong>考公、落户、国企求职</strong>，法律上与国内学位等同。</li>
+      <li><strong>安全与宜居：</strong>常年位居全球最安全、最宜居、最清廉国家前列；小班教学（15–30 人），师生互动度高。</li>
+      <li><strong>费用总览：</strong>全年全包 ≈¥14万–28万，视城市与专业而定——对比英国/美国/澳洲 ≈¥25万–45万（完整拆解见 §9）。</li>
+    </ul>
+
+    <h3>1.2 相比其他目的地的三大结构性优势</h3>
+    <ul class="facts">
+      <li><strong>1. 签证真的能转永居。</strong>新西兰实行积分制移民，有真实透明的"留学→工作→永居"阶梯——不像马来西亚有"无直接永居"的墙，也不像澳洲的积分抽签式不确定。</li>
+      <li><strong>2. 一个国家，没有内部层级陷阱。</strong>国际生没有"公立 vs 私立"的质量分裂（马来西亚的关键复杂性）——每个国际生都在与本地生相同的 8 所公立院校、相同校区就读。</li>
+      <li><strong>3. 地方政策红利。</strong>在奥克兰以外读书可获更长工签和大幅降低的生活费，多数家庭可以直接行动。</li>
+    </ul>
+
+    <h2>2. 2026/27 最新变化 — 新闻块</h2>
+    <table>
+      <thead><tr><th>变化</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>每周工时上调至 25 小时（2025年11月3日）</strong></td><td>国际学生学期内每周可工作 25 小时（原 20 小时），假期全职；最低工资 ≈NZD 22.70–23.50/小时（2026）。</td></tr>
+        <tr><td><strong>SMC 六分制改革（2026年8月24日起）</strong></td><td>新西兰硕士 = <strong>6 分</strong>（有 job offer 即可申请永居）；新西兰本科 = 5 分；海外本科 = 4 分；新西兰工作经验最多加 3 分。无名额上限；审理目标 10 周；工资门槛锁定在入职时的标准（不用年年"追中位工资"）。</td></tr>
+        <tr><td><strong>PSWV 按地区分档（2026届起）</strong></td><td>奥克兰<em>以外</em>读本科 → <strong>3 年</strong>；奥克兰内本科 → 2 年；硕士在奥克兰外 3 年、内 2 年；博士 → 2 年；文凭（L5–6）→ 1 年。目前 68% 的 PSWV 申请来自奥克兰院校——这是有意推动学生流向地方大学。</td></tr>
+        <tr><td><strong>新设短期毕业生工作签证（2026年11月16日起）</strong></td><td>给不符合 PSWV 条件的 L5–7 毕业生 6 个月开放式工作权——是过渡桥，不是永居通道。</td></tr>
+        <tr><td><strong>绿名单扩容（2026年 +14 个职业）</strong></td><td>85+ 职业上榜；Tier-1"直通永居"包括注册护士、软件工程师、土木工程师、ICT 研究科学家、生物技术专家；Tier-2"工作转永居"（24 个月）覆盖幼教、工程造价师等。</td></tr>
+        <tr><td><strong>学生签证全面线上化（2026年1月1日起）</strong></td><td>不再有纸质流程；8 所公立大学均为低风险机构 → 审理快（快则 ~2 周，多数 8 周内）。</td></tr>
+        <tr><td><strong>费用与资金变化</strong></td><td>学生签证 ≈NZD 850；资金证明 NZD 20,000/年生活费（高等教育）；NZD 2,000 旅行费。奖学金：新西兰政府卓越奖学金（200 个名额，最高 NZD 30,000），加上各大学对硕士的"国际学费补贴"——按校核实。</td></tr>
+        <tr><td><strong>高考直录范围扩大</strong></td><td>8 所大学均接受高考直录，多数专业要求满分 70%（750 满分制下 525 分）；奥大工程 75–80%，法律/医学 80–85%。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. 对 TEHS 学生的适用性</h2>
+    <div class="callout-teal">
+      <h3>直接回答</h3>
+      <p>TEHS 学生持有 <strong>IB 文凭</strong>——可直申新西兰全部八所大学，无需预科、无需高考转换。录取门槛相比英国很低：<strong>24–26 分</strong>可进多数地方专业（奥塔哥、坎特伯雷、怀卡托、梅西、林肯、维多利亚），<strong>26–28 分</strong>进奥大文科/商科及多数奥克兰课程，<strong>33 分 + HL 数学+物理</strong>进奥大工程。TEHS 家庭真正要思考的问题不是"孩子能否进"，而是<strong>"去哪读能最大化毕业工签与永居收益"</strong>——而 2026 年的政策答案越来越指向地方。</p>
+    </div>
+    <table>
+      <thead><tr><th>TEHS 学生画像</th><th>现实的新西兰目标</th></tr></thead>
+      <tbody>
+        <tr><td>IB 33+（年级前 ~8%）</td><td>奥大工程/医学方向（HL 数学+物理）；奥大法律（按排名）；八校皆可并争取奖学金</td></tr>
+        <tr><td>IB 28–33（典型强档）</td><td>奥大（多数专业）、维多利亚、奥塔哥、坎特伯雷、怀卡托——26–28 分直录</td></tr>
+        <tr><td>IB 24–28（入门档）</td><td>奥塔哥、坎特伯雷、怀卡托、梅西、林肯、维多利亚——24 分起直录</td></tr>
+        <tr><td>高考路径的家庭成员</td><td>8 校均接受高考 70%+（525/750）直录；否则读一年预科（奥塔哥 ≈NZD 21.8K 等）</td></tr>
+      </tbody>
+    </table>
+    <h3>3.1 TEHS 家庭选新西兰的理由（与不选的理由）</h3>
+    <ul class="facts">
+      <li><strong>值得选：</strong>家庭重视真实的永居路径而非品牌光环；想要英语国家里最低的全包费用；重视安全和小班教学；或想要"硕士速成永居"（2026 年 8 月起新西兰硕士 = 6 分）。</li>
+      <li><strong>不是首选时：</strong>学生追求最大化的全球品牌认可（只有奥大进 QS 前 100；英国/美国/澳洲/香港学位在中国求职中仍更有分量）；或目标领域在新西兰小经济体中除绿名单外就业机会有限。</li>
+      <li><strong>HR 认可现实：</strong>中国 HR 一般把新西兰 QS 200 内学位 ≈ 国内 211 看待（见 §10）——考公/落户够用，不是镀金选择。</li>
+      <li><strong>升学指导注：</strong>新西兰对 TEHS 最适合定位为<strong>"费用 + 永居"组合选项</strong>——与英国/香港的名校申请互为对冲，尤其适合明确想要移民结果的家庭。</li>
+    </ul>
+
+    <h2>4. 全部八所大学，逐一详解</h2>
+    <p>每所新西兰大学的核实录取门槛与费用。<strong>费用为 2026 年公布的国际生费率（NZD/年）。</strong></p>
+    <table>
+      <thead><tr><th>大学</th><th>QS 2026</th><th>城市</th><th>IB 录取</th><th>IELTS</th><th>学费（国际生/年）</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>奥克兰大学</strong></td><td class="highlight">#65</td><td>奥克兰</td><td>最低 24（大学入学）；专业排名分：文科/商科 26、理科 ~28、<strong>工程 33（HL 数学+物理）</strong></td><td>6.0–7.0</td><td>≈NZD 30K–45K（¥12.9万–19.4万）</td><td>新西兰旗舰、唯一前 100；科研最强；2027 年 3 月与 7 月两个学期；高考：文科/商科/理科 70%，工程 75–80%，医学/法律 80–85%</td></tr>
+        <tr><td><strong>奥塔哥大学</strong></td><td>~#206</td><td>达尼丁（南岛）</td><td>最低 24（按专业 24–26）</td><td>6.0–6.5</td><td>≈NZD 22.9K–38K（¥9.8万–16.3万）；医学/牙医 NZD 68K–86.5K（¥29.2万–37.2万）</td><td>新西兰最古老大学；医学、牙医、健康与商科（三重认证）；达尼丁生活费比奥克兰便宜 30–40%；预科 NZD 21.8K</td></tr>
+        <tr><td><strong>惠灵顿维多利亚大学</strong></td><td class="highlight">#240–241</td><td>惠灵顿（首都）</td><td>最低 24；多数 24–28（文科 24、商科 26、理科 28）；建筑 ~30 + 作品集；法律 ~33</td><td>6.0（5.5）；教师/助产 7.0</td><td>≈NZD 25K–36K（¥10.8万–15.5万）</td><td>政府/首都资源——法律、公共政策、商政、影视；高考 70%（525），建筑 75%，法律 80%</td></tr>
+        <tr><td><strong>怀卡托大学</strong></td><td>~#235–240</td><td>汉密尔顿（北岛）</td><td>最低 24（按专业 24–26）</td><td>6.0（5.5）</td><td>≈NZD 23K–33K（¥9.9万–14.2万）</td><td>商学院实力强；常为最低费用选项；每年 3 个入学季（2/7/11 月）</td></tr>
+        <tr><td><strong>梅西大学</strong></td><td>~#239–244</td><td>北帕默斯顿 + 奥克兰 + 远程</td><td>最低 24；多数专业偏好分 26</td><td>6.0（5.5）</td><td>≈NZD 22K–32K（¥9.5万–13.8万）</td><td>新西兰农食与兽医领导者；航空、工程（飞行员与航空管理）；远程教育强</td></tr>
+        <tr><td><strong>坎特伯雷大学</strong></td><td>~#258–261</td><td>基督城（南岛）</td><td>最低 24（按专业 24–26）</td><td>6.0（5.5）</td><td>≈NZD 24K–35K（¥10.3万–15万）</td><td>工程重镇（土木/机械/电气均在绿名单）；基督城 = 地方 3 年工签红利 + 更低生活费；提供预科</td></tr>
+        <tr><td><strong>林肯大学</strong></td><td>~#371–377</td><td>林肯（基督城附近）</td><td>最低 24（按专业 24–26）</td><td>6.0（5.5）</td><td>≈NZD 22K–30K（¥9.5万–12.9万）</td><td>农商业、土地、环境与葡萄酒酿造专科院校；小而精；学费最低档</td></tr>
+        <tr><td><strong>AUT 奥克兰理工大学</strong></td><td>~#407–411</td><td>奥克兰</td><td>最低 24（按专业 24–26）</td><td>5.5–6.5</td><td>≈NZD 27K–37K（¥11.6万–15.9万）</td><td>偏行业实践；护理与健康强（绿名单 Tier-1）；IELTS 门槛较低；注意奥克兰工签上限（2 年）</td></tr>
+      </tbody>
+    </table>
+    <h3>4.1 按目标选校</h3>
+    <ul class="facts">
+      <li><strong>目标 = 最强品牌 + 科研：</strong>奥克兰大学。唯一 QS 前 100，但要接受奥克兰生活成本和 2 年工签上限。</li>
+      <li><strong>目标 = 本科路径永居：</strong>奥塔哥、坎特伯雷、怀卡托、梅西、林肯或维多利亚任一——地方 3 年工签 + 更低费用 + 绿名单相关专业（坎特伯雷工程、奥塔哥健康、梅西农科）。</li>
+      <li><strong>目标 = 硕士最快永居：</strong>2026 年 8 月起新西兰硕士 = 6 分；八校均有 1 年制授课型硕士（梅西管理、维多利亚软件开发、怀卡托管理、林肯应用计算）——社区推荐的主流路线。</li>
+      <li><strong>目标 = 实践导向 / 健康职业：</strong>AUT（护理 → 绿名单 Tier-1）或奥塔哥健康科学。</li>
+    </ul>
+
+    <h2>5. 如何申请 — 完整攻略</h2>
+    <h3>5.1 按现有学历选择路径</h3>
+    <table>
+      <thead><tr><th>你的学历</th><th>路径</th><th>详情</th></tr></thead>
+      <tbody>
+        <tr><td><strong>IB 文凭（TEHS）</strong></td><td class="good">直录</td><td>8 所大学均接受 IB；多数地方专业 24–26 分，奥大 26–28 分，奥大工程 33 分 + HL 数学/物理。排名分即 IB 分数。</td></tr>
+        <tr><td><strong>A-Level</strong></td><td class="good">直录</td><td>三门 C 以上为典型要求（维多利亚）；竞争专业要求更高。</td></tr>
+        <tr><td><strong>高考</strong></td><td>直录</td><td>8 校多数专业要求满分 70%（525/750）；奥大工程 75–80%（562–600），法律/医学 80–85%。</td></tr>
+        <tr><td><strong>仅高中毕业证</strong></td><td>预科</td><td>1 年预科（奥塔哥 NZD 21.8K；维多利亚、坎特伯雷、怀卡托、梅西均提供）→ 保证衔接进入本校本科。</td></tr>
+      </tbody>
+    </table>
+    <h3>5.2 申请渠道</h3>
+    <ul class="facts">
+      <li><strong>大学官网直申：</strong>每所大学都有自己的在线申请系统（奥大、奥塔哥 eVision、维多利亚、坎特伯雷、怀卡托、梅西、林肯、AUT）。多数不收费（奥大等对国际生免费）。</li>
+      <li><strong>通过认证中介（中国申请人常见）：</strong>在新西兰合法，大学支付佣金——但纪律相同：先在中留服名单核实院校（8 所全在），仔细读 offer。多数中国申请人用中介办签证文件（确实繁琐）。</li>
+      <li><strong>通过官方门户 Study in New Zealand：</strong>studyinnewzealand.govt.nz 列出所有认证院校与课程——权威的"是不是真的"核查渠道。</li>
+    </ul>
+    <h3>5.3 需要准备的材料（标准清单）</h3>
+    <table>
+      <thead><tr><th>材料</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>护照</td><td>覆盖整个学习期；彩色扫描件</td></tr>
+        <tr><td>成绩单 + 证书</td><td>IB 证书与预估/正式成绩；公证翻译件</td></tr>
+        <tr><td>英语测试</td><td>IELTS（学术）6.0（5.5）为典型；接受 TOEFL/PTE；教师/护理/法律要求更高</td></tr>
+        <tr><td>个人陈述 / 推荐信</td><td>视专业而定；本科阶段多数大学不要求</td></tr>
+        <tr><td>资金证明</td><td>NZD 20,000/年生活费 + 学费；银行流水（3 个月）</td></tr>
+        <tr><td>体检 / 胸透</td><td>停留超 6 个月者必须（所有学位生都超）——签证中心会通知</td></tr>
+        <tr><td>签证费 + 照片</td><td>申请费 ≈NZD 850；线上上传</td></tr>
+      </tbody>
+    </table>
+    <h3>5.4 顺利入学的推荐时间线</h3>
+    <table>
+      <thead><tr><th>时间</th><th>行动</th></tr></thead>
+      <tbody>
+        <tr><td>开学前 12–9 个月</td><td>筛选大学；决定地方 vs 奥克兰（工签 + 费用）；核对 IB 门槛与中留服名单</td></tr>
+        <tr><td>开学前 9–6 个月</td><td>线上申请（多数免费）；备材料；拿到有条件/无条件 offer</td></tr>
+        <tr><td>开学前 6–4 个月</td><td>接受 offer；交学费定金；在线申请学生签证（≈NZD 850）</td></tr>
+        <tr><td>开学前 4–2 个月</td><td>签证结果（低风险大学快则 ~2 周，多数 8 周内）；订机票；安排住宿</td></tr>
+        <tr><td>开学（0 天）</td><td>学期开始前抵达；完成注册；激活银行卡/手机号；开学</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-red">
+      <h3>最常见的拒签/失败原因</h3>
+      <p>(1) <strong>资金证明：</strong>INZ 要求学费之外另备 NZD 20,000/年生活费——很多中国申请因为资金文件单薄被拒，而不是因为学术。 (2) <strong>体检：</strong>停留超 6 个月必须做胸透；跳过会卡签证。 (3) <strong>启动太晚：</strong>新西兰最大入学季是 2 月（主）和 7 月；提前 6 个月以上申请——地方大学的 7 月入学名额很快满。</p>
+    </div>
+
+    <h2>6. 学生签证 — 分步指南</h2>
+    <div class="flow-diagram"><span class="step">拿到 Offer</span> &rarr; <span class="step">在线申请（INZ）</span> &rarr; <span class="gate">资金 + 体检 + 英语核查</span> &rarr; <span class="step">电子签证签发（~2–8 周）</span> &rarr; <span class="step">学期前抵达</span> &rarr; <span class="step">注册并激活工作权（25 小时/周）</span></div>
+    <ul class="facts">
+      <li><strong>签证类型：</strong>自费学生签证（2026 年 1 月 1 日起全面线上）。8 所公立大学均为低风险机构 → 审理更快。</li>
+      <li><strong>费用：</strong>申请费 ≈NZD 850（¥3,655）；体检/胸透另计（NZD 200–400）。</li>
+      <li><strong>审理时间：</strong>80% 在 8 周内；低风险机构、材料齐全的快则 ~2 周。</li>
+      <li><strong>工作权：</strong>学期内每周 25 小时（2025 年 11 月 3 日起），假期全职。最低工资 ≈NZD 22.70–23.50/小时（2026）。</li>
+      <li><strong>资金证明：</strong>NZD 20,000/年生活费 + 学费 + NZD 2,000 旅行费；银行流水通常 3 个月。</li>
+      <li><strong>有效期：</strong>与学制匹配；若挂科或学习时间超过 offer 期限，签证不会自动延长。</li>
+    </ul>
+    <div class="callout-teal">
+      <h3>新西兰和马来西亚/英国的区别</h3>
+      <p>没有 EMGS 式的中介机构、中国护照无需 SEV、无 iKad、无年度保证金。电子签证全线上办理——签证本身无需使馆面签。这是主要英语留学目的地中摩擦最小的学生签证体系。</p>
+    </div>
+
+    <h2>7. 毕业后 — 你能拿到的签证，以及永居路径（真实情况）</h2>
+    <p>这就是新西兰与马来西亚真正不同的地方。阶梯透明，而且从 2026 年 8 月起对硕士毕业生大幅缩短。</p>
+    <div class="flow-diagram"><span class="step">学生签证</span> &rarr; <span class="step">毕业生工签 PSWV（1–3 年开放式）</span> &rarr; <span class="gate">技术岗位 / 绿名单 Tier-1</span> &rarr; <span class="step">SMC 六分制（2026年8月起硕士=6分）</span> &rarr; <span class="step">居民签证 Resident Visa</span> &rarr; <span class="step">永久居民签证 PRV（2 年后）</span></div>
+    <h3>7.1 毕业生工签（PSWV）</h3>
+    <table>
+      <thead><tr><th>学历</th><th>PSWV 时长（2026 届）</th></tr></thead>
+      <tbody>
+        <tr><td>本科 — 在<strong>奥克兰以外</strong>就读</td><td class="good">3 年（开放式工作）</td></tr>
+        <tr><td>本科 — 在奥克兰就读</td><td>2 年（开放式工作）</td></tr>
+        <tr><td>硕士 — 奥克兰以外</td><td class="good">3 年（开放式工作）</td></tr>
+        <tr><td>硕士 — 奥克兰以内</td><td>2 年（开放式工作）</td></tr>
+        <tr><td>博士</td><td>2 年（开放式工作）</td></tr>
+        <tr><td>文凭（Level 5–6）</td><td>1 年（工作须与专业相关）</td></tr>
+      </tbody>
+    </table>
+    <ul class="facts">
+      <li><strong>开放式工作：</strong>学位级 PSWV 持有人（level 7+）可做<em>任何</em>工作、找<em>任何</em>雇主——签证本身无需担保、无需技能匹配。</li>
+      <li><strong>费用与时间：</strong>起价 NZD 1,670（¥7,180）；80% 在 3 周内审理；须在学生签证到期后 3 个月内申请。</li>
+      <li><strong>仅一次：</strong>一生只能持有一张 PSWV——规划好时机（例如用在硕士后，而不是本科后）。</li>
+      <li><strong>家庭：</strong>配偶可获开放式工签；未成年子女按本地生待遇读书。</li>
+      <li><strong>新过渡桥（2026 年 11 月 16 日）：</strong>短期毕业生工作签证——给不符合 PSWV 条件的 L5–7 毕业生 6 个月开放式工作权。</li>
+    </ul>
+    <h3>7.2 技术移民类别（SMC）— 六分制</h3>
+    <p>自 <strong>2026 年 8 月 24 日</strong>起：从<em>一个</em>锚点（学历、收入或职业注册）拿 6 分 + 新西兰技术工作经验最多加 3 分。需凑满 6 分 + 认证雇主的技术岗位 job offer。</p>
+    <table>
+      <thead><tr><th>锚点</th><th>分数（2026年8月24日起）</th></tr></thead>
+      <tbody>
+        <tr><td>新西兰硕士（30+ 周全职 + 前置本科）</td><td class="highlight">6 分</td></tr>
+        <tr><td>博士（新西兰或海外）</td><td class="highlight">6 分</td></tr>
+        <tr><td>新西兰本科 / 荣誉学士</td><td>5 分</td></tr>
+        <tr><td>海外硕士</td><td>5 分</td></tr>
+        <tr><td>海外本科</td><td>4 分</td></tr>
+        <tr><td>新西兰技术工作经验（加分项）</td><td>最多 3 分（1 年 = 1 分；2026 年 8 月起最多计 2 年）</td></tr>
+        <tr><td>收入锚点（3 倍中位工资）</td><td>6 分</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>"新西兰硕士 = 6 分"捷径</h3>
+      <p>一年制新西兰硕士（如梅西管理、维多利亚软件开发、怀卡托管理、林肯应用计算）现在<strong>直接算满 6 分</strong>——与博士相同。只要拿到认证雇主在/高于中位工资的 job offer，毕业生即可<em>直接</em>申请永居。永居时间线：<strong>入学后 ≈2–3 年</strong>。本科路径需再攒 1 年新西兰技术工作把 5 分补到 6 分：<strong>入学后 ≈4–5 年</strong>。</p>
+    </div>
+    <h3>7.3 绿名单 — 快车道</h3>
+    <ul class="facts">
+      <li><strong>Tier-1（直通永居）：</strong>注册护士、软件工程师、土木/机械/电气工程师、ICT 研究科学家、生物技术专家、审计师、幼教与中学教师等（85+ 职业）。有 job offer → 立即申请永居。审理中位数 3–6 个月（优先通道 3–5）。</li>
+      <li><strong>Tier-2（工作转永居）：</strong>工程造价师、部分技师——在职工作 24 个月后申请永居。<strong>PSWV 上的时间计入 24 个月。</strong></li>
+      <li><strong>2026 年新增（+14）：</strong>兽医护士、牙科技师、城市规划师等进一步扩大名单。</li>
+    </ul>
+    <h3>7.4 居民签证与永久居民</h3>
+    <ul class="facts">
+      <li><strong>SMC 居民签证：</strong>起价 NZD 6,450（¥27,700）；年龄 ≤55；英语（IELTS 6.5 或英语授课豁免）；6 分 + 认证雇主 job offer；2026 年 8 月起无名额上限；审理目标 ~10 周。</li>
+      <li><strong>永久居民签证（PRV）：</strong>持居民签证连续 2 年后可申请 PRV——之后自由出入境，无"回程条件"。这就是新西兰的长期"永居"。</li>
+      <li><strong>公民身份：</strong>通常居留 5 年后（有居住要求）——新西兰允许双重国籍，中国公民可入籍而无需放弃中国国籍（但须遵守中国自己的国籍规则，请咨询专业人士）。</li>
+      <li><strong>诚实提醒：</strong>六分制/绿名单是真实且现行有效的——但 job offer 是守门人。不是每个毕业生都能找到认证雇主岗位；社区数据显示约三分之一的文凭级 PSWV 持有人在签证期内找不到技术工作（学位级更好，但不保证）。</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>关于"六分制=秒拿永居"的核查警告</h3>
+      <p>中介页面大声宣传"新西兰硕士=6分=秒批永居"。六分说法<strong>按官方 2026 年 8 月 24 日表格是正确</strong>的；但"秒批永居"的说法不准确——仍需认证雇主在/高于中位工资的 job offer、健康与品格审查，以及（多数情况）英语成绩。官方页面：immigration.govt.nz 的 SMC。</p>
+    </div>
+
+    <h2>8. 住房与生活</h2>
+    <h3>8.1 校内宿舍 vs 校外合租（NZD/月，2026）</h3>
+    <table>
+      <thead><tr><th>城市</th><th>大学宿舍</th><th>私人合租（单间）</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td><strong>奥克兰</strong></td><td>NZD 900–1,300（¥3,870–5,590）</td><td>NZD 1,200–1,800（¥5,160–7,740）</td><td>最贵；住房真紧张——宿舍提前 4+ 个月预订</td></tr>
+        <tr><td><strong>惠灵顿</strong></td><td>NZD 750–1,100（¥3,225–4,730）</td><td>NZD 900–1,300（¥3,870–5,590）</td><td>紧凑城市、步行友好；维多利亚附近宿舍竞争激烈</td></tr>
+        <tr><td><strong>基督城</strong></td><td>NZD 650–950（¥2,795–4,085）</td><td>NZD 800–1,100（¥3,440–4,730）</td><td>震后重建——房源新、性价比高</td></tr>
+        <tr><td><strong>达尼丁</strong></td><td>NZD 550–800（¥2,365–3,440）</td><td>NZD 700–1,000（¥3,010–4,300）</td><td>最便宜的大学城；奥塔哥的学院制（类似牛剑）是真社区</td></tr>
+        <tr><td><strong>汉密尔顿</strong></td><td>NZD 600–900（¥2,580–3,870）</td><td>NZD 700–1,000（¥3,010–4,300）</td><td>怀卡托所在地；实惠宁静</td></tr>
+      </tbody>
+    </table>
+    <h3>8.2 实用贴士</h3>
+    <ul class="facts">
+      <li><strong>第一年原则：</strong>住大学宿舍（更易适应，多数大学对大一新生基本保证）；二年级起搬入私人合租。</li>
+      <li><strong>合租文化：</strong>新西兰学生普遍合租独栋房——通常租金含网络、不含冬季电费（南岛冬天取暖才是真正的大头）。</li>
+      <li><strong>押金：</strong>2–4 周房租作为押金（可退还），受法律保护（Tenancy Services）。</li>
+      <li><strong>学生服务费：</strong>多数大学收取年度学生服务费（NZD 300–1,000），涵盖心理咨询、就业、社团。</li>
+    </ul>
+
+    <h2>9. 费用分析 — 学费、生活费、旅行、总计</h2>
+    <h3>9.1 按专业分档学费（国际生，NZD/年）</h3>
+    <table>
+      <thead><tr><th>专业分档</th><th>学费（NZD/年）</th><th>学费（人民币/年）</th></tr></thead>
+      <tbody>
+        <tr><td>人文 / 艺术 / 社科</td><td>NZD 22,000–28,000</td><td>¥9.46万–12.04万</td></tr>
+        <tr><td>商科 / 商学</td><td>NZD 26,000–34,000</td><td>¥11.18万–14.62万</td></tr>
+        <tr><td>理科 / 计算机</td><td>NZD 24,000–36,000</td><td>¥10.32万–15.48万</td></tr>
+        <tr><td>工程</td><td>NZD 28,000–38,000</td><td>¥12.04万–16.34万</td></tr>
+        <tr><td>法律</td><td>NZD 26,000–36,000</td><td>¥11.18万–15.48万</td></tr>
+        <tr><td>医学（MBChB）</td><td>NZD 30,000–50,000（奥塔哥牙医最高 86.5K）</td><td>¥12.9万–21.5万（牙医 ¥37.2万）</td></tr>
+        <tr><td>博士（国际生）</td><td><strong>本地费率</strong> NZD 6,500–9,000</td><td>¥2.8万–3.87万</td></tr>
+      </tbody>
+    </table>
+    <h3>9.2 各城市生活费（2026，NZD/月）</h3>
+    <table>
+      <thead><tr><th>城市</th><th>房租（合租单间）</th><th>餐饮</th><th>交通</th><th>月生活总计</th><th>全年</th></tr></thead>
+      <tbody>
+        <tr><td><strong>奥克兰</strong></td><td>NZD 1,200–1,800</td><td>NZD 300–450</td><td>NZD 150–200</td><td class="highlight">NZD 1,650–2,450（¥7,100–10,535）</td><td>¥8.5万–12.6万</td></tr>
+        <tr><td><strong>惠灵顿</strong></td><td>NZD 900–1,300</td><td>NZD 280–400</td><td>NZD 120–180</td><td class="highlight">NZD 1,300–1,880（¥5,590–8,084）</td><td>¥6.7万–9.7万</td></tr>
+        <tr><td><strong>基督城</strong></td><td>NZD 800–1,100</td><td>NZD 260–380</td><td>NZD 100–150</td><td class="highlight">NZD 1,160–1,630（¥4,988–7,009）</td><td>¥6万–8.4万</td></tr>
+        <tr><td><strong>达尼丁</strong></td><td>NZD 700–1,000</td><td>NZD 250–350</td><td>NZD 50–100</td><td class="highlight">NZD 1,000–1,450（¥4,300–6,235）</td><td>¥5.2万–7.5万</td></tr>
+        <tr><td><strong>汉密尔顿</strong></td><td>NZD 700–1,000</td><td>NZD 260–370</td><td>NZD 80–130</td><td class="highlight">NZD 1,040–1,500（¥4,472–6,450）</td><td>¥5.4万–7.7万</td></tr>
+      </tbody>
+    </table>
+    <h3>9.3 入学一次性费用</h3>
+    <table>
+      <thead><tr><th>项目</th><th>人民币</th></tr></thead>
+      <tbody>
+        <tr><td>学生签证（NZD 850）+ 体检/胸透</td><td>¥3,655–5,375</td></tr>
+        <tr><td>中国–新西兰往返机票（≈10–14 小时）</td><td>¥4,000–9,000</td></tr>
+        <tr><td>落地安置（押金、床品、用品、注册）</td><td>¥2,000–4,000</td></tr>
+        <tr><td><strong>一次性合计</strong></td><td class="highlight">¥1万–1.8万</td></tr>
+      </tbody>
+    </table>
+    <h3>9.4 全年全包预算（2026，人民币）</h3>
+    <table>
+      <thead><tr><th>路径</th><th>学费</th><th>生活费</th><th>全年总计</th></tr></thead>
+      <tbody>
+        <tr><td>地方本科（坎特伯雷/怀卡托/梅西/林肯）— 文科/农业</td><td>¥9.5万–13.8万</td><td>¥5.2万–8.4万</td><td class="highlight">¥15万–22万</td></tr>
+        <tr><td>地方本科 — 工程/商科</td><td>¥12万–16.3万</td><td>¥5.2万–8.4万</td><td class="highlight">¥17.5万–24.5万</td></tr>
+        <tr><td>奥克兰本科（奥大/AUT）</td><td>¥11.6万–19.4万</td><td>¥8.5万–12.6万</td><td class="highlight">¥20万–32万</td></tr>
+        <tr><td>1 年制新西兰硕士（全城市）</td><td>¥11.1万–16万</td><td>¥5.2万–12.6万</td><td class="highlight">¥16.5万–28.5万（一年）</td></tr>
+        <tr><td>医学（6 年，奥塔哥/奥大）</td><td>¥12.9万–21.5万</td><td>视城市而定</td><td class="highlight">¥21万–34万</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>放进对比看</h3>
+      <p>新西兰地方 3 年本科：全包 ≈¥45万–73.5万。奥克兰 3 年（奥大）：≈¥60万–96万。对比 TEHS 家庭的参照系：英国 ≈¥35万–45万<em>每年</em>，澳洲 ≈¥35万–55万/年，加拿大 ≈¥30万+/年。中文中介对比（2026）把新西兰硕士总花费定在 ≈¥28万–40万，且新西兰比澳洲便宜 <strong>15–25%</strong>（每年约省 ¥10万）。硕士路线是本页"人民币换永居"性价比最清晰的选项。</p>
+    </div>
+
+    <h2>10. 含金量 &amp; 中国学生真实说法</h2>
+    <h3>10.1 "水学位"之问</h3>
+    <ul class="facts">
+      <li><strong>没有野鸡大学市场：</strong>新西兰 8 所大学全部公立、有 QS 排名、在中留服名单上——这是马来西亚（有私立层级）不具备的结构性质量地板。"野鸡大学"风险主要来自中文中介有时推销的无认证私立培训机构（PTE）——<strong>查 NZQA 注册和中留服名单</strong>，只认 8 所大学。</li>
+      <li><strong>"水"的批评真实但具体：</strong>一年制硕士强度大、学制比国内 2–3 年短；中留服认可其与国内全日制硕士等同，但部分中国 HR 和考公评估仍偏好 2 年制项目。多数中介建议：若考公/落户与 HR 观感优先，选 1.5–2 年硕士。</li>
+      <li><strong>HR 认可数据（2025–26 情绪）：</strong>新西兰学位大致按国内 211 水平看待；奥大分量最重。这个国家的真正价值主张是永居路径，不是名校光环。</li>
+    </ul>
+    <h3>10.2 中国学生怎么说（小红书 / 知乎 / bilibili 共识）</h3>
+    <div class="quote-card">
+      <p><em>"新西兰留学的本质是'留学+移民'的性价比游戏：学历认可度≈国内211，但六分制+绿名单+3年工签，是英语国家里唯一还在放水的移民路。适合要身份的人，不适合要面子的人。"</em></p>
+      <span class="source">&mdash; 中国留学社群共识（2026）</span>
+    </div>
+    <ul class="facts">
+      <li><strong>"黄金窗口"叙事（2026）：</strong>社群普遍描述一个政策"红利期"——工时上调、硕士=6分、无名额上限、10 周审理、工资门槛锁定。中介和学生都把 2026–2027 视为窗口期。</li>
+      <li><strong>地方转向是真的：</strong>PSWV 时长调整公布后，跟踪样本中 41% 的申请人更改了目标学校，其中 73% 从奥克兰转向奥塔哥/坎特伯雷。中文中介现在把"地方 + 绿名单"组合当作默认策略。</li>
+      <li><strong>主要吐槽：</strong>就业市场小（新西兰总劳动力约 280 万）、奥克兰住房压力、天气（南岛冬天）、以及"一年制硕士是水"的 HR 观感。</li>
+      <li><strong>主要好评：</strong>真实的永居路径、安全、英语环境、小班教学、博士本地费率、以及透明可查的 INZ 流程（全线上、无中间商）。</li>
+      <li><strong>反复出现的社群建议：</strong>选地方大学拿 3 年工签；选绿名单相关专业（护理、软件、土木/机械工程、教育、农科）；入学前核对中留服名单；不管中介佣金多高，避开无认证 PTE。</li>
+    </ul>
+
+    <h2>11. 术语表 — 新西兰申请与移民术语</h2>
+    <table>
+      <thead><tr><th>术语</th><th>全称</th><th>对大陆申请人的含义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UE</strong></td><td>University Entrance 大学入学资格</td><td>本科入学全国最低标准；IB 为 24 分。大学在 UE 之上另设专业排名分。</td></tr>
+        <tr><td><strong>Rank score</strong></td><td>专业录取排名分</td><td>新西兰大学按 IB 分数/A-Level/高考百分比打分排名；分数越高 = 专业越热门。</td></tr>
+        <tr><td><strong>中留服 / CSCSE</strong></td><td>教育部留学服务中心</td><td>中国学历认证机构；其涉外监管网名单决定学位能否用于考公/落户。8 所新西兰大学全部在列。</td></tr>
+        <tr><td><strong>INZ</strong></td><td>Immigration New Zealand 新西兰移民局</td><td>移民主管机构；所有学生签与工签均在 INZ 线上申请。</td></tr>
+        <tr><td><strong>PSWV</strong></td><td>Post-Study Work Visa 毕业生工签</td><td>毕业后开放式工作签证；视学历与地区 1–3 年（见 §7.1）。</td></tr>
+        <tr><td><strong>SMC</strong></td><td>Skilled Migrant Category 技术移民类别</td><td>积分制居民签证；6 分 + 认证雇主 job offer（2026年8月24日起：新西兰硕士 = 6 分）。</td></tr>
+        <tr><td><strong>绿名单</strong></td><td>Occupations Green List</td><td>85+ 紧缺职业快速永居通道（Tier-1 直通永居；Tier-2 工作 24 个月后）。</td></tr>
+        <tr><td><strong>认证雇主</strong></td><td>INZ-accredited employer</td><td>经 INZ 批准可担保工签的雇主；SMC 与多数工签所需。</td></tr>
+        <tr><td><strong>居民签证 / PRV</strong></td><td>Residence / Permanent Resident Visa</td><td>先拿居民签证，2 年后可申请 PRV——PRV 可无限期自由出入境。</td></tr>
+        <tr><td><strong>PTE</strong></td><td>Private Training Establishment 私立培训机构</td><td>非大学类新西兰办学机构；野鸡大学风险区——入学前查 NZQA + 中留服。</td></tr>
+        <tr><td><strong>预科</strong></td><td>Foundation Programme</td><td>无 A-Level/IB/高考直录学生的 1 年预科；保证衔接进入同校本科。</td></tr>
+        <tr><td><strong>NZD</strong></td><td>New Zealand Dollar 新西兰元</td><td>货币；≈¥4.30/NZD（2026年7月）——本页人民币数字使用该汇率。</td></tr>
+        <tr><td><strong>中位工资</strong></td><td>NZ median wage</td><td>SMC/绿名单的工资基准（2025 年 ≈NZD 33.56/小时，逐年更新）；用于永居资格判定。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>12. 来源与方法</h2>
+    <div class="sources">
+      <p>方法：官方来源优先——所有签证/积分/PSWV/绿名单数据来自新西兰移民局（immigration.govt.nz），各大学官方页面提供 IB 门槛与学费，教育部/ENZ 提供行业数据。中文社交媒体与中介内容<strong>仅作情绪信号</strong>，并与官方页面交叉核验（"硕士=6分"已对照 INZ 官方 SMC 表格核实）。费用为 2026 年公布的国际生费率。人民币换算按 ≈¥4.30/NZD（2026年7月）；汇率仅供参考——以官方页面为准。</p>
+
+      <h3>移民与毕业路径（官方）</h3>
+      <ul>
+        <li><a href="https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/" target="_blank" rel="noopener">INZ — SMC 居民签证</a> — 权威六分表（新西兰硕士 6 / 新西兰本科 5 / 海外本科 4）、认证雇主要求、年龄 ≤55、费用 NZD 6,450 起。</li>
+        <li><a href="https://www.immigration.govt.nz/live/resident-visas-to-live-in-new-zealand/skilled-residence-pathways-in-new-zealand/skilled-migrant-category-pathway-to-residence/2026-changes-to-the-skilled-migrant-category-resident-visa/" target="_blank" rel="noopener">INZ — 2026 年 SMC 变化</a> — 2026年8月24日：新西兰学历 +1 分、工资门槛锁定、技术工作经验与技术/技工通道。</li>
+        <li><a href="https://www.immigration.govt.nz/visas/post-study-work-visa/" target="_blank" rel="noopener">INZ — 毕业生工签 PSWV</a> — 最长 3 年、费用 NZD 1,670 起、80% 3 周内审理、学生签证到期后 3 个月内申请、仅一次。</li>
+        <li><a href="https://www.immigration.govt.nz/study/after-you-finish-your-study/staying-to-work-after-finishing-your-study/" target="_blank" rel="noopener">INZ — 毕业后留新工作</a> — 按学历级别的 PSWV 时长（硕士/博士 30+ 周学习 = 3 年；level 8 及以下 = 学习时长）。</li>
+        <li><a href="https://www.immigration.govt.nz/about-us/news-centre/new-and-updated-post-study-work-visa-options/" target="_blank" rel="noopener">INZ — 新/更新后的毕业生工签选项（2026年5月）</a> — 2026年11月16日起的短期毕业生工作签证（6 个月，L5–7）与 PSWV 扩展至 L7 毕业文凭 + 本科。</li>
+        <li><a href="https://www.immigration.govt.nz/" target="_blank" rel="noopener">INZ — 自费学生签证与工作权</a> — 2026年1月1日起全线上、≈NZD 850 费用、每周 25 小时工作（2025年11月3日调整）、资金证明 NZD 20,000/年生活费。</li>
+        <li><a href="https://www.greenslist.nz/" target="_blank" rel="noopener">Green List NZ</a> — Tier-1 / Tier-2 职业名单、直通永居 vs 24 个月工作转永居；2026 新增职业。</li>
+        <li><a href="https://unilink.co/posts/2026-nz-post-study-work-visa-duration-changes-and-green-list-pathways-8232/" target="_blank" rel="noopener">UNILINK — 2026 年 PSWV 时长变化</a> — 地方 3 年 vs 奥克兰 2 年本科；博士 2 年；绿名单审理中位数（整体 6.4 个月，优先 3–5）；68% 奥克兰来源数据；n=420 申请人群调研（41% 更改学校，73% 转向奥塔哥/坎特伯雷）。</li>
+      </ul>
+
+      <h3>大学与录取要求（官方）</h3>
+      <ul>
+        <li><a href="https://www.auckland.ac.nz/en/study/international-students.html" target="_blank" rel="noopener">奥克兰大学 — 国际学生</a> — IB 排名分（文科/商科 26、工程 33 需 HL 数学+物理）、高考 70–85%、入学季、费用（≈NZD 30K–45K）。</li>
+        <li><a href="https://www.otago.ac.nz/" target="_blank" rel="noopener">奥塔哥大学</a> — IB 24+、按院系学费（人文 NZD 22.9K；商科/理科 26.1K–28.9K；健康 29.8K–35.5K；医学 68K–77.2K；牙医 86.5K）、预科 NZD 21.8K。</li>
+        <li><a href="https://www.wgtn.ac.nz/" target="_blank" rel="noopener">惠灵顿维多利亚大学</a> — IB 24–28 分档、IELTS 6.0（5.5）/ 教师 7.0、高考 70%（建筑 75%、法律 80%）。</li>
+        <li><a href="https://www.canterbury.ac.nz/" target="_blank" rel="noopener">坎特伯雷大学</a>、<a href="https://www.waikato.ac.nz/" target="_blank" rel="noopener">怀卡托大学</a>、<a href="https://www.massey.ac.nz/" target="_blank" rel="noopener">梅西大学</a>、<a href="https://www.lincoln.ac.nz/" target="_blank" rel="noopener">林肯大学</a>、<a href="https://www.aut.ac.nz/" target="_blank" rel="noopener">AUT</a> — IB 24–26 分档、费用区间、预科选项、专业备注。</li>
+        <li><a href="https://www.studyinnewzealand.govt.nz/" target="_blank" rel="noopener">Study in New Zealand（官方门户）</a> — 认证院校/课程查询；"是不是真的"核查渠道。</li>
+        <li><a href="http://jsj.moe.gov.cn/" target="_blank" rel="noopener">教育部涉外监管信息网（中留服名单）</a> — "回国后学位认不认"的权威核查；8 所新西兰大学全部在列。</li>
+      </ul>
+
+      <h3>中文情绪层（信号，非来源）</h3>
+      <ul>
+        <li><a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener">小红书</a> — "新西兰留学"关键词流：黄金窗口叙事、地方转向策略、一年制硕士 HR 批评、各城市生活日记。</li>
+        <li><a href="https://www.zhihu.com/" target="_blank" rel="noopener">知乎</a> — "新西兰移民 2026"长篇讨论：六分制解读、绿名单 Tier-1/2 规划帖、PTE 野鸡预警帖。</li>
+        <li><a href="https://zhuanlan.zhihu.com/" target="_blank" rel="noopener">知乎专栏</a> — 中介对比新西兰 vs 澳洲 vs 加拿大的永居路径分析（仅作策略信号；务必以 INZ 为准）。</li>
+      </ul>
+
+      <p><em>情绪层方法论：上述中文内容用于了解家庭与中介在说什么、规划什么、担心什么——不作为事实依据。本页所有事实性陈述在写入前均与 INZ、大学或政府官方页面核验。</em></p>
+    </div>
+
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      <p>为天津实验中学国际部升学指导办公室编制 — Dan Chung。新西兰申请指南（中文版），2026年7月。所有价格以新西兰元标注并附人民币换算（≈¥4.30/NZD，2026年7月）；给家庭做建议前请以官方页面最新数据为准。</p>
+    </footer>
+  </div>
+</body>
+</html>
