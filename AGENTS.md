@@ -104,9 +104,11 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **ib-english-b-teaching-standards** — IB English B standards
 - **ielts-speaking-grading** — IELTS speaking test assessment
 - **university-admissions-research** — Build verified university admissions research pages for international IB students. Invoke when Daniel asks to research entry requirements, deadlines, or application strategy for TEHS students. Workflow: `.agent/workflows/university-admissions-plan.md`
+- **country-admissions-news** — Build a news-and-fact aggregation dossier page on the LATEST changes to applying to universities in a country or set of schools (admission standards, portals, admissions tests, scores, immigration, campus moves) for Chinese mainland passport holders, plus real Chinese student stories from social media. Invoke when Daniel asks to be "brought up to speed" on a country's admissions cycle or to deep-dive specific schools. Skill: `skills/country-admissions-news/SKILL.md`. Reference pages: `research/admissions/hk-mainland-admissions.html` (HK), `research/admissions/uk-mainland-admissions.html` (UK 2027).
+- **a4-math-worksheet** — Create printable A4 math worksheets for elementary students (ages 6-10). Proven CSS template (2-column, blank work space, answer key on page 2). Supports problem sets, guided fill-in-the-blank, trick explanations, and progressive difficulty. Skill: `skills/a4-math-worksheet/SKILL.md`. See existing worksheets in `research/learning/` (21 pages).
 
 ### School Administration
-- **school-online-forms** — Build anonymous bilingual (EN/中文) online forms (surveys, course registration, RSVPs, evaluations) for TEHS using Cloudflare Pages + D1. Produces student-facing form + teacher dashboard with table/CSV export. PRD: `online-forms/prd.md`. Skill: `skills/school-online-forms/SKILL.md`. Workflow: `.agent/workflows/school-online-forms.md`. Reference implementation: `survey-app/`.
+- **school-online-forms** — Build anonymous bilingual (EN/中文) online forms (surveys, course registration, RSVPs, evaluations) for TEHS using Cloudflare Pages + D1. Produces student-facing form + teacher dashboard with table/CSV export. PRD: `online-forms/prd.md`. Skill: `skills/school-online-forms/SKILL.md`. Workflow: `.agent/workflows/school-online-forms.md`. Reference implementation: `online-forms/survey-app/`.
 
 ### AI & Data Engineering
 - **ai-data-engineering** — RAG pipelines, data pipelines, embedding strategies
@@ -173,6 +175,85 @@ When working on university admissions plans or student counseling tasks, always 
   - Workflow orchestrates: student intake → research → HTML page → infographics (ask first) → audit → push.
   - Memory archive: `memories/oscar-uk-singapore-admissions-2026-06-26.md` (first project using this workflow)
   - Online forms: `online-forms/prd.md` (D1 architecture + design decisions), `.agent/workflows/school-online-forms.md` (create/deploy workflow), `skills/school-online-forms/SKILL.md` (skill definition)
+
+---
+
+## Spatial 3D — .glb Scene Creation
+
+When Dan asks to "create a GLB", "bake this video", "add a new scene to /spatial/", or similar — this is the workflow. The full pitfall-laden spec lives in `E:\AI CODING\= DAN PROJECTS\depth-anything.cpp\PRD.md`. The short-form checklist workflow is `.agent/workflows/spatial-3d-bake.md`. Read both before doing a first-time build.
+
+### Architecture (4 stages, file-based handoff)
+
+```
+MP4 ──video_bake──▶ .ply ──process.py──▶ .ply ──mesh.py──▶ .glb ──index.html──▶ published
+```
+
+Each stage is a separate CLI invocation. No long-running daemons.
+
+### Where the scripts live
+
+| Stage    | Path                                                                                                  |
+|----------|-------------------------------------------------------------------------------------------------------|
+| Bake     | `depth-anything.cpp/build/examples/video_bake/Release/video_bake.exe` (C++ custom CLI)              |
+| Bake src | `depth-anything.cpp/examples/video_bake/main.cpp`                                                    |
+| Process  | `kimi-claw/spatial/process.py` (NumPy color & geometry — NO torch)                                   |
+| Mesh     | `kimi-claw/spatial/mesh.py` (Open3D Poisson + trimesh GLB write)                                     |
+| Viewer   | `kimi-claw/spatial/index.html` (gallery with orbit + fly modes)                                      |
+| Web deps | `kimi-claw/libs/model-viewer.min.js`, `kimi-claw/libs/three/examples/js/loaders/GLTFLoader.js`       |
+| Model    | `depth-anything.cpp/models/depth-anything-base-q4_k.gguf` (99 MB, one-time download)               |
+| Venv     | `depth-anything.cpp/.venv/` (has numpy, trimesh, open3d)                                             |
+
+All Python CLIs are invoked via `E:\AI CODING\= DAN PROJECTS\depth-anything.cpp\.venv\Scripts\python.exe`. The `process.py` and `mesh.py` scripts live in `/spatial/` (NOT `/scripts/`) because they are scoped to the spatial subproject — similar to how `philosophers/scripts/fetch_philosopher_portrait.py` lives next to its domain.
+
+### Per-scene bake (10-step short-form)
+
+1. Drop source MP4 at `depth-anything.cpp/source/<slug>.mp4` (≤30 s, ≥720p)
+2. `$env:GGML_VK_DISABLE_COOPMAT = "1"` (mandatory — Radeon 880M coopmat bug)
+3. Run `video_bake.exe --model ... --input ... --out work/<id>.ply --max-frames 120 --width 960 --conf-pct 70 --no-fuse --global-budget 3000000 --write-poses`
+4. Inspect: `python mesh.py work/<id>.ply --info` (expect ≥500K points)
+5. Process: `python process.py work/<id>.ply --stat-outliers 2.5 --boost warm --boost-strength 0.12 --out spatial/work/<id>-processed.ply`
+6. Mesh: `python mesh.py spatial/work/<id>-processed.ply --out spatial/scenes/<id>.glb --poisson-depth 9 --low-density-q 0.05 --max-triangles 150000 --max-size-mb 10`
+7. Verify GLB: trimesh load → `vertex colors: True`, `size_mb < 10`
+8. Write `spatial/scenes/<id>.json` metadata
+9. Add entry to `SCENES` array at top of `spatial/index.html` inline `<script>` (sync values from JSON)
+10. Commit (do NOT push unless Dan says so)
+
+Full commands and knob reference: `.agent/workflows/spatial-3d-bake.md` and PRD §7.
+
+### Critical pitfalls (do NOT repeat)
+
+- **`GGML_VK_DISABLE_COOPMAT=1` is mandatory.** AMD's `VK_KHR_cooperative_matrix` driver has a buffer-overrun bug on the Radeon 880M. Without this env var, every `da3-cli` / `video_bake` invocation crashes with 0xC0000409 STATUS_STACK_BUFFER_OVERRUN. See PRD §6.1.
+- **`--no-fuse` for mesh bakes.** TSDF voxel size is hardcoded to 3 cm in the C API (not user-tunable). For small room/desk scenes, TSDF collapses 815K raw points → 9.5K. Only use TSDF for VR navigation, never for Poisson mesh input.
+- **trimesh writes the GLB, not Open3D.** Open3D 0.19's glTF writer drops the `COLOR_0` vertex attribute (silent bug — the GLB loads gray). Hand the cleaned `TriangleMesh` to trimesh for the final GLB write. See PRD §6.4 / `mesh.py write_glb()`.
+- **MSVC patches required:** `src/posegraph.cpp` needs `_USE_MATH_DEFINES`; `src/icp.cpp` needs OpenMP 5.0 array-section reductions rewritten as thread-local + critical (MSVC 2019 only supports OpenMP 2.0). See PRD §5.3.
+- **Open3D Python 3.13 wheels are GitHub-only.** PyPI stable wheels stop at 3.12. Pull the `main-devel` wheel from GitHub releases (tag rolls forward — query the API for the current filename; do NOT rename the .whl file when installing).
+- **Inline scene metadata in `index.html`.** `fetch('scenes/xxx.json')` is blocked by Chrome CORS on `file://`. The JSON stays in git as the source of truth, but the inline JS array is what the page actually reads. Sync both.
+- **No CDNs for the viewer.** `model-viewer.min.js` (~1 MB) and `GLTFLoader.js` (r147 UMD) are both downloaded into `/libs/` per the workspace hard rule.
+
+### High-quality defaults that work
+
+| Parameter          | Value           | Why                                     |
+|--------------------|-----------------|-----------------------------------------|
+| `--max-frames`     | 120             | 4× the test-001 baseline; ~9.6 fps      |
+| `--width`          | 960             | 1.5× the default 640; fits iGPU VRAM    |
+| `--conf-pct`       | 70              | Keep top 30% — sharper, less noise      |
+| `--no-fuse`        | (flag)          | Disable TSDF (see pitfalls)             |
+| `--global-budget`  | 3000000         | Cap raw points at 3M                    |
+| `--poisson-depth`  | 9               | Dense octree for 2M+ point clouds       |
+| `--max-triangles`  | 150000          | ~4 MB GLB with vertex colors            |
+| `--max-size-mb`    | 10              | Cloudflare Pages budget                 |
+
+Result: ~3.8 MB GLB, 77K verts / 150K tris, ~2 min bake + ~30 s mesh time. See scene-002 for the reference output.
+
+### Session memory + plans
+
+- Plan: `plans/spatial-3d-implementation-plan.md` (original 10-task plan)
+- Memory: `memories/spatial-3d-pipeline-2026-07-18.md`
+- Workflow: `.agent/workflows/spatial-3d-bake.md` (this section's full version)
+- PRD: `E:\AI CODING\= DAN PROJECTS\depth-anything.cpp\PRD.md` (verbose canonical spec)
+- Build log: `E:\AI CODING\= DAN PROJECTS\depth-anything.cpp\KIMI_CLAW_NOTES.md`
+
+If the spatial pipeline breaks after a depth-anything.cpp `git pull`, the MSVC patches in §5.3 of the PRD almost certainly need re-applying.
 
 ---
 
@@ -324,9 +405,17 @@ memories/          → Persistent session logs (created after each MVP push)
   quiz-api-notes.md  → IMDb API tips, gotchas, and workarounds for pub quiz image sourcing
   quiz-matt-damon-2026-06-16.md → Learnings from the first Matt Damon quiz prep
 libs/              → Local JS/CSS dependencies (NOT CDNs)
+  model-viewer.min.js → Spatial 3D viewer web component (~1 MB)
+  three/          → Three.js + examples/js/loaders/GLTFLoader.js (r147 UMD)
 fonts/             → Custom fonts (GillSansMT, SourceSans3, simkai)
 quiz/              → Pub quiz research outputs: movie stills, study pages per theme
   matt-damon/      → 146 stills across 15 movies + interactive study.html + metadata JSON
+spatial/           → Spatial 3D subproject (MP4 → .glb → hosted scene gallery)
+  index.html     → Gallery page with orbit + fly modes
+  process.py     → NumPy color/geometry layer (post-bake)
+  mesh.py        → Open3D Poisson + trimesh GLB write
+  scenes/        → Published .glb + .json (committed)
+  work/          → Intermediate .ply (gitignored, regeneratable)
 .agent/            → Trae IDE config (keep for IDE compatibility)
   skills/          → Canonical skill definitions
     quiz-movie-research/SKILL.md       → Movie research & filtering
@@ -336,4 +425,24 @@ quiz/              → Pub quiz research outputs: movie stills, study pages per 
       templates/                       → study-page.html template
   workflows/
     quiz-pub-quiz-prep.md              → End-to-end workflow for new quiz themes
+    spatial-3d-bake.md                 → Per-scene bake checklist (MP4 → .glb)
 ```
+
+---
+
+## Troubleshooting
+
+### File Lock — VS Code Live Server Extension
+
+Dan uses the **Live Server** VS Code extension for local preview. It can hold a file lock on folders it's serving, which blocks `Move-Item`, `Remove-Item`, and `robocopy /MOVE` operations with errors like:
+
+```
+Access to the path '...kimi-claw\{folder}' is denied.
+```
+
+**When this happens, do NOT brute-force the operation.** Instead:
+1. Ask Dan to **turn off the Live Server extension** (or close the Live Server preview tab).
+2. Retry the move/delete operation.
+3. Dan can re-enable Live Server afterward.
+
+This is a known Windows file-handle issue, not a permissions problem — the lock is released as soon as the extension stops serving.
