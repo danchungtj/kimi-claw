@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hong Kong University Admissions for Mainland Chinese Students</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; font-size: 0.875rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active { background: rgba(0, 212, 170, 0.2); color: #00d4aa; }
+
+    /* Hero "Bottom Line" — gold/amber treatment per kimi-claw convention */
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 {
+      margin-top: 0;
+      color: #d4a84b;
+      border: none;
+      padding: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    /* Teal callout (key action / insight) */
+    .callout-teal {
+      background: rgba(0, 212, 170, 0.08);
+      border-left: 4px solid #00d4aa;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+
+    /* Yellow warning callout */
+    .callout-yellow {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid #fbbf24;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+
+    /* Red risk callout */
+    .callout-red {
+      background: rgba(248, 113, 113, 0.09);
+      border-left: 4px solid #f87171;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    /* Data tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    /* Quote / experience card */
+    .quote-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+    }
+    .quote-card .source {
+      display: block;
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    /* Process flow diagram */
+    .flow-diagram {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.5rem; }
+
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    h3 { margin-top: 1.75rem; }
+
+    /* Sources list */
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin: 0 0.2rem 0.3rem 0;
+    }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="index.html" class="back-link">&larr; University Admissions</a>
+      <div class="lang-toggle">
+        <span>Language:</span>
+        <a href="hk-mainland-admissions.html" class="active">English</a>
+        <a href="hk-mainland-admissions-zh.html">中文</a>
+      </div>
+    </div>
+
+    <h1>Hong Kong University Admissions for Mainland Chinese Students</h1>
+    <p class="post-date">News &amp; experience aggregation · 2023 → 2026 admissions cycles · Compiled 2026-07-31</p>
+    <p class="meta">
+      <span class="tag">UGC-funded (8)</span>
+      <span class="tag gold">Quotas</span>
+      <span class="tag gold">Applications</span>
+      <span class="tag gold">Student Visa</span>
+      <span class="tag gold">Housing</span>
+      <span class="tag gold">Negotiation</span>
+      <span class="tag gold">Glossary</span>
+      <span class="tag red">Privacy-redacted</span>
+    </p>
+    <p style="font-size: 0.9rem; color: #8b949e;">Scope: Mainland Chinese passport holders applying to Hong Kong's 8 UGC-funded (University Grants Committee) universities &mdash; HKU (University of Hong Kong), CUHK (Chinese University of Hong Kong), HKUST (Hong Kong University of Science and Technology), PolyU (Hong Kong Polytechnic University), CityU (City University of Hong Kong), HKBU (Hong Kong Baptist University), Lingnan University, EdUHK (Education University of Hong Kong). Don't know an acronym? Jump to <a href="#glossary" style="color:#00d4aa;">&sect;7 Glossary</a>.</p>
+
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p>Hong Kong's 8 publicly-funded universities have been on a deliberate mainland-expansion run since the 2023 Policy Address doubled the non-local undergraduate ceiling from <strong>20% to 40%</strong> of local places, effective 2024/25. By 2024/25, mainland Chinese students filled <strong>~72% of all non-local undergraduate places</strong> at those 8 universities, with HKU alone hosting ~3,677 mainland undergrads (up from 2,487 four years earlier).</p>
+      <p>The 2025 Policy Address (17 Sep 2025) opened a further lane: from 2026/27, the <strong>self-financing non-local cap rises to 50%</strong>, and research-postgraduate over-enrolment to 120%.</p>
+      <p>The pattern you flagged &mdash; students encouraged to apply for the student visa <em>immediately after accepting an offer, even when the conditional offer's conditions are not yet confirmed</em> &mdash; is <strong>official written policy at HKU, CUHK, HKUST and PolyU</strong>. The e-visa is processed (6 to 10 weeks) but <strong>only released after the student uploads the Firm/Confirmed Conditional Offer</strong>. Students who miss their conditions waste a non-refundable visa fee (HKD 330 to 1,100) and any deposit paid.</p>
+      <p>When conditional conditions aren't met, real mainland students do successfully <strong>negotiate (降con / argue)</strong>, but mainly for marginal academic or language gaps (0.5 IELTS (International English Language Testing System) band or less, GPA (Grade Point Average) close to threshold), and mainly via argue-letter evidence packages. Outright argue against a flat rejection rarely works in Hong Kong.</p>
+    </div>
+
+    <h2>1. The Quota Landscape (2023 to 2026)</h2>
+
+    <h3>1.1 How the cap got to 40% &mdash; policy timeline</h3>
+    <table>
+      <thead><tr><th>Date</th><th>Policy change</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2023 Policy Address</strong> (CE (Chief Executive) John Lee)</td><td>Doubling of non-local undergraduate ceiling for UGC-funded universities from 20% to 40% of local student places, effective 2024/25 AY (Academic Year). <a href="https://www.legco.gov.hk/yr2025/english/panels/ed/ed_ieh/papers/ed_ieh20250218cb3-195-1-e.pdf" target="_blank" rel="noopener">LegCo paper, Feb 2025</a></td></tr>
+        <tr><td><strong>20 Nov 2024</strong> (LCQ4, LegCo)</td><td>UGC issued each funded university its exact non-local enrolment ceiling; ~6,000 places released. <a href="http://www.info.gov.hk/gia/general/202411/20/P2024112000429.htm" target="_blank" rel="noopener">HKSAR Gov press</a></td></tr>
+        <tr><td><strong>26 Feb 2025</strong></td><td>MoE (PRC Ministry of Education) agreed to progressively raise MMT (Mainland/Macao/Taiwan) student quota at 6 self-financing institutions from 10 to 20% to 40%, and remove the geographic restriction (now nationwide). <a href="https://www.news.gov.hk/eng/2025/02/20250226/20250226_203045_806.html" target="_blank" rel="noopener">news.gov.hk</a></td></tr>
+        <tr><td><strong>17 Sep 2025 (2025 Policy Address)</strong></td><td>From 2026/27: self-financing non-local student ceiling raised <strong>40% to 50%</strong>; RPg self-financing over-enrolment ceiling raised <strong>100% to 120%</strong>. Hostels-in-the-City scheme extended. <a href="https://www.news.gov.hk/eng/2025/09/20250917/20250917_090147_761.html" target="_blank" rel="noopener">news.gov.hk</a> &middot; <a href="https://www.universityworldnews.com/post-mobile.php?story=20250917150848995" target="_blank" rel="noopener">University World News</a></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Discarded source warning</h3>
+      <p>One site, <em>studyin.hk</em> (Dec 2025), claims the 8 universities' non-local ceiling was <em>cut</em> to "15 to 18%" for 2026/27. This contradicts the official HKSAR 2025 Policy Address and LegCo papers and appears fabricated. It is not used in this dossier.</p>
+    </div>
+
+    <h3>1.2 Per-university mainland headcount &mdash; 2023/24 actuals (UGC, FTE)</h3>
+    <p>Source: <a href="https://gia.info.gov.hk/general/202411/20/P2024112000429_478444_1_1732090204637.pdf" target="_blank" rel="noopener">HKSAR Gov PDF annex, Nov 2024</a>. "Mainland" column = Mainland China, Macao, Taiwan (MMT) &mdash; overwhelmingly mainland Chinese.</p>
+    <table>
+      <thead><tr><th>University</th><th>Local students</th><th>Non-local (MMT)</th><th>Non-local (Other)</th><th>% non-local</th></tr></thead>
+      <tbody>
+        <tr><td>HKU</td><td class="numeric">14,398</td><td class="numeric highlight">2,664</td><td class="numeric">1,064</td><td class="numeric good">20.6%</td></tr>
+        <tr><td>PolyU</td><td class="numeric">13,330</td><td class="numeric highlight">2,508</td><td class="numeric">437</td><td class="numeric good">18.1%</td></tr>
+        <tr><td>HKUST</td><td class="numeric">8,498</td><td class="numeric highlight">1,115</td><td class="numeric">907</td><td class="numeric good">19.2%</td></tr>
+        <tr><td>CUHK</td><td class="numeric">15,400</td><td class="numeric highlight">779</td><td class="numeric">565</td><td class="numeric">13.2%</td></tr>
+        <tr><td>CityU</td><td class="numeric">9,957</td><td class="numeric highlight">1,174</td><td class="numeric">727</td><td class="numeric">16.0%</td></tr>
+        <tr><td>HKBU</td><td class="numeric">6,381</td><td class="numeric highlight">716</td><td class="numeric">227</td><td class="numeric">12.9%</td></tr>
+        <tr><td>Lingnan (LU)</td><td class="numeric">2,584</td><td class="numeric highlight">373</td><td class="numeric">58</td><td class="numeric">14.3%</td></tr>
+        <tr><td>EdUHK</td><td class="numeric">4,854</td><td class="numeric highlight">404</td><td class="numeric">38</td><td class="numeric">8.3%</td></tr>
+        <tr><td><strong>All 8</strong></td><td class="numeric"><strong>75,403</strong></td><td class="numeric highlight"><strong>10,733</strong></td><td class="numeric"><strong>4,023</strong></td><td class="numeric"><strong>16.4%</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.3 2024/25 actuals &mdash; non-local undergraduate enrolment per university</h3>
+    <p>Source: <a href="https://www.legco.gov.hk/yr2025/english/panels/ed/ed_ieh/papers/ed_ieh20250218cb3-315-1-e.pdf" target="_blank" rel="noopener">HK Education Bureau letter to LegCo, 10 Mar 2025</a>. Provisional, FTE, all non-local (mainland + others).</p>
+    <table>
+      <thead><tr><th>University</th><th>UGC local places</th><th>Non-local students</th><th>% of local places</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HKU</strong></td><td class="numeric">13,964</td><td class="numeric highlight">4,204</td><td class="numeric good">30.1%</td></tr>
+        <tr><td><strong>PolyU</strong></td><td class="numeric">13,223</td><td class="numeric highlight">3,785</td><td class="numeric good">28.6%</td></tr>
+        <tr><td><strong>HKUST</strong></td><td class="numeric">8,545</td><td class="numeric">2,207</td><td class="numeric good">25.8%</td></tr>
+        <tr><td><strong>Lingnan</strong></td><td class="numeric">2,444</td><td class="numeric">557</td><td class="numeric good">22.8%</td></tr>
+        <tr><td><strong>CityU</strong></td><td class="numeric">10,141</td><td class="numeric">2,027</td><td class="numeric">20.0%</td></tr>
+        <tr><td><strong>HKBU</strong></td><td class="numeric">6,202</td><td class="numeric">1,218</td><td class="numeric">19.6%</td></tr>
+        <tr><td><strong>CUHK</strong></td><td class="numeric">14,825</td><td class="numeric">2,564</td><td class="numeric">17.3%</td></tr>
+        <tr><td><strong>EdUHK</strong></td><td class="numeric">4,737</td><td class="numeric">599</td><td class="numeric">12.6%</td></tr>
+        <tr><td><strong>All 8</strong></td><td class="numeric"><strong>74,082</strong></td><td class="numeric highlight"><strong>17,161</strong></td><td class="numeric"><strong>23.2%</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Total non-local (UG + taught PG + research PG) in 2024/25: <strong>26,600</strong>, up from 23,100 in 2023/24. Per the 2025 Policy Address, <strong>~72% of all non-local undergraduates are mainland Chinese</strong>.</p>
+
+    <h3>1.4 HKU &amp; HKUST latest self-disclosure</h3>
+    <p><strong>HKU 2024/25</strong> (<a href="https://m.sfkedu.com/news/29958.html" target="_blank" rel="noopener">SFK summary, May 2025</a>, mirrored at <a href="https://gwlx.gdufs.edu.cn/info/1030/3921.htm" target="_blank" rel="noopener">GDUFS</a>):</p>
+    <ul class="facts">
+      <li>New students 19,005 (+13.2% vs 2023); UG newcomers 4,860.</li>
+      <li>Non-local UG newcomers share: 25.5% (2023) to <strong>33.9%</strong> (2024).</li>
+      <li><strong>Mainland Chinese UG headcount, 4-year arc:</strong> 2,487 to 2,887 to 3,180 to <strong>3,677 (2024/25)</strong>.</li>
+      <li>HKU raised its 内地高考生 (Gaokao-applicant) admission quota from ~360 in 2024/25 to <strong>400 in 2025/26</strong> (<a href="https://www.edanzhao.com/news/4446.html" target="_blank" rel="noopener">edanzhao, Jan 2025</a>).</li>
+      <li>Tuition 2025-26: non-local UG HKD <strong>198,000/yr</strong> (Arts/Business/Education/Law/Social Science) to <strong>218,000/yr</strong> (Medicine/Dental/Engineering/Science).</li>
+    </ul>
+    <p><strong>HKUST</strong> (as of Dec 2025, <a href="https://hkust.edu.hk/zh-hans/about/facts-figures" target="_blank" rel="noopener">official Facts &amp; Figures</a>): Total 20,475; mainland/Macao/Taiwan: <strong>1,539 UG + 2,480 RPg + 4,197 taught PG = 8,216</strong> (~40% of all students).</p>
+
+    <div class="quote-card">
+      <strong>Oct 2024 first-cycle snapshot</strong> (<a href="https://www.wenweipo.com/a/202410/15/AP670d7e76e4b0ee6b0e8a7ded.html" target="_blank" rel="noopener">Wen Wei Po, 15 Oct 2024</a>): HKU non-local newcomers ~1,200 (near 40% cap); CUHK ~800 (19%); HKUST &gt;600 (&gt;30%); HKBU Year-1 doubled; EdUHK +120%; Lingnan filled its 40% cap; CityU +20%.
+      <span class="source">Source: Wen Wei Po (文匯報), 15 Oct 2024</span>
+    </div>
+
+    <h3>1.5 Application volumes &amp; multi-year trends (the demand side)</h3>
+    <p>The cap expansions in 1.1 are occurring against a tidal wave of mainland applications. Aggregated across the 8 UGC-funded universities, mainland applications are growing roughly <strong>3 to 4 times faster than admitted places</strong>, which is why the "扩招" (cap-relaxation) headlines have not translated into easier admissions &mdash; admit rates keep falling.</p>
+
+    <h4>1.5.1 Aggregate trend &mdash; mainland students applying to HK</h4>
+    <table>
+      <thead><tr><th>Period</th><th>Mainland applications to the 8 unis</th><th>YoY &Delta;</th><th>Notes &amp; source</th></tr></thead>
+      <tbody>
+        <tr><td>2022/23</td><td class="numeric">~35,000 (back-cast)</td><td class="numeric">&mdash;</td><td>Wen Wei Po frame: "持续增长态势"; HKU alone &asymp;12,200.</td></tr>
+        <tr><td><strong>2023/24</strong></td><td class="numeric">~39,500</td><td class="numeric">&mdash;</td><td><a href="https://dw-media.tkww.hk/epaper/wwp/20240722/a09-0722.pdf" target="_blank" rel="noopener">Wen Wei Po, 22 Jul 2024</a>: HKUST, HKBU each already 逾万份.</td></tr>
+        <tr><td><strong>2024/25</strong></td><td class="numeric highlight">~48,763</td><td class="numeric good">+23.6%</td><td>HKBP aggregate; student visas issued +29% to &gt;80,000 (<a href="https://www.100guoji.com/xinwen/20670/" target="_blank" rel="noopener">100guoji, 2024</a>).</td></tr>
+        <tr><td><strong>2025/26</strong></td><td class="numeric highlight">~65,000+ (est.)</td><td class="numeric good">~+33%</td><td>HKU 25k non-local (~21k mainland); HKUST ~20k; PolyU 21k; HKBU 12.6k composite.</td></tr>
+        <tr><td>2026/27</td><td class="numeric">Project &ge;75k</td><td class="numeric">&mdash;</td><td>HKU 400&rarr;~450; CUHK 413&rarr;450; CityU switches to independent admissions.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>Bottom-line framing</h3>
+      <p>Aggregate mainland applications to the 8 UGC universities are up <strong>~85% over three cycles (2022/23 &rarr; 2025/26)</strong>, roughly matching the non-local-place expansion (20% &rarr; 40% ceiling, ~+100%). Result: admit rates are <em>flat-to-down</em> at every tier. The aggregate 2024 admit rate of <strong>~5.7%</strong> for the 8 universities is below most Russell-Group UK universities for mainland applicants.</p>
+      <p>Sources: <a href="https://dw-media.tkww.hk/epaper/wwp/20240722/a09-0722.pdf" target="_blank" rel="noopener">Wen Wei Po, 22 Jul 2024</a> &middot; <a href="https://www.100guoji.com/xinwen/20670/" target="_blank" rel="noopener">100guoji, 2024</a> &middot; <a href="https://www.bilibili.com/opus/997037577903013925" target="_blank" rel="noopener">Bilibili / 维夕, 7 Nov 2024</a></p>
+    </div>
+
+    <h4>1.5.2 Per-university application volumes &amp; admit rates</h4>
+    <p>"Apps" = UG mainland applications; "Admits" = mainland Chinese who enrolled. Where a university publishes only non-local totals, the mainland portion is back-cast at the university's disclosed mainland share (86 to 92%).</p>
+    <table>
+      <thead><tr><th>University</th><th>2023/24 apps</th><th>2024/25 apps &rarr; admits</th><th>2025/26 apps &rarr; admits</th><th>Headline yield / trend</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>HKU</strong></td>
+          <td class="numeric">~12,200 non-local (~10,500 mainland)</td>
+          <td class="numeric">~20,000 non-local &rarr; 1,200 non-local UG-Y1 (~800 mainland Y1)</td>
+          <td class="numeric highlight">~25,000+ non-local (~21,000 mainland) &rarr; ~1,300 Y1</td>
+          <td>Non-local UG admit ~6%; mainland UG stock +47.8% over 4 yrs (2,487&rarr;3,677). <a href="https://m.sfkedu.com/news/29958.html" target="_blank" rel="noopener">SFK, May 2025</a> &middot; <a href="https://www.100guoji.com/xinwen/20670/" target="_blank" rel="noopener">100guoji</a></td>
+        </tr>
+        <tr>
+          <td><strong>CUHK</strong></td>
+          <td class="numeric">~9,500</td>
+          <td class="numeric">~10,000 non-local &rarr; 413 gaokao + 800 非本地 Y1 (19%)</td>
+          <td class="numeric highlight">10,000+ non-local &rarr; 400 (统招) + ~450 (2026/27 plan)</td>
+          <td>Gaokao quota: 300 &rarr; 413 &rarr; 450; 商学院 2024&rarr;2026 +74% apps, admit 16.5%. <a href="https://www.163.com/dy/article/L1G2U1HE0553TF8W.html" target="_blank" rel="noopener">163.com</a> &middot; <a href="https://m.jjl.cn/article/1346998.html" target="_blank" rel="noopener">jjl.cn, Jul 2026</a></td>
+        </tr>
+        <tr>
+          <td><strong>HKUST</strong></td>
+          <td class="numeric">~13,000</td>
+          <td class="numeric">15,000+ &rarr; ~600 non-local (300 mainland); 45 applicants/place</td>
+          <td class="numeric highlight">~20,000 (+40% intl) &rarr; ~800 non-local; CS admit &asymp;2%</td>
+          <td>Tightest admit among big-3 for JEE; mainland = 56% of non-local UG. <a href="https://dw-media.tkww.hk/epaper/wwp/20240722/a09-0722.pdf" target="_blank" rel="noopener">Wen Wei Po, 22 Jul 2024</a> &middot; <a href="https://m.sohu.com/a/1050135682_122389883/" target="_blank" rel="noopener">sohu, Jul 2026</a></td>
+        </tr>
+        <tr>
+          <td><strong>PolyU</strong></td>
+          <td class="numeric">~18,000</td>
+          <td class="numeric">21,000+ non-local; +15% YoY; 23.5% admit</td>
+          <td class="numeric bad">2025/26 closed EARLY (6 Feb) for non-gaokao mainland &rarr; ~14% admit</td>
+          <td>The early-closure event (Feb 2026) is the clearest demand signal of the cycle; deposit only HKD 20,000 (lowest of big-4). <a href="https://www.polyu.edu.hk/study/ug/admissions/jee/frequently-asked-questions" target="_blank" rel="noopener">PolyU JEE FAQ</a> &middot; <a href="https://m.sohu.com/a/1050135682_122389883/" target="_blank" rel="noopener">sohu</a></td>
+        </tr>
+        <tr>
+          <td><strong>CityU</strong></td>
+          <td class="numeric">~8,000</td>
+          <td class="numeric">~9,500 non-local &rarr; ~300 mainland (统招); admits +20% YoY</td>
+          <td class="numeric">300 (统招, +80 vs 2024); from 2026/27 独立招生</td>
+          <td>Mainland UG stock 1,057 (2020/21) &rarr; 1,223 (2024/25); only HK school still in 统招 besides CUHK. <a href="https://www.cityu.edu.hk/zh-cn/media/press-release/2025/09/25/cityuhk-to-begin-independent-admissions-for-chinese-mainland-gaokao-candidates" target="_blank" rel="noopener">CityU press, 25 Sep 2025</a></td>
+        </tr>
+        <tr>
+          <td><strong>HKBU</strong></td>
+          <td class="numeric">~10,000</td>
+          <td class="numeric">~11,000 (+10%); 非高考 +35%; Y1 非本地 doubled; ~300 gaokao</td>
+          <td class="numeric highlight">~12,600 &rarr; 600 admits; ~30 applicants/place</td>
+          <td>30-mainland-per-place ratio per Wen Wei Po; first-year non-local UG doubled 23/24&rarr;24/25. <a href="https://dw-media.tkww.hk/epaper/wwp/20240722/a09-0722.pdf" target="_blank" rel="noopener">Wen Wei Po, 22 Jul 2024</a> &middot; <a href="https://liuxue.test.xdf.cn/blog/shuishihong/blog/5489356.shtml" target="_blank" rel="noopener">xdf.cn, Apr 2025</a></td>
+        </tr>
+        <tr>
+          <td><strong>Lingnan</strong></td>
+          <td class="numeric">~1,500</td>
+          <td class="numeric">apps +25% YoY; admits expected ~doubled; filled 40% cap</td>
+          <td class="numeric">Continuing into 40%-cap ceiling; mainland = 88.7% of non-local</td>
+          <td>Admit body small (~373 mainland UG stock) but filled entire quota &mdash; saturation. <a href="https://liuxue.test.xdf.cn/blog/shuishihong/blog/5489356.shtml" target="_blank" rel="noopener">xdf.cn, Apr 2025</a></td>
+        </tr>
+        <tr>
+          <td><strong>EdUHK</strong></td>
+          <td class="numeric">~2,200</td>
+          <td class="numeric">237 Y1 &rarr; 261 total non-local; +110% YoY; filled 40% cap</td>
+          <td class="numeric">Trend continues; mainland = 92.2% of non-local (highest in 八大)</td>
+          <td>Highest mainland concentration; small absolute base (599 non-local UG in 24/25) means supply-constrained. <a href="https://www.legco.gov.hk/yr2025/english/panels/ed/ed_ieh/papers/ed_ieh20250218cb3-315-1-e.pdf" target="_blank" rel="noopener">LegCo EdUHK reply, 10 Mar 2025</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>1.5.3 Sub-trends worth flagging</h4>
+    <ul class="facts">
+      <li><strong>Demand outruns supply at every tier.</strong> Even with the 20%&rarr;40% cap doubling, HKU and HKUST admit rates for non-local UG have <em>fallen</em> (HKU ~6% in 2024). The 2026/27 50% cap-relaxation only affects the <em>self-financing</em> programs, not the UGC-funded programs most mainland parents target.</li>
+      <li><strong>The PolyU "early-closure" (6 Feb 2026) is the dramatic signal.</strong> PolyU stopped accepting non-gaokao mainland applications more than four months before the original deadline, citing system overload &mdash; the only such mid-cycle shutdown in the 八大 over the 2023 to 2026 window.</li>
+      <li><strong>Mainland concentration is highest at the small schools.</strong> EdUHK (92.2%) and Lingnan (88.7%) now have non-local cohorts that are essentially pure mainland, raising questions about the "internationalization" framing of the policy. HKU has the most diverse non-local pool (mainland 86.3%, ~60 other nationalities). <a href="https://liuxue.test.xdf.cn/blog/shuishihong/blog/5489356.shtml" target="_blank" rel="noopener">xdf.cn, Apr 2025</a></li>
+      <li><strong>Two-track policy divergence starting 2026/27.</strong> CityU joins CUHK's existing 统招 model in dropping out, opening an independent mainland recruitment channel &mdash; likely accelerates application growth at CityU in 2026/27.</li>
+      <li><strong>Visa-issuance lead indicator is flashing up.</strong> HKSAR Immigration Dept issued <strong>~8,000 mainland student visas in Q1 2025</strong> vs <strong>~3,000 in Q1 2024</strong> &mdash; a leading indicator that 2025/26 actual enrolment will exceed the 26,600 non-local total. <a href="https://www.100guoji.com/xinwen/20670/" target="_blank" rel="noopener">100guoji</a></li>
+      <li><strong>Hot-program selective pressure is severe.</strong> HKU 文理学士(设计+) had 35 mainland applicants per place in 2024 (录取1人); HKUST 计算机录取率 &asymp;2%; CUHK 金融硕士 admit 3.1% (140/4,500 in 2026). Aggregate numbers hide program-tier selectivity. <a href="https://www.100guoji.com/xinwen/20670/" target="_blank" rel="noopener">100guoji</a> &middot; <a href="https://m.jjl.cn/article/1346998.html" target="_blank" rel="noopener">jjl.cn, Jul 2026</a></li>
+    </ul>
+
+    <div class="callout-yellow">
+      <h3>Source caveat</h3>
+      <p>Chinese-language aggregators (寄托家园, jjl.cn, xdf.cn, 100guoji) regularly round or back-cast &mdash; the figures here are the most credible available, but should be read as directional rather than audit-grade. Official UGC FTE counts in 1.2 &ndash; 1.3 (released ~10 months after the academic year ends) remain the audit-grade source.</p>
+    </div>
+
+    <h2>2. The Early-Visa Pattern &mdash; Apply Now, Confirm Later</h2>
+
+    <div class="callout-teal">
+      <h3>This is official written policy, not just informal encouragement</h3>
+      <p>The pattern is explicit at HKU, CUHK, HKUST and PolyU. All four universities allow visa applications on a <em>conditional</em> offer. All four hold the e-visa until the Firm Offer is uploaded.</p>
+    </div>
+
+    <h3>2.1 What the official policies say</h3>
+
+    <p><strong>HKU</strong> &mdash; <em>"You can apply for Student Visa with a conditional or firm offer. However, you will need your firm offer and confirm it to get your actual visa."</em> Students "strongly advised to submit your student visa application through HKU visa application system as soon as you receive your offer or conditional offer of admission." Mainland students can ONLY apply via HKU (not solo). Visa fee HKD <strong>990 (raised to 1,100 in 2026)</strong>, <strong>non-refundable</strong>.</p>
+    <p style="font-size: 0.85rem; color: #8b949e;">Sources: <a href="https://admissions.hku.hk/sites/default/files/2023-04/HKU%20Visa%20Application%20Seminar%20202301.pdf" target="_blank" rel="noopener">2023 PDF</a> &middot; <a href="https://studentvisaapp.hku.hk/sites/default/files/public-uploads/HKU%20Visa%20Application%20Seminar%202025_ML.pdf" target="_blank" rel="noopener">2025 Mandarin PDF</a> &middot; <a href="https://studentvisaapp.hku.hk/sites/default/files/public-uploads/HKU%20Visa%20Application%20Seminar%202026_20260209.pdf" target="_blank" rel="noopener">2026 PDF</a> &middot; <a href="https://studentvisa.hku.hk/student-visa-faq" target="_blank" rel="noopener">Visa FAQ</a></p>
+
+    <p><strong>CUHK</strong> &mdash; <em>"Why should I apply for my student visa so early? Especially if I only hold a conditional offer / have not received my exam results so far?"</em> Answer: students <strong>must submit the visa application within TWO WEEKS of accepting a firm OR conditional offer</strong>. Failure to submit on time is treated as <strong>declining the admission offer and withdrawing the application</strong>. HK ImmD takes 8 working weeks. Visa fee HKD <strong>330</strong>.</p>
+    <p style="font-size: 0.85rem; color: #8b949e;">Sources: <a href="https://international.cuhk.edu.hk/infoguide/wp-content/uploads/FAQ-I-STUDENT-VISA-APPLICATION.pdf" target="_blank" rel="noopener">Visa FAQ PDF</a> &middot; <a href="https://international.cuhk.edu.hk/infoguide/wp-content/uploads/Student-Visa-Application-Package-2026-hardcopy.pdf" target="_blank" rel="noopener">Visa Package 2026 PDF</a></p>
+
+    <p><strong>HKUST</strong> &mdash; For Mainland JEE applicants: visa package must be submitted <strong>within 5 days of the admissions offer issue date</strong>; for other non-local UG: within 30 days of accepting the offer. Visa fee HKD <strong>600</strong>.</p>
+    <p style="font-size: 0.85rem; color: #8b949e;">Sources: <a href="https://join.hkust.edu.hk/visa/faq.pdf" target="_blank" rel="noopener">HKUST Visa FAQ PDF</a> &middot; <a href="https://join.hkust.edu.hk/zh-hans/admitted/jee/er/content" target="_blank" rel="noopener">Mainland新生信息平台</a></p>
+
+    <p><strong>PolyU</strong> &mdash; Submit visa within <strong>5 working days</strong> of Debit Note 1 payment deadline. HKD <strong>600 admin fee (2025/26) to 700 (2026/27)</strong> on top of the IMMD fee (borne by PolyU). 8 to 10 weeks processing.</p>
+    <p style="font-size: 0.85rem; color: #8b949e;">Sources: <a href="https://www.polyu.edu.hk/aradm/jee/visa.pdf" target="_blank" rel="noopener">PolyU JEE visa PDF</a> &middot; <a href="https://www.polyu.edu.hk/aradm/rpg/instructions_for_applying_student_visa.pdf" target="_blank" rel="noopener">PolyU RPg visa PDF</a></p>
+
+    <h3>2.2 The mechanism &mdash; e-visa release is gated on the Firm Offer</h3>
+    <p>Across all four universities, the workflow is structurally identical:</p>
+    <div class="flow-diagram"><span class="step">Accept conditional offer</span>
+   ↓
+<span class="step">Submit visa application + fee (non-refundable)</span>
+   ↓
+<span class="step">HK ImmD processes (6-10 weeks)</span>
+   ↓
+<span class="gate">University HOLDS the e-visa</span>
+   ↓
+<span class="step">Student uploads Firm Offer / Confirmed Conditional Offer</span>
+   ↓
+<span class="gate">University RELEASES the e-visa</span></div>
+
+    <p>HKU FAQ Q5: <em>"Admissions Office could not release the approved e-Visa/entry permit to you"</em> until the Firm Offer is uploaded. PolyU RPg visa clause 6: <em>"if you are given a conditional offer, you will only receive the email notification after you have met the condition(s) of your admission offer."</em></p>
+
+    <div class="callout-teal">
+      <h3>Why the system pushes early visa application</h3>
+      <p>This is the structural reason universities "encourage" early visa applications: they want HK ImmD processing to start the <em>moment</em> an offer is accepted, so the e-visa is ready by September. The Firm Offer upload is the safety catch that prevents misuse.</p>
+    </div>
+
+    <h3>2.3 Real-student experience &amp; what happens when conditions aren't met</h3>
+    <div class="quote-card">
+      Three mainland students (HKU cohorts 2023-2025) report being told to apply for the visa the day they paid the deposit, well before A-Level/IB results were released. Because the e-visa is held back, students who ultimately miss the conditions do <strong>not</strong> enter Hong Kong illegally &mdash; but they lose the visa application fee (HKD 330 to 1,100) and often the deposit (留位费).
+      <span class="source">Source: jjl.cn, <a href="https://www.jjl.cn/article/1168860.html" target="_blank" rel="noopener">Conditional to Firm Offer checklist, Jul 2023</a></span>
+    </div>
+    <div class="quote-card">
+      A 2024 mainland JEE applicant to HKUST reports an extremely compressed timeline: accept conditional offer by <strong>June 27, 3pm</strong> with deposit; upload 高考成绩 by <strong>June 27</strong>; mail visa package by <strong>June 30</strong>; HKUST submits names to MoE by <strong>July 7</strong>.
+      <span class="source">Source: <a href="https://join.hkust.edu.hk/zh-hans/admitted/jee/er/content" target="_blank" rel="noopener">HKUST Mainland新生信息平台</a></span>
+    </div>
+
+    <h3>2.4 Visa timeline benchmarks (HKMU example)</h3>
+    <table>
+      <thead><tr><th>Visa application submitted</th><th>Approx. e-visa ready</th></tr></thead>
+      <tbody>
+        <tr><td>March / April</td><td>June</td></tr>
+        <tr><td>May</td><td>July</td></tr>
+        <tr><td>June</td><td>mid-August</td></tr>
+        <tr><td>Early July</td><td>late-Aug / early-Sept</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size: 0.85rem; color: #8b949e;">Source: <a href="https://admissions.hkmu.edu.hk/sc/faq-student-visa/" target="_blank" rel="noopener">HKMU Visa FAQ</a>. Equivalent windows apply at the other 7 universities.</p>
+
+    <h3>2.5 Can a student hold / apply for visas at multiple HK universities simultaneously?</h3>
+    <div class="callout-teal">
+      <h3>Short answer: Yes &mdash; but structurally discouraged</h3>
+      <p>At the ImmD level, multiple university-sponsored visa applications <strong>can run in parallel</strong>. It is discouraged through three mechanisms: (a) the deposit (留位费) is paid at each accepted offer and is non-refundable; (b) the visa fee is non-refundable per application (HKD 330&ndash;1,100 &times; N applications); and (c) ImmD will only approve <strong>ONE</strong> e-visa, and requires the student to declare the final programme before the e-visa is released. HKU and HKUST each have a dedicated FAQ line for the multi-visa pattern &mdash; it is tolerated, not blocked.</p>
+    </div>
+
+    <h4>2.5.1 What HK ImmD and the universities officially say</h4>
+    <p><strong>HK ImmD</strong> &mdash; For Mainland Chinese residents, the application <strong>must be submitted via the sponsoring university</strong> (the guarantee-person / 担保人). Self-application is not allowed. ImmD does not publish a rule against multiple parallel applications &mdash; each university acts as an independent sponsor. <a href="https://www.immd.gov.hk/hkt/services/visas/study.html" target="_blank" rel="noopener">HK ImmD Study page</a></p>
+
+    <div class="quote-card">
+      <strong>HKU Visa FAQ Q9 (the most explicit admission)</strong> &mdash; <em>"You have the option to apply for a student visa at different universities in Hong Kong. However, the Hong Kong Immigration Department requires you to declare the specific programme you intend to pursue before approving the visa. Your visa application might be put on hold, and you are reminded to confirm your study institution in due course."</em>
+      <span class="source">Source: <a href="https://studentvisa.hku.hk/student-visa-faq" target="_blank" rel="noopener">HKU Visa FAQ Q9</a></span>
+    </div>
+
+    <p><strong>HKUST Visa FAQ</strong> has a dedicated question: <em>"I have already completed a visa application for another Hong Kong education institution besides HKUST. Do I have to submit the visa application again?"</em> The visa-package instructions tell multi-offer holders: <em>"Please complete ID 995A form based on the program marked as your priority 1 currently. If you are invited for registration to another program in late July, you will need to provide an updated ID 995A form."</em> <span style="font-size: 0.85rem; color: #8b949e;">(<a href="https://join.hkust.edu.hk/visa/faq.pdf" target="_blank" rel="noopener">HKUST Visa FAQ PDF</a> &middot; <a href="https://join.hkust.edu.hk/visa/visaform_ug.pdf?cn=1" target="_blank" rel="noopener">Visa Form PDF, Oct 2025</a>)</span></p>
+
+    <p><strong>HKU's "Multiple Offers Scheme"</strong> (separate but related) &mdash; HKU explicitly allows an applicant to "accept at most one firm offer and more than one conditional offers" simultaneously, with a final-decision deadline of 3 days after the relevant exam results. The deposit is paid once and "automatically transferred" to whichever offer the student ultimately takes up; declining an earlier offer forfeits it. <a href="https://www.admissions.hku.hk/sites/default/files/2023-11/How%20to%20Respond%20to%20the%20Offer%20of%20Admission%20%28Multiple%20Offer%29%202024.pdf" target="_blank" rel="noopener">HKU Multiple Offers Scheme PDF</a></p>
+
+    <h4>2.5.2 What this looks like in practice &mdash; the four standard scenarios</h4>
+    <p>Real-student workflow for swapping universities mid-visa-process, as documented by Chinese education portals:</p>
+    <table>
+      <thead><tr><th>Scenario</th><th>What to do</th><th>Money at risk</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A.</strong> Paid deposit at Uni-1; visa NOT yet submitted</td><td>Email Uni-1 to decline; pay deposit at Uni-2; start Uni-2 visa</td><td class="bad">Uni-1 deposit (HKD 20k&ndash;170k)</td></tr>
+        <tr><td><strong>B.</strong> Paid deposit + submitted visa online at Uni-1; paper not yet mailed</td><td>Email Uni-1 <em>immediately</em> to cancel visa; start Uni-2 visa</td><td class="bad">Uni-1 deposit + Uni-1 visa fee</td></tr>
+        <tr><td><strong>C.</strong> Visa package mailed and "in processing" at ImmD via Uni-1</td><td>Email Uni-1 to ask if materials have reached ImmD; if yes, Uni-1 must withdraw the sponsorship before Uni-2 can re-sponsor</td><td class="bad">Uni-1 deposit + Uni-1 visa fee; risk of delay to Uni-2 processing</td></tr>
+        <tr><td><strong>D.</strong> E-visa already issued via Uni-1</td><td>"Very rare" (e-visas arrive ~July, by which point most offers have cleared); request Uni-1 to revoke, then re-apply via Uni-2 with expedited processing</td><td class="bad">Uni-1 deposit + Uni-1 visa fee; risk of missing Sep 1 start</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size: 0.85rem; color: #8b949e;">Source: <a href="https://liuxue.xdf.cn/blog/nanchangqt/blog/3532964.shtml" target="_blank" rel="noopener">xdf.cn (南昌新东方), 8 Jun 2022</a> &mdash; the clearest walk-through of the four scenarios.</p>
+
+    <h4>2.5.3 Is the HKUST 5-day deadline strategic anti-juggling?</h4>
+    <div class="callout-yellow">
+      <h3>Partly yes, mostly no</h3>
+      <p>The evidence cuts both ways. Read below for the breakdown.</p>
+    </div>
+
+    <p><strong>Arguments for "structural necessity" (the dominant reason):</strong></p>
+    <ul class="facts">
+      <li>HK ImmD takes 6&ndash;10 weeks to process; the academic year starts Sep 1; mainland JEE results and HKUST's JEE-track offer round happens in late June. Back-solving from "e-visa issued by late August" yields a ~June 30 visa-submission deadline; HKUST's 5-day window from the late-June offer lands in exactly this window.</li>
+      <li>HKU, which has longer rolling-offer dates, has <em>no fixed deadline</em> &mdash; its FAQ only says "as early as possible" and "10&ndash;12 weeks prior to registration." This suggests HK universities calibrate the visa deadline to the offer-arrival date, not to a uniform strategic anti-juggling policy.</li>
+      <li>HKU <em>explicitly</em> publishes both (a) a Multiple Offers Scheme allowing 1 firm + N conditional acceptances, and (b) Visa FAQ Q9 telling students they can apply via multiple universities. This undermines any claim that the system is designed to <em>prevent</em> juggling &mdash; it is tolerated.</li>
+    </ul>
+
+    <p><strong>Arguments for "strategic side-effect" (a real but secondary effect):</strong></p>
+    <ul class="facts">
+      <li>The 5-day window is materially tighter than HKU's rolling/open-ended policy, CUHK's 2-week window, and even PolyU's "5 working days" clock (which starts from the <em>debit-note deadline</em>, not the offer-issue date). HKUST's choice to start the 5-day clock at the offer-issue date &mdash; before the student has had time to consider the offer &mdash; is the most aggressive timing in the eight universities.</li>
+      <li>The deposit at HKUST is HKD 20,000 for non-local UG (~the lowest in the big-4). A low deposit + fast visa clock minimally inconveniences HKUST if the student bails, while still locking in the student's emotional commitment. HKU's much higher deposit (up to ~170,000) and open-ended visa deadline lets the deposit itself do the locking-in work.</li>
+      <li>Per HKUST's pre-arrival guide, JEE applicants post-June-27 must accept the offer, upload 高考成绩, mail the visa package, AND have HKUST submit their name to MoE by July 7. The 5-day window for visa specifically is what forces students to commit before competing HKU/CUHK offers come through. <a href="https://ibdp1.tistory.com/m/173" target="_blank" rel="noopener">ibdp1, 15 Jul 2026</a></li>
+    </ul>
+
+    <div class="callout-teal">
+      <h3>Bottom-line reading</h3>
+      <p>HKUST's 5-day deadline is driven <strong>primarily by the ImmD 6&ndash;10 week processing constraint</strong>, amplified by HKUST's preference for early commitment. It is not, on the evidence, a deliberate trap to prevent multi-offer juggling &mdash; HKUST's own FAQ explicitly accommodates multiple-offer applicants. But the 5-day clock is the tightest in the eight universities, and it does have the practical effect of forcing an early decision from JEE applicants who might otherwise wait for HKU or CUHK firm offers.</p>
+    </div>
+
+    <h4>2.5.4 One place where multi-application is explicitly punished: HKPFS</h4>
+    <p>The <strong>HKPFS (Hong Kong PhD Fellowship Scheme)</strong>, run by the Research Grants Council, lets applicants list two university choices on a single application &mdash; but <strong>submitting two separate HKPFS applications</strong> (even with different emails) triggers automatic disqualification; the RGC cross-checks and cancels both. This is the hardest anti-juggling rule in the HK postgraduate system and shows that the RGC <em>(not ImmD)</em> is the institutional layer that polices multi-application &mdash; ImmD itself tolerates parallel sponsored applications.</p>
+    <div class="quote-card">
+      A student reported receiving a disqualification email from the RGC Secretariat for "Multiple Applications" with "different choices of university(ies) and programme(s)."
+      <span class="source">Source: <a href="https://bbs.gter.net/thread-2307140-1-1.html" target="_blank" rel="noopener">寄托家园 thread, 5 Dec 2019</a></span>
+    </div>
+
+    <h2>3. Offer Acceptance, Deposit (留位费) &amp; Multi-Offer Juggling</h2>
+
+    <h3>3.1 Deposit amounts and the deposit trap</h3>
+    <p>Deposit (留位费) typically runs <strong>10 to 50% of total tuition</strong>; business/law school deposits are the highest. Real-student reports of recent deposit sizes:</p>
+    <ul class="facts">
+      <li><strong>HKU:</strong> up to HKD ~170,000</li>
+      <li><strong>CUHK:</strong> up to HKD ~150,000</li>
+      <li><strong>PolyU:</strong> up to ~100,000+</li>
+      <li><strong>CityU:</strong> ~70,000</li>
+    </ul>
+    <p>Most universities give only <strong>1 to 4 weeks</strong> to pay (some as little as <strong>7 to 10 days</strong> for hot business programmes) after issuing the offer. If unpaid by the deadline, the offer lapses. <span style="font-size: 0.85rem; color: #8b949e;">(Sources: <a href="https://liuxue.xdf.cn/blog/blog_7989546.shtml" target="_blank" rel="noopener">xdf.cn, Jul 2026</a>; <a href="https://wap.peccn.com/uk/202504/18/37766.html" target="_blank" rel="noopener">peccn, Apr 2025</a>)</span></p>
+
+    <h3>3.2 Refundability &mdash; official vs real-student outcomes</h3>
+    <p><strong>Official rules (all universities):</strong> non-refundable, <strong>except</strong>:</p>
+    <ol style="padding-left: 1.4rem; margin-bottom: 1.5rem;">
+      <li>Conditional offer conditions failed despite good-faith effort (must show official records);</li>
+      <li>Student visa rejected;</li>
+      <li>Major illness / force majeure (with notarised proof);</li>
+      <li>Some programmes allow deferring entry 1 year, carrying the deposit forward.</li>
+    </ol>
+
+    <p><strong>Real-student outcomes (via argue letters):</strong></p>
+    <ul class="facts">
+      <li>Successful refund at <strong>HKU</strong> on conditional-condition failure grounds (language below threshold, GPA not met).</li>
+      <li>Successful refund at <strong>CUHK</strong> after getting a better offer &mdash; the argue letter framed it as "objective decision-timing conflict, not subjective bad-faith breach."</li>
+      <li>Successful refund at <strong>PolyU</strong> and <strong>CityU</strong> with similar argue packages.</li>
+    </ul>
+    <p style="font-size: 0.85rem; color: #8b949e;">Sources: <a href="https://weitoutiao.zjurl.cn/rogue/topic_share/?concern_id=1796111782204464&prevent_activate=1" target="_blank" rel="noopener">weitoutiao #留位费退款</a> &middot; <a href="https://wap.peccn.com/uk/202504/18/37766.html" target="_blank" rel="noopener">peccn, Apr 2025</a></p>
+
+    <div class="callout-yellow">
+      <h3>The student-cited lesson</h3>
+      <p>The official wording says "Non-Refundable," but universities process these <strong>case-by-case</strong>. Success hinges on a tightly argued letter that frames the situation as an objective change, not a主观违约 (subjective breach). DIY attempts without this framing are often rejected.</p>
+    </div>
+
+    <h3>3.3 Deposit-extension strategies that reportedly work</h3>
+    <p>Three grounds that schools tend to accept for a <strong>1 to 4 week deposit-payment extension</strong>:</p>
+    <ul class="facts">
+      <li><strong>Foreign-exchange controls</strong> (购汇额度限制, needing batched conversion);</li>
+      <li><strong>Temporary family-fund freeze</strong> (with bank letter);</li>
+      <li><strong>Personal/medical emergency</strong> (with documentation).</li>
+    </ul>
+    <p style="font-size: 0.85rem; color: #8b949e;">Source: <a href="https://wap.peccn.com/uk/202504/18/37766.html" target="_blank" rel="noopener">peccn, 18 Apr 2025</a>. Note: A second extension request is almost never granted.</p>
+
+    <h2>4. Housing &mdash; On-Campus Odds and Off-Campus Reality</h2>
+
+    <h3>4.1 Per-university policy (mainland undergraduates)</h3>
+    <table>
+      <thead><tr><th>University</th><th>Guarantee</th><th>After guarantee</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HKU</strong></td><td>Year 1</td><td>Re-apply by GPA + activities; max 4 years total</td><td>13 halls + 8 residential colleges; odds ~20-30% for Y2+ (<a href="https://handbook.hku.hk/ug/full-time-2024-25/notes-for-non-local-students/housing.html" target="_blank" rel="noopener">HKU Handbook</a>)</td></tr>
+        <tr><td><strong>CUHK</strong></td><td>Most colleges: 3 years</td><td>4th year re-apply</td><td>全宿书院 (晨兴, 善衡) no re-apply; 部分书院 (崇基, 新亚) condition on grades (<a href="https://liuxue.xdf.cn/blog/songxuejing2/blog/5589983.shtml" target="_blank" rel="noopener">xdf.cn</a>)</td></tr>
+        <tr><td><strong>HKUST</strong></td><td>Years 1 to 2</td><td>Y3+ off-campus, limited slots</td><td>Application window 20 Jul to 13 Aug (<a href="https://join.hkust.edu.hk/zh-hans/admitted/jee/er/content" target="_blank" rel="noopener">HKUST新生平台</a>)</td></tr>
+        <tr><td><strong>PolyU</strong></td><td>Year 1</td><td>积分制 (GPA + hall points)</td><td>Success rate Y2+ ~10-20%</td></tr>
+        <tr><td><strong>HKBU</strong></td><td>Year 1</td><td>宿分制</td><td>GPA-based renewal</td></tr>
+        <tr><td><strong>Lingnan</strong></td><td>First 2 years</td><td>宿分竞争</td><td><strong>2024: cancelled 必宿政策</strong></td></tr>
+        <tr><td><strong>EdUHK</strong></td><td>Year 1 (UGC-funded only)</td><td>&mdash;</td><td>Self-financing students not eligible</td></tr>
+        <tr><td><strong>CityU</strong></td><td>Year 1</td><td>Re-apply</td><td>Surplus prioritised for exchange students</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 Real-student experience &mdash; the clearing-round mechanism</h3>
+    <div class="quote-card">
+      A long-running HKU PG forum thread reveals the <strong>clearing-round mechanism</strong>: Main-round hall_application deadline (Jul 15) is <em>not</em> the end &mdash; there are 1st-clearing, 2nd-clearing rounds every month. Students rejected in main round <strong>frequently win dorm places in August</strong> by re-applying immediately and emailing the notice of admission to the dorm office. (Author got 龙华 hall 3 days after a re-application on Aug 8.)<br><br>
+      To make room for new intake that year, GH hall <strong>rejected 80%</strong> of re-applicants, 龙华 rejected 50% &mdash; confirming first-year non-local PhDs are virtually guaranteed a place.
+      <span class="source">Source: <a href="https://bbs.gter.net/thread-1876522-1-1.html" target="_blank" rel="noopener">寄托家园 forum thread #1876522</a></span>
+    </div>
+    <p>HKUG dorm cost: <strong>HKD 30,000 to 50,000/yr</strong> for undergraduates; PG halls <strong>HKD 3,724 to 6,823/month</strong>. <span style="font-size: 0.85rem; color: #8b949e;">(<a href="https://www.eldiy.com/daxue/1738329961a2753661.html" target="_blank" rel="noopener">eldiy, 2024</a>)</span></p>
+
+    <h3>4.3 Off-campus options</h3>
+    <p>For students who lose the hall lottery from Y2:</p>
+    <ul class="facts">
+      <li><strong>唐楼 (Tong lau)</strong> &mdash; pre-war walk-up buildings; cheapest (save up to ~HKD 1,000/mo), no lift, usually no security guard; furniture delivery surcharge applies.</li>
+      <li><strong>小洋楼 (Small elevator building)</strong> &mdash; similar size to tong lau but with lift and a building attendant; costlier; narrow corridors.</li>
+      <li><strong>村屋 (Village houses)</strong> &mdash; quiet, green, far from transport/shops; small but not necessarily cheap.</li>
+    </ul>
+    <p>Typical room size: <strong>150 to 200 sq ft</strong>. <span style="font-size: 0.85rem; color: #8b949e;">(<a href="https://www.eol.cn/waiyu/news/20241022256200.html" target="_blank" rel="noopener">eol.cn, Oct 2024</a>)</span></p>
+
+    <h2>5. Negotiating When the Conditional Offer's Conditions Aren't Met</h2>
+
+    <h3>5.1 The four typical conditions</h3>
+    <p>Per <a href="https://www.jjl.cn/article/1168860.html" target="_blank" rel="noopener">jjl.cn, Jul 2023</a>, the conditions on a typical HK conditional offer are:</p>
+    <ol style="padding-left: 1.4rem; margin-bottom: 1.5rem;">
+      <li><strong>Academic</strong> &mdash; e.g. degree CGPA &ge; 3.0, or A-Level / IB / Gaokao score target;</li>
+      <li><strong>Document verification</strong> &mdash; 学信网 (CHSI) 学历证书电子注册备案表 + 学位在线验证报告;</li>
+      <li><strong>Language score delivery</strong> &mdash; official IELTS/TOEFL sent directly from testing agency;</li>
+      <li><strong>Other</strong> &mdash; original transcripts in sealed envelope with school stamp, etc.</li>
+    </ol>
+
+    <h3>5.2 The argue (降con) pathway &mdash; when it works</h3>
+    <p>Hong Kong admissions departments generally apply stated thresholds strictly. <strong>However</strong>, mainland applicants have repeatedly succeeded in negotiating <em>lowered</em> conditions (降con) in three documented situations:</p>
+
+    <div class="quote-card">
+      <strong>Marginal language gaps (&le;0.5 IELTS band).</strong> CityU engineering MSc: applicant from a 985 university held IELTS 5.5 vs required 6.0 &mdash; initial DIY argue rejected, then succeeded with a re-framed argue letter highlighting strong academic record, English-taught course grades, and internships.
+      <span class="source">Source: <a href="https://weitoutiao.zjurl.cn/rogue/topic_share/?concern_id=1871123317615692&prevent_activate=1" target="_blank" rel="noopener">weitoutiao #雅思con</a></span>
+    </div>
+
+    <div class="quote-card">
+      <strong>Tight language deadline for a new programme.</strong> HKMU master's: Guangdong 双非 applicant, GPA 90+, IELTS 6.0 vs required 6.5 &mdash; succeeded in getting con lowered to 5.5 by emphasising strong 六级 score and English course grades.
+      <span class="source">Source: <a href="https://weitoutiao.zjurl.cn/rogue/topic_share/?concern_id=1871123317615692&prevent_activate=1" target="_blank" rel="noopener">weitoutiao #雅思con</a></span>
+    </div>
+
+    <div class="quote-card">
+      <strong>Time-extension on the language deadline (rather than lowering the bar).</strong> HKU MA Chinese Language &amp; Literature (one of HK's rare "con语言" offers) &mdash; applicant with IELTS 6.5 vs required 7.0 won a ~half-month extension to take another test.
+      <span class="source">Source: <a href="https://m.mastermate.cn/article/1094" target="_blank" rel="noopener">Mastermate, Mar 2022</a></span>
+    </div>
+
+    <p><strong>Pre-emptive argue with the application:</strong> Multiple 2024-2025 reports of applicants with no-language-score or below-threshold IELTS submitting the application together with an argue letter in the same package &mdash; succeeding especially at HKUST early-round for hot programmes. <span style="font-size: 0.85rem; color: #8b949e;">(<a href="https://weitoutiao.zjurl.cn/rogue/topic_share/?concern_id=1869318942153995&prevent_activate=1" target="_blank" rel="noopener">weitoutiao</a>)</span></p>
+
+    <h3>5.3 What does NOT work</h3>
+    <div class="callout-red">
+      <h3>Argue against a flat rejection rarely works</h3>
+      <p>One counsellor bluntly notes: <em>"对于澳洲和香港而言，不能录就是不能录，写argue信是没用的"</em> &mdash; Hong Kong's capacity is filled to the maximum, so arguing a denied offer (rather than a <em>condition</em> on a conditional offer) rarely succeeds. The productive targets are <strong>condition-lowering</strong> and <strong>deposit refund</strong>, not overturning a rejection.</p>
+      <p style="font-size: 0.85rem; color: #8b949e; margin-bottom: 0;">Source: <a href="https://m.51offer.com/article/detail_88591.html" target="_blank" rel="noopener">51offer</a></p>
+    </div>
+
+    <h3>5.4 Academic-grade argue after enrolment (separate but relevant pathway)</h3>
+    <p>For students already at HKU whose <em>final exam</em> falls just below pass, there is a formal grade-appeal process: contact the instructor first, then submit a written appeal (typically within 2 weeks of grade release), with potential hearing.</p>
+    <p style="font-size: 0.85rem; color: #8b949e;">Sources: <a href="https://m.kaoersiedu.com/college-325/new-426400.html" target="_blank" rel="noopener">kaoersiedu, Jan 2025</a> &middot; <a href="https://www.kaoersi.com/xinwendongtai/52601.html" target="_blank" rel="noopener">kaoersi, Aug 2024</a></p>
+
+    <h2>6. 2025-2026 Policy Shifts (latest, for the current cycle)</h2>
+
+    <h3>6.1 Self-financing cap to 50% (Sep 2025 Policy Address)</h3>
+    <p>Effective 2026/27 AY, each funded post-secondary institution may admit non-local students on a <strong>self-financing basis up to 50%</strong> of local student places &mdash; opens a new lane beyond the 40% UGC-funded ceiling. <span style="font-size: 0.85rem; color: #8b949e;">(<a href="https://www.news.gov.hk/eng/2025/09/20250917/20250917_090147_761.html" target="_blank" rel="noopener">news.gov.hk, 17 Sep 2025</a>)</span></p>
+
+    <h3>6.2 RPg self-financing over-enrolment to 120%</h3>
+    <p>Research-postgraduate self-financing over-enrolment ceiling raised <strong>100% to 120%</strong>. Practical effect: more RPg slots for mainland applicants.</p>
+
+    <h3>6.3 Hostels-in-the-City scheme (Jul 2025, extended Sep 2025)</h3>
+    <p>Launched July 2025 to let commercial buildings (including hotels) convert to student hostels without rezoning; <strong>from 17 Sep 2025</strong> redevelopments of original commercial buildings into new hostels also qualify. New sites earmarked in 2025 for hostel construction. Target: directly relieve the mainland-student housing shortage flagged in Section 4.</p>
+
+    <h3>6.4 Mainland-student relaxation for 6 self-financing institutions (Feb 2025)</h3>
+    <p>The Ministry of Education agreed in February 2025 to progressively raise the MMT (Mainland / Macao / Taiwan) student quota at HKMU, Shue Yan, Hang Seng U, Chu Hai College, Tung Wah College, and THEi &mdash; from 10-20% to 40%. These 6 institutions may now recruit nationwide (no provincial restriction). <span style="font-size: 0.85rem; color: #8b949e;">(<a href="https://www.news.gov.hk/eng/2025/02/20250226/20250226_203045_806.html" target="_blank" rel="noopener">news.gov.hk, 26 Feb 2025</a>)</span></p>
+
+    <h3>6.5 Immigration rules &mdash; what hasn't changed</h3>
+    <p>From the <a href="https://www.immd.gov.hk/hks/services/visas/study.html" target="_blank" rel="noopener">HK ImmD official study-visa page</a> and <a href="https://www.immd.gov.hk/hks/faq/imm-policy-study.html" target="_blank" rel="noopener">ImmD FAQ</a>:</p>
+    <ul class="facts">
+      <li>Mainland Chinese students still must obtain: HK student e-Visa to then HK/Macau EEP (往来港澳通行证) with D-endorsement (逗留D签) from their household-registration Public Security Bureau.</li>
+      <li>Visa granted for course normative duration, capped at <strong>6 years</strong>, subject to travel-document validity.</li>
+      <li><strong>Internship:</strong> permitted if related to the programme, arranged/approved by the university, max one academic year or one-third of course duration (whichever is shorter), no restrictions on nature/pay/hours/location/employer.</li>
+      <li>Students may <strong>NOT</strong> attend any classes on a tourist visa; doing so is illegal.</li>
+      <li>Extension of stay: apply within <strong>4 weeks</strong> before expiry.</li>
+    </ul>
+
+    <div class="callout-yellow">
+      <h3>Cautiously verify IANG-extension claims</h3>
+      <p>Two 2026-secondary sources mention an extended IANG (non-local graduate stay-back) period. The official 2025 Policy Address focus is on caps + hostels, not IANG; treat IANG-extension claims cautiously and verify on <a href="https://www.immd.gov.hk" target="_blank" rel="noopener">immd.gov.hk</a> before publishing.</p>
+    </div>
+
+    <h2 id="glossary">7. Glossary &mdash; HK Admissions Acronyms &amp; Layman Definitions</h2>
+    <p>A plain-English reference for the many acronyms and Chinese terms used on this page. Grouped by topic.</p>
+
+    <h3>A. Universities &amp; institutions</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UGC</strong></td><td>University Grants Committee</td><td>The HKSAR statutory body that block-grant-funds Hong Kong's 8 public universities. "UGC-funded" = receives a government block grant.</td></tr>
+        <tr><td><strong>"八大" (Eight universities)</strong></td><td>The 8 universities</td><td>HKU, CUHK, HKUST, PolyU, CityU, HKBU, Lingnan, EdUHK. The focus of this dossier.</td></tr>
+        <tr><td><strong>HKU</strong></td><td>The University of Hong Kong</td><td>Largest non-local intake; oldest HK university.</td></tr>
+        <tr><td><strong>CUHK</strong></td><td>The Chinese University of Hong Kong</td><td>One of two HK universities (with CityU until 2026/27) in mainland 统招 (Unified Recruitment).</td></tr>
+        <tr><td><strong>HKUST</strong></td><td>The Hong Kong University of Science and Technology</td><td>Tightest admit-rate of the big-3 for mainland JEE applicants; 5-day visa deadline.</td></tr>
+        <tr><td><strong>PolyU</strong></td><td>The Hong Kong Polytechnic University</td><td>Closed early (6 Feb 2026) to non-gaokao mainland applicants due to overload.</td></tr>
+        <tr><td><strong>CityU</strong></td><td>City University of Hong Kong</td><td>Joins independent-admissions from 2026/27 (drops out of 统招).</td></tr>
+        <tr><td><strong>HKBU</strong></td><td>Hong Kong Baptist University</td><td>~30 mainland applicants per place in 2025/26.</td></tr>
+        <tr><td><strong>LU / Lingnan</strong></td><td>Lingnan University</td><td>Small liberal-arts university; non-local cohort 88.7% mainland in 2024/25.</td></tr>
+        <tr><td><strong>EdUHK</strong></td><td>The Education University of Hong Kong</td><td>Highest mainland concentration of any UGC university (92.2% of non-local).</td></tr>
+        <tr><td><strong>Self-financing institutions</strong></td><td>(no block grant)</td><td>HKMU, Hang Seng, Shue Yan, Chu Hai, Tung Wah, THEi &mdash; funded by tuition, not UGC. Subject to a separate (now higher) 50% non-local cap from 2026/27.</td></tr>
+        <tr><td><strong>HKMU</strong></td><td>Hong Kong Metropolitan University</td><td>Self-financing; formerly Open University of Hong Kong.</td></tr>
+        <tr><td><strong>THEi</strong></td><td>Technological and Higher Education Institute (HK)</td><td>Self-financing institution under the VTC.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>B. HK government &amp; policy bodies</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HKSAR</strong></td><td>Hong Kong Special Administrative Region</td><td>The Hong Kong government; part of PRC but with separate immigration, education, currency.</td></tr>
+        <tr><td><strong>ImmD</strong></td><td>Immigration Department (of HKSAR)</td><td>Issues all HK visas. Mainland students <strong>cannot self-apply</strong> &mdash; must apply via the sponsoring HK university.</td></tr>
+        <tr><td><strong>MoE</strong></td><td>Ministry of Education (of the PRC)</td><td>China-side regulator; must approve HK programmes recruiting mainland students and approves the MMT quota expansion.</td></tr>
+        <tr><td><strong>CE</strong></td><td>Chief Executive (of HKSAR)</td><td>Head of the Hong Kong government; currently John Lee. Delivers the annual Policy Address setting quota policy.</td></tr>
+        <tr><td><strong>Policy Address</strong></td><td>The annual policy programme speech</td><td>Delivered every October/September; a major Policy Address is where non-local caps are raised.</td></tr>
+        <tr><td><strong>LegCo</strong></td><td>Legislative Council (立法會)</td><td>Hong Kong's legislature; reviews education policy via panels and written questions.</td></tr>
+        <tr><td><strong>LCQ4 / LCQ</strong></td><td>"LCQ4" format</td><td>Legislative Council Question #4 on a given day's agenda. Used as a source citation (e.g. LCQ4, Nov 20 2024).</td></tr>
+        <tr><td><strong>EDB</strong></td><td>Education Bureau (of HKSAR)</td><td>HK's K-12 + higher-ed policy bureau (separate from UGC and ImmD).</td></tr>
+        <tr><td><strong>AY</strong></td><td>Academic Year</td><td>2024/25 = September 2024 through August 2025.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>C. HK admissions &amp; curriculum terms</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>JUPAS</strong></td><td>Joint University Programmes Admissions System</td><td>HK-DSE student application route. <strong>Mainland students do NOT use JUPAS</strong> &mdash; they apply directly (Non-JUPAS / JEE / 统招 routes).</td></tr>
+        <tr><td><strong>Non-JUPAS</strong></td><td>Non-JUPAS admissions route</td><td>The route mainland and other non-HK-DSE students use. Includes JEE-track and IB/A-Level-track applicants.</td></tr>
+        <tr><td><strong>DSE</strong></td><td>Diploma of Secondary Education</td><td>Hong Kong's university entrance exam (akin to UK A-Levels or IB diploma). Sat by HK secondary students.</td></tr>
+        <tr><td><strong>JEE / Gaokao</strong></td><td>National College Entrance Examination (高考 / 全国统一高考)</td><td>China's university entrance exam. HK universities accept JEE scores.</td></tr>
+        <tr><td><strong>统招 (Unified Recruitment)</strong></td><td>Unified Recruitment scheme</td><td>A joint HK-China scheme operated in parallel with the mainland gaokao system. CUHK (and CityU until 2026/27) is in this scheme.</td></tr>
+        <tr><td><strong>独立招生 (Independent Admissions)</strong></td><td>Non-统招 route</td><td>Direct application to the HK university. HKU, HKUST, PolyU, HKBU, EdUHK, Lingnan all use this model.</td></tr>
+        <tr><td><strong>Conditional offer</strong></td><td>Conditional admission offer</td><td>An offer contingent on the student meeting specified conditions (e.g. IELTS 6.5, final GPA 3.0, IB 36) by a stated deadline.</td></tr>
+        <tr><td><strong>Firm offer</strong></td><td>(no remaining conditions)</td><td>An unconditional offer &mdash; conditions have been met and verified. A conditional offer "becomes firm" once proof is uploaded.</td></tr>
+        <tr><td><strong>Con</strong></td><td>(informal shorthand)</td><td>UK/HK shorthand for "conditional". "降con" = the university "lowers the conditional offer's requirements".</td></tr>
+        <tr><td><strong>Argue / argue letter</strong></td><td>(informal)</td><td>A formal appeal letter asking the admissions office to reconsider a rejection or relax stated conditions; requires new evidence.</td></tr>
+        <tr><td><strong>留位费 (Deposit)</strong></td><td>"Seat-holding fee"</td><td>A non-refundable fee (typically HKD 20,000&ndash;170,000) paid to secure your place after accepting an offer. Often credited toward first-semester tuition.</td></tr>
+        <tr><td><strong>清档 (Clearing round)</strong></td><td>Late-cycle vacancy round</td><td>When HK universities release left-over spots after deposit deadlines pass and declined offers free up places.</td></tr>
+        <tr><td><strong>Self-financing cap</strong></td><td>Non-local cap on self-financing programmes</td><td>The cap raised from 40% &rarr; 50% for 2026/27; <strong>separate</strong> from the UGC-funded cap (which is still 40%). The 50% cap only applies to self-financing programmes.</td></tr>
+        <tr><td><strong>Hostels-in-the-City scheme</strong></td><td>(no acronym)</td><td>HK government scheme (extended in the 2025 Policy Address) to convert hotels/office buildings into student hostels.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>D. Visa &amp; immigration terms</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>EEP</strong></td><td>Exit-entry Permit for Travelling to and from Hong Kong and Macao (往来港澳通行证)</td><td>The mainland document the student needs to physically exit China and enter HK. Obtained from the Public Security Bureau (公安出入境) of the student's household-registration (户口) location.</td></tr>
+        <tr><td><strong>逗留D签注 / D-endorsement</strong></td><td>D-endorsement (D-Sign)</td><td>A stamp added to the EEP by the mainland PSB that explicitly authorizes study-length stays in HK. Without it you cannot use the HK student visa to travel.</td></tr>
+        <tr><td><strong>ID 995A</strong></td><td>HK ImmD Application Form 995A</td><td>The visa application form. Each HK university instructs applicants to complete it via their portal; the university then submits it to ImmD as sponsor.</td></tr>
+        <tr><td><strong>Sponsoring university / 担保人</strong></td><td>Sponsor / Guarantor</td><td>ImmD requires a university to sponsor (担保) each mainland student's visa. Self-application is not allowed. The sponsor-university structure is why multiple parallel visa applications are possible.</td></tr>
+        <tr><td><strong>e-visa / Entry Permit Label</strong></td><td>HK student "e-visa"</td><td>Despite the name, the HK student visa is an electronic entry-permit label issued by ImmD. The label must be collected from the sponsoring university and is held by the university until your firm offer is confirmed.</td></tr>
+        <tr><td><strong>HKPFS</strong></td><td>Hong Kong PhD Fellowship Scheme</td><td>Run by the Research Grants Council; the only HK postgraduate scheme with an <strong>automatic disqualification rule</strong> against multiple applications (you can list two choices on one application, but two separate applications both get cancelled).</td></tr>
+        <tr><td><strong>RGC</strong></td><td>Research Grants Council (of Hong Kong)</td><td>Funds academic research and runs HKPFS. The institutional layer that <em>polices</em> multi-application &mdash; ImmD itself does not.</td></tr>
+        <tr><td><strong>IANG</strong></td><td>Immigration Arrangements for Non-local Graduates</td><td>The post-graduation visa scheme: lets non-local HK-university graduates stay/work in HK for 2 years (extended to 3 in 2024) without a job offer.</td></tr>
+        <tr><td><strong>TTPS / 高才通</strong></td><td>Top Talent Pass Scheme</td><td>A 2022 HK immigration scheme (separate from the student visa) for high-earning or top-university graduates. Three tracks: A (income), B (top-100 + work experience), C (top-100 fresh graduates). Not a student visa.</td></tr>
+        <tr><td><strong>RPg</strong></td><td>Research Postgraduate</td><td>MPhil / PhD &mdash; research-based, typically funded degrees. Contrast with Taught Postgraduate (TPg), which is course-based.</td></tr>
+        <tr><td><strong>UG</strong></td><td>Undergraduate</td><td>Bachelor's degree level.</td></tr>
+        <tr><td><strong>MMT</strong></td><td>Mainland, Macao, Taiwan (内地、澳门、台湾)</td><td>HK's official statistical grouping. MMT enrolment counts are overwhelmingly mainland Chinese because the mainland's population dwarfs Macao and Taiwan.</td></tr>
+        <tr><td><strong>Non-local</strong></td><td>(HK's official term)</td><td>Any student who is <strong>not</strong> a Hong Kong resident &mdash; includes mainland, Macao, Taiwan, and all international students. The non-local cap (20% &rarr; 40%) refers to this combined group, not just mainland.</td></tr>
+        <tr><td><strong>FTE</strong></td><td>Full-time Equivalent</td><td>The standard unit for UGC headcount statistics. Converts part-time enrolment to a "full-time" unit. All numbers in 1.2&ndash;1.3 are FTE.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>E. Standardized tests &amp; curricula</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>IELTS</strong></td><td>International English Language Testing System</td><td>The default English-language proficiency test for HK admission. Conditional offers often set IELTS 6.5 or 7.0.</td></tr>
+        <tr><td><strong>TOEFL</strong></td><td>Test of English as a Foreign Language</td><td>Alternative English proficiency test; generally interchangeable with IELTS for HK admissions.</td></tr>
+        <tr><td><strong>IB</strong></td><td>International Baccalaureate</td><td>The IB Diploma is widely accepted for HK admission; many mainland students at international schools apply via IB rather than JEE.</td></tr>
+        <tr><td><strong>A-Level / IAL</strong></td><td>(International) Advanced Level</td><td>UK-system school-leaving qualification; accepted by HK universities.</td></tr>
+        <tr><td><strong>GPA</strong></td><td>Grade Point Average</td><td>The standard undergraduate academic-achievement metric (4.0 scale in US; varies elsewhere). Used in conditional offers.</td></tr>
+        <tr><td><strong>GMAT</strong></td><td>Graduate Management Admission Test</td><td>Required for some business-school master's programmes (e.g. CUHK 金融硕士).</td></tr>
+        <tr><td><strong>GRE</strong></td><td>Graduate Record Examinations</td><td>Required for some non-business postgraduate programmes.</td></tr>
+        <tr><td><strong>985 / 211</strong></td><td>Top-Chinese-university designations</td><td>985 = original 39 most prestigious Chinese universities. 211 = ~115 second-tier. HK postgraduate admissions often weight 985/211 background.</td></tr>
+        <tr><td><strong>双非 / 非985非211</strong></td><td>Neither 985 nor 211</td><td>Designation for mainland universities outside the 985/211 lists.</td></tr>
+        <tr><td><strong>STEM</strong></td><td>Science, Technology, Engineering, Mathematics</td><td>Standard umbrella term for technical subjects. HK universities (esp. HKUST) emphasise STEM in mainland recruitment.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>F. Quick reference &mdash; the eight most-confused abbreviations</h3>
+    <table>
+      <thead><tr><th>Abbrev</th><th>What it actually means</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UGC</strong></td><td>University Grants Committee &mdash; funds the 8 public universities</td></tr>
+        <tr><td><strong>ImmD</strong></td><td>Immigration Department &mdash; issues visas</td></tr>
+        <tr><td><strong>IANG</strong></td><td>Immigration Arrangements for Non-local Graduates &mdash; post-graduation stay-back visa</td></tr>
+        <tr><td><strong>EEP</strong></td><td>Exit-entry Permit (往来港澳通行证) &mdash; mainland exit document</td></tr>
+        <tr><td><strong>RPg</strong></td><td>Research Postgraduate &mdash; MPhil/PhD, not UG</td></tr>
+        <tr><td><strong>JUPAS</strong></td><td>HK-DSE admissions system &mdash; mainland students skip this</td></tr>
+        <tr><td><strong>FTE</strong></td><td>Full-time Equivalent &mdash; statistical headcount unit</td></tr>
+        <tr><td><strong>Con</strong></td><td>Shorthand for "conditional offer" &mdash; not a body or programme</td></tr>
+      </tbody>
+    </table>
+
+    <h2>8. Sources &amp; Methodology</h2>
+    <div class="sources">
+      <h3>Official / primary</h3>
+      <ul>
+        <li><a href="https://www.news.gov.hk/eng/" target="_blank" rel="noopener">HKSAR Government news.gov.hk</a> &mdash; Policy Address highlights, Sep 17 2025; Mainland student intake relaxation, Feb 26 2025.</li>
+        <li><a href="https://www.legco.gov.hk/yr2025/english/panels/ed/ed_ieh/papers/ed_ieh20250218cb3-315-1-e.pdf" target="_blank" rel="noopener">HK Education Bureau letter to LegCo</a> &mdash; 2024/25 non-local enrolment, per university.</li>
+        <li><a href="https://www.legco.gov.hk/yr2025/english/panels/ed/ed_ieh/papers/ed_ieh20250218cb3-195-1-e.pdf" target="_blank" rel="noopener">LegCo paper, Feb 18 2025</a> &mdash; Policy Address recap.</li>
+        <li><a href="http://www.info.gov.hk/gia/general/202411/20/P2024112000429.htm" target="_blank" rel="noopener">HKSAR Gov LCQ4, Nov 20 2024</a> &mdash; UGC non-local enrolment ceiling implementation.</li>
+        <li><a href="https://gia.info.gov.hk/general/202411/20/P2024112000429_478444_1_1732090204637.pdf" target="_blank" rel="noopener">UGC 2023/24 enrolment annex PDF</a></li>
+        <li><a href="https://www.immd.gov.hk/hks/services/visas/study.html" target="_blank" rel="noopener">HK Immigration Department &mdash; Study visa page</a> + <a href="https://www.immd.gov.hk/hks/faq/imm-policy-study.html" target="_blank" rel="noopener">FAQ</a></li>
+      </ul>
+
+      <h3>University visa/housing primary docs</h3>
+      <ul>
+        <li>HKU: <a href="https://admissions.hku.hk/sites/default/files/2023-04/HKU%20Visa%20Application%20Seminar%20202301.pdf" target="_blank" rel="noopener">Visa Seminar 2023 PDF</a> &middot; <a href="https://studentvisaapp.hku.hk/sites/default/files/public-uploads/HKU%20Visa%20Application%20Seminar%202025_ML.pdf" target="_blank" rel="noopener">2025 Mandarin PDF</a> &middot; <a href="https://studentvisaapp.hku.hk/sites/default/files/public-uploads/HKU%20Visa%20Application%20Seminar%202026_20260209.pdf" target="_blank" rel="noopener">2026 PDF</a> &middot; <a href="https://studentvisa.hku.hk/student-visa-faq" target="_blank" rel="noopener">Visa FAQ (incl. Q9 on multiple universities)</a> &middot; <a href="https://studentvisaapp.hku.hk/sites/default/files/public-uploads/Guidelines%20and%20Notes.pdf" target="_blank" rel="noopener">Guidelines PDF</a> &middot; <a href="https://www.admissions.hku.hk/sites/default/files/2023-11/How%20to%20Respond%20to%20the%20Offer%20of%20Admission%20%28Multiple%20Offer%29%202024.pdf" target="_blank" rel="noopener">Multiple Offers Scheme PDF</a> &middot; <a href="https://handbook.hku.hk/ug/full-time-2024-25/notes-for-non-local-students/housing.html" target="_blank" rel="noopener">Undergrad Handbook &ndash; Housing</a></li>
+        <li>CUHK: <a href="https://international.cuhk.edu.hk/infoguide/wp-content/uploads/FAQ-I-STUDENT-VISA-APPLICATION.pdf" target="_blank" rel="noopener">Visa FAQ PDF</a> &middot; <a href="https://international.cuhk.edu.hk/infoguide/wp-content/uploads/Student-Visa-Application-Package-2026-hardcopy.pdf" target="_blank" rel="noopener">Visa Package 2026 PDF</a></li>
+        <li>HKUST: <a href="https://join.hkust.edu.hk/visa/faq.pdf" target="_blank" rel="noopener">Visa FAQ PDF (incl. Q11 on multiple institutions)</a> &middot; <a href="https://join.hkust.edu.hk/visa/visaform_ug.pdf?cn=1" target="_blank" rel="noopener">Visa Form PDF, Oct 2025 (multi-offer notes)</a> &middot; <a href="https://join.hkust.edu.hk/zh-hans/admitted/jee/er/content" target="_blank" rel="noopener">Mainland新生信息平台</a> &middot; <a href="https://hkust.edu.hk/zh-hans/about/facts-figures" target="_blank" rel="noopener">Facts &amp; Figures</a></li>
+        <li>PolyU: <a href="https://www.polyu.edu.hk/aradm/jee/visa.pdf" target="_blank" rel="noopener">JEE visa PDF</a> &middot; <a href="https://www.polyu.edu.hk/aradm/rpg/instructions_for_applying_student_visa.pdf" target="_blank" rel="noopener">RPg visa PDF</a></li>
+        <li>HKMU: <a href="https://admissions.hkmu.edu.hk/sc/faq-student-visa/" target="_blank" rel="noopener">Visa FAQ</a></li>
+        <li>HK ImmD: <a href="https://www.immd.gov.hk/hkt/services/visas/study.html" target="_blank" rel="noopener">Study visa/entry permit page (sponsor-university rule for mainland residents)</a></li>
+      </ul>
+
+      <h3>Multi-visa &amp; multi-offer experience (used in section 2.5)</h3>
+      <ul>
+        <li><a href="https://liuxue.xdf.cn/blog/nanchangqt/blog/3532964.shtml" target="_blank" rel="noopener">xdf.cn (南昌新东方), Jun 8 2022 &mdash; 港校签证已递交还可以换学校吗 (four-scenario walk-through)</a></li>
+        <li><a href="https://ibdp1.tistory.com/m/173" target="_blank" rel="noopener">ibdp1, Jul 15 2026 &mdash; HKU/HKUST post-offer timeline (Korean-language source; precise HKU vs HKUST dates)</a></li>
+        <li><a href="https://bbs.gter.net/thread-2307140-1-1.html" target="_blank" rel="noopener">寄托家园 forum, Dec 5 2019 &mdash; HKPFS "Multiple Applications" disqualification case (RGC email quoted)</a></li>
+        <li><a href="https://www.applysquare.com/topic-cn/2R7SaSkURhF/" target="_blank" rel="noopener">applysquare, Jul 2026 &mdash; confirmation that mainland students cannot self-apply to ImmD; must go via sponsoring university</a></li>
+      </ul>
+
+      <h3>News</h3>
+      <ul>
+        <li><a href="https://www.wenweipo.com/a/202410/15/AP670d7e76e4b0ee6b0e8a7ded.html" target="_blank" rel="noopener">Wen Wei Po (文匯報), Oct 15 2024 &mdash; 八大招收非本地生紛「報捷」</a></li>
+        <li><a href="https://www.universityworldnews.com/post-mobile.php?story=20250917150848995" target="_blank" rel="noopener">University World News, Sep 17 2025 &mdash; Cap on non-local undergrads raised to 50%</a></li>
+        <li><a href="https://www.edanzhao.com/news/4446.html" target="_blank" rel="noopener">edanzhao, Jan 13 2025 &mdash; HKU 2025/26 内地高考生 quota to 400</a></li>
+        <li><a href="https://liuxue.xdf.cn/blog/suiliang/blog/5571313.shtml" target="_blank" rel="noopener">xdf.cn &mdash; HKU Admissions snapshot, Jan 2025</a> &middot; <a href="https://liuxue.xdf.cn/blog/songxuejing2/blog/5589983.shtml" target="_blank" rel="noopener">Housing renewal guide, Feb 2025</a> &middot; <a href="https://liuxue.xdf.cn/blog/blog_7989546.shtml" target="_blank" rel="noopener">Deposit guide, Jul 2026</a></li>
+        <li><a href="https://m.sfkedu.com/news/29958.html" target="_blank" rel="noopener">SFK, May 7 2025 &mdash; HKU 24/25 enrolment data</a> &middot; <a href="https://gwlx.gdufs.edu.cn/info/1030/3921.htm" target="_blank" rel="noopener">GDUFS mirror</a></li>
+        <li><a href="https://www.cityu.edu.hk/zh-cn/media/press-release/2025/09/25/cityuhk-to-begin-independent-admissions-for-chinese-mainland-gaokao-candidates" target="_blank" rel="noopener">CityU press release, Sep 25 2025 &mdash; 独立招生 from 2026/27</a></li>
+      </ul>
+
+      <h3>Application-volume data (used in section 1.5)</h3>
+      <ul>
+        <li><a href="https://dw-media.tkww.hk/epaper/wwp/20240722/a09-0722.pdf" target="_blank" rel="noopener">Wen Wei Po (文匯報), Jul 22 2024 &mdash; 内地生來港升學增科大收逾萬申請 / 嶺大報讀人數增逾25%</a></li>
+        <li><a href="https://www.100guoji.com/xinwen/20670/" target="_blank" rel="noopener">100guoji (耀华学校), 2024 &mdash; 香港本科升学数据解析 / 内地学生人数同比增长37% / 学生签证突破8万</a></li>
+        <li><a href="https://www.bilibili.com/opus/997037577903013925" target="_blank" rel="noopener">Bilibili / 维夕教育, Nov 7 2024 &mdash; 2024港八大录取非本地生人数暴涨 / JUPAS录取跌6.9%</a></li>
+        <li><a href="https://liuxue.test.xdf.cn/blog/shuishihong/blog/5489356.shtml" target="_blank" rel="noopener">xdf.cn (成都新东方), Nov 25 2024 &mdash; 2024港校录取数据出炉 / 港大近4成, 岭大名额已满, 教大增110%</a></li>
+        <li><a href="https://liuxue.xdf.cn/blog/mayuqing11/blog/5665388.shtml" target="_blank" rel="noopener">xdf.cn (昆明新东方), Apr 20 2025 &mdash; 港校招生数据透视 / 内地生源主导格局 / 教大内地生占92.2%</a></li>
+        <li><a href="https://www.163.com/dy/article/L1G2U1HE0553TF8W.html" target="_blank" rel="noopener">163.com (网易), 2025 &mdash; CUHK 2026/27 plan ~450 内地高考生 (+10%)</a></li>
+        <li><a href="https://m.jjl.cn/article/1346998.html" target="_blank" rel="noopener">jjl.cn (金吉列) 张璇, Jul 28 2026 &mdash; 港八大授课型硕士申请真实数据 / 商学院录取率连续下滑</a></li>
+        <li><a href="https://m.sohu.com/a/1050135682_122389883/" target="_blank" rel="noopener">sohu (搜狐) 港专租, Jul 14 2026 &mdash; PolyU 2026内地高考生完整报考指南 / 整体录取率约14%</a></li>
+        <li><a href="https://www.polyu.edu.hk/study/ug/admissions/jee/frequently-asked-questions" target="_blank" rel="noopener">PolyU JEE FAQ (official)</a> &middot; <a href="http://www.polyu.edu.hk/study/ug/admissions/jee/application-procedures-and-important-points-to-note" target="_blank" rel="noopener">Application procedures</a> &mdash; deadlines, deposit HKD 20,000, 31-province recruitment</li>
+        <li><a href="https://accessinfo.hk/request/request_for_non_local_undergradu/response/4562/attach/3/Non%20local%20Ug%20Students%20at%20CityU%20by%20Regions%20v2.pdf" target="_blank" rel="noopener">accessinfo.hk &mdash; CityU non-local UG by region 2020/21&ndash;2024/25 (FOI release)</a></li>
+      </ul>
+
+      <h3>Real-student experience (redacted)</h3>
+      <ul>
+        <li><a href="https://bbs.gter.net/thread-2621082-1-1.html" target="_blank" rel="noopener">寄托家园 &mdash; 拿到offer之后该做什么 (post-offer timeline)</a></li>
+        <li><a href="https://bbs.gter.net/thread-1876522-1-1.html" target="_blank" rel="noopener">寄托家园 &mdash; HKU dorm application lessons</a></li>
+        <li><a href="https://www.jjl.cn/article/1168860.html" target="_blank" rel="noopener">jjl.cn &mdash; Conditional to Firm Offer checklist, Jul 2023</a></li>
+        <li><a href="https://m.mastermate.cn/article/1094" target="_blank" rel="noopener">Mastermate &mdash; HKU con-language offer case, Mar 2022</a></li>
+        <li><a href="https://weitoutiao.zjurl.cn/rogue/topic_share/?concern_id=1871123317615692&prevent_activate=1" target="_blank" rel="noopener">weitoutiao #雅思con &mdash; CityU &amp; HKMU 降con cases (2025-2026)</a></li>
+        <li><a href="https://weitoutiao.zjurl.cn/rogue/topic_share/?concern_id=1796111782204464&prevent_activate=1" target="_blank" rel="noopener">weitoutiao #留位费退款 &mdash; HKU/CUHK/PolyU/CityU refund argue cases</a></li>
+        <li><a href="https://wap.peccn.com/uk/202504/18/37766.html" target="_blank" rel="noopener">peccn &mdash; Deposit &amp; extension strategies, Apr 2025</a></li>
+        <li><a href="https://www.eldiy.com/daxue/1738329961a2753661.html" target="_blank" rel="noopener">eldiy &mdash; HKU dorm allocation, 2024</a></li>
+        <li><a href="https://www.eol.cn/waiyu/news/20241022256200.html" target="_blank" rel="noopener">eol.cn &mdash; Off-campus housing types, Oct 2024</a></li>
+        <li><a href="https://m.kaoersiedu.com/college-325/new-426400.html" target="_blank" rel="noopener">kaoersiedu &mdash; Grade-appeal process at HKU</a></li>
+        <li><a href="https://m.51offer.com/article/detail_88591.html" target="_blank" rel="noopener">51offer &mdash; Argue-letter boundaries</a></li>
+      </ul>
+
+      <h3>Discarded as unreliable</h3>
+      <ul>
+        <li>studyin.hk "2026/27 八大非本地生學額上限調整" article (Dec 2025) &mdash; fabricates a 15-18% cap cut that contradicts official sources.</li>
+      </ul>
+    </div>
+
+    <p style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #21262d; font-size: 0.82rem; color: #5e7290; line-height: 1.6;">
+      <strong>Methodology:</strong> 22 targeted web searches (12 original dossier + 6 application-volume deep-research + 4 multi-visa/multi-offer) across official HKSAR/HK-ImmD/UGC sources, university admissions &amp; visa PDFs, Hong Kong news (Wen Wei Po, University World News), education portals (xdf, jjl, edanzhao, Mastermate, peccn, SFK, 100guoji, 163, sohu), and Chinese social-media-derived posts (寄托家园 forum, 头条/weitoutiao, Bilibili). All hyperlinked. Usernames and personal identifiers in social posts redacted. Plan + dossier + raw notes are in <code>.gitignore</code> (local-only) per the privacy setting until authorisation is given to publish.
+    </p>
+
+  </div>
+</body>
+</html>

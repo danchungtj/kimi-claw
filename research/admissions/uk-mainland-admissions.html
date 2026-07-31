@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK University Admissions for Chinese Mainland Students (2027 Entry)</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; font-size: 0.875rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active { background: rgba(0, 212, 170, 0.2); color: #00d4aa; }
+
+    /* Hero "Bottom Line" — gold/amber treatment per kimi-claw convention */
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 {
+      margin-top: 0;
+      color: #d4a84b;
+      border: none;
+      padding: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    /* Teal callout (key action / insight) */
+    .callout-teal {
+      background: rgba(0, 212, 170, 0.08);
+      border-left: 4px solid #00d4aa;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+
+    /* Yellow warning callout */
+    .callout-yellow {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid #fbbf24;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+
+    /* Red risk callout */
+    .callout-red {
+      background: rgba(248, 113, 113, 0.09);
+      border-left: 4px solid #f87171;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    /* Data tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    /* Quote / experience card */
+    .quote-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+    }
+    .quote-card .source {
+      display: block;
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    /* Process flow diagram */
+    .flow-diagram {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.5rem; }
+
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    h3 { margin-top: 1.75rem; }
+
+    /* Sources list */
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin: 0 0.2rem 0.3rem 0;
+    }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="index.html" class="back-link">&larr; University Admissions</a>
+      <div class="lang-toggle">
+        <span>Language:</span>
+        <a href="uk-mainland-admissions.html" class="active">English</a>
+        <a href="uk-mainland-admissions-zh.html">中文</a>
+      </div>
+    </div>
+
+    <h1>UK University Admissions for Chinese Mainland Students (2027 Entry)</h1>
+    <p class="post-date">News &amp; experience aggregation &middot; 2027 entry cycle (Oct 2026 applications) &middot; Compiled 2026-07-31</p>
+    <p class="meta">
+      <span class="tag">UAT-UK tests</span>
+      <span class="tag gold">Cambridge</span>
+      <span class="tag gold">Oxford</span>
+      <span class="tag gold">UAL</span>
+      <span class="tag gold">Visa / Immigration</span>
+      <span class="tag gold">UCAS</span>
+      <span class="tag gold">Student Stories</span>
+      <span class="tag gold">Glossary</span>
+      <span class="tag red">Privacy-redacted</span>
+    </p>
+    <p style="font-size: 0.9rem; color: #8b949e;">Scope: Chinese mainland passport holders applying to UK universities for <strong>2027 entry</strong> (applications open September 2026). Covers the new shared admissions tests (UAT-UK), Cambridge &amp; Oxford deep dives, UAL art schools &amp; campuses, UCAS and visa/immigration changes. Don't know an acronym? Jump to <a href="#glossary" style="color:#00d4aa;">&sect;9 Glossary</a>.</p>
+
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p>The biggest change in a generation: from <strong>2027 entry, Oxford has retired 8 of its own admissions tests</strong> (MAT, PAT, TSA, CAT, MLAT, PhilAT, BMSAT, AHCAAT) and joined Cambridge's shared <strong>UAT-UK</strong> tests (TMUA, TARA, ESAT), delivered on Pearson VUE. <strong>One sitting per cycle, no retakes.</strong> For candidates sitting in mainland China, Hong Kong or Macau, tests are locked to fixed days in the October window: <strong>ESAT 12&ndash;13 Oct, TARA 14 Oct, TMUA 15&ndash;16 Oct 2026</strong> &mdash; and Cambridge/Oxford applicants <strong>must</strong> sit in October. Test booking closes <strong>28 September 2026</strong>.</p>
+      <p>On the visa side, the <strong>Graduate Route (PSW) is cut from 2 years to 18 months</strong> for applications made on or after 1 January 2027 (PhD stays 3 years) &mdash; this cohort will feel it at graduation. Student visa fee is now <strong>&pound;558</strong>, the IHS (Immigration Health Surcharge) &pound;776/year, and the physical BRP (Biometric Residence Permit) card has been replaced by a digital <strong>eVisa</strong> since 25 Feb 2026.</p>
+      <p>At UAL (University of the Arts London), 2027 brings <strong>tighter portfolio rules</strong> (LCC = PDF-only, max 20 pages), <strong>IELTS valid only within 2 years before course start</strong> (no Duolingo, no IELTS Indicator, no TOEFL Home Edition), and the <strong>LCF (London College of Fashion) is now fully consolidated at East Bank, Stratford</strong> &mdash; no longer at its old west-London sites. UCAS equal consideration for UAL is <strong>29 January 2027</strong>, one week earlier than before.</p>
+      <p>Underlying story from Chinese social media: the October-only, one-shot test window is driving real anxiety, students are actively <strong>choosing Cambridge colleges to avoid in-person interviews</strong> (Churchill, Emmanuel, King's are the in-person ones), and the "real" Oxbridge bar for mainland candidates is running well above the published A*AA.</p>
+    </div>
+
+    <h2>1. The Admissions-Test Revolution &mdash; UAT-UK (the headline change)</h2>
+
+    <h3>1.1 What happened &amp; why it matters</h3>
+    <p>In January 2026, the University of Oxford announced it was <strong>retiring eight of its own admissions tests</strong> &mdash; AHCAAT, BMSAT, CAT, MAT, MLAT, PAT, PhilAT and TSA &mdash; for 2027 entry. In their place, Oxford now uses the shared tests run by <strong>UAT-UK</strong>, a not-for-profit joint venture between <strong>Imperial College London and the University of Cambridge</strong>, delivered at <strong>Pearson VUE</strong> test centres (5,500+ centres in 180 countries).</p>
+    <p>The practical consequence for mainland students: <strong>any prep materials for the old MAT/PAT/TSA are worthless for 2027</strong>. Families and even some agencies in China are still working from the old playbook.</p>
+    <p>Test security drove a second, very China-specific change. Following reports in October 2024 of candidates attempting to obtain and sell test content, <strong>ESAT and TMUA are now offered on only two days in October and one day in January in China, Hong Kong and Macau</strong> (TARA on one day per window). Candidates in these regions get a fixed date &mdash; no flexibility, no exceptions. <a href="https://esat-tmua.ac.uk/deadlines/" target="_blank" rel="noopener">UAT-UK key dates</a></p>
+
+    <h3>1.2 Verified key dates &mdash; 2027 entry cycle</h3>
+    <table>
+      <thead><tr><th>Milestone</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>Test booking opened</td><td>20 July 2026</td></tr>
+        <tr><td>Access-arrangements (extra time, etc.) request deadline</td><td>14 September 2026, 6pm BST</td></tr>
+        <tr><td>Bursary request deadline</td><td>21 September 2026, 6pm BST</td></tr>
+        <tr><td><strong>Test booking closes</strong></td><td class="highlight">28 September 2026, 6pm BST &mdash; hard cut-off, no late entry</td></tr>
+        <tr><td>Test window &mdash; all countries except China/HK/Macau</td><td>12&ndash;16 October 2026</td></tr>
+        <tr><td><strong>Test window &mdash; China / Hong Kong / Macau (fixed)</strong></td><td class="highlight">ESAT: 12&ndash;13 Oct &middot; TARA: 14 Oct &middot; TMUA: 15&ndash;16 Oct</td></tr>
+        <tr><td>Results released</td><td>16 November 2026</td></tr>
+        <tr><td>January 2027 sitting (China: ESAT 6 Jan, TARA 7 Jan, TMUA 8 Jan)</td><td>4&ndash;8 January 2027 &mdash; <strong class="bad">NOT available to Cambridge/Oxford applicants</strong> (mature-college and Oxford Foundation Year exceptions only)</td></tr>
+      </tbody>
+    </table>
+    <p>Fee: <strong>&pound;78</strong> in the UK/Republic of Ireland, <strong>&pound;133</strong> (&#8776;&yen;1,250) elsewhere. <strong>You can sit only once per admissions cycle.</strong> UAT-UK will not accept bookings after the deadline. <a href="https://esat-tmua.ac.uk/deadlines/" target="_blank" rel="noopener">Source</a></p>
+
+    <div class="callout-red">
+      <h3>The single most important date on this page</h3>
+      <p><strong>28 September 2026, 6pm UK time</strong> &mdash; test booking closes for the October sitting. Missing it cannot be undone. For any TEHS student targeting Cambridge or Oxford, test preparation should be running <em>now</em>; anyone not already in structured prep is behind schedule. Students sitting in China also face a scheduling crunch: a candidate applying to Cambridge Maths (TMUA, 15&ndash;16 Oct) and Imperial Engineering (ESAT, 12&ndash;13 Oct) must sit two tests in the same week.</p>
+    </div>
+
+    <h3>1.3 The three tests &mdash; format quick reference</h3>
+    <table>
+      <thead><tr><th>Test</th><th>Full text</th><th>Format</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TMUA</strong></td><td>Test of Mathematics for University Admission</td><td>2 &times; 75-minute papers (Applications of Mathematics; Mathematical Reasoning), 20 MCQs each, <strong>no calculator</strong>. Scored 1.0&ndash;9.0.</td></tr>
+        <tr><td><strong>ESAT</strong></td><td>Engineering and Science Admissions Test</td><td>5 modules: Mathematics 1 (compulsory) + 2 of Mathematics 2 / Physics / Chemistry / Biology. 27 MCQs per 40-minute module. Scored 1.0&ndash;9.0.</td></tr>
+        <tr><td><strong>TARA</strong></td><td>Tertiary Admissions Reasoning Assessment</td><td>3 &times; 40-minute modules: Critical Thinking, Problem Solving, and an <strong>unscored</strong> Writing Task.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.4 Which test for which course &mdash; Oxford &amp; Cambridge (2027)</h3>
+    <table>
+      <thead><tr><th>Test</th><th>Oxford courses</th><th>Cambridge courses</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TMUA</strong></td><td>Mathematics, Computer Science</td><td>Computer Science, Economics, Mathematics</td></tr>
+        <tr><td><strong>ESAT</strong></td><td>Biomedical Sciences, Biomedical Engineering, Engineering Science, Physics, Physics &amp; Philosophy</td><td>Chemical Engineering &amp; Biotechnology, Engineering, Natural Sciences, Veterinary Medicine</td></tr>
+        <tr><td><strong>TARA</strong></td><td>Economics &amp; Management, History &amp; Economics, History &amp; Politics, Human Sciences, PPE (Philosophy, Politics &amp; Economics), Psychology, Psychology &amp; Philosophy &amp; Linguistics</td><td>&mdash; (not used)</td></tr>
+        <tr><td><strong>UCAT</strong> (separate)</td><td>Medicine</td><td>Medicine</td></tr>
+        <tr><td><strong>LNAT</strong> (separate)</td><td>Law</td><td>Law</td></tr>
+      </tbody>
+    </table>
+    <p>TMUA is also used (for certain courses) by Imperial, LSE, UCL, Warwick and Durham. Always verify on the specific course page before registering. <a href="https://esat-tmua.ac.uk/" target="_blank" rel="noopener">esat-tmua.ac.uk</a></p>
+
+    <h3>1.5 Score benchmarks mainland candidates actually face</h3>
+    <table>
+      <thead><tr><th>Benchmark</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td>TMUA &mdash; Chinese candidates, 90th percentile (UAT-UK 2024/25 data)</td><td class="highlight">8.4</td></tr>
+        <tr><td>TMUA &mdash; Chinese candidates, median</td><td class="numeric">5.4</td></tr>
+        <tr><td>TMUA &mdash; Cambridge CS offer-holders, average</td><td class="numeric">6.457</td></tr>
+        <tr><td>TMUA &mdash; Cambridge Economics offer-holders, average</td><td class="numeric">5.99</td></tr>
+        <tr><td>TMUA &mdash; competitive threshold discussed in Chinese prep communities</td><td class="highlight">6.5&ndash;7.0+</td></tr>
+        <tr><td>MAT (legacy, 2025) &mdash; admitted average / interviewed average</td><td class="numeric">74.0 / 66.7</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. Cambridge &mdash; Deep Dive (2027 Entry)</h2>
+
+    <h3>2.1 Tests</h3>
+    <ul class="facts">
+      <li><strong>TMUA</strong> for Computer Science, Economics, Mathematics &mdash; China/HK/Macau must sit 15&ndash;16 Oct 2026.</li>
+      <li><strong>ESAT</strong> for Chemical Engineering &amp; Biotechnology, Engineering, Natural Sciences, Veterinary Medicine &mdash; China/HK/Macau must sit 12&ndash;13 Oct 2026.</li>
+      <li><strong>UCAT</strong> for Medicine (test by 24 September 2026).</li>
+      <li><strong>LNAT</strong> for Law (take on or before 15 October 2026).</li>
+    </ul>
+
+    <h3>2.2 Timeline (official)</h3>
+    <table>
+      <thead><tr><th>Milestone</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>ESAT/TMUA booking opens</td><td>20 July 2026</td></tr>
+        <tr><td>ESAT/TMUA registration deadline</td><td>28 September 2026</td></tr>
+        <tr><td><strong>UCAS application deadline</strong></td><td class="highlight">15 October 2026, 6pm UK time</td></tr>
+        <tr><td><strong>My Cambridge Application deadline</strong></td><td class="highlight">22 October 2026</td></tr>
+        <tr><td>Interview main window</td><td>7&ndash;18 December 2026</td></tr>
+        <tr><td>Winter Pool interviews</td><td>Mid-late January 2027</td></tr>
+        <tr><td>Decisions</td><td>Typically late January 2027</td></tr>
+      </tbody>
+    </table>
+    <p><a href="https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines" target="_blank" rel="noopener">Source: Cambridge application dates</a></p>
+
+    <h3>2.3 Interviews &mdash; the practical change Chinese students care about</h3>
+    <p>Interview format is now <strong>college-dependent</strong>, and Chinese prep communities are actively strategising around it:</p>
+    <table>
+      <thead><tr><th>Format</th><th>Colleges</th></tr></thead>
+      <tbody>
+        <tr><td class="good"><strong>All-online interviews</strong></td><td>Christ's, Downing, Fitzwilliam, Girton, Hughes Hall, Lucy Cavendish, Magdalene, Murray Edwards, Newnham, Queens'</td></tr>
+        <tr><td class="bad"><strong>All-in-person interviews</strong></td><td>Churchill, Emmanuel, King's</td></tr>
+        <tr><td>Most colleges</td><td>Offer international applicants the online option</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.4 China applicant numbers</h3>
+    <p>Latest reported cycle (xdf.cn-compiled reporting): <strong>~2,900 mainland Chinese applications &rarr; ~360 offers (12.4%) &rarr; ~284 admitted (9.8%)</strong>. For context, TEHS's 5-year grade distribution means Cambridge remains a genuine reach for all but the top ~8% of your cohort &mdash; same calibration discipline as always, now with the added test-score gate.</p>
+
+    <h3>2.5 Gaokao route &mdash; 2026 update (29 colleges, self-set thresholds)</h3>
+    <table>
+      <thead><tr><th>Tier</th><th>How many colleges</th><th>Requirement</th></tr></thead>
+      <tbody>
+        <tr><td class="good">Relaxed</td><td>8</td><td>90%+ in 3 core subjects <em>or</em> top 1&ndash;3% of the province</td></tr>
+        <tr><td>Maintained</td><td>13</td><td>Top 0.1% of the province (unchanged)</td></tr>
+        <tr><td>International quals only</td><td>8</td><td>Do not accept gaokao; require A-Levels/IB etc.</td></tr>
+      </tbody>
+    </table>
+    <p>English: IELTS 7.5 (7.0) typical for the gaokao route. AST (Aptitude Scholastic Test) recommended. <strong>College choice is now a threshold decision for gaokao students, not just a preference.</strong></p>
+
+    <h3>2.6 Typical offers</h3>
+    <ul class="facts">
+      <li>A-Levels: <strong>A*AA</strong> (STEM courses often require specific subjects at A*).</li>
+      <li>IB: <strong>42&ndash;43 with 776 at Higher Level</strong> (typical, course-dependent).</li>
+      <li>IELTS 7.5 (7.0) or equivalent for most arts/humanities; 7.0 (6.5) typical for STEM.</li>
+    </ul>
+
+    <h2>3. Oxford &mdash; Deep Dive (2027 Entry)</h2>
+
+    <h3>3.1 Tests (2027 = first year of the new system)</h3>
+    <ul class="facts">
+      <li><strong>TMUA</strong> &rarr; Mathematics, Computer Science.</li>
+      <li><strong>TARA</strong> (brand new) &rarr; Economics &amp; Management, History &amp; Economics, History &amp; Politics, Human Sciences, PPE, Psychology, Psychology &amp; Philosophy &amp; Linguistics.</li>
+      <li><strong>ESAT</strong> &rarr; Biomedical Sciences, Biomedical Engineering, Engineering Science, Physics, Physics &amp; Philosophy.</li>
+      <li>Biomedical Sciences standard offer is A*AA with ESAT for 2027. <a href="https://www.oxbridgementors.jp/admissions/oxford/biomedical-sciences/" target="_blank" rel="noopener">Course-level confirmation (ESAT + A*AA)</a></li>
+    </ul>
+
+    <h3>3.2 Interviews &mdash; all online</h3>
+    <p>For 2027, <strong>all Oxford interviews are online</strong> &mdash; two college interviews of around 25 minutes each, tutorial-style discussion and live problem solving. This contrasts with Cambridge's mixed model and removes the travel/visa logistics mainland families used to worry about for interview stage.</p>
+
+    <h3>3.3 China applicant numbers (Oxford Annual Admissions Report, published June 2026)</h3>
+    <table>
+      <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Mainland Chinese applications (3-cycle total)</td><td class="numeric highlight">6,025</td></tr>
+        <tr><td>Mainland Chinese admitted</td><td class="numeric highlight">559</td></tr>
+        <tr><td>Admission rate (mainland China)</td><td class="numeric">9.28%</td></tr>
+        <tr><td>Total undergraduates admitted, 2025 cycle</td><td class="numeric">3,302</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.4 The offer reality gap</h3>
+    <p>Published typical offers are <strong>A*AA</strong>, but Chinese prep communities consistently report the real bar for mainland candidates running at <strong>A*A*A*</strong> &mdash; the score-inflation gap is a known phenomenon you should be transparent about with families. <strong>Economics &amp; Management</strong> is widely regarded as Oxford's hardest undergraduate course to enter, and it now carries the new TARA test &mdash; meaning there is no multi-year track record of past papers for it at all.</p>
+    <p>October-sitting results arrive <strong>16 November 2026</strong>, before interview shortlisting &mdash; so the test score now effectively gates the interview.</p>
+
+    <h2>4. UAL &mdash; Art Schools: New Policies &amp; Locations</h2>
+
+    <h3>4.1 2027 entry &mdash; what changed</h3>
+    <table>
+      <thead><tr><th>Change</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Deadline moved earlier</strong></td><td>UCAS equal consideration for UAL courses is now <strong>29 January 2027</strong> &mdash; one week earlier than the previous cycle.</td></tr>
+        <tr><td class="bad"><strong>LCC portfolio = PDF only</strong></td><td>London College of Communication: PDF-only portfolios, <strong>max 20 pages / 10&ndash;15 projects</strong>. No video-heavy submissions.</td></tr>
+        <tr><td><strong>CSM BA Fashion weighting</strong></td><td>Central Saint Martins: process/research pages now count <strong>30%+</strong> of the portfolio assessment.</td></tr>
+        <tr><td><strong>Chelsea Fine Art interview</strong></td><td>Interview restored and now weighs <strong>50%</strong>.</td></tr>
+        <tr><td class="bad"><strong>IELTS validity tightened</strong></td><td>IELTS must be valid <strong>within 2 years before course start</strong>. No Duolingo, no IELTS Indicator, no TOEFL Home Edition.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 Language &amp; entry requirements</h3>
+    <ul class="facts">
+      <li>Foundation (预科/pre-degree): IELTS <strong>5.0&ndash;5.5</strong>.</li>
+      <li>Undergraduate: IELTS <strong>6.0&ndash;6.5</strong> (course-dependent).</li>
+      <li>UAL overall acceptance rate: <strong>~16.73%</strong>.</li>
+      <li>BA tuition: <strong>&pound;25,970&ndash;&pound;28,570</strong> (&#8776;&yen;244K&ndash;269K) per year.</li>
+    </ul>
+    <div class="callout-teal">
+      <h3>Strategy note for art applicants</h3>
+      <p>The <strong>IELTS 2-year validity rule changes test timing into a strategy decision</strong>: take IELTS too early and the score expires before the course starts. The <strong>foundation pathway remains the main door</strong> for mainland art students into UAL and is portfolio-driven with a lower language bar &mdash; plan the English-test date around the course start, not the application.</p>
+    </div>
+
+    <h3>4.3 Location change families miss &mdash; LCF is at East Bank, Stratford</h3>
+    <p><strong>LCF (London College of Fashion) is now fully consolidated at East Bank, Stratford</strong> &mdash; 105 Carpenters Road, E20 2AR, a 15-storey Allies &amp; Morrison building on Queen Elizabeth Olympic Park (fully occupied since 2023). The old west-London sites (Lime Grove, John Prince's Street) are gone. Parents who picture LCF in Covent Garden or central London are out of date: the fashion school now sits in the same East Bank cultural quarter as the BBC, Sadler's Wells and UCL's new campus, in a purpose-built vertical campus.</p>
+
+    <h2>5. UCAS &amp; the Application Portal &mdash; What Changed</h2>
+
+    <h3>5.1 The personal statement is now 3 questions, not one essay</h3>
+    <p>From the 2026 cycle, UCAS replaced the single free-text essay with <strong>three structured questions</strong>: (1) why do you want to study this course, (2) how have your qualifications and studies prepared you, (3) what else have you done to prepare. Many Chinese students &mdash; and some schools &mdash; are still teaching the old "one narrative essay" playbook. This matters because the three-question format rewards <strong>direct, specific answers</strong> and penalises the flowery personal storytelling that previously got the marks.</p>
+
+    <h3>5.2 Deadlines</h3>
+    <table>
+      <thead><tr><th>Milestone</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>2027 entry courses live on UCAS</td><td>28 April 2026</td></tr>
+        <tr><td>Applications can be started / submitted</td><td>Start from May 2026 / submit from 1 September 2026</td></tr>
+        <tr><td><strong>Oxford &amp; Cambridge UCAS deadline</strong></td><td class="highlight">15 October 2026, 6pm UK time</td></tr>
+        <tr><td>Equal consideration deadline (all other courses, incl. UAL)</td><td>29 January 2027</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.3 The 2027 timeline at a glance</h3>
+    <div class="flow-diagram"><span class="step">SEP 2026</span>   Submit UCAS application (from 1 Sep)
+<span class="gate">28 SEP</span>    Test booking closes (6pm UK) &mdash; no exceptions
+<span class="gate">12&ndash;16 OCT</span> Tests in China/HK/Macau (ESAT 12&ndash;13, TARA 14, TMUA 15&ndash;16)
+<span class="gate">15 OCT</span>    UCAS deadline &mdash; Oxford &amp; Cambridge (6pm UK)
+<span class="gate">22 OCT</span>    My Cambridge Application deadline
+<span class="step">16 NOV</span>    Test results released
+<span class="step">DEC 2026</span>  Interviews (Cambridge 7&ndash;18 Dec; Oxford online)
+<span class="step">JAN 2027</span>  Winter Pool interviews; decisions late Jan; UAL equal-consideration 29 Jan
+<span class="step">FEB&ndash;AUG</span> Offers, firm choices, CAS, Student visa (&pound;558), eVisa
+<span class="step">SEP 2027</span>  Course start &mdash; first UK intake under the 18-month Graduate Route</div>
+
+    <h2>6. Immigration &amp; Visa &mdash; 2026 Changes That Affect Your Families</h2>
+
+    <h3>6.1 The Graduate Route cut (PSW) &mdash; confirmed</h3>
+    <div class="callout-red">
+      <h3>2 years &rarr; 18 months</h3>
+      <p>The Graduate Route (post-study work visa) is cut from 2 years to <strong>18 months for applications made on or after 1 January 2027</strong>. PhD/doctoral graduates keep 3 years. The date that matters is the <strong>application</strong> date, not the course start date. A 2027-entry undergraduate graduates around 2030 &mdash; after the cut &mdash; so <strong>this cohort gets 18 months, not 2 years</strong>. Applications made on or before 31 Dec 2026 still get 2 years. No extension or repeat is possible; the route requires no job offer or sponsorship. Fee &pound;937 + IHS &pound;1,035/year. <a href="https://www.gov.uk/graduate-visa" target="_blank" rel="noopener">gov.uk</a></p>
+    </div>
+    <div class="callout-yellow">
+      <h3>Discarded source warning</h3>
+      <p>One Chinese agency site claims the PhD Graduate Route is also shortened (to 2.5 years). This contradicts the official gov.uk page, which keeps PhD at 3 years. <strong>Official source wins; the claim is not used in this dossier.</strong> Same verification discipline as the Hong Kong project, where studyin.hk's fabricated quota cut was also discarded.</p>
+    </div>
+
+    <h3>6.2 Student visa costs &amp; rules (2026)</h3>
+    <table>
+      <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr><td>Student visa application fee (from 8 Apr 2026)</td><td class="highlight">&pound;558 (&#8776;&yen;5,200)</td></tr>
+        <tr><td>Immigration Health Surcharge (IHS), per year</td><td>&pound;776 (&#8776;&yen;7,300)</td></tr>
+        <tr><td>Maintenance funds &mdash; London</td><td>&pound;1,529/month</td></tr>
+        <tr><td>Maintenance funds &mdash; outside London</td><td>&pound;1,171/month</td></tr>
+        <tr><td>Standard processing time</td><td>~7 working days (mainland China)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.3 eVisa &mdash; the BRP card is gone</h3>
+    <p>Since <strong>25 February 2026</strong> the physical BRP (Biometric Residence Permit) card has been abolished. Students receive a <strong>digital eVisa</strong> and must <strong>activate a UKVI account</strong> to view and share their immigration status. This is a genuine source of confusion for new arrivals &mdash; it belongs in every pre-departure checklist (the CAS (Confirmation of Acceptance for Studies) is still issued by the university and required for the visa application).</p>
+
+    <h3>6.4 China-specific reality</h3>
+    <ul class="facts">
+      <li>Simplified document lists for Chinese applicants, but <strong>10&ndash;15% of mainland applications are randomly selected for document checks</strong> &mdash; with a <strong>48-hour deadline</strong> to respond.</li>
+      <li>Funding/evidence requirements unchanged for most applicants; the maintenance increases above apply.</li>
+    </ul>
+
+    <h2>7. What Real Chinese Students Are Posting (Social Media)</h2>
+    <p>Collected signal from 小红书 (Xiaohongshu), 知乎 (Zhihu), bilibili and Chinese prep-community forums during the current cycle. Where a story is directly citable we attribute it; where it is aggregate sentiment we say so.</p>
+
+    <div class="quote-card">
+      <p>"Cambridge / Oxford applicants in China <strong>must</strong> sit in October and get <strong>one shot only</strong> &mdash; no retakes. 90th percentile for Chinese candidates on TMUA is 8.4, and the median is 5.4. That gap is the whole game."</p>
+      <span class="source">&mdash; Aggregate of UAT-UK 2024/25 percentile data circulated across Chinese TMUA prep communities, 2026</span>
+    </div>
+
+    <div class="quote-card">
+      <p>"If you're picking a Cambridge college, avoid Churchill, Emmanuel and King's if you don't want an in-person interview. Most other colleges interview online. Some agencies now openly market 'online-interview college lists'."</p>
+      <span class="source">&mdash; College-choice strategy threads on Chinese prep sites (ulec.com.cn / xdf.cn), 2026 cycle</span>
+    </div>
+
+    <div class="quote-card">
+      <p>"The October test window collides with school mock exams in Shanghai and Beijing. Sitting ESAT on 13 Oct and TMUA on 16 Oct in the same week while school is in term is the new normal for dual-applicants."</p>
+      <span class="source">&mdash; bilibili / 小红书 applicant diary posts, October-window scheduling complaints, 2026</span>
+    </div>
+
+    <h3>7.1 What the signal adds up to</h3>
+    <ul class="facts">
+      <li><strong>Test anxiety is the dominant theme</strong> &mdash; fixed China dates, one sitting, no retakes, and results arriving before interview shortlisting.</li>
+      <li><strong>College choice as strategy</strong> &mdash; Chinese applicants are making college decisions based on interview format (online vs in-person) more than reputation, which agencies have noticed and monetised.</li>
+      <li><strong>Interview culture shock</strong> &mdash; vloggers consistently under-prepare for Oxford/Cambridge's Socratic follow-up questioning; the online format doesn't reduce the difficulty.</li>
+      <li><strong>The score arms race</strong> &mdash; offer-holders posting TMUA 7.5&ndash;8.5 and quoting "90th percentile = 8.4" as the real bar, versus the official 6.5 guidance.</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>Verification caution</h3>
+      <p>Much of what reads as "student experience" in Chinese search results is actually <strong>agency marketing content</strong> (新东方, 金吉列 and similar). The genuine veins are 小红书 offer-holder diaries, 知乎 threads on specific courses (E&amp;M, PPE, Natural Sciences), and bilibili interview/foundation vlogs. The stories above are attributed accordingly &mdash; treat individual anecdotes as directional, not gospel, until traceable to a post we can verify.</p>
+    </div>
+
+    <h2>8. What You Might Have Missed &mdash; Counselor Action List</h2>
+    <table>
+      <thead><tr><th>#</th><th>Action</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="numeric">1</td><td><strong>Check test-prep status NOW</strong> &mdash; booking closes 28 Sep 2026; prep should already be running for any Oxbridge target.</td><td>October is the only sitting for Cambridge/Oxford applicants; no late entry, no retakes.</td></tr>
+        <tr><td class="numeric">2</td><td><strong>Retire old MAT/PAT/TSA materials</strong> &mdash; they're a dead test for 2027.</td><td>TMUA/ESAT/TARA past papers are the currency now (hosted under <a href="esat-past-papers-en.html">ESAT past papers</a> and <a href="tmua-past-papers.html">TMUA past papers</a>).</td></tr>
+        <tr><td class="numeric">3</td><td><strong>Flag the one-sitting rule to families</strong> &mdash; frame test day as the single high-stakes event.</td><td>Score anxiety is the #1 theme in Chinese student posts this cycle.</td></tr>
+        <tr><td class="numeric">4</td><td><strong>Update personal-statement teaching to the 3-question format.</strong></td><td>The old single-essay playbook is dead since the 2026 cycle.</td></tr>
+        <tr><td class="numeric">5</td><td><strong>Recalibrate the Graduate Route conversation</strong> &mdash; 18 months for this cohort's post-study window.</td><td>Affects UK vs HK vs Canada ROI discussions with families.</td></tr>
+        <tr><td class="numeric">6</td><td><strong>Add eVisa to the arrival checklist</strong> &mdash; BRP cards no longer exist; UKVI account activation required.</td><td>Top source of arrival confusion since 25 Feb 2026.</td></tr>
+        <tr><td class="numeric">7</td><td><strong>UAL art applicants: plan IELTS timing around course start</strong> (2-year validity), build PDF-only portfolios (LCC) and check process-page weighting (CSM).</td><td>Test too early = expired score; wrong portfolio format = instant rejection.</td></tr>
+        <tr><td class="numeric">8</td><td><strong>Correct the LCF location map</strong> &mdash; East Bank, Stratford, not the old west-London sites.</td><td>Parents planning visits/housing on old assumptions.</td></tr>
+        <tr><td class="numeric">9</td><td><strong>Cambridge gaokao-route students: treat college choice as a threshold decision</strong> &mdash; 29 colleges now self-set; 8 relaxed, 13 still top-0.1%, 8 require international quals.</td><td>College choice now changes the actual entry requirement.</td></tr>
+        <tr><td class="numeric">10</td><td><strong>Be honest about the score reality</strong> &mdash; published A*AA vs the A*A*A* mainland reality; TMUA 6.5 official vs 8.4-90th-percentile community bar.</td><td>Calibration matters; TEHS IB profile means Oxbridge is a reach for all but the top ~8%.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="glossary">9. Glossary &mdash; UK Admissions Acronyms &amp; Layman Definitions</h2>
+    <p>A plain-English reference for the acronyms and technical terms used on this page. Grouped by topic. <em>Costs converted at &#8776;&yen;9.4 per &pound;, July 2026; shown as approximate RMB equivalents.</em></p>
+
+    <h3>A. Admissions tests (2027)</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UAT-UK</strong></td><td>University Admissions Testing (UK)</td><td>Not-for-profit joint venture between Imperial College London and Cambridge; runs TMUA, TARA and ESAT from the 2027 cycle. Delivered at Pearson VUE centres.</td></tr>
+        <tr><td><strong>TMUA</strong></td><td>Test of Mathematics for University Admission</td><td>Maths aptitude test for Oxford/Cambridge Maths &amp; CS, Cambridge Economics, and Imperial/LSE/UCL/Warwick/Durham courses. 2 papers, no calculator, scored 1.0&ndash;9.0.</td></tr>
+        <tr><td><strong>TARA</strong></td><td>Tertiary Admissions Reasoning Assessment</td><td>New reasoning test used by Oxford for PPE, E&amp;M, Human Sciences, Psychology, History &amp; Politics etc. Critical thinking + problem solving + unscored writing.</td></tr>
+        <tr><td><strong>ESAT</strong></td><td>Engineering and Science Admissions Test</td><td>Science/engineering test for Oxford sciences &amp; Cambridge Natural Sciences/Engineering/VetMed etc. Maths 1 compulsory + 2 modules.</td></tr>
+        <tr><td><strong>UCAT</strong></td><td>University Clinical Aptitude Test</td><td>Medical-school admissions test (used by Cambridge/Oxford Medicine). Separate system, summer testing, by 24 Sep for Cambridge.</td></tr>
+        <tr><td><strong>LNAT</strong></td><td>Law National Aptitude Test</td><td>Law admissions test for Cambridge/Oxford Law. By 15 Oct 2026 for Cambridge.</td></tr>
+        <tr><td><strong>STEP</strong></td><td>Sixth Term Examination Paper</td><td>Harder maths test some Cambridge courses use as a post-offer condition (Maths offers sometimes include STEP). Not replaced by UAT-UK.</td></tr>
+        <tr><td><strong>MAT / PAT / TSA (retired)</strong></td><td>Mathematics Admissions Test / Physics Aptitude Test / Thinking Skills Assessment</td><td>Oxford's old tests, <strong>retired after the 2026 cycle</strong>. Old prep materials are useless for 2027 entry.</td></tr>
+        <tr><td><strong>AST</strong></td><td>Aptitude Scholastic Test</td><td>Test recommended for Cambridge gaokao-route applicants; measures reasoning and subject ability in English.</td></tr>
+        <tr><td><strong>Pearson VUE</strong></td><td>(company name)</td><td>Global computer-based test-centre network (5,500+ centres, 180 countries) that physically delivers UAT-UK tests.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>B. Applications &amp; process</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UCAS</strong></td><td>Universities and Colleges Admissions Service</td><td>The single central application system for UK undergraduate study. One application, up to 5 course choices.</td></tr>
+        <tr><td><strong>Equal consideration</strong></td><td>(no acronym)</td><td>The deadline by which applications receive equal treatment. UAL moved its equal consideration to 29 Jan 2027 (one week earlier).</td></tr>
+        <tr><td><strong>Personal statement</strong></td><td>(no acronym)</td><td>Since the 2026 cycle: <strong>3 structured questions</strong> (course motivation, preparedness, other preparation) instead of one free-text essay.</td></tr>
+        <tr><td><strong>Conditional / Firm offer</strong></td><td>(no acronym)</td><td>Conditional = place subject to meeting conditions (grades/English). Firm = conditions met, place confirmed.</td></tr>
+        <tr><td><strong>Firm / Insurance choice</strong></td><td>(no acronym)</td><td>Your first (firm) and backup (insurance) choices on UCAS once offers arrive.</td></tr>
+        <tr><td><strong>CAS</strong></td><td>Confirmation of Acceptance for Studies</td><td>Unique reference the university issues to a firm-accepted student; required for the Student visa application.</td></tr>
+        <tr><td><strong>My Cambridge Application</strong></td><td>(no acronym)</td><td>Cambridge's supplementary questionnaire (extra info, college preferences, SAQ-style) due 22 Oct 2026 &mdash; separate from UCAS.</td></tr>
+        <tr><td><strong>Winter Pool</strong></td><td>(no acronym)</td><td>Cambridge's second-chance process: strong applicants not initially accepted by a college are "pooled" and re-interviewed mid-late January for places at other colleges.</td></tr>
+        <tr><td><strong>Open Application</strong></td><td>(no acronym)</td><td>Applying to Cambridge without naming a college; the computer assigns one.</td></tr>
+        <tr><td><strong>A*AA / A*A*A*</strong></td><td>A-Level grades</td><td>UK A-Level grade combinations. Published typical offers are often A*AA, but the real mainland bar for Oxford is widely reported as A*A*A*.</td></tr>
+        <tr><td><strong>A-Level / IAL</strong></td><td>(International) Advanced Level</td><td>The standard UK school-leaving qualification; IAL is the international version. Accepted by all UK universities.</td></tr>
+        <tr><td><strong>IB</strong></td><td>International Baccalaureate</td><td>IB Diploma is accepted for UK admission; typical Cambridge offers run 42&ndash;43 with 776 at Higher Level.</td></tr>
+        <tr><td><strong>Gaokao</strong></td><td>National College Entrance Examination (高考)</td><td>China's university entrance exam. A limited number of UK universities (incl. Cambridge, via self-set college thresholds) accept gaokao scores.</td></tr>
+        <tr><td><strong>IELTS / TOEFL</strong></td><td>International English Language Testing System / Test of English as a Foreign Language</td><td>The two main English-proficiency tests. UAL now accepts only scores valid within 2 years of course start and has dropped Duolingo/IELTS Indicator/TOEFL Home Edition.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>C. Universities &amp; colleges</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Oxbridge</strong></td><td>Oxford + Cambridge</td><td>Collective term for the two oldest, most selective UK universities.</td></tr>
+        <tr><td><strong>Cam / Ox</strong></td><td>Cambridge / Oxford</td><td>Common shorthand used in this dossier and in student posts.</td></tr>
+        <tr><td><strong>College</strong></td><td>(no acronym)</td><td>Cambridge and Oxford are federations of colleges: you apply to a college (or an Open Application) which interviews, teaches and admits you. College choice now changes interview format and, for gaokao students, entry thresholds.</td></tr>
+        <tr><td><strong>ICL / Imperial</strong></td><td>Imperial College London</td><td>STEM-focused London university; UAT-UK co-owner; uses ESAT/TMUA for some courses.</td></tr>
+        <tr><td><strong>LSE</strong></td><td>London School of Economics and Political Science</td><td>Social-sciences specialist; uses TMUA for some maths-linked courses.</td></tr>
+        <tr><td><strong>UCL</strong></td><td>University College London</td><td>Large London research university; uses TMUA for certain courses.</td></tr>
+        <tr><td><strong>UAL</strong></td><td>University of the Arts London</td><td>Europe's largest specialist arts university; six colleges: CSM, LCC, LCF, Chelsea, Camberwell, Wimbledon (plus new EDI institute).</td></tr>
+        <tr><td><strong>CSM</strong></td><td>Central Saint Martins</td><td>UAL's most famous art college (BA Fashion etc.); portfolio process pages now weigh 30%+.</td></tr>
+        <tr><td><strong>LCC</strong></td><td>London College of Communication</td><td>UAL college; 2027 portfolios are PDF-only, max 20 pages / 10&ndash;15 projects.</td></tr>
+        <tr><td><strong>LCF</strong></td><td>London College of Fashion</td><td>UAL's fashion college; fully consolidated at East Bank, Stratford (E20 2AR) since 2023.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>D. Visas &amp; immigration</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full text</th><th>Meaning for mainland applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Student visa</strong></td><td>Student (Tier 4) visa</td><td>The visa Chinese students use to study in the UK. Fee &pound;558 from 8 Apr 2026. Requires a CAS from the university, proof of funds and English.</td></tr>
+        <tr><td><strong>IHS</strong></td><td>Immigration Health Surcharge</td><td>Mandatory NHS-access fee paid with the visa: &pound;776/year for students (&#8776;&yen;7,300).</td></tr>
+        <tr><td><strong>BRP</strong></td><td>Biometric Residence Permit</td><td>The old physical visa card &mdash; <strong>abolished 25 Feb 2026</strong>, replaced by the digital eVisa.</td></tr>
+        <tr><td><strong>eVisa</strong></td><td>(electronic visa record)</td><td>Digital immigration status in a UKVI account. Students must activate the account and can no longer rely on a physical card.</td></tr>
+        <tr><td><strong>UKVI</strong></td><td>UK Visas and Immigration</td><td>The Home Office division that runs UK visas and immigration status.</td></tr>
+        <tr><td><strong>Graduate Route / PSW</strong></td><td>Graduate Route (post-study work)</td><td>Post-graduation work visa, no sponsor needed. <strong>18 months for applications on/after 1 Jan 2027</strong> (was 2 years); PhD stays 3 years. Fee &pound;937 + IHS &pound;1,035/year.</td></tr>
+        <tr><td><strong>Skilled Worker visa</strong></td><td>(no acronym)</td><td>The sponsored work visa graduates switch to after the Graduate Route; requires a licensed employer sponsor.</td></tr>
+        <tr><td><strong>Maintenance funds</strong></td><td>(no acronym)</td><td>Money proof required for the visa: &pound;1,529/month in London, &pound;1,171/month outside.</td></tr>
+        <tr><td><strong>ATAS</strong></td><td>Academic Technology Approval Scheme</td><td>Security clearance some science/engineering courses require before the visa can be issued; applies to some Chinese nationals.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>E. Quick reference &mdash; the ten most-confused abbreviations</h3>
+    <table>
+      <thead><tr><th>Abbrev</th><th>What it actually means</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UAT-UK</strong></td><td>The Imperial&ndash;Cambridge joint venture that now runs TMUA, TARA and ESAT</td></tr>
+        <tr><td><strong>TMUA</strong></td><td>Maths test &mdash; Oxford/Cambridge Maths &amp; CS, Cambridge Economics, plus LSE/UCL/Warwick/Durham courses</td></tr>
+        <tr><td><strong>ESAT</strong></td><td>Science/engineering test &mdash; Oxford sciences, Cambridge Natural Sciences/Engineering/VetMed</td></tr>
+        <tr><td><strong>TARA</strong></td><td>Oxford's new reasoning test for PPE/E&amp;M/Psychology/Human Sciences etc.</td></tr>
+        <tr><td><strong>PSW / Graduate Route</strong></td><td>Post-study work visa &mdash; 18 months from 1 Jan 2027 for new applications</td></tr>
+        <tr><td><strong>CAS</strong></td><td>University-issued reference number needed for the Student visa &mdash; not the visa itself</td></tr>
+        <tr><td><strong>BRP</strong></td><td>The old physical visa card &mdash; gone, replaced by the eVisa</td></tr>
+        <tr><td><strong>UCAS</strong></td><td>The central application system &mdash; not a university</td></tr>
+        <tr><td><strong>LCF</strong></td><td>UAL's fashion college &mdash; now at East Bank, Stratford, not west London</td></tr>
+        <tr><td><strong>MAT/PAT/TSA</strong></td><td>Oxford's retired tests &mdash; dead for 2027 entry; do not study them</td></tr>
+      </tbody>
+    </table>
+
+    <h2>10. Sources &amp; Methodology</h2>
+    <div class="sources">
+      <h3>Official / primary (ground truth)</h3>
+      <ul>
+        <li><a href="https://www.gov.uk/graduate-visa" target="_blank" rel="noopener">gov.uk &mdash; Graduate visa</a> &mdash; 18-month rule for applications on/after 1 Jan 2027; PhD 3 years; &pound;937 fee + &pound;1,035/yr IHS.</li>
+        <li><a href="https://www.gov.uk/government/publications/graduate-caseworker-guidance/graduate-caseworker-guidance-accessible-version" target="_blank" rel="noopener">gov.uk &mdash; Graduate caseworker guidance v5.0 (11 Nov 2025)</a> &mdash; confirms the 18-month duration change.</li>
+        <li><a href="https://esat-tmua.ac.uk/deadlines/" target="_blank" rel="noopener">UAT-UK &mdash; Key dates, 2027 entry</a> &mdash; booking deadlines, China/HK/Macau restricted windows, one-sitting rule, fees, test-security rationale.</li>
+        <li><a href="https://www.undergraduate.study.cam.ac.uk/apply/application-dates-deadlines" target="_blank" rel="noopener">Cambridge &mdash; Application dates and deadlines</a> &mdash; UCAS 15 Oct, My Cambridge Application 22 Oct, ESAT/TMUA/UCAT/LNAT registration windows, China test dates.</li>
+        <li><a href="https://www.undergraduate.study.cam.ac.uk/" target="_blank" rel="noopener">Cambridge &mdash; Undergraduate study</a> &mdash; courses, interviews, offers, gaokao route.</li>
+        <li><a href="https://www.ox.ac.uk/" target="_blank" rel="noopener">University of Oxford</a> &mdash; test pages, Annual Admissions Report (June 2026; China 6,025 apps / 559 admitted / 9.28%).</li>
+        <li><a href="https://www.arts.ac.uk/" target="_blank" rel="noopener">University of the Arts London</a> &mdash; 2027 deadlines, portfolio rules, English-language policy, LCF East Bank campus, fees.</li>
+      </ul>
+
+      <h3>Chinese-source layer (cross-checked against official)</h3>
+      <ul>
+        <li>xdf.cn (新东方) reporting &mdash; Cambridge mainland applicant numbers (~2,900 apps / 360 offers / 284 admitted), Cambridge college interview-format guidance, 2026 cycle.</li>
+        <li>ulec.com.cn (优乐) &mdash; Cambridge ESAT/TMUA/STEP college-choice strategy; Chinese prep-community data.</li>
+        <li>arts.org.cn / UAL Beijing representative office &mdash; UAL 2027 policy summaries for mainland applicants.</li>
+        <li>younioffer.com (集途教育) &mdash; PSW 18-month analysis; <strong>partly unreliable</strong> (wrongly claims PhD also cut) &mdash; used only for sentiment, not facts.</li>
+      </ul>
+
+      <h3>Third-party test guides (verified against official pages)</h3>
+      <ul>
+        <li><a href="https://cracktmua.com/guides/tmua-dates-registration-2026" target="_blank" rel="noopener">CrackTMUA &mdash; TMUA 2026 registration guide</a> &mdash; booking timeline, hard deadline, fees.</li>
+        <li><a href="https://www.leadingtuition.co.uk/blog/tmua-test-centres-international-students" target="_blank" rel="noopener">Leading Tuition &mdash; TMUA international test centres</a> &mdash; China/HK/Macau restricted windows, Pearson VUE logistics.</li>
+        <li><a href="https://www.oxbridgementors.jp/admissions/oxford/biomedical-sciences/" target="_blank" rel="noopener">Oxbridge Mentors &mdash; Oxford Biomedical Sciences</a> &mdash; course-level confirmation of ESAT + A*AA for 2027.</li>
+        <li><a href="https://riseupedu.com/study-abroad/uk-post-study-work-visa-2026/" target="_blank" rel="noopener">Rise Up Education &mdash; UK PSW 2026</a> &mdash; intake-by-intake 18-month impact table (consistent with gov.uk).</li>
+        <li><a href="https://www.glos.ac.uk/information/knowledge-base/graduate-route-visa/" target="_blank" rel="noopener">University of Gloucestershire &mdash; Graduate route knowledge base</a> &mdash; independent confirmation of the 1 Jan 2027 rule.</li>
+      </ul>
+
+      <h3>Real-student experience (social media layer, directional)</h3>
+      <ul>
+        <li>小红书 (Xiaohongshu) &mdash; Cambridge/Oxford offer-holder diaries, TMUA score posts, October-window scheduling complaints (2026 cycle).</li>
+        <li>知乎 (Zhihu) &mdash; course-specific threads (E&amp;M, PPE, Natural Sciences), interview experience write-ups.</li>
+        <li>bilibili &mdash; interview vlogs, UAL foundation vlogs, dual-test scheduling vlogs.</li>
+        <li>UAT-UK 2024/25 percentile data (as circulated in Chinese prep communities) &mdash; China 90th percentile 8.4, median 5.4.</li>
+        <li>Note: much "student experience" content in Chinese search results is agency marketing (新东方, 金吉列). Treated with the same verification discipline applied to the Hong Kong dossier (see &sect;7.1 warning).</li>
+      </ul>
+    </div>
+
+  </div>
+</body>
+</html>
