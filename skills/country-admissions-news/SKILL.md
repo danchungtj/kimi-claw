@@ -56,10 +56,13 @@ Research in parallel WebSearch batches, organized by the user's asks. Every clai
 - Fabricated or contradictory claims are **discarded and flagged with a yellow warning callout**, never repeated. Precedents:
   - studyin.hk fabricated a cut to HK's non-local cap (15–18%) contradicting the official 50% rule → discarded + flagged
   - A Chinese agency claimed the UK PhD Graduate Route drops to 2.5 years, contradicting gov.uk's 3 years → discarded + flagged
+  - Agency pages describe an "IC Foundation" (Imperial) and an "LSE IFP" that **do not exist as university-run products** — only UCL and KCL run their own IFPs → discarded + flagged
 - When official and Chinese sources disagree, **official wins**; say so in the page.
+- **Agency progression/acceptance stats are routinely inflated**: Chinese agency pages quoted UCL's UPC at 82–91% vs. UCL's official 62% (to UCL) / 79% (to UCL or Russell Group). Always compare agency-published rates against the university's own published figure before quoting either.
 
 **Coverage checklist (the standard sections):**
 - [ ] Application portal changes (new format, deadlines, equal consideration dates)
+- [ ] Foundation / pathway programmes when relevant (see "Foundation & pathway programmes" pattern below — used by gaokao-track families when A-level/IB/AP isn't held)
 - [ ] Admissions tests (new tests, retired tests, registration windows, restricted dates for China/HK/Macau, one-sitting rules, fees, score benchmarks)
 - [ ] Score requirements (published vs. real-world mainland bar — the gap is a known phenomenon)
 - [ ] University-specific deep dives (offer rates, interview formats, gaokao tiers, applicant numbers by country)
@@ -67,6 +70,19 @@ Research in parallel WebSearch batches, organized by the user's asks. Every clai
 - [ ] Immigration changes (visa fees, health surcharge, maintenance funds, post-study work routes, digital visa systems)
 - [ ] Real student stories from social media
 - [ ] Costs in original currency + RMB (≈¥, with conversion rate + date note)
+
+### Foundation & pathway programmes (the 预科 pattern)
+
+When the country has pre-degree "foundation" routes (UK IFP, INTO/Kaplan/Study Group pathways), build a dedicated section that separates fact from marketing. Canonical implementation: UK dossier §7. Key research angles:
+
+- **Domestic foundation ≠ international foundation.** Prove they're different products with a concrete quote (UK precedent: Bristol's domestic CertHE explicitly states it "cannot consider applications from applicants eligible for international 'overseas' fees"; SOAS runs two separate routes). Agencies blur this line to sell.
+- **Three business models, in a table:** (A) university-owned/taught, (B) provider-partnered (INTO/Kaplan/Study Group) taught by provider staff — with exceptions like Bristol where university academics teach, (C) independent multi-partner centres (ONCAMPUS). Columns: campus reality, who teaches, housing eligibility, progression guarantee.
+- **Elite-university reality check:** only UCL and KCL run their own IFPs among the most selective UK unis; Oxford/Cambridge/Imperial/LSE have none (Oxford's foundation is UK-domiciled-only). Verify each claimed programme against the university's official page before listing it.
+- **Legitimacy investigations:** UK precedent = Sunday Times "Cash for courses" (Jan 2024) → QAA rapid review (found no systemic problem but flagged re-sit discrepancies) + HEPI data (business = 51% of foundation students, 73% at low-tariff institutions). Include the findings, don't repeat the headlines.
+- **Chinese social-media sentiment layer:** 知乎/小红书 tone is "necessary but choose carefully"; themes = progression anxiety, 双录取 (dual/package offer) as the safe option, UKVI IELTS (not general IELTS) for the Student visa, mockery of China-based agency "预科" courses as language training.
+- **Red-flag checklist callout (red):** inflated progression stats vs. official numbers, "guaranteed admission" claims, commission-steered free advisors, business-pathway overcrowding.
+- **Application playbook:** apply via university portal vs. provider portal vs. UCAS (some, e.g. Southampton, have a UCAS code); deadlines table; deposits; tuition in original currency + RMB.
+- **TEHS framing:** IB Diploma = direct entry, no IFP needed; IFPs matter only for gaokao-track relatives, contingency planning, and debunking agent proposals.
 
 ### Phase 3: Build the HTML Page
 
@@ -97,6 +113,13 @@ Research in parallel WebSearch batches, organized by the user's asks. Every clai
 3. Add a **hub card** to `research/admissions/index.html` and update the count line
 4. If any images were added: compress to <100KB (scripts/compress.py), reference the `.jpg`, and confirm they are staged (`git status` shows `A`, not `??`)
 5. Commit locally; **do not push unless Daniel says "push"**
+
+**Section renumbering discipline (when inserting a new section mid-page):**
+- Inserting a section shifts every number after it. After any insert, grep all `<h2>` and `<h3>` headers, all `&sect;N` cross-references, the hero "Bottom Line", the scope/description paragraph, the TOC (if any), and any `id="..."` anchor links.
+- Old section-internal subsections (e.g. former "7.1" now living inside "8") must be renumbered too — easy to miss.
+- Verify each renumber by re-reading the edited regions; the first grep pass won't always catch everything.
+
+**Editing rule: NEVER run parallel edits on the same HTML file.** Parallel `Edit` calls on one file race and silently revert each other (observed on the UK dossier: a tag edit and a scope-edit clobbered each other, losing one change). Make edits to the same file strictly sequentially, then re-read to confirm.
 
 ## Post-Push Checklist
 
