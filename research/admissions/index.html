@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>University Admissions — Research</title>
   <link rel="stylesheet" href="../index.css">
+  <style>
+    .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+    .card-grid-2 > .card { margin-bottom: 0; }
+    @media (max-width: 640px) { .card-grid-2 { grid-template-columns: 1fr; } }
+    .section-head { margin-top: 2.4rem; margin-bottom: 0.9rem; padding-bottom: 0.4rem; font-size: 1.02rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold, #d4af37); border-bottom: 1px solid var(--border, #30363d); }
+    .flag { display: block; width: 60px; height: 40px; margin-bottom: 0.7rem; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -14,15 +21,330 @@
     <header>
       <div class="tag-line">research / admissions</div>
       <h1>University Admissions</h1>
-      <p class="subtitle">Verified admissions research for TEHS students — IB Diploma, China, UK / US / Netherlands</p>
+      <p class="subtitle">Verified admissions research for TEHS students — IB Diploma, China, UK / US / Netherlands / Taiwan</p>
     </header>
 
-    <h2>7 bilingual guides · 2 past-paper archives · 4 dossiers (HK · UK · Malaysia · NZ)</h2>
+    <h2>17 dossiers (HK · UK · Malaysia · NZ · Singapore · Korea · Music/Piano · Macau · Australia · Canada · Netherlands · Taiwan · China 2+1/2+2/3+1 · International Competitions · Oxbridge · Art Programs (Animation/Illustration)) · 1 master calendar · 2 past-paper archives</h2>
+
+    <h3 class="section-head">Counselor Reference</h3>
+
+    <div class="card" onclick="location.href='master-calendar.html'">
+      <div class="card-meta">Aug 2, 2026 · July 2026 → June 2027 · <a href="master-calendar.html" class="lang-link">English</a> · <a href="master-calendar-zh.html" class="lang-link">中文版 (pending)</a></div>
+      <h3>📅 Master Admissions Calendar</h3>
+      <p>Every deadline, month by month. Filter by region; counselor actions only.</p>
+      <div class="tags">
+        <span class="tag">Master calendar</span>
+        <span class="tag">2026–27 cycle</span>
+        <span class="tag">Filters</span>
+        <span class="tag">Counselor actions</span>
+        <span class="tag">Priority colors</span>
+        <span class="tag">12 months</span>
+      </div>
+    </div>
+
+    <h3 class="section-head">Special Programs</h3>
+    <div class="card-grid-2">
+
+    <div class="card" onclick="location.href='oxbridge-admissions.html'">
+      <div class="card-meta">Aug 2, 2026 · Oxford &amp; Cambridge · <a href="oxbridge-admissions.html" class="lang-link">English</a> · <a href="oxbridge-admissions-zh.html" class="lang-link">中文版 (pending)</a></div>
+      <h3>🎓 Oxbridge Admissions (2027)</h3>
+      <p>The one-uni rule, tests, IB offers, and the 20 Jul booking trap.</p>
+      <div class="tags">
+        <span class="tag">Cambridge</span>
+        <span class="tag">Oxford</span>
+        <span class="tag">ESAT</span>
+        <span class="tag">TMUA</span>
+        <span class="tag">TARA</span>
+        <span class="tag">LNAT</span>
+        <span class="tag">UCAT</span>
+        <span class="tag">IB 41–42 / 776</span>
+        <span class="tag">Tianjin</span>
+        <span class="tag">Counselor action list</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='cn-2plus1-programs.html'">
+      <div class="card-meta">Aug 1, 2026 · China (mainland) · <a href="cn-2plus1-programs.html" class="lang-link">English</a> · <a href="cn-2plus1-programs-zh.html" class="lang-link">中文版</a></div>
+      <h3>🇨🇳 China 2+1 / 2+2 / 3+1 Transfers</h3>
+      <p>计划外 transfer map — no gaokao needed.</p>
+      <div class="tags">
+        <span class="tag">China</span>
+        <span class="tag">2+2</span>
+        <span class="tag">3+1</span>
+        <span class="tag">计划外</span>
+        <span class="tag">SQA HND</span>
+        <span class="tag">S11 wall</span>
+        <span class="tag">留服認證</span>
+        <span class="tag">No gaokao</span>
+        <span class="tag">Costs in RMB</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='music-piano-mainland-admissions.html'">
+      <div class="card-meta">Aug 1, 2026 · Music / Piano · <a href="music-piano-mainland-admissions.html" class="lang-link">English</a> · <a href="music-piano-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
+      <h3>🎹 Piano &amp; Classical Music</h3>
+      <p>Audition-first dossier across US/UK/Canada/HK/SG.</p>
+      <div class="tags">
+        <span class="tag">Music</span>
+        <span class="tag">Piano</span>
+        <span class="tag">Juilliard</span>
+        <span class="tag">Curtis</span>
+        <span class="tag">RCM</span>
+        <span class="tag">Guildhall</span>
+        <span class="tag">McGill</span>
+        <span class="tag">HKAPA</span>
+        <span class="tag">Yong Siew Toh</span>
+        <span class="tag">Audition</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='art-programs-mainland-admissions.html'">
+      <div class="card-meta">Aug 3, 2026 · Special Programs · <a href="art-programs-mainland-admissions.html" class="lang-link">English</a> · <span style="color:#8b949e;opacity:0.6;">中文版 (pending)</span></div>
+      <h3>🎨 Animation &amp; Illustration (2027)</h3>
+      <p>Gold-tier art schools in Japan, HK, Singapore, UK &amp; US — portfolio, IELTS, costs.</p>
+      <div class="tags">
+        <span class="tag">Animation</span>
+        <span class="tag">Illustration</span>
+        <span class="tag">Japan</span>
+        <span class="tag">Kyoto Seika</span>
+        <span class="tag">Hong Kong</span>
+        <span class="tag">Singapore</span>
+        <span class="tag">UAL</span>
+        <span class="tag">CalArts</span>
+        <span class="tag">RISD</span>
+        <span class="tag">SCAD</span>
+        <span class="tag">Portfolio</span>
+        <span class="tag">IELTS</span>
+      </div>
+    </div>
+
+    </div>
+
+    <h3 class="section-head">Countries</h3>
+    <div class="card-grid-2">
+
+    <div class="card" onclick="location.href='au-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#012169"/>
+        <rect width="30" height="20" fill="#012169"/>
+        <path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" stroke-width="4"/>
+        <path d="M0 0 L30 20 M30 0 L0 20" stroke="#E4002B" stroke-width="2"/>
+        <path d="M15 0 V20 M0 10 H30" stroke="#fff" stroke-width="6"/>
+        <path d="M15 0 V20 M0 10 H30" stroke="#E4002B" stroke-width="3.5"/>
+        <g fill="#fff">
+          <path d="M41 9 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1 z"/>
+          <path d="M49 16 l0.9 2 2 0.9 -2 0.9 -0.9 2 -0.9 -2 -2 -0.9 2 -0.9 z"/>
+          <path d="M36 20 l0.9 2 2 0.9 -2 0.9 -0.9 2 -0.9 -2 -2 -0.9 2 -0.9 z"/>
+          <path d="M42 29 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1 z"/>
+          <path d="M49 25 l0.7 1.6 1.6 0.7 -1.6 0.7 -0.7 1.6 -0.7 -1.6 -1.6 -0.7 1.6 -0.7 z"/>
+        </g>
+      </svg>
+      <div class="card-meta">Aug 1, 2026 · Australia · <a href="au-mainland-admissions.html" class="lang-link">English</a> · <a href="au-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
+      <h3>Australia (2027 Entry)</h3>
+      <p>The most accessible Go8 route — IB accepted, rolling admission.</p>
+      <div class="tags">
+        <span class="tag">Australia</span>
+        <span class="tag">Go8</span>
+        <span class="tag">IB→ATAR</span>
+        <span class="tag">Subclass 500</span>
+        <span class="tag">485 visa</span>
+        <span class="tag">PR / 189 / 190</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='ca-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#fff"/>
+        <rect width="14" height="40" fill="#D80621"/>
+        <rect x="46" width="14" height="40" fill="#D80621"/>
+        <path fill="#D80621" d="M30 6 l1.9 3.7 4 -0.7 -2.6 3 2.5 3.2 -3.9 -0.5 -0.6 4 -1.3 -2.7 -1.3 2.7 -0.6 -4 -3.9 0.5 2.5 -3.2 -2.6 -3 4 0.7 z"/>
+      </svg>
+      <div class="card-meta">Aug 1, 2026 · Canada · <a href="ca-mainland-admissions.html" class="lang-link">English</a> · <a href="ca-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
+      <h3>Canada (2027 Entry)</h3>
+      <p>Most PR-plausible destination, but the 2024–26 caps changed the rules.</p>
+      <div class="tags">
+        <span class="tag">Canada</span>
+        <span class="tag">Study permit cap</span>
+        <span class="tag">PAL / TAL</span>
+        <span class="tag">PGWP / CLB 7</span>
+        <span class="tag">PR / CEC</span>
+        <span class="tag">SOWP</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='nl-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="13.3" fill="#AE1C28"/>
+        <rect y="13.3" width="60" height="13.4" fill="#fff"/>
+        <rect y="26.7" width="60" height="13.3" fill="#21468B"/>
+      </svg>
+      <div class="card-meta">Aug 1, 2026 · Netherlands · <a href="nl-mainland-admissions.html" class="lang-link">English</a> · <span style="color:#8b949e;opacity:0.6;">中文版 (pending)</span></div>
+      <h3>Netherlands (2027 Entry)</h3>
+      <p>High-value option — 9 top-200 unis, admits IB 27–30.</p>
+      <div class="tags">
+        <span class="tag">Netherlands</span>
+        <span class="tag">Studielink</span>
+        <span class="tag">Numerus fixus</span>
+        <span class="tag">WO / HBO</span>
+        <span class="tag">Wageningen 3+2</span>
+        <span class="tag">MVV / IND</span>
+        <span class="tag">Orientation Year</span>
+        <span class="tag">Housing crisis</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='tw-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#FE0000"/>
+        <rect width="30" height="20" fill="#000095"/>
+        <g transform="translate(15 10)" fill="#fff">
+          <circle r="3"/>
+          <g stroke="#fff" stroke-width="1.4">
+            <path d="M0 -5.5 V -9 M0 5.5 V 9 M-5.5 0 H -9 M5.5 0 H 9 M-3.9 -3.9 L -6.4 -6.4 M3.9 -3.9 L 6.4 -6.4 M-3.9 3.9 L -6.4 6.4 M3.9 3.9 L 6.4 6.4"/>
+          </g>
+        </g>
+      </svg>
+      <div class="card-meta">Aug 1, 2026 · Taiwan · <a href="tw-mainland-admissions.html" class="lang-link">English</a> · <span style="color:#8b949e;opacity:0.6;">中文版 (pending)</span></div>
+      <h3>Taiwan (2027 Entry)</h3>
+      <p>Degree door closed (2020 suspension); exchange only.</p>
+      <div class="tags">
+        <span class="tag">Taiwan</span>
+        <span class="tag">陸生</span>
+        <span class="tag">2020 suspension</span>
+        <span class="tag">入臺證</span>
+        <span class="tag">No-work rule</span>
+        <span class="tag">中文A1 advantage</span>
+        <span class="tag">留服認證</span>
+        <span class="tag">Exchange route</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='mo-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#007E3A"/>
+        <path fill="#fff" d="M30 11 c-2.3 0 -4.2 1.7 -4.2 3.8 0 0.6 0.1 1.2 0.3 1.7 -1.4 -0.4 -2.7 0.5 -2.7 1.9 0 1 1.3 2.1 2.7 2.5 -0.4 2.1 1.9 3.8 3.9 3.8 s4.3 -1.7 3.9 -3.8 c1.4 -0.4 2.7 -1.5 2.7 -2.5 0 -1.4 -1.3 -2.3 -2.7 -1.9 0.2 -0.5 0.3 -1.1 0.3 -1.7 0 -2.1 -1.9 -3.8 -4.2 -3.8 z"/>
+        <rect x="23" y="22" width="14" height="2.2" rx="1.1" fill="#fff"/>
+        <circle cx="30" cy="26.5" r="2.6" fill="#FFE000"/>
+        <g fill="#FFE000">
+          <circle cx="30" cy="23.6" r="1.1"/>
+          <circle cx="32.4" cy="26.5" r="1.1"/>
+          <circle cx="27.6" cy="26.5" r="1.1"/>
+          <circle cx="31.3" cy="28.8" r="1.1"/>
+          <circle cx="28.7" cy="28.8" r="1.1"/>
+        </g>
+      </svg>
+      <div class="card-meta">Aug 1, 2026 · Macau · <a href="mo-mainland-admissions.html" class="lang-link">English</a> · <a href="mo-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
+      <h3>Macau (2027 Entry)</h3>
+      <p>IB/A-Level route closed for mainland passports; gaokao only.</p>
+      <div class="tags">
+        <span class="tag">Macau</span>
+        <span class="tag">UM</span>
+        <span class="tag">MUST</span>
+        <span class="tag">MPU</span>
+        <span class="tag">UTM</span>
+        <span class="tag">Gaokao</span>
+        <span class="tag">D endorsement</span>
+        <span class="tag">逗留特别许可</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='kr-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#fff"/>
+        <g transform="translate(30 20)">
+          <circle r="9" fill="#fff" stroke="#000" stroke-width="0.4"/>
+          <path d="M0 0 A9 9 0 0 1 0 -9 A9 9 0 0 0 0 0 Z" fill="#CD2E3A"/>
+          <path d="M0 0 A9 9 0 0 1 0 9 A9 9 0 0 0 0 0 Z" fill="#0047A0"/>
+        </g>
+        <g stroke="#000" stroke-width="2">
+          <line x1="13" y1="10" x2="20" y2="10"/>
+          <line x1="13" y1="14" x2="20" y2="14"/>
+          <line x1="13" y1="18" x2="20" y2="18"/>
+          <line x1="40" y1="10" x2="47" y2="10"/>
+          <line x1="42.5" y1="14" x2="44.5" y2="14"/>
+          <line x1="40" y1="18" x2="47" y2="18"/>
+          <line x1="13" y1="22" x2="20" y2="22"/>
+          <line x1="15.5" y1="26" x2="17.5" y2="26"/>
+          <line x1="13" y1="30" x2="20" y2="30"/>
+          <line x1="40" y1="22" x2="47" y2="22"/>
+          <line x1="40" y1="26" x2="47" y2="26"/>
+          <line x1="42.5" y1="30" x2="44.5" y2="30"/>
+        </g>
+      </svg>
+      <div class="card-meta">Jul 31, 2026 · South Korea · <a href="kr-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
+      <h3>South Korea (2027 Entry)</h3>
+      <p>The cheapest serious option — SKY or English tracks.</p>
+      <div class="tags">
+        <span class="tag">South Korea</span>
+        <span class="tag">SKY</span>
+        <span class="tag">SNU</span>
+        <span class="tag">Korea University</span>
+        <span class="tag">Yonsei</span>
+        <span class="tag">UIC</span>
+        <span class="tag">TOPIK</span>
+        <span class="tag">D-2 visa</span>
+        <span class="tag">GKS</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='sg-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="20" fill="#EE2536"/>
+        <rect y="20" width="60" height="20" fill="#fff"/>
+        <path fill="#fff" d="M15 8 a6 6 0 0 0 0 12 a5.2 5.2 0 0 1 0 -12 z"/>
+        <g fill="#fff">
+          <circle cx="28.5" cy="6.5" r="1.5"/>
+          <circle cx="24.5" cy="9" r="1.5"/>
+          <circle cx="26" cy="13" r="1.5"/>
+          <circle cx="31" cy="13" r="1.5"/>
+          <circle cx="32.5" cy="9" r="1.5"/>
+        </g>
+      </svg>
+      <div class="card-meta">Jul 31, 2026 · Singapore · <a href="sg-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
+      <h3>Singapore (2027 Entry)</h3>
+      <p>IB score reality + the Tuition Grant bond decision.</p>
+      <div class="tags">
+        <span class="tag">Singapore</span>
+        <span class="tag">NUS</span>
+        <span class="tag">NTU</span>
+        <span class="tag">SMU</span>
+        <span class="tag">SUTD</span>
+        <span class="tag">Student's Pass</span>
+        <span class="tag">Tuition Grant</span>
+        <span class="tag">EP / COMPASS</span>
+        <span class="tag">Costs</span>
+      </div>
+    </div>
 
     <div class="card" onclick="location.href='nz-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#00247D"/>
+        <rect width="30" height="20" fill="#00247D"/>
+        <path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" stroke-width="4"/>
+        <path d="M0 0 L30 20 M30 0 L0 20" stroke="#CC142B" stroke-width="2"/>
+        <path d="M15 0 V20 M0 10 H30" stroke="#fff" stroke-width="6"/>
+        <path d="M15 0 V20 M0 10 H30" stroke="#CC142B" stroke-width="3.5"/>
+        <g>
+          <circle cx="44" cy="12" r="2.6" fill="#fff"/>
+          <circle cx="44" cy="12" r="1.6" fill="#CC142B"/>
+          <circle cx="52" cy="19" r="2.2" fill="#fff"/>
+          <circle cx="52" cy="19" r="1.3" fill="#CC142B"/>
+          <circle cx="39" cy="21" r="2.2" fill="#fff"/>
+          <circle cx="39" cy="21" r="1.3" fill="#CC142B"/>
+          <circle cx="47" cy="30" r="2.6" fill="#fff"/>
+          <circle cx="47" cy="30" r="1.6" fill="#CC142B"/>
+        </g>
+      </svg>
       <div class="card-meta">Jul 31, 2026 · New Zealand · <a href="nz-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
-      <h3>New Zealand University Admissions for Chinese Mainland Students — Complete Application Guide</h3>
-      <p>A complete application guide for mainland passport holders considering study in New Zealand — the only major destination whose immigration policy is <strong>loosening in 2026</strong>. Survey overview (all 8 public universities, QS rankings, 83,400 international students), what changed 2026/27 (25 hrs/week work, <strong>SMC 6-point residence reform with NZ master's = 6 points</strong>, regional 3-year Post-Study Work Visas, Green List +14 occupations), TEHS/IB fit, deep-dives on <strong>all eight universities</strong> (IB bars 24–33, IELTS, fees), the online-only student visa (NZD 850, NZD 20K/yr funds), the honest <strong>post-graduation residence ladder</strong> (PSWV → SMC 6-point → Resident Visa → PRV), housing in 5 cities, and complete cost analysis in RMB (≈¥70K–460K/year by programme), plus the Chinese social-media "黄金窗口" sentiment layer.</p>
+      <h3>New Zealand</h3>
+      <p>Loosening immigration; all 8 unis, IB 24–33.</p>
       <div class="tags">
         <span class="tag">New Zealand</span>
         <span class="tag">Auckland</span>
@@ -37,9 +359,36 @@
     </div>
 
     <div class="card" onclick="location.href='malaysia-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#fff"/>
+        <g fill="#CC0001">
+          <rect width="60" height="2.85"/>
+          <rect y="5.71" width="60" height="2.85"/>
+          <rect y="11.42" width="60" height="2.85"/>
+          <rect y="17.14" width="60" height="2.85"/>
+          <rect y="22.85" width="60" height="2.85"/>
+          <rect y="28.57" width="60" height="2.85"/>
+          <rect y="34.28" width="60" height="2.85"/>
+        </g>
+        <rect width="30" height="20" fill="#010066"/>
+        <path fill="#FFCC00" d="M12 10.5 a4 4 0 0 0 0 8 a3.3 3.3 0 0 1 0 -8 z"/>
+        <g fill="#FFCC00">
+          <circle cx="20" cy="10" r="2.3"/>
+          <g stroke="#FFCC00" stroke-width="1">
+            <line x1="20" y1="6.7" x2="20" y2="4.6"/>
+            <line x1="20" y1="13.3" x2="20" y2="15.4"/>
+            <line x1="16.7" y1="10" x2="14.6" y2="10"/>
+            <line x1="23.3" y1="10" x2="25.4" y2="10"/>
+            <line x1="17.7" y1="7.7" x2="16.2" y2="6.2"/>
+            <line x1="22.3" y1="7.7" x2="23.8" y2="6.2"/>
+            <line x1="17.7" y1="12.3" x2="16.2" y2="13.8"/>
+            <line x1="22.3" y1="12.3" x2="23.8" y2="13.8"/>
+          </g>
+        </g>
+      </svg>
       <div class="card-meta">Jul 31, 2026 · Malaysia · <a href="malaysia-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
-      <h3>Malaysia University Admissions for Chinese Mainland Students — Complete Application Guide</h3>
-      <p>A complete application guide for mainland passport holders considering bachelor's study in Malaysia: survey overview (public vs private vs branch campuses), what changed 2026/27 (simplified visa, 6% SST, new EP Foreign Graduate route), how the IB Diploma fits, deep-dives on <strong>UM, Monash Malaysia, Nottingham Malaysia, Taylor's, Sunway, UCSI</strong> (IB bars, fees, intakes), the full EMGS student visa process, the honest <strong>post-graduation visa &amp; PR ladder</strong> (Graduate Pass → Employment Pass → RP-T → PR, with the 24-month dead-end EP Foreign Graduate caveat), housing, complete cost analysis in RMB (&#8776;&yen;54K–230K/year by tier), and the legitimacy debate on Chinese social media.</p>
+      <h3>Malaysia</h3>
+      <p>Public, private &amp; branch campuses — simplified 2026 visa.</p>
       <div class="tags">
         <span class="tag">Malaysia</span>
         <span class="tag">UM</span>
@@ -54,9 +403,16 @@
     </div>
 
     <div class="card" onclick="location.href='uk-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#012169"/>
+        <path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/>
+        <path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/>
+        <path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="12"/>
+        <path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="6"/>
+      </svg>
       <div class="card-meta">Jul 31, 2026 · United Kingdom · <a href="uk-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
-      <h3>UK University Admissions for Chinese Mainland Students (2027 Entry)</h3>
-      <p>News &amp; experience aggregation for mainland passport holders applying to UK universities in the 2027 cycle. The <strong>UAT-UK test revolution</strong> (Oxford retires MAT/PAT/TSA; shared TMUA/TARA/ESAT on Pearson VUE; <strong>China-restricted October dates, one sitting, no retakes</strong>), Cambridge &amp; Oxford deep dives (tests, interviews, gaokao tiers, China stats), <strong>UAL 2027 changes</strong> (portfolio rules, IELTS 2-year validity, LCF at East Bank Stratford), UCAS 3-question personal statement, and the <strong>Graduate Route cut to 18 months</strong> — plus real Chinese student stories from social media.</p>
+      <h3>United Kingdom (2027 Entry)</h3>
+      <p>2027-cycle changes: UAT-UK, UAL portfolio, Graduate Route.</p>
       <div class="tags">
         <span class="tag">UK</span>
         <span class="tag">Cambridge</span>
@@ -70,9 +426,20 @@
     </div>
 
     <div class="card" onclick="location.href='hk-mainland-admissions.html'">
+      <svg class="flag" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="40" fill="#DE2910"/>
+        <g transform="translate(30 20)" fill="#fff">
+          <ellipse cx="0" cy="-6" rx="3" ry="5"/>
+          <ellipse cx="0" cy="-6" rx="3" ry="5" transform="rotate(72)"/>
+          <ellipse cx="0" cy="-6" rx="3" ry="5" transform="rotate(144)"/>
+          <ellipse cx="0" cy="-6" rx="3" ry="5" transform="rotate(216)"/>
+          <ellipse cx="0" cy="-6" rx="3" ry="5" transform="rotate(288)"/>
+        </g>
+        <circle cx="30" cy="20" r="2.4" fill="#DE2910"/>
+      </svg>
       <div class="card-meta">Jul 31, 2026 · Hong Kong · <a href="hk-mainland-admissions-zh.html" class="lang-link">中文版</a></div>
-      <h3>Hong Kong University Admissions for Mainland Chinese Students</h3>
-      <p>News &amp; experience aggregation for mainland passport holders applying to the 8 UGC-funded HK universities, 2023–2026 cycles. Annual quotas &amp; the 20%→40%→50% policy arc, <strong>per-university application volumes &amp; admit rates (2022/23 → 2025/26)</strong> showing demand outrunning the cap, the early-conditional-visa pattern (HKU/CUHK/HKUST/PolyU), <strong>multi-visa rules &amp; whether HKUST's 5-day deadline is strategic anti-juggling</strong>, deposit (留位费) refund strategies, housing odds, and argue/降con cases from real students.</p>
+      <h3>Hong Kong</h3>
+      <p>The quota arc, early-visa patterns, deposit strategy.</p>
       <div class="tags">
         <span class="tag">Hong Kong</span>
         <span class="tag">Mainland</span>
@@ -85,17 +452,27 @@
       </div>
     </div>
 
-    <div class="card" onclick="location.href='esat-china-guide-alina-2027.html'">
-      <div class="card-meta">July 9, 2026 · Cambridge · <a href="esat-china-guide-alina-2027-zh.html" class="lang-link">中文版</a></div>
-      <h3>ESAT China Guide — Alina 2027</h3>
-      <p>Cambridge Natural Sciences (Biological) admissions test guide for Chinese international applicants. October 2026 China-restricted dates, Pearson VUE registration, fees, ID requirements, preparation plan, and action checklist.</p>
+    </div>
+
+    <h3 class="section-head">Test Prep</h3>
+    <div class="card-grid-2">
+
+    <div class="card" onclick="location.href='international-competitions.html'">
+      <div class="card-meta">Aug 2, 2026 · International competitions · <a href="international-competitions.html" class="lang-link">English</a> · <a href="international-competitions-zh.html" class="lang-link">中文</a></div>
+      <h3>🏆 International Competitions (2026–27)</h3>
+      <p>Math, science &amp; UK admissions tests. Entry doors, BPhO cap, past papers.</p>
       <div class="tags">
-        <span class="tag">Cambridge</span>
-        <span class="tag">Natural Sciences</span>
-        <span class="tag">ESAT</span>
-        <span class="tag">China</span>
-        <span class="tag">2027 Entry</span>
-        <span class="tag">TEHS</span>
+        <span class="tag">Competitions</span>
+        <span class="tag">Euclid</span>
+        <span class="tag">AMC</span>
+        <span class="tag">BPhO</span>
+        <span class="tag">BBO</span>
+        <span class="tag">TMUA / ESAT / TARA</span>
+        <span class="tag">LNAT</span>
+        <span class="tag">UCAT</span>
+        <span class="tag">ASDAN</span>
+        <span class="tag">Past papers</span>
+        <span class="tag">Costs in RMB</span>
       </div>
     </div>
 
@@ -109,6 +486,38 @@
         <span class="tag">ENGAA</span>
         <span class="tag">NSAA</span>
         <span class="tag">Cambridge</span>
+      </div>
+    </div>
+
+    <div class="card" onclick="location.href='tmua-past-papers.html'">
+      <div class="card-meta">June 2026 · Past Papers</div>
+      <h3>TMUA Past Papers (2016–2023) — Download</h3>
+      <p>47 locally hosted PDFs: TMUA Paper 1 + Paper 2 (2016–2023), worked answers, answer keys, specimen papers, and content specification.</p>
+      <div class="tags">
+        <span class="tag">TMUA</span>
+        <span class="tag">Past Papers</span>
+        <span class="tag">Mathematics</span>
+        <span class="tag">Cambridge</span>
+        <span class="tag">Oxford</span>
+      </div>
+    </div>
+
+    </div>
+
+    <h3 class="section-head">Individual Student Plans</h3>
+    <div class="card-grid-2">
+
+    <div class="card" onclick="location.href='esat-china-guide-alina-2027.html'">
+      <div class="card-meta">July 9, 2026 · Cambridge · <a href="esat-china-guide-alina-2027-zh.html" class="lang-link">中文版</a></div>
+      <h3>ESAT China Guide — Alina 2027</h3>
+      <p>Cambridge Natural Sciences (Biological) admissions test guide for Chinese international applicants. October 2026 China-restricted dates, Pearson VUE registration, fees, ID requirements, preparation plan, and action checklist.</p>
+      <div class="tags">
+        <span class="tag">Cambridge</span>
+        <span class="tag">Natural Sciences</span>
+        <span class="tag">ESAT</span>
+        <span class="tag">China</span>
+        <span class="tag">2027 Entry</span>
+        <span class="tag">TEHS</span>
       </div>
     </div>
 
@@ -126,19 +535,6 @@
       </div>
     </div>
 
-    <div class="card" onclick="location.href='tmua-past-papers.html'">
-      <div class="card-meta">June 2026 · Past Papers</div>
-      <h3>TMUA Past Papers (2016–2023) — Download</h3>
-      <p>47 locally hosted PDFs: TMUA Paper 1 + Paper 2 (2016–2023), worked answers, answer keys, specimen papers, and content specification.</p>
-      <div class="tags">
-        <span class="tag">TMUA</span>
-        <span class="tag">Past Papers</span>
-        <span class="tag">Mathematics</span>
-        <span class="tag">Cambridge</span>
-        <span class="tag">Oxford</span>
-      </div>
-    </div>
-
     <div class="card" onclick="location.href='wageningen-university.html'">
       <div class="card-meta">2026 · Netherlands · <a href="wageningen-university-zh.html" class="lang-link">中文版</a></div>
       <h3>Wageningen University — 3+2 Pathway to Biosystems Engineering</h3>
@@ -152,6 +548,7 @@
       </div>
     </div>
 
+    </div>
 
     <footer>
       <p><a href="../index.html">&larr; Back to Research Library</a></p>
