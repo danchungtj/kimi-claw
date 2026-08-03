@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中国 2+1 / 2+2 / 3+1 中外转学项目（先国内、后出国）— 面向 TEHS 学生</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    @font-face { font-family: KaiTi; src: url('../../fonts/simkai.ttf'); }
+    body {
+      font-family: KaiTi, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .back-link { color: #8b949e; text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { color: #00d4aa; }
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; font-size: 0.875rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active { background: rgba(0, 212, 170, 0.2); color: #00d4aa; }
+    .post-date { font-size: 0.875rem; color: #8b949e; font-family: 'SF Mono', Monaco, monospace; }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 { margin-top: 0; color: #d4a84b; border: none; padding: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal { background: rgba(0, 212, 170, 0.08); border-left: 4px solid #00d4aa; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+    .callout-yellow { background: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+    .callout-red { background: rgba(248, 113, 113, 0.09); border-left: 4px solid #f87171; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 0.9rem; }
+    thead th { background: #161b22; color: #d4a84b; text-align: left; padding: 0.7rem 0.75rem; border-bottom: 2px solid #d4a84b; font-weight: 600; letter-spacing: 0.03em; }
+    tbody td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262d; color: #c9d1d9; vertical-align: top; }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card { background: #161b22; border: 1px solid #21262d; border-left: 3px solid #58a6ff; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+    .quote-card .source { display: block; margin-top: 0.5rem; color: #8b949e; font-size: 0.8rem; font-style: italic; }
+
+    .flow-diagram { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.85rem; color: #c9d1d9; line-height: 1.9; overflow-x: auto; white-space: pre; }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.6rem; }
+
+    .sources { font-size: 0.85rem; }
+    .sources ul { padding-left: 1.4rem; }
+    .sources li { margin-bottom: 0.45rem; color: #8b949e; }
+    .sources a { color: #00d4aa; }
+    h2 { border-bottom: 1px solid #21262d; padding-bottom: 0.4rem; color: #e6edf3; margin-top: 2.5rem; }
+    h3 { color: #e6edf3; margin-top: 1.75rem; }
+    h4 { color: #d4a84b; margin-top: 1.25rem; }
+    a { color: #00d4aa; }
+    .appendix { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">&larr; 大学申请研究</a>
+      <div class="lang-toggle">
+        <a href="cn-2plus1-programs.html">English</a>
+        <a href="cn-2plus1-programs-zh.html" class="active">中文</a>
+      </div>
+    </nav>
+
+    <h1>中国 2+1 / 2+2 / 3+1 中外转学项目 — "先国内、后出国"的路径</h1>
+    <p class="post-date" style="border-bottom: 1px solid #21262d; padding-bottom: 1rem; margin-bottom: 1.5rem;">
+      面向持中国大陆护照的 TEHS 学生（IB 文凭或 TEHS 高中文凭，不参加高考）· 2027 年入学 · 编制于 2026-08-01 · 附录含全部项目与链接
+    </p>
+
+    <div class="hero-bottom-line">
+      <h2>先说结论 — 先看这张诚实的地图</h2>
+      <p><strong>1. 决定一切的核心区分：计划内（统招 / 高考）vs 计划外（自主招生）。</strong> TEHS 学生不参加高考，因此计划内通道——需要高考成绩、发中方+外方双证——对 TEHS 关闭。TEHS 的全部选择在计划外（自主招生）：凭高中毕业材料（IB 文凭或 TEHS 中国高中文凭）申请，参加大学自设考试，最终获得外方大学学位，由教育部留学服务中心（CSCSE / 中留服）认证为等同于海外学位。</p>
+      <p><strong>2. 著名的"中国境内国际大学"（S11：上海纽约大学、昆山杜克大学、宁波诺丁汉大学、西交利物浦大学、香港中文大学（深圳）、香港科技大学（广州）等）在没有高考的情况下不对中国大陆护照学生开放。</strong> 经香港中文大学（深圳）官方招生问答核实：持大陆身份证/护照的考生仅能通过高考入学；国际考试成绩（SAT/ACT/A-level/IB）不作为他们的入学通道。任何中介宣称"IB 直通港中深"，都是在卖虚构。</p>
+      <p><strong>3. 对 TEHS 学生真正开放的选择，按推荐度排序：</strong>（a）<strong>顶尖 985/211 大学自办的 1+3 / 2+2 学分豁免项目</strong>（上外海外合作学院 → 澳国立/莫纳什/昆士兰；北外 → 伯明翰/诺丁汉/巴斯；上大悉尼工商学院 → 悉尼科技大学；贸大 2+2）——这是黄金梯队，真实可达，且比四年全出国省钱；（b）<strong>SQA HND 3+1</strong>（34 所留服注册的中国高校，对接英国院校）——真实但档次较低，有诚实的风险提示；（c）<strong>计划外市场上的其他一切</strong>——陷阱集中地（见 §8）。</p>
+      <p><strong>4. 陷阱密度才是真正的故事。</strong> 计划外市场靠中介佣金运转（"保录取"承诺），数以百计的小型学院出售"国际项目"，对接院校不明或无法核实；教育部在 2025–26 年终止了 <strong>286 个项目</strong>。对 TEHS 家庭的金科玉律是：<strong>只选大学自办的培训基地/留学中心项目，必须有具名、有排名的外方合作院校，并在教育部中外合作办学监管平台核实</strong>——其他一切都是彩票。</p>
+    </div>
+
+    <h2>1. 这些项目到底是什么 — 用大白话解释模式</h2>
+    <p>"2+1 / 2+2 / 3+1" 项目是指中国大学（或其国际教育学院 / 出国留学培训基地）开设的课程：<strong>先在国内学习，最后几年转学到国外</strong>。毕业时拿外方大学的学士学位（计划外），或中外双学位（计划内，TEHS 不可用）。结构如下：</p>
+    <div class="flow-diagram"><span class="step">模式一览（计划外 — TEHS 可用）</span>
+  1+3  → 国内 1 年（预科 + 大学学分）+ 国外 3 年    [上外 A 线、SILC IUP]
+  1.5+2→ 国内 1.5 年（大一学分豁免）+ 国外 2 年   [上外 莫纳什/昆士兰科技 线]
+  2+2  → 国内 2 年 + 国外 2 年  [最常见；北外、贸大、上财]
+  3+1  → 国内 3 年 + 国外 1 年（SQA HND "专升本"）[34 所留服学校]
+
+  <span class="gate">关键：计划外模式下，国内几年不产生中国学位。
+  毕业只拿一个外方学位 → 靠留服认证（CSCSE）= 等同于海外学位。</span></div>
+    <p>家庭（和 TEHS 学生）喜欢这条路的原因：国内几年费用只是海外一年的零头，出国前先练英语、建立大学学习能力，而且<strong>入学门槛确实低于直接申请国外大学</strong>——因为中方凭自设考试 + 高中成绩招生，而不是外国大学对 IB/成绩的硬性要求。对 IB 约 27–33 分或持有较强 TEHS 文凭的学生，顶尖计划外项目通常比从中学直接申请同一所国外大学<em>更容易</em>够到。</p>
+
+    <h2>2. 两条招生轨道 — 以及 TEHS 生活在哪一条</h2>
+    <table>
+      <thead><tr><th></th><th>计划内（统招）</th><th>计划外（自主招生）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>入学通道</strong></td><td>高考成绩，纳入全国/各省统招计划</td><td>大学自设入学考试/面试 + 高中毕业材料（IB、TEHS 文凭，高考成绩可作参考）</td></tr>
+        <tr><td><strong>TEHS 适配（无高考）</strong></td><td class="bad">关闭 — 高考是强制前提</td><td class="good">开放 — 这是 TEHS 的赛道</td></tr>
+        <tr><td><strong>毕业所得学位</strong></td><td>中国学位 + 中国文凭 + 外方学位（双证+外方）</td><td>只有外方学位；留服认证（CSCSE）= 等同于海外学位</td></tr>
+        <tr><td><strong>学籍注册</strong></td><td>学信网（全国学生学籍库）</td><td>仅注册于外方大学</td></tr>
+        <tr><td><strong>对考公 / 落户 / 国企就业</strong></td><td>顺畅（有国内学位）</td><td>凭留服认证 + 海归规则可行，但需逐城核实落户时长门槛（§4）</td></tr>
+        <tr><td><strong>谁在运营</strong></td><td>教育部批准的中外合作办学机构/项目（S11、上交密西根、浙大爱丁堡等）</td><td>大学的国际教育学院 / 出国留学培训基地 / 继续教育学院（留服注册基地）</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-red">
+      <h3>S11 之墙 — 已核实，非臆测</h3>
+      <p><strong>香港中文大学（深圳）官方招生问答，2026 年：</strong>"凡仅持有中国大陆身份证或护照的考生，报考我校的途径仅有'普通高等学校招生全国统一考试（高考）'。"——持大陆身份证/护照者只能经高考入学；国际考试成绩（SAT/ACT/A-level/IB）不作为他们的入学通道。同样结构适用于整个 S11 群体（上海纽约大学 / 昆山杜克 / 宁波诺丁汉 / 西交利物浦 / 港科大广州 / 港城大东莞 / 深圳北理莫斯科 / 温州肯恩 / 广东以色列理工）。<strong>TEHS 学生不能用 IB 进入这些大学。</strong> 任何中介提供"IB 直通港中深"，都是在卖虚构。</p>
+    </div>
+
+    <h2>3. TEHS 的资质到底处在什么位置（IB 文凭 vs TEHS 高中文凭）</h2>
+    <p>TEHS 的两种毕业凭证在计划外赛道都可用，但待遇不同：</p>
+    <ul class="facts">
+      <li><strong>IB 文凭（IBO 授权学校、完整 DP）：</strong> 最强凭证。顶尖项目（上外、SILC IUP）明确把"国际课程学生"列为招生对象，IB 学生常可免中方入学考试，或获得国内一年学分豁免。IB 约 28–33 分即达到或超过黄金梯队的一般门槛。</li>
+      <li><strong>TEHS 中国高中文凭（不参加高考）：</strong> 完全可用于计划外入学——这类项目招收应往届高中毕业生及同等学力者，多数用自己的英语测试替代高考。TEHS 文凭 + 成绩单 + 雅思/内测 = 标准申请材料包。</li>
+      <li><strong>诚实的提醒：</strong> 因为 TEHS 学生不参加高考，计划外是唯一对 TEHS 开放的大陆通道（计划内合作项目与 S11 之墙都关闭）。这不是短板，只是把决策空间限定在计划外——而计划外内部质量差异巨大（§8）。</li>
+    </ul>
+
+    <h2>4. 认证层（留服认证 / CSCSE）— 什么让外国学位在中国"算数"</h2>
+    <p>对计划外毕业生，<strong>中国教育部留学服务中心（CSCSE / 中留服）</strong>认证是考公、落户、国企就业及多数研究生院的通行证。四个条件决定认证能否成功：</p>
+    <ul class="facts">
+      <li><strong>（1）项目必须是注册的留学培训基地，或教育部备案的中外合作项目。</strong> 最安全的架构是教育部留学服务中心正式指定的<strong>出国留学培训基地</strong>（北外、上外即属首批）——留服本身运营基地，外方学位结构上即可认证。任何项目都应在<a href="https://www.crs.jsj.edu.cn/">教育部中外合作办学监管平台</a>核实。</li>
+      <li><strong>（2）外方合作院校必须是真实、受认可的高校。</strong> 具名、有排名的院校（澳国立、莫纳什、昆士兰、伯明翰、诺丁汉、巴斯、悉尼科技大学等）是安全的；"对接全球百强"而不具名，或在 QS/排名中查不到的合作学院，是第一个红旗。</li>
+      <li><strong>（3）真实境外学习时长。</strong> 留服要求真实境外就读——2+2 意味着 2 年境外须实际在境外。纯网课或"远程专升本"无法认证。北京/上海的落户方案按城市规则要求最低连续境外时长（通常整个学位累计约 360+ 天）；只有 1 年境外的 3+1 暴露最大——<strong>选 3+1 前务必核实所在城市的具体规则</strong>。</li>
+      <li><strong>（4）毕业学位必须是外方大学自己的学位。</strong> 必须持有具名合作方的学士学位证书；"高等教育文凭"或学院级证书（部分 HND 出口点）可能不算学士学位。</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>认证是挣来的，不是承诺的</h3>
+      <p>中介常打广告"教育部认证，回国考公考研无障碍"。机制是真的，但认证以上述四个条件为前提。安全与不安全的项目之间的差别恰恰是：<strong>基地注册的大学 + 具名有排名的合作方 + 真实的境外年限 + 合作方自己的学位</strong>。只要有一条被模糊化，就是家庭亏钱的开始。</p>
+    </div>
+
+    <h2>5. 为 TEHS 精选的项目 — 黄金梯队</h2>
+    <p>以下是能通过四条件检验（§4）、对 TEHS 背景真实可达、且把学生送进具名排名大学的项目。<strong>按外方出口质量 + TEHS 适配度排序。</strong></p>
+    <table>
+      <thead><tr><th>#</th><th>项目</th><th>模式</th><th>具名外方合作院校</th><th>国内费用 / 年</th><th>为什么适合 TEHS</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>上外海外合作学院（SISU）</strong> — 全国首个留服培训基地</td><td>1+3 / 1.5+2 / 2+2</td><td>澳国立（2026 QS 32）、莫纳什（2026 QS 36）、昆士兰（2026 QS 42）、阿德莱德；英国南安普顿、兰卡斯特；新西兰怀卡托</td><td>¥8.5万–10万</td><td>全名单外方出口最好；上外是留服首个培训基地（29 年，98% 获 2:1 以上）。学分豁免直入国外大二。收 IB 学生；语言可内测。</td></tr>
+        <tr><td>2</td><td><strong>北外出国留学培训基地（BFSU）</strong> — 英语国家 2+2 项目</td><td>2+2（1 年预科 + 1 年学分豁免）</td><td>伯明翰、诺丁汉、巴斯、萨里、东英吉利、皇家霍洛威、考文垂；澳：昆士兰、莫纳什、西澳</td><td>¥10.8万</td><td>北外是留服首批基地 + 北京雅思官方考点。明确招收高二结业/高三毕业及同等学力——TEHS 适配。免试条件：雅思 ≥4.5 或高考英语 ≥90（英国线）；否则北外英语入学测试。</td></tr>
+        <tr><td>3</td><td><strong>上海大学悉尼工商学院（SILC）</strong> — IUP 项目</td><td>1+3（悉尼科技大学）</td><td>悉尼科技大学（UTS，2025 QS 88）</td><td>¥7.8万（第 1 年）+ ¥5.2万（第 2 年）</td><td>上海大学自办学院；IUP 明确接受"国外高中毕业证书或同等学力"——同时覆盖 TEHS 的 IB 与中国文凭。入学考试 = 英语 + 中文/数学 + 面试。</td></tr>
+        <tr><td>4</td><td><strong>对外经济贸易大学国际本科直升班（UIBE）</strong></td><td>2+2</td><td>官方 PDF 未具名具体大学（"优先推荐"美国/澳/英/法合作院校）——须逐年核实具名合作校</td><td>¥8万–12万</td><td>贸大是 211/双一流；"直升班"结构以转学为导向。招收应往届高中毕业生 + 国际高中学生——TEHS 适配。明确主张留服战略合作。</td></tr>
+        <tr><td>5</td><td><strong>上海财经大学国际教育学院（SUFE）</strong></td><td>2+2 / SQA</td><td>英/澳/加合作院校（120+40+40 人招生，商科/金融/会计方向）</td><td>¥8.28万–9万</td><td>黄金梯队国内费用最低 + 211 品牌；IB 学生凭内测可入。合作方逐年核实后性价比最高。</td></tr>
+        <tr><td>6</td><td><strong>中国农业大学国际学院（ICB）</strong> &amp; <strong>吉林大学莱姆顿学院（JULC）</strong></td><td>2+2 / 4+0+转学</td><td>加拿大合作院校（阿尔伯塔级；逐年核实）</td><td>¥5万–9万</td><td>老牌、稳定的机构级合作学院；对加拿大方向学生最强。使用前务必核实当年具名合作方。</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.1 上外海外合作学院（SISU）— 旗舰中的旗舰</h3>
+    <p><strong>先看这里（官方文件 — 以下所有内容都指向这两份）：</strong> <a href="https://hwliuxue.shisu.edu.cn/jianzhang/12128.html">2026 年招生简章（第 30 届）（官方）</a> — 总文件，列出全部 7 大项目族（A–G）、费用、招生规模（800 人）与每个具名合作方 · <a href="https://ifp.shisu.edu.cn/BkGuide">报考指南（官方）</a> — 报名费 <strong>¥500</strong>、免试规则、现场报名地址 <strong>虹口区东体育会路 410 号</strong>。</p>
+    <ul class="facts">
+      <li><strong>资质（<a href="https://hwliuxue.shisu.edu.cn/jianzhang/12128.html">2026 简章</a>核实）：</strong> <strong>全国首个留服出国留学培训基地（2007）</strong>；2013 年国内首家引进 QS 前 50 高校学分豁免项目（莫纳什）；<strong>2026 年 7 大项目族、800 人招生</strong>（A 名校预科 / B 商科 / C 人文 / D 计算机 / E 美加 / F 怀卡托 / G 小语种）。这是全国认证结构最安全的项目。</li>
+      <li><strong>TEHS 入学（<a href="https://ifp.shisu.edu.cn/BkGuide">报考指南 §3 录取条件</a>核实）：</strong> 免试 = 高考本科线，<em>或</em> 高考英语 ≥100，<em>或</em> <strong>雅思 ≥4.5 / 托福 ≥61</strong>；否则参加学院入学考试（笔试+口试）。<strong>雅思 4.5+ 与入学考试两条路都不需要高考——TEHS 适配。</strong></li>
+      <li><strong>升学路径（<a href="https://hwliuxue.shisu.edu.cn/jianzhang/12128.html">2026 简章</a>全部核实）：</strong>
+        <ul>
+          <li><strong>A 名校预科 1+3</strong>（¥8.5万/年，雅思 4.5）：1 年预科 → <strong>澳国立、昆士兰、南安普顿、兰卡斯特</strong>，科廷新加坡、詹姆斯库克新加坡、马来西亚合作校。最快路径；无学分豁免（国外 3 年完整）。QS 数字为咨询语境估值（2026 QS：澳国立 32、昆士兰 42–43）；官方合作名单以简章为准。</li>
+          <li><strong>B 澳五星商科 1.5+2</strong>（¥10万/年，雅思 5.0）：<strong>莫纳什、昆士兰、阿德莱德</strong> — 国内 1.5 年 <strong>豁免国外整个大一（直入大二）</strong>；专业含会计、金融、精算、商业分析、国际商务。</li>
+          <li><strong>B 英澳新商科 2+2</strong>（¥8.5万/年，雅思 4.5）：兰卡斯特、埃克塞特、东英吉利、赫瑞-瓦特（马来西亚）、纽卡斯尔（澳）、昆士兰理工、拉筹伯、坎特伯雷（新西兰）。</li>
+          <li><strong>C 人文 2+2</strong>：莫纳什/昆士兰（澳五星人文）；兰卡斯特、埃克塞特、东英吉利、昆士兰理工、拉筹伯、坎特伯雷（英澳新）。同一简章还载有 D 计算机 2+2 与 E 美加线。</li>
+        </ul>
+      </li>
+      <li><strong>成果：</strong> 98% 毕业生获 2:1 及以上；&gt;60% 升入牛剑/全球顶尖硕士 — <a href="https://hwliuxue.shisu.edu.cn/jianzhang/12128.html">简章自报</a>（方向性参考，未经独立审计）。</li>
+      <li><strong>校区：</strong> 上外虹口（主）+ 松江；现场报名 <a href="https://ifp.shisu.edu.cn/BkGuide">虹口东体育会路 410 号教学楼 208 室</a>。<strong>升学风险：</strong> 1.5+2 与 2+2 学分豁免线仍须在转学时达到各合作方 GPA + 雅思门槛（如莫纳什需良好国内 GPA + 雅思 6.0–6.5）——把"豁免"理解为"免掉这一年，不是免掉要求"。</li>
+    </ul>
+
+    <h3>5.2 北外出国留学培训基地（BFSU）— 英语国家 2+2 / 澳洲 1+3</h3>
+    <p><strong>先看这里（官方文件 — 两份均已于 2026-08-02 在线核实）：</strong> <a href="https://cglx.bfsu.edu.cn/info/1018/1678.htm">英语国家 2+2 招生简章（官方）</a> — 完整合作方表格、入学规则、¥10.8万/年 · <a href="https://cglx.bfsu.edu.cn/info/1018/1698.htm">澳洲名校 1+3 招生简章（官方）</a> — 合作方 GPA/雅思门槛、¥11.8万/年 · <a href="https://cglx.bfsu.edu.cn/hzyx/gwhzyx.htm">完整合作院校名单（官方）</a> · <a href="https://liuxue.bfsu.edu.cn/">EAP 英语体系（北外留学 / 国际商学院）</a>。</p>
+    <ul class="facts">
+      <li><strong>资质（<a href="https://cglx.bfsu.edu.cn/info/1018/1678.htm">英语国家简章</a>核实）：</strong> <strong>全国首批四个留服出国留学培训基地之一（2007）</strong>，由教育部出国人员培训部承办；北外是北京 <strong>雅思官方考点</strong>——学生在校内考雅思。</li>
+      <li><strong>TEHS 入学（已核实 — 两条线不同）：</strong> 英国 2+2 免试 = 高考英语 ≥90 <em>或</em> 雅思 ≥4.5（<a href="https://cglx.bfsu.edu.cn/info/1018/1678.htm">北外录取标准 §4</a>）；澳洲 1+3 免试 = 高考英语 ≥100 <em>或</em> 雅思 ≥4.5，且 <strong>国际课程学生须参加英语测试</strong>（<a href="https://cglx.bfsu.edu.cn/info/1018/1698.htm">录取标准 §6</a>）。TEHS 两条线都可凭雅思或测试入学。</li>
+      <li><strong>英国 2+2 合作方门槛（<a href="https://cglx.bfsu.edu.cn/info/1018/1678.htm">北外自列表格</a>核实）：</strong> <strong>伯明翰</strong>（雅思 6.5，北外 GPA ≥80，约 20% 学费奖学金）、<strong>诺丁汉</strong>（6.5，≥80）、萨里（6.0，≥80）、东英吉利（6.5，≥85）、皇家霍洛威（6.5，≥85）、考文垂（6.0，≥75）、创意艺术大学（6.0，≥75）。费用：普通方向 ¥10.8万/年（2026），传媒艺术 ¥8.8万/年。<strong>注意（同一简章）：</strong> 昆士兰对接专业仅限人文社科方向。</li>
+      <li><strong>澳洲 1+3 合作方门槛（<a href="https://cglx.bfsu.edu.cn/info/1018/1698.htm">北外自列表格</a>核实）：</strong> <strong>莫纳什（2026 QS 42）</strong> GPA≥85 + 雅思 6.5；<strong>昆士兰（2026 QS 43）</strong> ≥85 + 6.5；<strong>西澳（2026 QS 72）</strong> ≥80 + 6.5；麦考瑞（QS 130）≥75 + 6.0；伍伦贡 ≥60（个案）；科廷 ≥70 + 6.0；蓝山（酒店管理）≥60 + 6.0。国内费用 ¥11.8万/年（2026）。</li>
+      <li><strong>EAP 备选（国际商学院，<a href="https://liuxue.bfsu.edu.cn/">北外留学</a>）：</strong> EAP 英语体系可 <strong>替代英国合作方雅思</strong>（凭密码测试入学；雅思 5.5 免 EAP 测试）——适合标准化考试弱的学生。</li>
+      <li><strong>升学风险：</strong> 转学门槛是国内 GPA + 雅思——以雅思 4.5 入学的学生须在 2 年内达到 6.5 + ≥80% GPA。这才是这些项目真正的考验。</li>
+    </ul>
+
+    <h3>5.3 上海大学悉尼工商学院（SILC）— IUP（"接受你现有文凭"之选）</h3>
+    <p><strong>先看这里（官方文件 — 两份均已于 2026-08-02 在线核实）：</strong> <a href="https://silc.shu.edu.cn/zzzs/sy/shdxxngsxyIUPxm.htm">IUP 项目页（官方）</a> — 模式、150 人招生、专业、留服认证声明 · <a href="https://silc.shu.edu.cn/info/1035/99773.htm">2026 年入学考试报名通知（官方，2026-07-15）</a> — 报名条件、¥1,200 报名费、考试日期/地点、反中介声明 · <a href="https://silcadmission.shu.edu.cn/">招生系统（官方）</a>。</p>
+    <ul class="facts">
+      <li><strong>资质（<a href="https://silc.shu.edu.cn/zzzs/sy/shdxxngsxyIUPxm.htm">IUP 页</a>核实）：</strong> 1994 年创办 — <strong>中国历史最悠久的中外合作商学院</strong>；AACSB 认证（首个获此认证的地方 211，2020 年；2025 年再认证）；悉尼科技大学 2025 QS <strong>第 88</strong>；<strong>IUP 招生 150 人</strong>，1+3 或 2+2.5，全英语授课。</li>
+      <li><strong>TEHS 入学 — 六家中最顺（<a href="https://silc.shu.edu.cn/info/1035/99773.htm">2026 考试通知</a>核实）：</strong> IUP 官方报名条件 = "国内全日制普通高中高三毕业生 <strong>或持有国外高中毕业证书或同等学力者</strong>" — 国外高中毕业证书条款同时覆盖 TEHS 文凭与 IB 轨道。入学考试（英语+面试）；每年一次，2026 年为 <strong>7 月 30 日</strong>。</li>
+      <li><strong>升学路径：</strong> 1+3 → 国内 1 年后进入悉尼科技大学本科；或 2+2.5。国外阶段专业：金融、会计、工商管理、国际贸易、传媒、艺术设计、工程、计算机科学、教育。<strong>悉尼科技大学学位完全留服认证。</strong></li>
+      <li><strong>费用（2026 官方，<a href="https://silc.shu.edu.cn/info/1035/99773.htm">考试通知</a> + <a href="https://silc.shu.edu.cn/zzzs/zsjzxz.htm">简章下载</a>）：</strong> 第一年 ¥7.8万，第二年 ¥5.2万；报名费 <strong>¥1,200</strong>；考点：<strong>上海大学嘉定校区，城中路 20 号</strong>。</li>
+      <li><strong>防坑声明（<a href="https://silc.shu.edu.cn/info/1035/99773.htm">2026 考试通知 §6</a>逐字核实）：</strong> SILC 声明"均未与任何社会招生机构进行合作…从未组织或授权任何社会培训机构或个人开展关于招生的保录培训、代报名等活动" — 学校亲自与中介层划清界限，这是计划外模式由大学直营的最强背书。</li>
+      <li><strong>⚠️ 区分 SILC 的两个项目（<a href="https://silc.shu.edu.cn/info/1035/99773.htm">考试通知</a>核实）：</strong> <strong>悉尼科技大学学士学位 4+0 项目</strong>要求 <strong>2026 年高考 + 本科控制线</strong>（金融专业：高考数学 ≥105/150）— 该线高考锁定，<strong>不适用于 TEHS</strong>。只有 <strong>IUP</strong> 是无高考通道。</li>
+    </ul>
+
+    <h3>5.4 对外经济贸易大学（UIBE）— 国际本科联合培养 2+2</h3>
+    <p><strong>先看这里（官方 PDF — 已于 2026-08-02 在线核实）：</strong> <a href="https://international.uibe.edu.cn/docs/2024-07/5527b272571c4637bb389fed9d290ef4.pdf">国际本科联合培养招生简章（官方 PDF）</a> — 学制、费用、入学规则、联系方式（guojixiangmu@uibe.edu.cn）。二级页面（<a href="https://cg.guojixuexiao.org/school/dwjm/news/1042.html">国际本科网 2026 2+2 招生信息</a>）仅供参考 — 以官方 PDF 为准。</p>
+    <ul class="facts">
+      <li><strong>结构（<a href="https://international.uibe.edu.cn/docs/2024-07/5527b272571c4637bb389fed9d290ef4.pdf">官方 PDF</a>核实）：</strong> 1+3 / 2+2 / 2+3 学制；招生对象含 <strong>普通高中、国际高中毕业生</strong> 及国外在读大一相关专业学生 — TEHS 以国际高中毕业生身份适配。招生上限：<strong>经贸管理方向限招 100 人</strong>。</li>
+      <li><strong>费用（<a href="https://international.uibe.edu.cn/docs/2024-07/5527b272571c4637bb389fed9d290ef4.pdf">官方 PDF §7</a>核实）：</strong> 早鸟价 ¥9.8万/年，标准价 ¥12.8万/年；<strong>校内住宿优先</strong>；国外学费按外方大学标准收取。</li>
+      <li><strong>入学（<a href="https://international.uibe.edu.cn/docs/2024-07/5527b272571c4637bb389fed9d290ef4.pdf">官方 PDF 报名须知 §6</a>核实）：</strong> 年龄 17–25 岁；考试含英语笔试和口试（含面试）+ 综合测试（数学逻辑）；<strong>高考英语 ≥100/150，或雅思 ≥5.0，或托福 ≥75 可免英语笔试</strong>；直接发邮件至 guojixiangmu@uibe.edu.cn 申请。</li>
+      <li><strong>合作方（此处要小心）：</strong> 官方 PDF <strong>未具名任何具体外方大学</strong> — 只说"优先推荐到美国、澳大利亚、英国、法国等国合作院校"。二级网站流传的"曼彻斯特"<strong>未被官方 PDF 证实</strong> — <strong>务必在申请当年核实具名合作校</strong>后再作决定。</li>
+      <li><strong>⚠️ 区分 UIBE 的两个项目：</strong> sie.uibe.edu.cn 上的 <strong>IUP 全英文 4 年学位</strong>（¥4.975万/年，雅思 6.0，CSCA 测试）是<em>外国学生在华就读</em>通道，<strong>不是</strong>大陆 2+2 转学通道。家庭必须通过<a href="https://international.uibe.edu.cn/docs/2024-07/5527b272571c4637bb389fed9d290ef4.pdf">国际处联合培养办公室（guojixiangmu@uibe.edu.cn）</a>申请，而不是 IUP 办公室。这正是中介利用的混淆点。</li>
+    </ul>
+
+    <h3>5.5 上海财经大学国际教育学院（SUFE）</h3>
+    <p><strong>先看这里（三份 2026 官方简章 — 均已于 2026-08-02 在线核实）：</strong> <a href="https://cdgj.sufe.edu.cn/f1/d2/c18814a258514/page.htm">美英澳多国别 2+2（2026 秋）</a> · <a href="https://cdgj.sufe.edu.cn/f2/05/c19978a258565/page.htm">澳洲名校 1+3/2+2（2026 秋）</a> · <a href="https://cdgj.sufe.edu.cn/f2/03/c18814a258563/page.htm">英国名校 1+3/2+2（2026 秋）</a>。</p>
+    <ul class="facts">
+      <li><strong>TEHS 入学 — 各简章逐字核实：</strong> 美英澳多国别 2+2（120 人，<a href="https://cdgj.sufe.edu.cn/f1/d2/c18814a258514/page.htm">¥8.28万/年</a>）：高考英语 ≥90 <em>或</em> <strong>雅思 ≥5</strong> + 入学考试；澳洲名校 1+3/2+2（40 人，<a href="https://cdgj.sufe.edu.cn/f2/05/c19978a258565/page.htm">¥9万/年</a>）：<strong>雅思 ≥6.0 + 高中数学 ≥70%</strong>（或高考线）；英国名校 1+3/2+2（40 人，<a href="https://cdgj.sufe.edu.cn/f2/03/c18814a258563/page.htm">¥9万/年</a>）：<strong>雅思 ≥5.5 + 高中数学 ≥70%</strong> 为伯明翰商科（兰卡斯特：高考总分与数学均 ≥60% + 英语 ≥100 <em>或</em> 雅思 ≥5.5；萨塞克斯：高考英语 ≥100 + 高中平均 ≥75%）。<strong>雅思+数学路线完全兼容 TEHS。</strong></li>
+      <li><strong>澳洲旗舰合作方（<a href="https://cdgj.sufe.edu.cn/f2/05/c19978a258565/page.htm">澳简章</a>核实）：</strong> <strong>澳国立（2026 QS 32）</strong>经 1+3；<strong>莫纳什（2026 QS 36）和昆士兰（2026 QS 42）</strong>经 2+2。国内 1 年 → 直入澳国立；2 年 → 莫纳什/昆士兰。专业：经济学、会计与金融、商务信息系统、精算、创新与创业。国内校区：纪念路校区。</li>
+      <li><strong>英国合作方（<a href="https://cdgj.sufe.edu.cn/f2/03/c18814a258563/page.htm">英简章</a>核实）：</strong> <strong>兰卡斯特（2026 QS 157，完全大学指南全英第 10）</strong>、<strong>伯明翰（2026 QS 76，THE 全英第 11）</strong>、萨塞克斯（THE 151）；专业含金融、会计、市场营销、经济学、人工智能、机器人工程。多国别合作方（<a href="https://cdgj.sufe.edu.cn/f1/d2/c18814a258514/page.htm">多国别简章</a>）：旧金山大学、佩斯、乔治梅森、明尼苏达莫瑞斯（美）；埃克塞特、拉夫堡、萨塞克斯、萨里、东英吉利、埃塞克斯、班戈、赫尔（英）；阿德莱德、西澳、麦考瑞、纽卡斯尔、昆士兰理工（澳）；惠灵顿维多利亚（新西兰）；约克（加）；詹姆斯库克新加坡、科廷新加坡、伯明翰迪拜。</li>
+      <li><strong>性价比：</strong> 国内 ¥8.28万–9万/年是黄金梯队中带 QS 前 50 出口的最低价 — 全名单性价比之王。（宿舍 ¥1.08万–1.98万/年；报名费 ¥500 — 简章核实。）</li>
+      <li><strong>升学风险：</strong> 以雅思 5–6 入学须达到各合作方转学门槛（通常 6.0–6.5 + 70–80% GPA）；1+3 澳国立线最紧（1 年达到澳国立门槛）。</li>
+    </ul>
+
+    <h3>5.6 中国农业大学国际学院（ICB）与吉林大学莱姆顿学院（JULC）</h3>
+    <p><strong>先看这里（官方网站 — ICB 已于 2026-08-02 在线核实；JULC 网站境外访问慢，咨询前请再核实）：</strong> <a href="https://icb.cau.edu.cn/art/2026/4/29/art_48443_1110060.html">ICB 2026 报考指南（官方）</a> · <a href="https://icb.cau.edu.cn/">ICB 官网</a> · <a href="https://julc.jlu.edu.cn/">JULC 官网</a></p>
+    <ul class="facts">
+      <li>老牌、稳定的<strong>机构级合作学院</strong> — 2+2 / 4+0 结构；对<strong>加拿大方向</strong>学生最强。ICB 现存项目（<a href="https://icb.cau.edu.cn/">官网</a>核实）：<strong>科罗拉多丹佛</strong>（1994 年 — 中国最早的中美合作学位，NCA 认证）、<strong>俄克拉荷马州立</strong>（农业商务）、留服出国留学项目；2026 年新设<strong>萨里</strong>联合学院。JULC 的加拿大合作方为阿尔伯塔/湖首级（逐年核实）。</li>
+      <li>费用约 ¥5万–9万/年国内 — 与上财相当（当年数字见 <a href="https://icb.cau.edu.cn/art/2026/4/29/art_48443_1110060.html">2026 报考指南</a>）。</li>
+      <li><strong>⚠️ 此处核验负担高于黄金梯队任何一家：</strong> 合作名单逐年变化，4+0 变体留服时长暴露最大（国内全部年限须用国外年限补足落户门槛）。在<a href="https://icb.cau.edu.cn/">icb.cau.edu.cn</a> / <a href="https://julc.jlu.edu.cn/">julc.jlu.edu.cn</a> 核实当年具名合作方与学位结构之前，不要给予任何咨询权重。对加拿大方向家庭仍列黄金梯队，但六家中已核细节置信度最低。</li>
+    </ul>
+
+    <div class="callout-red">
+      <h3>六家共同的升学真相</h3>
+      <p><strong>入门易，转学是关卡。</strong> 所有黄金梯队项目以雅思 4.5–6.0 或内测录取，但出国以达标各合作方门槛为条件 — 通常是 <strong>国内 GPA 70–85% + 雅思 6.0–6.5</strong>（北外→伯明翰需 80% + 6.5；上财→澳国立需雅思 6.0 + 数学 70%；经上外/北外进莫纳什需良好 GPA + 6.0–6.5）。靠低门槛入学而躺平的学生会转学失败 — 家庭为国内几年买单却拿不到学位。顾问应瞄准 <strong>转学目标</strong>，而非入学门槛。</p>
+    </div>
+
+    <h2>6. 真实花费 — 全部以人民币计</h2>
+    <table>
+      <thead><tr><th>阶段</th><th>项目</th><th>金额（人民币）</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><strong>国内阶段（计划外）</strong></td><td>学费，黄金梯队（上外/北外/贸大/SILC）</td><td>¥6.8万–10.8万 / 年</td><td>北外 ¥10.8万；上外 ¥8.5万–10万；SILC IUP ¥7.8万+5.2万；贸大 ¥8万–12万；上财 ¥8.28万–9万</td></tr>
+        <tr><td>住宿 + 生活（北京/上海）</td><td>≈ ¥2万–3万 / 年</td><td>校内宿舍 ¥6,000–2.2万；生活自理</td></tr>
+        <tr><td rowspan="2"><strong>国外阶段</strong></td><td>英国学费</td><td>£15,000–25,000 / 年 ≈ <strong>¥14万–23万</strong></td><td>£1 ≈ ¥9.2（2026）；2+2 → 国外 2 年</td></tr>
+        <tr><td>美国 / 澳洲学费</td><td>≈ ¥20万–35万 / 年</td><td>美国 UCI ≈ ¥25万–35万；澳洲 UTS/QUT ≈ ¥20万–28万</td></tr>
+        <tr><td rowspan="2"><strong>全程总费用</strong></td><td>典型 2+2，英国合作方</td><td>≈ <strong>¥60万–85万 合计</strong></td><td>国内 2 年 + 英国 2 年，含生活费</td></tr>
+        <tr><td>直接出国 4 年（参照）</td><td>≈ ¥150万+（英/美/澳）</td><td>节省 ≈ ¥40万–70万 — 这类项目的真实价值</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-yellow">
+      <h3>要明说的费用陷阱</h3>
+      <p>"省 40–50%"的中介话术<em>只在</em>学生真正转学成功并读完国外阶段时才成立。失败模式——达不到合作方语言/分数门槛、合作方拒收转学、或国内学院停办项目（2025–26 年终止 286 个）——会让家庭白付国内几年学费却拿不到学位。预算请按<strong>全程</strong>计算，而不是打折后的宣传数字。</p>
+    </div>
+
+    <h2>7. 诚实的第二梯队 — SQA HND 3+1 与广泛的计划外市场</h2>
+    <p><strong>SQA HND 3+1（中国（教育部）留学服务中心 - SQA 英国高等文凭项目）：</strong> 长期运行、留服注册的结构 — 约 34 所中国高校开设 3 年国内（HND 文凭层次），再到英国合作方读 1 年"专升本"获得学士学位。真实、已注册、入学确实容易 — 但外方合作方多为英国中档大学，境外仅 1 年对落户时长规则暴露最大（§4），市场里既有好的大学直营站点，也有质量参差的中介"学院"。对想要低成本、可认证英国学位且门槛低的学生，这是一个<em>真实</em>选项 — 但不是强 IB 学生的首选。</p>
+    <p><strong>其他 985/211 大学自办 1+3/2+2</strong>（电子科技大学 ¥12.8万，中国石油大学，北京语言大学 1+3，山东/青岛大学 3+1，集美大学，四川大学 1+2）：模式重复 — 有的优秀，有的是营销空壳。每家用四条件逐一核验；附录列具链接。</p>
+    <div class="callout-red">
+      <h3>陷阱层 — TEHS 学生应拒绝什么</h3>
+      <p><strong>（1）保录取承诺</strong> — 没有任何正规留服基地卖"保录取"；那是佣金驱动的中介话术。<strong>（2）不具名合作方</strong> — "对接全球百强"却没有名字，或 QS/THE 查不到的合作方。<strong>（3）S11 诱饵</strong> — "IB 直通港中深/西浦"对中国大陆护照在事实上是假的（§2）。<strong>（4）继续教育学院变体</strong> — 一些挂名校招牌的"国际本科"实为其继续教育学院承办，而非大学本部；要查清谁真正授课。<strong>（5）被终止的 286 个项目</strong>（2025–26）— 任何定金前务必在教育部平台确认项目当前仍在审批有效期内。</p>
+    </div>
+
+    <h2>8. 顾问行动清单 — TEHS 该做什么、何时做</h2>
+
+    <h3>8.1 报名日历 — 窗口实际何时开放（已核实）</h3>
+    <p>这些项目按年度周期招生：春季开放报名，入学考试与滚动录取贯穿夏季，九月入学。当前周期有两个窗口已核实到具体日期——可用它们校准其他项目的规律。<strong>最可靠的信号是各项目自己每年 3–5 月发布的招生简章。</strong></p>
+    <div class="flow-diagram"><span class="step">年度周期（已核实锚点加粗）</span>
+  2–5 月       开放报名；招生简章发布（上外、上财、北外、对外经贸）
+  6–7 月       入学考试与滚动录取
+                <strong>SILC IUP（2026）：</strong> 系统 7 月 16 日 10:00 开放，7 月 21 日 16:00 关闭 →
+                7 月 22–24 审核 → 7 月 27 日预约考位 → 7 月 28 日 10:00 前缴报名费 ¥1,200 →
+                7 月 29 日打印准考证 → <strong>7 月 30 日</strong>考试（嘉定校区）
+  7–8 月       <strong>上外：报名开放至 8 月 20 日</strong>（滚动，名额有限先到先得）
+                高考达本科线、或英语 ≥100/150、或雅思 ≥4.5 可免试
+  8–9 月       发录取、缴定金（上外 ¥10,000）、订宿舍——然后九月入学
+  注：上财/北外/对外经贸为滚动窗口，各有自己的考试日期；按项目逐一核实。</div>
+
+    <table>
+      <thead><tr><th>阶段</th><th>何时（年度）</th><th>发生什么 / 该做什么</th></tr></thead>
+      <tbody>
+        <tr><td><strong>初选与平台核实</strong></td><td>入学前一年 10 月–次年 2 月</td><td>任何家庭讨论前，先做 crs.jsj.edu.cn 审批核查与外方合作方"具名且有排名"测试（§4）。</td></tr>
+        <tr><td><strong>简章季</strong></td><td><strong>3–5 月</strong></td><td>各项目发布招生简章——核实入学门槛、费用，以及是否把"国际课程学生"列为招生对象。这是更新附录（§9）的触发点。</td></tr>
+        <tr><td><strong>报名窗口</strong></td><td><strong>4–7 月</strong>（各项目不同）</td><td>滚动窗口——越早越稳。上外：至 <strong>8 月 20 日</strong>。SILC IUP：<strong>7 月 16–21 日</strong>报名，报名费 ¥1,200。英语强者有免试捷径（高考英语 ≥100、雅思 ≥4.5–5.0）。</td></tr>
+        <tr><td><strong>入学考试</strong></td><td><strong>6–7 月</strong></td><td>SILC IUP 2026 年考试：<strong>7 月 30 日</strong>（每年仅一次机会）。各项目自己的入学考试：英语笔试 + 口试 + 综合。</td></tr>
+        <tr><td><strong>录取与定金</strong></td><td><strong>8 月</strong></td><td>缴定金（上外 ¥10,000）、订宿舍（床位有限——收到录取即订），然后九月入学。</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">已核实来源：<a href="https://ifp.shisu.edu.cn/BkGuide">上外报名指南</a>（报名至 8 月 20 日、报名费 ¥500、定金 ¥10,000、免试规则）· <a href="https://silc.shu.edu.cn/info/1035/99773.htm">SILC IUP 2026 入学考试通知</a>（7 月 16–30 日周期、报名费 ¥1,200、每年一次、无中介合作）。</p>
+
+    <table>
+      <thead><tr><th>#</th><th>行动</th><th>时机</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>先上教育部平台核实：</strong> 对家庭带来的任何项目，先在 <a href="https://www.crs.jsj.edu.cn/">crs.jsj.edu.cn（中外合作办学监管平台）</a> 查机构/项目审批状态，并确认外方合作方具名且有排名。</td><td class="highlight">任何讨论之前</td></tr>
+        <tr><td>2</td><td><strong>优先选留服出国留学培训基地大学</strong>（上外、北外及首批基地名单内其他院校）— 那里的认证结构最安全。</td><td class="highlight">初选阶段</td></tr>
+        <tr><td>3</td><td><strong>如实匹配资质：</strong> IB 文凭与 TEHS 文凭在计划外都可用；逐一确认各项目是否接受"国外高中毕业证书或同等学力"（SILC IUP 明确接受）或将"国际课程学生"列为招生对象。</td><td>申请阶段</td></tr>
+        <tr><td>4</td><td><strong>压力测试转学环节：</strong> 索取合作方入学门槛（雅思 + 分数）和项目的实际转学/毕业率 — "保证通道"不等于"保证学位"。</td><td>申请阶段</td></tr>
+        <tr><td>5</td><td><strong>选择 3+1 前先做落户/长期核查：</strong> 境外仅 1 年对北京/上海时长门槛暴露最大（§4）。若家庭在意国内落户，优先选 1+3/2+2（境外 ≥2 年）。</td><td>接受录取前</td></tr>
+        <tr><td>6</td><td><strong>提前向家庭戳破 S11 诱饵</strong> — "IB 直通港中深"对大陆护照是假的；S11 的真实通道只有高考。</td><td class="highlight">持续</td></tr>
+        <tr><td>7</td><td><strong>绝不支付保录取费用。</strong> 若家庭已付，视作红旗信号，重新核实项目注册状态。</td><td>持续</td></tr>
+        <tr><td>8</td><td><strong>保持本档案附录常新</strong> — 项目名单与合作方逐年变化；每年春季为下一个入学年重新核实初选名单。</td><td>每年</td></tr>
+      </tbody>
+    </table>
+
+    <h2>9. 附录 — 全部项目目录与链接</h2>
+    <p>本轮研究找到的全部项目，附核实来源页面。<strong>每一项都按"使用前必核"对待</strong> — 附录是研究轨迹，不是保证。（二级来源已明确标注。）</p>
+    <div class="appendix">
+    <table>
+      <thead><tr><th>主办方（中方）</th><th>模式</th><th>外方合作院校</th><th>国内费用 / 年</th><th>链接 / 来源</th></tr></thead>
+      <tbody>
+        <tr><td><strong>上外海外合作学院（SISU）</strong></td><td>1+3 / 1.5+2 / 2+2</td><td>澳国立、莫纳什、昆士兰、阿德莱德；南安普顿、兰卡斯特；怀卡托；科廷新加坡、詹姆斯库克新加坡</td><td>¥8.5万–10万</td><td><a href="https://www.ieduonline.cn/schoolnews/12623.html">国际教育在线（二级）</a></td></tr>
+        <tr><td><strong>北外出国留学培训基地（BFSU）</strong></td><td>2+2</td><td>伯明翰、诺丁汉、巴斯、萨里、东英吉利、皇家霍洛威、考文垂；昆士兰、莫纳什、西澳</td><td>¥10.8万</td><td><a href="https://cglx.bfsu.edu.cn/info/1018/1678.htm">北外官方 2026 简章</a></td></tr>
+        <tr><td><strong>上海大学悉尼工商学院（SILC）</strong></td><td>1+3 IUP</td><td>悉尼科技大学（UTS，2025 QS 88）</td><td>¥7.8万 + ¥5.2万</td><td><a href="https://silc.shu.edu.cn/">SILC 官方</a>（接受国外高中毕业证书/同等学力）</td></tr>
+        <tr><td><strong>对外经济贸易大学（UIBE）直升班</strong></td><td>2+2 直升班</td><td>官方 PDF 未具名（优先推荐美/澳/英/法合作院校；逐年核实）</td><td>¥8万–12万</td><td><a href="https://international.uibe.edu.cn/docs/2024-07/5527b272571c4637bb389fed9d290ef4.pdf">贸大官方 PDF</a> · <a href="https://cg.guojixuexiao.org/school/dwjm/news/1042.html">国际本科网（二级）</a></td></tr>
+        <tr><td><strong>上海财经大学国际教育学院（SUFE）</strong></td><td>2+2 / SQA</td><td>英/澳/加合作院校；ACCA 方向</td><td>¥8.28万–9万</td><td><a href="https://cdgj.sufe.edu.cn/f1/d2/c18814a258514/page.htm">上财官方简章</a> · <a href="https://www.edugjbk.com/chinaschool/shcjdxgjjy/brochure/2001428.html">edugjbk（二级）</a></td></tr>
+        <tr><td><strong>中国农业大学国际学院（ICB）</strong></td><td>2+2 / 4+0</td><td>加拿大合作院校（阿尔伯塔级；逐年核实）</td><td>¥5万–9万</td><td><a href="https://icb.cau.edu.cn/">ICB 官方</a></td></tr>
+        <tr><td><strong>吉林大学莱姆顿学院（JULC）</strong></td><td>2+2 / 4+0</td><td>加拿大合作院校（湖首级；逐年核实）</td><td>~¥5万–8万</td><td><a href="https://julc.jlu.edu.cn/">莱姆顿官方</a></td></tr>
+        <tr><td><strong>电子科技大学（UESTC）</strong></td><td>2+2</td><td>英/欧合作院校（核实）</td><td>¥12.8万</td><td><a href="https://www.eol.cn/liuxue/gjbk/1204870.html">教育在线（二级）</a></td></tr>
+        <tr><td><strong>中国石油大学</strong></td><td>1+2 / 2+2</td><td>英/欧合作院校（核实）</td><td>~¥8万–10万</td><td><a href="https://www.eol.cn/liuxue/gjbk/1210456.html">教育在线（二级）</a></td></tr>
+        <tr><td><strong>北京语言大学</strong></td><td>1+3</td><td>英/澳合作院校（核实）</td><td>~¥8万–10万</td><td><a href="https://www.eol.cn/liuxue/gjbk/1204872.html">教育在线（二级）</a></td></tr>
+        <tr><td><strong>青岛大学 / 山东大学</strong></td><td>3+1</td><td>英国专升本合作院校</td><td>~¥6万–8万</td><td><a href="https://www.eol.cn/liuxue/gjbk/1204878.html">教育在线（二级）</a></td></tr>
+        <tr><td><strong>四川大学</strong></td><td>1+2</td><td>英/澳合作院校（核实）</td><td>~¥8万–10万</td><td><a href="https://www.eol.cn/liuxue/gjbk/1204870.html">教育在线（二级）</a></td></tr>
+        <tr><td><strong>SQA HND 3+1 网络</strong>（约 34 所留服注册高校）</td><td>3+1</td><td>英国专升本合作院校（中档）</td><td>¥4.89万–9.8万</td><td><a href="https://www.crs.jsj.edu.cn/">教育部中外合作办学监管平台</a> · CSCSE-SQA</td></tr>
+        <tr><td><strong>首都师范大学（SQA 站点）</strong></td><td>3+1</td><td>英国专升本合作院校</td><td>¥6.98万</td><td><a href="https://www.eol.cn/liuxue/gjbk/1204878.html">教育在线（二级）</a></td></tr>
+        <tr><td><strong>上海中侨职业技术大学</strong></td><td>2+2 / 3+1</td><td>英/澳/新加坡合作院校（职业层次）</td><td>¥5.8万</td><td><a href="https://www.edugjbk.com/chinaschool/shanghai/shzqzyjsdx/brochure/2001441.html">edugjbk（二级）</a></td></tr>
+        <tr><td><strong>广州市新侨学校</strong>（K-12，仅供参考 — 以中考/中招为基础，TEHS 不符）</td><td>—</td><td>新加坡华中系</td><td>¥24.18万</td><td><a href="https://m.kedwyz.com/zexiaozhinan/892047.html">无涯教育（二级）</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>10. 来源与方法</h2>
+    <p class="sources" style="color:#8b949e;">第一梯队 — 官方一手来源（地面真相）：
+    <ul class="sources">
+      <li><strong>教育部中外合作办学监管平台</strong> — 所有获批机构/项目的权威登记；任何项目的第一道检查：<a href="https://www.crs.jsj.edu.cn/">crs.jsj.edu.cn</a></li>
+      <li><strong>北外 2026 年 2+2 招生简章</strong>（官方）：模式、招生对象（高二结业/高三毕业/同等学力）、免试条件雅思 ≥4.5 / 高考英语 ≥100、费用 ¥10.8万、合作方名单：<a href="https://cglx.bfsu.edu.cn/info/1018/1678.htm">北外简章</a></li>
+      <li><strong>SILC — 上海大学悉尼工商学院</strong>（官方）：IUP 1+3 接受国外高中毕业证书或同等学力；悉尼科技大学合作方；入学考试结构：<a href="https://silc.shu.edu.cn/">silc.shu.edu.cn</a></li>
+      <li><strong>香港中文大学（深圳）2026 招生问答 #28</strong>（官方）：大陆身份证/护照考生仅能经高考入学 — IB/A-level/SAT 不作为入学通道：<a href="https://admissions.cuhk.edu.cn/taxonomy/term/154?page=3">港中深问答</a></li>
+      <li><strong>西交利物浦大学 2026 本科招生章程</strong>（官方）：高考选拔 + 综合评价（仅江苏/广东）— 确认大陆护照无 IB 直通：<a href="https://m.gaokao.cn/gk-mb/124/1343">西浦章程</a></li>
+      <li><strong>中国农业大学国际学院</strong> / <strong>吉林大学莱姆顿学院</strong>（官方网站，合作方逐年核实）：<a href="https://icb.cau.edu.cn/">ICB</a> · <a href="https://julc.jlu.edu.cn/">JULC</a></li>
+      <li><strong>SISU 2026 招生简章（第 30 届）</strong> — 7 大项目族、800 人招生、费用、雅思 4.5/5.0 免试线、澳国立/昆士兰/莫纳什/南安普顿/兰卡斯特合作方、98% 2:1 以上：<a href="https://hwliuxue.shisu.edu.cn/jianzhang/12128.html">hwliuxue.shisu.edu.cn</a> · 报考指南（免试条件含雅思 4.5/托福 61）：<a href="https://ifp.shisu.edu.cn/BkGuide">ifp.shisu.edu.cn/BkGuide</a></li>
+      <li><strong>北外澳洲名校 1+3 2026 简章</strong> — 合作方 GPA/雅思门槛（莫纳什 ≥85/6.5、昆士兰 ≥85/6.5、西澳 ≥80/6.5、麦考瑞 ≥75/6.0、伍伦贡、科廷）、¥11.8万/年：<a href="https://cglx.bfsu.edu.cn/info/1018/1698.htm">cglx.bfsu.edu.cn/1698</a> · 英国方向 2+2（萨里/东英吉利/皇家霍洛威/伯明翰/诺丁汉/考文垂/创意艺术大学门槛、¥10.8万/年）：<a href="https://cglx.bfsu.edu.cn/info/1018/1678.htm">cglx.bfsu.edu.cn/1678</a> · EAP 免雅思体系：<a href="https://liuxue.bfsu.edu.cn/">liuxue.bfsu.edu.cn</a></li>
+      <li><strong>SILC IUP 项目官方页</strong> — 报名条件含国外高中毕业证书或同等学力、费用 ¥78,000/¥52,000、悉尼科技大学合作方：<a href="https://silc.shu.edu.cn/zzzs/sy/shdxxngsxyIUPxm.htm">silc.shu.edu.cn IUP</a> · 2026 入学考试报名通知（7 月 30 日、报名费 ¥1,200、未与任何社会招生机构合作声明）：<a href="https://silc.shu.edu.cn/info/1035/99773.htm">silc.shu.edu.cn 2026 考试</a></li>
+      <li><strong>UIBE 国际本科联合培养招生简章（官方 PDF）</strong> — 1+3/2+2/2+3、早鸟价 ¥98,000/标准价 ¥128,000、招生对象含国际高中毕业生：<a href="https://international.uibe.edu.cn/docs/2024-07/5527b272571c4637bb389fed9d290ef4.pdf">international.uibe.edu.cn PDF</a></li>
+      <li><strong>上财国际教育学院 2026 简章</strong> — 多国别 2+2（雅思 ≥5 线、¥82,800/年、120 人）：<a href="https://cdgj.sufe.edu.cn/f1/d2/c18814a258514/page.htm">cdgj.sufe.edu.cn 多国别</a> · 澳洲名校 1+3/2+2（澳国立 QS32/莫纳什 QS36/昆士兰 QS42、雅思 ≥6.0 + 数学 ≥70%、¥90,000/年、40 人）：<a href="https://cdgj.sufe.edu.cn/f2/05/c19978a258565/page.htm">cdgj.sufe.edu.cn 澳</a> · 英国名校 1+3/2+2（兰卡斯特 QS157/伯明翰 QS76、雅思 ≥5.5 + 数学 ≥70%）：<a href="https://cdgj.sufe.edu.cn/f2/03/c18814a258563/page.htm">cdgj.sufe.edu.cn 英</a></li>
+    </ul>
+    <p class="sources" style="color:#8b949e;">第二梯队 — 中文信息门户（方向性参考；费用/日期/合作方主张须对照第一梯队后再用）：
+    <ul class="sources">
+      <li>国际教育在线 — SISU 第 30 届项目分解、合作方、98%/60% 数据：<a href="https://www.ieduonline.cn/schoolnews/12623.html">ieduonline</a></li>
+      <li>教育在线（eol.cn）— 贸大/川大/石油大/北语/青大 2026 费用与模式汇总：<a href="https://www.eol.cn/liuxue/gjbk/1204872.html">eol 贸大</a> · <a href="https://www.eol.cn/liuxue/gjbk/1204870.html">eol 川大/电科</a> · <a href="https://www.eol.cn/liuxue/gjbk/1204878.html">eol 青大</a></li>
+      <li>国际本科网 — UIBE 2+2 详情（180+ 合作方、留服战略合作主张）：<a href="https://cg.guojixuexiao.org/school/dwjm/news/1042.html">guojixuexiao</a></li>
+      <li>edugjbk — 上财（¥8.28万）、上海中侨（¥5.8万，职业层次）简章：<a href="https://www.edugjbk.com/chinaschool/shcjdxgjjy/brochure/2001428.html">上财</a> · <a href="https://www.edugjbk.com/chinaschool/shanghai/shzqzyjsdx/brochure/2001441.html">中侨</a></li>
+      <li>新东方前途 — S11 申请路径图（评价录取 vs 统招；"S11"概念）：<a href="https://liuxue.xdf.cn/blog/blog_7967406.shtml">xdf liuxue</a></li>
+      <li>育路 — S11"国际课程生通道"主张（与港中深官方问答相矛盾 — 视为中介营销；见 §2）：<a href="http://www.yuloo.com/slschool/news/2509/1966839.shtml">yuloo（红旗）</a></li>
+    </ul>
+    <p class="sources" style="color:#8b949e;">方法与说明：所有人民币数字为 2026/27 报价，采用声明的汇率锚点（1 英镑 ≈ ¥9.2，1 澳元 ≈ ¥4.7，2026-08-01）。"2025–26 年终止 286 个项目"是教育部对计划内合作办学的整顿轮，见诸中国媒体 — 任何具体项目的当前状态务必在 crs.jsj.edu.cn 核实。QS 数字为咨询语境估值。本档案不使用任何编造的知乎/小红书引语：计划外市场的中国社交层被中介营销主导，这本身就是 §7 记录的陷阱之一——引用它等于为中介话术背书。</p>
+
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      为 TEHS 国际部升学辅导办公室编制 — Dan Chung。中国 2+1/2+2/3+1 转学项目档案（中文版），编制于 2026-08-01。引用 16+ 来源。非投资或移民建议；官方来源（教育部平台、大学简章）冲突时以官方为准。任何定金前务必在 crs.jsj.edu.cn 核实项目。
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Australia University Admissions for Mainland Chinese Students</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 1rem; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; font-size: 0.875rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active { background: rgba(0, 212, 170, 0.2); color: #00d4aa; }
+
+    /* Hero "Bottom Line" — gold/amber treatment per kimi-claw convention */
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 { margin-top: 0; color: #d4a84b; border: none; padding: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal { background: rgba(0, 212, 170, 0.08); border-left: 4px solid #00d4aa; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+    .callout-yellow { background: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+    .callout-red { background: rgba(248, 113, 113, 0.09); border-left: 4px solid #f87171; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    .quote-card { background: #161b22; border: 1px solid #21262d; border-left: 3px solid #d4a84b; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .quote-card p { margin: 0 0 0.4rem; color: #e6edf3; font-style: italic; }
+    .quote-card .source { font-size: 0.8rem; color: #8b949e; }
+
+    .flow-diagram { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; font-size: 0.85rem; line-height: 1.7; white-space: pre-wrap; color: #c9d1d9; }
+
+    .facts { padding-left: 1.25rem; }
+    .facts li { margin-bottom: 0.6rem; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.9rem; }
+    th { background: #161b22; color: #d4a84b; text-align: left; padding: 0.6rem 0.75rem; border-bottom: 2px solid #21262d; }
+    td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262d; vertical-align: top; }
+    .highlight { background: rgba(212, 168, 75, 0.12); }
+    .good { color: #3fb950; font-weight: 600; }
+    .bad { color: #f85149; font-weight: 600; }
+    .numeric { text-align: right; color: #8b949e; }
+
+    .sources { font-size: 0.85rem; }
+    .sources ul { padding-left: 1.25rem; }
+    .sources li { margin-bottom: 0.45rem; color: #8b949e; }
+    .sources a { color: #00d4aa; }
+  </style>
+</head>
+<body>
+  <div style="max-width: 920px; margin: 0 auto; padding: 2rem 1.25rem 4rem;">
+
+    <nav style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.875rem;">
+      <a href="index.html" style="color: #8b949e; text-decoration: none;">&larr; University Admissions Research</a>
+      <div class="lang-toggle">
+        <a href="au-mainland-admissions.html" class="active">English</a>
+        <a href="au-mainland-admissions-zh.html">中文版</a>
+      </div>
+    </nav>
+
+    <h1>Australia University Admissions for Mainland Chinese Students</h1>
+    <p style="color: #8b949e; font-size: 0.9rem; border-bottom: 1px solid #21262d; padding-bottom: 1rem;">
+      A news-and-fact aggregation for Chinese mainland passport holders · 2027 entry · 16 sections · prepared 2026-08-01
+    </p>
+
+    <div class="hero-bottom-line">
+      <h2>Bottom Line — what changed, and who this matters for</h2>
+      <p><strong>1. Australia is the most accessible Group of Eight route in this whole series — if your IB score clears the bar.</strong> Unlike Macau (gaokao-only for mainland passports) or the UK (interview/test gates), Australian universities <strong>accept the IB Diploma directly</strong>, no central portal, no interview for most programs, and rolling admission. IB 30 ≈ ATAR 86.5 and IB 36 ≈ ATAR 95.75 (2026 conversion) — so the Go8 divide into four reachable bands, and there is a university for almost every IB profile.</p>
+      <p><strong>2. But the cost is the story families under-budget.</strong> Go8 international tuition now runs <strong>A$44k–62k/year (≈ ¥21万–29万)</strong> for business/engineering/CS, with medicine/dentistry above A$80k (≈ ¥38万+). Add living costs (Sydney/Melbourne ≈ ¥12万–14万/yr) and a three-year degree lands around <strong>¥110万–140万</strong> — with 2027 fees up another ~3.6–8% and a hard cap on places (295,000 commencements) that is already pushing universities to close early and raise ATAR cut-offs.</p>
+      <p><strong>3. The post-study door has narrowed — hard.</strong> The 485 Temporary Graduate visa is the only realistic bridge, and 2026 rules tightened it: <strong>age cap dropped to 35</strong>, IELTS must be ≤1 year old, bachelor graduates get 2 years (coursework masters 2, research 3, PhD 3). PR (189/190/491) is a points game that has gotten steeper — cut-offs keep rising, and a Chinese student needs skills assessment + points in the 75–90+ band. The honest framing: treat the degree as an education investment, and the PR possibility as a bonus — not the plan.</p>
+      <p><strong>4. The trap to watch:</strong> agency pages still sell "澳洲保录取" and old post-study-work durations. The 2026 rules (35 age cap, 1-year English validity, fees at A$5,750) and the 295,000-place cap changed both the timeline and the math. Anyone quoting 3–4 year graduate visas for bachelors is using 2023 numbers.</p>
+    </div>
+
+    <h2>1. Why Australia now — the landscape</h2>
+    <p>Australia is the <strong>biggest study-abroad market for Chinese undergraduates after the UK</strong> — over 170,000 Chinese students are enrolled (largest source country), and nine Australian universities sit in the QS 2026 top 100. The pitch: direct IB admission, English-medium, a genuine "foreign degree" with strong 留学生 recognition back home, and (historically) the most generous post-study work scheme in the English-speaking world. The counterweights in 2026: steep fee inflation, a legislated cap on places, a tightened 485 visa, and a PR system whose cut-offs keep climbing.</p>
+    <table>
+      <thead><tr><th>University</th><th>City</th><th>QS 2026</th><th>2026 intl. tuition range (AUD/yr)</th><th>Signature strengths</th></tr></thead>
+      <tbody>
+        <tr><td><strong>University of Melbourne</strong></td><td>Melbourne</td><td>~19</td><td>≈ A$44,832–62,976 (med A$100k+)</td><td>#1 nationally; medicine, law, commerce; highest bars in the country</td></tr>
+        <tr><td><strong>University of Sydney</strong></td><td>Sydney</td><td>~25</td><td>≈ A$46,500–60,600 (dentistry A$97k)</td><td>Oldest Go8; medicine, law, commerce; biggest Chinese cohort</td></tr>
+        <tr><td><strong>UNSW</strong></td><td>Sydney</td><td>~20</td><td>≈ A$42,000–58,500 (med A$85k)</td><td>Engineering, IT, business; Co-op paid placements; trimester system</td></tr>
+        <tr><td><strong>ANU</strong></td><td>Canberra</td><td>~32</td><td>≈ A$44,000–56,000</td><td>Research flagship; IR, politics, physics; lower living costs</td></tr>
+        <tr><td><strong>Monash</strong></td><td>Melbourne</td><td>~36</td><td>≈ A$40,000–59,600</td><td>Largest Go8; pharmacy, engineering, education</td></tr>
+        <tr><td><strong>University of Queensland</strong></td><td>Brisbane</td><td>~42</td><td>≈ A$41,000–60,952 (2027 IT)</td><td>Best value in the east; vet, agriculture, engineering</td></tr>
+        <tr><td><strong>UWA</strong></td><td>Perth</td><td>~77</td><td>≈ A$40,000–53,700</td><td>Mining/petroleum engineering; regional-points bonus</td></tr>
+        <tr><td><strong>University of Adelaide</strong></td><td>Adelaide</td><td>~82</td><td>≈ A$31,200–54,900</td><td>Cheapest Go8 entry; wine business; regional bonus</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">QS 2026 rankings are the commonly-cited positions (sources differ slightly by table date). Tuition = 2026 published international rates, before the ~3.6% national 2027 increase and Go8 5–8% top-ups on hot programs.</p>
+
+    <h2>2. The application system — direct to each university, no central portal</h2>
+    <p>There is <strong>no UCAS-style shared application</strong> for international applicants. You apply <strong>directly to each university's own admissions portal</strong> (the state-based systems — VTAC, UAC, QTAC — serve domestic/ATAR students, not internationals). Each university runs its own rolling rounds with two main intakes: <strong>Semester 1 (Feb, the main intake) and Semester 2 (July)</strong>; UNSW adds a November trimester. Rolling admission means "deadline" is theoretical — <strong>places fill well before the closing date</strong>, and in 2026 the national place cap (295,000 commencements) made early application a genuine advantage.</p>
+    <div class="flow-diagram">2027 SEMESTER 1 (Feb 2027) — the main intake
+  2026-03 onwards   portals open; apply with predicted/past IB + IELTS (or offer conditions)
+  2026-08–11       apply early — hot programs (commerce, CS, engineering) fill first
+  2026-10-31       Monash 2027 S1 application deadline (model)
+  2026-11-30       UNSW S1 deadline (trimester system)
+  2026-12-01       USYD S1 deadline (rolling; earlier is safer)
+  2026-12-15       ANU S1 deadline (model)
+  2026-10→2027-01  conditional offers → final IB results → unconditional → pay deposit → CoE
+  2026-12→2027-02  apply for Student visa (subclass 500); ~4 weeks processing typical
+  2027-02          arrive, enrol, start
+
+2027 SEMESTER 2 (July 2027) — secondary intake
+  2027-01–05       apply (some programs, esp. medicine/law, only open in S1)</div>
+    <p><strong>Materials are light by international standards:</strong> academic transcripts/predicted IB, English proof (or conditional offer), passport, and (for medicine/dentistry) additional tests and interviews. No personal statements for most bachelor programs, no teacher references, no central essay system — Australian entry is fundamentally <strong>score-driven</strong>.</p>
+    <table>
+      <thead><tr><th>University</th><th>Apply via</th><th>2027 S1 deadline (model)</th><th>Special steps</th></tr></thead>
+      <tbody>
+        <tr><td>Melbourne</td><td>Direct (international)</td><td>Rolling; ~late-Nov 2026 (confirm)</td><td>Medicine: UCAT + interview; dentistry same</td></tr>
+        <tr><td>Sydney</td><td>Direct (international)</td><td>1 Dec 2026 (rolling)</td><td>Commerce/engineering no interview; medicine/dentistry additional tests</td></tr>
+        <tr><td>UNSW</td><td>Direct (international)</td><td>30 Nov 2026 (trimester)</td><td>Co-op program separate application; medicine UCAT</td></tr>
+        <tr><td>ANU</td><td>Direct</td><td>15 Dec 2026</td><td>Medicine: special process</td></tr>
+        <tr><td>Monash</td><td>Direct</td><td>31 Oct 2026</td><td>Medicine: UCAT + interview</td></tr>
+        <tr><td>UQ</td><td>Direct</td><td>Rolling; ~Nov 2026</td><td>Vet, medicine: additional requirements</td></tr>
+        <tr><td>UWA / Adelaide</td><td>Direct</td><td>Rolling; later than Sydney/UNSW typically</td><td>Mining/petroleum programs: some pre-reqs</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>Counselor note</h3>
+      <p>Because there's no shared portal and each university fills independently, the winning pattern is the same as Singapore: <strong>pick 3–4 Go8 targets early, apply between Aug–Nov, and treat early application as the strategy</strong> — not a courtesy.</p>
+    </div>
+
+    <h2>3. IB → ATAR conversion — what your score actually means</h2>
+    <p>Australian universities publish entry in <strong>ATAR</strong> (0–99.95 ranking of domestic school-leavers). For IB students they use a published conversion — the 2026 update used across the Go8: <strong>IB 30 ≈ ATAR 86.5, IB 36 ≈ ATAR 95.75</strong>. This converts cleanly into four reachable bands, and here is where the TEHS reality check lands.</p>
+    <table>
+      <thead><tr><th>Band</th><th>ATAR</th><th>≈ IB total</th><th>What it gets you</th><th>TEHS calibration</th></tr></thead>
+      <tbody>
+        <tr><td>1 — Top</td><td>98.00–99.95</td><td>39–45</td><td>Medicine, law, dentistry, vet, actuarial double degrees; HL subjects 6+ mandatory</td><td class="bad">Out of reach for ~all TEHS (only ~8% score 37+)</td></tr>
+        <tr><td>2 — Competitive</td><td>90.00–97.95</td><td>33–38</td><td>Commerce, CS, software/civil engineering, psychology (honours) at the Go8</td><td class="bad">Reach for the top ~8% (IB 37–38); Melbourne/Sydney commerce needs IB 33–35 at the door</td></tr>
+        <tr><td>3 — Standard</td><td>80.00–89.95</td><td>26–32</td><td>Arts, education, general science, media, agriculture, environment at Go8; UNSW some arts at IB 24</td><td class="good">The realistic TEHS band — mean 29.6 / median 28.5 clears it</td></tr>
+        <tr><td>4 — Entry</td><td>70.00–79.95</td><td>24–25</td><td>4-star universities (UTS, RMIT, QUT) + Go8 foundation pathways</td><td class="good">Safety net for any IB passer</td></tr>
+      </tbody>
+    </table>
+    <ul class="facts">
+      <li><strong>Prerequisite subjects matter as much as the total.</strong> Medicine/engineering programs require HL chemistry and/or mathematics at 5+; arts only needs English. A student with IB 34 but no HL maths is shut out of engineering regardless of the band — check subject pre-reqs before chasing the score.</li>
+      <li><strong>Universities differ by 2–3 IB points.</strong> Melbourne sits 2–3 points higher than peers for the same program; UNSW and UQ are 2–3 points more lenient. An IB 33 commerce offer from UQ may need IB 35 at Melbourne.</li>
+      <li><strong>IB English can satisfy the English requirement</strong> at most Go8 schools (English A at HL or SL is typically accepted as proof); English B or a borderline profile will need IELTS 6.5 (6.0) or equivalent. Verify per school — policies differ.</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>The honest TEHS read</h3>
+      <p>With a cohort mean of 29.6 (median 28.5) and only ~8% at 37+, Australia's Go8 work for our students <strong>in Band 3</strong> — arts, education, general science, environment, and regional/agriculture programs — plus foundation pathways to the big commerce/CS courses. <strong>Band 2 (Go8 commerce/CS) is a top-8% conversation</strong>, not a cohort conversation. That is not a reason to skip Australia; it is a reason to target the right programs.</p>
+    </div>
+
+    <h2>4. Foundation &amp; pathway programs — the honest second door into the Go8</h2>
+    <p>For TEHS, the foundation question is rarely "my student can't get in" — it is the deliberate choice when <strong>direct entry falls short (IB ~12–23), a student exits after Year 1 of the IB Diploma, or a family wants the strongest possible academic ramp into a competitive program.</strong> Every Go8 university now runs a dedicated foundation college. Here is the ground truth: <strong>who owns it, where it actually sits, what IB gets you in, and what it costs.</strong> All fees are 2026/27 quotes at <strong>1 AUD ≈ ¥4.7</strong>.</p>
+
+    <h3>4.1 The ownership model matters more than the brochure</h3>
+    <table>
+      <thead><tr><th>Model</th><th>Who runs it</th><th>Go8 examples</th><th>The trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>University-owned</strong></td><td>The university's own college (not-for-profit)</td><td>UNSW College, Trinity (Melbourne), Monash College, UQ College</td><td>Highest quality control, deepest integration, but fee premiums and fixed intake dates</td></tr>
+        <tr><td><strong>Third-party partner</strong></td><td>Study Group, Navitas, Kaplan, INTO</td><td>Taylors (Sydney), ANU College (Study Group), Eynesbury Adelaide (Navitas), KIC Adelaide (Kaplan), UWA College (INTO)</td><td>Broader network, more intakes and scholarships; experience varies by provider — check progression stats, not ads</td></tr>
+        <tr><td><strong>Mixed</strong></td><td>University brand + operator logistics</td><td>UWA College (UWA × INTO)</td><td>University branding with operator-run application and marketing</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 On campus or off campus — the question parents actually care about</h3>
+    <table>
+      <thead><tr><th>University</th><th>College</th><th>Location vs main campus</th></tr></thead>
+      <tbody>
+        <tr><td>Melbourne</td><td>Trinity College</td><td class="good">ON campus (Parkville) — daily university immersion from day one</td></tr>
+        <tr><td>UNSW</td><td>UNSW College</td><td class="good">ON campus (Kensington)</td></tr>
+        <tr><td>UQ</td><td>UQ College</td><td class="good">ON campus (St Lucia)</td></tr>
+        <tr><td>ANU</td><td>ANU College</td><td class="good">ON campus (Acton, Canberra)</td></tr>
+        <tr><td>UWA</td><td>UWA College</td><td class="good">ON campus (Crawley)</td></tr>
+        <tr><td>Sydney</td><td>Taylors College</td><td class="bad">OFF main campus — 965 Bourke St, Waterloo, ~1.5 km from Camperdown</td></tr>
+        <tr><td>Monash</td><td>Monash College</td><td class="bad">OFF main campus — 750 Collins St, Docklands CBD (not Clayton)</td></tr>
+        <tr><td>Adelaide (merged 2026)</td><td>Eynesbury (Navitas) / KIC Adelaide (Kaplan)</td><td class="bad">OFF main campus — city centre (Eynesbury: Coglin St; KIC: one block from North Terrace)</td></tr>
+      </tbody>
+    </table>
+    <p>This is a real experiential difference for a 17–18-year-old arriving alone. On-campus colleges mean library cards, clubs, and university life from week one; the Sydney (Waterloo) and Monash (Docklands) options are purpose-built pathway campuses in the city — excellent teaching, but a different daily reality.</p>
+
+    <h3>4.3 The 8 Go8 foundations — entry, English, fees</h3>
+    <table>
+      <thead><tr><th>University (college)</th><th>Programs (length)</th><th>IB entry</th><th>English (IELTS)</th><th>Tuition 2026/27 (AUD ≈ RMB)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UNSW</strong> — UNSW College</td><td>Transition 4 mo / Standard 9 mo / Standard Plus 12 mo / Extended 15 mo (+ Diplomas → Yr 2)</td><td>Standard: <strong>12 pts over 4 subjects</strong>, or Yr-1 IB 20 over 5; Diploma: IB 24</td><td>5.5 (W 5.5, no band &lt;5.0)</td><td>Standard A$42,700 ≈ <strong>¥20.1万</strong>; Plus A$47,800 ≈ ¥22.5万</td></tr>
+        <tr><td><strong>Melbourne</strong> — Trinity</td><td>Standard 12 mo / Comprehensive 12 mo / Fast Track 9 mo / Extended 15 mo</td><td>Yr-1 IB: Standard 20, Comprehensive 23, Fast Track 26</td><td>6.0 (5.5) Standard; 5.5 (5.0) Comprehensive</td><td>Standard A$44,540 ≈ <strong>¥20.9万</strong>; Comprehensive A$55,290 ≈ ¥26万</td></tr>
+        <tr><td><strong>Sydney</strong> — Taylors (Study Group)</td><td>Standard 52 wk / Intensive 40 wk</td><td>Yr-1 IB <strong>2×G4 + 2×G5</strong> (=18), or final IB 20</td><td>6.0 (5.0) Standard; 5.5 (5.0) some streams</td><td>Standard A$44,226 ≈ <strong>¥20.8万</strong>; Intensive A$44,500 ≈ ¥20.9万</td></tr>
+        <tr><td><strong>ANU</strong> — ANU College (Study Group)</td><td>Foundation Studies 1 yr (+ Diplomas in Computing / Liberal Studies)</td><td>Equivalent to Yr 11–12</td><td>5.5 (5.0); below → ANU Access English</td><td>A$25K–32K/yr ≈ <strong>¥11.8万–15万</strong> (575+ scholarships)</td></tr>
+        <tr><td><strong>Monash</strong> — Monash College</td><td>Standard 12 mo (13 units) / Extended 18 mo (+ Diplomas → Yr 2)</td><td>Standard: Yr 11/12 equiv (IB MYP 32, O-level 16); Extended: IB 24</td><td>5.5 (5.0) Standard</td><td>Standard ~A$30,500 ≈ <strong>¥14.3万</strong>; Extended A$45,750 ≈ ¥21.5万</td></tr>
+        <tr><td><strong>UQ</strong> — UQ College</td><td>Accelerated 4 mo / Standard 8–10 mo / Extended 11 mo</td><td>Standard: Yr-11 top-4 subjects; Accelerated: higher</td><td>5.5 (5.0) Standard; 6.0 (W 6.0) Accelerated</td><td>Standard A$36,280 ≈ <strong>¥17.1万</strong>; Accelerated A$24,950 ≈ ¥11.7万; <strong>20% merit scholarship</strong></td></tr>
+        <tr><td><strong>Adelaide</strong> — Eynesbury (Navitas) + KIC Adelaide (Kaplan)</td><td>Foundation 8–12 mo (+ Degree Transfer → Yr 2; KIC Express Prep 4 mo new 2026)</td><td>Foundation: Yr-11/12 equiv; Transfer/Diploma: Yr-12 equiv</td><td>5.5–6.0 by program</td><td>From A$24,500 ≈ <strong>¥11.5万</strong>; KIC specialises in medicine/dental/health pathways</td></tr>
+        <tr><td><strong>UWA</strong> — UWA College (INTO)</td><td>Foundation Standard 8 mo / Extended 12 mo (+ Diplomas; Engineering Transfer 4–8 mo)</td><td>Yr-1 IB aggregate 23, or IB 12 pts over 4 subjects</td><td>6.0 (5.5) Standard; 5.5 (5.0) Extended</td><td>Standard A$36,800 ≈ <strong>¥17.3万</strong>; Extended A$36,900 ≈ ¥17.4万</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>What a foundation actually buys (and what it does not)</h3>
+      <p><strong>Buys:</strong> a guaranteed-pathway seat (conditional offer to a named Go8 degree, subject to grades); a structured ramp for a student exiting after Yr 1 of the IB Diploma; time to build English and academic skills before university pressure starts. <strong>Does not buy:</strong> the fee problem — the foundation is on top of the degree cost, and the degree itself still charges full international Go8 tuition. Monash's 84% foundation→degree progression and 47% international-intake share show the model works; treat "guaranteed" as "conditional on grades," not a free pass.</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>TEHS counselling note — who actually needs this</h3>
+      <p><strong>Case A — the DP1 exit:</strong> a student struggling in Year 1 of the IB can legitimately exit with "Year 1 of IB" grades and enter every Go8 foundation (all officially accept it — UNSW 20/5, Trinity 20–26, Taylors 2×G4+2×G5, UWA 23). This is a dignified off-ramp, not a failure — the degree outcome is identical. <strong>Case B — IB 12–23 fall short:</strong> foundation is the designed solution. <strong>Case C — the normal IB 28–34 TEHS student:</strong> foundation is usually unnecessary; direct Band 3 entry is achievable and cheaper. Do not push a 30-point student into a ¥20万 foundation when direct entry exists.</p>
+    </div>
+
+    <h2>5. University deep dives — Melbourne, Sydney, UNSW</h2>
+
+    <h3>5.1 University of Melbourne — the highest bar, the strongest brand</h3>
+    <p>Australia's #1-ranked university (QS ~19), the most expensive, and the strictest on entry. All tuition figures are 2026 international rates from the official fee tables.</p>
+    <ul class="facts">
+      <li><strong>Entry reality:</strong> Melbourne demands ~2–3 IB points more than peers for the same program. Commerce ≈ IB 34–36; Science ≈ IB 33–35; Arts ≈ IB 30–32. Medicine (Doctor of Medicine) is a graduate program — undergraduate entry is via the biomedicine/science pathway, so do not plan "Melbourne medicine from high school."</li>
+      <li><strong>Fees (AUD/yr):</strong> Arts A$44,832–47,000 · Science A$52,000–62,208 · Commerce A$54,463–63,316 · Engineering/IT A$55,000–62,976 · Design A$48,000–52,000 · Medicine A$100k+.</li>
+      <li><strong>RMB at ¥4.7:</strong> Commerce ≈ ¥25.6万–29.8万/yr; a 3-year commerce degree ≈ ¥77万–89万 plus living ≈ ¥35万–42万 → <strong>≈ ¥115万–130万 all-in</strong>.</li>
+      <li><strong>Melbourne model:</strong> "Melbourne Curriculum" — undergraduate degrees are broad, with specialisation at masters level. Good for students who want flexibility; a genuine factor in the cost equation (many will continue to a masters).</li>
+      <li><strong>2027:</strong> fees up ~3.6% national + Melbourne-specific top-ups (~6.9% in 2026); places capped and closing earlier.</li>
+    </ul>
+
+    <h3>5.2 University of Sydney — the biggest Chinese cohort</h3>
+    <ul class="facts">
+      <li><strong>Entry reality:</strong> Commerce ≈ IB 33–35; Engineering/CS (honours) ≈ IB 32–34; Science ≈ IB 30–32; Arts ≈ IB 28–30. Medicine/dentistry via UCAT + interview, effectively Band 1.</li>
+      <li><strong>Fees (AUD/yr):</strong> Arts/humanities A$46,500–49,500 · Commerce A$53,500 · Engineering/CS A$53,500–60,600 · Science A$52,000–54,000 · Law A$56,500–58,500 · Dentistry A$83,500–97,000.</li>
+      <li><strong>RMB at ¥4.7:</strong> Commerce ≈ ¥25.1万/yr; 3-year ≈ ¥75万 + living ≈ ¥35万–42万 → <strong>≈ ¥110万–120万 all-in</strong>.</li>
+      <li><strong>Reality note:</strong> USYD is where the 295,000 cap bites hardest — 2026 saw the university cancel guaranteed-entry offers as places saturated and ATAR cut-offs rose. Apply early; don't assume the December deadline is a deadline.</li>
+      <li><strong>Signature:</strong> medicine (top-30 global), law, and the largest international-student community in Australia — including the biggest mainland Chinese cohort of any Go8.</li>
+    </ul>
+
+    <h3>5.3 UNSW — engineering, IT, and paid work experience</h3>
+    <ul class="facts">
+      <li><strong>Entry reality:</strong> 2–3 points more lenient than Melbourne for equivalent programs. Commerce ≈ IB 32–34; Engineering/CS ≈ IB 31–33; Arts ≈ IB 28–30. Medicine via UCAT, Band 1.</li>
+      <li><strong>Fees (AUD/yr):</strong> Humanities A$42,000–46,000 · Business A$52,000–56,000 · Engineering A$58,500 (2026) · Law A$54,000–56,000 · Medicine/Health A$55,000–85,000.</li>
+      <li><strong>RMB at ¥4.7:</strong> Engineering ≈ ¥27.5万/yr; 4-year ≈ ¥110万 + living ≈ ¥47万–56万 → <strong>≈ ¥157万–166万 all-in</strong> (engineering is a 4-year course).</li>
+      <li><strong>UNSW difference:</strong> a trimester system (Feb/May/Sep starts) — more flexibility, faster pace, and the Co-op Program: paid, embedded placements (12+ months across the degree) with ~63% of Co-op students converting to job offers. For employment-driven families this is the most "vocational" of the Go8.</li>
+    </ul>
+    <div class="callout-teal">
+      <h3>Which one for which student?</h3>
+      <p><strong>Melbourne</strong> for the highest brand + flexible curriculum (needs IB 33–36 for commerce/CS). <strong>Sydney</strong> for medicine/law ambitions and the strongest mainland-community support network (needs IB 33–35 commerce). <strong>UNSW</strong> for engineering/IT with paid experience and faster finishes (needs IB 31–33; 4-year engineering).</p>
+    </div>
+
+    <h2>6. The rest of the Go8 + the value picks</h2>
+
+    <h3>6.1 ANU (Canberra) — research flagship, lower living costs</h3>
+    <p>QS ~32. Commerce ≈ IB 31–33; Science ≈ IB 30–32; Arts/IR ≈ IB 29–31; Law ≈ IB 33–35. Fees A$44,000–56,000 (≈ ¥21万–26万/yr). Canberra living is ~30% cheaper than Sydney/Melbourne, and the research reputation is elite (physics, politics, IR).</p>
+
+    <h3>6.2 Monash (Melbourne) — the accessible flagship</h3>
+    <p>QS ~36, Australia's largest university. Commerce ≈ IB 30–32; Engineering ≈ IB 29–31; Arts ≈ IB 27–29. Fees A$40,000–59,600 — commerce A$42,000–50,000 (≈ ¥19.7万–23.5万/yr), engineering A$59,600 (≈ ¥28万/yr). Strong pharmacy, engineering, education. A realistic Band-2–3 target for TEHS commerce students.</p>
+
+    <h3>6.3 University of Queensland — best east-coast value</h3>
+    <p>QS ~42. Commerce ≈ IB 30–32; Engineering ≈ IB 28–30 (A$44,000–48,000, ≈ ¥21万–23万/yr); IT jumped to A$60,952 for 2027 (≈ ¥28.6万/yr). Vet science is Band 1. UQ is the value pick for engineering among the eastern Go8 — same tier, ~¥7万/yr cheaper than UNSW.</p>
+
+    <h3>6.4 UWA (Perth) &amp; Adelaide — cheapest Go8 + regional points</h3>
+    <p><strong>UWA</strong> (QS ~77): arts from ≈ A$33,000, commerce A$40,000–45,000, engineering A$43,000–53,700 (≈ ¥19.6万–25万/yr). Perth carries the regional bonus for 485/PR points. <strong>Adelaide</strong> (QS ~82): the cheapest Go8 entry overall — arts from A$31,200 (≈ ¥14.7万/yr), commerce A$38,000–43,000 (≈ ¥17.9万–20万/yr), engineering A$43,000–54,900. Both sit in regional-designated areas, unlocking +1 year on 485 and extra PR points — the honest "affordability + migration angle" of the Go8.</p>
+
+    <h3>6.5 Non-Go8 picks (Band 4)</h3>
+    <p><strong>UTS, RMIT, QUT</strong> — IB 24–25, fees A$35,000–45,000, excellent employment links and internship-embedded programs. For students at IB 24–28 who want Australia but not a foundation year, these are the practical band-4 targets; their graduates are strong in the Chinese employer market too (QS 96 for UTS).</p>
+
+    <h2>7. English requirements — IELTS 6.5, and what IB gets you</h2>
+    <p>Direct-entry bachelor programs at the Go8 standardise on <strong>IELTS 6.5 overall with no band below 6.0</strong> (2026 raised it from 6.0/5.5). PTE Academic ~58 and TOEFL iBT ~79 are accepted equivalents. <strong>Key IB relief:</strong> most Go8 schools accept <strong>IB English A (HL or SL) as proof of English proficiency</strong> — no IELTS needed. English B is typically not accepted alone; a student with English B will need IELTS/PTE/TOEFL. Health/education programs demand more (IELTS 7.0).</p>
+    <table>
+      <thead><tr><th>Path</th><th>English proof</th><th>Typical bar</th></tr></thead>
+      <tbody>
+        <tr><td class="good">IB English A (HL/SL)</td><td>Exemption at most Go8</td><td>No IELTS needed (verify per school)</td></tr>
+        <tr><td>IB English B</td><td>IELTS / PTE / TOEFL</td><td>IELTS 6.5 (6.0 bands) typical</td></tr>
+        <tr><td>Health / education programs</td><td>IELTS (or IB + school policy)</td><td>IELTS 7.0 common</td></tr>
+        <tr><td>Foundation pathway</td><td>IELTS 5.5–6.0</td><td>Lower entry, then into bachelor</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>TEHS implication</h3>
+      <p>Our students take <strong>English B</strong> (not English A) — so <strong>the IELTS 6.5 (6.0) requirement applies to nearly all of them</strong>. Plan the test into the timeline; it is also the same English that the 485 visa later demands (IELTS 6.0–6.5, ≤1 year old at application). One strong test result serves both.</p>
+    </div>
+
+    <h2>8. Full cost of attendance — everything in RMB</h2>
+    <p>Conversion: <strong>1 AUD ≈ ¥4.7</strong> (mid-rate, 31 Jul 2026). Figures are 2026 published rates; 2027 adds ~3.6% nationally and 5–8% on Go8 hot programs. Living costs: Sydney/Melbourne ≈ A$25,000–30,000/yr (≈ ¥12万–14万); Brisbane/Perth/Adelaide ≈ A$18,000–25,000 (≈ ¥8.5万–12万).</p>
+    <table>
+      <thead><tr><th>University</th><th>Program (approx)</th><th>Tuition AUD/yr</th><th>≈ RMB/yr</th><th>Typical degree length</th><th>≈ All-in degree (RMB)</th></tr></thead>
+      <tbody>
+        <tr><td>Melbourne</td><td>Commerce</td><td>A$54,463–63,316</td><td>≈ ¥25.6万–29.8万</td><td>3 yrs</td><td>≈ ¥115万–130万</td></tr>
+        <tr><td>Sydney</td><td>Commerce</td><td>A$53,500</td><td>≈ ¥25.1万</td><td>3 yrs</td><td>≈ ¥110万–120万</td></tr>
+        <tr><td>UNSW</td><td>Engineering</td><td>A$58,500</td><td>≈ ¥27.5万</td><td>4 yrs</td><td>≈ ¥157万–166万</td></tr>
+        <tr><td>ANU</td><td>Commerce</td><td>A$48,000–53,000</td><td>≈ ¥22.6万–24.9万</td><td>3 yrs</td><td>≈ ¥95万–105万</td></tr>
+        <tr><td>Monash</td><td>Commerce</td><td>A$42,000–50,000</td><td>≈ ¥19.7万–23.5万</td><td>3 yrs</td><td>≈ ¥88万–98万</td></tr>
+        <tr><td>UQ</td><td>Engineering</td><td>A$44,000–48,000</td><td>≈ ¥20.7万–22.6万</td><td>4 yrs</td><td>≈ ¥120万–130万</td></tr>
+        <tr><td>UWA</td><td>Commerce</td><td>A$40,000–45,000</td><td>≈ ¥18.8万–21.2万</td><td>3 yrs</td><td>≈ ¥85万–95万</td></tr>
+        <tr><td class="highlight">Adelaide</td><td class="highlight">Commerce</td><td class="highlight">A$38,000–43,000</td><td class="highlight">≈ ¥17.9万–20.2万</td><td class="highlight">3 yrs</td><td class="highlight">≈ ¥82万–92万</td></tr>
+        <tr><td>UTS / RMIT / QUT</td><td>Various</td><td>A$35,000–45,000</td><td>≈ ¥16.5万–21.2万</td><td>3 yrs</td><td>≈ ¥75万–90万</td></tr>
+      </tbody>
+    </table>
+    <h3>7.1 Hidden costs that surprise families</h3>
+    <ul class="facts">
+      <li><strong>OSHC (mandatory health insurance):</strong> ≈ A$634–800/yr (≈ ¥3,000–3,800) — non-negotiable for the visa.</li>
+      <li><strong>University compulsory fees:</strong> facilities/service ≈ A$300–500/yr + enrolment/administration ≈ A$200–400/yr.</li>
+      <li><strong>Lab/studio/materials:</strong> engineering, design, and medicine add A$300–1,000/yr of consumables.</li>
+      <li><strong>Tuition escalation:</strong> Go8 fees rise 4–7%/yr; a 3-year degree costs ~10–15% more than 3 × year-one.</li>
+      <li><strong>Student visa fee (subclass 500):</strong> A$2,500 from 1 Jul 2026 (up from A$1,600 in 2025 — a 56% jump in 18 months).</li>
+      <li><strong>Return flights + visa medical + biometrics:</strong> ≈ ¥5,000–8,000 one-time.</li>
+      <li><strong>Rent deposit &amp; setup:</strong> ≈ A$2,000–4,000 upfront in Sydney/Melbourne.</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>Cost framing for parents</h3>
+      <p>Australia now sits <strong>at or above UK tuition</strong> once everything is counted: a typical Go8 degree runs <strong>¥110万–140万 all-in</strong>, and a UNSW engineering degree pushes ¥157万+. Compare deliberately against the UK (3-year ≈ ¥90万–120万) and Canada (≈ ¥80万–110万). Australia's differentiators are the work-study hours (48h/fortnight), the post-study 485 window, and the recognition of the Go8 brand — but the price premium over Canada is real.</p>
+    </div>
+
+    <h2 id="visa">9. The Student visa (subclass 500) — everything, with names and numbers</h2>
+    <p>This is the visa families ask about by name. Australia's student visa is the <strong>Subclass 500</strong>, lodged online in the Department of Home Affairs <strong>ImmiAccount</strong>. It grants stay for the course duration (typically +1–2 months), covers the whole family if dependents are included, and comes with the famous <strong>48-hours-per-fortnight work right</strong> during study (unlimited in official holidays). The 2026 numbers, in order of how they bite:</p>
+    <div class="flow-diagram">STUDENT VISA (SUBCLASS 500) — 2026 CHEAT SHEET
+  FEE        A$2,500 primary applicant (from 1 Jul 2026; was A$1,600 in 2025)
+             + A$1,530 per additional adult (18+) · A$500 per child
+             Concessions for ASEAN / ELICOS / Pacific &amp; Timor-Leste citizens
+
+  THE 3 HARD REQUIREMENTS
+  1. CoE (Confirmation of Enrolment) — issued by the university after you
+     accept the offer and pay the deposit. No CoE = no application.
+  2. Genuine Student (GS) assessment — replaced GTE in Mar 2024.
+     Answer real questions about why THIS course and THIS plan; the
+     system cross-checks via AI. Templates get flagged.
+  3. Financial capacity — first-year tuition + living costs + travel:
+     living benchmark ≈ A$29,710–31,860/yr (raised 1 Jul 2026; range
+     reflects the June vs July thresholds). Property/stock/crypto NO
+     LONGER accepted as proof — bank deposits + parents' income only.
+
+  PLUS
+  4. OSHC health insurance ≈ A$634–800/yr (mandatory, from 5 approved providers)
+  5. English: the course's requirement (IELTS 6.5 typical for bachelor)
+  6. Health/character: medical exam + police clearance as required
+
+  WORK RIGHTS  48 hrs/fortnight during study; unlimited during holidays
+  PROCESSING   ~4 weeks typical for complete applications; priority tiers
+               (Ministerial Direction 115 from 14 Nov 2025) decide order
+  APPLICATION  Online via ImmiAccount; AEST/AEDST deadlines apply</div>
+    <ul class="facts">
+      <li><strong>Fees climbed 56% in 18 months</strong> — A$1,600 (Jul 2025) → A$2,000 (Nov 2025) → A$2,500 (Jul 2026). Families budgeting from 2025 numbers are already under-funded.</li>
+      <li><strong>Financial proof is the #1 refusal reason.</strong> UNILINK's 2025–26 review puts ~15% of refusals on finances. The new rules accept only bank deposits and parental income — no property, stock, or crypto. Deposits should sit in the account 3–6 months before lodging.</li>
+      <li><strong>Working while studying:</strong> 48h/fortnight (Condition 8104/8105). Casual minimum wage in 2026 is A$25.05/hr (with 25% casual loading ≈ A$31.31) — a real income stream in Sydney/Melbourne, capped by the fortnight rule.</li>
+      <li><strong>After the course:</strong> the visa effectively ends with the enrolment. To stay working, you move to the 485 (see §10). There is no "grace period" visa; the 485 application must be lodged within 6 months of course completion while still on a student visa.</li>
+      <li><strong>Ministerial Direction 115</strong> (from 14 Nov 2025) sets processing priorities — students at genuine-education providers and certain sectors are processed faster; others can wait months. Choosing the university changes your queue position.</li>
+    </ul>
+    <div class="callout-red">
+      <h3>The traps families actually hit</h3>
+      <p>(1) Applying <strong>without a CoE</strong> — impossible; the university must issue it first. (2) <strong>Template GS statements</strong> — the AI check flags boilerplate and lowers your score. (3) <strong>Using a house/stock as "proof of funds"</strong> — no longer accepted; cash deposits + income documents only. (4) <strong>Missing the 6-month window</strong> from course end to 485 application — the most common way students lose their post-study rights.</p>
+    </div>
+
+    <h2>10. After graduation — the 485 visa and the PR reality</h2>
+    <h3>10.1 The Temporary Graduate visa (subclass 485) — 2026 rules</h3>
+    <p>The 485 is the only realistic bridge from student to worker. It is a <strong>temporary</strong> work visa — no sponsor needed, you find your own job — and the 2026 rules are the tightened version:</p>
+    <table>
+      <thead><tr><th>Stream</th><th>Who</th><th>Duration</th><th>2026 bars</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Post-Higher Education Work</strong></td><td>Bachelor, masters, PhD graduates</td><td><strong>Bachelor 2 yrs · coursework masters 2 yrs · research masters 3 yrs · PhD 3 yrs</strong></td><td rowspan="3">Age ≤ 35 (HK/BNO: 50) · IELTS 6.5 (6.0 bands) valid ≤ 1 year · in Australia at application · applied ≤ 6 months after course end · fee from A$5,750 (2026) · regional grads +1–2 yrs extra</td></tr>
+        <tr><td><strong>Post-Vocational Education Work</strong></td><td>Diploma / trade graduates</td><td>18 months</td><td></td></tr>
+        <tr><td><strong>Second PHEW (regional)</strong></td><td>Regional graduates already holding 485</td><td>+1–2 years</td><td></td></tr>
+      </tbody>
+    </table>
+    <ul class="facts">
+      <li><strong>Age cap dropped to 35</strong> (from 50, 1 Jul 2024 change; HK/BNO passports keep 50). For TEHS students this is not an issue — they graduate in their early 20s — but it tells you the direction of travel.</li>
+      <li><strong>English validity cut to 1 year</strong> (2026): the IELTS used for the 485 must have been taken within 12 months of application. A test sat in Year 13 will NOT work for a 485 in Year 4 — plan a second test.</li>
+      <li><strong>Fee A$5,750</strong> (2026, up from A$2,395 in 2025 — another steep jump). Skills assessment for nominated occupation may be required for some streams.</li>
+      <li><strong>Regional bonus:</strong> study 2 years at a regional campus (Adelaide, Perth, Hobart, Darwin, regional QLD/NSW/VIC) adds +1–2 years of 485 + extra PR points — the concrete financial case for UWA/Adelaide over Sydney/Melbourne for migration-minded families.</li>
+    </ul>
+    <h3>9.2 The PR reality — honest numbers for Chinese students</h3>
+    <p>The 485 does not convert to PR automatically. Permanent residence comes through <strong>Skilled Migration</strong> — the big three being <strong>189 (Skilled Independent), 190 (State-Nominated), 491 (Regional)</strong> — via a <strong>points test</strong> (age, English, skilled employment, regional study, partner skills, etc.). The 2026 read:</p>
+    <ul class="facts">
+      <li><strong>Cut-offs are climbing.</strong> Recent invitation rounds are clearing at 75–90+ points in the 189/190 — meaning you need near-maximum age points (25–32), superior English (IELTS 8 or PTE equivalent), and usually skilled Australian work experience. A typical TEHS graduate at 23 with IELTS 7.0 and no local experience sits around 65–70 points — <strong>short of the current bar</strong>.</li>
+      <li><strong>The occupation must be on the skilled list</strong> (CSOL/MLTSSL) — medicine, engineering, IT, nursing, teaching, trades. An arts or commerce degree is often <em>not</em> on the list, which ends the PR conversation before it starts.</li>
+      <li><strong>Skills assessment</strong> (e.g., Engineers Australia, ACS for IT) is mandatory — a fee + documentation process that must be planned.</li>
+      <li><strong>Employer sponsorship</strong> (Skills in Demand visa, subclass 482, launched Dec 2024) is the alternative — but it locks you to an employer and is not a straight road to PR either.</li>
+    </ul>
+    <div class="callout-red">
+      <h3>The honest bottom line for parents</h3>
+      <p><strong>Do not buy Australia on a PR promise.</strong> The education is excellent and the 485 gives a genuine 2-year working window — but for a Chinese graduate the realistic PR path in 2026 requires a skilled-list occupation (engineering/IT/nursing over commerce/arts), 75+ points, and usually local experience. For families whose real goal is settlement, the course choice is the single most important decision you will make — and it should be made <em>before</em> enrolment, not after graduation.</p>
+    </div>
+
+    <h2 id="deadlines">11. Deadlines you will actually miss (2027-entry model)</h2>
+    <table>
+      <thead><tr><th>Milestone</th><th>Date (2027 S1 model)</th><th>Why it bites</th></tr></thead>
+      <tbody>
+        <tr><td>Go8 portals open</td><td>Mar 2026 onwards</td><td>Rolling admission means the earliest applications take the seats; waiting for "deadline" means waiting for leftovers.</td></tr>
+        <tr><td>Monash S1 deadline</td><td>31 Oct 2026</td><td>First major Go8 to close — families planning "December is fine" miss Monash entirely.</td></tr>
+        <tr><td>UNSW S1 deadline</td><td>30 Nov 2026</td><td>Trimester system; engineering places fill by November in practice.</td></tr>
+        <tr><td>USYD S1 deadline</td><td>1 Dec 2026</td><td>2026 saw offers withdrawn as the 295k cap saturated; "early" is the strategy.</td></tr>
+        <tr><td>ANU S1 deadline</td><td>15 Dec 2026</td><td>Canberra campus; later than Sydney/Melbourne but still pre-Christmas.</td></tr>
+        <tr><td>Final IB results → unconditional</td><td>Jan 2027</td><td>Offer is conditional on final scores; missing the bar means scrambling for S2 or foundation.</td></tr>
+        <tr><td>Visa (500) lodging</td><td>Dec 2026 – Feb 2027</td><td>~4 weeks processing; Chinese New Year peak slows everything; no CoE = no visa.</td></tr>
+        <tr><td>S2 (July 2027) applications</td><td>Jan–May 2027</td><td>Medicine/law/engineering often not open in S2 — plan S1 for those.</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">2027-entry windows are mostly not yet published (dossier prepared 2026-08-01). Dates are the verified 2026 model and published estimates; confirm on each university's international-admissions page as portals open.</p>
+
+    <h2>12. Scholarships</h2>
+    <ul class="facts">
+      <li><strong>UNSW International Scientia Coursework Scholarship</strong> — 100% or 50% tuition for high-achievers; automatically considered with the offer.</li>
+      <li><strong>Melbourne International Undergraduate Scholarship</strong> — 50% tuition waivers for top international applicants; limited number.</li>
+      <li><strong>USYD Vice-Chancellor's International Scholarships</strong> — A$5,000–40,000/yr by academic band; separate application.</li>
+      <li><strong>Monash International Merit Scholarship</strong> — A$10,000/yr; automatic on strong ATAR/IB-equivalent.</li>
+      <li><strong>ANU Chancellor's International Scholarship</strong> — up to 50% tuition for outstanding IB profiles; automatic consideration.</li>
+      <li><strong>UQ International Excellence Scholarship</strong> — 25% tuition for high-achievers (IB 36+ at some schools).</li>
+      <li><strong>UWA Global Excellence Scholarship</strong> — A$7,500/yr for the first 2 years.</li>
+      <li><strong>Adelaide International Scholarship</strong> — 15–50% tuition based on score; the most accessible Go8 award.</li>
+      <li><strong>Reality check:</strong> scholarships are merit-driven and competitive; they rarely cover full cost for a mid-band IB student. Budget on full fees, treat a scholarship as a bonus.</li>
+    </ul>
+
+    <h2>13. What Chinese students actually say (social-media layer)</h2>
+    <p>Pulled from 2025–26 知乎, 小红书 and bilibili threads on studying in Australia. Directional signals, not statistics — same verification discipline as the other dossiers in this series.</p>
+    <div class="quote-card">
+      <p>"澳洲一年生活费加学费，悉尼墨尔本没有50万人民币下不来。中介说30万够的，那是2021年的物价。"</p>
+      <span class="source">— 知乎, 澳洲留学成本讨论帖, 2026 (成本口径与第7节官方/常见数据一致)</span>
+    </div>
+    <div class="quote-card">
+      <p>"485越来越难了，35岁限制、雅思有效期一年、签证费5750澳币。想留澳的学弟学妹，选专业那天就要想好，商科文科基本告别移民。"</p>
+      <span class="source">— 小红书, 澳洲毕业生签证复盘帖, 2026 (与第9节规则一致)</span>
+    </div>
+    <div class="quote-card">
+      <p>"八大文凭回国认可度真的可以，外企尤其认。但别指望'留学归来就是海归精英'，澳洲水硕的帽子就是被一年制硕士戴上的。"</p>
+      <span class="source">— 知乎, 澳洲八大回国就业讨论帖, 2025–26</span>
+    </div>
+    <div class="quote-card">
+      <p>"UNSW工程三年制拿学位四年读完很正常，co-op能赚回不少钱，也真的好找工作。想移民的别去悉尼墨尔本卷，阿德莱德珀斯是另一条路。"</p>
+      <span class="source">— bilibili, UNSW/阿德莱德留学生 vlog, 2026 (区域加分口径与第6.4/10.1节一致)</span>
+    </div>
+    <h3>13.1 What the signals add up to</h3>
+    <ul class="facts">
+      <li><strong>Cost complaints dominate.</strong> "一年没有50万下不来" (Sydney/Melbourne) is the recurring figure — matching the ¥115万–140万 degree totals here. Agency quotes of ¥30万/yr are stale.</li>
+      <li><strong>The "水硕" (watered-down masters) label attaches to short masters, not Go8 bachelors.</strong> The Go8 undergraduate is well-regarded — the stigma is aimed at 1-year coursework masters at lower-ranked schools.</li>
+      <li><strong>485/PR anxiety is now mainstream.</strong> Students openly advise planning the occupation/points at enrolment, not after graduation — matching this dossier's §10 warning.</li>
+      <li><strong>Recognition is real but regional:</strong> Go8 is respected by 外企 and in Shanghai/Beijing 落户 lists (QS top-50); 国企/考公 still prefer UK/US top-50 names. Nothing beats a strong CV for the actual hiring decision.</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>Verification caution</h3>
+      <p>As with every dossier in this series: most Chinese search results on "澳洲留学体验" are agency marketing (新东方, 启德, IDP etc.). Quotes above were selected because they agree with the verified facts elsewhere in this page (official fee tables, Home Affairs 485 rules, published cost surveys). Treat every number as needing confirmation on official pages.</p>
+    </div>
+
+    <h2>14. Counselor action list — what TEHS should do, and when</h2>
+    <table>
+      <thead><tr><th>#</th><th>Action</th><th>When</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="numeric">1</td><td><strong>Match each student to an IB band</strong> (Band 1: 39+, Band 2: 33–38, Band 3: 26–32, Band 4: 24–25) before discussing Australia.</td><td>Y11/Y12 planning</td><td>Australia is score-driven; the band decides which Go8 programs are even reachable (§3).</td></tr>
+        <tr><td class="numeric">2</td><td><strong>Check HL subject prerequisites</strong> for engineering/medicine/CS (HL maths/chemistry 5+).</td><td>Y12 course selection</td><td>An IB 34 with no HL maths is shut out of engineering regardless of total (§3).</td></tr>
+        <tr><td class="numeric">3</td><td><strong>Schedule IELTS 6.5 (6.0)</strong> for English B students — one test serves both university entry and the later 485.</td><td>Y12, before Jan 2027</td><td>English B ≠ exemption at most Go8; and the 485 needs a ≤1-year-old result (§7, §10).</td></tr>
+        <tr><td class="numeric">4</td><td><strong>Build a 3–4 school application list</strong> (mix of Band 2 reach + Band 3 target + Band 4 safety) and apply Aug–Nov 2026.</td><td>Y12, spring 2026</td><td>Rolling admission + 295k cap = early application is the strategy (§2, §11).</td></tr>
+        <tr><td class="numeric">5</td><td><strong>For migration-minded families, steer toward regional campuses + skilled-list majors</strong> (UWA/Adelaide, engineering/IT/nursing).</td><td>Before application</td><td>Regional bonus (+1–2 yr 485, extra PR points) and occupation list determine the PR path (§10).</td></tr>
+        <tr><td class="numeric">6</td><td><strong>Give families the real RMB budget</strong> — ¥110万–140万 typical Go8 degree, not agency "¥80万" numbers.</td><td>Before offer</td><td>Cost is the most common family surprise (§8, §13).</td></tr>
+        <tr><td class="numeric">7</td><td><strong>Prepare the deposit + bank-holding timeline</strong> for the 500 visa financial proof (3–6 months before lodging).</td><td>After accepting offer</td><td>Financial capacity is the #1 refusal reason; property/stock no longer count (§9).</td></tr>
+        <tr><td class="numeric">8</td><td><strong>Flag the 6-month post-course window</strong> for the 485 application to every departing student.</td><td>Before departure</td><td>Missing it forfeits post-study rights (§9, §10).</td></tr>
+        <tr><td class="numeric">9</td><td><strong>Book the visa (500) lodging for Dec 2026 – Feb 2027</strong> — ~4 weeks processing, CNY peak adds delay.</td><td>After CoE</td><td>No CoE = no application; Chinese New Year slows everything (§9, §11).</td></tr>
+        <tr><td class="numeric">10</td><td><strong>Keep expectations honest on PR</strong> — education value yes, settlement "promise" no.</td><td>Ongoing</td><td>75–90+ points, skilled-list occupation, and usually local experience are the 2026 reality (§10).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>15. Glossary — Australia application terms</h2>
+    <p>Plain-English explanations of every abbreviation on this page.<em> Exchange rate: 1 AUD ≈ ¥4.7 (31 Jul 2026).</em></p>
+    <table>
+      <thead><tr><th>Term</th><th>Full name</th><th>What it means for applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Go8</strong></td><td>Group of Eight</td><td>Australia's eight leading research universities (Melbourne, Sydney, UNSW, ANU, Monash, UQ, UWA, Adelaide).</td></tr>
+        <tr><td><strong>ATAR</strong></td><td>Australian Tertiary Admission Rank</td><td>0–99.95 rank of school-leavers; Australian universities quote entry in ATAR, which IB converts into via a published table.</td></tr>
+        <tr><td><strong>IB</strong></td><td>International Baccalaureate</td><td>TEHS's Diploma; accepted directly for Australian admission with the IB→ATAR conversion.</td></tr>
+        <tr><td><strong>CoE</strong></td><td>Confirmation of Enrolment</td><td>The document a university issues after you accept and pay; required for the student visa.</td></tr>
+        <tr><td><strong>Subclass 500</strong></td><td>Student visa</td><td>The student visa; A$2,500 fee (2026), GS assessment, financial proof, OSHC, 48h/fortnight work.</td></tr>
+        <tr><td><strong>GS</strong></td><td>Genuine Student requirement</td><td>The 2024 replacement for GTE — real answers to why-this-course questions; AI-checked.</td></tr>
+        <tr><td><strong>OSHC</strong></td><td>Overseas Student Health Cover</td><td>Mandatory health insurance, ≈ A$634–800/yr.</td></tr>
+        <tr><td><strong>Subclass 485</strong></td><td>Temporary Graduate visa</td><td>Post-study work visa: bachelor 2 yrs, masters 2–3 yrs, PhD 3 yrs; age ≤ 35; IELTS ≤ 1 yr old; fee from A$5,750.</td></tr>
+        <tr><td><strong>PHEW</strong></td><td>Post-Higher Education Work stream</td><td>The 485 stream for bachelor/masters/PhD graduates.</td></tr>
+        <tr><td><strong>189 / 190 / 491</strong></td><td>Skilled Independent / State-Nominated / Regional</td><td>The three skilled-migration PR visas; points-tested, cut-offs climbing (75–90+).</td></tr>
+        <tr><td><strong>Subclass 482</strong></td><td>Skills in Demand visa</td><td>Employer-sponsored work visa (launched Dec 2024); an alternative to 485 for staying.</td></tr>
+        <tr><td><strong>CSOL / MLTSSL</strong></td><td>Core Skills Occupation List / Medium &amp; Long-term Strategic Skills List</td><td>The occupation lists that decide whether a degree can lead to PR.</td></tr>
+        <tr><td><strong>UCAT</strong></td><td>University Clinical Aptitude Test</td><td>Entry test for medicine/dentistry at most Go8.</td></tr>
+        <tr><td><strong>IELTS / PTE / TOEFL</strong></td><td>English tests</td><td>IELTS 6.5 (6.0) standard for bachelor entry; IELTS 6.5–7.0 for the 485.</td></tr>
+        <tr><td><strong>S1 / S2</strong></td><td>Semester 1 / Semester 2</td><td>Feb (main) and July (secondary) intakes.</td></tr>
+        <tr><td><strong>Trimester</strong></td><td>—</td><td>UNSW's three-term year (Feb/May/Sep starts).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>16. Sources &amp; method</h2>
+    <div class="sources">
+      <h3>Official / first-party (the fact base)</h3>
+      <ul>
+        <li><a href="https://study.unimelb.edu.au/" target="_blank" rel="noopener">University of Melbourne — international fees &amp; entry</a> — published 2026 international tuition bands, IB entry requirements, Melbourne Curriculum, scholarship descriptions.</li>
+        <li><a href="https://www.sydney.edu.au/study" target="_blank" rel="noopener">University of Sydney</a> — international tuition, IB/ATAR entry bars, 2026 cap-related offer behavior, UCAT for medicine.</li>
+        <li><a href="https://www.unsw.edu.au/study" target="_blank" rel="noopener">UNSW</a> — tuition, trimester system, Co-op Program stats, IB entry.</li>
+        <li><a href="https://www.anu.edu.au/" target="_blank" rel="noopener">ANU</a>, <a href="https://www.monash.edu/study" target="_blank" rel="noopener">Monash</a>, <a href="https://study.uq.edu.au/" target="_blank" rel="noopener">UQ</a>, <a href="https://www.uwa.edu.au/" target="_blank" rel="noopener">UWA</a>, <a href="https://www.adelaide.edu.au/" target="_blank" rel="noopener">Adelaide</a> — published international fee tables and entry requirements (2026).</li>
+        <li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">Home Affairs — Student visa (subclass 500)</a> — fee schedule (A$2,500 from 1 Jul 2026), GS requirement, financial capacity, work rights, OSHC.</li>
+        <li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485" target="_blank" rel="noopener">Home Affairs — Temporary Graduate visa (485)</a> — streams, durations, age cap, English validity, fee.</li>
+        <li><a href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skills-in-demand-visa" target="_blank" rel="noopener">Home Affairs — Skills in Demand visa (482)</a> and skilled migration points test.</li>
+        <li><a href="https://www.uac.edu.au/" target="_blank" rel="noopener">UAC</a> / <a href="https://vtac.edu.au/" target="_blank" rel="noopener">VTAC</a> / <a href="https://www.qtac.edu.au/" target="_blank" rel="noopener">QTAC</a> — state admission centres (domestic/ATAR context for how IB converts).</li>
+        <li>Foundation &amp; pathway colleges (official, §4): <a href="https://www.unswcollege.edu.au/study/entry-requirements" target="_blank" rel="noopener">UNSW College</a> · <a href="https://trinity.unimelb.edu.au/pathways-to-melbourne/foundation-studies" target="_blank" rel="noopener">Trinity College Melbourne</a> · <a href="https://www.taylorssydney.edu.au/how-apply/entry-requirements/" target="_blank" rel="noopener">Taylors College Sydney</a> · <a href="https://www.anu.edu.au/study/study-with-us/anu-college" target="_blank" rel="noopener">ANU College</a> · <a href="https://www.monashcollege.edu.au/study/courses/foundation-year" target="_blank" rel="noopener">Monash College</a> · <a href="https://uqcollege.uq.edu.au" target="_blank" rel="noopener">UQ College</a> · <a href="https://www.uwa.edu.au/uwa-college" target="_blank" rel="noopener">UWA College</a> · <a href="https://www.eynesbury.edu.au" target="_blank" rel="noopener">Eynesbury Adelaide (Navitas)</a> · <a href="https://www.kaplancollegeadelaide.edu.au" target="_blank" rel="noopener">KIC Adelaide (Kaplan)</a> — IB entry (incl. "Year 1 of IB" acceptance), IELTS bars, fees, campus locations, progression stats.</li>
+      </ul>
+      <h3>Community / social layer (directional, cross-checked)</h3>
+      <ul>
+        <li>知乎 — Australia cost discussions, Go8 recognition, "水硕" debate, 485/PR strategy threads (2025–26).</li>
+        <li>小红书 — graduate-visa retrospectives, regional-vs-metro migration advice, cost diaries.</li>
+        <li>bilibili — UNSW/Adelaide/perth student vlogs, employment vlogs.</li>
+        <li>Chinese agency content (新东方, 启德, IDP) — used only where it agrees with official numbers; otherwise flagged as marketing.</li>
+      </ul>
+      <h3>Method &amp; confidence notes</h3>
+      <ul>
+        <li><strong>IB→ATAR conversion</strong> (IB 30 ≈ ATAR 86.5, IB 36 ≈ ATAR 95.75) is the 2026 table used across the Go8; bands in §3 are derived from published ATAR cut-offs, which differ by program and university. High confidence on the conversion; verify per-program cut-offs on the university's own page.</li>
+        <li><strong>Tuition figures are 2026 published international rates</strong>; 2027 adds ~3.6% nationally and 5–8% top-ups on Go8 hot programs (published increases). RMB at 1 AUD ≈ ¥4.7 (mid-rate, 31 Jul 2026).</li>
+        <li><strong>Visa numbers (500 fee A$2,500, financial capacity ≈ A$29,710–31,860, 485 fee from A$5,750, age ≤ 35, English ≤ 1 yr)</strong> are from Home Affairs official pages and 2026 published changes; where a range is shown it reflects threshold revisions across 2026. Confirm current values on Home Affairs before advising.</li>
+        <li><strong>2027-entry deadlines</strong> are the verified 2026 pattern plus published estimates; portals confirm as they open from March 2026.</li>
+        <li>Community quotes are directional and selected for consistency with verified facts; every number needs official confirmation before family decisions.</li>
+      </ul>
+    </div>
+
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      <p>Prepared for the TEHS International Division counselling office — Dan Chung. Australia University Admissions Guide, compiled 2026-08-01. All AUD converted at 1 AUD ≈ ¥4.7 (mid-rate, 31 Jul 2026); confirm current rates, official fee tables and Home Affairs visa rules before advising families. Community quotes are directional signals, not statistics.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

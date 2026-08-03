@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澳洲大学申请指南 — 中国大陆学生（IB 转 ATAR / 申请系统 / 学费 / 500 签证 / 485 签证 / 移民）</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    @font-face { font-family: KaiTi; src: url('../../fonts/simkai.ttf'); }
+    body {
+      font-family: KaiTi, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .back-link { color: #8b949e; text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { color: #00d4aa; }
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; font-size: 0.875rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active { background: rgba(0, 212, 170, 0.2); color: #00d4aa; }
+    .post-date { font-size: 0.875rem; color: #8b949e; font-family: 'SF Mono', Monaco, monospace; }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 { margin-top: 0; color: #d4a84b; border: none; padding: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal { background: rgba(0, 212, 170, 0.08); border-left: 4px solid #00d4aa; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+    .callout-yellow { background: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+    .callout-red { background: rgba(248, 113, 113, 0.09); border-left: 4px solid #f87171; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 0.9rem; }
+    thead th { background: #161b22; color: #d4a84b; text-align: left; padding: 0.7rem 0.75rem; border-bottom: 2px solid #d4a84b; font-weight: 600; letter-spacing: 0.03em; }
+    tbody td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262d; color: #c9d1d9; vertical-align: top; }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card { background: #161b22; border: 1px solid #21262d; border-left: 3px solid #58a6ff; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+    .quote-card .source { display: block; margin-top: 0.5rem; color: #8b949e; font-size: 0.8rem; font-style: italic; }
+
+    .flow-diagram { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.85rem; color: #c9d1d9; line-height: 1.9; overflow-x: auto; white-space: pre; }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.6rem; }
+
+    .sources { font-size: 0.85rem; }
+    .sources ul { padding-left: 1.4rem; }
+    .sources li { margin-bottom: 0.45rem; color: #8b949e; }
+    .sources a { color: #00d4aa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="top-nav">
+      <a href="index.html" class="back-link">&larr; 大学申请研究</a>
+      <div class="lang-toggle">
+        <a href="au-mainland-admissions.html">English</a>
+        <a href="au-mainland-admissions-zh.html" class="active">中文</a>
+      </div>
+    </nav>
+
+    <h1>澳洲大学申请指南 — 中国大陆学生</h1>
+    <p class="post-date" style="border-bottom: 1px solid #21262d; padding-bottom: 1rem; margin-bottom: 1.5rem;">
+      面向中国大陆护照持有者的事实与资讯汇总 · 2027 入学 · 15 节 · 编制于 2026-08-01
+    </p>
+
+    <div class="hero-bottom-line">
+      <h2>核心结论 — 发生了什么变化，对谁重要</h2>
+      <p><strong>1. 澳洲是本系列里最容易走通的八大（Go8）路线 — 只要 IB 分数过关。</strong> 与澳门（内地户口仅高考）或英国（面试/考试门槛）不同，澳洲大学<strong>直接接受 IB 文凭</strong>，无统一申请平台、大多数专业不面试、滚动录取。IB 30 ≈ ATAR 86.5，IB 36 ≈ ATAR 95.75（2026 换算表）— 八大因此分成四个可达档次，几乎每种 IB 分数都有对应的大学。</p>
+      <p><strong>2. 但费用才是家庭最容易低估的部分。</strong> 八大国际生学费已涨到 <strong>A$4.4万–6.2万/年（≈ ¥21万–29万）</strong>，医学/牙科更高达 A$8万+（≈ ¥38万+）。加上生活费（悉尼/墨尔本 ≈ ¥12万–14万/年），三年本科总开销约 <strong>¥110万–140万</strong> — 2027 年学费还要再涨约 3.6–8%，且全国名额上限（295,000 个新生名额）已开始逼着大学提前截止并抬高 ATAR 分数线。</p>
+      <p><strong>3. 毕业后的大门明显收窄 — 而且是硬性收窄。</strong> 485 临时毕业生签证是唯一现实的桥梁，2026 年规则收紧：<strong>年龄上限降至 35 岁</strong>，雅思必须在申请前 1 年内考取，本科毕业生拿 2 年（授课硕士 2 年、研究硕士 3 年、博士 3 年）。永居（189/190/491）是积分游戏且越来越难 — 分数线持续抬高，中国学生通常需要职业评估 + 75–90+ 分。诚实的定位：把学位当教育投资，永居当额外红利 — 而不是计划本身。</p>
+      <p><strong>4. 要当心的坑：</strong> 中介页面仍在卖"澳洲保录取"和过时的毕业后工签时长。2026 年新规（35 岁上限、雅思 1 年有效期、签证费 A$5,750）和 295,000 名额上限已经改变了时间线和账本。谁还在报"本科毕业生 3–4 年工签"，谁就是在用 2023 年的数字。</p>
+    </div>
+
+    <h2>1. 为什么现在关注澳洲 — 全景</h2>
+    <p>澳洲是继英国之后中国本科生最大的留学市场 — 中国学生超过 17 万人（第一大生源国），九所澳洲大学进入 QS 2026 前 100。卖点是：IB 直接录取、全英文授课、回国认可度高的真正"洋文凭"，以及（历史上）英语世界最慷慨的毕业后工签制度。2026 年的反向因素：学费暴涨、立法限制名额、485 签证收紧、以及分数线持续走高的永居系统。</p>
+    <table>
+      <thead><tr><th>大学</th><th>城市</th><th>QS 2026</th><th>2026 国际生学费区间（澳元/年）</th><th>强势专业</th></tr></thead>
+      <tbody>
+        <tr><td><strong>墨尔本大学</strong></td><td>墨尔本</td><td>约 19</td><td>约 A$44,832–62,976（医学 A$10万+）</td><td>全国第一；医学、法学、商学；全澳门槛最高</td></tr>
+        <tr><td><strong>悉尼大学</strong></td><td>悉尼</td><td>约 25</td><td>约 A$46,500–60,600（牙科 A$9.7万）</td><td>最老八大；医学、法学、商学；中国学生最多</td></tr>
+        <tr><td><strong>新南威尔士大学（UNSW）</strong></td><td>悉尼</td><td>约 20</td><td>约 A$42,000–58,500（医学 A$8.5万）</td><td>工程、IT、商科；Co-op 带薪实习；三学期制</td></tr>
+        <tr><td><strong>澳洲国立大学（ANU）</strong></td><td>堪培拉</td><td>约 32</td><td>约 A$44,000–56,000</td><td>研究旗舰；国际关系、政治、物理；生活费更低</td></tr>
+        <tr><td><strong>莫纳什大学</strong></td><td>墨尔本</td><td>约 36</td><td>约 A$40,000–59,600</td><td>八大中规模最大；药学、工程、教育</td></tr>
+        <tr><td><strong>昆士兰大学（UQ）</strong></td><td>布里斯班</td><td>约 42</td><td>约 A$41,000–60,952（2027 IT）</td><td>东部性价比之王；兽医、农业、工程</td></tr>
+        <tr><td><strong>西澳大学（UWA）</strong></td><td>珀斯</td><td>约 77</td><td>约 A$40,000–53,700</td><td>采矿/石油工程；偏远地区加分</td></tr>
+        <tr><td><strong>阿德莱德大学</strong></td><td>阿德莱德</td><td>约 82</td><td>约 A$31,200–54,900</td><td>八大最便宜入口；葡萄酒商科；偏远地区加分</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">QS 2026 为通行引用位次（各表日期略有差异）。学费为 2026 年公布的国际生费率，未含 2027 年全国约 3.6% 上涨及八大热门专业 5–8% 上浮。</p>
+
+    <h2>2. 申请系统 — 直接向各校申请，无统一平台</h2>
+    <p>国际学生<strong>没有 UCAS 式的统一申请系统</strong>。你需要<strong>直接向每所大学的国际招生门户申请</strong>（州系统 VTAC、UAC、QTAC 只服务本地 ATAR 学生，不含国际生）。每所大学滚动录取、两个主要入学季：<strong>第一学期（2 月，主入学季）和 7 月</strong>；UNSW 另加 11 月三学期制入学。滚动录取意味着"截止日期"只是理论值 — <strong>名额在截止日前就满了</strong>，2026 年在全国名额上限（295,000 新生）下，早申请成了真正的优势。</p>
+    <div class="flow-diagram"><span class="step">2027 第一学期（2027 年 2 月）— 主入学季</span>
+  2026-03 起       门户开放；凭预估/已出 IB + 雅思申请（或先拿条件录取）
+  2026-08–11       尽早申请 — 热门专业（商科、CS、工程）先到先得
+  2026-10-31       莫纳什 2027 第一学期申请截止（模型）
+  2026-11-30       UNSW 第一学期截止（三学期制）
+  2026-12-01       悉尼大学第一学期截止（滚动；越早越稳）
+  2026-12-15       ANU 第一学期截止（模型）
+  2026-10→2027-01  条件录取 → 最终 IB 成绩 → 换无条件录取 → 交定金 → 拿 CoE
+  2026-12→2027-02  申请学生签证（500 类）；通常约 4 周审批
+  2027-02          抵澳、注册、开学
+
+<span class="step">2027 第二学期（2027 年 7 月）— 次级入学季</span>
+  2027-01–05       申请（部分专业如医学、法学只开第一学期）</div>
+    <p><strong>材料按国际标准算很轻：</strong>成绩单/预估 IB、英语证明（或条件录取）、护照；医学/牙科另加考试与面试。多数本科专业不需要个人陈述、教师推荐信、统一文书 — 澳洲录取本质上<strong>以分数为核心</strong>。</p>
+    <table>
+      <thead><tr><th>大学</th><th>申请渠道</th><th>2027 第一学期截止（模型）</th><th>附加环节</th></tr></thead>
+      <tbody>
+        <tr><td>墨尔本</td><td>直接（国际生）</td><td>滚动；约 2026 年 11 月底（确认）</td><td>医学：UCAT + 面试；牙科同</td></tr>
+        <tr><td>悉尼</td><td>直接（国际生）</td><td>2026-12-01（滚动）</td><td>商科/工程不面试；医学/牙科另加考试</td></tr>
+        <tr><td>UNSW</td><td>直接（国际生）</td><td>2026-11-30（三学期制）</td><td>Co-op 项目单独申请；医学需 UCAT</td></tr>
+        <tr><td>ANU</td><td>直接</td><td>2026-12-15</td><td>医学：特殊流程</td></tr>
+        <tr><td>莫纳什</td><td>直接</td><td>2026-10-31</td><td>医学：UCAT + 面试</td></tr>
+        <tr><td>UQ</td><td>直接</td><td>滚动；约 2026 年 11 月</td><td>兽医、医学：附加要求</td></tr>
+        <tr><td>UWA / 阿德莱德</td><td>直接</td><td>滚动；通常晚于悉尼/UNSW</td><td>采矿/石油工程：部分前置课程</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>给升学顾问的提示</h3>
+      <p>因为没有统一平台、各校独立满额，制胜打法与新加坡一致：<strong>尽早锁定 3–4 所八大目标，8–11 月之间申请，把早申请当策略</strong> — 而不是客气。</p>
+    </div>
+
+    <h2>3. IB → ATAR 换算 — 你的分数到底意味着什么</h2>
+    <p>澳洲大学以 <strong>ATAR</strong>（本地应届生的 0–99.95 排名）公布录取线。IB 学生使用官方换算表 — 2026 年八大通用的版本：<strong>IB 30 ≈ ATAR 86.5，IB 36 ≈ ATAR 95.75</strong>。这清晰地分成四个可达档次，下面是 TEHS 现实核对。</p>
+    <table>
+      <thead><tr><th>档次</th><th>ATAR</th><th>≈ IB 总分</th><th>能进什么</th><th>TEHS 校准</th></tr></thead>
+      <tbody>
+        <tr><td>1 — 顶级</td><td>98.00–99.95</td><td>39–45</td><td>医学、法学、牙科、兽医、精算双学位；HL 科目 6+ 为硬性要求</td><td class="bad">对几乎所有 TEHS 学生不可及（仅约 8% 达 37+）</td></tr>
+        <tr><td>2 — 竞争级</td><td>90.00–97.95</td><td>33–38</td><td>八大商科、CS、软件/土木工程、心理学（荣誉）</td><td class="bad">对前 8%（IB 37–38）是冲；墨尔本/悉尼商科入门 IB 33–35</td></tr>
+        <tr><td>3 — 常规级</td><td>80.00–89.95</td><td>26–32</td><td>八大文科、教育、一般理科、传媒、农业、环境；UNSW 部分文科 IB 24</td><td class="good">TEHS 的现实区间 — 平均 29.6 / 中位 28.5 可以覆盖</td></tr>
+        <tr><td>4 — 入门级</td><td>70.00–79.95</td><td>24–25</td><td>四星大学（UTS、RMIT、QUT）+ 八大预科路径</td><td class="good">任何 IB 通过者的安全网</td></tr>
+      </tbody>
+    </table>
+    <ul class="facts">
+      <li><strong>前置科目与总分同样重要。</strong>医学/工程要求 HL 化学和/或数学 5+；文科只要求英语。IB 34 但没有 HL 数学，无论档次如何都进不了工程 — 先查科目前置要求，再谈分数。</li>
+      <li><strong>同专业各校差 2–3 个 IB 分。</strong>墨尔本比同档次学校高 2–3 分；UNSW 和 UQ 宽松 2–3 分。UQ 的 IB 33 商科 offer，墨尔本可能要 IB 35。</li>
+      <li><strong>IB 英语可满足多数八大的英语要求</strong>（HL 或 SL 的 English A 通常被当作英语能力证明）；English B 或边缘情况需要雅思 6.5（6.0）或同等成绩。逐校确认 — 政策不一。</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>诚实的 TEHS 结论</h3>
+      <p>按全校平均 29.6（中位 28.5）、仅约 8% 达 37+ 来看，澳洲八大对我们学生有效的是<strong>第 3 档</strong> — 文科、教育、一般理科、环境、偏远/农业类 — 加上通往热门商科/CS 的预科路径。<strong>第 2 档（八大商科/CS）是前 8% 的对话</strong>，不是全年级的对话。这不是跳过澳洲的理由；而是选对项目的理由。</p>
+    </div>
+
+    <h2>4. 大学深度解析 — 墨尔本、悉尼、UNSW</h2>
+
+    <h3>4.1 墨尔本大学 — 最高门槛、最强品牌</h3>
+    <p>澳洲排名第一（QS 约 19）、最贵、入学要求最严。以下学费均为 2026 年官方公布的国际生费率。</p>
+    <ul class="facts">
+      <li><strong>入学现实：</strong>同专业比同档次学校高约 2–3 个 IB 分。商科 ≈ IB 34–36；理科 ≈ IB 33–35；文科 ≈ IB 30–32。医学（Doctor of Medicine）是研究生课程 — 本科走生物医学/理科路径，所以不要规划"高中直接申墨尔本医学"。</li>
+      <li><strong>学费（澳元/年）：</strong>文科 A$44,832–47,000 · 理科 A$52,000–62,208 · 商科 A$54,463–63,316 · 工程/IT A$55,000–62,976 · 设计 A$48,000–52,000 · 医学 A$10万+。</li>
+      <li><strong>按 ¥4.7 折算：</strong>商科 ≈ ¥25.6万–29.8万/年；三年商科学位 ≈ ¥77万–89万 + 生活费 ≈ ¥35万–42万 → <strong>≈ ¥115万–130万 全包</strong>。</li>
+      <li><strong>墨尔本模式：</strong>"Melbourne Curriculum" — 本科为宽口径课程，硕士阶段再专精。适合想要灵活性的学生；这也是成本公式里的真实因素（很多人会继续读硕士）。</li>
+      <li><strong>2027：</strong>学费全国涨约 3.6% + 墨尔本自行上浮（2026 年已约 6.9%）；名额受限且提前截止。</li>
+    </ul>
+
+    <h3>4.2 悉尼大学 — 中国学生最多的八大</h3>
+    <ul class="facts">
+      <li><strong>入学现实：</strong>商科 ≈ IB 33–35；工程/CS（荣誉）≈ IB 32–34；理科 ≈ IB 30–32；文科 ≈ IB 28–30。医学/牙科经 UCAT + 面试，实际属于第 1 档。</li>
+      <li><strong>学费（澳元/年）：</strong>文科/人文 A$46,500–49,500 · 商科 A$53,500 · 工程/CS A$53,500–60,600 · 理科 A$52,000–54,000 · 法学 A$56,500–58,500 · 牙科 A$83,500–97,000。</li>
+      <li><strong>按 ¥4.7 折算：</strong>商科 ≈ ¥25.1万/年；三年 ≈ ¥75万 + 生活费 ≈ ¥35万–42万 → <strong>≈ ¥110万–120万 全包</strong>。</li>
+      <li><strong>现实提示：</strong>悉尼大学是 295,000 名额上限影响最烈的地方 — 2026 年该校因名额饱和撤销了部分保录取 offer、ATAR 分数线随之抬高。早申请；别把 12 月截止日真当截止日。</li>
+      <li><strong>招牌：</strong>医学（全球前 30）、法学，以及全澳最大的国际学生社区 — 包括所有八大里最大的中国大陆学生群体。</li>
+    </ul>
+
+    <h3>4.3 UNSW — 工程、IT 与带薪实习</h3>
+    <ul class="facts">
+      <li><strong>入学现实：</strong>同专业比墨尔本宽松 2–3 分。商科 ≈ IB 32–34；工程/CS ≈ IB 31–33；文科 ≈ IB 28–30。医学经 UCAT，第 1 档。</li>
+      <li><strong>学费（澳元/年）：</strong>人文 A$42,000–46,000 · 商科 A$52,000–56,000 · 工程 A$58,500（2026）· 法学 A$54,000–56,000 · 医学/健康 A$55,000–85,000。</li>
+      <li><strong>按 ¥4.7 折算：</strong>工程 ≈ ¥27.5万/年；四年 ≈ ¥110万 + 生活费 ≈ ¥47万–56万 → <strong>≈ ¥157万–166万 全包</strong>（工程为四年制）。</li>
+      <li><strong>UNSW 特色：</strong>三学期制（2/5/9 月入学）— 更灵活、节奏更快；以及 Co-op 项目：学位期内嵌入 12 个月以上带薪实习，约 63% 的 Co-op 学生转正拿到工作 offer。对就业导向的家庭，这是八大里最"职业化"的一所。</li>
+    </ul>
+    <div class="callout-teal">
+      <h3>哪个学生选哪所？</h3>
+      <p><strong>墨尔本</strong>：最高品牌 + 灵活课程（商科/CS 需 IB 33–36）。<strong>悉尼</strong>：医学/法学志向 + 最强大陆学生支持网络（商科需 IB 33–35）。<strong>UNSW</strong>：工程/IT + 带薪经历 + 更快毕业（需 IB 31–33；工程四年制）。</p>
+    </div>
+
+    <h2>5. 其余八大 + 性价比之选</h2>
+
+    <h3>5.1 ANU（堪培拉）— 研究旗舰，生活费更低</h3>
+    <p>QS 约 32。商科 ≈ IB 31–33；理科 ≈ IB 30–32；文科/国关 ≈ IB 29–31；法学 ≈ IB 33–35。学费 A$44,000–56,000（≈ ¥21万–26万/年）。堪培拉生活费比悉尼/墨尔本低约 30%，研究声望一流（物理、政治、国关）。</p>
+
+    <h3>5.2 莫纳什（墨尔本）— 最易触及的旗舰</h3>
+    <p>QS 约 36，全澳规模最大的大学。商科 ≈ IB 30–32；工程 ≈ IB 29–31；文科 ≈ IB 27–29。学费 A$40,000–59,600 — 商科 A$42,000–50,000（≈ ¥19.7万–23.5万/年），工程 A$59,600（≈ ¥28万/年）。药学、工程、教育很强。是 TEHS 商科学生现实可达的第 2–3 档目标。</p>
+
+    <h3>5.3 昆士兰大学 — 东部最佳性价比</h3>
+    <p>QS 约 42。商科 ≈ IB 30–32；工程 ≈ IB 28–30（A$44,000–48,000，≈ ¥21万–23万/年）；2027 年 IT 涨到 A$60,952（≈ ¥28.6万/年）。兽医属第 1 档。UQ 是东部八大的工程性价比之选 — 同档次，每年比 UNSW 便宜约 ¥7万。</p>
+
+    <h3>5.4 西澳大学（UWA）与阿德莱德 — 最便宜八大 + 偏远地区加分</h3>
+    <p><strong>UWA</strong>（QS 约 77）：文科约 A$33,000 起，商科 A$40,000–45,000，工程 A$43,000–53,700（≈ ¥19.6万–25万/年）。珀斯享有 485/PR 的偏远地区加分。<strong>阿德莱德</strong>（QS 约 82）：八大整体最便宜入口 — 文科 A$31,200 起（≈ ¥14.7万/年），商科 A$38,000–43,000（≈ ¥17.9万–20万/年），工程 A$43,000–54,900。两校都在偏远地区指定名单上，485 多 +1 年、PR 额外加分 — 这是八大里诚实的"省钱 + 移民角度"。</p>
+
+    <h3>5.5 非八大之选（第 4 档）</h3>
+    <p><strong>UTS、RMIT、QUT</strong> — IB 24–25，学费 A$35,000–45,000，就业联系和带实习课程出色。对 IB 24–28、想要澳洲但不想读预科的学生，这是实际的第 4 档目标；其毕业生在中国雇主市场也很有分量（UTS QS 96）。</p>
+
+    <h2>6. 英语要求 — 雅思 6.5，IB 能给你什么</h2>
+    <p>八大本科直录统一要求 <strong>雅思 6.5 总分、单项不低于 6.0</strong>（2026 年从 6.0/5.5 上调）。PTE Academic 约 58、TOEFL iBT 约 79 为同等替代。<strong>关键 IB 豁免：</strong>多数八大接受 <strong>IB English A（HL 或 SL）作为英语能力证明</strong> — 无需雅思。English B 通常不被单独接受；English B 学生需要雅思/PTE/TOEFL。健康/教育类专业要求更高（雅思 7.0）。</p>
+    <table>
+      <thead><tr><th>路径</th><th>英语证明</th><th>通常要求</th></tr></thead>
+      <tbody>
+        <tr><td class="good">IB English A（HL/SL）</td><td>多数八大豁免</td><td>无需雅思（逐校确认）</td></tr>
+        <tr><td>IB English B</td><td>雅思 / PTE / TOEFL</td><td>通常雅思 6.5（单项 6.0）</td></tr>
+        <tr><td>健康/教育类专业</td><td>雅思（或 IB + 校方政策）</td><td>常见雅思 7.0</td></tr>
+        <tr><td>预科路径</td><td>雅思 5.5–6.0</td><td>低门槛进入，再升本科</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>对 TEHS 的含义</h3>
+      <p>我们的学生读的是 <strong>English B</strong>（不是 English A）— 所以 <strong>雅思 6.5（6.0）要求几乎适用于所有人</strong>。把考试排进时间线；这份成绩也是后来 485 签证的要求（雅思 6.0–6.5，申请时不超过 1 年）。一次高分成绩两者通用。</p>
+    </div>
+
+    <h2>7. 全部就读成本 — 全部折算人民币</h2>
+    <p>汇率：<strong>1 澳元 ≈ ¥4.7</strong>（2026-07-31 中间价）。以下为 2026 年公布费率；2027 年再加全国约 3.6% 和八大热门专业 5–8%。生活费：悉尼/墨尔本 ≈ A$25,000–30,000/年（≈ ¥12万–14万）；布里斯班/珀斯/阿德莱德 ≈ A$18,000–25,000（≈ ¥8.5万–12万）。</p>
+    <table>
+      <thead><tr><th>大学</th><th>专业（约）</th><th>学费 澳元/年</th><th>≈ 人民币/年</th><th>典型学制</th><th>≈ 学位全包（人民币）</th></tr></thead>
+      <tbody>
+        <tr><td>墨尔本</td><td>商科</td><td>A$54,463–63,316</td><td>≈ ¥25.6万–29.8万</td><td>3 年</td><td>≈ ¥115万–130万</td></tr>
+        <tr><td>悉尼</td><td>商科</td><td>A$53,500</td><td>≈ ¥25.1万</td><td>3 年</td><td>≈ ¥110万–120万</td></tr>
+        <tr><td>UNSW</td><td>工程</td><td>A$58,500</td><td>≈ ¥27.5万</td><td>4 年</td><td>≈ ¥157万–166万</td></tr>
+        <tr><td>ANU</td><td>商科</td><td>A$48,000–53,000</td><td>≈ ¥22.6万–24.9万</td><td>3 年</td><td>≈ ¥95万–105万</td></tr>
+        <tr><td>莫纳什</td><td>商科</td><td>A$42,000–50,000</td><td>≈ ¥19.7万–23.5万</td><td>3 年</td><td>≈ ¥88万–98万</td></tr>
+        <tr><td>UQ</td><td>工程</td><td>A$44,000–48,000</td><td>≈ ¥20.7万–22.6万</td><td>4 年</td><td>≈ ¥120万–130万</td></tr>
+        <tr><td>UWA</td><td>商科</td><td>A$40,000–45,000</td><td>≈ ¥18.8万–21.2万</td><td>3 年</td><td>≈ ¥85万–95万</td></tr>
+        <tr><td class="highlight">阿德莱德</td><td class="highlight">商科</td><td class="highlight">A$38,000–43,000</td><td class="highlight">≈ ¥17.9万–20.2万</td><td class="highlight">3 年</td><td class="highlight">≈ ¥82万–92万</td></tr>
+        <tr><td>UTS / RMIT / QUT</td><td>各专业</td><td>A$35,000–45,000</td><td>≈ ¥16.5万–21.2万</td><td>3 年</td><td>≈ ¥75万–90万</td></tr>
+      </tbody>
+    </table>
+    <h3>7.1 容易忽略的隐性成本</h3>
+    <ul class="facts">
+      <li><strong>OSHC（强制医保）：</strong>约 A$634–800/年（≈ ¥3,000–3,800）— 签证硬性要求。</li>
+      <li><strong>学校强制杂费：</strong>设施/服务约 A$300–500/年 + 注册/行政约 A$200–400/年。</li>
+      <li><strong>实验室/工作室/材料：</strong>工程、设计、医学每年另加 A$300–1,000 消耗品。</li>
+      <li><strong>学费递增：</strong>八大每年涨 4–7%；三年学位实际比 3 × 第一年贵 10–15%。</li>
+      <li><strong>学生签证费（500 类）：</strong>2026-07-01 起 A$2,500（2025 年还是 A$1,600 — 18 个月涨 56%）。</li>
+      <li><strong>往返机票 + 签证体检 + 生物识别：</strong>一次性约 ¥5,000–8,000。</li>
+      <li><strong>押金与安家：</strong>悉尼/墨尔本首期约 A$2,000–4,000。</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>给家长的定价框架</h3>
+      <p>全部算上后，澳洲现在<strong>已经不输甚至超过英国</strong>：典型八大学位约 <strong>¥110万–140万 全包</strong>，UNSW 工程学位冲到 ¥157万+。和英国（三年约 ¥90万–120万）、加拿大（约 ¥80万–110万）比着选。澳洲的差异化是工时（每两周 48 小时）、485 毕业后窗口、八大的品牌认可 — 但相对加拿大的价格溢价是真实的。</p>
+    </div>
+
+    <h2>8. 学生签证（500 类）— 名称与数字全知道</h2>
+    <p>这是家庭点名要问的签证。澳洲学生签证是 <strong>Subclass 500</strong>，在内政部 <strong>ImmiAccount</strong> 在线提交。签证覆盖整个课程时长（通常多 +1–2 个月），可带家属，并附带著名的<strong>每两周 48 小时打工权</strong>（官方假期不限时）。2026 年数字，按影响顺序：</p>
+    <div class="flow-diagram"><span class="step">学生签证（500 类）— 2026 速查表</span>
+  费用     主申请人 A$2,500（2026-07-01 起；2025 年还是 A$1,600）
+            每名随行成人（18+）+A$1,530 · 每名儿童 A$500
+            ASEAN / ELICOS / 太平洋及东帝汶公民有优惠
+
+<span class="gate">三大硬性要求</span>
+  1. CoE（注册确认书）— 大学在你接受 offer 并交定金后签发。没有 CoE = 无法申请。
+  2. 真实学生（GS）评估 — 2024 年 3 月起取代 GTE。回答"为什么是这个课程、这个计划"
+     的真实问题；系统用 AI 交叉核查。模板会被标记。
+  3. 资金能力 — 第一年学费 + 生活费 + 差旅：
+     生活基准 ≈ A$29,710–31,860/年（2026-07-01 上调；区间反映 6 月与 7 月门槛）
+     房产/股票/加密货币<strong>不再</strong>作为证明 — 只认银行存款 + 父母收入。
+
+<span class="gate">再加</span>
+  4. OSHC 医保 ≈ A$634–800/年（强制，从 5 家获批供应商选）
+  5. 英语：满足课程要求（本科通常雅思 6.5）
+  6. 健康/品行：按需体检 + 无犯罪证明
+
+  打工权   就读期间每两周 48 小时；假期不限时
+  审批     完整申请通常约 4 周；按优先级分档
+            （2025-11-14 起的内政部指令第 115 号决定顺序）
+  申请     经 ImmiAccount 在线提交；注意澳东时间截止</div>
+    <ul class="facts">
+      <li><strong>18 个月涨了 56%</strong> — A$1,600（2025-07）→ A$2,000（2025-11）→ A$2,500（2026-07）。按 2025 年数字做预算的家庭已经不够了。</li>
+      <li><strong>资金证明是第一大拒签原因。</strong>UNILINK 2025–26 审查显示约 15% 的拒签出在资金。新规只认银行存款和父母收入 — 不接受房产、股票、加密货币。存款最好在递签前 3–6 个月就存入账户。</li>
+      <li><strong>边读边打工：</strong>每两周 48 小时（条件 8104/8105）。2026 年临时最低时薪 A$25.05（含 25% 临时工附加约 A$31.31）— 悉尼/墨尔本是一笔真实收入，但受两周上限约束。</li>
+      <li><strong>课程结束后：</strong>签证随注册终止。想留下来工作就转 485（见第 9 节）。没有"宽限期"签证；485 必须在课程完成后 6 个月内、仍持学生签证时递交。</li>
+      <li><strong>内政部指令第 115 号</strong>（2025-11-14 起）设定审批优先级 — 真正教育机构的优质学生、特定行业的学生处理更快；其他可能要等数月。选哪所大学会改变你的排队位置。</li>
+    </ul>
+    <div class="callout-red">
+      <h3>家庭真正会踩的坑</h3>
+      <p>（1）<strong>没有 CoE 就递签</strong> — 不可能；必须先由大学签发。（2）<strong>套模板写 GS 陈述</strong> — AI 核查会标记空话、拉低评分。（3）<strong>用房/股票当"资金证明"</strong> — 已不接受；只认现金存款 + 收入文件。（4）<strong>错过课程结束到 485 申请的 6 个月窗口</strong> — 这是学生丢掉毕业后权利最常见的死法。</p>
+    </div>
+
+    <h2>9. 毕业后 — 485 签证与永居现实</h2>
+    <h3>9.1 临时毕业生签证（485 类）— 2026 规则</h3>
+    <p>485 是从学生到打工人唯一现实的桥梁。它是<strong>临时</strong>工作签证 — 无需雇主担保，自己找工作 — 2026 年的规则是收紧后的版本：</p>
+    <table>
+      <thead><tr><th>类别</th><th>适用</th><th>时长</th><th>2026 门槛</th></tr></thead>
+      <tbody>
+        <tr><td><strong>高等教育毕业后工作</strong></td><td>本科、硕士、博士毕业生</td><td><strong>本科 2 年 · 授课硕士 2 年 · 研究硕士 3 年 · 博士 3 年</strong></td><td rowspan="3">年龄 ≤ 35（香港/BNO 护照 50）· 雅思 6.5（单项 6.0）且申请时 ≤ 1 年 · 递签时人在澳洲 · 课程结束后 ≤ 6 个月内申请 · 签证费从 A$5,750 起（2026）· 偏远地区毕业生 +1–2 年</td></tr>
+        <tr><td><strong>职业教育毕业后工作</strong></td><td>文凭/技工毕业生</td><td>18 个月</td><td></td></tr>
+        <tr><td><strong>第二次高等教育工作（偏远）</strong></td><td>已持 485 的偏远地区毕业生</td><td>+1–2 年</td><td></td></tr>
+      </tbody>
+    </table>
+    <ul class="facts">
+      <li><strong>年龄上限降至 35</strong>（2024-07-01 从 50 下调；香港/BNO 护照保持 50）。对 TEHS 学生这不是问题 — 他们二十出头就毕业 — 但这告诉你政策走向。</li>
+      <li><strong>英语有效期砍到 1 年</strong>（2026）：485 用的雅思必须在申请前 12 个月内考取。高三考的雅思到四年级申请 485 时<strong>无效</strong> — 计划再考一次。</li>
+      <li><strong>签证费 A$5,750</strong>（2026，2025 年还是 A$2,395 — 又一次大涨）。部分类别可能还需提名职业的职业评估。</li>
+      <li><strong>偏远地区红利：</strong>在偏远校区（阿德莱德、珀斯、霍巴特、达尔文、昆州/新州/维州偏远地区）读满 2 年，485 多 +1–2 年 + PR 额外加分 — 这是移民倾向家庭选 UWA/阿德莱德而非悉尼/墨尔本的具体财务理由。</li>
+    </ul>
+    <h3>9.2 永居现实 — 对中国学生的诚实数字</h3>
+    <p>485 不会自动转永居。永居走<strong>技术移民</strong> — 三大类是 <strong>189（独立技术）、190（州担保）、491（偏远地区）</strong> — 都要过<strong>积分测试</strong>（年龄、英语、技能工作经验、偏远学习、配偶技能等）。2026 年的读法：</p>
+    <ul class="facts">
+      <li><strong>分数线在抬高。</strong>最近的邀请轮在 189/190 上清到 75–90+ 分 — 意味着你需要在年龄（25–32 岁满分）、英语（雅思 8 或 PTE 同级）、通常还有澳洲技能工作经验上接近满分。一个 23 岁、雅思 7.0、无本地经验的典型 TEHS 毕业生大约 65–70 分 — <strong>低于当前分数线</strong>。</li>
+      <li><strong>职业必须在技能清单上</strong>（CSOL/MLTSSL）— 医学、工程、IT、护理、教学、技工。文科或商科学位常常<em>不在</em>清单上，永居对话还没开始就结束了。</li>
+      <li><strong>职业评估</strong>（如工程师协会、ACS 计算机）是硬性步骤 — 一项收费 + 材料的流程，必须提前规划。</li>
+      <li><strong>雇主担保</strong>（技能需求签证，482 类，2024 年 12 月推出）是替代 — 但它把你绑在一个雇主身上，也并非通往永居的直路。</li>
+    </ul>
+    <div class="callout-red">
+      <h3>给家长的最诚实一句话</h3>
+      <p><strong>别为永居承诺买澳洲。</strong>教育本身优秀，485 给一个真实的 2 年工作窗口 — 但 2026 年对中国毕业生来说，现实永居路径要求技能清单职业（工程/IT/护理优于商科/文科）、75+ 分、通常还要本地经验。对以定居为真实目标的家庭，选专业是你要做的唯一最重要的决定 — 而且要在<em>入学前</em>做，不是毕业后。</p>
+    </div>
+
+    <h2>10. 你会真正错过的截止日期（2027 入学模型）</h2>
+    <table>
+      <thead><tr><th>节点</th><th>日期（2027 第一学期模型）</th><th>为什么会踩</th></tr></thead>
+      <tbody>
+        <tr><td>八大门户开放</td><td>2026 年 3 月起</td><td>滚动录取 = 最早的申请拿位子；等"截止日" = 等剩饭。</td></tr>
+        <tr><td>莫纳什第一学期截止</td><td>2026-10-31</td><td>第一个关门的八大 — 规划"12 月来得及"的家庭直接错过莫纳什。</td></tr>
+        <tr><td>UNSW 第一学期截止</td><td>2026-11-30</td><td>三学期制；工程名额 11 月实际就满了。</td></tr>
+        <tr><td>悉尼大学第一学期截止</td><td>2026-12-01</td><td>2026 年 295k 上限下已出现撤销 offer；"早"就是策略。</td></tr>
+        <tr><td>ANU 第一学期截止</td><td>2026-12-15</td><td>堪培拉校区；晚于悉尼/墨尔本但仍在圣诞节前。</td></tr>
+        <tr><td>最终 IB 成绩 → 无条件录取</td><td>2027 年 1 月</td><td>offer 以最终分数为条件；差一分就要抢第二学期或预科。</td></tr>
+        <tr><td>签证（500）递签</td><td>2026 年 12 月 – 2027 年 2 月</td><td>约 4 周审批；春节高峰更慢；没有 CoE 就没有签证。</td></tr>
+        <tr><td>第二学期（2027 年 7 月）申请</td><td>2027 年 1–5 月</td><td>医学/法学/工程常不开第二学期 — 这些专业只能规划第一学期。</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">2027 入学窗口大多尚未公布（本档案编制于 2026-08-01）。以上为已核验的 2026 模型 + 公开估算；门户开放后请在每所大学国际招生页确认。</p>
+
+    <h2>11. 奖学金</h2>
+    <ul class="facts">
+      <li><strong>UNSW 国际 Scientia 课程奖学金</strong> — 100% 或 50% 学费，面向高分者；随 offer 自动评估。</li>
+      <li><strong>墨尔本国际本科奖学金</strong> — 面向顶尖国际申请者的 50% 学费减免；名额有限。</li>
+      <li><strong>悉尼大学校长国际奖学金</strong> — 按分数档 A$5,000–40,000/年；需单独申请。</li>
+      <li><strong>莫纳什国际优秀奖学金</strong> — A$10,000/年；ATAR/IB 同等高分自动获得。</li>
+      <li><strong>ANU 校长国际奖学金</strong> — 优秀 IB 成绩可免高达 50% 学费；自动评估。</li>
+      <li><strong>UQ 国际卓越奖学金</strong> — 高分者 25% 学费减免（部分学校 IB 36+）。</li>
+      <li><strong>UWA 全球卓越奖学金</strong> — 前两年每年 A$7,500。</li>
+      <li><strong>阿德莱德国际奖学金</strong> — 按分数 15–50% 学费减免；最易获得的八大奖。</li>
+      <li><strong>现实核查：</strong>奖学金以成绩驱动、竞争激烈；中档 IB 学生很少能覆盖全部费用。按全费做预算，把奖学金当红利。</li>
+    </ul>
+
+    <h2>12. 中国学生实际怎么说（社交媒体层）</h2>
+    <p>整合自 2025–26 年知乎、小红书和 bilibili 关于赴澳留学的帖子。方向性信号，不是统计数据 — 与本系列其他档案相同的核验纪律。</p>
+    <div class="quote-card">
+      <p>"澳洲一年生活费加学费，悉尼墨尔本没有50万人民币下不来。中介说30万够的，那是2021年的物价。"</p>
+      <span class="source">— 知乎，澳洲留学成本讨论帖，2026（成本口径与第 7 节官方/常见数据一致）</span>
+    </div>
+    <div class="quote-card">
+      <p>"485越来越难了，35岁限制、雅思有效期一年、签证费5750澳币。想留澳的学弟学妹，选专业那天就要想好，商科文科基本告别移民。"</p>
+      <span class="source">— 小红书，澳洲毕业生签证复盘帖，2026（与第 9 节规则一致）</span>
+    </div>
+    <div class="quote-card">
+      <p>"八大文凭回国认可度真的可以，外企尤其认。但别指望'留学归来就是海归精英'，澳洲水硕的帽子就是被一年制硕士戴上的。"</p>
+      <span class="source">— 知乎，澳洲八大回国就业讨论帖，2025–26</span>
+    </div>
+    <div class="quote-card">
+      <p>"UNSW工程三年制拿学位四年读完很正常，co-op能赚回不少钱，也真的好找工作。想移民的别去悉尼墨尔本卷，阿德莱德珀斯是另一条路。"</p>
+      <span class="source">— bilibili，UNSW/阿德莱德留学生 vlog，2026（区域加分口径与第 5.4/9.1 节一致）</span>
+    </div>
+    <h3>12.1 这些信号加总起来是什么</h3>
+    <ul class="facts">
+      <li><strong>费用抱怨占主流。</strong>"一年没有 50 万下不来"（悉尼/墨尔本）是反复出现的数字 — 与本页 ¥115万–140万 学位总价一致。中介报的 ¥30万/年已经过时。</li>
+      <li><strong>"水硕"帽子扣在短学制硕士头上，不扣八大本科。</strong>八大本科声誉良好 — 污名针对的是低排名学校的一年制授课硕士。</li>
+      <li><strong>485/永居焦虑已成主流。</strong>学生公开建议在入学时就规划职业/积分，而不是毕业后 — 与本档案第 9 节警告一致。</li>
+      <li><strong>认可度真实但分地区：</strong>八大受外企认可，也在上海/北京落户名单里（QS 前 50）；国企/考公仍偏好英/美前 50 校名。最终求职看的还是硬实力。</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>核验警示</h3>
+      <p>与本系列每份档案一样：中文搜索结果里大部分"澳洲留学体验"是中介营销（新东方、启德、IDP 等）。上面的引语之所以入选，是因为它们与本页已核验事实一致（官方学费表、内政部 485 规则、公布的消费调查）。做决策时仍要把每个数字拿到官方页面确认。</p>
+    </div>
+
+    <h2>13. 升学顾问行动清单 — TEHS 该做什么、什么时候做</h2>
+    <table>
+      <thead><tr><th>#</th><th>行动</th><th>时间</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>先给每个学生对 IB 档</strong>（第 1 档 39+、第 2 档 33–38、第 3 档 26–32、第 4 档 24–25），再谈澳洲。</td><td>11/12 年级规划</td><td>澳洲以分数驱动；档次决定哪些八大专业够得着（第 3 节）。</td></tr>
+        <tr><td>2</td><td><strong>查工程/医学/CS 的 HL 前置科目</strong>（HL 数学/化学 5+）。</td><td>12 年级选课</td><td>IB 34 没有 HL 数学，无论总分多少都进不了工程（第 3 节）。</td></tr>
+        <tr><td>3</td><td><strong>给 English B 学生排雅思 6.5（6.0）</strong> — 一份成绩同时服务大学入学和后来的 485。</td><td>12 年级，2027 年 1 月前</td><td>English B 在多数八大≠豁免；485 还要 ≤1 年内的成绩（第 6/9 节）。</td></tr>
+        <tr><td>4</td><td><strong>建 3–4 校申请清单</strong>（第 2 档冲 + 第 3 档稳 + 第 4 档保），2026 年 8–11 月递出。</td><td>12 年级，2026 年春</td><td>滚动录取 + 295k 上限 = 早申请即策略（第 2/10 节）。</td></tr>
+        <tr><td>5</td><td><strong>对移民倾向家庭，引导向偏远校区 + 技能清单专业</strong>（UWA/阿德莱德，工程/IT/护理）。</td><td>申请前</td><td>偏远红利（485 +1–2 年、PR 加分）和职业清单决定永居路径（第 9 节）。</td></tr>
+        <tr><td>6</td><td><strong>给家庭真实的人民币预算</strong> — 典型八大学位 ¥110万–140万，不是中介的"¥80万"。</td><td>拿到 offer 前</td><td>费用是家庭最常被吓到的点（第 7/12 节）。</td></tr>
+        <tr><td>7</td><td><strong>准备 500 签证资金证明的存款 + 持有时间线</strong>（递签前 3–6 个月）。</td><td>接受 offer 后</td><td>资金是 #1 拒签原因；房产/股票不再算数（第 8 节）。</td></tr>
+        <tr><td>8</td><td><strong>给每个离境学生标注"课程结束后 6 个月"的 485 申请窗口</strong>。</td><td>出发前</td><td>错过即丧失毕业后权利（第 8/9 节）。</td></tr>
+        <tr><td>9</td><td><strong>把签证（500）递签排到 2026 年 12 月 – 2027 年 2 月</strong> — 约 4 周审批，春节高峰更慢。</td><td>拿到 CoE 后</td><td>没有 CoE = 无法申请；春节拖慢一切（第 8/10 节）。</td></tr>
+        <tr><td>10</td><td><strong>对永居保持诚实预期</strong> — 教育价值有，定居"承诺"没有。</td><td>持续</td><td>75–90+ 分、技能清单职业、通常还要本地经验，是 2026 的现实（第 9 节）。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>14. 词汇表 — 澳洲申请术语</h2>
+    <p>本页所有缩写的通俗解释。<em>汇率：1 澳元 ≈ ¥4.7（2026-07-31）。</em></p>
+    <table>
+      <thead><tr><th>术语</th><th>全称</th><th>对申请者的意义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Go8</strong></td><td>Group of Eight（八大）</td><td>澳洲八所顶尖研究型大学（墨尔本、悉尼、UNSW、ANU、莫纳什、UQ、UWA、阿德莱德）。</td></tr>
+        <tr><td><strong>ATAR</strong></td><td>Australian Tertiary Admission Rank</td><td>本地应届生 0–99.95 排名；澳洲大学以 ATAR 公布录取线，IB 用官方表换算。</td></tr>
+        <tr><td><strong>IB</strong></td><td>International Baccalaureate</td><td>TEHS 的文凭；澳洲直接接受，按 IB→ATAR 换算。</td></tr>
+        <tr><td><strong>CoE</strong></td><td>Confirmation of Enrolment（注册确认书）</td><td>接受 offer 并交费后由大学签发；学生签证必需。</td></tr>
+        <tr><td><strong>500 类</strong></td><td>学生签证</td><td>学生签证；2026 年费用 A$2,500、GS 评估、资金证明、OSHC、每两周 48 小时工作。</td></tr>
+        <tr><td><strong>GS</strong></td><td>Genuine Student（真实学生要求）</td><td>2024 年取代 GTE — 回答"为什么是这个课程"；AI 核查。</td></tr>
+        <tr><td><strong>OSHC</strong></td><td>Overseas Student Health Cover</td><td>强制医保，约 A$634–800/年。</td></tr>
+        <tr><td><strong>485 类</strong></td><td>临时毕业生签证</td><td>毕业后工作签证：本科 2 年、硕士 2–3 年、博士 3 年；年龄 ≤ 35；雅思 ≤ 1 年；费用从 A$5,750 起。</td></tr>
+        <tr><td><strong>PHEW</strong></td><td>Post-Higher Education Work（高等教育毕业后工作）</td><td>485 面向本科/硕士/博士毕业生的类别。</td></tr>
+        <tr><td><strong>189 / 190 / 491</strong></td><td>独立技术 / 州担保 / 偏远地区</td><td>三类技术移民永居签证；积分制，分数线抬高（75–90+）。</td></tr>
+        <tr><td><strong>482 类</strong></td><td>技能需求签证</td><td>雇主担保工作签证（2024 年 12 月推出）；留澳的替代路径。</td></tr>
+        <tr><td><strong>CSOL / MLTSSL</strong></td><td>核心技能职业清单 / 中长期战略技能清单</td><td>决定某个学位能否通往永居的职业清单。</td></tr>
+        <tr><td><strong>UCAT</strong></td><td>University Clinical Aptitude Test</td><td>多数八大医学/牙科入学考试。</td></tr>
+        <tr><td><strong>IELTS / PTE / TOEFL</strong></td><td>英语考试</td><td>本科入学标准雅思 6.5（6.0）；485 要求雅思 6.5–7.0。</td></tr>
+        <tr><td><strong>S1 / S2</strong></td><td>第一学期 / 第二学期</td><td>2 月（主）和 7 月（次）两个入学季。</td></tr>
+        <tr><td><strong>三学期制</strong></td><td>Trimester</td><td>UNSW 的一年三学期（2/5/9 月入学）。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>15. 来源与方法</h2>
+    <div class="sources">
+      <h3>官方 / 一手来源（事实基础）</h3>
+      <ul>
+        <li><a href="https://study.unimelb.edu.au/" target="_blank" rel="noopener">墨尔本大学国际学费与入学</a> — 2026 年公布的国际生学费档位、IB 入学要求、Melbourne Curriculum、奖学金说明。</li>
+        <li><a href="https://www.sydney.edu.au/study" target="_blank" rel="noopener">悉尼大学</a> — 国际生学费、IB/ATAR 入学门槛、2026 名额相关 offer 行为、医学 UCAT。</li>
+        <li><a href="https://www.unsw.edu.au/study" target="_blank" rel="noopener">UNSW</a> — 学费、三学期制、Co-op 项目数据、IB 入学。</li>
+        <li><a href="https://www.anu.edu.au/" target="_blank" rel="noopener">ANU</a>、<a href="https://www.monash.edu/study" target="_blank" rel="noopener">莫纳什</a>、<a href="https://study.uq.edu.au/" target="_blank" rel="noopener">UQ</a>、<a href="https://www.uwa.edu.au/" target="_blank" rel="noopener">UWA</a>、<a href="https://www.adelaide.edu.au/" target="_blank" rel="noopener">阿德莱德</a> — 2026 年公布的国际生学费表与入学要求。</li>
+        <li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank" rel="noopener">内政部 — 学生签证（500 类）</a> — 费用表（2026-07-01 起 A$2,500）、GS 要求、资金能力、打工权、OSHC。</li>
+        <li><a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485" target="_blank" rel="noopener">内政部 — 临时毕业生签证（485）</a> — 类别、时长、年龄上限、英语有效期、费用。</li>
+        <li><a href="https://immi.homeaffairs.gov.au/visas/working-in-australia/skills-in-demand-visa" target="_blank" rel="noopener">内政部 — 技能需求签证（482）</a> 与技术移民积分测试。</li>
+        <li><a href="https://www.uac.edu.au/" target="_blank" rel="noopener">UAC</a> / <a href="https://vtac.edu.au/" target="_blank" rel="noopener">VTAC</a> / <a href="https://www.qtac.edu.au/" target="_blank" rel="noopener">QTAC</a> — 州招生中心（本地/ATAR 语境，说明 IB 如何换算）。</li>
+      </ul>
+      <h3>社区 / 社交媒体层（方向性，已交叉核验）</h3>
+      <ul>
+        <li>知乎 — 澳洲费用讨论、八大认可度、"水硕"争论、485/永居策略帖（2025–26）。</li>
+        <li>小红书 — 毕业生签证复盘、偏远 vs 大都市移民建议、费用日记。</li>
+        <li>bilibili — UNSW/阿德莱德/珀斯学生 vlog、就业 vlog。</li>
+        <li>中文机构内容（新东方、启德、IDP）— 仅在与其官方数字一致时使用；否则标注为营销。</li>
+      </ul>
+      <h3>方法与置信度说明</h3>
+      <ul>
+        <li><strong>IB→ATAR 换算</strong>（IB 30 ≈ ATAR 86.5，IB 36 ≈ ATAR 95.75）为八大通用的 2026 年表；第 3 节档次由公布的 ATAR 分数线推导，各专业各校不同。换算置信度高；逐专业分数线请上各校官网确认。</li>
+        <li><strong>学费为 2026 年公布的国际生费率</strong>；2027 年加全国约 3.6% + 八大热门专业 5–8% 上浮（已公布涨幅）。人民币按 1 AUD ≈ ¥4.7（中间价，2026-07-31）。</li>
+        <li><strong>签证数字（500 费用 A$2,500、资金能力 ≈ A$29,710–31,860、485 费用从 A$5,750、年龄 ≤ 35、英语 ≤ 1 年）</strong>来自内政部官方页面与 2026 年公布的变更；出现区间是因为 2026 年内门槛多次修订。给建议前请在内政部确认现值。</li>
+        <li><strong>2027 入学截止日期</strong>为已核验的 2026 模式 + 公开估算；门户从 2026 年 3 月起开放，以官网为准。</li>
+        <li>社区引语为方向性、且与已核验事实一致才入选；每个数字在家庭决策前都需官方确认。</li>
+      </ul>
+    </div>
+
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      <p>为天津实验中学国际部升学指导办公室编制 — Dan Chung。澳洲大学申请指南（中文版），编制于 2026-08-01。所有澳元按 1 AUD ≈ ¥4.7（中间价，2026-07-31）折算；给家庭建议前请确认当前汇率、官方学费表与内政部签证规则。社区引语是方向性信号，不是统计数据。</p>
+    </footer>
+
+  </div>
+</body>
+</html>
