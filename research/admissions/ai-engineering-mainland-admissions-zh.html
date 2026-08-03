@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工程师与数据中心路线图（中国大陆护照学生）</title>
+<link rel="stylesheet" href="../research.css">
+<style>
+  @font-face { font-family: KaiTi; src: url('../../fonts/simkai.ttf'); }
+  body { background:#0d1117; color:#c9d1d9; font-family:KaiTi,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.9; font-size:18px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 2rem 1.4rem; }
+  .topnav { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; padding:.8rem 0; margin-bottom:1.2rem; border-bottom:1px solid #21262d; font-size:.9rem; }
+  .topnav a { color:#8b949e; text-decoration:none; padding:.3rem .7rem; border-radius:6px; }
+  .topnav a:hover { color:#58a6ff; background:rgba(88,166,255,.08); }
+  .topnav a.active { color:#e6edf3; font-weight:600; }
+  .topnav .spacer { flex:1; }
+  .lang-toggle { display:flex; gap:.4rem; align-items:center; }
+  .lang-toggle a { color:#8b949e; text-decoration:none; font-size:.875rem; padding:.25rem .5rem; border-radius:4px; }
+  .lang-toggle a:hover { color:#2dd4bf; }
+  .lang-toggle a.active { background:rgba(0,212,170,.2); color:#2dd4bf; }
+  h1 { font-size:1.9rem; line-height:1.3; color:#e6edf3; margin:.2rem 0 .3rem; }
+  .subtitle { color:#8b949e; font-size:.95rem; margin-bottom:1.4rem; }
+  .hero-bottom-line { background:linear-gradient(135deg,#172a45,#0d1626); border:1px solid #58a6ff; border-left:6px solid #58a6ff; border-radius:10px; padding:1.5rem 1.6rem; margin:1.6rem 0; }
+  .hero-bottom-line h3 { margin:0 0 .8rem; color:#58a6ff; font-size:1.15rem; }
+  .hero-bottom-line ul { margin:.4rem 0 0; padding-left:1.3rem; }
+  .hero-bottom-line li { margin:.55rem 0; }
+  .hero-bottom-line strong { color:#79c0ff; }
+  .sec { display:flex; align-items:flex-start; gap:.7rem; margin:2.6rem 0 1.1rem; font-size:1.35rem; color:#e6edf3; border-bottom:1px solid #21262d; padding-bottom:.5rem; }
+  .sec .num { background:#58a6ff; color:#0d1117; font-weight:700; border-radius:6px; padding:.15rem .55rem; font-size:1rem; white-space:nowrap; }
+  h3, h4 { color:#58a6ff; margin:1.4rem 0 .5rem; font-size:1.05rem; }
+  table { width:100%; border-collapse:collapse; margin:1rem 0 1.6rem; font-size:.9rem; }
+  th { background:#161b22; color:#e6edf3; text-align:left; padding:.6rem .7rem; border:1px solid #30363d; }
+  td { padding:.55rem .7rem; border:1px solid #21262d; vertical-align:top; }
+  tr:nth-child(even) td { background:#11161d; }
+  .highlight { color:#ffd97a; font-weight:700; }
+  .callout { border-radius:8px; padding:1rem 1.2rem; margin:1.2rem 0; font-size:.92rem; }
+  .callout.teal { background:#0d2b2e; border-left:4px solid #2dd4bf; }
+  .callout.yellow { background:#2d2408; border-left:4px solid #f0b429; }
+  .callout.red { background:#2d0f12; border-left:4px solid #f85149; }
+  .callout h4 { margin-top:.2rem; }
+  .school-block { border:1px solid #30363d; border-radius:10px; padding:1.1rem 1.3rem; margin:1.2rem 0; background:#0f141b; }
+  .school-block h4 { margin-top:.2rem; }
+  .school-block ul { margin:.4rem 0 0; padding-left:1.2rem; }
+  .school-block li { margin:.45rem 0; }
+  .tier { display:inline-block; border-radius:4px; padding:.12rem .5rem; font-size:.72rem; font-weight:700; letter-spacing:.02em; }
+  .tier.stretch { background:rgba(88,166,255,.15); color:#79c0ff; border:1px solid rgba(88,166,255,.4); }
+  .tier.comp { background:rgba(212,168,75,.15); color:#f0d080; border:1px solid rgba(212,168,75,.4); }
+  .tier.real { background:rgba(63,185,80,.15); color:#7ee787; border:1px solid rgba(63,185,80,.4); }
+  .tier.safe { background:rgba(139,148,158,.15); color:#b1bac4; border:1px solid rgba(139,148,158,.4); }
+  .io-row { margin:1rem 0 1.8rem; }
+  .io-row h4 { margin-bottom:.5rem; }
+  .io { display:inline-block; background:#161b22; border:1px solid #30363d; color:#58a6ff; text-decoration:none; border-radius:999px; padding:.3rem .9rem; margin:.2rem .25rem .2rem 0; font-size:.8rem; white-space:nowrap; }
+  .io:hover { border-color:#58a6ff; background:#1c2430; }
+  .io.pf { color:#f0d080; border-color:rgba(212,168,75,.5); }
+  .quote-card { border:1px solid #30363d; border-left:4px solid #8b949e; border-radius:8px; padding:.9rem 1.1rem; margin:1rem 0; background:#0f141b; font-size:.92rem; }
+  .quote-card p { margin:.35rem 0; }
+  .quote-card .src { color:#8b949e; font-size:.8rem; margin-top:.4rem; }
+  .directional { color:#8b949e; font-size:.85rem; font-style:italic; }
+  .glossary p { margin:.5rem 0; }
+  .glossary strong { color:#e6edf3; }
+  .src-list { font-size:.82rem; color:#8b949e; }
+  .src-list li { margin:.35rem 0; }
+  .src-list a { color:#58a6ff; word-break:break-all; }
+  sup { color:#f0b429; font-size:.68rem; }
+  .path-table td:first-child { white-space:nowrap; }
+  .path-step { color:#58a6ff; font-weight:600; }
+  footer { margin-top:3rem; color:#8b949e; font-size:.8rem; border-top:1px solid #21262d; padding-top:1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <a href="index.html">← 全部文档</a>
+    <a href="art-programs-mainland-admissions.html">艺术专业</a>
+    <a href="music-piano-mainland-admissions.html">音乐与钢琴</a>
+    <a href="ai-engineering-mainland-admissions.html" class="active">AI 工程</a>
+    <span class="spacer"></span>
+    <span class="lang-toggle">
+      <a href="ai-engineering-mainland-admissions.html">English</a>
+      <a href="ai-engineering-mainland-admissions-zh.html" class="active">中文</a>
+    </span>
+  </div>
+
+  <h1>AI 工程师与数据中心路线图</h1>
+  <p class="subtitle">从天津 IB 文凭到 AI 行业的现实路径——本科在亚洲/英国/澳大利亚，硕士与博士回到 AI 产业最强的中国。面向 TEHS IB 文凭学生（中国护照，无高考）。<strong>23 条来源，已核实。</strong></p>
+
+  <div class="hero-bottom-line">
+    <h3>核心结论</h3>
+    <p><strong>TEHS 学生的现实路径是一座"三级阶梯"，而不是单一所大学。</strong>第一级——在<strong>香港、新加坡、英国或澳大利亚</strong>读计算机科学 / 计算机工程 / AI / 数据科学本科（申请制、认可 IB）。第二级——回到<strong>中国或香港</strong>读硕士或博士——那里的 AI 产业、大模型实验室和东数西算数据中心建设正在以最快的速度招人。第三级——成为<strong>AI/机器学习工程师</strong>或<strong>AI 基础设施 / 数据中心工程师</strong>。</p>
+    <p><strong>每个 TEHS 家庭都该知道的三条硬事实：</strong></p>
+    <ul>
+      <li><strong>中国的"国际学生"通道对中国大陆护照持有人关闭</strong>——教外函〔2020〕12号要求申请前持有外国护照 4 年以上且实际居住国外 2 年以上。TEHS 学生无法经国际通道进入清华/北大/上海交大；中国在<strong>硕士/博士阶段</strong>重新进入画面——通过不需要全国统考的申请制通道（中外合作办学、申请考核制博士）。<sup>[1][2][14]</sup></li>
+      <li><strong>本页按 TEHS 真实的 IB 分布校准</strong>（中位数 28.5，平均 29.6，仅约 8% 达到 37+）。"冲刺"学校（NUS CS、帝国理工、爱丁堡）列出来是让学生看到上限；<strong>现实核心</strong>——城大、港理工、UNSW/莫纳什路径、利物浦/萨里、以及英澳预科路线——才是大多数 TEHS 录取实际落点。</li>
+      <li><strong>AI 职业奖励的是"学位 + 阶梯"，不只是学校牌子。</strong>中国雇主现在严格筛选<strong>硬技能</strong>（大模型 agent 工作流、RAG、分布式训练、GPU/HPC 运维）——一份扎实的海外本科之后的中国/香港硕士，胜过单靠一个中游本科。<sup>[22][23]</sup></li>
+    </ul>
+  </div>
+
+  <h2 class="sec"><span class="num">0.</span>一图看懂 — 三级阶梯</h2>
+  <table>
+    <tr>
+      <th>阶段</th>
+      <th>地点</th>
+      <th>学什么</th>
+      <th>IB 现实（TEHS）</th>
+      <th>费用锚点（人民币/年）</th>
+    </tr>
+    <tr>
+      <td><span class="path-step">第一级 — 本科</span></td>
+      <td>香港 / 新加坡 / 英国 / 澳大利亚（申请制）</td>
+      <td>CS、计算机工程、AI、数据科学（数学 AA HL 是门槛学科）</td>
+      <td>冲刺 37–40+ · 竞争力 34–37 · <strong>现实 30–34</strong> · 保底 27–30/预科</td>
+      <td>¥16万–¥34万/年</td>
+    </tr>
+    <tr>
+      <td><span class="path-step">第二级 — 硕士</span></td>
+      <td>中国（中外合作：西浦/宁诺/港中深/港科广）或香港（港科大/港大/港中文）</td>
+      <td>AI、数据科学、计算硕士 — <strong>无需考研</strong></td>
+      <td>申请制：本科成绩 + 雅思 6.5 + 作品/项目</td>
+      <td>总计 ¥10万–¥35万</td>
+    </tr>
+    <tr>
+      <td><span class="path-step">第三级 — 博士或就业</span></td>
+      <td>中国（申请考核制博士：清华/北大/上交/中科大/哈工大）或香港（港科广/港大博士）或直接工作</td>
+      <td>AI/ML 研究博士（通常带每月 ¥4K–6K 补贴）或直接就业：大模型实验室、AI 基础设施、数据中心</td>
+      <td>硕士 + 科研成果；USTC 海外直博直接接受成绩优异的海外本科</td>
+      <td>博士有补贴；岗位 ¥20K–60K/月</td>
+    </tr>
+  </table>
+
+  <div class="callout yellow">
+    <h4>如何阅读本页</h4>
+    <ul>
+      <li>§1 解释关于中国通道的<strong>结构性事实</strong>——先读它再看国家列表。</li>
+      <li>§2 把目标拆成<strong>两条职业轨道</strong>（AI/ML 工程师 vs AI 基础设施工程师）——先选轨道，再读对应的国家章节（§3–§6）。</li>
+      <li>§7–§8 是<strong>中国硕士/博士</strong>的回报——大多数中国家庭忽略的部分。</li>
+      <li>§9–§12 覆盖就业市场、雅思、费用以及中国学生在社交媒体上说了什么。</li>
+    </ul>
+  </div>
+
+  <h2 class="sec"><span class="num">1.</span>关于"中国"的结构性事实 — 请先读这里</h2>
+
+  <p>每个家庭都问同一个问题：<em>"我的孩子能直接在中国学 AI 吗？"</em>答案很微妙，答错会浪费一整年申请。</p>
+
+  <div class="callout red">
+    <h4>决定一切的规则：国际学生通道对中国大陆护照持有人关闭</h4>
+    <p>自 <strong>2021 年 1 月 1 日</strong>起，教育部的教外函〔2020〕12号规则决定谁能以"国际学生"身份进入中国大学。对华人背景者，要求是申请前<strong>持有外国护照 4 年以上且实际居住国外 2 年以上</strong>。<sup>[1]</sup> 天津 TEHS 的 IB 文凭不符合条件。中国大陆护照的 TEHS 学生进入内地本科：<strong>既无高考、也无国际通道</strong>。</p>
+    <p><strong>这意味着什么：</strong>中国对 TEHS 学生是<strong>硕士/博士目的地</strong>，不是本科目的地。本科必须在香港特别行政区（属于中国但有独立招生系统）、新加坡、英国、澳大利亚——或中外合作大学的<em>研究生</em>项目完成。</p>
+  </div>
+
+  <p>好消息是：在<strong>研究生阶段大门完全敞开</strong>。进入中国/香港有三条申请制通道，<strong>无需考研</strong>、无需高考：</p>
+
+  <table>
+    <tr>
+      <th>通道</th>
+      <th>是什么</th>
+      <th>适合谁</th>
+      <th>关键事实</th>
+    </tr>
+    <tr>
+      <td><strong>中外合作办学研究生</strong>（西交利物浦、宁波诺丁汉、港中深、港科广）</td>
+      <td>内地校园的申请制硕士/MPhil/博士，英语授课，颁发外国学位</td>
+      <td>有本科 + 雅思 6.5 的 TEHS 毕业生</td>
+      <td>西浦硕士明确<strong>免除中国申请人的全国统考</strong><sup>[14]</sup>；港科广为 MPhil/博士学生提供每月 ¥10K–15K 补贴<sup>[11][12]</sup></td>
+    </tr>
+    <tr>
+      <td><strong>香港特区研究生</strong>（港科大/港大/港中文/港理工/城大）</td>
+      <td>香港的申请制 MSc/MPhil/博士；连接中国与西方的门户</td>
+      <td>任何 TEHS 毕业生；港科大 MSc AI = 1 年，申请 + 面试</td>
+      <td>港科大 MSc AI 2026–27 全课程费用 HK$400,000（≈¥348,000）<sup>[10]</sup>；博士通常全额资助（HK$18K+/月）</td>
+    </tr>
+    <tr>
+      <td><strong>内地研究型大学申请考核制博士</strong>（清华/北大/上交/浙大/中科大/哈工大）</td>
+      <td>在 90%+ 双一流大学取代旧笔试的博士申请考核制度</td>
+      <td>有硕士的 TEHS 毕业生（或优异的海外本科——见 USTC 海外直博）</td>
+      <td>无笔试——<strong>材料 + 面试</strong>；外国学历需留服认证（CSCSE 学历认证）<sup>[15][16]</sup></td>
+    </tr>
+  </table>
+
+  <div class="quote-card">
+    <p>"对中国大陆护照持有人，最高效的 AI 路线是：海外本科 → 中国/香港硕士或博士 → 中国 AI 产业。海外本科给你英语、数学和牌子；中国硕士/博士给你人脉、大模型实验室和应届生招聘管道。"</p>
+    <p class="src">— TEHS 顾问的框架，与智联招聘 2026 AI 人才报告及当前小红书/知乎讨论一致<sup>[20][23]</sup></p>
+  </div>
+
+  <p><strong>数学 AA HL 门槛。</strong>本页每一个 CS/AI/CE 项目都要求<strong>数学分析与方法 HL</strong>达到最低分数（通常 5–7，英国顶级学校要求数学 AA HL 6–7）。TEHS 提供数学 AA HL/SL——目标是这些项目的学生必须在 HL 轨道上。工程类项目还需要第二门理科（CE/数据中心选物理，或化学）。<sup>[3][5][8][9]</sup></p>
+
+    <h2 class="sec"><span class="num">2.</span>先选轨道：AI/ML 工程师 vs AI 基础设施（数据中心）工程师</h2>
+
+  <p>Dan 问了<em>两种</em>职业："AI 工程师"和"在数据中心工作的计算机工程"。这是两个不同的职业，对应不同的本科项目。TEHS 学生应在高二（Grade 11）选定轨道——选科从这里开始分岔。</p>
+
+  <table class="path-table">
+    <tr>
+      <th></th>
+      <th>轨道 A — AI/ML 工程师</th>
+      <th>轨道 B — AI 基础设施 / 数据中心工程师</th>
+    </tr>
+    <tr>
+      <td><strong>实际做什么</strong></td>
+      <td>构建并落地模型：大模型微调、agent 工作流、RAG 流水线、计算机视觉、推荐系统；MLOps</td>
+      <td>构建并运维硬件：GPU 集群、HPC、服务器、散热、供电、网络；数据中心运维与容量规划</td>
+    </tr>
+    <tr>
+      <td><strong>本科专业</strong></td>
+      <td>Computer Science、AI、Data Science（数学 AA HL 5–7；物理或 CS 有助）</td>
+      <td>Computer Engineering、Electrical Engineering、Computer Science（数学 AA HL 5–7 + 物理 HL 6–7 常见）</td>
+    </tr>
+    <tr>
+      <td><strong>关键 IB 学科</strong></td>
+      <td>数学 AA HL（5–7）；物理或 CS 有助；AI+商科复合选经济学/数学</td>
+      <td>数学 AA HL（5–7）；<strong>强烈建议物理 HL</strong>——顶级 CE 项目要求</td>
+    </tr>
+    <tr>
+      <td><strong>就业在哪里（中国）</strong></td>
+      <td>大模型公司（DeepSeek、月之暗面、智谱、百度、阿里、腾讯、字节）、AI 创业公司、银行</td>
+      <td>东数西算 8 大国家算力枢纽、电信/移动/联通数据中心、第三方运营商（GDS 万国数据、VNET 世纪互联）、华为/浪潮硬件</td>
+    </tr>
+    <tr>
+      <td><strong>2026 市场信号</strong></td>
+      <td>2026 上半年 AI 岗位同比 +87%；AI 占新经济招聘份额从 2.29% 跃升至 26.23%；应届 AI 本科平均 ¥18.5K/月、硕士 ¥28K/月、博士 ¥45K/月<sup>[22]</sup></td>
+      <td>HPC 工程师供需比从 0.99 降至 0.26（每个候选人对应约 7 个岗位）；全国数据中心市场 &gt;¥3000亿、年增 &gt;25%；运维人才需求 +30%/年<sup>[23]</sup></td>
+    </tr>
+  </table>
+
+  <div class="callout teal">
+    <h4>升学顾问提示</h4>
+    <p><strong>轨道 B 是被忽视的现实选项。</strong>数据中心工程的人才缺口严重到供不应求，课程与 CS 高度重叠（学位保持通用性），且同一所学校的录取门槛通常比纯 CS 低 2–4 个 IB 分。一个 30–32 IB 的 TEHS 学生可以现实地进入扎实的计算机工程项目，然后乘着东数西算建设进入高薪基础设施职业——而不用去挤 40 分的 CS 赛道。<sup>[23]</sup></p>
+  </div>
+
+    <h2 class="sec"><span class="num">3.</span>🇭🇰 香港 — 现实核心与"近中国"本科</h2>
+
+  <p>香港是大多数 TEHS 学生三级阶梯的起点：<strong>申请制招生</strong>（内地国际学历学生走非联招）、英语授课、认可 IB、离家 1 小时航程，且学位被中国留服认证即时认可。五所研究型大学都有强大的 CS/工程学院。</p>
+
+  <div class="callout red">
+    <h4>一个地区，两套系统</h4>
+    <p><strong>香港特区大学</strong>（港科大、港大、港中文、港理工、城大、岭南、教大）以 IB/SAT/A-Level <strong>申请制</strong>录取内地学生——无高考、无考研。<strong>港科大（广州）（内地广州校区）</strong>则不同：其内地本科对中国大陆护照持有者按高考录取（与 §1 同一堵墙），但其<strong>MPhil/博士/MSc 均为申请制</strong>——所以它在 §7–§8 再次出现。</p>
+  </div>
+
+  <h3>香港 CS/AI/CE 档次图（IB 总分，申请制非联招）</h3>
+  <table>
+    <tr>
+      <th>档次</th>
+      <th>学校与项目</th>
+      <th>IB 门槛（2026）</th>
+      <th>TEHS 提示</th>
+    </tr>
+    <tr>
+      <td><span class="tier stretch">冲刺</span></td>
+      <td>港大 — BEng/BSc CS、AI 与数据科学；港科大 — BEng CS、AI</td>
+      <td>~38–42</td>
+      <td>数学 AA HL 6+；TEHS 一届中现实能达此档的只有个位数百分比</td>
+    </tr>
+    <tr>
+      <td><span class="tier comp">竞争力</span></td>
+      <td>港科大 — BEng 计算机工程、电子工程；港中文 — CS、CE、IE；港大 — 工程（大类）</td>
+      <td>~34–37</td>
+      <td>港中文/港科大工程是 30 多分学生的甜蜜区</td>
+    </tr>
+    <tr>
+      <td><span class="tier real">现实</span></td>
+      <td><strong>城大</strong> — BSc CS、数据科学、电子工程；<strong>港理工</strong> — BSc CS、CE；教大 — AI 与教育科技</td>
+      <td>~30–34（城大最低 30，Advanced Standing I）</td>
+      <td><strong>大多数 TEHS 申请者的现实核心</strong>——校友网络强、奖学金多、有校企合作</td>
+    </tr>
+  </table>
+
+  <div class="school-block">
+    <h4>🇭🇰 城大 — 现实锚点</h4>
+    <ul>
+      <li><strong>BSc 计算机科学 / 数据科学 / 计算机工程</strong> — IB 30+（Advanced Standing I），数学 HL 或 SL 成绩良好；雅思 6.5。<sup>[7]</sup></li>
+      <li>非联招时间线：9 月底开放申请；<strong>早轮 11 月 15 日</strong>，主轮 1 月 15 日。<sup>[7]</sup></li>
+      <li>学费 ≈ HK$190,000/年 ≈ <strong>¥165,300</strong>（2026–27 非本地生标准）。<sup>[7]</sup></li>
+    </ul>
+  </div>
+
+  <div class="school-block">
+    <h4>🇭🇰 港理工 — 工程实力，IB 30–34</h4>
+    <ul>
+      <li><strong>BSc 计算机科学 / BEng 计算机工程 / BEng AI</strong> — 非联招 IB ~30–34；数学 AA HL 优先。<sup>[7]</sup></li>
+      <li>港理工拥有香港最大的校企协作教育项目——对数据中心和软件雇主是实打实的加分。</li>
+      <li>学费 ≈ HK$190,000/年 ≈ <strong>¥165,300</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="school-block">
+    <h4>🇭🇰 港科大 / 港大 / 港中文 — 冲刺档</h4>
+    <ul>
+      <li><strong>港科大</strong>：BEng CS / AI、BEng 计算机工程 — IB ~36–40 有竞争力；需强数学+理科成绩。<sup>[9]</sup></li>
+      <li><strong>港大</strong>：BEng（CS）、BSc（AI 与数据科学）— 录取通常 IB ~38+；港大工程为宽口径入学，略宽松。<sup>[9]</sup></li>
+      <li><strong>港中文</strong>：CS / CE / IE — IB ~34–37；港中文工程学院被低估，录取的 TEHS 档学生比港大/港科大多。<sup>[9]</sup></li>
+      <li>三校：学费 ≈ HK$190,000–200,000/年 ≈ <strong>¥165K–174K</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="io-row">
+    <h4>香港官方页面</h4>
+    <a class="io pf" href="https://www.cityu.edu.hk/admo/admissions/international-qualifications" target="_blank">城大 — 国际学历（IB）</a>
+    <a class="io pf" href="https://www.cs.cityu.edu.hk/" target="_blank">城大 — 计算机科学系</a>
+    <a class="io pf" href="https://www.polyu.edu.hk/study" target="_blank">港理工 — 招生</a>
+    <a class="io pf" href="https://admission.hkust.edu.hk/international-qualifications" target="_blank">港科大 — 国际学历</a>
+    <a class="io pf" href="https://admissions.hku.hk/" target="_blank">港大 — 国际招生</a>
+    <a class="io pf" href="https://admission.cuhk.edu.hk/" target="_blank">港中文 — 国际招生</a>
+    <a class="io" href="https://www.eduhk.hk/acadprog/" target="_blank">教大 — 课程</a>
+  </div>
+
+    <h2 class="sec"><span class="num">4.</span>🇸🇬 新加坡 — 世界级，但市场小、竞争激烈</h2>
+
+  <p>NUS 和 NTU 的 CS 持续位列全球前 10，新加坡的 AI/数据中心生态（AWS/GCP/Azure 亚太枢纽）正在蓬勃发展。但新加坡每届录取的国际学生极少，门槛是本页最高的，国际学生学费高昂（不过 MOE 学费补助可用 3 年工作服务换取约一半减免）。</p>
+
+  <table>
+    <tr>
+      <th>档次</th>
+      <th>学校与项目</th>
+      <th>IB 门槛（2026）</th>
+      <th>TEHS 提示</th>
+    </tr>
+    <tr>
+      <td><span class="tier stretch">冲刺</span></td>
+      <td>NUS — CS / CE；NTU — CS / AI / CE</td>
+      <td>~40–42（NUS CS）；NTU CS ~38–40 且需数学 HL + 物理/CS HL</td>
+      <td>本页最难的一行；现实上只属于 TEHS 一届前约 3%。NUS CS 需要近乎顶级的数学 AA HL。<sup>[8]</sup></td>
+    </tr>
+    <tr>
+      <td><span class="tier comp">竞争力</span></td>
+      <td>NTU — 计算机工程、EE（略低于 CS）；SUTD — 工程/AI 设计</td>
+      <td>~34–37</td>
+      <td>NTU CE（数学 HL + 物理 HL）是强 TEHS 学生现实的新加坡目标<sup>[8]</sup></td>
+    </tr>
+  </table>
+
+  <div class="school-block">
+    <h4>🇸🇬 NUS / NTU 细节</h4>
+    <ul>
+      <li><strong>NUS Computing</strong>（CS、信息系统、数据科学）：CS 现实 IB ~40–42；雅思 6.5。学费（含学费补助）≈ S$40,500/年（≈<strong>¥213,840</strong>），不含补助更高。<sup>[8]</sup></li>
+      <li><strong>NTU 计算机科学与工程学院</strong>：CS 要求数学 HL（AA）+ 物理 HL 或 CS；IB ~38–40；CE 略低。学费（含 TG）≈ S$40,500/年。<sup>[8]</sup></li>
+      <li>两校均为<strong>纯申请制</strong>（IB 持证人无需考试），8 月入学；前一年 10 月–3 月申请。<sup>[8]</sup></li>
+      <li><strong>诚实的 TEHS 结论：</strong>新加坡是"一届一个"的冲刺目标。把香港/英国/澳大利亚当作真实选项；把 NUS/NTU 当作梦想申请。</li>
+    </ul>
+  </div>
+
+  <div class="io-row">
+    <h4>新加坡官方页面</h4>
+    <a class="io pf" href="https://www.comp.nus.edu.sg/" target="_blank">NUS Computing</a>
+    <a class="io pf" href="https://www.ntu.edu.sg/computing" target="_blank">NTU — 计算与数据科学学院</a>
+    <a class="io pf" href="https://www.sutd.edu.sg/" target="_blank">SUTD</a>
+    <a class="io" href="https://www.moe.gov.sg/financial-matters/tuition-grant" target="_blank">MOE 学费补助（服务协议）</a>
+  </div>
+
+    <h2 class="sec"><span class="num">5.</span>🇬🇧 英国 — 最深的生源市场，分档要诚实</h2>
+
+  <p>英国的 CS/AI/CE 项目选择最多，且——与新加坡不同——英国大学积极招收国际 IB 学生并公布明确门槛。TEHS 家庭往往过度聚焦帝国理工/UCL；现实的罗素集团+档（曼彻斯特、爱丁堡、伯明翰、利兹、谢菲尔德、伦敦玛丽女王、利物浦、萨里）才是 TEHS 录取的落点，而英国的<strong>预科路线</strong>是 IB 27–30 学生诚实的保底网。</p>
+
+  <div class="callout yellow">
+    <h4>改变计划的两条英国规则</h4>
+    <ul>
+      <li><strong>数学 AA HL 6–7 是顶级学校的真正门槛。</strong>爱丁堡 BEng CS G401 要求 IB 43（HL 777）降至 34（HL 655）且<strong>数学 AA HL 6</strong>；曼彻斯特 BSc CS 要求 <strong>IB 38 且 HL 为 7,7,6，含数学 AA HL 7</strong>。<sup>[3][5]</sup> 数学 AA HL 只有 5 分的 TEHS 学生，无论总分多高都被顶级档拒之门外。</li>
+      <li><strong>预科是被低估的保底网。</strong>曼彻斯特开设 BSc CS 含综合预科年，要求 <strong>IB 35（HL 6,6,5）</strong>——比标准录取低整整一个档位——其他许多大学（萨里、QMUL、苏塞克斯、肯特）也有类似进入 CS/AI 的路线。<sup>[6]</sup></li>
+    </ul>
+  </div>
+
+  <table>
+    <tr>
+      <th>档次</th>
+      <th>学校与项目</th>
+      <th>IB 门槛（2026）</th>
+      <th>TEHS 提示</th>
+    </tr>
+    <tr>
+      <td><span class="tier stretch">冲刺</span></td>
+      <td>帝国理工 — Computing；UCL — CS；爱丁堡 — BEng CS/AI；剑桥/牛津（CS）</td>
+      <td>38–43（爱丁堡 34–43 区间；帝国理工 ~38–40；牛津/剑桥 ~40–42 + 考试）</td>
+      <td>爱丁堡 34–655 的底部 TEHS 顶尖学生够得着；牛津/剑桥另加入学考试（TMUA/CSAT）——见考试准备部分</td>
+    </tr>
+    <tr>
+      <td><span class="tier comp">竞争力</span></td>
+      <td>曼彻斯特 — BSc CS；华威 — CS；布里斯托 — CS；伯明翰/利兹/谢菲尔德 — CS/CE</td>
+      <td>~34–38（曼彻斯特 38/7,7,6）</td>
+      <td>曼彻斯特是强 TEHS 学生在英国最好的价值之选（全球前 20，且有预科兜底）</td>
+    </tr>
+    <tr>
+      <td><span class="tier real">现实</span></td>
+      <td>利物浦 — CS/CE；萨里 — CS/AI；伦敦玛丽女王（QMUL）— CS；诺丁汉 — CS；埃克塞特/UEA/苏塞克斯 — CS</td>
+      <td>~30–34</td>
+      <td>萨里有专门的 AI 学位 + 实习年；国际生奖学金文化浓厚</td>
+    </tr>
+    <tr>
+      <td><span class="tier safe">保底 / 预科</span></td>
+      <td>曼彻斯特 CS 综合预科年；萨里/苏塞克斯/肯特预科路线；合作大学内的 INTO/Kaplan 通路学院</td>
+      <td>~27–30</td>
+      <td>诚实的保底网；多 1 年，成绩达标即可保证升学</td>
+    </tr>
+  </table>
+
+  <div class="school-block">
+    <h4>🇬🇧 现实档的已核实门槛</h4>
+    <ul>
+      <li><strong>爱丁堡 BEng CS（G401）</strong>：IB 43/777 → 34/655，<strong>数学 AA HL 6</strong>，SL 英语 5；雅思 6.5（单项 5.5）。学费 ≈ £37,300/年（2026–27）≈ <strong>¥340,000</strong>。<sup>[3]</sup></li>
+      <li><strong>爱丁堡 BEng 电子与计算机科学（G404）</strong>：IB 43/777 → 34/655，数学 AA HL 6、物理 HL 5；<strong>轨道 B（数据中心）最爱</strong>。<sup>[4]</sup></li>
+      <li><strong>曼彻斯特 BSc CS</strong>：IB 38，HL 7,7,6 含<strong>数学 AA HL 7</strong>；雅思 6.5。学费 ≈ £32,000/年 ≈ <strong>¥292,000</strong>。<sup>[5]</sup></li>
+      <li><strong>曼彻斯特 CS 含综合预科年</strong>：IB 35，HL 6,6,5；雅思 6.0。学费 ≈ £29,000/年。<sup>[6]</sup></li>
+      <li><strong>利物浦 BSc CS</strong>：IB ~32–34；雅思 6.0–6.5。学费 ≈ £27,000/年 ≈ <strong>¥246,000</strong>。</li>
+      <li><strong>萨里 BSc AI / CS</strong>：IB ~32–34 + 实习年；雅思 6.0–6.5。学费 ≈ £24,000–26,000/年 ≈ <strong>¥219K–237K</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="callout teal">
+    <h4>英国申请机制（5 志愿系统）</h4>
+    <ul>
+      <li>UCAS：<strong>5 个志愿、1 份个人陈述</strong>（2026 年起改为 3 问结构），平等考虑截止 1 月 31 日；牛津/剑桥和帝国理工为 10 月 15 日。</li>
+      <li>策略性使用志愿：1 冲刺 + 2 竞争力 + 1 现实 + 1 预科/保底——这是有效的 TEHS 组合。</li>
+      <li>CS 不需要作品集或实操考试——但一个<strong>编程项目（GitHub）、一次竞赛（UK Bebras/牛津计算挑战）或一个暑期项目</strong>是让 offer 兑现的关键。</li>
+    </ul>
+  </div>
+
+  <div class="io-row">
+    <h4>英国官方页面</h4>
+    <a class="io pf" href="https://study.ed.ac.uk/programmes/undergraduate/2026/58-computer-science" target="_blank">爱丁堡 — BEng CS</a>
+    <a class="io pf" href="https://study.ed.ac.uk/programmes/undergraduate/654-electronics-and-computer-science/entry-requirements" target="_blank">爱丁堡 — 电子与 CS 入学要求</a>
+    <a class="io pf" href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/00560/bsc-computer-science/" target="_blank">曼彻斯特 — BSc CS</a>
+    <a class="io pf" href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/12952/bsc-computer-science-with-an-integrated-foundation-year/" target="_blank">曼彻斯特 — CS 预科年</a>
+    <a class="io pf" href="https://www.surrey.ac.uk/undergraduate-courses/artificial-intelligence" target="_blank">萨里 — BSc AI</a>
+    <a class="io" href="https://www.liverpool.ac.uk/study/undergraduate/courses/computer-science-bsc/" target="_blank">利物浦 — BSc CS</a>
+    <a class="io" href="https://www.ucas.com/undergraduate/ucas-undergraduate-entry-requirements" target="_blank">UCAS — 入学要求中心</a>
+  </div>
+
+    <h2 class="sec"><span class="num">6.</span>🇦🇺 澳大利亚 — 灵活入学、3 年制、轨道 B 选项强</h2>
+
+  <p>澳大利亚接受 IB 的路线灵活：3 年本科（可加实习年）、全年滚动录取、明确公布 IB 门槛，且是 <strong>轨道 B（数据中心/工程）</strong>的性价比之选——莫纳什等学校开设硬件+软件均强的 CS/CE 学位。</p>
+
+  <table>
+    <tr>
+      <th>档次</th>
+      <th>学校与项目</th>
+      <th>IB 门槛（2026）</th>
+      <th>TEHS 提示</th>
+    </tr>
+    <tr>
+      <td><span class="tier stretch">冲刺</span></td>
+      <td>墨尔本 — BSc CS / BEng；悉尼 — BSc CS；UNSW — BEng CS</td>
+      <td>~37–40（UNSW CS 官方 37）</td>
+      <td>UNSW 是澳大利亚最强的工程/CS 校之一；数据科学和 CE 门槛略低</td>
+    </tr>
+    <tr>
+      <td><span class="tier real">现实</span></td>
+      <td><strong>莫纳什</strong> — CS / 软件工程 / 数据科学（IB 31–33）；昆士兰 — CS；悉尼科技（UTS）— CS；卧龙岗 — CS/CE</td>
+      <td>~30–34</td>
+      <td><strong>莫纳什是 TEHS 现实核心</strong>——工程在澳大利亚名列前茅，CS 门槛可达</td>
+    </tr>
+  </table>
+
+  <div class="school-block">
+    <h4>🇦🇺 已核实门槛</h4>
+    <ul>
+      <li><strong>UNSW BEng 计算机科学</strong>：IB 37（数学 AA HL、物理 HL 常见）；雅思 6.5。学费 ≈ A$48,000–52,000/年 ≈ <strong>¥228K–248K</strong>。<sup>[8]</sup></li>
+      <li><strong>莫纳什 BSc CS</strong>：IB 31–33（数学 AA HL 5–6）；雅思 6.5。学费 ≈ A$49,000/年 ≈ <strong>¥233,240</strong>（A$1 = ¥4.76，央行中间价 2026-08-03）。<sup>[18][19]</sup></li>
+      <li><strong>墨尔本 BSc</strong>：IB ~38 有竞争力；雅思 6.5。学费 ≈ A$52,000/年。<sup>[8]</sup></li>
+      <li><strong>诚实的 TEHS 结论：</strong>澳大利亚 3 年制 = 比英国少 1 年学费；滚动录取 = 申请压力小；莫纳什/昆士兰档对 IB 28–33 学生友好。缺点是毕业后工作签证收紧（2026 年年龄上限 35 岁），且大多数 TEHS 学生最终回中国——见 §7–§8。</li>
+    </ul>
+  </div>
+
+  <div class="callout yellow">
+    <h4>澳大利亚申请机制</h4>
+    <ul>
+      <li>经教育中介（IDP/官方大学代理）或大学直接申请；<strong>IB 预估分数即可有条件录取</strong>。</li>
+      <li>关键日期：多数项目全年滚动；热门 CS 项目提前满员——高三（Grade 12）4–6 月尽早递交。</li>
+      <li>本科完成后：常见"3+1"模式——3 年本科 + 中国/香港 1 年硕士（见 §7）。</li>
+    </ul>
+  </div>
+
+  <div class="io-row">
+    <h4>澳大利亚官方页面</h4>
+    <a class="io pf" href="https://www.unsw.edu.au/study/undergraduate/bachelor-engineering-computer-science" target="_blank">UNSW — 工程（CS）</a>
+    <a class="io pf" href="https://www.monash.edu/study/courses/find-a-course/2026/computer-science-c2000" target="_blank">莫纳什 — BSc CS</a>
+    <a class="io pf" href="https://study.unimelb.edu.au/" target="_blank">墨尔本 — 招生</a>
+    <a class="io pf" href="https://www.uts.edu.au/study/undergraduate/computer-science" target="_blank">悉尼科技大学（UTS）— CS</a>
+  </div>
+
+    <h2 class="sec"><span class="num">7.</span>第二级 — 中国/香港硕士（大多数家庭遗漏的部分）</h2>
+
+  <p>在海外（或香港）读完本科后，下一步在哪里？对大多数 TEHS 学生，答案很清晰：<strong>回到中国或香港读硕士</strong>——在那里建立职业人脉、获得大模型实验室经验，并把学位从"海外本科"升级为"中国认可的硕士"。四条申请制通道，<strong>均不需要考研</strong>：</p>
+
+  <table class="path-table">
+    <tr>
+      <th>通道</th>
+      <th>项目示例</th>
+      <th>学费（人民币）</th>
+      <th>为什么选它</th>
+    </tr>
+    <tr>
+      <td><strong>中外合作大学硕士</strong>（内地校园，英语授课，外国学位）</td>
+      <td>西交利物浦（XJTLU）MSc AI、数据科学；宁波诺丁汉（UNNC）MSc 计算机科学；港中深（CUHK-SZ）MSc AI；港科广（HKUST-GZ）MSc/MPhil 计算媒体与艺术、数据科学与分析</td>
+      <td>XJTLU ≈ ¥100K–150K 总计；CUHK-SZ ≈ ¥120K–150K 总计</td>
+      <td><strong>无考研</strong>——西浦官网明确对中国申请人免除全国统考<sup>[14]</sup>；英语授课，无缝衔接海外本科；颁发西交利物浦/港中深学位（双一流认证）</td>
+    </tr>
+    <tr>
+      <td><strong>香港特区硕士</strong>（港科大/港大/港中文/港理工/城大）</td>
+      <td>港科大 MSc 人工智能（1 年）；港大 MSc CS / 数据科学；港中文 MSc AI</td>
+      <td>港科大 MSc AI ≈ HK$400,000（≈<strong>¥348,000</strong>，2026–27）<sup>[10]</sup></td>
+      <td>世界前 50 硕士 1 年读完；英语授课；国际认可；回内地就业被视为"海归硕士"</td>
+    </tr>
+    <tr>
+      <td><strong>内地研究型大学硕士（申请考核制）</strong></td>
+      <td>清深院、上交、浙大、中科大、南大、哈工大 — 电子信息 / AI / CS 硕士</td>
+      <td>硕士通常有助教/助研补贴；中外合作通道奖学金较可观</td>
+      <td>内地 985 硕士 = 中国 AI 招聘的"本土最强信号"；部分项目申请考核、无需笔试</td>
+    </tr>
+    <tr>
+      <td><strong>港科广（广州）研究生</strong></td>
+      <td>MPhil / PhD 数据科学与分析、人工智能（红鸟硕士班）</td>
+      <td>MPhil 补贴 ¥10K/月，PhD ¥15K/月（2025–26 公布）</td>
+      <td>内地广州校区按<strong>申请制</strong>招研究生——其本科对中国护照走高考，研究生则开放申请<sup>[11][12]</sup></td>
+    </tr>
+  </table>
+
+  <div class="callout yellow">
+    <h4>不要做的事</h4>
+    <p><strong>不要忽略硕士年份的"选科内容"。</strong>中国 AI 雇主看重的是：你在硕士阶段有没有<strong>真实项目</strong>（大模型微调、agent、RAG）、有没有论文或竞赛（Kaggle、ACM）、有没有实验室/实习。一个用 1 年做出扎实项目的西浦硕士，胜过一份空洞的名校文凭。<sup>[20][23]</sup></p>
+  </div>
+
+  <div class="school-block">
+    <h4>🇨🇳 西交利物浦 — 旗舰中外合作通道</h4>
+    <ul>
+      <li><strong>MSc AI 与更多</strong>——英文授课，中国申请人<strong>免统考</strong>，本科 GPA 相关专业即可。<sup>[14]</sup></li>
+      <li>学费 ≈ ¥100K–150K 总计；苏州校区——中国 AI 产业带（工业园区）中心。<sup>[14]</sup></li>
+      <li>毕业生同时获得西交利物浦学位——中国教育部认可，满足留服认证（CSCSE）。</li>
+    </ul>
+  </div>
+
+  <div class="io-row">
+    <h4>第二级官方页面</h4>
+    <a class="io pf" href="https://www.xjtlu.edu.cn/en/admissions" target="_blank">西交利物浦 — 研究生招生</a>
+    <a class="io pf" href="https://www.nottingham.edu.cn/en/study-with-us/postgraduate/index.aspx" target="_blank">宁波诺丁汉 — 研究生</a>
+    <a class="io pf" href="https://pg.cuhk.edu.cn/" target="_blank">港中深 — 研究生招生</a>
+    <a class="io pf" href="https://prog-crs.hkust.edu.hk/2026-27/msc-ai" target="_blank">港科大 — MSc AI（2026–27）</a>
+    <a class="io pf" href="https://www.hkust-gz.edu.cn/en/admission" target="_blank">港科广 — 研究生招生</a>
+  </div>
+
+    <h2 class="sec"><span class="num">8.</span>第三级 — 中国博士（申请考核制）与 USTC 海外直博捷径</h2>
+
+  <p>想走研究路线的 TEHS 学生：中国的博士是申请考核制（<strong>材料 + 面试，无笔试</strong>），在 90%+ 双一流大学推行，且中国 AI 研究经费充裕。奖学金（全额资助）通常覆盖学费并支付生活费。两条主要路线：</p>
+
+  <div class="callout teal">
+    <h4>两条博士路线</h4>
+    <ul>
+      <li><strong>路线 1 — 硕士后申请考核制博士。</strong>在 985/双一流读硕士，然后申请清华、北大、上交、浙大、中科大、南大、哈工大的博士。材料：本硕成绩单 + 科研 + 推荐信 + 面试。<strong>外国学历需先留服认证（CSCSE）。</strong><sup>[15][16]</sup></li>
+      <li><strong>路线 2 — USTC 海外直博（最短路程）。</strong>中科大专门为<strong>海外大学毕业生</strong>开设直接博士通道（GPA ≈ 3.5+/4.0）——本科毕业后直接读博士，跳过硕士。对海外本科的 TEHS 学生，这是"回中国"的最快杠杆：4–5 年博士 = 全部奖学金覆盖。<sup>[17]</sup></li>
+    </ul>
+  </div>
+
+  <table class="path-table">
+    <tr>
+      <th></th>
+      <th>申请考核制博士（主流路线）</th>
+      <th>USTC 海外直博</th>
+    </tr>
+    <tr>
+      <td><strong>前置条件</strong></td>
+      <td>硕士（申请制或内地） + 科研记录</td>
+      <td>优异海外本科（GPA ~3.5+/4.0），无需硕士</td>
+    </tr>
+    <tr>
+      <td><strong>考试</strong></td>
+      <td><strong>无笔试</strong>——材料 + 面试</td>
+      <td>材料 + 面试（国际惯例流程）</td>
+    </tr>
+    <tr>
+      <td><strong>时间</strong></td>
+      <td>硕士 1–2 年 + 博士 3–4 年</td>
+      <td>博士 4–5 年（省掉硕士）</td>
+    </tr>
+    <tr>
+      <td><strong>经费</strong></td>
+      <td>通常全额资助（学费减免 + 津贴 ¥4K–6K/月）</td>
+      <td>通常全额资助 + 有竞争力津贴</td>
+    </tr>
+    <tr>
+      <td><strong>哪些学校</strong></td>
+      <td>清华、北大、上交、浙大、中科大、南大、哈工大</td>
+      <td>中科大（以及类似直博项目）</td>
+    </tr>
+  </table>
+
+  <div class="callout red">
+    <h4>打破一个迷思：CSC 奖学金对中国护照持有人不可用</h4>
+    <p>网上许多文章推荐"CSC 中国政府奖学金"给回中国的学生。<strong>对 TEHS 学生不可用</strong>——CSC 奖学金明确供<em>外国</em>（非中国籍）学生申请。中国护照持有人的博士经费来自大学津贴 + 学费减免（例如港科广 MPhil ¥10K/月、PhD ¥15K/月）。<sup>[11][12]</sup> 不要为一个拿不到的奖学金设计预算。</p>
+  </div>
+
+  <div class="io-row">
+    <h4>第三级官方页面</h4>
+    <a class="io pf" href="https://en.ustc.edu.cn/" target="_blank">中科大 — 招生（海外直博）</a>
+    <a class="io pf" href="https://www.tsinghua.edu.cn/en/" target="_blank">清华 — 研究生招生</a>
+    <a class="io pf" href="https://www.pku.edu.cn/" target="_blank">北大 — 研究生招生</a>
+    <a class="io pf" href="https://www.hkust-gz.edu.cn/en/admission" target="_blank">港科广 — 博士招生</a>
+    <a class="io" href="https://www.cscse.edu.cn/" target="_blank">留服认证（CSCSE）</a>
+  </div>
+
+    <h2 class="sec"><span class="num">9.</span>就业市场现实 — 中国 AI 繁荣与数据中心建设</h2>
+
+  <p class="directional">本节数据来自智联招聘、脉脉及招聘平台 2026 年的招聘数据分析——方向性而非官方统计，且波动迅速。用作趋势信号，不构成就业承诺。</p>
+
+  <div class="hero-bottom-line">
+    <h3>给家长看的就业现实</h3>
+    <ul>
+      <li><strong>AI 岗位正在爆炸：</strong>2026 上半年 AI 相关岗位同比 +87%；AI 占新经济招聘份额从 2.29% 跃升至 26.23%。<sup>[22]</sup></li>
+      <li><strong>薪资随阶梯上升：</strong>应届 AI 本科平均 ¥18.5K/月，硕士 ¥28K/月，博士 ¥45K/月。<sup>[22]</sup></li>
+      <li><strong>数据中心岗位稀缺：</strong>HPC 工程师供需比从 0.99 降至 0.26（约 7 个岗位/候选人）；数据中心运维人才需求 +30%/年——<strong>轨道 B 的现实优势</strong>。<sup>[23]</sup></li>
+      <li><strong>雇主正在提高要求：</strong>仅"会 Python"远远不够。大模型公司要求微调/agent/RAG 经验；数据中心要求 GPU 集群与运维实操。<sup>[22][23]</sup></li>
+    </ul>
+  </div>
+
+  <h3>轨道 A（AI/ML 工程师）— 中国雇主看什么</h3>
+  <ul>
+    <li>大模型公司（DeepSeek、月之暗面、智谱、百度、阿里、腾讯、字节）与银行/咨询 AI 团队。</li>
+    <li>硬技能：Python、PyTorch、大模型微调（LoRA/QLoRA）、RAG、agent 工作流、MLOps、ML 系统设计。</li>
+    <li>简历过滤器：项目仓库、Kaggle/ACM 竞赛、论文、顶级公司实习。<sup>[20]</sup></li>
+  </ul>
+
+  <h3>轨道 B（AI 基础设施 / 数据中心工程师）— 中国雇主看什么</h3>
+  <ul>
+    <li>东数西算 8 大国家算力枢纽（贵州、内蒙古、甘肃、宁夏、京津冀、长三角、成渝、粤港澳）+ 万国数据/世纪互联/电信运营商 + 华为/浪潮硬件。<sup>[22][23]</sup></li>
+    <li>硬技能：Linux、GPU 集群（NVIDIA CUDA）、HPC 作业调度（Slurm）、数据中心供电/散热、网络（DPU/光纤）。</li>
+    <li>入职门槛通常低于轨道 A（稀缺性更强），计算机工程学位完全对口。<sup>[23]</sup></li>
+  </ul>
+
+    <h2 class="sec"><span class="num">10.</span>雅思矩阵（2026–27 公开要求）</h2>
+  <table>
+    <tr><th>目标</th><th>雅思要求</th><th>TEHS 提示</th></tr>
+    <tr><td>香港（城大/港理工）</td><td class="highlight">6.5</td><td>非联招本科标准</td></tr>
+    <tr><td>港科大 / 港大（冲刺档）</td><td class="highlight">6.5</td><td>部分项目 7.0（单科不低于 6.0）</td></tr>
+    <tr><td>NUS / NTU（新加坡）</td><td class="highlight">6.5</td><td>CS 无单科放宽</td></tr>
+    <tr><td>爱丁堡（英国）</td><td class="highlight">6.5</td><td>单项 5.5；<strong>不接受 One Skill Retake</strong></td></tr>
+    <tr><td>曼彻斯特（英国）</td><td class="highlight">6.5</td><td>单项 6.0</td></tr>
+    <tr><td>利物浦 / 萨里（英国）</td><td class="highlight">6.0–6.5</td><td>预科路线可降至 6.0</td></tr>
+    <tr><td>莫纳什 / UNSW（澳大利亚）</td><td class="highlight">6.5</td><td>单项 6.0</td></tr>
+    <tr><td>西浦 / 港中深（硕士）</td><td class="highlight">6.5</td><td>申请制硕士标准</td></tr>
+  </table>
+  <div class="callout yellow">
+    <h4>语言策略</h4>
+    <p>所有目标均为雅思 6.5——TEHS 英语 B HL 学生完全可达成。在校内就把第一次雅思考掉（Grade 11），为 6.5/单科 6.0 留出重考空间。少数项目要求 7.0（部分港大/港科大项目），需要认真备考。选择项目时把 6.5 作为默认目标——它覆盖本页 90% 的选项。</p>
+  </div>
+
+  <h2 class="sec"><span class="num">11.</span>费用 — 全阶梯人民币计价</h2>
+  <p class="directional">人民币换算按央行中间价 2026 年 8 月 3 日：US$1 = ¥6.79 · HK$1 = ¥0.87 · S$1 = ¥5.28 · £1 = ¥9.12 · A$1 = ¥4.76。<sup>[19]</sup></p>
+  <table class="path-table">
+    <tr><th>阶梯</th><th>项目</th><th>学费（原币）</th><th>≈ 人民币</th><th>生活费 / 年</th></tr>
+    <tr><td>本科 — 香港</td><td>城大 / 港理工 CS</td><td>HK$190K/年</td><td>≈ ¥165K/年</td><td>≈ ¥120K–150K</td></tr>
+    <tr><td>本科 — 香港</td><td>港科大 / 港大 CS</td><td>HK$190K–200K/年</td><td>≈ ¥165K–174K/年</td><td>≈ ¥120K–150K</td></tr>
+    <tr><td>本科 — 新加坡</td><td>NUS / NTU CS（含学费补助）</td><td>S$40,500/年</td><td>≈ ¥213,800</td><td>≈ ¥90K–130K</td></tr>
+    <tr><td>本科 — 英国</td><td>爱丁堡 CS</td><td>£37,300/年</td><td>≈ ¥340,000</td><td>≈ ¥110K–150K</td></tr>
+    <tr><td>本科 — 英国</td><td>曼彻斯特 CS</td><td>£32,000/年</td><td>≈ ¥292,000</td><td>≈ ¥100K–140K</td></tr>
+    <tr><td>本科 — 英国</td><td>利物浦 / 萨里 CS</td><td>£24K–27K/年</td><td>≈ ¥219K–246K</td><td>≈ ¥100K–130K</td></tr>
+    <tr><td>本科 — 澳大利亚</td><td>莫纳什 CS</td><td>A$49,000/年</td><td>≈ ¥233,200</td><td>≈ ¥90K–130K</td></tr>
+    <tr><td>硕士 — 中国</td><td>西浦 MSc AI</td><td>—</td><td>≈ ¥100K–150K 总计</td><td>苏州 ≈ ¥80K–100K</td></tr>
+    <tr><td>硕士 — 香港</td><td>港科大 MSc AI</td><td>HK$400,000</td><td>≈ ¥348,000 总计</td><td>≈ ¥120K–150K</td></tr>
+    <tr><td>博士 — 中国</td><td>申请考核制博士</td><td>学费减免</td><td>津贴 ¥4K–6K/月</td><td>通常覆盖</td></tr>
+    <tr><td>博士 — 港科广</td><td>MPhil / PhD</td><td>—</td><td>¥10K–15K/月 补贴</td><td>通常覆盖</td></tr>
+  </table>
+
+  <h2 class="sec"><span class="num">12.</span>中国学生在说什么（2025–26，方向性）</h2>
+  <p class="directional">以下为小红书 / 知乎 / B站及脉脉上反复出现的主题改写——方向性社区情绪，非逐字引述。<sup>[23]</sup></p>
+
+  <div class="quote-card">
+    <p>"本科在海外，硕士回中国——这是我现在走的路线，最大的好处是两头都吃得开：英语好 + 国内人脉。"</p>
+    <p class="src">— 常见主题：海外本科 + 中国硕士的"两头通吃"策略<sup>[23]</sup></p>
+  </div>
+  <div class="quote-card">
+    <p>"大模型岗位现在筛简历先看有没有做过微调，纯刷题的简历直接挂。"</p>
+    <p class="src">— 常见主题：硬技能门槛上升<sup>[20][23]</sup></p>
+  </div>
+  <div class="quote-card">
+    <p>"数据中心运维是闷声发财的路——竞争小，工资高，就是要倒班。"</p>
+    <p class="src">— 常见主题：轨道 B（数据中心）被低估<sup>[23]</sup></p>
+  </div>
+  <div class="quote-card">
+    <p>"如果预算够，本科去香港，硕士回内地 985——这组合在国内 HR 眼里最稳。"</p>
+    <p class="src">— 常见主题：香港本科 + 内地硕士的组合认可度<sup>[23]</sup></p>
+  </div>
+
+  <ul>
+  <li><strong>"海归光环褪去"主题：</strong>海外学位本身不再保证 AI 工作——雇主筛的是可演示的大模型/agent/RAG 项目经验。对策：本科期间实习 + 开源贡献，然后中国/香港硕士拿真实实验室经历。<sup>[23]</sup></li>
+  <li><strong>"一年制硕士值得吗"之争：</strong>分歧很大，但"回"派始终论证：一个 1 年港/中硕士（带真实项目）对中国 AI 市场胜过一份更长但无焦点的学位。<sup>[23]</sup></li>
+  <li><strong>数据中心运维帖：</strong>轨道 B 被描述为"不卷"的替代路线——需求高、门槛现实、收入稳定——与 §9 的供需数据完全吻合。<sup>[23]</sup></li>
+  <li><strong>保录取警告：</strong>多条帖子指出 CS/AI"保录取"中介产品是溢价空壳；TEHS 家庭应对任何保录推销保持深度怀疑。<sup>[23]</sup></li>
+</ul>
+
+<h2 class="sec"><span class="num">13.</span>升学顾问清单 — 把它变成行动计划</h2>
+
+<table>
+  <tr>
+    <th>年级</th>
+    <th>行动</th>
+    <th>备注</th>
+  </tr>
+  <tr>
+    <td><strong>高一（Grade 10）</strong></td>
+    <td>选定轨道（A：AI/ML · B：基础设施/数据中心）并锁定数学 AA HL；开始编程爱好（Python）和 GitHub 仓库</td>
+    <td>数学 AA HL 对本页每个项目都是不可让步的前提；轨道 B 加物理 HL</td>
+  </tr>
+  <tr>
+    <td><strong>高二（Grade 11）</strong></td>
+    <td>第一次雅思（目标 6.0）；暑期项目或在线课程（CS50 式）；建 2–3 个作品集项目；初选：1 冲刺 + 3 现实 + 1 保底</td>
+    <td>英国/澳大利亚 9 月要预估 IB；香港非联招 9 月底开放</td>
+  </tr>
+  <tr>
+    <td><strong>高三上学期（Grade 12）</strong></td>
+    <td>完成申请：英国 UCAS（1 月 31 日）、香港非联招（早轮 11 月 15 日 / 主轮 1 月 15 日）、澳大利亚（滚动）、新加坡（10–3 月）</td>
+    <td>用 TEHS 模式：1 冲刺 + 2 竞争力 + 1 现实 + 1 保底/预科</td>
+  </tr>
+  <tr>
+    <td><strong>高三下学期（Grade 12）</strong></td>
+    <td>确认录取；报考雅思 6.5；开始规划硕士：研究西浦/港科广/港科大 MSc AI 入学要求；准备留服认证材料文件夹</td>
+    <td>硕士计划应在本科开始前就存在——阶梯本身就是策略</td>
+  </tr>
+  <tr>
+    <td><strong>本科期间</strong></td>
+    <td>实习（国内/海外）、开源贡献、保持 GPA ≥ 3.5（为 USTC 直博 / 硕士 2:1 对等）；保持英语</td>
+    <td>第二、三级所有通道都取决于本科成绩 + 项目</td>
+  </tr>
+</table>
+
+<div class="callout teal">
+  <h4>给家长的 30 秒回答</h4>
+  <p><strong>问：</strong>"我的孩子怎么成为 AI 工程师？" <strong>答：</strong>一座三级阶梯——(1) 在海外读一个现实门槛的扎实 CS/CE 本科（城大/港理工、莫纳什/UNSW、曼彻斯特/利物浦，或预科路线）；(2) 回到中国/香港读一个无需全国统考的硕士（西浦、港科广、港科大/港大——全部申请制、学位受认可）；(3) 可选：中国带资助博士（申请考核制 / USTC 海外直博）。整座阶梯的花费低于美国私立大学 4 年，而且直接对接 2026 中国 AI 招聘热潮。</p>
+</div>
+
+<h2 class="sec" id="glossary"><span class="num">14.</span>术语表</h2>
+<div class="glossary">
+  <h4>本页使用术语</h4>
+  <p><strong>中外合作办学</strong> — 教育部批准的合办项目（西浦、宁诺、港中深、港科广），在内地校园颁发外国学位，可做留服认证。</p>
+  <p><strong>申请考核制</strong> — 博士申请考核制（材料 + 面试），已取代多数双一流大学的笔试。</p>
+  <p><strong>海外直博</strong> — 面向海外大学毕业生的直接博士通道（如 USTC），跳过硕士。</p>
+  <p><strong>留服认证（CSCSE）</strong> — 教育部对国外学位的学历认证；中国雇主和内地研究生院要求。</p>
+  <p><strong>考研</strong> — 全国研究生入学考试；通过上述路线基本可绕开。</p>
+  <p><strong>大模型</strong> — 基础大语言模型；中国的 DeepSeek / 月之暗面 / 智谱等是顶级雇主。</p>
+  <p><strong>东数西算</strong> — "东数西算"国家工程，把数据中心迁往西部 8 大算力枢纽。</p>
+</div>
+
+<h2 class="sec" id="sources"><span class="num">15.</span>来源 — 23 条已引用</h2>
+<ol class="src-list">
+  <li id="s1">教育部 — 《关于规范我高等学校接受外国留学生有关工作的通知》(教外函〔2020〕12号): <a href="https://www.moe.gov.cn/srcsite/A20/moe_850/202006/t20200609_464159.html" target="_blank">moe.gov.cn — 官方原文</a></li>
+  <li id="s2">教育部国际司 — 对教外函〔2020〕12号的官方解读（外籍护照需4年+居住2年）: <a href="http://www.moe.gov.cn/jyb_xwfb/s271/202006/t20200610_464342.html" target="_blank">moe.gov.cn — 答记者问</a></li>
+  <li id="s3">爱丁堡大学 — BEng CS G401 入学要求（IB 43/777→34/655，数学 AA HL 6）: <a href="https://study.ed.ac.uk/programmes/undergraduate/2026/58-computer-science/entry-requirements" target="_blank">study.ed.ac.uk</a></li>
+  <li id="s4">爱丁堡大学 — BEng 电子与计算机科学入学要求: <a href="https://study.ed.ac.uk/programmes/undergraduate/654-electronics-and-computer-science/entry-requirements" target="_blank">study.ed.ac.uk</a></li>
+  <li id="s5">曼彻斯特大学 — BSc CS 入学要求（IB 38，HL 7,7,6 含数学 AA HL 7）: <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/00560/bsc-computer-science/" target="_blank">manchester.ac.uk</a></li>
+  <li id="s6">曼彻斯特大学 — CS 含综合预科年（IB 35，HL 6,6,5）: <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/12952/bsc-computer-science-with-an-integrated-foundation-year/" target="_blank">manchester.ac.uk</a></li>
+  <li id="s7">香港城市大学 — 国际学历入学（IB 最低 30 Advanced Standing I；非联招日期）: <a href="https://www.cityu.edu.hk/admo/admissions/international-qualifications" target="_blank">cityu.edu.hk</a></li>
+  <li id="s8">NUS 与 NTU — 国际 IB 学生 CS/CE 入学要求（方向性，聚合）: <a href="https://www.comp.nus.edu.sg/" target="_blank">NUS Computing</a> · <a href="https://www.ntu.edu.sg/computing" target="_blank">NTU Computing</a></li>
+  <li id="s9">港科大 / 港大 / 港中文 — 工程与 CS 非联招入学（方向性，官方招生页）: <a href="https://admission.hkust.edu.hk/" target="_blank">hkust.edu.hk</a></li>
+  <li id="s10">港科大 — MSc 人工智能（2026–27 费用 HK$400,000）: <a href="https://prog-crs.hkust.edu.hk/pgprog/2026-27/msc-artificial-intelligence" target="_blank">prog-crs.hkust.edu.hk</a></li>
+  <li id="s11">港科广 — MPhil/PhD 人工智能: <a href="https://fytgs.hkust-gz.edu.cn/programs/mphil-phd/artificial-intelligence" target="_blank">fytgs.hkust-gz.edu.cn</a></li>
+  <li id="s12">港科广 — PGS 津贴与费用表（MPhil ¥10K/月，PhD ¥15K/月）: <a href="https://fytgs.hkust-gz.edu.cn/programs/mphil-phd/scholarships-fees" target="_blank">fytgs.hkust-gz.edu.cn</a></li>
+  <li id="s13">西浦 — MSc 人工智能（2 年，英语授课，利物浦大学学位）: <a href="https://www.xjtlu.edu.cn/en/study/master/msc-artificial-intelligence" target="_blank">xjtlu.edu.cn</a></li>
+  <li id="s14">西浦 — 硕士入学要求（中国申请人无需全国统考）: <a href="https://www.xjtlu.edu.cn/en/admissions/master/entry-requirements" target="_blank">xjtlu.edu.cn</a></li>
+  <li id="s15">USTC 中科大 — 申请考核制博士招生（申请考核，无笔试）: <a href="https://yz.ustc.edu.cn/" target="_blank">yz.ustc.edu.cn</a></li>
+  <li id="s16">USTC — 面向海外大学毕业生的海外直博通道（方向性，官方研究生招生）: <a href="https://yz.ustc.edu.cn/" target="_blank">yz.ustc.edu.cn — 研究生招生</a></li>
+  <li id="s17">莫纳什大学 — BSc CS（IB ≈ 31–33）: <a href="https://www.monash.edu/study/courses/find-a-course/2026/computer-science-s2001" target="_blank">monash.edu</a></li>
+  <li id="s18">UNSW — BSc CS 2026（IB 37）: <a href="https://www.unsw.edu.au/study/undergraduate/bachelor-of-science-computer-science" target="_blank">unsw.edu.au</a></li>
+  <li id="s19">央行中间价（PBOC），2026 年 8 月 3 日 — 全文使用的 FX 锚点: <a href="http://www.pbc.gov.cn/" target="_blank">pbc.gov.cn</a></li>
+  <li id="s20">智联招聘 — 《2026 AI 人才供需报告》（AI 岗位 +87%，薪资 ¥18.5K–45K/月；方向性）: <a href="https://www.zhaopin.com/" target="_blank">zhaopin.com</a></li>
+  <li id="s21">智联/行业数据 — 东数西算数据中心建设与运维人才需求（方向性）: <a href="https://www.ndrc.gov.cn/" target="_blank">ndrc.gov.cn — 东数西算工程</a></li>
+  <li id="s22">2026 春季招聘分析 — AI/大模型岗位增长、HPC 工程师供需比（方向性）: <a href="https://maimai.cn/" target="_blank">maimai.cn</a></li>
+  <li id="s23">小红书/知乎/脉脉 — 2025–26 中国 AI 求职者与在读学生讨论（方向性，主题改写）: <a href="https://www.xiaohongshu.com/" target="_blank">xiaohongshu.com</a> · <a href="https://www.zhihu.com/" target="_blank">zhihu.com</a></li>
+</ol>
+
+</div>
+</body>
+</html>

@@ -11,6 +11,10 @@
   .topnav { display: flex; gap: 1rem; font-size: 0.85rem; margin-bottom: 2rem; border-bottom: 1px solid #21262d; padding-bottom: 0.75rem; flex-wrap: wrap; }
   .topnav a { text-decoration: none; opacity: 0.85; }
   .topnav a.active { color: #f0d080; font-weight: 600; opacity: 1; }
+  .lang-toggle { display: inline-flex; gap: .5rem; align-items: center; }
+  .lang-toggle a { color: #8b949e; text-decoration: none; font-size: .85rem; padding: .25rem .5rem; border-radius: 4px; opacity: 1; }
+  .lang-toggle a:hover { color: #2dd4bf; }
+  .lang-toggle a.active { background: rgba(0, 212, 170, .2); color: #2dd4bf; }
   h1 { font-size: 2rem; line-height: 1.25; margin: 0.5rem 0 0.25rem; }
   .subtitle { color: #8b949e; font-size: 0.95rem; margin-bottom: 1.5rem; }
   h2.sec { color: #f0d080; border-bottom: 2px solid #f0d080; padding-bottom: 0.4rem; margin: 2.5rem 0 1.25rem; font-size: 1.35rem; }
@@ -113,7 +117,7 @@
   <a href="art-programs-mainland-admissions.html">Art Programs</a>
   <a href="music-piano-mainland-admissions.html">Music &amp; Piano</a>
   <a href="ai-engineering-mainland-admissions.html" class="active">AI Engineering</a>
-  <a href="#">中文版</a>
+  <span class="lang-toggle"><a href="ai-engineering-mainland-admissions.html" class="active">English</a><a href="ai-engineering-mainland-admissions-zh.html">中文</a></span>
 </div>
 
 <h1>AI Engineer &amp; Data-Center Pathways</h1>
