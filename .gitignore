@@ -6,6 +6,7 @@ node_modules/
 Thumbs.db
 
 # Downloaded files (too large / not source)
+listener-K5/
 
 # IDE
 .vscode/
@@ -24,3 +25,14 @@ Thumbs.db
 books/the-international-jew/
 books/TheInternationalJew/
 books/book-plan/the-international-jew/
+
+# HK university admissions research — sensitive (Chinese student data), local only
+hk-admissions-research-plan.md
+hk-admissions-dossier.md
+hk-admissions-notes/
+
+# Local tool config & scratch
+.obsidian/
+.trae/
+.wrangler/
+tmp/

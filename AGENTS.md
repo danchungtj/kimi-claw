@@ -105,6 +105,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **ielts-speaking-grading** — IELTS speaking test assessment
 - **university-admissions-research** — Build verified university admissions research pages for international IB students. Invoke when Daniel asks to research entry requirements, deadlines, or application strategy for TEHS students. Workflow: `.agent/workflows/university-admissions-plan.md`
 - **country-admissions-news** — Build a news-and-fact aggregation dossier page on the LATEST changes to applying to universities in a country or set of schools (admission standards, portals, admissions tests, scores, immigration, campus moves) for Chinese mainland passport holders, plus real Chinese student stories from social media. Invoke when Daniel asks to be "brought up to speed" on a country's admissions cycle or to deep-dive specific schools. Skill: `skills/country-admissions-news/SKILL.md`. Reference pages: `research/admissions/hk-mainland-admissions.html` (HK), `research/admissions/uk-mainland-admissions.html` (UK 2027).
+- **foundation-pathway-programs** — Build verified "Foundation & pathway programs" sections inside country admissions dossiers: UK IFP, Australia Go8 foundations, Canada pathways, and China 2+1/2+2/3+1 domestic transfer. Invoke when Daniel asks to add foundation/pathway programs to a country page — gives ownership-model vs on/off-campus tables, verified inline links on every claim, which contract provider runs each program, and the pinyin/translation convention. Skill: `skills/foundation-pathway-programs/SKILL.md`. Workflow: `.agent/workflows/foundation-pathway-programs.md`. Canonical section: `research/admissions/au-mainland-admissions.html` §4 (AU foundations); variant: `research/admissions/cn-2plus1-programs.html` (China transfer).
 - **a4-math-worksheet** — Create printable A4 math worksheets for elementary students (ages 6-10). Proven CSS template (2-column, blank work space, answer key on page 2). Supports problem sets, guided fill-in-the-blank, trick explanations, and progressive difficulty. Skill: `skills/a4-math-worksheet/SKILL.md`. See existing worksheets in `research/learning/` (21 pages).
 
 ### School Administration
@@ -329,6 +330,30 @@ When Dan states a rule, preference, or constraint, add it to `AGENTS.md` immedia
 
 ---
 
+## Thinking Protocol — Three Disciplines
+
+Applied to every task. Cheap to run; keeps work honest. (Distilled from J-Space Cognition Suite, inference-time reasoning protocol.)
+
+### 1. Gate — triage the task before starting
+Classify the task, then match effort to it. Do not over-engineer simple tasks.
+- **fast** — one step, or checkable in one glance. Answer directly; no extra ceremony.
+- **full** — several dependent steps, one bounded deliverable. Brief plan, then execute.
+- **loop** — multiple stages/files/turns, state to carry. Use TodoWrite, save progress, re-read the goal at every seam.
+
+Escalation is free: if a task turns out harder than it looked, re-classify immediately rather than staying on a lighter pass.
+
+### 2. One-line restatement — before any non-trivial work
+Restate the task in one line, in your own words, before starting. Not for the user — for yourself. Catches drift before it costs time. Re-read the goal line-by-line before declaring a task finished.
+
+### 3. Verifier-and-coverage — "verified" must say what and by whom
+Whenever something is marked verified/complete/confirmed, state:
+- **What it covered** — the specific scope of the check
+- **Who verified it** — the verifier (cited source, script run, manual check, etc.)
+
+"Verified" without a stated scope is a mood, not a result. Every later step leans on that claim, so the claim must say exactly what it can bear.
+
+---
+
 ## Memory & Learning System
 
 ### `/memories/` Folder — Persistent Session Log
@@ -425,7 +450,6 @@ spatial/           → Spatial 3D subproject (MP4 → .glb → hosted scene gall
       templates/                       → study-page.html template
   workflows/
     quiz-pub-quiz-prep.md              → End-to-end workflow for new quiz themes
-    spatial-3d-bake.md                 → Per-scene bake checklist (MP4 → .glb)
 ```
 
 ---
