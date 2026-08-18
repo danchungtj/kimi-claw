@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fields Medal Image Preview — Identify Photos</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f0e6;
+      color: #2a2620;
+      margin: 0;
+      padding: 2rem;
+    }
+    h1 { color: #b9232e; }
+    .note { color: #5a5248; margin-bottom: 2rem; font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .card {
+      background: #fffaf0;
+      border: 2px solid #e6d8b8;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+      background: #f0f0f0;
+      border-radius: 6px;
+      display: block;
+    }
+    .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #b9232e;
+      margin-bottom: 0.5rem;
+    }
+    .filename {
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.75rem;
+      color: #5a5248;
+      margin-top: 0.5rem;
+      word-break: break-all;
+    }
+    .dims {
+      font-size: 0.72rem;
+      color: #8a8478;
+      margin-top: 0.2rem;
+    }
+    .desc {
+      font-size: 0.82rem;
+      color: #5a5248;
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Fields Medal — Image Preview</h1>
+  <p class="note">Tell me the numbers of the images you want included in each mathematician's bio. I've labeled each with its filename and dimensions.<br>
+  Images 1–5 are currently used in the page. Images 6–16 are new candidates for childhood/family photos.</p>
+
+  <div class="grid">
+    <!-- Currently used images -->
+    <div class="card">
+      <div class="num">1</div>
+      <img src="wang-hong-2025.jpg" alt="">
+      <div class="filename">wang-hong-2025.jpg</div>
+      <div class="dims">411×581, ~90KB</div>
+      <div class="desc">Hong Wang 2025 portrait. Currently used in hero + Story 1.</div>
+    </div>
+    <div class="card">
+      <div class="num">2</div>
+      <img src="deng-yu-uchicago.jpg" alt="">
+      <div class="filename">deng-yu-uchicago.jpg</div>
+      <div class="dims">~95KB</div>
+      <div class="desc">Yu Deng, UChicago portrait. Currently used in hero + Story 2.</div>
+    </div>
+    <div class="card">
+      <div class="num">3</div>
+      <img src="tao-terence-icm2006.jpg" alt="">
+      <div class="filename">tao-terence-icm2006.jpg</div>
+      <div class="dims">~88KB</div>
+      <div class="desc">Terence Tao at ICM 2006 (by Gert-Martin Greuel). Currently in hero only.</div>
+    </div>
+    <div class="card">
+      <div class="num">4</div>
+      <img src="tao-terence-child-erdos.jpg" alt="">
+      <div class="filename">tao-terence-child-erdos.jpg</div>
+      <div class="dims">~85KB</div>
+      <div class="desc">Terence Tao age 10 with Paul Erdős, Adelaide 1985. Currently used in Story 3.</div>
+    </div>
+    <div class="card">
+      <div class="num">5</div>
+      <img src="yau-shing-tung.jpg" alt="">
+      <div class="filename">yau-shing-tung.jpg</div>
+      <div class="dims">657×876, ~92KB</div>
+      <div class="desc">Shing-Tung Yau portrait. Currently used in hero + Story 4.</div>
+    </div>
+
+    <!-- New candidate images -->
+    <div class="card" style="border-color: #c28e2a;">
+      <div class="num">6</div>
+      <img src="wang-hong-2007-family.jpg" alt="">
+      <div class="filename">wang-hong-2007-family.jpg</div>
+      <div class="dims">~85KB</div>
+      <div class="desc">NEW — Wang Hong at age 16 with parents, after receiving Peking U admission letter (Aug 2007). Photo by Tao Caizhong.</div>
+    </div>
+    <div class="card" style="border-color: #c28e2a;">
+      <div class="num">7</div>
+      <img src="yau-1969-graduation.jpg" alt="">
+      <div class="filename">yau-1969-graduation.jpg</div>
+      <div class="dims">677×948, 49KB</div>
+      <div class="desc">NEW — Likely Yau at Chung Chi College graduation, 1969 (portrait). From ThePaper article.</div>
+    </div>
+    <div class="card" style="border-color: #c28e2a;">
+      <div class="num">8</div>
+      <img src="yau-1955-family.jpg" alt="">
+      <div class="filename">yau-1955-family.jpg</div>
+      <div class="dims">564×376, 19KB</div>
+      <div class="desc">NEW — Likely Yau family photo, 1955, Hong Kong Shatin. Yau is front row left. From ThePaper article.</div>
+    </div>
+
+    <!-- Other Yau candidates from ThePaper (temp folder) -->
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">9</div>
+      <img src="yau-temp/yau-159.jpg" alt="">
+      <div class="filename">yau-temp/yau-159.jpg</div>
+      <div class="dims">643×397, 46KB</div>
+      <div class="desc">Yau ThePaper image #159. Landscape.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">10</div>
+      <img src="yau-temp/yau-161.jpg" alt="">
+      <div class="filename">yau-temp/yau-161.jpg</div>
+      <div class="dims">643×483, 50KB</div>
+      <div class="desc">Yau ThePaper image #161. Near 4:3 landscape.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">11</div>
+      <img src="yau-temp/yau-163.jpg" alt="">
+      <div class="filename">yau-temp/yau-163.jpg</div>
+      <div class="dims">1080×719, 64KB</div>
+      <div class="desc">Yau ThePaper image #163. Large landscape, modern.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">12</div>
+      <img src="yau-temp/yau-165.jpg" alt="">
+      <div class="filename">yau-temp/yau-165.jpg</div>
+      <div class="dims">643×482, 25KB</div>
+      <div class="desc">Yau ThePaper image #165. Near 4:3 landscape, smaller.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">13</div>
+      <img src="yau-temp/yau-166.jpg" alt="">
+      <div class="filename">yau-temp/yau-166.jpg</div>
+      <div class="dims">628×429, 41KB</div>
+      <div class="desc">Yau ThePaper image #166. Landscape.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">14</div>
+      <img src="yau-temp/yau-168.jpg" alt="">
+      <div class="filename">yau-temp/yau-168.jpg</div>
+      <div class="dims">311×415, 22KB</div>
+      <div class="desc">Yau ThePaper image #168. Small portrait.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">15</div>
+      <img src="yau-temp/yau-169.jpg" alt="">
+      <div class="filename">yau-temp/yau-169.jpg</div>
+      <div class="dims">311×415, 16KB</div>
+      <div class="desc">Yau ThePaper image #169. Smallest file. Small portrait.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">16</div>
+      <img src="yau-temp/yau-170.jpg" alt="">
+      <div class="filename">yau-temp/yau-170.jpg</div>
+      <div class="dims">628×391, 38KB</div>
+      <div class="desc">Yau ThePaper image #170. Landscape.</div>
+    </div>
+    <div class="card" style="border-color: #d4a84b;">
+      <div class="num">17</div>
+      <img src="yau-temp/yau-171.jpg" alt="">
+      <div class="filename">yau-temp/yau-171.jpg</div>
+      <div class="dims">1080×697, 105KB</div>
+      <div class="desc">Yau ThePaper image #171. Largest file. Modern high-res.</div>
+    </div>
+  </div>
+
+  <p style="margin-top: 2rem; color: #5a5248; font-size: 0.88rem;">
+    Tell me which numbers to use, and for which mathematician's bio section. I'll insert them into the page.
+  </p>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "icm-pressure-zones",
+      "prompt": "Dark green felt background (#0b3d2e). Horizontal ladder infographic titled 'ICM PRESSURE ZONES' in gold uppercase letters at top. Five horizontal bands stacked vertically, each band showing a tournament stage with increasing intensity from top (calm) to bottom (highest pressure). BAND 1 (light teal): 'FAR FROM MONEY' with subtitle 'Play ~ cEV' and small text 'Treat like cash game'. BAND 2 (yellow-green): 'APPROACHING BUBBLE' with subtitle 'Tighten calls' and 'Preserve fold equity'. BAND 3 (amber/orange): 'ON THE BUBBLE' with subtitle 'MAX PRESSURE' and 'Big stacks bully'. BAND 4 (orange-red): 'JUST ITM' with subtitle 'Open up briefly' and 'Between jumps'. BAND 5 (deep red): 'FINAL TABLE' with subtitle 'HIGHEST' and 'Pay jumps matter'. Each band has a colored intensity bar on the left that grows taller from band 1 to band 5. Right side of each band shows a chip stack icon (simple gold poker chip). White and cream text on dark background. Professional poker textbook infographic style. Clean, modern, no clutter."
+    },
+    {
+      "name": "stack-depth-strategy",
+      "prompt": "Dark green felt background (#0b3d2e). Vertical ladder infographic titled 'STACK DEPTH STRATEGY' in gold uppercase letters at top. Five horizontal tiers stacked vertically, each tier showing a tournament stack depth and play style. TIER 1 (light cream): '200 BB' with label 'Deep & Speculative' and subtitle 'play like deep cash; small pairs and suited connectors gain value'. TIER 2 (cream): '100 BB' with label 'Standard' and subtitle 'default solver ranges; build pots with top pair or better'. TIER 3 (gold/amber): '50 BB' with label 'Tight' and subtitle 'implied odds halved; drop speculative cold calls'. TIER 4 (orange): '20 BB' with label 'Reshove' and subtitle 'rejam over openers; fold or shove, no calling'. TIER 5 (red): '10 BB' with label 'Push/Fold' and subtitle 'Nash open-shove by position; no raise-calling'. Each tier shows a stack size indicator on the right (a vertical bar of stacked chips, taller for deeper stacks, shorter for shallow). White and cream text on dark background. Professional poker textbook infographic style. Clean, modern, no clutter."
+    }
+  ]
+}

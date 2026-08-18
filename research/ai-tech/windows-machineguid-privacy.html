@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows MachineGuid — A Toggle-able Privacy Research Tool</title>
+<link rel="stylesheet" href="../research.css">
+</head>
+<body>
+<div class="container">
+
+<div class="top-nav">
+  <a href="../index.html" class="back-link">&larr; Back to Research Library</a>
+  <div class="lang-toggle">
+    <span class="active">EN</span>
+  </div>
+</div>
+
+<h1>Windows MachineGuid</h1>
+<p class="meta">A toggle-able privacy / red-team research tool &middot; July 2026 &middot; 8 sources</p>
+
+<div class="exec-summary">
+  <h2>Executive Summary</h2>
+  <p>Windows stores a per-installation identifier called <strong>MachineGuid</strong> in the registry at <code>HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid</code>. It is created during Windows setup and normally survives hardware swaps, making it a reliable fingerprint for software licensing, telemetry, and anti-fraud systems.</p>
+  <p><strong>What I built:</strong> a small PowerShell tool (<a href="../../scripts/machineguid_toggle.ps1"><code>scripts/machineguid_toggle.ps1</code></a>) that backs up the original value, spoofs it with a random GUID, and can restore it on demand. It requires Administrator rights, writes a JSON backup to <code>%USERPROFILE%\MachineGuid_Backups</code>, and never overwrites an existing backup.</p>
+  <div class="stats-row">
+    <span class="stat-chip">1 registry value</span>
+    <span class="stat-chip yellow">admin required</span>
+    <span class="stat-chip">backup + restore</span>
+    <span class="stat-chip red">reboot recommended</span>
+  </div>
+</div>
+
+<div class="warning">
+  <strong>Scope warning:</strong> This page and script target only the user-mode registry value <code>MachineGuid</code>. Firmware-level identifiers such as the SMBIOS UUID, TPM EKPub, CPUID, or disk controller serials are not changed by this tool. Those require firmware tools, kernel drivers, or hardware swaps. The goal here is controlled privacy research, not anti-cheat bypass.
+</div>
+
+<h2>1. What MachineGuid Is and Where It Lives</h2>
+<p>Microsoft does not publish a dedicated doc page for <code>MachineGuid</code>, but the registry location is consistently referenced across Microsoft Q&A, developer documentation, and community tooling.<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-2">[2]</a></sup> The value is generated during Windows installation and is commonly used by third-party software to identify a specific OS install.</p>
+
+<div class="highlight">
+  <strong>Registry path:</strong><br>
+  <code>HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid</code><br><br>
+  <strong>PowerShell read:</strong><br>
+  <code>(Get-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Cryptography' -Name MachineGuid).MachineGuid</code>
+</div>
+
+<p>Because the value is tied to the OS install rather than a specific piece of hardware, it is often more stable than MAC addresses (multiple adapters, VPNs, VMs) and easier to query than disk serial numbers. That stability also makes it attractive to tracking and licensing systems.<sup><a href="#ref-3">[3]</a></sup></p>
+
+<h2>2. What Existing Tools Do</h2>
+<p>Several open-source projects already rotate MachineGuid, usually as part of broader HWID spoofing suites. The common pattern is: back up the old value, generate a new GUID, and write it to the registry.</p>
+
+<ul>
+  <li><strong>Windows-Machine-GUID-Resetter</strong> (Rust) — a portable CLI that checks for admin rights and resets MachineGuid.<sup><a href="#ref-4">[4]</a></sup></li>
+  <li><strong>UpdateMachineGuid</strong> (PowerShell) — logs operations and creates a <code>.reg</code> export of the cryptography key before changing it.<sup><a href="#ref-5">[5]</a></sup></li>
+  <li><strong>WindowsIdentityReset</strong> (PowerShell) — goes further, also randomizing the computer name, clearing event logs, flushing DNS, and resetting network settings.<sup><a href="#ref-6">[6]</a></sup></li>
+  <li><strong>HWIDInspector</strong> (Python/PySide6) — offers a GUI to inspect MachineGuid, HwProfileGuid, MAC, and BIOS serial, with session-scoped spoof and revert.<sup><a href="#ref-7">[7]</a></sup></li>
+</ul>
+
+<p>The recurring limitation: most tools either do not offer a one-click restore, or they change many identifiers at once. For privacy research on a genuine Windows license, a narrow, reversible toggle is preferable.</p>
+
+<h2>3. The Toggle Tool</h2>
+<p>The script is intentionally minimal. It touches only one registry value, stores the original in JSON, and supports both interactive menu and parameter-driven modes.</p>
+
+<div class="action-box">
+  <h3>Quick usage</h3>
+  <pre style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:1rem;overflow-x:auto;color:#c9d1d9;"># Show current value and backup state
+powershell -ExecutionPolicy Bypass -File .\machineguid_toggle.ps1 -Status
+
+# Spoof MachineGuid with a random GUID
+powershell -ExecutionPolicy Bypass -File .\machineguid_toggle.ps1 -Spoof
+
+# Restore original value from backup
+powershell -ExecutionPolicy Bypass -File .\machineguid_toggle.ps1 -Restore</pre>
+</div>
+
+<p>Design choices:</p>
+<ul>
+  <li><strong>Backup is write-once:</strong> if a backup already exists, the script refuses to overwrite it. This prevents losing the original GUID during repeated spoof/restore cycles.</li>
+  <li><strong>Confirmation prompts:</strong> <code>-Spoof</code> requires typing "SPOOF"; restore requires a <code>y</code> confirmation.</li>
+  <li><strong>Reboot advisory:</strong> the registry change is immediate, but services that read MachineGuid at startup will not see the new value until after a reboot.</li>
+</ul>
+
+<h2>4. Risks and Limitations</h2>
+
+<div class="danger">
+  <strong>Do not use this on a system you do not own or are not authorized to test.</strong> Changing MachineGuid can break software licenses, trial timers, enterprise device management, or any application that binds settings to the original GUID.
+</div>
+
+<p>Known side effects from community reports and Microsoft Q&A:</p>
+<ul>
+  <li><strong>Software re-activation:</strong> apps that use MachineGuid as a license anchor may prompt for reactivation or reset trial status.<sup><a href="#ref-2">[2]</a></sup></li>
+  <li><strong>Telemetry continuity:</strong> Windows telemetry uses multiple identifiers (user ID, device ID, advertising ID, etc.); changing only MachineGuid does not anonymize the system.<sup><a href="#ref-1">[1]</a></sup></li>
+  <li><strong>Partial fingerprint:</strong> MachineGuid is one layer among many. A complete hardware profile also includes SMBIOS UUID, disk serials, MAC addresses, TPM identifiers, and Windows-specific IDs.<sup><a href="#ref-8">[8]</a></sup></li>
+</ul>
+
+<h2>5. Takeaways for the Blog Post</h2>
+<ul>
+  <li>MachineGuid is a convenient, reversible privacy research target because it lives in a single registry value.</li>
+  <li>It is <em>not</em> a "master kill switch" for Windows tracking; it is one fingerprint among many.</li>
+  <li>A safe red-team / privacy tool should always backup first, confirm risky actions, and make restore trivial.</li>
+  <li>Genuine Windows licensing is unrelated: changing a registry GUID does not bypass activation because activation is tied to hardware hashes and digital entitlement, not MachineGuid.</li>
+</ul>
+
+<div class="footnotes">
+  <h2>Sources</h2>
+  <ol>
+    <li id="ref-1">Microsoft Q&A — <a href="https://learn.microsoft.com/en-us/answers/questions/5762504/unique-id-of-machine" target="_blank">Unique ID of machine</a> (discusses SystemIdentification, TPM EKPub, and MachineGuid)</li>
+    <li id="ref-2">Microsoft Q&A — <a href="https://learn.microsoft.com/en-us/answers/questions/4354935/renaming-machineguid" target="_blank">Renaming MachineGuid</a></li>
+    <li id="ref-3">AntiDetect.org glossary — <a href="https://antidetect.org/terms/machine-guid.html" target="_blank">Machine GUID</a></li>
+    <li id="ref-4">GitHub — <a href="https://github.com/dietcokezerosugar/Windows-Machine-GUID-Resetter" target="_blank">dietcokezerosugar/Windows-Machine-GUID-Resetter</a></li>
+    <li id="ref-5">GitHub — <a href="https://github.com/xmi1an/UpdateMachineGuid" target="_blank">xmi1an/UpdateMachineGuid</a></li>
+    <li id="ref-6">GitHub — <a href="https://github.com/eleboy1112/WindowsIdentityResetCursor" target="_blank">eleboy1112/WindowsIdentityResetCursor</a></li>
+    <li id="ref-7">GitHub — <a href="https://github.com/boshyxd/HWIDInspector" target="_blank">boshyxd/HWIDInspector</a></li>
+    <li id="ref-8">HWID Change — <a href="https://hwidchange.com/en/blog/change-hwid-windows-11" target="_blank">How to change HWID on Windows 11: a step-by-step guide</a></li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>
