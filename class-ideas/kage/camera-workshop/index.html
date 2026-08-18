@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll Camera Workshop — Five Shots, One Scroll</title>
+<meta name="description" content="A stripped, customizable Three.js scroll-camera rig for class. Edit the CAM waypoint table and the shot changes. Derived from Kage by Meng To.">
+<style>
+/* ===================================================== tokens */
+:root{
+  --ink:#0a0d12; --ink-2:#10151d; --bone:#dfe7e0; --bone-dim:#aab4ad;
+  --muted:#78837c; --line:rgba(223,231,224,.13);
+  --vermilion:#e0231c; --gold:#c9a24a; --teal:#4cc9a8;
+  --pad:clamp(20px,4vw,64px); --nav-h:64px;
+  --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ink); color:var(--bone);
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-weight:300; font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+::selection{background:var(--vermilion);color:#fff}
+img{max-width:100%;display:block}
+a{color:var(--teal);text-decoration:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:var(--ink)}
+.page{position:relative;z-index:10}
+section{min-height:100vh;display:flex;align-items:center;padding:0 var(--pad)}
+.sec{justify-content:flex-end}
+.fin{justify-content:flex-start}
+.inner{max-width:520px}
+.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--bone-dim)}
+.chn{font-size:11px;letter-spacing:.3em;color:var(--vermilion);margin-bottom:14px}
+h1{font-weight:300;font-size:clamp(30px,4.6vw,58px);line-height:1.05;margin:10px 0 18px;letter-spacing:-.01em}
+h2{font-weight:300;font-size:clamp(24px,3.4vw,44px);line-height:1.1;margin:0 0 16px}
+p{color:#9aa5a0;font-size:15px;max-width:46ch}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--gold)}
+/* ===================================================== hint + hud */
+#hint{
+  position:fixed;left:var(--pad);bottom:18px;z-index:40;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  text-shadow:0 1px 12px rgba(3,6,8,.9);pointer-events:none;
+}
+#hud{
+  position:fixed;top:0;right:0;z-index:45;padding:12px 14px;font-size:11px;
+  font-family:ui-monospace,Consolas,monospace;line-height:1.7;color:var(--bone-dim);
+  background:rgba(10,13,18,.62);border:1px solid var(--line);border-top:0;border-right:0;
+  min-width:230px;user-select:none;
+}
+#hud b{color:var(--teal);font-weight:500}
+#hud .k{color:var(--gold)}
+#hud button{
+  position:absolute;top:8px;right:8px;font:inherit;color:var(--muted);
+  background:none;border:0;cursor:pointer;
+}
+#hud.hidden{display:none}
+/* the exercise panel */
+#ex{
+  position:fixed;left:var(--pad);top:50%;transform:translateY(-50%);z-index:42;
+  width:min(330px,74vw);background:rgba(10,13,18,.78);border:1px solid var(--line);
+  padding:18px 20px;backdrop-filter:blur(6px);
+}
+#ex h3{margin:0 0 10px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#ex ol{margin:0;padding-left:18px;color:#9aa5a0;font-size:13px;line-height:1.8}
+#ex code{font-family:ui-monospace,Consolas,monospace;color:var(--teal);font-size:12px}
+@media (max-width:760px){ #ex{display:none} }
+</style>
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- ======================================================== the story
+     Five sections. Each section owns one camera waypoint (data-cam index).
+     Scrolling maps 0..4 onto the CAM table below. Add a <section> and a
+     waypoint and you get a new chapter — that is the whole trick. -->
+<div class="page">
+
+  <section class="hero" data-cam="0">
+    <div class="inner">
+      <div class="eyebrow">Scroll Camera Workshop · Three.js</div>
+      <h1>Five shots,<br>one scroll.</h1>
+      <p>The camera is not moving — <span class="mono">you</span> are. Scroll
+      drives a progress number; that number drives two splines: one through
+      every camera <b>position</b>, one through every <b>look-at target</b>.</p>
+    </div>
+  </section>
+
+  <section class="sec" data-cam="1">
+    <div class="inner">
+      <div class="chn">SHOT 01 — THE GATE</div>
+      <h2>The arch</h2>
+      <p>This red arch is the first landmark. Its waypoint points at the gate
+      from low and left. Move the <span class="mono">t</span> (target) and the
+      frame changes without moving the path.</p>
+    </div>
+  </section>
+
+  <section class="sec" data-cam="2">
+    <div class="inner">
+      <div class="chn">SHOT 02 — THE GARDEN</div>
+      <h2>The lanterns</h2>
+      <p>Two glowing lanterns sit in the dark. The damp rate here is
+      <span class="mono">5.2</span> — a glide, not a snap. Raise it to 20 and
+      the camera slams between shots.</p>
+    </div>
+  </section>
+
+  <section class="sec" data-cam="3">
+    <div class="inner">
+      <div class="chn">SHOT 03 — THE MOON</div>
+      <h2>The vermilion moon</h2>
+      <p>The moon never moves. Its waypoint only raises the camera and opens
+      the lens (<span class="mono">fov</span>) so the disc fills more of the
+      frame. FOV is a storytelling knob.</p>
+    </div>
+  </section>
+
+  <section class="sec" data-cam="4">
+    <div class="inner">
+      <div class="chn">SHOT 04 — AFTERLIGHT</div>
+      <h2>The clearing</h2>
+      <p>Last waypoint: pull back, rise, and look across everything you just
+      passed. Every chapter is just <span class="mono">{ p, t, fov }</span>.</p>
+    </div>
+  </section>
+
+  <section class="fin" data-cam="5">
+    <div class="inner">
+      <div class="chn">COLOPHON</div>
+      <h2>Your turn</h2>
+      <p>Open <span class="mono">index.html</span>, find the <span class="mono">CAM</span>
+      table, and change one number. Then scroll. That is the whole assignment.</p>
+      <p class="mono">?shot=0…5 &nbsp;·&nbsp; HUD toggle top-right</p>
+    </div>
+  </section>
+
+</div>
+
+<div id="hud" class="hidden">
+  <button id="hud-x" aria-label="hide hud">✕</button>
+  <div>shot&nbsp;&nbsp;<b id="h-shot">0</b> / 5</div>
+  <div>scroll&nbsp;<span class="k" id="h-prog">0.000</span></div>
+  <div>smooth&nbsp;<span class="k" id="h-smooth">0.000</span></div>
+  <div>pos&nbsp;&nbsp;&nbsp;<span class="k" id="h-pos">0,0,0</span></div>
+  <div>fov&nbsp;&nbsp;&nbsp;<span class="k" id="h-fov">40</span></div>
+</div>
+
+<div id="hint">scroll to steer the camera</div>
+
+<div id="ex">
+  <h3>Exercises — edit index.html</h3>
+  <ol>
+    <li>Change <code>CAM[0].p</code> and see the intro shot swing.</li>
+    <li>Change spline <code>TENSION</code> (0 → .9) and feel the path bend.</li>
+    <li>Change <code>LAMBDA</code> (1 → 20): snap vs. glide.</li>
+    <li>Add a 6th waypoint + a new <code>&lt;section data-cam="6"&gt;</code>.</li>
+    <li>Change a <code>t</code> (look-at) without touching <code>p</code>.</li>
+    <li>Raise <code>fov</code> in one shot: a wider, more nervous lens.</li>
+  </ol>
+</div>
+
+<script src="three.min.js"></script>
+<script>
+/* =============================================================
+   SCROLL CAMERA RIG — stripped for class.
+   Derived from Kage by Meng To (github.com/MengTo/kage, no license —
+   local educational use only). All cinematic behavior lives in the
+   three knobs below: CAM, TENSION, LAMBDA.
+   ============================================================= */
+
+/* ---- THE LESSON. Every shot is one waypoint: -----------------
+   p   = where the camera stands   (x, y, z)
+   t   = where the camera looks    (x, y, z)
+   fov = lens opening in degrees   (bigger = wider frame)        */
+const CAM = [
+  { p: [  0.0,  4.5, 16.0 ], t: [  0.0,  6.0, -10.0 ], fov: 40 },  /* 0 hero        */
+  { p: [ -6.0,  3.0, 12.0 ], t: [  1.2,  5.5, -12.0 ], fov: 46 },  /* 1 the gate    */
+  { p: [  1.4,  3.4,  2.4 ], t: [ -0.6,  6.0, -16.0 ], fov: 42 },  /* 2 the lanterns*/
+  { p: [  5.4,  2.6, -3.6 ], t: [ -2.6,  7.0, -18.0 ], fov: 44 },  /* 3 the moon    */
+  { p: [  0.0,  7.6, -14.0 ], t: [  0.0, 12.0, -34.0 ], fov: 42 }, /* 4 afterlight  */
+  { p: [  0.0, 11.0, -18.0 ], t: [  0.0,  2.0, -30.0 ], fov: 46 }  /* 5 footer      */
+];
+
+const TENSION = .42;   /* spline bend: 0 = straight lines, .9 = swooping arcs */
+const LAMBDA  = 5.2;   /* damp rate: 1 = floaty, 20 = locked to the scroll    */
+
+/* ---- renderer + scene ---------------------------------------- */
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0a0d12, 18, 95);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .35, 220);
+
+/* ground */
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(240, 240),
+  new THREE.MeshStandardMaterial({ color: 0x12161d, roughness: 1 })
+);
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.1;
+scene.add(ground);
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0x8fa3bf, 0x1a120a, .55));
+const key = new THREE.DirectionalLight(0xffe0b8, .8); key.position.set(10, 20, 8); scene.add(key);
+
+/* ---- landmark kit (placeholders you can swap for your own) ---- */
+const VERM = 0xe0231c, TEAL = 0x4cc9a8, GOLD = 0xc9a24a, BONE = 0xdfe7e0;
+function mesh(geo, color, x, y, z) {
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: .7 }));
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+/* the gate */
+mesh(new THREE.BoxGeometry(.6, 7, .6), VERM, 0, 3.5, -14);
+mesh(new THREE.BoxGeometry(.6, 7, .6), VERM, 4, 3.5, -14);
+mesh(new THREE.BoxGeometry(5.2, 1, 1), VERM, 2, 7, -14);
+/* lanterns */
+[[ -2.6, -4], [ 2.6, -8]].forEach(([x, z]) => {
+  mesh(new THREE.SphereGeometry(.55, 16, 12), GOLD, x, 1.9, z);
+  mesh(new THREE.BoxGeometry(.18, 2.4, .18), BONE, x, .9, z);
+  const l = new THREE.PointLight(0xffa24c, 4, 12); l.position.set(x, 2, z); scene.add(l);
+});
+/* the moon */
+const moon = mesh(new THREE.SphereGeometry(4, 32, 24), VERM, -18, 20, -60);
+moon.material.emissive = new THREE.Color(VERM); moon.material.emissiveIntensity = .6;
+/* a few stones + trees so the pass reads */
+[[6, 0.6, 2], [-5, 0.8, -2], [3, 0.4, -6], [-3, 0.7, 6]].forEach(([x, s, z]) =>
+  mesh(new THREE.SphereGeometry(s, 12, 10), 0x3a434e, x, s, z));
+[[-8, -6], [9, -10], [7, 3]].forEach(([x, z]) => {
+  mesh(new THREE.CylinderGeometry(.25, .4, 3, 8), 0x4a3522, x, 1.5, z);
+  mesh(new THREE.ConeGeometry(1.6, 3.6, 8), 0x23402e, x, 4.2, z);
+});
+
+/* ---- the rig -------------------------------------------------- */
+/* two splines: one through every position, one through every target.
+   u in [0,1] walks both at the same rate, so the shot and its look-at
+   arrive together. */
+const curveP = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(...c.p)), false, 'catmullrom', TENSION);
+const curveT = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(...c.t)), false, 'catmullrom', TENSION);
+
+const RIG = { prog: 0, smooth: 0, mx: 0, my: 0, tmx: 0, tmy: 0 };
+const _p = new THREE.Vector3(), _t = new THREE.Vector3();
+
+const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
+let anchors = [], maxScroll = 1;
+
+/* each section's midpoint becomes its anchor on the scroll axis */
+function measure() {
+  maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  anchors = SECS.map((el, i) => {
+    if (i === 0) return 0;
+    if (i === SECS.length - 1) return maxScroll;
+    return clamp(el.offsetTop + el.offsetHeight * .5 - innerHeight * .5, 0, maxScroll);
+  });
+  for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1] + 1);
+}
+
+/* scroll pixel → continuous shot number (0..N-1) */
+function progressFor(y) {
+  if (y <= anchors[0]) return 0;
+  for (let i = 0; i < anchors.length - 1; i++)
+    if (y <= anchors[i + 1]) return i + (y - anchors[i]) / (anchors[i + 1] - anchors[i]);
+  return anchors.length - 1;
+}
+
+function applyCamera() {
+  const N = CAM.length - 1;
+  const u = clamp(RIG.smooth / N, 0, 1);
+  curveP.getPoint(u, _p); curveT.getPoint(u, _t);
+  const i = clamp(Math.floor(RIG.smooth), 0, N - 1), f = clamp(RIG.smooth - i, 0, 1);
+  const fov = lerp(CAM[i].fov, CAM[i + 1].fov, f);
+  /* mouse parallax — a hand-held drift that never breaks the frame */
+  const par = 1 - smooth(0, 1.6, RIG.smooth) * .55;
+  _p.x += RIG.mx * .62 * par; _p.y += RIG.my * .34 * par;
+  _t.x -= RIG.mx * .20 * par; _t.y -= RIG.my * .12 * par;
+  camera.position.copy(_p);
+  camera.lookAt(_t);
+  if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+
+/* ---- helpers --------------------------------------------------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp  = (a, b, t) => a + (b - a) * t;
+const sat   = v => clamp(v, 0, 1);
+const smooth = (e0, e1, x) => { const t = sat((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+/* critically-damped approach: chase a target without overshoot */
+function ease(c, g, l, dt) { return g + (c - g) * Math.exp(-l * dt); }
+
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- input + hud ----------------------------------------------- */
+addEventListener('mousemove', e => {
+  RIG.tmx = (e.clientX / innerWidth  - .5) * 2;
+  RIG.tmy = (e.clientY / innerHeight - .5) * 2;
+}, { passive: true });
+const hud = {
+  shot: document.getElementById('h-shot'), prog: document.getElementById('h-prog'),
+  smooth: document.getElementById('h-smooth'), pos: document.getElementById('h-pos'),
+  fov: document.getElementById('h-fov'), el: document.getElementById('hud')
+};
+document.getElementById('hud-x').addEventListener('click', () => hud.el.classList.toggle('hidden'));
+document.getElementById('hud').classList.remove('hidden');
+
+/* ---- loop ------------------------------------------------------- */
+let clock = 0, tPrev = performance.now(), running = true;
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+}
+addEventListener('resize', resize); resize(); measure();
+
+function frame(now) {
+  if (!running) return;
+  const dt = Math.min((now - tPrev) / 1000, .05); tPrev = now; clock += dt;
+
+  RIG.prog = progressFor(scrollY);
+  RIG.smooth = REDUCE ? RIG.prog : ease(RIG.smooth, RIG.prog, LAMBDA, dt);
+  RIG.mx = ease(RIG.mx, RIG.tmx, 2.6, dt);
+  RIG.my = ease(RIG.my, RIG.tmy, 2.6, dt);
+
+  applyCamera();
+
+  /* hud */
+  const n = clamp(Math.floor(RIG.smooth), 0, CAM.length - 1);
+  hud.shot.textContent = n;
+  hud.prog.textContent = RIG.prog.toFixed(3);
+  hud.smooth.textContent = RIG.smooth.toFixed(3);
+  hud.pos.textContent = camera.position.x.toFixed(1) + ',' + camera.position.y.toFixed(1) + ',' + camera.position.z.toFixed(1);
+  hud.fov.textContent = camera.fov.toFixed(1);
+
+  /* the moon is far: billboard a soft halo so it reads through fog */
+  if (moon.material.opacity !== undefined) moon.material.opacity = 1;
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+/* ?shot=n — deterministic review states, like the original */
+const shot = new URLSearchParams(location.search).get('shot');
+if (shot !== null) {
+  const n = clamp(parseInt(shot, 10) || 0, 0, SECS.length - 1);
+  scrollTo(0, anchors[n]);
+  RIG.prog = RIG.smooth = progressFor(anchors[n]);
+  applyCamera(); renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

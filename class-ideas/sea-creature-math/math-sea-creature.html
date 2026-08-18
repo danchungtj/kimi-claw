@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sea Creature Formula — Explained</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<link rel="stylesheet" href="libs/katex/katex.min.css">
+<script defer src="libs/katex/katex.min.js"></script>
+<script defer src="libs/katex/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]
+  });"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    color: #bbb;
+    font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 { font-size: 16px; color: #888; margin-bottom: 4px; }
+  .byline { font-size: 11px; color: #444; margin-bottom: 12px; }
+
+  /* Hero canvas spans full content width */
+  #sketch-wrap {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  #sketch-holder {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+  }
+  #sketch-holder canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 4px;
+    box-shadow: 0 0 50px rgba(100, 200, 255, 0.04);
+  }
+
+  /* Controls + math side-by-side below the hero */
+  .below {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 24px;
+    width: 100%;
+    max-width: 1100px;
+  }
+  .panel {
+    flex: 1;
+    min-width: 300px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 6px;
+    padding: 16px;
+  }
+  .panel h2 {
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 8px;
+  }
+
+  .control { margin-bottom: 14px; }
+  .control label { display: block; font-size: 10px; color: #777; margin-bottom: 4px; }
+  .control input[type="range"] { width: 100%; accent-color: #4a9; }
+  .control .value { font-size: 10px; color: #4a9; float: right; }
+
+  .math-step {
+    font-size: 10px;
+    line-height: 1.7;
+    color: #555;
+    margin-bottom: 10px;
+    padding-left: 12px;
+    border-left: 2px solid #222;
+  }
+  .math-step strong { color: #888; display: block; margin-bottom: 2px; }
+  .math-step .katex { font-size: 0.95em; }
+
+  .note { font-size: 9px; color: #333; margin-top: 12px; line-height: 1.5; }
+
+  .fullscreen-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1000;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: #888;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 10px;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .fullscreen-btn:hover { background: #222; color: #bbb; border-color: #444; }
+
+  /* Fullscreen mode: canvas fills viewport, everything else hidden */
+  body.fs-mode { padding: 0; overflow: hidden; }
+  body.fs-mode h1,
+  body.fs-mode .byline,
+  body.fs-mode .below { display: none !important; }
+  body.fs-mode #sketch-wrap { max-width: none; width: 100vw; height: 100vh; margin: 0; }
+  body.fs-mode #sketch-holder { width: 100vw; height: 100vh; aspect-ratio: auto; }
+  body.fs-mode #sketch-holder canvas { border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+<button class="fullscreen-btn" id="fsBtn" onclick="toggleFullscreen()">FULLSCREEN</button>
+
+<h1>Sea Creature Formula — Explained</h1>
+<p class="byline">Decoding the #つぶやきProcessing one-liner</p>
+
+<div id="sketch-wrap">
+  <div id="sketch-holder"></div>
+</div>
+
+<div class="below">
+  <div class="panel">
+    <h2>Live Controls</h2>
+    <div class="control">
+      <label>Time Speed <span class="value" id="val-speed">1.0</span></label>
+      <input type="range" id="speed" min="0" max="3" step="0.1" value="1">
+    </div>
+    <div class="control">
+      <label>Point Count <span class="value" id="val-points">10000</span></label>
+      <input type="range" id="points" min="1000" max="20000" step="500" value="10000">
+    </div>
+    <div class="control">
+      <label>Stroke Alpha <span class="value" id="val-alpha">96</span></label>
+      <input type="range" id="alpha" min="20" max="255" step="5" value="96">
+    </div>
+    <div class="control">
+      <label>Hue Shift <span class="value" id="val-hue">0</span></label>
+      <input type="range" id="hue" min="0" max="360" step="10" value="0">
+    </div>
+    <p class="note">
+      The creature is drawn in a fixed world coordinate system, then auto-scaled and centered to fit the canvas.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2>How It Works</h2>
+    <div class="math-step">
+      <strong>1. Parameter sweep</strong>
+      A single loop runs $i$ from $10{,}000$ down to $0$.
+      Each value becomes $y = i / 235$.
+    </div>
+    <div class="math-step">
+      <strong>2. Base oscillation ($k$)</strong>
+      $$k = \bigl(4 + \cos(\tfrac{i}{9} - 2t)\bigr) \cdot \cos(\tfrac{i}{35})$$
+      Two cosine waves at different frequencies create the creature's backbone.
+    </div>
+    <div class="math-step">
+      <strong>3. Warped distance ($d$)</strong>
+      $$d = \sqrt{k^2 + e^2} + \sin(\tfrac{e}{9} + \tfrac{t}{2}) - 4$$
+      where $e = y/7 - 13$. The radial distance plus a sine wave gives the organic, breathing shape.
+    </div>
+    <div class="math-step">
+      <strong>4. Body silhouette ($q$)</strong>
+      $$q = 2\sin(3k) - \tfrac{y}{35} \cdot k \cdot \bigl(9 + k \cdot \sin(9\cos e - 2d + t)\bigr)$$
+      This subtracts a term that carves out the jellyfish bell and trailing tendrils.
+    </div>
+    <div class="math-step">
+      <strong>5. Rotation & placement</strong>
+      $$c = d - t, \quad x = q + 40\cos c + 200, \quad p_y = q \sin c + 35d$$
+      The angle $c$ rotates each point in time.
+    </div>
+    <p class="note">
+      $10{,}000$ semi-transparent points per frame. No explicit lines — the form emerges purely from density and motion.
+    </p>
+  </div>
+</div>
+
+<script>
+// World coordinate system: the creature always lives in a 400×400 world.
+// The canvas can be any size; we scale+translate world→screen.
+const WORLD = 400;
+
+let t = 0;
+let speedSlider, pointsSlider, alphaSlider, hueSlider;
+
+function setup() {
+  let holder = document.getElementById('sketch-holder');
+  let w = holder.clientWidth;
+  let h = holder.clientHeight;
+  let c = createCanvas(w, h);
+  c.parent('sketch-holder');
+  colorMode(HSB, 360, 100, 100, 255);
+
+  speedSlider = document.getElementById('speed');
+  pointsSlider = document.getElementById('points');
+  alphaSlider = document.getElementById('alpha');
+  hueSlider = document.getElementById('hue');
+
+  [speedSlider, pointsSlider, alphaSlider, hueSlider].forEach(s => {
+    s.addEventListener('input', updateLabels);
+  });
+}
+
+function updateLabels() {
+  document.getElementById('val-speed').textContent = speedSlider.value;
+  document.getElementById('val-points').textContent = pointsSlider.value;
+  document.getElementById('val-alpha').textContent = alphaSlider.value;
+  document.getElementById('val-hue').textContent = hueSlider.value;
+}
+
+// Raw formula → world coordinates (0..400)
+function computePoint(i) {
+  let y = i / 235;
+  let k = (4 + cos(i / 9 - t * 2)) * cos(i / 35);
+  let e = y / 7 - 13;
+  let d = mag(k, e) + sin(e / 9 + t / 2) - 4;
+  let q = 2 * sin(k * 3) - y / 35 * k * (9 + k * sin(cos(e) * 9 - d * 2 + t));
+  let c = d - t;
+  let x = q + 40 * cos(c) + 200;
+  let py = q * sin(c) + d * 35;
+  return { x, y: py, d };
+}
+
+function draw() {
+  background(9);
+
+  let speed = parseFloat(speedSlider.value);
+  let pointCount = parseInt(pointsSlider.value);
+  let alpha = parseInt(alphaSlider.value);
+  let hueBase = parseInt(hueSlider.value);
+
+  t += (PI / 80) * speed;
+
+  // ---- Draw creature (world → screen transform) ----
+  push();
+  let s = min(width / WORLD, height / WORLD);
+  translate((width - WORLD * s) / 2, (height - WORLD * s) / 2);
+  scale(s);
+  strokeWeight(1 / s);
+
+  for (let i = pointCount; i--;) {
+    let p = computePoint(i);
+    let h = (hueBase + p.d * 8) % 360;
+    stroke(h, 60, 100, alpha);
+    point(p.x, p.y);
+  }
+  pop();
+}
+
+// ---- Fullscreen ----
+let isFsMode = false;
+function toggleFullscreen() {
+  isFsMode = !isFsMode;
+  document.body.classList.toggle('fs-mode', isFsMode);
+  document.getElementById('fsBtn').textContent = isFsMode ? 'EXIT' : 'FULLSCREEN';
+  // Let CSS apply, then resize canvas to new holder size
+  setTimeout(resizeToHolder, 30);
+}
+
+function windowResized() { resizeToHolder(); }
+
+function resizeToHolder() {
+  let holder = document.getElementById('sketch-holder');
+  resizeCanvas(holder.clientWidth, holder.clientHeight);
+}
+</script>
+</body>
+</html>
