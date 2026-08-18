@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simon Pegg Movie Study Guide - Pub Quiz Prep</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0d0d0d;
+    color: #e8e8e8;
+    min-height: 100vh;
+  }
+
+  header {
+    background: #161616;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 24px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+
+  header h1 span { color: #f0c040; }
+
+  header p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  nav a {
+    background: #222;
+    color: #ccc;
+    text-decoration: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  nav a:hover { background: #f0c040; color: #000; }
+
+  main { padding: 32px; max-width: 1600px; margin: 0 auto; }
+
+  .movie-section {
+    margin-bottom: 56px;
+    scroll-margin-top: 140px;
+  }
+
+  .movie-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .movie-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #f0c040;
+  }
+
+  .movie-header .meta {
+    font-size: 13px;
+    color: #666;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .thumb {
+    position: relative;
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #1a1a1a;
+    aspect-ratio: 16 / 9;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .thumb:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s;
+  }
+
+  .thumb img.loading {
+    opacity: 0;
+  }
+
+  .thumb .img-num {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  .thumb .img-res {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0,0,0,0.6);
+    color: #999;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  /* Fullscreen overlay */
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.95);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    flex-direction: column;
+  }
+
+  .overlay.active {
+    display: flex;
+  }
+
+  .overlay img {
+    max-width: 94vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  }
+
+  .overlay .overlay-info {
+    color: #888;
+    font-size: 14px;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .overlay .overlay-info strong { color: #f0c040; }
+
+  .overlay .close-hint {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    color: #555;
+    font-size: 13px;
+  }
+
+  /* Nav arrows in overlay */
+  .overlay .nav-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.08);
+    color: #aaa;
+    border: none;
+    font-size: 36px;
+    width: 50px;
+    height: 80px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+    z-index: 10000;
+  }
+
+  .overlay .nav-arrow:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+
+  .overlay .nav-arrow.prev { left: 16px; }
+  .overlay .nav-arrow.next { right: 16px; }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: #444;
+    font-size: 12px;
+    border-top: 1px solid #1a1a1a;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #555; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>Simon Pegg</span> Movie Study Guide</h1>
+  <p>Pub Quiz Prep &mdash; 11 movies, 104 stills. Star Trek images sourced from Memory Alpha &amp; Movie-Screencaps to ensure Scotty is visible. Click any image to go fullscreen. Arrow keys or buttons to navigate. Click or Esc to close.</p>
+  <nav id="movie-nav"></nav>
+</header>
+
+<main id="main-content"></main>
+
+<div class="overlay" id="overlay">
+  <span class="close-hint">Click image or press Esc to close</span>
+  <button class="nav-arrow prev" id="prev-btn">&#8249;</button>
+  <button class="nav-arrow next" id="next-btn">&#8250;</button>
+  <img id="overlay-img" src="" alt="">
+  <div class="overlay-info" id="overlay-info"></div>
+</div>
+
+<footer>
+  Simon Pegg Pub Quiz Study Guide &mdash; Non-Star Trek images from IMDb via imdbapi.dev &middot; Star Trek images from Memory Alpha &amp; Movie-Screencaps.com (actor-verified)
+</footer>
+
+<script>
+const MOVIES = {
+  "shaun_of_the_dead_2004": {
+    title: "Shaun of the Dead",
+    year: 2004,
+    note: "Lead role as Shaun Riley. Edgar Wright's zombie comedy masterpiece. Co-wrote the screenplay. 92% RT, first of the Cornetto Trilogy.",
+    dir: "shaun_of_the_dead_2004",
+    images: [
+      {f:"shaun_of_the_dead_2004_01_2048x1360.jpg",w:2048,h:1360},
+      {f:"shaun_of_the_dead_2004_02_2048x1359.jpg",w:2048,h:1359},
+      {f:"shaun_of_the_dead_2004_03_2048x1359.jpg",w:2048,h:1359},
+      {f:"shaun_of_the_dead_2004_04_2048x1354.jpg",w:2048,h:1354},
+      {f:"shaun_of_the_dead_2004_05_2048x1349.jpg",w:2048,h:1349},
+      {f:"shaun_of_the_dead_2004_06_2048x1349.jpg",w:2048,h:1349},
+      {f:"shaun_of_the_dead_2004_07_2048x1347.jpg",w:2048,h:1347},
+      {f:"shaun_of_the_dead_2004_08_2048x1346.jpg",w:2048,h:1346},
+      {f:"shaun_of_the_dead_2004_09_2048x1342.jpg",w:2048,h:1342},
+      {f:"shaun_of_the_dead_2004_10_2048x1341.jpg",w:2048,h:1341}
+    ]
+  },
+  "mission_impossible_iii_2006": {
+    title: "Mission: Impossible III",
+    year: 2006,
+    note: "Supporting role as Benji Dunn, IMF tech specialist. First appearance in the franchise. Directed by J.J. Abrams. 71% RT.",
+    dir: "mission_impossible_iii_2006",
+    images: [
+      {f:"mission_impossible_iii_2006_01_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_02_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_03_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_04_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_05_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_06_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_07_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_08_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_09_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_iii_2006_10_3840x2160.jpg",w:3840,h:2160}
+    ]
+  },
+  "hot_fuzz_2007": {
+    title: "Hot Fuzz",
+    year: 2007,
+    note: "Lead role as Sgt. Nicholas Angel. Co-wrote with Edgar Wright. Second of the Cornetto Trilogy. 91% RT.",
+    dir: "hot_fuzz_2007",
+    images: [
+      {f:"hot_fuzz_2007_01_2048x1370.jpg",w:2048,h:1370},
+      {f:"hot_fuzz_2007_02_2343x992.jpg",w:2343,h:992},
+      {f:"hot_fuzz_2007_03_2320x1001.jpg",w:2320,h:1001},
+      {f:"hot_fuzz_2007_04_1920x1200.jpg",w:1920,h:1200},
+      {f:"hot_fuzz_2007_05_2335x986.jpg",w:2335,h:986},
+      {f:"hot_fuzz_2007_06_2328x986.jpg",w:2328,h:986},
+      {f:"hot_fuzz_2007_07_2314x988.jpg",w:2314,h:988},
+      {f:"hot_fuzz_2007_08_2298x985.jpg",w:2298,h:985},
+      {f:"hot_fuzz_2007_09_1600x1200.jpg",w:1600,h:1200},
+      {f:"hot_fuzz_2007_10_1920x1000.jpg",w:1920,h:1000}
+    ]
+  },
+  "star_trek_2009": {
+    title: "Star Trek",
+    year: 2009,
+    note: "Supporting role as Montgomery 'Scotty' Scott. J.J. Abrams' franchise reboot. 94% RT. 6 verified images (Memory Alpha + Movie-Screencaps).",
+    dir: "star_trek_2009",
+    images: [
+      {f:"star_trek_2009_01.jpg",w:950,h:400},
+      {f:"star_trek_2009_02.jpg",w:950,h:400},
+      {f:"star_trek_2009_03.jpg",w:1920,h:800},
+      {f:"star_trek_2009_04.jpg",w:961,h:400},
+      {f:"star_trek_2009_05.jpg",w:1920,h:800},
+      {f:"star_trek_2009_06.jpg",w:1920,h:800}
+    ]
+  },
+  "paul_2011": {
+    title: "Paul",
+    year: 2011,
+    note: "Co-lead as Graeme Willy, alongside Nick Frost. Sci-fi comedy about meeting an alien. Written by Pegg & Frost. 70% RT.",
+    dir: "paul_2011",
+    images: [
+      {f:"paul_2011_01_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_02_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_03_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_04_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_05_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_06_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_07_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_08_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_09_2048x1365.jpg",w:2048,h:1365},
+      {f:"paul_2011_10_2048x1365.jpg",w:2048,h:1365}
+    ]
+  },
+  "mission_impossible_ghost_protocol_2011": {
+    title: "Mission: Impossible - Ghost Protocol",
+    year: 2011,
+    note: "Supporting role as Benji Dunn, promoted to field agent. Directed by Brad Bird. 94% RT, $694M box office.",
+    dir: "mission_impossible_ghost_protocol_2011",
+    images: [
+      {f:"mission_impossible_ghost_protocol_2011_01_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_02_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_03_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_04_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_05_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_06_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_07_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_08_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_09_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_ghost_protocol_2011_10_3840x2160.jpg",w:3840,h:2160}
+    ]
+  },
+  "star_trek_into_darkness_2013": {
+    title: "Star Trek Into Darkness",
+    year: 2013,
+    note: "Supporting role as Scotty. Sequel to 2009 reboot, featuring Benedict Cumberbatch as Khan. 84% RT. 8 verified images.",
+    dir: "star_trek_into_darkness_2013",
+    images: [
+      {f:"star_trek_into_darkness_2013_01.jpg",w:400,h:500},
+      {f:"star_trek_into_darkness_2013_02.jpg",w:957,h:400},
+      {f:"star_trek_into_darkness_2013_03.jpg",w:962,h:400},
+      {f:"star_trek_into_darkness_2013_04.jpg",w:959,h:400},
+      {f:"star_trek_into_darkness_2013_05.jpg",w:960,h:400},
+      {f:"star_trek_into_darkness_2013_06.jpg",w:964,h:400},
+      {f:"star_trek_into_darkness_2013_07.jpg",w:1912,h:796},
+      {f:"star_trek_into_darkness_2013_08.jpg",w:1912,h:796}
+    ]
+  },
+  "the_worlds_end_2013": {
+    title: "The World's End",
+    year: 2013,
+    note: "Lead role as Gary King. Final film of the Cornetto Trilogy. Sci-fi pub crawl comedy. 89% RT.",
+    dir: "the_worlds_end_2013",
+    images: [
+      {f:"the_worlds_end_2013_01_2048x1453.jpg",w:2048,h:1453},
+      {f:"the_worlds_end_2013_02_2048x1365.jpg",w:2048,h:1365},
+      {f:"the_worlds_end_2013_03_2048x1365.jpg",w:2048,h:1365},
+      {f:"the_worlds_end_2013_04_2048x1365.jpg",w:2048,h:1365},
+      {f:"the_worlds_end_2013_05_2048x1365.jpg",w:2048,h:1365},
+      {f:"the_worlds_end_2013_06_2048x1336.jpg",w:2048,h:1336},
+      {f:"the_worlds_end_2013_07_2250x956.jpg",w:2250,h:956},
+      {f:"the_worlds_end_2013_08_2250x956.jpg",w:2250,h:956},
+      {f:"the_worlds_end_2013_09_2250x956.jpg",w:2250,h:956},
+      {f:"the_worlds_end_2013_10_2250x956.jpg",w:2250,h:956}
+    ]
+  },
+  "mission_impossible_rogue_nation_2015": {
+    title: "Mission: Impossible - Rogue Nation",
+    year: 2015,
+    note: "Supporting role as Benji Dunn. Fifth MI film, directed by Christopher McQuarrie. 94% RT, $682M.",
+    dir: "mission_impossible_rogue_nation_2015",
+    images: [
+      {f:"mission_impossible_rogue_nation_2015_01_4234x2818.jpg",w:4234,h:2818},
+      {f:"mission_impossible_rogue_nation_2015_02_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_03_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_04_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_05_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_06_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_07_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_08_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_09_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_rogue_nation_2015_10_3840x2160.jpg",w:3840,h:2160}
+    ]
+  },
+  "star_trek_beyond_2016": {
+    title: "Star Trek Beyond",
+    year: 2016,
+    note: "Supporting role as Scotty. Co-wrote the screenplay with Doug Jung. Directed by Justin Lin. 86% RT. 10 verified images.",
+    dir: "star_trek_beyond_2016",
+    images: [
+      {f:"star_trek_beyond_2016_01.jpg",w:1208,h:1610},
+      {f:"star_trek_beyond_2016_02.jpg",w:900,h:377},
+      {f:"star_trek_beyond_2016_03.jpg",w:1895,h:779},
+      {f:"star_trek_beyond_2016_04.jpg",w:3500,h:2330},
+      {f:"star_trek_beyond_2016_05.jpg",w:1017,h:420},
+      {f:"star_trek_beyond_2016_06.jpg",w:1912,h:800},
+      {f:"star_trek_beyond_2016_07.jpg",w:1920,h:808},
+      {f:"star_trek_beyond_2016_08.jpg",w:1000,h:417},
+      {f:"star_trek_beyond_2016_09.jpg",w:1912,h:800},
+      {f:"star_trek_beyond_2016_10.jpg",w:1912,h:800}
+    ]
+  },
+  "mission_impossible_fallout_2018": {
+    title: "Mission: Impossible - Fallout",
+    year: 2018,
+    note: "Supporting role as Benji Dunn. Widely considered the best MI film. Directed by Christopher McQuarrie. 97% RT, $791M.",
+    dir: "mission_impossible_fallout_2018",
+    images: [
+      {f:"mission_impossible_fallout_2018_01_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_fallout_2018_02_3840x2160.jpg",w:3840,h:2160},
+      {f:"mission_impossible_fallout_2018_03_2048x1601.jpg",w:2048,h:1601},
+      {f:"mission_impossible_fallout_2018_04_2048x1332.jpg",w:2048,h:1332},
+      {f:"mission_impossible_fallout_2018_05_2048x1074.jpg",w:2048,h:1074},
+      {f:"mission_impossible_fallout_2018_06_1600x1027.jpg",w:1600,h:1027},
+      {f:"mission_impossible_fallout_2018_07_1920x1016.jpg",w:1920,h:1016},
+      {f:"mission_impossible_fallout_2018_08_1920x1012.jpg",w:1920,h:1012},
+      {f:"mission_impossible_fallout_2018_09_1920x861.jpg",w:1920,h:861},
+      {f:"mission_impossible_fallout_2018_10_1920x861.jpg",w:1920,h:861}
+    ]
+  }
+};
+
+// Build all flat image list for overlay navigation
+let allImages = [];
+let currentOverlayIdx = -1;
+
+function buildPage() {
+  const main = document.getElementById('main-content');
+  const nav = document.getElementById('movie-nav');
+  let html = '';
+  let navHtml = '';
+
+  for (const [key, movie] of Object.entries(MOVIES)) {
+    navHtml += `<a href="#${key}">${movie.title} (${movie.year})</a>`;
+
+    html += `<section class="movie-section" id="${key}">`;
+    html += `<div class="movie-header">`;
+    html += `<h2>${movie.title}</h2>`;
+    html += `<span class="meta">${movie.year} &middot; ${movie.images.length} stills &middot; ${movie.note}</span>`;
+    html += `</div>`;
+    html += `<div class="grid">`;
+
+    movie.images.forEach((img, i) => {
+      const src = `${movie.dir}/${img.f}`;
+      const globalIdx = allImages.length;
+      allImages.push({ src, movie: movie.title, year: movie.year, num: i + 1, total: movie.images.length, w: img.w, h: img.h });
+
+      html += `<div class="thumb" onclick="openOverlay(${globalIdx})">`;
+      html += `<img src="${src}" alt="${movie.title} still ${i+1}" loading="lazy" onload="this.classList.remove('loading')" class="loading">`;
+      html += `<span class="img-num">#${i+1}</span>`;
+      html += `<span class="img-res">${img.w}x${img.h}</span>`;
+      html += `</div>`;
+    });
+
+    html += `</div></section>`;
+  }
+
+  main.innerHTML = html;
+  nav.innerHTML = navHtml;
+}
+
+function openOverlay(idx) {
+  currentOverlayIdx = idx;
+  const img = allImages[idx];
+  const overlay = document.getElementById('overlay');
+  document.getElementById('overlay-img').src = img.src;
+  document.getElementById('overlay-info').innerHTML = `<strong>${img.movie}</strong> (${img.year}) &mdash; Still ${img.num} of ${img.total} &mdash; ${img.w}x${img.h}`;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOverlay() {
+  document.getElementById('overlay').classList.remove('active');
+  document.body.style.overflow = '';
+  currentOverlayIdx = -1;
+}
+
+function navigateOverlay(dir) {
+  if (currentOverlayIdx < 0) return;
+  let next = currentOverlayIdx + dir;
+  if (next < 0) next = allImages.length - 1;
+  if (next >= allImages.length) next = 0;
+  openOverlay(next);
+}
+
+// Event listeners
+document.getElementById('overlay').addEventListener('click', function(e) {
+  if (e.target === this || e.target.id === 'overlay-img') {
+    closeOverlay();
+  }
+});
+
+document.getElementById('prev-btn').addEventListener('click', function(e) {
+  e.stopPropagation();
+  navigateOverlay(-1);
+});
+
+document.getElementById('next-btn').addEventListener('click', function(e) {
+  e.stopPropagation();
+  navigateOverlay(1);
+});
+
+document.addEventListener('keydown', function(e) {
+  if (currentOverlayIdx < 0) return;
+  if (e.key === 'Escape') closeOverlay();
+  if (e.key === 'ArrowLeft') navigateOverlay(-1);
+  if (e.key === 'ArrowRight') navigateOverlay(1);
+});
+
+// Build the page
+buildPage();
+</script>
+
+</body>
+</html>
