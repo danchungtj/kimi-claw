@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Dashboard — Teacher Dan</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dash-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .stats {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--teal-500);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 160px;
+        }
+        .stat .num { font-size: 28px; font-weight: 700; color: var(--teal-700); }
+        .stat .lbl { font-size: 13px; color: var(--ink-500); }
+
+        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+        .tool-btn {
+            background: var(--teal-700);
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tool-btn:hover { background: var(--teal-500); }
+        .tool-btn.secondary { background: #fff; color: var(--teal-700); border: 1px solid var(--teal-500); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        thead { background: var(--teal-50); }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+            vertical-align: top;
+        }
+        th { color: var(--teal-700); font-weight: 600; white-space: nowrap; }
+        td.cell-text { white-space: pre-wrap; max-width: 360px; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--teal-50); }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: var(--ink-500);
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .filter-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .filter-row input, .filter-row select {
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .filter-row input { flex: 1; min-width: 200px; }
+
+        .del-btn {
+            background: #fff;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .del-btn:hover { background: #e74c3c; color: #fff; }
+
+        .container { max-width: 100% !important; padding: 24px 32px; }
+        .stats { justify-content: flex-start; }
+        .stat { min-width: 180px; }
+        td.cell-text { max-width: 520px; }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">Survey Dashboard · Teacher Dan</div>
+        <a class="lang-btn" href="index.html">← Survey form</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="dash-header">
+        <h1 style="margin:0">All submissions</h1>
+        <div class="toolbar">
+            <button class="tool-btn" id="refresh-btn">↻ Refresh</button>
+            <button class="tool-btn" id="csv-btn">⤓ Download CSV</button>
+        </div>
+    </div>
+
+    <div class="stats" id="stats">
+        <div class="stat"><div class="num" id="stat-total">—</div><div class="lbl">Total submissions</div></div>
+        <div class="stat"><div class="num" id="stat-24h">—</div><div class="lbl">Last 24 hours</div></div>
+        <div class="stat"><div class="num" id="stat-zh">—</div><div class="lbl">中文 submissions</div></div>
+    </div>
+
+    <div class="filter-row">
+        <input type="search" id="filter-text" placeholder="Search any text…">
+        <select id="filter-lang">
+            <option value="">All languages</option>
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+        </select>
+        <select id="filter-q2">
+            <option value="">Q2: all quiz opinions</option>
+            <option value="too_easy">Q2: too easy</option>
+            <option value="perfect">Q2: perfect</option>
+            <option value="a_bit_hard">Q2: a bit hard</option>
+            <option value="way_too_hard">Q2: way too hard</option>
+        </select>
+        <select id="filter-q6">
+            <option value="">Q6: all preferences</option>
+            <option value="more_lectures">Q6: more lectures</option>
+            <option value="perfect_balance">Q6: balance</option>
+            <option value="more_doing">Q6: more doing</option>
+        </select>
+    </div>
+
+    <div id="table-wrap">
+        <div class="empty" id="empty-msg">Loading submissions…</div>
+    </div>
+
+</main>
+
+<script>
+(() => {
+    const LABELS = {
+        q1_vpn_access: {
+            yes: "Yes, always", sometimes: "Sometimes", no: "Always needs VPN"
+        },
+        q2_quiz_difficulty: {
+            too_easy: "Too easy", perfect: "Perfect",
+            a_bit_hard: "A bit hard", way_too_hard: "Way too hard"
+        },
+        q6_lecture_vs_doing: {
+            more_lectures: "More lectures", perfect_balance: "Balance",
+            more_doing: "More doing"
+        }
+    };
+    const Q_HEADERS = [
+        ["submitted_at",          "Submitted"],
+        ["language",              "Lang"],
+        ["q1_vpn_access",         "Q1 VPN"],
+        ["q2_quiz_difficulty",    "Q2 Quiz"],
+        ["q3_class_structure",    "Q3 Class structure"],
+        ["q4_teaching_pages",     "Q4 Teaching pages"],
+        ["q5_trae_training",      "Q5 Trae training"],
+        ["q6_lecture_vs_doing",   "Q6 Lectures vs doing"],
+        ["q7_suggestions_for_dan","Q7 Suggestions for Dan"]
+    ];
+    const TEXT_KEYS = new Set([
+        "q3_class_structure","q4_teaching_pages","q5_trae_training","q7_suggestions_for_dan"
+    ]);
+
+    let all = [];
+
+    async function load() {
+        const wrap = document.getElementById("table-wrap");
+        wrap.innerHTML = '<div class="empty">Loading submissions…</div>';
+        try {
+            const res = await fetch("/api/list");
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const data = await res.json();
+            all = data.submissions || [];
+            render();
+        } catch (err) {
+            wrap.innerHTML = `<div class="empty">Failed to load: ${err.message}</div>`;
+        }
+    }
+
+    function render() {
+        // Stats
+        document.getElementById("stat-total").textContent = all.length;
+        const dayAgo = Date.now() - 86400_000;
+        const last24 = all.filter(r => new Date(r.submitted_at + "Z").getTime() > dayAgo).length;
+        document.getElementById("stat-24h").textContent = last24;
+        document.getElementById("stat-zh").textContent =
+            all.filter(r => r.language === "zh").length;
+
+        // Filters
+        const q = document.getElementById("filter-text").value.toLowerCase().trim();
+        const lang = document.getElementById("filter-lang").value;
+        const q2 = document.getElementById("filter-q2").value;
+        const q6 = document.getElementById("filter-q6").value;
+        const filtered = all.filter(r => {
+            if (lang && r.language !== lang) return false;
+            if (q2 && r.q2_quiz_difficulty !== q2) return false;
+            if (q6 && r.q6_lecture_vs_doing !== q6) return false;
+            if (q) {
+                const hay = Object.values(r).join(" ").toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        // Table
+        const wrap = document.getElementById("table-wrap");
+        if (filtered.length === 0) {
+            wrap.innerHTML = '<div class="empty">No submissions match your filters.</div>';
+            return;
+        }
+
+        let html = '<table><thead><tr>';
+        for (const [, h] of Q_HEADERS) html += `<th>${h}</th>`;
+        html += '<th>Actions</th>';
+        html += '</tr></thead><tbody>';
+
+        for (const r of filtered) {
+            html += '<tr>';
+            for (const [key] of Q_HEADERS) {
+                const v = r[key];
+                let display;
+                if (v === null || v === undefined || v === "") {
+                    display = '<span style="color:var(--ink-300)">—</span>';
+                } else if (LABELS[key] && LABELS[key][v]) {
+                    display = LABELS[key][v];
+                } else if (key === "submitted_at") {
+                    display = new Date(v + "Z").toLocaleString();
+                } else if (key === "language") {
+                    display = v === "zh" ? "中文" : "EN";
+                } else if (TEXT_KEYS.has(key)) {
+                    display = `<td class="cell-text">${escHtml(v)}</td>`.replace(/^<td[^>]*>|<\/td>$/g, "");
+                } else {
+                    display = escHtml(v);
+                }
+                const cls = TEXT_KEYS.has(key) ? ' class="cell-text"' : '';
+                html += `<td${cls}>${display}</td>`;
+            }
+            html += `<td><button class="del-btn" onclick="deleteRow(${r.id})">Delete</button></td>`;
+            html += '</tr>';
+        }
+        html += '</tbody></table>';
+        wrap.innerHTML = html;
+    }
+
+    function escHtml(s) {
+        return String(s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function csvEscape(s) {
+        if (s === null || s === undefined) return "";
+        s = String(s);
+        if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+    }
+
+    function downloadCsv() {
+        const headers = Q_HEADERS.map(([, h]) => h);
+        const lines = [headers.map(csvEscape).join(",")];
+        for (const r of all) {
+            lines.push(Q_HEADERS.map(([k]) => {
+                const v = r[k];
+                if (LABELS[k] && LABELS[k][v]) return LABELS[k][v];
+                return v == null ? "" : v;
+            }).map(csvEscape).join(","));
+        }
+        const csv = "\uFEFF" + lines.join("\r\n");  // BOM so Excel reads UTF-8
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `survey-submissions-${new Date().toISOString().slice(0,10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    window.deleteRow = async function(id) {
+        if (!confirm(`Delete submission #${id}? This cannot be undone.`)) return;
+        try {
+            const res = await fetch("/api/delete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id })
+            });
+            if (!res.ok) {
+                const d = await res.json().catch(() => ({}));
+                alert("Delete failed: " + (d.error || res.status));
+                return;
+            }
+            load();
+        } catch (err) {
+            alert("Delete failed: " + err.message);
+        }
+    };
+
+    document.getElementById("refresh-btn").addEventListener("click", load);
+    document.getElementById("csv-btn").addEventListener("click", downloadCsv);
+    document.getElementById("filter-text").addEventListener("input", render);
+    document.getElementById("filter-lang").addEventListener("change", render);
+    document.getElementById("filter-q2").addEventListener("change", render);
+    document.getElementById("filter-q6").addEventListener("change", render);
+
+    load();
+    // Auto-refresh every 30 seconds so dashboard reflects new submissions.
+    setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>

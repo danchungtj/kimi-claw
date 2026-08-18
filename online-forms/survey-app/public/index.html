@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Coding Class — Student Feedback Survey / 学生反馈问卷</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            <span class="en">AI Coding Class — Student Feedback</span>
+            <span class="zh">AI 编程课 — 学生反馈问卷</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" id="btn-en" class="lang-btn active" aria-pressed="true">EN</button>
+            <span class="lang-divider">|</span>
+            <button type="button" id="btn-zh" class="lang-btn" aria-pressed="false">中文</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro en">
+        <h1>Help me improve the class</h1>
+        <p>This survey takes about <strong>10 minutes</strong>. Every question is optional — leave anything blank if you'd rather not answer. There are no required fields.</p>
+    </section>
+    <section class="intro zh">
+        <h1>帮我把课教得更好</h1>
+        <p>本问卷大约需要 <strong>10 分钟</strong>。所有问题都是可选的 — 如果不想回答任何一题，直接跳过即可。没有必填项。</p>
+    </section>
+
+    <aside class="anonymity en">
+        <strong>You are completely anonymous.</strong>
+        No name, email, IP address, or any identifying information is collected or stored. The dashboard Teacher Dan sees contains only your answers — nothing about who you are.
+    </aside>
+    <aside class="anonymity zh">
+        <strong>完全匿名。</strong>
+        不收集、不存储任何姓名、邮箱、IP 地址或身份信息。Teacher Dan 看到的问卷结果里只有你的回答 — 没有任何关于你是谁的信息。
+    </aside>
+
+    <form id="survey-form" novalidate>
+
+        <!-- Q1 -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">1.</span>
+                <span class="en">Are you able to access the class website without a VPN?</span>
+                <span class="zh">你能在不使用 VPN 的情况下访问课程网站吗？</span>
+            </div>
+            <div class="radios en">
+                <label><input type="radio" name="q1_vpn_access" value="yes"> Yes, always</label>
+                <label><input type="radio" name="q1_vpn_access" value="sometimes"> Sometimes (works on some networks)</label>
+                <label><input type="radio" name="q1_vpn_access" value="no"> No, I always need a VPN</label>
+            </div>
+            <div class="radios zh">
+                <label><input type="radio" name="q1_vpn_access" value="yes"> 可以，每次都行</label>
+                <label><input type="radio" name="q1_vpn_access" value="sometimes"> 有时候可以（取决于网络）</label>
+                <label><input type="radio" name="q1_vpn_access" value="no"> 不行，每次都要 VPN</label>
+            </div>
+        </section>
+
+        <!-- Q2 -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">2.</span>
+                <span class="en">What did you think of the quizzes?</span>
+                <span class="zh">你觉得小测难度如何？</span>
+            </div>
+            <div class="radios en">
+                <label><input type="radio" name="q2_quiz_difficulty" value="too_easy"> Too easy</label>
+                <label><input type="radio" name="q2_quiz_difficulty" value="perfect"> Perfect difficulty</label>
+                <label><input type="radio" name="q2_quiz_difficulty" value="a_bit_hard"> A bit hard</label>
+                <label><input type="radio" name="q2_quiz_difficulty" value="way_too_hard"> Way too hard</label>
+            </div>
+            <div class="radios zh">
+                <label><input type="radio" name="q2_quiz_difficulty" value="too_easy"> 太简单了</label>
+                <label><input type="radio" name="q2_quiz_difficulty" value="perfect"> 难度刚好</label>
+                <label><input type="radio" name="q2_quiz_difficulty" value="a_bit_hard"> 有点难</label>
+                <label><input type="radio" name="q2_quiz_difficulty" value="way_too_hard"> 太难了</label>
+            </div>
+        </section>
+
+        <!-- Q3 -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">3.</span>
+                <span class="en">What did you think of the class structure (read teaching pages, then build)? How would you change it?</span>
+                <span class="zh">你对课程结构（先读教学页，再动手做项目）有什么看法？你会怎么调整？</span>
+            </div>
+            <textarea name="q3_class_structure" rows="4" maxlength="5000"
+                data-placeholder-en="Your thoughts on the read-then-build structure and any ideas for changing it…"
+                data-placeholder-zh="你对"先读后做"这种结构的看法，以及调整建议……"></textarea>
+        </section>
+
+        <!-- Q4 -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">4.</span>
+                <span class="en">What did you think of the teaching pages?</span>
+                <span class="zh">你对教学页有什么评价？</span>
+            </div>
+            <textarea name="q4_teaching_pages" rows="4" maxlength="5000"
+                data-placeholder-en="What worked, what didn't, what you'd add or cut…"
+                data-placeholder-zh="哪些写得好，哪些写得不好，你想加什么、删什么……"></textarea>
+        </section>
+
+        <!-- Q5 -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">5.</span>
+                <span class="en">What did you think of your training on how to use the Trae IDE?</span>
+                <span class="zh">你觉得关于 Trae IDE 的培训怎么样？</span>
+            </div>
+            <textarea name="q5_trae_training" rows="4" maxlength="5000"
+                data-placeholder-en="Did the Trae training prepare you well, or did you feel lost when you started building?"
+                data-placeholder-zh="Trae 培训是否让你准备充分？开始做项目时是否感到迷茫？"></textarea>
+        </section>
+
+        <!-- Q6 -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">6.</span>
+                <span class="en">Do you want more lectures explaining how the technology works, or do you prefer learning by doing?</span>
+                <span class="zh">你想要更多讲解技术原理的课，还是更喜欢边做边学？</span>
+            </div>
+            <div class="radios en">
+                <label><input type="radio" name="q6_lecture_vs_doing" value="more_lectures"> More lectures please</label>
+                <label><input type="radio" name="q6_lecture_vs_doing" value="perfect_balance"> The current balance is perfect</label>
+                <label><input type="radio" name="q6_lecture_vs_doing" value="more_doing"> More learning by doing, fewer lectures</label>
+            </div>
+            <div class="radios zh">
+                <label><input type="radio" name="q6_lecture_vs_doing" value="more_lectures"> 希望多一点讲课</label>
+                <label><input type="radio" name="q6_lecture_vs_doing" value="perfect_balance"> 现在这种比例刚好</label>
+                <label><input type="radio" name="q6_lecture_vs_doing" value="more_doing"> 少讲课，多动手做</label>
+            </div>
+        </section>
+
+        <!-- Q7 -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">7.</span>
+                <span class="en">Any suggestions for Teacher Dan?</span>
+                <span class="zh">有什么想对 Teacher Dan 说的？</span>
+            </div>
+            <textarea name="q7_suggestions_for_dan" rows="4" maxlength="5000"
+                data-placeholder-en="Anything you'd like to share — constructive feedback, things that helped you, things that didn't…"
+                data-placeholder-zh="任何你想说的 — 建设性的反馈、对你有帮助的、没帮助的都可以……"></textarea>
+        </section>
+
+        <div class="submit-row">
+            <button type="submit" id="submit-btn" class="submit-btn en">Submit feedback</button>
+            <button type="submit" id="submit-btn-zh" class="submit-btn zh">提交反馈</button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="footer en">
+        Your answers go directly into a private database. Only Teacher Dan sees them.
+    </p>
+    <p class="footer zh">
+        你的回答直接存入一个私人数据库，只有 Teacher Dan 能看到。
+    </p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

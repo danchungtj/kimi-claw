@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Spotlight Dashboard — Teacher Dan</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dash-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .stats {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .stat {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--teal-500);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 160px;
+        }
+        .stat.stat-private { border-left-color: #e74c3c; }
+        .stat.stat-publish { border-left-color: #2e7d32; }
+        .stat .num { font-size: 28px; font-weight: 700; color: var(--teal-700); }
+        .stat.stat-private .num { color: #b23a48; }
+        .stat.stat-publish .num { color: #2e7d32; }
+        .stat .lbl { font-size: 13px; color: var(--ink-500); }
+
+        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+        .tool-btn {
+            background: var(--teal-700);
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tool-btn:hover { background: var(--teal-500); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+        thead { background: var(--teal-50); }
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+            vertical-align: top;
+        }
+        th { color: var(--teal-700); font-weight: 600; white-space: nowrap; }
+        td.cell-text { white-space: pre-wrap; max-width: 360px; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: var(--teal-50); }
+        tr.row-private td { background: #fff5f5; }
+        tr.row-private:hover td { background: #ffe8e8; }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: var(--ink-500);
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .filter-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .filter-row input, .filter-row select {
+            padding: 8px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+        }
+        .filter-row input { flex: 1; min-width: 200px; }
+
+        .del-btn {
+            background: #fff;
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .del-btn:hover { background: #e74c3c; color: #fff; }
+
+        .private-tag {
+            display: inline-block;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .publish-tag {
+            display: inline-block;
+            background: #2e7d32;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        .container { max-width: 100% !important; padding: 24px 32px; }
+        .stats { justify-content: flex-start; }
+        .stat { min-width: 180px; }
+        td.cell-text { max-width: 520px; }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">Alumni Spotlight Dashboard · Teacher Dan</div>
+        <a class="lang-btn" href="index.html">← Alumni form</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="dash-header">
+        <h1 style="margin:0">All submissions</h1>
+        <div class="toolbar">
+            <button class="tool-btn" id="refresh-btn">↻ Refresh</button>
+            <button class="tool-btn" id="csv-btn">⤓ Download CSV</button>
+        </div>
+    </div>
+
+    <div class="stats" id="stats">
+        <div class="stat"><div class="num" id="stat-total">—</div><div class="lbl">Total submissions</div></div>
+        <div class="stat stat-publish"><div class="num" id="stat-publish">—</div><div class="lbl">Publishable (consent = Yes)</div></div>
+        <div class="stat stat-private"><div class="num" id="stat-private">—</div><div class="lbl">Private (consent = No / blank)</div></div>
+    </div>
+
+    <div class="filter-row">
+        <input type="search" id="filter-text" placeholder="Search name, university, accomplishments, wisdom…">
+        <select id="filter-year">
+            <option value="">All graduation years</option>
+            <!-- 2014-2023 options injected by JS -->
+        </select>
+        <select id="filter-consent">
+            <option value="">All consent</option>
+            <option value="yes">Consent: Yes</option>
+            <option value="no">Consent: No / blank</option>
+        </select>
+    </div>
+
+    <div id="table-wrap">
+        <div class="empty" id="empty-msg">Loading submissions…</div>
+    </div>
+
+</main>
+
+<script>
+(() => {
+    // Inject year-filter options (2014-2023).
+    const yearFilter = document.getElementById("filter-year");
+    for (let y = 2023; y >= 2014; y--) {
+        const opt = document.createElement("option");
+        opt.value = String(y);
+        opt.textContent = String(y);
+        yearFilter.appendChild(opt);
+    }
+
+    const Q_HEADERS = [
+        ["submitted_at",      "Submitted"],
+        ["language",          "Lang"],
+        ["english_name",      "Name"],
+        ["graduation_year",   "Year"],
+        ["universities",      "Universities & studies"],
+        ["accomplishments",   "Accomplishments"],
+        ["wisdom",            "Wisdom quote"],
+        ["marketing_consent", "Consent"]
+    ];
+    const TEXT_KEYS = new Set(["universities", "accomplishments", "wisdom"]);
+
+    let all = [];
+
+    async function load() {
+        const wrap = document.getElementById("table-wrap");
+        wrap.innerHTML = '<div class="empty">Loading submissions…</div>';
+        try {
+            const res = await fetch("/api/list");
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const data = await res.json();
+            all = data.submissions || [];
+            render();
+        } catch (err) {
+            wrap.innerHTML = `<div class="empty">Failed to load: ${err.message}</div>`;
+        }
+    }
+
+    function isPublishable(r) { return r.marketing_consent === "yes"; }
+
+    function render() {
+        // Stats
+        document.getElementById("stat-total").textContent = all.length;
+        document.getElementById("stat-publish").textContent = all.filter(isPublishable).length;
+        document.getElementById("stat-private").textContent = all.filter(r => !isPublishable(r)).length;
+
+        // Filters
+        const q = document.getElementById("filter-text").value.toLowerCase().trim();
+        const year = document.getElementById("filter-year").value;
+        const consent = document.getElementById("filter-consent").value;
+        const filtered = all.filter(r => {
+            if (year && r.graduation_year !== year) return false;
+            if (consent === "yes" && !isPublishable(r)) return false;
+            if (consent === "no"  &&  isPublishable(r)) return false;
+            if (q) {
+                const hay = Object.values(r).join(" ").toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        // Table
+        const wrap = document.getElementById("table-wrap");
+        if (filtered.length === 0) {
+            wrap.innerHTML = '<div class="empty">No submissions match your filters.</div>';
+            return;
+        }
+
+        let html = '<table><thead><tr>';
+        for (const [, h] of Q_HEADERS) html += `<th>${h}</th>`;
+        html += '<th>Actions</th>';
+        html += '</tr></thead><tbody>';
+
+        for (const r of filtered) {
+            const pub = isPublishable(r);
+            html += `<tr class="${pub ? '' : 'row-private'}">`;
+            for (const [key] of Q_HEADERS) {
+                const v = r[key];
+                let display;
+                if (v === null || v === undefined || v === "") {
+                    display = '<span style="color:var(--ink-300)">—</span>';
+                } else if (key === "submitted_at") {
+                    display = new Date(v + "Z").toLocaleString();
+                } else if (key === "language") {
+                    display = v === "zh" ? "中文" : "EN";
+                } else if (key === "marketing_consent") {
+                    display = pub
+                        ? '<span class="publish-tag">YES — publishable</span>'
+                        : '<span class="private-tag">PRIVATE — DO NOT PUBLISH</span>';
+                } else if (TEXT_KEYS.has(key)) {
+                    display = escHtml(v);
+                } else {
+                    display = escHtml(v);
+                }
+                const cls = TEXT_KEYS.has(key) ? ' class="cell-text"' : '';
+                html += `<td${cls}>${display}</td>`;
+            }
+            html += `<td><button class="del-btn" onclick="deleteRow(${r.id})">Delete</button></td>`;
+            html += '</tr>';
+        }
+        html += '</tbody></table>';
+        wrap.innerHTML = html;
+    }
+
+    function escHtml(s) {
+        return String(s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function csvEscape(s) {
+        if (s === null || s === undefined) return "";
+        s = String(s);
+        if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+    }
+
+    function downloadCsv() {
+        const headers = Q_HEADERS.map(([, h]) => h);
+        const lines = [headers.map(csvEscape).join(",")];
+        for (const r of all) {
+            lines.push(Q_HEADERS.map(([k]) => {
+                if (k === "marketing_consent") {
+                    return isPublishable(r) ? "yes" : "no";
+                }
+                const v = r[k];
+                return v == null ? "" : v;
+            }).map(csvEscape).join(","));
+        }
+        const csv = "\uFEFF" + lines.join("\r\n");  // BOM so Excel reads UTF-8
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `alumni-submissions-${new Date().toISOString().slice(0,10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    window.deleteRow = async function(id) {
+        if (!confirm(`Delete alumni submission #${id}? This cannot be undone.`)) return;
+        try {
+            const res = await fetch("/api/delete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ id })
+            });
+            if (!res.ok) {
+                const d = await res.json().catch(() => ({}));
+                alert("Delete failed: " + (d.error || res.status));
+                return;
+            }
+            load();
+        } catch (err) {
+            alert("Delete failed: " + err.message);
+        }
+    };
+
+    document.getElementById("refresh-btn").addEventListener("click", load);
+    document.getElementById("csv-btn").addEventListener("click", downloadCsv);
+    document.getElementById("filter-text").addEventListener("input", render);
+    document.getElementById("filter-year").addEventListener("change", render);
+    document.getElementById("filter-consent").addEventListener("change", render);
+
+    load();
+    // Auto-refresh every 30 seconds so dashboard reflects new submissions.
+    setInterval(load, 30000);
+})();
+</script>
+</body>
+</html>

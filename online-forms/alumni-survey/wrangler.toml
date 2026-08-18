@@ -1,0 +1,12 @@
+# Cloudflare Pages project config for the TEHS Alumni Spotlight Survey.
+# Run locally:  npx wrangler pages dev ./public
+# Deploy:       npx wrangler pages deploy ./public --project-name=alumni-survey
+
+name = "alumni-survey"
+compatibility_date = "2026-04-01"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding       = "survey_db"
+database_name = "survey-db"
+database_id   = "d790d359-323b-4070-9ac0-ee599f692ef1"

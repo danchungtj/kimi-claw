@@ -4,5 +4,5 @@ Atomic Habits: by James Clear
 
 Meditations by Marcus Aurelius
 
-Predictably Irrational: The Hidden Forces That Shape Our Decisions (Dan Ariely)
+4th Turning by William Strauss and Neil Howe
 

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEHS Alumni Spotlight — Where Are They Now? / 校友近况</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">
+            <span class="en">TEHS Alumni Spotlight</span>
+            <span class="zh">TEHS 校友近况</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" id="btn-en" class="lang-btn active" aria-pressed="true">EN</button>
+            <span class="lang-divider">|</span>
+            <button type="button" id="btn-zh" class="lang-btn" aria-pressed="false">中文</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="intro en">
+        <h1>Where are you now?</h1>
+        <p>We are building a page to celebrate what TEHS alumni have gone on to do. Take a few minutes to tell us your story — your universities, your accomplishments, and a piece of wisdom you'd pass on to future students.</p>
+    </section>
+    <section class="intro zh">
+        <h1>你现在在做什么？</h1>
+        <p>我们正在做一个页面，展示 TEHS 校友们的成就。请花几分钟时间，告诉我们你的故事 — 你就读的大学、你引以为傲的成就，以及一句想送给学弟学妹的话。</p>
+    </section>
+
+    <aside class="anonymity en">
+        <strong>Only your English name and graduation year are required</strong> — everything else is optional. Only Teacher Dan sees your answers. If you choose <strong>No</strong> on the consent question, your information will remain <strong>private</strong> and will never be published or used in school marketing materials.
+    </aside>
+    <aside class="anonymity zh">
+        <strong>只有英文姓名和毕业年份是必填项</strong> — 其余都可以不填。只有 Teacher Dan 能看到你的回答。如果你在同意一题选择 <strong>"否"</strong>，你的所有信息将<strong>保持私密</strong>，不会被发布，也不会用于学校的宣传材料。
+    </aside>
+
+    <form id="survey-form" novalidate>
+
+        <!-- Q1: English name (required) -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">1.</span>
+                <span class="en">English Name<span class="req">*</span><span class="req-hint en">(required)</span></span>
+                <span class="zh">英文姓名<span class="req">*</span><span class="req-hint zh">（必填）</span></span>
+            </div>
+            <input type="text" name="english_name" maxlength="200"
+                data-placeholder-en="e.g. Jacob"
+                data-placeholder-zh="例如：张伟">
+        </section>
+
+        <!-- Q2: Graduation year (required) -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">2.</span>
+                <span class="en">Graduation Year<span class="req">*</span><span class="req-hint en">(required)</span></span>
+                <span class="zh">毕业年份<span class="req">*</span><span class="req-hint zh">（必填）</span></span>
+            </div>
+            <select name="graduation_year" id="graduation-year">
+                <option value="" data-placeholder="true">—</option>
+                <!-- 2014-2023 options injected by app.js -->
+            </select>
+        </section>
+
+        <!-- Q3: Universities -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">3.</span>
+                <span class="en">Universities attended and what you studied</span>
+                <span class="zh">就读的大学及你的专业</span>
+            </div>
+            <textarea name="universities" rows="4" maxlength="5000"
+                data-placeholder-en="e.g. New York University — B.S. in Computer Science; Tsinghua University — M.Eng in Data Science"
+                data-placeholder-zh="例如：纽约大学 — 计算机科学学士；清华大学 — 数据工程硕士"></textarea>
+        </section>
+
+        <!-- Q4: Accomplishments -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">4.</span>
+                <span class="en">What accomplishments are you proud of?</span>
+                <span class="zh">你引以为傲的成就有哪些？</span>
+            </div>
+            <textarea name="accomplishments" rows="4" maxlength="5000"
+                data-placeholder-en="Awards, projects, jobs, research, anything you're proud of…"
+                data-placeholder-zh="奖项、项目、工作、研究，任何让你自豪的事……"></textarea>
+        </section>
+
+        <!-- Q5: Wisdom -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">5.</span>
+                <span class="en">Wisdom you want to tell our future students (a quote)</span>
+                <span class="zh">你想给学弟学妹的一句话</span>
+            </div>
+            <textarea name="wisdom" rows="3" maxlength="5000"
+                data-placeholder-en="One line of advice you wish you'd heard as a TEHS student…"
+                data-placeholder-zh="一句你希望在 TEHS 时就听到的话……"></textarea>
+        </section>
+
+        <!-- Q6: Marketing consent (optional, defaults private) -->
+        <section class="question">
+            <div class="q-title">
+                <span class="q-num">6.</span>
+                <span class="en">Can this information be included in future marketing materials for the school?</span>
+                <span class="zh">这些信息可以用于学校未来的宣传材料吗？</span>
+            </div>
+            <div class="radios en">
+                <label><input type="radio" name="marketing_consent" value="yes"> Yes — you may feature me</label>
+                <label><input type="radio" name="marketing_consent" value="no"> No — keep my info private</label>
+            </div>
+            <div class="radios zh">
+                <label><input type="radio" name="marketing_consent" value="yes"> 可以 — 可以展示我的信息</label>
+                <label><input type="radio" name="marketing_consent" value="no"> 不可以 — 请保密我的信息</label>
+            </div>
+            <p class="consent-note en">
+                If you choose <strong>No</strong> (or skip this question), all your information will remain private and will never be published or used in any school marketing.
+            </p>
+            <p class="consent-note zh">
+                如果你选择 <strong>"否"</strong>（或不回答这一题），你的所有信息都会保持私密，不会被发布，也不会用于任何学校宣传。
+            </p>
+        </section>
+
+        <div class="submit-row">
+            <button type="submit" id="submit-btn" class="submit-btn en">Submit your update</button>
+            <button type="submit" id="submit-btn-zh" class="submit-btn zh">提交</button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="footer en">
+        Your answers go directly into a private database. Only Teacher Dan sees them.
+    </p>
+    <p class="footer zh">
+        你的回答直接存入一个私人数据库，只有 Teacher Dan 能看到。
+    </p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

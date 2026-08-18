@@ -29,6 +29,8 @@ Without this header, Python's `urllib` gets **HTTP 403 Forbidden**. The `curl` c
 2. **SSL errors with Python urllib**: Some movies trigger `SSL: UNEXPECTED_EOF_WHILE_READING` errors. Workaround: use `curl` subprocess instead.
 3. **Some image URLs timeout**: Random URLs from m.media-amazon.com may hang. The download script handles this with timeouts and skips failures.
 4. **Image count varies widely**: Popular movies (Thor, Deadpool) have 400–700+ images. Older/obscure movies may have only 10–20. Always check `totalCount`.
+5. **Top images by resolution may be misattributed**: The highest-resolution stills (5000+ px) are sometimes from completely different movies. CRITICAL: Always visually verify the top few downloaded images before finalizing. If the first few look wrong, skip them and take from further down the list. (Found with MI Fallout tt4912910 — top 4 stills at 5300px were from random movies, correct stills started around position #6-11.)
+6. **Wrong IMDb IDs**: Double-check every IMDb ID before fetching. `tt3531824` was Nerve (2016), not MI Fallout. The correct ID for MI Fallout is `tt4912910`. Always verify the title returned matches the expected movie.
 
 ### Image Types
 | Type | Filter for Study? | Notes |
