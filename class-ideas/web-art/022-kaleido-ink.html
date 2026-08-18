@@ -53,29 +53,13 @@ h1{
   font-size:clamp(15px,2.6vw,24px);
   letter-spacing:.42em;
 }
-.hint{
-  position:fixed;
-  left:clamp(14px,3vw,28px);
-  top:clamp(54px,8.5vw,86px);
-  font-size:11px;
-  letter-spacing:.18em;
-  color:var(--fg-soft);
-  pointer-events:none;
-  z-index:3;
-  max-width:70vw;
-  line-height:1.7;
-}
-.caption{
-  position:fixed;
-  right:clamp(14px,3vw,28px);
-  top:clamp(54px,8.5vw,86px);
-  font-size:10px;
-  letter-spacing:.3em;
-  color:var(--fg-soft);
-  pointer-events:none;
-  z-index:3;
-  text-align:right;
-  line-height:1.8;
+body.square #stage{
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:92vmin;
+  height:92vmin;
+  box-shadow:0 0 0 1px var(--line);
 }
 .deck{
   position:fixed;
@@ -140,10 +124,8 @@ h1{
 <canvas id="stage"></canvas>
 
 <div class="hud">
-  <h1>KALEIDO&nbsp;INK</h1>
+  <h1>QQ's&nbsp;PAINT&nbsp;STUDIO</h1>
 </div>
-<p class="hint" id="hintText">draw anywhere — the glass multiplies every line 8-fold</p>
-<div class="caption" id="capText">8-FOLD MIRROR<br>PAPER · INK · ROTATION</div>
 
 <div class="deck">
   <div class="deck-row">
@@ -175,6 +157,9 @@ h1{
     <input type="range" id="size" class="sld" min="2" max="32" step="1" value="9">
   </div>
   <div class="deck-row">
+    <button id="rect" class="pill on" aria-pressed="true">RECT</button>
+    <button id="square" class="pill" aria-pressed="false">SQUARE</button>
+    <span class="sep"></span>
     <button id="paper" class="pill" aria-pressed="false">PAPER</button>
     <button id="spin" class="pill" aria-pressed="false">SPIN</button>
     <button id="glow" class="pill" aria-pressed="false">GLOW</button>
@@ -191,7 +176,7 @@ h1{
 var stage=document.getElementById('stage');
 var ctx=stage.getContext('2d');
 var ink=document.createElement('canvas');
-var inkCtx=ink.getContext('2d');
+var inkCtx=ink.getContext('2d',{willReadFrequently:true});
 
 var W=0,H=0,DPR=1;
 var paper='#f3ead8';
@@ -206,6 +191,7 @@ var fold=8;
 var brushSize=9;
 var glow=false;
 var undoStack=[];
+var aspect='rect';
 
 function fit(){
   undoStack=[];
@@ -213,7 +199,13 @@ function fit(){
   old.width=ink.width;old.height=ink.height;
   if(old.width>0&&old.height>0){old.getContext('2d').drawImage(ink,0,0);}
   DPR=Math.min(window.devicePixelRatio||1,2);
-  W=window.innerWidth;H=window.innerHeight;
+  if(aspect==='square'){
+    W=Math.round(Math.min(window.innerWidth,window.innerHeight)*0.92);
+    H=W;
+  }else{
+    W=window.innerWidth;H=window.innerHeight;
+  }
+  document.body.classList.toggle('square',aspect==='square');
   stage.width=Math.max(1,Math.round(W*DPR));
   stage.height=Math.max(1,Math.round(H*DPR));
   ink.width=stage.width;ink.height=stage.height;
@@ -287,7 +279,7 @@ function frame(now){
     ctx.restore();
   }
   ctx.restore();
-  if(spin){spinAngle+=0.0016*spinSpeed;}
+  if(spin){spinAngle+=0.0016;}
   ctx.save();
   ctx.translate(W/2,H/2);
   ctx.strokeStyle=inkColor;
@@ -447,15 +439,24 @@ function snapshot(){
   return c.toDataURL('image/png');
 }
 
-var hintText=document.getElementById('hintText');
-var capText=document.getElementById('capText');
 var foldBtns=document.querySelectorAll('.fold');
 foldBtns.forEach(function(b){
   b.addEventListener('click',function(){
     fold=+b.dataset.fold;
     foldBtns.forEach(function(x){x.classList.toggle('on',x===b);});
-    hintText.textContent='draw anywhere — the glass multiplies every line '+fold+'-fold';
-    capText.innerHTML=fold+'-FOLD MIRROR<br>PAPER · INK · ROTATION';
+  });
+});
+
+var rectBtn=document.getElementById('rect');
+var squareBtn=document.getElementById('square');
+[rectBtn,squareBtn].forEach(function(b){
+  b.addEventListener('click',function(){
+    aspect=b===squareBtn?'square':'rect';
+    rectBtn.classList.toggle('on',aspect==='rect');
+    squareBtn.classList.toggle('on',aspect==='square');
+    rectBtn.setAttribute('aria-pressed',aspect==='rect'?'true':'false');
+    squareBtn.setAttribute('aria-pressed',aspect==='square'?'true':'false');
+    fit();
   });
 });
 
