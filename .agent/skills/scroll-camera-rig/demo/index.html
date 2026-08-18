@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll Camera Rig — minimal demo</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#0a0d12;color:#dfe7e0;font-family:system-ui,sans-serif;font-weight:300}
+  #gl{position:fixed;inset:0;z-index:0}
+  .page{position:relative;z-index:10}
+  section{min-height:100vh;display:flex;align-items:center;padding:0 clamp(20px,6vw,90px)}
+  section:nth-child(even){justify-content:flex-end}
+  .in{max-width:420px}
+  h1,h2{font-weight:300;letter-spacing:-.01em;margin:0 0 10px}
+  h1{font-size:clamp(30px,5vw,60px)} h2{font-size:clamp(24px,4vw,46px)}
+  p{color:#9aa5a0;max-width:44ch}
+  code{color:#c9a24a;font-family:ui-monospace,Consolas,monospace;font-size:.85em}
+  #hud{position:fixed;top:10px;right:10px;font:11px ui-monospace,Consolas,monospace;
+    color:#78837c;z-index:40;background:rgba(10,13,18,.7);border:1px solid rgba(223,231,224,.13);padding:8px 10px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="page">
+  <section data-cam="0"><div class="in"><h1>Shot one</h1><p>Scroll drives the camera. The only moving part is a number.</p></div></section>
+  <section data-cam="1"><div class="in"><h2>Shot two</h2><p>This section's midpoint is the next waypoint.</p></div></section>
+  <section data-cam="2"><div class="in"><h2>Shot three</h2><p>Three waypoints. Two splines. One damp rate.</p></div></section>
+  <section data-cam="3"><div class="in"><h2>Shot four</h2><p>Edit <code>CAM</code> below, refresh, and the shots change.</p></div></section>
+</div>
+<div id="hud"></div>
+<script src="assets/three.min.js"></script>
+<script>
+/* ---------- the three knobs ---------- */
+const CAM = [
+  { p: [0, 4.5, 16], t: [0, 6, -10], fov: 40 },   /* 0 */
+  { p: [-6, 3, 12],  t: [1.2, 5.5, -12], fov: 46 },/* 1 */
+  { p: [1.4, 3.4, 2], t: [-0.6, 6, -16], fov: 42 },/* 2 */
+  { p: [5, 2.6, -4],  t: [-2.6, 7, -18], fov: 44 } /* 3 */
+];
+const TENSION = .42, LAMBDA = 5.2;
+
+/* ---------- scene: a tiny world to look at ---------- */
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x0a0d12, 18, 90);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, .35, 200);
+const g = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x12161d }));
+g.rotation.x = -Math.PI / 2; g.position.y = -.1; scene.add(g);
+scene.add(new THREE.HemisphereLight(0x8fa3bf, 0x1a120a, .55));
+const key = new THREE.DirectionalLight(0xffe0b8, .8); key.position.set(10, 20, 8); scene.add(key);
+const M = (geo, c, x, y, z) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: c, roughness: .7 })); m.position.set(x, y, z); scene.add(m); };
+M(new THREE.BoxGeometry(1, 6, 1), 0xe0231c, 0, 3, -12);                      /* gate post */
+M(new THREE.SphereGeometry(3, 24, 20), 0xe0231c, -16, 18, -48);               /* moon */
+[[-2.6, -4], [2.6, -8]].forEach(([x, z]) => M(new THREE.SphereGeometry(.5, 14, 10), 0xc9a24a, x, 2, z));
+[[-8, -6], [9, -10]].forEach(([x, z]) => { M(new THREE.ConeGeometry(1.6, 4, 8), 0x23402e, x, 4, z); });
+
+/* ---------- the rig ---------- */
+const curveP = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(...c.p)), false, 'catmullrom', TENSION);
+const curveT = new THREE.CatmullRomCurve3(CAM.map(c => new THREE.Vector3(...c.t)), false, 'catmullrom', TENSION);
+const RIG = { prog: 0, smooth: 0 }, _p = new THREE.Vector3(), _t = new THREE.Vector3();
+const SECS = [].slice.call(document.querySelectorAll('[data-cam]'));
+let anchors = [], maxScroll = 1;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (c, g, l, dt) => g + (c - g) * Math.exp(-l * dt);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function measure() {
+  maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  anchors = SECS.map((el, i) => {
+    if (i === 0) return 0;
+    if (i === SECS.length - 1) return maxScroll;
+    return clamp(el.offsetTop + el.offsetHeight * .5 - innerHeight * .5, 0, maxScroll);
+  });
+  for (let i = 1; i < anchors.length; i++) anchors[i] = Math.max(anchors[i], anchors[i - 1] + 1);
+}
+function progressFor(y) {
+  if (y <= anchors[0]) return 0;
+  for (let i = 0; i < anchors.length - 1; i++)
+    if (y <= anchors[i + 1]) return i + (y - anchors[i]) / (anchors[i + 1] - anchors[i]);
+  return anchors.length - 1;
+}
+function applyCamera() {
+  const N = CAM.length - 1, u = clamp(RIG.smooth / N, 0, 1);
+  curveP.getPoint(u, _p); curveT.getPoint(u, _t);
+  const i = clamp(Math.floor(RIG.smooth), 0, N - 1), f = clamp(RIG.smooth - i, 0, 1);
+  camera.position.copy(_p); camera.lookAt(_t);
+  const fov = lerp(CAM[i].fov, CAM[i + 1].fov, f);
+  if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); }
+}
+
+const hud = document.getElementById('hud');
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setSize(innerWidth, innerHeight); measure();
+let tPrev = performance.now();
+function frame(now) {
+  const dt = Math.min((now - tPrev) / 1000, .05); tPrev = now;
+  RIG.prog = progressFor(scrollY);
+  RIG.smooth = REDUCE ? RIG.prog : ease(RIG.smooth, RIG.prog, LAMBDA, dt);
+  applyCamera();
+  hud.textContent = 'shot ' + clamp(Math.floor(RIG.smooth), 0, CAM.length - 1) +
+    ' · smooth ' + RIG.smooth.toFixed(2) + ' · fov ' + camera.fov.toFixed(0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+const shot = new URLSearchParams(location.search).get('shot');
+if (shot !== null) { const n = clamp(parseInt(shot, 10) || 0, 0, SECS.length - 1); scrollTo(0, anchors[n]); RIG.prog = RIG.smooth = progressFor(anchors[n]); }
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

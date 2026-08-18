@@ -1,49 +1,37 @@
-# PDF to Markdown Converter
+# PDF / Image → Markdown
 
-Fast and high-quality PDF to Markdown conversion for research documents.
+Canonical pipeline for converting PDFs and images to Markdown.
 
-## Quick Start
+## Entry Point
 
-### Fast Method (~5 seconds)
 ```bash
-pip install pymupdf
-python scripts/pdf_to_markdown_simple.py "paper.pdf"
+python scripts/pdf_to_markdown.py <input.pdf|input.png|input.jpg|folder/>
 ```
 
-### High Quality Method (~20 minutes)
+## Dependencies
+
 ```bash
-pip install marker-pdf
-python scripts/pdf_to_markdown_marker.py "paper.pdf"
+pip install -r skills/pdf-to-markdown/requirements.txt
 ```
 
-## Scripts
+Set `SILICON_FLOW_API_KEY` in your environment or pass `--api-key`.
 
-| Script | Method | Speed | Quality |
-|--------|--------|-------|---------|
-| `pdf_to_markdown_simple.py` | PyMuPDF | ~5 sec | ⭐⭐⭐ |
-| `pdf_to_markdown_marker.py` | Marker AI | ~20 min | ⭐⭐⭐⭐⭐ |
+## Pipeline
 
-## Output
+- **Fast path:** PyMuPDF extracts clean digital pages locally.
+- **Accurate path:** GLM-4.5V via Siliconflow handles complex pages, tables, scans, and figures.
+- Embedded images are saved to `images/` and captioned by the VLM.
+- `metadata.json` records sources, confidence, token usage, and estimated cost per page.
 
-```
-paper.pdf
-├── paper.md           # Markdown with embedded images
-└── images/            # Extracted figures
-    ├── page1_fig1.png
-    └── page2_fig1.jpeg
-```
+## Files
 
-## When to Use Each Method
+| File | Purpose |
+|---|---|
+| `scripts/pdf_to_markdown.py` | Main CLI (canonical) |
+| `skills/pdf-to-markdown/SKILL.md` | Skill definition |
+| `.agent/workflows/pdf-to-markdown.md` | Agent workflow |
+| `skills/pdf-to-markdown/requirements.txt` | Python dependencies |
 
-| Scenario | Method |
-|----------|--------|
-| Simple digital PDF | PyMuPDF |
-| Complex academic paper | Marker |
-| Scanned PDF (OCR needed) | Marker |
-| Batch processing | PyMuPDF |
+## Old Scripts
 
-## Requirements
-
-- Python 3.10+
-- PyMuPDF (for fast method)
-- marker-pdf (for high quality method, ~3GB download)
+`skills/pdf-to-markdown/scripts/pdf_to_markdown_simple.py` and `pdf_to_markdown_marker.py` are kept for reference but are no longer the canonical method.

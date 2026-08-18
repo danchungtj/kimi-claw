@@ -1,156 +1,87 @@
----
-name: PDF to Markdown
-description: Convert PDF documents to Markdown format with embedded images. Use for extracting content from academic papers, research documents, or any PDF for further processing or publishing.
----
+# PDF / Image → Markdown Conversion Skill
 
-# PDF to Markdown Skill
+## Purpose
 
-> **CRITICAL**: This skill converts PDFs to Markdown for research, content extraction, and publishing workflows.
+Convert PDF documents and images into clean, structured Markdown using a hybrid pipeline:
 
-## When to Use This Skill
+- **Fast path:** PyMuPDF extracts clean digital-text pages locally.
+- **Accurate path:** GLM-4.5V via Siliconflow handles complex pages, tables, scanned documents, and images.
 
-Use this skill when you need to:
-- Extract text from academic PDFs for research
-- Convert papers to Markdown for content management
-- Extract figures and images from scientific papers
-- Process multiple PDFs for batch analysis
-- Prepare PDFs for AI/LLM processing (RAG pipelines)
+Extracted embedded images are saved separately and captioned by the VLM. A `metadata.json` file captures per-page sources, confidence, token usage, and cost estimates.
 
-## Quick Reference
+## When to Use
 
-| Method | Speed | Quality | Best For |
-|--------|-------|---------|----------|
-| **PyMuPDF** | ~5 sec | ⭐⭐⭐ | Digital PDFs, quick extraction |
-| **Marker** | ~20 min | ⭐⭐⭐⭐⭐ | Complex papers, academic, OCR |
+Use this skill when you need high-quality Markdown from:
+- Academic papers with tables and formulas
+- Scanned PDFs or screenshots
+- Mixed documents with diagrams and figures
+- Single images containing text
 
-## Method 1: Fast (PyMuPDF)
-
-For most digital PDFs, use PyMuPDF for speed:
+## Requirements
 
 ```bash
-python skills/pdf-to-markdown/scripts/pdf_to_markdown_simple.py "path/to/paper.pdf"
+pip install pymupdf pillow requests
+# or
+pip install -r skills/pdf-to-markdown/requirements.txt
 ```
 
-**Output structure:**
-```
-paper.pdf
-├── paper.md           # Markdown with image references
-└── images/            # Extracted figures
-    ├── page1_fig1.png
-    └── page2_fig1.jpeg
-```
-
-**Dependencies:**
+Environment variable:
 ```bash
-pip install pymupdf
+export SILICON_FLOW_API_KEY=sk-...
 ```
 
-## Method 2: High Quality (Marker)
+Or pass `--api-key` directly.
 
-For AI-enhanced conversion with superior formatting:
+## Quick Start
 
 ```bash
-python skills/pdf-to-markdown/scripts/pdf_to_markdown_marker.py "path/to/paper.pdf"
+python scripts/pdf_to_markdown.py research/paper.pdf
+python scripts/pdf_to_markdown.py scans/ --output ./out
+python scripts/pdf_to_markdown.py screenshot.png
 ```
 
-**Output structure:**
-```
-paper.pdf
-├── paper.md            # AI-enhanced Markdown
-├── images/             # High-quality figures
-│   └── _page_0_Figure_1.jpeg
-└── metadata.json       # Document metadata
-```
-
-**Dependencies:**
-```bash
-pip install marker-pdf
-```
-
-> **Note**: Marker downloads AI models (~3GB) on first run. Subsequent runs are faster.
-
-## Decision Guide
+## CLI Reference
 
 ```
-Is PDF digital (text selectable)?
-├── YES → 
-│   ├── Simple layout (article, report)?
-│   │   └── Use PyMuPDF (fast)
-│   └── Complex layout (academic paper)?
-│       └── Use Marker (high quality)
-└── NO (scanned/image) → Use Marker (OCR included)
+python scripts/pdf_to_markdown.py <input> [options]
+
+Options:
+  -o, --output DIR          Output directory (default: <input_stem>/)
+  --dpi INT                 DPI for rendering PDF pages (default: 200)
+  --model MODEL             Siliconflow model name (default: zai-org/GLM-4.5V)
+  --api-base URL            Siliconflow endpoint (default: https://api.siliconflow.cn/v1)
+  --api-key KEY             API key (or set SILICON_FLOW_API_KEY)
+  --max-vlm-pages INT       Safety cap on VLM calls per document (default: 50)
+  --all-vlm                 Send every page to VLM (slower, more accurate, more expensive)
+  --no-caption              Skip VLM captioning of extracted images
+  --dry-run                 Show what would be processed without calling API
 ```
 
-## Batch Processing
-
-Convert all PDFs in a folder:
-
-```bash
-# Fast method
-python skills/pdf-to-markdown/scripts/pdf_to_markdown_simple.py "path/to/pdfs/"
-
-# High quality method
-python skills/pdf-to-markdown/scripts/pdf_to_markdown_marker.py "path/to/pdfs/"
-```
-
-## Scripts Available
-
-| Script | Purpose | Speed |
-|--------|---------|-------|
-| `pdf_to_markdown_simple.py` | Fast extraction with PyMuPDF | ~5 sec |
-| `pdf_to_markdown_marker.py` | AI-enhanced with Marker | ~20 min |
-| `pdf_extractor.py` | Multi-format extractor (text + tables + images) | Variable |
-
-## Troubleshooting
-
-### Garbled or Missing Text
-- Use **Marker** for better text extraction
-- Check if PDF is password-protected
-
-### Images Not Extracted
-- Some PDFs use different embedding methods
-- Check both `images/` folder and root output folder
-- Try Marker for better image detection
-
-### Slow Processing (Marker)
-- GPU significantly accelerates processing
-- Models are cached after first run
-- Use `--max-pages` option to limit scope
-
-## File Structure
+## Output Structure
 
 ```
-skills/pdf-to-markdown/
-├── SKILL.md                    # This file
-├── scripts/
-│   ├── pdf_to_markdown_simple.py   # Fast method
-│   ├── pdf_to_markdown_marker.py   # High quality method
-│   └── pdf_extractor.py           # Multi-format extractor
-├── examples/
-│   └── sample_output.md         # Example conversion
-└── README.md                    # Quick reference
+output/
+├── <name>.md
+├── metadata.json
+└── images/
+    ├── <name>_p1_img1.png
+    └── ...
 ```
 
-## Examples
+## How It Works
 
-See `examples/sample_output.md` for a complete example of converted academic paper.
+1. **Preprocessor** renders each PDF page to an image and classifies it.
+2. **Router** sends clean text pages to PyMuPDF; complex/scanned/table pages to GLM-4.5V.
+3. **VLM OCR** returns Markdown + detected elements + confidence.
+4. **Image Extraction** saves embedded images and captions them with GLM-4.5V.
+5. **Post-processor** merges pages, normalizes formatting, and inserts image references.
 
-## Dependencies
+## Architecture Inspiration
 
-```bash
-# Core (always needed)
-pip install pymupdf
+- **olmOCR:** page-grouping, retry strategy, natural reading order prompts
+- **GLM-OCR:** layout-aware element detection, table/formula emphasis, result formatting
 
-# Optional - High quality conversion
-pip install marker-pdf
+## Notes
 
-# Optional - Table extraction
-pip install tabula-py  # Requires Java
-```
-
-## Performance Notes
-
-- **First run**: Marker downloads models (~3GB)
-- **Subsequent runs**: Much faster due to caching
-- **GPU recommended**: For Marker, GPU dramatically improves speed
-- **Memory**: Marker requires more RAM than PyMuPDF
+- This skill replaces the old Marker/PyMuPDF-only scripts. The old scripts remain in `skills/pdf-to-markdown/scripts/` for reference but the canonical entry point is now `scripts/pdf_to_markdown.py`.
+- Default cost guardrail: max 50 pages per document sent to VLM. Increase with `--max-vlm-pages` if needed.

@@ -9,6 +9,8 @@ Builds a "bring me up to speed" dossier page that aggregates the **latest change
 
 **Distinct from `university-admissions-research`**: that skill builds per-student requirement pages (entry requirements for a given profile). This skill tracks *what changed recently* — admission standards, application portals, admissions tests, score requirements, immigration rules, campus moves — plus what real students are posting on social media. They complement each other; invoke the right one.
 
+**Sibling skill — foundation/pathway sections**: when a dossier needs a deep, verified foundation & pathway section (UK IFP, AU Go8 foundations, CN 2+1/2+2/3+1 domestic transfer), invoke `skills/foundation-pathway-programs/SKILL.md` — it holds the ownership-model / on-off-campus research angles, the verified-inline-links discipline, and the pinyin/translation convention. It plugs into this skill's section builder.
+
 ## When to Invoke
 
 Triggers (from Daniel, a school counselor for Chinese-passport-holder IB students):
@@ -73,7 +75,7 @@ Research in parallel WebSearch batches, organized by the user's asks. Every clai
 
 ### Foundation & pathway programmes (the 预科 pattern)
 
-When the country has pre-degree "foundation" routes (UK IFP, INTO/Kaplan/Study Group pathways), build a dedicated section that separates fact from marketing. Canonical implementation: UK dossier §7. Key research angles:
+When the country has pre-degree "foundation" routes (UK IFP, INTO/Kaplan/Study Group pathways, AU Go8 foundations, CN 2+1/2+2/3+1 domestic transfer), build a dedicated section that separates fact from marketing. **For the full verified-section playbook (ownership model, on/off-campus tables, inline-link discipline, pinyin convention), invoke `skills/foundation-pathway-programs/SKILL.md`.** Key research angles:
 
 - **Domestic foundation ≠ international foundation.** Prove they're different products with a concrete quote (UK precedent: Bristol's domestic CertHE explicitly states it "cannot consider applications from applicants eligible for international 'overseas' fees"; SOAS runs two separate routes). Agencies blur this line to sell.
 - **Three business models, in a table:** (A) university-owned/taught, (B) provider-partnered (INTO/Kaplan/Study Group) taught by provider staff — with exceptions like Bristol where university academics teach, (C) independent multi-partner centres (ONCAMPUS). Columns: campus reality, who teaches, housing eligibility, progression guarantee.
@@ -132,5 +134,9 @@ After Daniel authorizes a push (MVP), offer:
 
 - Reference dossier (UK): `research/admissions/uk-mainland-admissions.html`
 - Reference dossier (HK): `research/admissions/hk-mainland-admissions.html`
+- Reference dossier (AU — foundation §4 canonical): `research/admissions/au-mainland-admissions.html`
+- Reference dossier (CN 2+1/2+2/3+1 transfer): `research/admissions/cn-2plus1-programs.html` (+ `-zh.html`)
+- Sibling skill: `skills/foundation-pathway-programs/SKILL.md`
 - Related skill: `skills/university-admissions-research/SKILL.md`
+- Workflow: `.agent/workflows/foundation-pathway-programs.md`
 - Master stylesheet: `research/research.css`
