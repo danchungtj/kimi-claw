@@ -118,10 +118,43 @@ body.square #stage{
   border-color:var(--fg);
   background:rgba(128,128,128,.22);
 }
+.shape-icon{
+  display:inline-block;
+  width:15px;
+  height:10px;
+  border:1.5px solid currentColor;
+  border-radius:2px;
+  vertical-align:middle;
+  transition:width .2s ease,height .2s ease;
+}
+#aspect.aspect-square .shape-icon{
+  width:12px;
+  height:12px;
+}
+.sound-hint{
+  position:fixed;
+  left:50%;
+  bottom:clamp(96px,18vh,150px);
+  transform:translateX(-50%);
+  padding:8px 16px;
+  background:rgba(10,12,16,.82);
+  border:1px solid var(--line);
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:.06em;
+  color:var(--fg-soft);
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .4s ease;
+  z-index:5;
+  white-space:nowrap;
+}
+.sound-hint.show{opacity:1;}
 </style>
 </head>
 <body>
 <canvas id="stage"></canvas>
+<div class="sound-hint" id="soundHint">Tap the canvas to enable sound ♪</div>
 
 <div class="hud">
   <h1>QQ's&nbsp;PAINT&nbsp;STUDIO</h1>
@@ -157,17 +190,18 @@ body.square #stage{
     <input type="range" id="size" class="sld" min="2" max="32" step="1" value="9">
   </div>
   <div class="deck-row">
-    <button id="rect" class="pill on" aria-pressed="true">RECT</button>
-    <button id="square" class="pill" aria-pressed="false">SQUARE</button>
+    <button id="aspect" class="pill on" aria-pressed="true" aria-label="Toggle canvas shape"><span id="shapeIcon" class="shape-icon"></span></button>
     <span class="sep"></span>
     <button id="paper" class="pill" aria-pressed="false">PAPER</button>
     <button id="spin" class="pill" aria-pressed="false">SPIN</button>
     <button id="glow" class="pill" aria-pressed="false">GLOW</button>
     <button id="undo" class="pill">UNDO</button>
     <button id="export" class="pill">EXPORT</button>
+    <button id="music" class="pill" aria-pressed="true" aria-label="Toggle music">♪</button>
     <button id="clear" class="pill">CLEAR</button>
   </div>
 </div>
+<audio id="bgm" src="pachelbel-canon.mp3" loop preload="auto"></audio>
 
 <script>
 (function(){
@@ -304,16 +338,28 @@ function pt(e){
 }
 
 function stampDot(p){
-  inkCtx.fillStyle=inkColor;
-  if(glow){inkCtx.shadowColor=inkColor;inkCtx.shadowBlur=14;}
-  inkCtx.globalAlpha=0.28;
-  inkCtx.beginPath();
-  inkCtx.arc(p.x,p.y,lastW*1.2,0,Math.PI*2);
-  inkCtx.fill();
-  inkCtx.globalAlpha=0.92;
-  inkCtx.beginPath();
-  inkCtx.arc(p.x,p.y,lastW*0.55,0,Math.PI*2);
-  inkCtx.fill();
+  if(glow){
+    inkCtx.save();
+    inkCtx.globalCompositeOperation='lighter';
+    inkCtx.shadowColor=inkColor;
+    inkCtx.shadowBlur=18;
+    inkCtx.globalAlpha=0.85;
+    inkCtx.fillStyle=inkColor;
+    inkCtx.beginPath();
+    inkCtx.arc(p.x,p.y,lastW*1.2,0,Math.PI*2);
+    inkCtx.fill();
+    inkCtx.restore();
+  }else{
+    inkCtx.fillStyle=inkColor;
+    inkCtx.globalAlpha=0.28;
+    inkCtx.beginPath();
+    inkCtx.arc(p.x,p.y,lastW*1.2,0,Math.PI*2);
+    inkCtx.fill();
+    inkCtx.globalAlpha=0.92;
+    inkCtx.beginPath();
+    inkCtx.arc(p.x,p.y,lastW*0.55,0,Math.PI*2);
+    inkCtx.fill();
+  }
   inkCtx.globalAlpha=1;
   inkCtx.shadowBlur=0;
 }
@@ -326,6 +372,21 @@ function stampSegment(ax,ay,bx,by){
   inkCtx.lineCap='round';
   inkCtx.lineJoin='round';
   inkCtx.strokeStyle=inkColor;
+  if(glow){
+    inkCtx.save();
+    inkCtx.globalCompositeOperation='lighter';
+    inkCtx.shadowColor=inkColor;
+    inkCtx.shadowBlur=16;
+    inkCtx.globalAlpha=0.75;
+    inkCtx.lineWidth=lastW*1.7;
+    inkCtx.beginPath();
+    inkCtx.moveTo(ax,ay);
+    for(var g=1;g<=n;g++){
+      inkCtx.lineTo(ax+(bx-ax)*g/n,ay+(by-ay)*g/n);
+    }
+    inkCtx.stroke();
+    inkCtx.restore();
+  }
   inkCtx.globalAlpha=0.28;
   inkCtx.lineWidth=lastW*2.4;
   inkCtx.beginPath();
@@ -347,6 +408,7 @@ function stampSegment(ax,ay,bx,by){
   }
   inkCtx.stroke();
   inkCtx.globalAlpha=1;
+  inkCtx.shadowBlur=0;
 }
 
 stage.addEventListener('pointerdown',function(e){
@@ -447,17 +509,12 @@ foldBtns.forEach(function(b){
   });
 });
 
-var rectBtn=document.getElementById('rect');
-var squareBtn=document.getElementById('square');
-[rectBtn,squareBtn].forEach(function(b){
-  b.addEventListener('click',function(){
-    aspect=b===squareBtn?'square':'rect';
-    rectBtn.classList.toggle('on',aspect==='rect');
-    squareBtn.classList.toggle('on',aspect==='square');
-    rectBtn.setAttribute('aria-pressed',aspect==='rect'?'true':'false');
-    squareBtn.setAttribute('aria-pressed',aspect==='square'?'true':'false');
-    fit();
-  });
+var aspectBtn=document.getElementById('aspect');
+aspectBtn.addEventListener('click',function(){
+  aspect=(aspect==='rect')?'square':'rect';
+  aspectBtn.classList.toggle('aspect-square',aspect==='square');
+  aspectBtn.setAttribute('aria-pressed',aspect==='square'?'true':'false');
+  fit();
 });
 
 var sizeSld=document.getElementById('size');
@@ -484,6 +541,47 @@ exportBtn.addEventListener('click',function(){
 });
 
 window.addEventListener('resize',fit);
+
+var bgm=document.getElementById('bgm');
+var musicBtn=document.getElementById('music');
+var soundHint=document.getElementById('soundHint');
+var musicOn=true;
+var audioReady=false;
+bgm.volume=0.55;
+
+function tryPlay(){
+  if(!musicOn){return;}
+  var p=bgm.play();
+  if(p){
+    p.then(function(){
+      soundHint.classList.remove('show');
+      audioReady=true;
+    }).catch(function(){
+      if(!audioReady){soundHint.classList.add('show');}
+    });
+  }
+}
+tryPlay();
+bgm.addEventListener('playing',function(){
+  soundHint.classList.remove('show');
+  audioReady=true;
+});
+bgm.addEventListener('error',function(){
+  soundHint.textContent='Audio file missing — cannot play';
+  soundHint.classList.add('show');
+});
+musicBtn.addEventListener('click',function(){
+  musicOn=!musicOn;
+  if(musicOn){tryPlay();}
+  else{bgm.pause();}
+  musicBtn.classList.toggle('on',musicOn);
+  musicBtn.setAttribute('aria-pressed',musicOn?'true':'false');
+});
+['pointerdown','touchend','click'].forEach(function(evt){
+  stage.addEventListener(evt,function(){
+    if(musicOn&&!audioReady){tryPlay();}
+  },{passive:true});
+});
 
 fit();
 requestAnimationFrame(frame);
