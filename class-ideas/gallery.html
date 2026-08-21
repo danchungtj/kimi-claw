@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QQ's Ink Studio Gallery — Class Ideas</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    @font-face { font-family: KaiTi; src: url('../fonts/simkai.ttf'); }
+    body {
+      font-family: KaiTi, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #21262d;
+    }
+    .tag-line {
+      color: #8b949e;
+      font-size: 0.875rem;
+      font-family: 'SF Mono', Monaco, monospace;
+      margin-bottom: 0.5rem;
+    }
+    .tag-line a { color: #58a6ff; text-decoration: none; }
+    .tag-line a:hover { text-decoration: underline; }
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #e6edf3;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin-top: 0.6rem;
+      color: #8b949e;
+    }
+    .count { color: #8b949e; font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid #21262d;
+      background: #161b22;
+      cursor: zoom-in;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .thumb:hover {
+      transform: translateY(-2px);
+      border-color: #58a6ff;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb .num {
+      position: absolute;
+      right: 6px;
+      bottom: 4px;
+      font-size: 0.7rem;
+      color: #e6edf3;
+      background: rgba(13, 17, 23, 0.6);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #21262d;
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+    footer a { color: #58a6ff; }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 9, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 94vw;
+      max-height: 92vh;
+      object-fit: contain;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+      border-radius: 4px;
+      cursor: default;
+    }
+    .lb-btn {
+      position: fixed;
+      background: rgba(22, 27, 34, 0.75);
+      border: 1px solid #30363d;
+      color: #e6edf3;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 101;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .lb-btn:hover { background: rgba(48, 54, 61, 0.9); }
+    #lb-close { top: 16px; right: 16px; }
+    #lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+    #lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+    #lb-counter {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #e6edf3;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.9rem;
+      z-index: 101;
+      background: rgba(22, 27, 34, 0.6);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag-line"><a href="index.html">← Class Ideas</a> / kaleido-ink gallery</div>
+      <h1>QQ's Ink Studio Gallery</h1>
+      <p class="subtitle">Artwork made with QQ's Paint Studio. Click any piece to view it fullscreen.</p>
+    </header>
+
+    <p class="count">33 pieces</p>
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      <p>Part of <a href="index.html">Class Ideas</a> — kimi-claw.</p>
+    </footer>
+  </div>
+
+  <div id="lightbox">
+    <img id="lb-img" src="" alt="">
+  </div>
+  <button class="lb-btn" id="lb-close" aria-label="Close">×</button>
+  <button class="lb-btn" id="lb-prev" aria-label="Previous">‹</button>
+  <button class="lb-btn" id="lb-next" aria-label="Next">›</button>
+  <div id="lb-counter">1 / 33</div>
+
+  <script>
+    const COUNT = 33;
+    const pad = n => String(n).padStart(2, '0');
+    const grid = document.getElementById('grid');
+
+    for (let i = 1; i <= COUNT; i++) {
+      const n = pad(i);
+      const a = document.createElement('a');
+      a.className = 'thumb';
+      a.href = 'images/kaleido-ink-' + n + '.webp';
+      a.dataset.index = i - 1;
+      a.innerHTML =
+        '<img loading="lazy" src="images/thumbs/kaleido-ink-' + n + '.webp" alt="Kaleido Ink ' + i + '">' +
+        '<span class="num">' + i + '</span>';
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        open(i - 1);
+      });
+      grid.appendChild(a);
+    }
+
+    let cur = 0;
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const counter = document.getElementById('lb-counter');
+
+    function open(i) {
+      cur = i;
+      lbImg.src = 'images/kaleido-ink-' + pad(i + 1) + '.webp';
+      counter.textContent = (i + 1) + ' / ' + COUNT;
+      lb.classList.add('open');
+    }
+    function close() { lb.classList.remove('open'); }
+    function prev() { open((cur + COUNT - 1) % COUNT); }
+    function next() { open((cur + 1) % COUNT); }
+
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb) close();
+    });
+    document.getElementById('lb-close').addEventListener('click', close);
+    document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+    document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') prev();
+      else if (e.key === 'ArrowRight') next();
+    });
+  </script>
+</body>
+</html>
