@@ -1,0 +1,20 @@
+{
+  "model": "google/nano-banana-pro",
+  "format": "png",
+  "width": 1280,
+  "height": 960,
+  "prompts": [
+    {
+      "name": "methylphenidate-side-effects",
+      "prompt": "Clean, minimal educational infographic on a dark navy background (#0d1117) with teal (#00d4aa) and white accents, title 'Methylphenidate — Real Side Effects'. Horizontal bar chart showing approximate frequency: Loss of appetite ~31%, Trouble sleeping ~18%, Headache ~14%, Stomach ache ~11%. Simple flat vector style, large readable sans-serif numbers and labels, no clutter, 80% white space, professional medical chart design. Caption at bottom: 'Most are dose-related and reversible.'"
+    },
+    {
+      "name": "methylphenidate-longterm",
+      "prompt": "Clean, minimal educational infographic on a dark navy background (#0d1117) with gold (#FFB100) and white accents, title 'Long-Term Effects — The Honest Picture'. Three simple stat cards: (1) Growth: 'up to 4 cm shorter' at consistently high doses (MTA 16-year follow-up); (2) Weight: '7.5 kg MORE' in long-term users (rebound, not loss); (3) Dependency: 'No addiction link' — treating ADHD lowers substance risk. Flat vector data-viz style, large readable numerals, minimal text, 70% white space, clean professional layout."
+    },
+    {
+      "name": "methylphenidate-china-cost",
+      "prompt": "Clean, minimal educational infographic on a dark navy background (#0d1117) with teal (#00d4aa) and white accents, title 'Cost & Time in Mainland China'. Flat icon-based layout showing: '¥285–330 / box' (18mg x 15 tablets) with a pill icon, '2 boxes / month' with a calendar icon, 'hospital visit every 15–30 days' with a hospital-cross icon, and 'Year 1 ≈ ¥7,500–9,500' with a coin icon. Simple clean flat vector style, large readable numbers, ample white space, professional medical-cost overview."
+    }
+  ]
+}
