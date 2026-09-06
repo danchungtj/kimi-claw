@@ -9,6 +9,7 @@
 - **Educational content** — IB teaching materials, phonics handbooks
 - **Posts** — HTML articles and blog-style content
 - **Generated assets** — Images stored in `research/images/`, `posts/images/`, or `slides/{slug}/images/`
+- **Art gallery** — Kaleido-ink artwork at `class-ideas/images/` with `gallery.html` viewer
 
 ## Project Type
 
@@ -54,6 +55,7 @@ If you need a library not in `/libs`, download it and add it there before using 
 | `pdf_to_markdown.py` | Convert PDF/image to Markdown (hybrid PyMuPDF + GLM-4.5V) | `python scripts/pdf_to_markdown.py research/paper.pdf` |
 | `translate.py` | Chunked translation with resume | `python scripts/translate.py --input input.md --output output.md` |
 | `yt_subtitles.py` | List or download YouTube/video subtitles via repo-local yt-dlp | `python scripts/yt_subtitles.py https://www.youtube.com/watch?v=VIDEO_ID --output-dir tmp/yt-subs` |
+| `kaleido_gallery.py` | Manage kaleido-ink gallery (add, remove, renumber, verify) | `python scripts/kaleido_gallery.py verify` |
 
 **Hard rules:**
 - All user-facing scripts must be in `/scripts/` — no scripts in the project root. Skill-specific helper scripts may live in `.agent/skills/<skill>/scripts/` only when called through a `/scripts/` entry point.
@@ -141,6 +143,7 @@ Single canonical skills directory. Invoke the relevant skill before specialized 
 - **youtube-subtitles** — Extract YouTube/video subtitles with repo-local yt-dlp. Skill: `skills/youtube-subtitles/SKILL.md`. Canonical script: `scripts/yt_subtitles.py`.
 - **script-validator** — Validate scripts are in /scripts/, have proper CLI conventions, follow AGENTS.md rules
 - **youtube-adblock-chromium** — Fix YouTube ads on Chromium browsers (Edge/Chrome) using uBlock Origin and a userscript. Covers Edge Tracking Prevention, uAssets #30157, Violentmonkey locker-script removal, and why Firefox/Zen works better.
+- **kaleido-ink-gallery** — Manage the kaleido-ink art gallery in `class-ideas/`. Add PNGs (convert to WebP + thumbnail, delete originals), remove pieces, renumber after deletions, update gallery.html COUNT. Canonical script: `scripts/kaleido_gallery.py`. Skill: `skills/kaleido-ink-gallery/SKILL.md`. Renumber-before-add is the proven workflow (close gaps first, then add at end).
 
 **Always invoke the relevant skill before doing specialized work.** Use the Skill tool, not manual instructions.
 
