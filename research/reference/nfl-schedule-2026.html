@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 NFL Schedule Grid — Complete Season with Spreads</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    :root {
+      --nfl-dark: #0d1f2d;
+      --nfl-blue: #013369;
+      --nfl-red: #d50a0a;
+      --nfl-gold: #ffb612;
+      --field-green: #1a472a;
+      --field-light: #2d5a3d;
+      --cream: #f4f1ea;
+      --border: #1e3a52;
+      --card-bg: #102538;
+      --card-bg-hover: #163047;
+    }
+
+    body {
+      background: var(--nfl-dark);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .wrap { padding: 1rem 2rem 3rem; }
+
+    a { color: var(--nfl-gold); }
+
+    h1 {
+      color: var(--nfl-gold);
+      font-size: 2rem;
+      border-bottom: 3px solid var(--nfl-red);
+      padding-bottom: .5rem;
+      margin: 0 0 .25rem;
+    }
+
+    .tag-line {
+      color: var(--nfl-red);
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      margin-bottom: .25rem;
+    }
+
+    .subtitle {
+      color: #8da0b3;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .controls {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .controls button {
+      background: var(--nfl-blue);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .4rem .9rem;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 600;
+      transition: all .15s;
+    }
+
+    .controls button:hover { background: var(--card-bg-hover); border-color: var(--nfl-gold); }
+    .controls button.active { background: var(--nfl-gold); color: var(--nfl-dark); border-color: var(--nfl-gold); }
+
+    .team-filter {
+      background: var(--nfl-blue);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .35rem .6rem;
+      font-size: .8rem;
+      margin-left: auto;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      background: var(--nfl-blue);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .75rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-item { font-size: .8rem; }
+    .stat-item strong { color: var(--nfl-gold); font-size: 1.1rem; }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      font-size: .75rem;
+    }
+    .legend-item { display: flex; align-items: center; gap: .35rem; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 3px; border-left: 4px solid; }
+    .ld-large { border-color: #00e676; background: rgba(0,230,118,.25); box-shadow: 0 0 6px rgba(0,230,118,.4); }
+    .ld-tight { border-color: var(--nfl-red); background: rgba(213,10,10,.15); }
+    .ld-div { background: rgba(213,10,10,.12); border: 1px solid rgba(213,10,10,.35); }
+    .ld-intl { background: rgba(1,51,105,.35); border: 1px solid rgba(255,182,18,.3); }
+    .ld-pt { box-shadow: 0 0 0 1px var(--nfl-gold); }
+
+    .week-section { margin-bottom: 2rem; }
+
+    .week-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: .5rem;
+      padding-bottom: .35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .week-header h2 {
+      color: var(--nfl-gold);
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .week-range { color: #8da0b3; font-size: .8rem; }
+    .week-byes { color: var(--nfl-red); font-size: .75rem; font-weight: 600; margin-left: auto; }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 7px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border-radius: 6px;
+      padding: 7px 9px;
+      border-left: 4px solid var(--border);
+      font-size: .76rem;
+      transition: transform .12s, background .12s;
+      cursor: default;
+    }
+    .game-card:hover { background: var(--card-bg-hover); transform: translateY(-2px); }
+
+    .game-card.fav-large {
+      border-left: 5px solid #00e676;
+      background: linear-gradient(135deg, rgba(0,230,118,.22), rgba(0,230,118,.06));
+      box-shadow: 0 0 10px rgba(0,230,118,.35), inset 0 0 0 1px rgba(0,230,118,.2);
+    }
+    .game-card.fav-large:hover { background: linear-gradient(135deg, rgba(0,230,118,.3), rgba(0,230,118,.12)); transform: translateY(-2px); }
+    .game-card.fav-tight {
+      border-left: 5px solid var(--nfl-red);
+      background: rgba(213,10,10,.1);
+    }
+    .game-card.divisional { background: rgba(213,10,10,.08); }
+    .game-card.divisional:hover { background: rgba(213,10,10,.14); }
+    .game-card.intl { background: rgba(1,51,105,.25); }
+    .game-card.intl:hover { background: rgba(1,51,105,.35); }
+    .game-card.primetime { box-shadow: inset 0 0 0 1px rgba(255,182,18,.25); }
+    .game-card.holiday { box-shadow: inset 0 0 0 1px rgba(255,182,18,.5); }
+
+    .gc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #8da0b3;
+      font-size: .68rem;
+      margin-bottom: 4px;
+    }
+    .gc-date { font-weight: 600; color: #a8b8c8; }
+    .gc-tv {
+      background: rgba(255,255,255,.06);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: .62rem;
+      font-weight: 600;
+    }
+
+    .gc-matchup { margin-bottom: 4px; }
+    .gc-team {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1px 0;
+    }
+    .gc-team .name { font-weight: 600; }
+    .gc-team .name.full { display: none; }
+    .gc-card:hover .gc-team .name.abbr { display: none; }
+    .gc-card:hover .gc-team .name.full { display: inline; }
+    .gc-team.favored .name { color: var(--nfl-gold); }
+    .gc-team .line { font-weight: 700; font-family: 'Courier New', monospace; }
+    .gc-team.favored .line { color: var(--nfl-gold); }
+
+    .gc-ou {
+      font-size: .68rem;
+      color: #8da0b3;
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding-top: 3px;
+      margin-top: 2px;
+    }
+
+    .gc-flags {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+    .gc-flag {
+      font-size: .58rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    .flag-div { background: rgba(213,10,10,.2); color: #ff6b6b; }
+    .flag-intl { background: rgba(1,51,105,.4); color: #7eb8e8; }
+    .flag-pt { background: rgba(255,182,18,.15); color: var(--nfl-gold); }
+    .flag-hol { background: rgba(255,182,18,.25); color: var(--nfl-gold); }
+
+    .dim { opacity: .3; }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: .75rem;
+      color: #8da0b3;
+    }
+    footer a { color: var(--nfl-gold); }
+
+    .how-to-read {
+      background: rgba(255,182,18,.08);
+      border-left: 3px solid var(--nfl-gold);
+      padding: .5rem .75rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      font-size: .82rem;
+      color: #c8d0d8;
+      line-height: 1.5;
+    }
+    .how-to-read code {
+      background: rgba(255,182,18,.15);
+      color: var(--nfl-gold);
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: .78rem;
+    }
+
+    .odds-note {
+      background: rgba(255,182,18,.08);
+      border: 1px solid rgba(255,182,18,.2);
+      border-radius: 6px;
+      padding: .5rem .75rem;
+      font-size: .72rem;
+      color: #c4b070;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="tag-line">research / reference / nfl</div>
+    <h1>2026 NFL Schedule Grid</h1>
+    <p class="subtitle">Complete 18-week, 272-game season — Opening spreads, over/under, TV, and home/away for every game</p>
+    <div class="how-to-read">
+      <strong>How to read each card:</strong>
+      Away team is on top, home team is on the bottom marked with <code>(h)</code>.
+      Gold text = favored team. Negative spread = home favored, positive = home underdog.
+      International games show <code>vs</code> instead (neutral site, no home team).
+    </div>
+
+    <div class="odds-note">
+      <strong>Odds source:</strong> Las Vegas opening lines from late May 2026 (hittingpaydirt.com). Spreads shown from the home team's perspective: negative = home favored, positive = home underdog. Schedule (dates, times, TV) from the NFL's official May 14, 2026 release via CBS Sports. Lines will move throughout the season.
+    </div>
+
+    <div class="controls">
+      <button class="active" onclick="setFilter('all', this)">All Games</button>
+      <button onclick="setFilter('primetime', this)">Primetime</button>
+      <button onclick="setFilter('divisional', this)">Divisional</button>
+      <button onclick="setFilter('large', this)">Big Spreads (7+)</button>
+      <button onclick="setFilter('tight', this)">Tight Games (&lt;3)</button>
+      <button onclick="setFilter('intl', this)">International</button>
+      <select class="team-filter" id="teamFilter" onchange="render()">
+        <option value="">All Teams</option>
+      </select>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot ld-large"></div>Big favorite (spread 7+)</div>
+      <div class="legend-item"><div class="legend-dot ld-tight"></div>Tight game (spread &lt;3)</div>
+      <div class="legend-item"><div class="legend-dot ld-div"></div>Divisional</div>
+      <div class="legend-item"><div class="legend-dot ld-intl"></div>International</div>
+      <div class="legend-item"><div class="legend-dot ld-pt"></div>Primetime</div>
+    </div>
+
+    <div class="stats-bar" id="statsBar"></div>
+
+    <div id="grid"></div>
+
+    <footer>
+      <p><strong>Sources:</strong> Schedule: <a href="https://www.cbssports.com/nfl/news/2026-nfl-schedule-dates-times/" target="_blank">CBS Sports</a>, <a href="https://www.nfl.com/schedules" target="_blank">NFL.com</a> | Opening odds: <a href="https://hittingpaydirt.com/2026-complete-nfl-season-lined/" target="_blank">hittingpaydirt.com</a> (Las Vegas late May 2026) | See also: <a href="nfl-survivor-pool.html">NFL Survivor Pick'em Strategy Guide</a></p>
+      <p>Spreads are opening look-ahead lines and will shift. Times in Eastern. TBD = flex scheduling, announced later. Week 18 matchups and times determined in January.</p>
+    </footer>
+  </div>
+
+<script src="nfl-2026-data.js"></script>
+<script>
+
+let currentFilter = 'all';
+
+function isDiv(a, b) { return DIV[a] === DIV[b]; }
+function isIntl(notes) { return INTL.some(v => notes.includes(v)); }
+function isPrime(tv) { return PRIME_TV.includes(tv); }
+function isHoliday(notes) { return notes.includes("Thanksgiving") || notes.includes("Christmas") || notes.includes("Black Friday"); }
+
+function formatLine(spread) {
+  if (spread === 0) return "PK";
+  return (spread > 0 ? "+" : "") + spread;
+}
+
+function matchesFilter(g, filter) {
+  const [w,dy,dt,tm,away,home,sp,ou,tv,notes] = g;
+  switch(filter) {
+    case 'primetime': return isPrime(tv);
+    case 'divisional': return isDiv(away, home);
+    case 'large': return Math.abs(sp) >= 7;
+    case 'tight': return Math.abs(sp) < 3;
+    case 'intl': return isIntl(notes);
+    default: return true;
+  }
+}
+
+function renderCard(g) {
+  const [w,dy,dt,tm,away,home,sp,ou,tv,notes] = g;
+  const awayLine = -sp;
+  const homeFavored = sp < 0;
+  const awayFavored = sp > 0;
+  const div = isDiv(away, home);
+  const intl = isIntl(notes);
+  const prime = isPrime(tv);
+  const hol = isHoliday(notes);
+  const bigFav = Math.abs(sp) >= 7;
+  const tight = Math.abs(sp) < 3 && sp !== 0;
+
+  let cls = 'game-card';
+  if (bigFav) cls += ' fav-large';
+  if (tight) cls += ' fav-tight';
+  if (div) cls += ' divisional';
+  if (intl) cls += ' intl';
+  if (prime) cls += ' primetime';
+  if (hol) cls += ' holiday';
+
+  const venue = intl ? 'vs' : '@';
+  const holidayTag = notes.includes("Thanksgiving") ? '<span class="gc-flag flag-hol">TG</span>' : '';
+  const xmasTag = notes.includes("Christmas") ? '<span class="gc-flag flag-hol">XMAS</span>' : '';
+  const bfTag = notes.includes("Black Friday") ? '<span class="gc-flag flag-hol">BF</span>' : '';
+  const divTag = div ? '<span class="gc-flag flag-div">DIV</span>' : '';
+  const intlTag = intl ? `<span class="gc-flag flag-intl">${notes}</span>` : '';
+  const ptTag = prime ? '<span class="gc-flag flag-pt">PT</span>' : '';
+
+  return `<div class="${cls}" title="${TEAMS[away]} at ${TEAMS[home]} — ${(dt+" "+tm)}">
+    <div class="gc-meta">
+      <span class="gc-date">${dy} ${dt}</span>
+      <span class="gc-tv">${tv}</span>
+    </div>
+    <div class="gc-matchup">
+      <div class="gc-team ${awayFavored ? 'favored' : ''}">
+        <span class="name">${away}</span>
+        <span class="line">${formatLine(awayLine)}</span>
+      </div>
+      <div class="gc-team ${homeFavored ? 'favored' : ''}">
+        <span class="name">${home}${venue === 'vs' ? ' vs' : ' (h)'}</span>
+        <span class="line">${formatLine(sp)}</span>
+      </div>
+    </div>
+    <div class="gc-ou">O/U ${ou}</div>
+    <div class="gc-flags">${holidayTag}${xmasTag}${bfTag}${divTag}${intlTag}${ptTag}</div>
+  </div>`;
+}
+
+function render() {
+  const teamFilter = document.getElementById('teamFilter').value;
+  const html = [];
+  let totalShown = 0;
+
+  for (let w = 1; w <= 18; w++) {
+    let weekGames = S.filter(g => g[0] === w && matchesFilter(g, currentFilter));
+    if (teamFilter) {
+      weekGames = weekGames.filter(g => g[4] === teamFilter || g[5] === teamFilter);
+    }
+    if (weekGames.length === 0) continue;
+    totalShown += weekGames.length;
+
+    const byeTeams = (BYES[w] || []).map(t => TEAMS[t]);
+    const byeStr = byeTeams.length ? `<span class="week-byes">BYE: ${byeTeams.join(', ')}</span>` : '';
+
+    html.push(`<div class="week-section">`);
+    html.push(`<div class="week-header"><h2>Week ${w}</h2><span class="week-range">${RANGES[w-1]}</span>${byeStr}</div>`);
+    html.push(`<div class="week-grid">`);
+    for (const g of weekGames) {
+      html.push(renderCard(g));
+    }
+    html.push(`</div></div>`);
+  }
+
+  document.getElementById('grid').innerHTML = html.join('');
+  updateStats(totalShown);
+}
+
+function updateStats(shown) {
+  const total = S.length;
+  const div = S.filter(g => isDiv(g[4], g[5])).length;
+  const prime = S.filter(g => isPrime(g[8])).length;
+  const intl = S.filter(g => isIntl(g[9])).length;
+  const bigFav = S.filter(g => Math.abs(g[6]) >= 7).length;
+
+  let biggest = S.reduce((a, b) => Math.abs(b[6]) > Math.abs(a[6]) ? b : a);
+  let highestOU = S.reduce((a, b) => b[7] > a[7] ? b : a);
+  let lowestOU = S.reduce((a, b) => b[7] < a[7] ? b : a);
+
+  const fav = biggest[6] < 0 ? TEAMS[biggest[5]] : TEAMS[biggest[4]];
+  const dog = biggest[6] < 0 ? TEAMS[biggest[4]] : TEAMS[biggest[5]];
+
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-item"><strong>${total}</strong> total games</div>
+    <div class="stat-item"><strong>${div}</strong> divisional</div>
+    <div class="stat-item"><strong>${prime}</strong> primetime</div>
+    <div class="stat-item"><strong>${intl}</strong> international</div>
+    <div class="stat-item"><strong>${bigFav}</strong> big spreads (7+)</div>
+    <div class="stat-item">Biggest spread: <strong>${fav} -${Math.abs(biggest[6])}</strong> vs ${dog} (Wk ${biggest[0]})</div>
+    <div class="stat-item">Highest O/U: <strong>${highestOU[7]}</strong> (${TEAMS[highestOU[4]]}-${TEAMS[highestOU[5]]}, Wk ${highestOU[0]})</div>
+    <div class="stat-item">Lowest O/U: <strong>${lowestOU[7]}</strong> (${TEAMS[lowestOU[4]]}-${TEAMS[lowestOU[5]]}, Wk ${lowestOU[0]})</div>
+    <div class="stat-item">Showing: <strong>${shown}</strong></div>
+  `;
+}
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+// Populate team filter dropdown
+(function() {
+  const select = document.getElementById('teamFilter');
+  const sorted = Object.keys(TEAMS).sort((a, b) => TEAMS[a].localeCompare(TEAMS[b]));
+  for (const abbr of sorted) {
+    const opt = document.createElement('option');
+    opt.value = abbr;
+    opt.textContent = `${abbr} — ${TEAMS[abbr]}`;
+    select.appendChild(opt);
+  }
+})();
+
+render();
+</script>
+</body>
+</html>
