@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Auction Draft Cheat Sheet — Guillotine League, PPR Superflex, $222 Budget</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; margin: 0; padding: 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+    h1 { color: #e6edf3; font-size: 2.2rem; font-weight: 800; margin: 0 0 0.4rem 0; line-height: 1.2; }
+    h2 { color: #e6edf3; font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem 0; padding-top: 1.5rem; border-top: 1px solid #21262d; }
+    h3 { color: #e6edf3; font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 0.6rem 0; }
+    .subtitle { color: #8b949e; font-size: 1rem; margin: 0 0 1.5rem 0; font-style: italic; }
+    .meta { color: #6e7681; font-size: 0.8rem; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 2rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid #21262d; }
+    p { color: #c9d1d9; }
+
+    .league-box { background: rgba(88, 166, 255, 0.05); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 1.5rem 0; }
+    .league-box h4 { color: #58a6ff; margin: 0 0 0.4rem 0; }
+    .league-box ul { margin: 0.4rem 0 0 1.2rem; padding: 0; }
+
+    .callout-yellow { background: rgba(255, 197, 64, 0.06); border-left: 3px solid #ffc540; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-yellow h3 { color: #ffc540; margin-top: 0; }
+    .callout-teal { background: rgba(0, 212, 170, 0.06); border-left: 3px solid #00d4aa; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-teal h3 { color: #00d4aa; margin-top: 0; }
+    .callout-red { background: rgba(255, 85, 85, 0.06); border-left: 3px solid #f85149; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-red h3 { color: #f85149; margin-top: 0; }
+
+    .auction-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; font-size: 0.88rem; }
+    .auction-table th { background: #161b22; color: #8b949e; padding: 0.5rem 0.5rem; text-align: left; border-bottom: 2px solid #30363d; font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.5px; position: sticky; top: 0; }
+    .auction-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid #21262d; }
+    .auction-table tr:hover { background: rgba(88, 166, 255, 0.04); }
+    .pos-qb { color: #58a6ff; font-weight: 600; }
+    .pos-rb { color: #f0883e; font-weight: 600; }
+    .pos-wr { color: #3fb950; font-weight: 600; }
+    .pos-te { color: #bc8cff; font-weight: 600; }
+    .val-high { color: #f85149; font-weight: 700; }
+    .val-mid { color: #ffc540; font-weight: 600; }
+    .val-low { color: #8b949e; }
+    .sf-bump { color: #58a6ff; font-weight: 700; }
+    .tier-divider td { background: #161b22; color: #6e7681; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; padding: 0.3rem 0.5rem; border-bottom: 1px solid #30363d; }
+
+    .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem 0; }
+    .strategy-card { background: rgba(22, 27, 34, 0.8); border: 1px solid #21262d; border-radius: 8px; padding: 1rem 1.25rem; }
+    .strategy-card h4 { color: #e6edf3; margin: 0 0 0.5rem 0; font-size: 0.95rem; }
+    .strategy-card .icon { font-size: 1.2rem; margin-bottom: 0.3rem; }
+    .strategy-card p { font-size: 0.85rem; color: #8b949e; margin: 0.3rem 0; }
+
+    .position-section { margin: 2rem 0; }
+    .pos-header { display: flex; align-items: center; gap: 0.5rem; margin: 1.5rem 0 0.5rem 0; }
+    .pos-header h3 { margin: 0; }
+
+    .budget-bar { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .budget-bar h4 { color: #e6edf3; margin: 0 0 0.5rem 0; }
+    .budget-track { height: 24px; background: #21262d; border-radius: 4px; overflow: hidden; display: flex; }
+    .budget-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600; color: #fff; }
+
+    .sources { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #21262d; }
+    .sources h3 { color: #8b949e; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sources ul { list-style: none; padding: 0; margin: 0.5rem 0; }
+    .sources li { color: #6e7681; font-size: 0.82rem; margin: 0.3rem 0; padding-left: 1rem; position: relative; }
+    .sources li:before { content: "→"; position: absolute; left: 0; color: #30363d; }
+    .sources a { color: #58a6ff; text-decoration: underline dotted; text-underline-offset: 2px; }
+
+    @media (max-width: 768px) {
+      .container { padding: 1.5rem 1rem 3rem; }
+      h1 { font-size: 1.6rem; }
+      .auction-table { font-size: 0.78rem; }
+      .auction-table th, .auction-table td { padding: 0.3rem 0.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>2026 Auction Draft Cheat Sheet</h1>
+    <p class="subtitle">Guillotine (Chop) League | PPR + Superflex | $222 Budget | September 9, 2026</p>
+    <p class="meta">Created: 2026-09-09 | Sources: FantasyFootballHelper (consensus PPR, 12-team, $200), FantasyPros (superflex mock auction, 10-team), FFToolbox, FFToday, Draft Sharks, FantraxHQ, RotoBaller | Values scaled from $200 → $222 (×1.11) with Superflex QB premium applied | Player news audited Sep 9, 2026: Josh Jacobs (exempt list), Malik Nabers (ACL), 12 rookie/2nd-year corrections</p>
+
+    <div class="league-box">
+      <h4>Your League Settings</h4>
+      <ul>
+        <li><strong>Format:</strong> Guillotine / Chop League — lowest scorer each week is eliminated, their roster hits waivers</li>
+        <li><strong>Scoring:</strong> PPR (full point per reception)</li>
+        <li><strong>Roster:</strong> QB, RB, RB, WR, WR, TE, SUPERFLEX, 1 Bench (no IR)</li>
+        <li><strong>Budget:</strong> $222 — use it or lose it at the auction (separate waiver budget starts Week 1)</li>
+        <li><strong>Key implication:</strong> Superflex means QB values are massively inflated — you need at least 2 QBs to survive, and the waiver wire will be chaotic after each chop</li>
+      </ul>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>How to read this cheat sheet</h3>
+      <p>The <strong>"PPR $222"</strong> column shows each player's auction value in a standard PPR format, scaled from the consensus $200 source data. The <strong>"SF $222"</strong> column shows the Superflex-adjusted value — for non-QBs this is the same as PPR; for QBs it reflects the massive premium that Superflex creates (often 2-3× the PPR value). When budgeting, use the SF column for QBs and the PPR column for everyone else.</p>
+      <p><strong>Guillotine-specific notes</strong> are in the rightmost column — these highlight consistency, injury risk, and early-season schedule factors that matter more in chop leagues than in regular fantasy.</p>
+    </div>
+
+    <!-- ============ STRATEGY ============ -->
+    <h2>Guillotine League Strategy: Survive &amp; Chop</h2>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="icon">🎯</div>
+        <h4>1. Consistency &gt; Ceiling</h4>
+        <p>In guillotine, you don't need to win — you just need to not be last. Prioritize high-floor players over boom-or-bust types. Workhorse RBs getting 20+ touches are gold. Avoid players like Jameson Williams or Alec Pierce who can score 30 or 3.</p>
+        <p style="color: #6e7681; font-size: 0.8rem;">Source: FantraxHQ, Draft Sharks (Aug 2026)</p>
+      </div>
+      <div class="strategy-card">
+        <div class="icon">🏈</div>
+        <h4>2. Superflex = Pay for 2 QBs</h4>
+        <p>In a Superflex guillotine, you need two starting QBs from Day 1. If your QB1 goes on bye or gets injured, you're dead. Budget $70-90 for your two QBs combined. The top 5 QBs (Allen, Maye, Jackson, Daniels, Hurts) are survival insurance.</p>
+        <p style="color: #6e7681; font-size: 0.8rem;">Source: RotoBaller guillotine strategy (Aug 2026)</p>
+      </div>
+      <div class="strategy-card">
+        <div class="icon">🩹</div>
+        <h4>3. Avoid Injured / New-Team Players</h4>
+        <p>Players coming off injuries (CMC, Mahomes) or on new teams (AJ Brown → NE) are risky in guillotine — slow starts kill. Veterans in stable systems are safer bets for Week 1-4 survival.</p>
+        <p style="color: #6e7681; font-size: 0.8rem;">Source: FantraxHQ, Draft Sharks (Aug 2026)</p>
+      </div>
+      <div class="strategy-card">
+        <div class="icon">🚫</div>
+        <h4>4. Don't Stack Teammates</h4>
+        <p>If you have 3 players from one NFL team and that team has a bad week, you're chopped. Diversify across NFL teams to reduce week-to-week variance.</p>
+        <p style="color: #6e7681; font-size: 0.8rem;">Source: Draft Sharks guillotine strategy (Aug 2026)</p>
+      </div>
+      <div class="strategy-card">
+        <div class="icon">💸</div>
+        <h4>5. Spend Every Dollar at the Auction</h4>
+        <p>Your $222 is use-it-or-lose-it during the auction — waivers use a separate budget. Spend it all. With only 1 bench spot, pour your budget into 7 elite starters and use $1 on the bench. Every leftover dollar is wasted value.</p>
+        <p style="color: #6e7681; font-size: 0.8rem;">Source: Confirmed with commissioner — separate waiver budget starts Week 1</p>
+      </div>
+      <div class="strategy-card">
+        <div class="icon">🔄</div>
+        <h4>6. RB Handcuffs Matter More</h4>
+        <p>With only 1 bench spot, you can't carry handcuffs like in deeper leagues. This makes durability even more critical — draft RBs with clean injury histories. If your RB1 goes down, you'll need to hit waivers hard. Prioritize high-floor starters over upside lottery tickets.</p>
+        <p style="color: #6e7681; font-size: 0.8rem;">Source: Draft Sharks, FantraxHQ (Aug 2026)</p>
+      </div>
+    </div>
+
+    <div class="callout-red">
+      <h3>Superflex QB Premium — Why QBs Cost So Much</h3>
+      <p>In a standard 1-QB league, Josh Allen costs ~$30. In Superflex, he costs ~$72. Why? Because <strong>every team must start 2 QBs</strong>, and there are only ~32 starting NFL QBs. With 12 teams × 2 QB spots = 24 QB slots needed, plus bench QBs, the demand far exceeds supply. The QB tier drop-off is brutal: after the top 8-10 QBs, you're starting guys like Trevor Lawrence or Dak Prescott — who can single-handedly get you chopped with a 12-point dud.</p>
+      <p><strong>Budget guideline:</strong> Allocate roughly 35-40% of your $222 ($78-89) to your two QBs. That leaves $133-144 for 5 starting positions (2 RB, 2 WR, 1 TE) plus $1 for your bench. Pour the rest into elite starters — you only have 8 roster spots, so quality over depth.</p>
+    </div>
+
+    
+    <!-- ============ DRAFT TRACKER ============ -->
+    <h2>My Draft Tracker</h2>
+    <p style="color: #8b949e; font-size: 0.9rem; margin-bottom: 1rem;">Click any player in the table below to add them to your roster. The tracker shows position and bye week so you can avoid conflicts.</p>
+
+    <div id="rosterTracker" style="background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem; position: sticky; top: 0; z-index: 100;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <h3 style="margin: 0; font-size: 1rem;">My Roster</h3>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <span id="rosterCount" style="color: #8b949e; font-size: 0.85rem;">0 players</span>
+          <span id="byeWarnings" style="color: #f85149; font-size: 0.8rem; margin-left: 0.5rem;"></span>
+          <button onclick="clearRoster()" style="background: #21262d; color: #f85149; border: 1px solid #f8514944; border-radius: 6px; padding: 0.3rem 0.8rem; cursor: pointer; font-size: 0.8rem; font-weight: 600;">Clear All</button>
+        </div>
+      </div>
+      <div id="rosterGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.5rem;">
+        <div class="roster-slot" data-pos="QB" style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #58a6ff; font-weight: 600; font-size: 0.75rem;">QB</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+        <div class="roster-slot" data-pos="RB" style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #f0883e; font-weight: 600; font-size: 0.75rem;">RB</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+        <div class="roster-slot" data-pos="RB" style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #f0883e; font-weight: 600; font-size: 0.75rem;">RB</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+        <div class="roster-slot" data-pos="WR" style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #3fb950; font-weight: 600; font-size: 0.75rem;">WR</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+        <div class="roster-slot" data-pos="WR" style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #3fb950; font-weight: 600; font-size: 0.75rem;">WR</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+        <div class="roster-slot" data-pos="TE" style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #bc8cff; font-weight: 600; font-size: 0.75rem;">TE</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+        <div class="roster-slot" data-pos="SF" style="background: #0d1117; border: 1px solid rgba(88,166,255,0.3); border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #58a6ff; font-weight: 600; font-size: 0.75rem;">SUPERFLEX</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+        <div class="roster-slot" data-pos="BENCH" style="background: #0d1117; border: 1px solid #30363d; border-radius: 6px; padding: 0.5rem 0.75rem; min-height: 48px; display: flex; align-items: center;">
+          <span style="color: #8b949e; font-weight: 600; font-size: 0.75rem;">BENCH</span>
+          <span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>
+        </div>
+      </div>
+      <div id="byeConflictWarning" style="margin-top: 0.75rem; font-size: 0.8rem; color: #f85149; display: none;"></div>
+    </div>
+
+    <style>
+      .roster-slot.filled { border-color: #58a6ff44 !important; }
+      .roster-slot .player-name { color: #e6edf3; font-weight: 600; font-size: 0.85rem; margin-left: 0.5rem; }
+      .roster-slot .player-bye { color: #f0883e; font-size: 0.75rem; margin-left: 0.3rem; }
+      .roster-slot .remove-btn { color: #f85149; cursor: pointer; margin-left: auto; font-size: 0.85rem; opacity: 0.6; }
+      .roster-slot .remove-btn:hover { opacity: 1; }
+      .roster-slot.bye-conflict { border-color: #f85149 !important; background: rgba(248,81,73,0.08) !important; }
+      #auctionTable tbody tr.drafted { opacity: 0.4; }
+      #auctionTable tbody tr.drafted td { text-decoration: line-through; }
+      #auctionTable tbody tr:not(.tier-divider) { cursor: pointer; }
+      #auctionTable tbody tr:not(.tier-divider):hover { background: rgba(88, 166, 255, 0.08); }
+    </style>
+
+    <!-- ============ AUCTION TABLE ============ -->
+    <h2>Top 100 Auction Values — $222 Budget</h2>
+
+    
+    <div style="margin: 1rem 0; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+      <button onclick="filterPos('ALL')" id="btn-ALL" class="pos-btn pos-btn-active">ALL</button>
+      <button onclick="filterPos('QB')" id="btn-QB" class="pos-btn" style="color: #58a6ff;">QB</button>
+      <button onclick="filterPos('RB')" id="btn-RB" class="pos-btn" style="color: #f0883e;">RB</button>
+      <button onclick="filterPos('WR')" id="btn-WR" class="pos-btn" style="color: #3fb950;">WR</button>
+      <button onclick="filterPos('TE')" id="btn-TE" class="pos-btn" style="color: #bc8cff;">TE</button>
+    </div>
+    <style>
+      .pos-btn { background: #161b22; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; padding: 0.4rem 1rem; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+      .pos-btn:hover { border-color: #58a6ff; }
+      .pos-btn-active { background: #238636 !important; color: #fff !important; border-color: #2ea043 !important; }
+    </style>
+
+    <table class="auction-table" id="auctionTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Pos</th>
+          <th>Team</th>
+          <th>Bye</th>
+          <th>PPR $222</th>
+          <th>SF $222</th>
+          <th>Guillotine Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+
+      <!-- TIER 1: $60+ -->
+      <tr class="tier-divider"><td colspan="8">Tier 1 — Elite Foundation ($60+)</td></tr>
+      <tr><td>1</td><td>Bijan Robinson</td><td class="pos-rb">RB</td><td>ATL</td><td>11</td><td class="val-high">$75</td><td class="val-high">$75</td><td>Elite workhorse. 20+ touches weekly. Year 3 — entering his prime. Guillotine gold standard.</td></tr>
+      <tr><td>2</td><td>Jahmyr Gibbs</td><td class="pos-rb">RB</td><td>DET</td><td>6</td><td class="val-high">$72</td><td class="val-high">$72</td><td>Elite dual-threat RB. 3rd consecutive Pro Bowl in 2025. Home-run threat every touch. Elite guillotine floor.</td></tr>
+      <tr><td>3</td><td>Ja'Marr Chase</td><td class="pos-wr">WR</td><td>CIN</td><td>6</td><td class="val-high">$70</td><td class="val-high">$70</td><td>Elite target share. Consistent WR1.</td></tr>
+      <tr><td>4</td><td>Puka Nacua</td><td class="pos-wr">WR</td><td>LAR</td><td>11</td><td class="val-high">$70</td><td class="val-high">$70</td><td>Volume king. Avoided exempt list. Returned to practice after groin issue in camp. 23.4 PPR pts/game avg in 2025 — elite guillotine floor.</td></tr>
+      <tr><td>5</td><td>Jaxon Smith-Njigba</td><td class="pos-wr">WR</td><td>SEA</td><td>11</td><td class="val-high">$68</td><td class="val-high">$68</td><td>Elite WR1. Led NFL in receiving in 2025. Target monster. Consistent weekly floor — guillotine gold.</td></tr>
+      <tr><td>6</td><td>Josh Allen</td><td class="pos-qb">QB</td><td>BUF</td><td>7</td><td class="val-mid">$33</td><td class="sf-bump">$72</td><td>#1 overall in superflex. Elite rushing floor + passing. Year 6. Consistency king — never gets you chopped.</td></tr>
+
+      <!-- TIER 2: $50-59 -->
+      <tr class="tier-divider"><td colspan="8">Tier 2 — Cornerstones ($50-59)</td></tr>
+      <tr><td>7</td><td>Christian McCaffrey</td><td class="pos-rb">RB</td><td>SF</td><td>8</td><td class="val-high">$62</td><td class="val-high">$62</td><td>Healthy for Week 1 — not on injury report. Shanahan confirmed full participation. Led NFL with 413 touches in 2025. Elite guillotine floor.</td></tr>
+      <tr><td>8</td><td>Jonathan Taylor</td><td class="pos-rb">RB</td><td>IND</td><td>13</td><td class="val-high">$60</td><td class="val-high">$60</td><td>Workhorse RB. Bounce-back candidate in 2026. 20+ touches early. Great guillotine pick.</td></tr>
+      <tr><td>9</td><td>Amon-Ra St. Brown</td><td class="pos-wr">WR</td><td>DET</td><td>6</td><td class="val-high">$60</td><td class="val-high">$60</td><td>PPR machine. Elite target share. Safe floor.</td></tr>
+      <tr><td>10</td><td>CeeDee Lamb</td><td class="pos-wr">WR</td><td>DAL</td><td>14</td><td class="val-high">$58</td><td class="val-high">$58</td><td>Alpha WR. Consistent producer.</td></tr>
+      <tr><td>11</td><td>De'Von Achane</td><td class="pos-rb">RB</td><td>MIA</td><td>6</td><td class="val-mid">$53</td><td class="val-mid">$53</td><td>Dual-threat in Speed offense. PPR value.</td></tr>
+      <tr><td>12</td><td>Drake London</td><td class="pos-wr">WR</td><td>ATL</td><td>11</td><td class="val-mid">$53</td><td class="val-mid">$53</td><td>Alpha WR1. Target share king.</td></tr>
+      <tr><td>13</td><td>Justin Jefferson</td><td class="pos-wr">WR</td><td>MIN</td><td>6</td><td class="val-mid">$53</td><td class="val-mid">$53</td><td>Elite talent. Consistent WR1.</td></tr>
+      <tr><td>14</td><td>James Cook</td><td class="pos-rb">RB</td><td>BUF</td><td>7</td><td class="val-mid">$52</td><td class="val-mid">$52</td><td>NFL rushing leader in 2025 (1,621 yds, 12 TD). Workhorse in BUF. Elite early-season floor.</td></tr>
+
+      <!-- TIER 3: $40-49 -->
+      <tr class="tier-divider"><td colspan="8">Tier 3 — High-End Starters ($40-49)</td></tr>
+      <tr><td>15</td><td>Drake Maye</td><td class="pos-qb">QB</td><td>NE</td><td>11</td><td class="val-mid">$17</td><td class="sf-bump">$52</td><td>Year 3. MVP runner-up in 2025 (4,394 yds, 31 TD, led NFL in passer rating). Led Pats to Super Bowl LX. Elite guillotine QB.</td></tr>
+      <tr><td>16</td><td>Ashton Jeanty</td><td class="pos-rb">RB</td><td>LV</td><td>13</td><td class="val-mid">$48</td><td class="val-mid">$48</td><td>2nd-year RB (975 rush yds as rookie in 2025). ⚠️ Ankle sprain Aug 23 — may miss Week 1-2. Elite talent when healthy.</td></tr>
+      <tr><td>17</td><td>Trey McBride</td><td class="pos-te">TE</td><td>ARI</td><td>14</td><td class="val-mid">$43</td><td class="val-mid">$43</td><td>TE1. Elite target share at thin position.</td></tr>
+      <tr><td>18</td><td>Saquon Barkley</td><td class="pos-rb">RB</td><td>PHI</td><td>10</td><td class="val-mid">$43</td><td class="val-mid">$43</td><td>Elite RB. Year 8. Consistent workhorse in PHI. Safe guillotine floor when healthy.</td></tr>
+      <tr><td>19</td><td>Chase Brown</td><td class="pos-rb">RB</td><td>CIN</td><td>6</td><td class="val-mid">$43</td><td class="val-mid">$43</td><td>Workhorse. Great value relative to cost.</td></tr>
+      <tr><td>20</td><td>Omarion Hampton</td><td class="pos-rb">RB</td><td>LAC</td><td>7</td><td class="val-mid">$43</td><td class="val-mid">$43</td><td>2nd-year RB (545 yds, 4 TD as rookie). Breakout candidate in McDaniel's offense. Fractured ankle in 2025 Wk 5 but returned late season.</td></tr>
+      <tr><td>21</td><td>Jeremiyah Love</td><td class="pos-rb">RB</td><td>ARI</td><td>14</td><td class="val-mid">$42</td><td class="val-mid">$42</td><td>Rookie (2026 1st round, 3rd overall). True bell-cow profile. ⚠️ Minor injury concerns heading into season. High upside.</td></tr>
+      <tr><td>22</td><td>Lamar Jackson</td><td class="pos-qb">QB</td><td>BAL</td><td>13</td><td class="val-mid">$21</td><td class="sf-bump">$48</td><td>MVP candidate. Rushing floor = survival insurance.</td></tr>
+      <tr><td>23</td><td>Rashee Rice</td><td class="pos-wr">WR</td><td>KC</td><td>5</td><td class="val-mid">$41</td><td class="val-mid">$41</td><td>KC WR1. Target share increasing.</td></tr>
+      <tr><td>24</td><td>Nico Collins</td><td class="pos-wr">WR</td><td>HOU</td><td>8</td><td class="val-mid">$41</td><td class="val-mid">$41</td><td>Alpha WR. Consistent producer.</td></tr>
+      <tr><td>25</td><td>Kenneth Walker</td><td class="pos-rb">RB</td><td>KC</td><td>5</td><td class="val-mid">$40</td><td class="val-mid">$40</td><td>Super Bowl LX MVP! Signed with KC in free agency. 1,027 rush yds + 282 rec yds in 2025. Bell-cow in KC offense.</td></tr>
+
+      <!-- TIER 4: $30-39 -->
+      <tr class="tier-divider"><td colspan="8">Tier 4 — Solid Starters ($30-39)</td></tr>
+      <tr><td>26</td><td>George Pickens</td><td class="pos-wr">WR</td><td>DAL</td><td>14</td><td class="val-mid">$38</td><td class="val-mid">$38</td><td>Big-play WR. ⚠️ Some boom/bust. Risky in guillotine.</td></tr>
+      <tr><td>27</td><td>Derrick Henry</td><td class="pos-rb">RB</td><td>BAL</td><td>13</td><td class="val-mid">$37</td><td class="val-mid">$37</td><td>Veteran workhorse. Volume = safety.</td></tr>
+      <tr><td>28</td><td>Brock Bowers</td><td class="pos-te">TE</td><td>LV</td><td>13</td><td class="val-mid">$36</td><td class="val-mid">$36</td><td>Year 3 TE. Set rookie receiving record (112 catches) in 2024. Elite target share. Top-3 TE in football.</td></tr>
+      <tr><td>29</td><td>Chris Olave</td><td class="pos-wr">WR</td><td>NO</td><td>8</td><td class="val-mid">$36</td><td class="val-mid">$36</td><td>WR1. Good value pick in guillotine.</td></tr>
+      <tr><td>30</td><td>Josh Jacobs</td><td class="pos-rb">RB</td><td>GB</td><td>11</td><td class="val-mid">$36</td><td class="val-mid">$36</td><td>⚠️ COMMISSIONER'S EXEMPT LIST — out indefinitely. Facing misdemeanor battery charges. Cannot practice or play. Do NOT draft. MarShawn Lloyd is the replacement starter in GB.</td></tr>
+      <tr><td>31</td><td>AJ Brown</td><td class="pos-wr">WR</td><td>NE</td><td>11</td><td class="val-mid">$35</td><td class="val-mid">$35</td><td>⚠️ New team (NE). Risk factor in guillotine per FantraxHQ.</td></tr>
+      <tr><td>32</td><td>Malik Nabers</td><td class="pos-wr">WR</td><td>NYG</td><td>8</td><td class="val-mid">$35</td><td class="val-mid">$35</td><td>⚠️ Torn ACL Wk 4 of 2025. Two surgeries. QUESTIONABLE for Week 1 — did not commit to playing. Major guillotine risk — if he plays limited snaps early, you could get chopped.</td></tr>
+      <tr><td>33</td><td>Jayden Daniels</td><td class="pos-qb">QB</td><td>WAS</td><td>7</td><td class="val-mid">$14</td><td class="sf-bump">$42</td><td>Year 3. 2025 was underwhelming after ROY in 2024. Rushing floor still gives guillotine safety. Looking to reset narrative.</td></tr>
+      <tr><td>34</td><td>Jalen Hurts</td><td class="pos-qb">QB</td><td>PHI</td><td>10</td><td class="val-mid">$12</td><td class="sf-bump">$42</td><td>Rushing TDs = elite floor. Great guillotine QB.</td></tr>
+
+      <!-- TIER 5: $25-29 -->
+      <tr class="tier-divider"><td colspan="8">Tier 5 — Value Starters ($25-29)</td></tr>
+      <tr><td>35</td><td>Breece Hall</td><td class="pos-rb">RB</td><td>NYJ</td><td>13</td><td class="val-mid">$31</td><td class="val-mid">$31</td><td>⚠️ Inconsistent in 2025. NYJ QB situation is the risk. Boom/bust profile — risky in guillotine.</td></tr>
+      <tr><td>36</td><td>Garrett Wilson</td><td class="pos-wr">WR</td><td>NYJ</td><td>13</td><td class="val-mid">$31</td><td class="val-mid">$31</td><td>Talent is elite. QB situation is the risk.</td></tr>
+      <tr><td>37</td><td>Tetairoa McMillan</td><td class="pos-wr">WR</td><td>CAR</td><td>5</td><td class="val-mid">$29</td><td class="val-mid">$29</td><td>2nd-year WR (1,014 yds, 7 TD as rookie — Offensive Rookie of the Year 2025). Elite talent. Target share king in CAR.</td></tr>
+      <tr><td>38</td><td>DeVonta Smith</td><td class="pos-wr">WR</td><td>PHI</td><td>10</td><td class="val-mid">$28</td><td class="val-mid">$28</td><td>Solid WR2. Consistent target share.</td></tr>
+      <tr><td>39</td><td>Kyren Williams</td><td class="pos-rb">RB</td><td>LAR</td><td>11</td><td class="val-mid">$27</td><td class="val-mid">$27</td><td>Workhorse when healthy. Injury history is a concern.</td></tr>
+
+      <!-- TIER 6: $20-24 -->
+      <tr class="tier-divider"><td colspan="8">Tier 6 — Mid-Range Starters &amp; QB2 ($20-24)</td></tr>
+      <tr><td>40</td><td>Javonte Williams</td><td class="pos-rb">RB</td><td>DAL</td><td>14</td><td class="val-mid">$26</td><td class="val-mid">$26</td><td>Starter in DAL. Volume is there.</td></tr>
+      <tr><td>41</td><td>Zay Flowers</td><td class="pos-wr">WR</td><td>BAL</td><td>13</td><td class="val-mid">$26</td><td class="val-mid">$26</td><td>Big-play WR. ⚠️ Some boom/bust.</td></tr>
+      <tr><td>42</td><td>Tee Higgins</td><td class="pos-wr">WR</td><td>CIN</td><td>6</td><td class="val-mid">$26</td><td class="val-mid">$26</td><td>WR1 talent. Injury prone — guillotine risk.</td></tr>
+      <tr><td>43</td><td>Travis Etienne</td><td class="pos-rb">RB</td><td>NO</td><td>8</td><td class="val-mid">$26</td><td class="val-mid">$26</td><td>Veteran RB. Signed with NO in free agency. Dual-threat in Kubiak's offense. PPR value.</td></tr>
+      <tr><td>44</td><td>Bucky Irving</td><td class="pos-rb">RB</td><td>TB</td><td>10</td><td class="val-mid">$24</td><td class="val-mid">$24</td><td>Efficient young RB. Good value.</td></tr>
+      <tr><td>45</td><td>Davante Adams</td><td class="pos-wr">WR</td><td>LAR</td><td>11</td><td class="val-mid">$23</td><td class="val-mid">$23</td><td>Veteran. Consistent target share. Safe guillotine pick.</td></tr>
+      <tr><td>46</td><td>Cam Skattebo</td><td class="pos-rb">RB</td><td>NYG</td><td>8</td><td class="val-mid">$22</td><td class="val-mid">$22</td><td>2nd-year RB. Suffered gruesome leg injury (dislocated ankle, fractured fibula) Wk 8 of rookie year. Back healthy — Harbaugh asked about 20+ carries/game. Great PPR value.</td></tr>
+      <tr><td>47</td><td>Ladd McConkey</td><td class="pos-wr">WR</td><td>LAC</td><td>7</td><td class="val-mid">$22</td><td class="val-mid">$22</td><td>3rd-year WR. ⚠️ Leg injury reported 9/3 — Week 1 status uncertain. Talent is elite but slow start risk.</td></tr>
+      <tr><td>48</td><td>Joe Burrow</td><td class="pos-qb">QB</td><td>CIN</td><td>6</td><td class="val-mid">$13</td><td class="sf-bump">$36</td><td>Elite passer. Injury history is the risk.</td></tr>
+      <tr><td>49</td><td>Jaylen Waddle</td><td class="pos-wr">WR</td><td>DEN</td><td>10</td><td class="val-mid">$21</td><td class="val-mid">$21</td><td>⚠️ New team (DEN). Risk factor in guillotine.</td></tr>
+      <tr><td>50</td><td>Emeka Egbuka</td><td class="pos-wr">WR</td><td>TB</td><td>10</td><td class="val-mid">$20</td><td class="val-mid">$20</td><td>2nd-year WR. Target share growing in TB offense. Consistent producer.</td></tr>
+      <tr><td>51</td><td>Terry McLaurin</td><td class="pos-wr">WR</td><td>WAS</td><td>7</td><td class="val-mid">$20</td><td class="val-mid">$20</td><td>Consistent veteran. Safe floor.</td></tr>
+      <tr><td>52</td><td>Colston Loveland</td><td class="pos-te">TE</td><td>CHI</td><td>10</td><td class="val-mid">$20</td><td class="val-mid">$20</td><td>2nd-year TE (700+ yds as rookie in 2025). One of three rookie TEs to hit 700+ last year. Breakout candidate in CHI.</td></tr>
+      <tr><td>53</td><td>Luther Burden</td><td class="pos-wr">WR</td><td>CHI</td><td>10</td><td class="val-mid">$20</td><td class="val-mid">$20</td><td>2nd-year WR in CHI. Target share growing alongside Odunze.</td></tr>
+
+      <!-- TIER 7: $15-19 -->
+      <tr class="tier-divider"><td colspan="8">Tier 7 — Bench / QB2 Target ($15-19)</td></tr>
+      <tr><td>54</td><td>Jameson Williams</td><td class="pos-wr">WR</td><td>DET</td><td>6</td><td class="val-mid">$19</td><td class="val-mid">$19</td><td>⚠️ Boom/bust. FantraxHQ explicitly warns against in guillotine.</td></tr>
+      <tr><td>55</td><td>Quinshon Judkins</td><td class="pos-rb">RB</td><td>CLE</td><td>11</td><td class="val-mid">$17</td><td class="val-mid">$17</td><td>Rookie. Committee risk.</td></tr>
+      <tr><td>56</td><td>DJ Moore</td><td class="pos-wr">WR</td><td>BUF</td><td>7</td><td class="val-mid">$15</td><td class="val-mid">$15</td><td>Veteran WR. Consistent target share.</td></tr>
+      <tr><td>57</td><td>Tyler Warren</td><td class="pos-te">TE</td><td>IND</td><td>13</td><td class="val-mid">$15</td><td class="val-mid">$15</td><td>2nd-year TE (700+ yds as rookie in 2025). Elite target share at thin position.</td></tr>
+      <tr><td>58</td><td>D'Andre Swift</td><td class="pos-rb">RB</td><td>CHI</td><td>10</td><td class="val-mid">$15</td><td class="val-mid">$15</td><td>Veteran RB in CHI. ⚠️ Abdomen injury reported 9/3 — Week 1 questionable. Dual-threat when healthy. PPR value.</td></tr>
+      <tr><td>59</td><td>TreVeyon Henderson</td><td class="pos-rb">RB</td><td>NE</td><td>11</td><td class="val-mid">$15</td><td class="val-mid">$15</td><td>2nd-year RB. ⚠️ Ankle injury — didn't practice heading into Week 1. Slow start risk in guillotine.</td></tr>
+      <tr><td>60</td><td>Rome Odunze</td><td class="pos-wr">WR</td><td>CHI</td><td>10</td><td class="val-mid">$14</td><td class="val-mid">$14</td><td>3rd-year WR. ⚠️ Leg injury reported 9/3 — Week 1 status uncertain. Talent is elite but slow start risk.</td></tr>
+      <tr><td>61</td><td>Bhayshul Tuten</td><td class="pos-rb">RB</td><td>JAC</td><td>7</td><td class="val-mid">$13</td><td class="val-mid">$13</td><td>2nd-year RB. ⚠️ Illness reported 9/2 — Week 1 status uncertain. Speed threat when active.</td></tr>
+      <tr><td>62</td><td>Jaxson Dart</td><td class="pos-qb">QB</td><td>NYG</td><td>8</td><td class="val-mid">$8</td><td class="sf-bump">$32</td><td>Rookie QB. ⚠️ Rookies start slow per FantraxHQ.</td></tr>
+
+      <!-- TIER 8: $10-14 -->
+      <tr class="tier-divider"><td colspan="8">Tier 8 — Depth &amp; Handcuffs ($10-14)</td></tr>
+      <tr><td>63</td><td>Carnell Tate</td><td class="pos-wr">WR</td><td>TEN</td><td>9</td><td class="val-mid">$12</td><td class="val-mid">$12</td><td>True rookie (2026 1st round, 4th overall). WR1 path in TEN. ⚠️ Rookies can start slow — guillotine risk.</td></tr>
+      <tr><td>64</td><td>Courtland Sutton</td><td class="pos-wr">WR</td><td>DEN</td><td>10</td><td class="val-mid">$11</td><td class="val-mid">$11</td><td>Veteran WR. Red zone target.</td></tr>
+      <tr><td>65</td><td>David Montgomery</td><td class="pos-rb">RB</td><td>HOU</td><td>8</td><td class="val-mid">$11</td><td class="val-mid">$11</td><td>Veteran RB. Goal-line carries. Safe floor.</td></tr>
+      <tr><td>66</td><td>Mike Evans</td><td class="pos-wr">WR</td><td>SF</td><td>8</td><td class="val-mid">$10</td><td class="val-mid">$10</td><td>⚠️ New team (SF). Veteran target share.</td></tr>
+      <tr><td>67</td><td>Christian Watson</td><td class="pos-wr">WR</td><td>GB</td><td>11</td><td class="val-mid">$10</td><td class="val-mid">$10</td><td>Big-play WR. ⚠️ Boom/bust.</td></tr>
+      <tr><td>68</td><td>Alec Pierce</td><td class="pos-wr">WR</td><td>IND</td><td>13</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>⚠️ Boom/bust. Not recommended in guillotine.</td></tr>
+      <tr><td>69</td><td>Jaylen Warren</td><td class="pos-rb">RB</td><td>PIT</td><td>9</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>PPR specialist. Pass-catching RB.</td></tr>
+      <tr><td>70</td><td>Marvin Harrison Jr.</td><td class="pos-wr">WR</td><td>ARI</td><td>14</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>Year 3 WR. Talent is elite but slow start in 2025. Breakout candidate.</td></tr>
+      <tr><td>71</td><td>DK Metcalf</td><td class="pos-wr">WR</td><td>PIT</td><td>9</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>⚠️ New team (PIT). Boom/bust profile.</td></tr>
+      <tr><td>72</td><td>Harold Fannin Jr.</td><td class="pos-te">TE</td><td>CLE</td><td>11</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>2nd-year TE. Breakout candidate.</td></tr>
+      <tr><td>73</td><td>Kyle Pitts</td><td class="pos-te">TE</td><td>ATL</td><td>11</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>Talent is there. Consistency is not. Guillotine risk.</td></tr>
+
+      <!-- TIER 9: $5-9 -->
+      <tr class="tier-divider"><td colspan="8">Tier 9 — $1 Bids &amp; Late Targets ($5-9)</td></tr>
+      <tr><td>74</td><td>Jordyn Tyson</td><td class="pos-wr">WR</td><td>NO</td><td>8</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>Rookie WR. Flier pick.</td></tr>
+      <tr><td>75</td><td>RJ Harvey</td><td class="pos-rb">RB</td><td>DEN</td><td>10</td><td class="val-mid">$9</td><td class="val-mid">$9</td><td>2nd-year RB in DEN. Change-of-pace behind Javonte Williams. Handcuff value.</td></tr>
+      <tr><td>76</td><td>Tony Pollard</td><td class="pos-rb">RB</td><td>TEN</td><td>9</td><td class="val-mid">$8</td><td class="val-mid">$8</td><td>Veteran RB. Declining but experienced.</td></tr>
+      <tr><td>77</td><td>Jadarian Price</td><td class="pos-rb">RB</td><td>SEA</td><td>11</td><td class="val-mid">$8</td><td class="val-mid">$8</td><td>Rookie RB. Change-of-pace.</td></tr>
+      <tr><td>78</td><td>Jakobi Meyers</td><td class="pos-wr">WR</td><td>JAC</td><td>7</td><td class="val-mid">$8</td><td class="val-mid">$8</td><td>PPR specialist. Safe floor for cheap.</td></tr>
+      <tr><td>79</td><td>Rhamondre Stevenson</td><td class="pos-rb">RB</td><td>NE</td><td>11</td><td class="val-mid">$7</td><td class="val-mid">$7</td><td>Veteran RB. Workhorse in NE.</td></tr>
+      <tr><td>80</td><td>Rico Dowdle</td><td class="pos-rb">RB</td><td>PIT</td><td>9</td><td class="val-mid">$7</td><td class="val-mid">$7</td><td>Backup RB. Handcuff value.</td></tr>
+      <tr><td>81</td><td>Sam LaPorta</td><td class="pos-te">TE</td><td>DET</td><td>6</td><td class="val-mid">$7</td><td class="val-mid">$7</td><td>⚠️ Started slow in 2025 (39 yds Wk 1). Risk in guillotine.</td></tr>
+      <tr><td>82</td><td>Tucker Kraft</td><td class="pos-te">TE</td><td>GB</td><td>11</td><td class="val-mid">$7</td><td class="val-mid">$7</td><td>Solid TE2. Red zone threat.</td></tr>
+      <tr><td>83</td><td>Chuba Hubbard</td><td class="pos-rb">RB</td><td>CAR</td><td>5</td><td class="val-mid">$7</td><td class="val-mid">$7</td><td>Veteran RB. Workhorse in CAR.</td></tr>
+      <tr><td>84</td><td>Michael Pittman</td><td class="pos-wr">WR</td><td>PIT</td><td>9</td><td class="val-mid">$6</td><td class="val-mid">$6</td><td>⚠️ New team. Target share dependent.</td></tr>
+      <tr><td>85</td><td>Michael Wilson</td><td class="pos-wr">WR</td><td>ARI</td><td>14</td><td class="val-mid">$6</td><td class="val-mid">$6</td><td>WR3. Flier pick.</td></tr>
+      <tr><td>86</td><td>Brian Thomas Jr.</td><td class="pos-wr">WR</td><td>JAC</td><td>7</td><td class="val-mid">$6</td><td class="val-mid">$6</td><td>Year 3 WR. Big-play threat. Inconsistent target share in JAX.</td></tr>
+      <tr><td>87</td><td>Makai Lemon</td><td class="pos-wr">WR</td><td>PHI</td><td>10</td><td class="val-mid">$6</td><td class="val-mid">$6</td><td>Rookie WR. Flier pick.</td></tr>
+      <tr><td>88</td><td>Caleb Williams</td><td class="pos-qb">QB</td><td>CHI</td><td>10</td><td class="val-low">$5</td><td class="sf-bump">$25</td><td>Year 3 QB. Rushing upside. SF QB2 target.</td></tr>
+      <tr><td>89</td><td>Parker Washington</td><td class="pos-wr">WR</td><td>JAC</td><td>7</td><td class="val-low">$6</td><td class="val-low">$6</td><td>Slot WR. PPR specialist.</td></tr>
+
+      <!-- TIER 10: $3-5 -->
+      <tr class="tier-divider"><td colspan="8">Tier 10 — $1-2 Bids &amp; Fliers ($3-5)</td></tr>
+      <tr><td>90</td><td>Justin Herbert</td><td class="pos-qb">QB</td><td>LAC</td><td>7</td><td class="val-low">$6</td><td class="sf-bump">$22</td><td>Talent is elite. Inconsistent. SF QB2 if cheap.</td></tr>
+      <tr><td>91</td><td>Trevor Lawrence</td><td class="pos-qb">QB</td><td>JAC</td><td>7</td><td class="val-low">$6</td><td class="sf-bump">$22</td><td>Inconsistent. Risky SF QB2 in guillotine.</td></tr>
+      <tr><td>92</td><td>Dak Prescott</td><td class="pos-qb">QB</td><td>DAL</td><td>14</td><td class="val-low">$6</td><td class="sf-bump">$20</td><td>Veteran floor. Safe but low ceiling.</td></tr>
+      <tr><td>93</td><td>Brock Purdy</td><td class="pos-qb">QB</td><td>SF</td><td>8</td><td class="val-low">$5</td><td class="sf-bump">$20</td><td>System QB. Consistent floor. Value SF QB2.</td></tr>
+      <tr><td>94</td><td>Kyle Monangai</td><td class="pos-rb">RB</td><td>CHI</td><td>10</td><td class="val-low">$5</td><td class="val-low">$5</td><td>2nd-year RB in CHI. Handcuff to D'Andre Swift. Limited upside.</td></tr>
+      <tr><td>95</td><td>Wan'Dale Robinson</td><td class="pos-wr">WR</td><td>TEN</td><td>9</td><td class="val-low">$5</td><td class="val-low">$5</td><td>Slot WR. PPR depth.</td></tr>
+      <tr><td>96</td><td>Chris Godwin</td><td class="pos-wr">WR</td><td>TB</td><td>10</td><td class="val-low">$5</td><td class="val-low">$5</td><td>Veteran WR. Injury risk. Cheap flier.</td></tr>
+      <tr><td>97</td><td>Dallas Goedert</td><td class="pos-te">TE</td><td>PHI</td><td>10</td><td class="val-low">$4</td><td class="val-low">$4</td><td>TE2. Injury risk.</td></tr>
+      <tr><td>98</td><td>Patrick Mahomes</td><td class="pos-qb">QB</td><td>KC</td><td>5</td><td class="val-low">$4</td><td class="sf-bump">$18</td><td>⚠️ Torn ACL + LCL (Dec 14, 2025). 9 months post-surgery. Will play Week 1 but expect reduced rushing. Cheapest elite QB in SF — high upside, high risk.</td></tr>
+      <tr><td>99</td><td>George Kittle</td><td class="pos-te">TE</td><td>SF</td><td>8</td><td class="val-low">$4</td><td class="val-low">$4</td><td>Veteran TE. Consistent target share.</td></tr>
+      <tr><td>100</td><td>Kenneth Gainwell</td><td class="pos-rb">RB</td><td>TB</td><td>10</td><td class="val-low">$4</td><td class="val-low">$4</td><td>Backup RB. Handcuff.</td></tr>
+
+      </tbody>
+    </table>
+
+    <!-- ============ POSITION NOTES ============ -->
+    <h2>Position-by-Position Notes</h2>
+
+    <div class="position-section">
+      <div class="pos-header"><h3 class="pos-qb">QB — The Superflex Tax</h3></div>
+      <p>In Superflex, QBs are the most volatile position. The drop from Josh Allen ($72) to Trevor Lawrence ($22) is massive. <strong>Strategy: Get your QB1 early (Allen, Maye, Jackson, Daniels, or Hurts), then find value at QB2.</strong> Brock Purdy ($20) and Dak Prescott ($20) are excellent QB2 value picks — they won't win you weeks but they won't get you chopped either. Avoid Mahomes early — he's coming off injury and FantraxHQ specifically warns he may not be 100% in the first few weeks.</p>
+    </div>
+
+    <div class="position-section">
+      <div class="pos-header"><h3 class="pos-rb">RB — Spend at the Top, Skip the Middle</h3></div>
+      <p>Per FantasyFootballHelper's 2-year VORP analysis: $40+ RBs hit 100% of the time. $25-39 RBs hit 78-100%. But the <strong>$7-14 RB tier is "where budgets go to die"</strong> — 43-44% hit rate with negative average VORP. In guillotine, this is even more true: you need a reliable RB1 who gets 20+ touches. Target Bijan, Gibbs, Taylor, Cook, or Barkley. Then fill RB2 with a $20-25 guy like Javonte Williams or Travis Etienne.</p>
+      <p><strong>Guillotine-specific:</strong> With only 1 bench spot, traditional handcuffing is impossible. Instead, prioritize durable RBs with clean injury histories. If your RB1 goes down, you'll need to hit waivers immediately — there are no trades in guillotine.</p>
+    </div>
+
+    <div class="position-section">
+      <div class="pos-header"><h3 class="pos-wr">WR — Safest Position in Guillotine</h3></div>
+      <p>WRs are the most consistent week-to-week position in PPR. Elite WRs (Chase, Nacua, JSN, Amon-Ra) have high floors because they get 8-12 targets regardless of game script. In guillotine, this makes them safer than boom/bust RBs. <strong>Strategy: Lock in 2 elite WRs early, then fill the rest with $5-10 veterans like Davante Adams, Terry McLaurin, or Jakobi Meyers.</strong></p>
+      <p><strong>Avoid:</strong> Jameson Williams ($19), Alec Pierce ($9), Christian Watson ($10) — all flagged by FantraxHQ as boom/bust risks that can get you chopped in a bad week.</p>
+    </div>
+
+    <div class="position-section">
+      <div class="pos-header"><h3 class="pos-te">TE — Pay for the Top 3 or Wait</h3></div>
+      <p>The TE position drops off a cliff after McBride ($43), Bowers ($36), and Loveland ($20). After that, you're looking at Fannin ($9), Pitts ($9), LaPorta ($7), or Kraft ($7) — all inconsistent. <strong>Strategy: Either pay up for McBride/Bowers as your TE1, or spend $5-7 on a veteran like Kraft or Goedert and stream the position.</strong> In guillotine, a TE who lays a goose egg in Week 1 can get you chopped.</p>
+    </div>
+
+    <!-- ============ BUDGET ALLOCATION ============ -->
+    <h2>Sample Budget Allocations ($222)</h2>
+
+    <p style="color: #3fb950; font-weight: 600; margin-bottom: 1rem;">Your full $222 is for the auction — spend it all. Waivers use a separate budget starting Week 1. Every dollar left unspent is wasted value.</p>
+
+    <div class="callout-teal">
+      <h3>Build A: "Elite QB1" — Allen Anchor</h3>
+      <p>Lock in the #1 Superflex QB, then spread the remaining $150 across 5 starters + $1 bench. With only 8 roster spots, every dollar goes to starters.</p>
+      <table class="auction-table" style="margin-top: 0.5rem;">
+        <tr><th>Pos</th><th>Player</th><th>$</th><th>Bye</th></tr>
+        <tr><td class="pos-qb">QB1</td><td>Josh Allen</td><td>$72</td><td>7</td></tr>
+        <tr><td class="pos-qb">QB2/SF</td><td>Brock Purdy</td><td>$20</td><td>8</td></tr>
+        <tr><td class="pos-rb">RB1</td><td>James Cook</td><td>$52</td><td>7</td></tr>
+        <tr><td class="pos-rb">RB2</td><td>Javonte Williams</td><td>$26</td><td>14</td></tr>
+        <tr><td class="pos-wr">WR1</td><td>Zay Flowers</td><td>$26</td><td>13</td></tr>
+        <tr><td class="pos-wr">WR2</td><td>Jaylen Waddle</td><td>$21</td><td>10</td></tr>
+        <tr><td class="pos-te">TE</td><td>George Kittle</td><td>$4</td><td>8</td></tr>
+        <tr><td>Bench</td><td>$1 bid</td><td>$1</td><td>—</td></tr>
+        <tr style="font-weight: 700; color: #3fb950;"><td></td><td>Total</td><td>$222</td><td></td></tr>
+      </table>
+      <p style="color: #ffc540; font-size: 0.85rem;">⚠️ Bye conflicts: Allen (7) + Cook (7), Purdy (8) + Kittle (8). Swap Cook for Chase Brown ($43, Bye 6) or Kittle for LaPorta ($7, Bye 6) to fix.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>Build B: "Balanced Studs" — Two Rushing QBs + Elite RB</h3>
+      <p>Recommended approach. Jackson + Hurts give you the highest weekly QB floor. Bijan is your elite RB1 anchor.</p>
+      <table class="auction-table" style="margin-top: 0.5rem;">
+        <tr><th>Pos</th><th>Player</th><th>$</th><th>Bye</th></tr>
+        <tr><td class="pos-qb">QB1</td><td>Lamar Jackson</td><td>$48</td><td>13</td></tr>
+        <tr><td class="pos-qb">QB2/SF</td><td>Jalen Hurts</td><td>$42</td><td>10</td></tr>
+        <tr><td class="pos-rb">RB1</td><td>Bijan Robinson</td><td>$67</td><td>9</td></tr>
+        <tr><td class="pos-rb">RB2</td><td>Javonte Williams</td><td>$26</td><td>14</td></tr>
+        <tr><td class="pos-wr">WR1</td><td>Terry McLaurin</td><td>$20</td><td>7</td></tr>
+        <tr><td class="pos-wr">WR2</td><td>Rome Odunze</td><td>$9</td><td>—</td></tr>
+        <tr><td class="pos-te">TE</td><td>Kyle Pitts</td><td>$9</td><td>—</td></tr>
+        <tr><td>Bench</td><td>$1 bid</td><td>$1</td><td>—</td></tr>
+        <tr style="font-weight: 700; color: #3fb950;"><td></td><td>Total</td><td>$222</td><td></td></tr>
+      </table>
+      <p style="color: #3fb950; font-size: 0.85rem;">On budget. Two rushing QBs = highest floor. Bijan is your RB1 anchor. Value WR2/TE — upgrade by swapping McLaurin for Jefferson ($53) and dropping Bijan to Cook ($52).</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>Build C: "Studs &amp; Scrubs" — Elite Non-QB Core</h3>
+      <p>Maximize RB/WR/TE talent with value QBs. Highest ceiling, highest risk — but with 1 bench, you're all-in on starters.</p>
+      <table class="auction-table" style="margin-top: 0.5rem;">
+        <tr><th>Pos</th><th>Player</th><th>$</th><th>Bye</th></tr>
+        <tr><td class="pos-qb">QB1</td><td>Drake Maye</td><td>$52</td><td>11</td></tr>
+        <tr><td class="pos-qb">QB2/SF</td><td>Brock Purdy</td><td>$20</td><td>8</td></tr>
+        <tr><td class="pos-rb">RB1</td><td>Chase Brown</td><td>$43</td><td>6</td></tr>
+        <tr><td class="pos-rb">RB2</td><td>Bucky Irving</td><td>$24</td><td>10</td></tr>
+        <tr><td class="pos-wr">WR1</td><td>Rashee Rice</td><td>$41</td><td>5</td></tr>
+        <tr><td class="pos-wr">WR2</td><td>Zay Flowers</td><td>$26</td><td>13</td></tr>
+        <tr><td class="pos-te">TE</td><td>Tyler Warren</td><td>$15</td><td>13</td></tr>
+        <tr><td>Bench</td><td>$1 bid</td><td>$1</td><td>—</td></tr>
+        <tr style="font-weight: 700; color: #3fb950;"><td></td><td>Total</td><td>$222</td><td></td></tr>
+      </table>
+      <p style="color: #ffc540; font-size: 0.85rem;">⚠️ Bye conflict: Flowers (13) + Warren (13). Swap Warren for Sam LaPorta ($7, Bye 6) and upgrade WR2 to Davante Adams ($23) — but that's $224. Drop Irving to D'Andre Swift ($15) to stay at $222.</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>Budget Strategy: Spend All $222</h3>
+      <p>Your $222 is use-it-or-lose-it at the auction. You get a separate waiver budget once the season starts. With only 8 roster spots (7 starters + 1 bench), pour your budget into elite starters and use $1 on the bench. All three builds hit exactly $222:</p>
+      <ol>
+        <li><strong>Elite QB1 (Build A)</strong> — $72 on Allen, $20 on Purdy, $129 spread across RB/WR/TE starters, $1 bench. Safest for guillotine survival.</li>
+        <li><strong>Two rushing QBs (Build B)</strong> — $90 split between Jackson + Hurts, $67 on Bijan, $1 bench. Their rushing floors give you the highest weekly QB floor. <strong>Recommended.</strong></li>
+        <li><strong>Studs &amp; Scrubs (Build C)</strong> — $72 on QBs, $149 on RB/WR/TE starters, $1 bench. Highest non-QB ceiling, but if Maye + Purdy lay an egg early, you're chopped.</li>
+      </ol>
+      <p style="margin-top: 0.5rem;"><strong>Key rule:</strong> With only 1 bench spot, you can't carry a 3rd QB. When your QB1 goes on bye, you'll need to pick up a streamer off waivers. Plan ahead for bye weeks using the tracker above.</p>
+    </div>
+
+    <!-- ============ SOURCES ============ -->
+    <div class="sources">
+      <h3>Sources &amp; Methodology</h3>
+      <ul>
+        <li><a href="https://fantasyfootballhelper.com/auction-values/" target="_blank">FantasyFootballHelper — 2026 Consensus Auction Values</a> (PPR, 12-team, $200 budget, consensus of Yahoo/ESPN/Sleeper). Primary source for player values. Scaled ×1.11 to $222.</li>
+        <li><a href="https://draftwizard.fantasypros.com/nfl/mock-draft/MiiT0u8p" target="_blank">FantasyPros — 2026 Mock Auction Results</a> (10-team, Superflex). Used to estimate Superflex QB premiums. Josh Allen $69, Jaxson Dart $45, Lamar Jackson $39, etc.</li>
+        <li><a href="https://fftoolbox.fulltimefantasy.com/football/2026/auction-values.cfm?pos=Top200&teams=12&budget=200" target="_blank">FFToolbox — 2026 Auction Values</a> (12-team, $200 budget). Cross-reference for player rankings.</li>
+        <li><a href="https://mail.fftoday.com/rankings/26-av-half-ppr.html" target="_blank">FFToday — 2026 Auction Values</a> (Half-PPR, 12-team, $200). Used for cross-position validation.</li>
+        <li><a href="https://www.fantasysp.com/average-draft-position/football" target="_blank">FantasySP — Average Draft Position with Auction Bids</a> (MIN/MAX/AVG bids, normalized to $200). Used for market validation.</li>
+        <li><a href="https://www.draftsharks.com/auction-values" target="_blank">Draft Sharks — 2026 Auction Values</a> (PPR, $200, 1QB/2RB/2WR/1TE/Flex). Injury risk data from their 3D Value system.</li>
+        <li><a href="https://fantraxhq.com/2026-fantasy-football-chopped-guillotine-league-strategy/" target="_blank">FantraxHQ — 2026 Chopped/Guillotine League Strategy</a> (Aug 2026). Strategy guidance: avoid high-variance players, rookies, injured players.</li>
+        <li><a href="https://www.rotoballer.com/fantasy-guillotine-league-strategy-how-to-win-2026/1917082" target="_blank">RotoBaller — How To Win Guillotine Leagues 2026</a> (Aug 2026). Superflex-specific guidance: snag at least one top-tier QB.</li>
+        <li><a href="https://www.draftsharks.com/kb/best-guillotine-league-strategy" target="_blank">Draft Sharks — Best Guillotine League Strategy</a> (Aug 2026). Core strategies: consistency over ceiling, waiver wire management.</li>
+        <li><a href="https://fantasyfootballhelper.com/2026/05/21/2026-fantasy-football-auction-draft-strategy/" target="_blank">FantasyFootballHelper — 2026 Auction Draft Strategy</a> (May 2026). VORP analysis: $40+ RBs = 100% hit rate, $7-14 RBs = "where budgets go to die."</li>
+      </ul>
+      <p style="color: #6e7681; font-size: 0.8rem; margin-top: 1rem;">Methodology: PPR values from FantasyFootballHelper consensus (12-team, $200) were scaled by 1.11 to match the $222 budget. Superflex QB values were estimated by cross-referencing FantasyPros superflex mock auction data with the PPR baseline, applying a progressive multiplier (elite QBs ~2.2×, mid-tier ~2.8×, lower-tier ~3.5×) to reflect the positional scarcity created by the Superflex slot. Non-QB values are unchanged from the PPR baseline. All values are approximate — actual auction prices will vary based on your league's drafting tendencies.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Make table sortable by clicking headers
+    (function() {
+      const table = document.getElementById('auctionTable');
+      if (!table) return;
+      const headers = table.querySelectorAll('th');
+      let sortAsc = false;
+
+      headers.forEach((header, idx) => {
+        if (idx === 0 || idx === 6) return; // skip rank and notes columns
+        header.style.cursor = 'pointer';
+        header.addEventListener('click', () => {
+          const rows = Array.from(table.querySelectorAll('tbody tr')).filter(r => !r.classList.contains('tier-divider'));
+          rows.sort((a, b) => {
+            let av = a.cells[idx].textContent.trim().replace(/[$,]/g, '');
+            let bv = b.cells[idx].textContent.trim().replace(/[$,]/g, '');
+            av = parseFloat(av) || av;
+            bv = parseFloat(bv) || bv;
+            if (typeof av === 'number' && typeof bv === 'number') {
+              return sortAsc ? av - bv : bv - av;
+            }
+            return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+          });
+          sortAsc = !sortAsc;
+          const tbody = table.querySelector('tbody');
+          // Remove non-divider rows and re-add sorted
+          const dividers = Array.from(tbody.querySelectorAll('tr.tier-divider'));
+          tbody.innerHTML = '';
+          rows.forEach(row => tbody.appendChild(row));
+        });
+      });
+    })();
+  
+    // Position filter
+    window.filterPos = function(pos) {
+      const buttons = document.querySelectorAll('.pos-btn');
+      buttons.forEach(btn => btn.classList.remove('pos-btn-active'));
+      document.getElementById('btn-' + pos).classList.add('pos-btn-active');
+
+      const rows = document.querySelectorAll('#auctionTable tbody tr');
+      rows.forEach(row => {
+        if (row.classList.contains('tier-divider')) {
+          row.style.display = (pos === 'ALL') ? '' : 'none';
+          return;
+        }
+        const posCell = row.cells[2];
+        if (!posCell) return;
+        const playerPos = posCell.textContent.trim();
+        row.style.display = (pos === 'ALL' || playerPos === pos) ? '' : 'none';
+      });
+    };
+
+  
+    // Draft Tracker
+    var roster = [];
+    var rosterSlots = [
+      {pos: 'QB', label: 'QB'},
+      {pos: 'RB', label: 'RB'},
+      {pos: 'RB', label: 'RB'},
+      {pos: 'WR', label: 'WR'},
+      {pos: 'WR', label: 'WR'},
+      {pos: 'TE', label: 'TE'},
+      {pos: 'SF', label: 'SUPERFLEX'},
+      {pos: 'BENCH', label: 'BENCH'},
+    ];
+
+    function addToRoster(playerName, playerPos, playerBye, rowEl) {
+      // Check if already drafted
+      if (roster.find(p => p && p.name === playerName)) return;
+
+      // Find next available slot
+      var slotIdx = -1;
+      // First try position-specific slot
+      for (var i = 0; i < rosterSlots.length; i++) {
+        if (roster[i]) continue;
+        if (rosterSlots[i].pos === playerPos || rosterSlots[i].pos === 'SF') {
+          slotIdx = i;
+          break;
+        }
+      }
+      // Then try bench
+      if (slotIdx === -1) {
+        for (var i = 0; i < rosterSlots.length; i++) {
+          if (!roster[i]) { slotIdx = i; break; }
+        }
+      }
+      if (slotIdx === -1) { alert('Roster full! Clear a player first.'); return; }
+
+      roster[slotIdx] = { name: playerName, pos: playerPos, bye: playerBye };
+      if (rowEl) rowEl.classList.add('drafted');
+      renderRoster();
+    }
+
+    function removeFromRoster(idx) {
+      var name = roster[idx] ? roster[idx].name : '';
+      roster[idx] = null;
+      // Remove drafted class from table row
+      if (name) {
+        var rows = document.querySelectorAll('#auctionTable tbody tr:not(.tier-divider)');
+        rows.forEach(function(row) {
+          if (row.cells[1] && row.cells[1].textContent.trim() === name) {
+            row.classList.remove('drafted');
+          }
+        });
+      }
+      renderRoster();
+    }
+
+    function clearRoster() {
+      roster = [];
+      var rows = document.querySelectorAll('#auctionTable tbody tr:not(.tier-divider)');
+      rows.forEach(function(row) { row.classList.remove('drafted'); });
+      renderRoster();
+    }
+
+    function renderRoster() {
+      var slots = document.querySelectorAll('#rosterGrid .roster-slot');
+      var count = 0;
+      var byeMap = {};
+
+      slots.forEach(function(slot, idx) {
+        var player = roster[idx];
+        if (player) {
+          count++;
+          var posColor = player.pos === 'QB' ? '#58a6ff' : player.pos === 'RB' ? '#f0883e' : player.pos === 'WR' ? '#3fb950' : '#bc8cff';
+          slot.classList.add('filled');
+          slot.innerHTML = '<span style="color: ' + posColor + '; font-weight: 600; font-size: 0.75rem;">' + rosterSlots[idx].label + '</span>' +
+            '<span class="player-name">' + player.name + '</span>' +
+            '<span class="player-bye">Bye ' + player.bye + '</span>' +
+            '<span class="remove-btn" onclick="removeFromRoster(' + idx + ')">✕</span>';
+          // Track bye weeks
+          if (!byeMap[player.bye]) byeMap[player.bye] = [];
+          byeMap[player.bye].push(player.name);
+        } else {
+          slot.classList.remove('filled');
+          var posColor = rosterSlots[idx].pos === 'QB' || rosterSlots[idx].pos === 'SF' ? '#58a6ff' :
+                         rosterSlots[idx].pos === 'RB' ? '#f0883e' :
+                         rosterSlots[idx].pos === 'WR' ? '#3fb950' :
+                         rosterSlots[idx].pos === 'TE' ? '#bc8cff' : '#8b949e';
+          slot.innerHTML = '<span style="color: ' + posColor + '; font-weight: 600; font-size: 0.75rem;">' + rosterSlots[idx].label + '</span>' +
+            '<span class="roster-empty" style="color: #484f58; font-size: 0.8rem; margin-left: 0.5rem;">— empty —</span>';
+        }
+      });
+
+      document.getElementById('rosterCount').textContent = count + ' players';
+
+      // Check bye conflicts
+      var conflicts = [];
+      var conflictSlots = [];
+      for (var week in byeMap) {
+        if (byeMap[week].length > 1) {
+          conflicts.push('Week ' + week + ': ' + byeMap[week].join(' + '));
+        }
+      }
+      var warningEl = document.getElementById('byeConflictWarning');
+      var warningBadge = document.getElementById('byeWarnings');
+      if (conflicts.length > 0) {
+        warningEl.textContent = '⚠️ BYE CONFLICTS: ' + conflicts.join(' | ');
+        warningEl.style.display = 'block';
+        warningBadge.textContent = '⚠️ ' + conflicts.length + ' bye conflict' + (conflicts.length > 1 ? 's' : '');
+        // Highlight conflicting slots
+        slots.forEach(function(slot, idx) {
+          var player = roster[idx];
+          if (player && byeMap[player.bye].length > 1) {
+            slot.classList.add('bye-conflict');
+          } else {
+            slot.classList.remove('bye-conflict');
+          }
+        });
+      } else {
+        warningEl.style.display = 'none';
+        warningBadge.textContent = '';
+        slots.forEach(function(slot) { slot.classList.remove('bye-conflict'); });
+      }
+    }
+
+    // Make player rows clickable
+    (function() {
+      var rows = document.querySelectorAll('#auctionTable tbody tr:not(.tier-divider)');
+      rows.forEach(function(row) {
+        row.addEventListener('click', function() {
+          if (row.classList.contains('drafted')) return;
+          var name = row.cells[1] ? row.cells[1].textContent.trim() : '';
+          var pos = row.cells[2] ? row.cells[2].textContent.trim() : '';
+          var bye = row.cells[4] ? row.cells[4].textContent.trim() : '';
+          if (name && pos && bye) {
+            addToRoster(name, pos, bye, row);
+          }
+        });
+      });
+    })();
+
+
+  </script>
+</body>
+</html>
