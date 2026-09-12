@@ -18,7 +18,7 @@
   .top-right { flex:1; }
 
   /* Roster Slots */
-  .roster-row { display:flex; gap:6px; flex-wrap:wrap; max-width:920px; }
+  .roster-row { display:flex; gap:6px; flex-wrap:nowrap; }
   .slot {
     width:106px; min-height:68px; border:2px dashed #30363d; border-radius:8px;
     display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -280,8 +280,8 @@ const slotsConfig = [
   {id:'wr1', pos:'WR', label:'WR1', flex:false},
   {id:'wr2', pos:'WR', label:'WR2', flex:false},
   {id:'te1', pos:'TE', label:'TE', flex:false},
-  {id:'def1', pos:'DEF', label:'DEF', flex:false},
   {id:'sf1', pos:'QB', label:'SUPERFLEX', flex:true},
+  {id:'def1', pos:'DEF', label:'DEF', flex:false},
   {id:'bn1', pos:'QB', label:'BENCH', flex:true}
 ];
 
