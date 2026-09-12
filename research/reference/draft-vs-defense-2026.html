@@ -70,6 +70,7 @@
   table.matrix { border-collapse:collapse; width:100%; }
   table.matrix th, table.matrix td { border:1px solid #21262d; padding:4px 6px; text-align:center; font-size:0.75rem; }
   table.matrix th { background:#161b22; color:#8b949e; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; padding:6px 4px; position:sticky; top:0; z-index:3; }
+  table.matrix th.double-elim { color:#fff; }
   table.matrix th:first-child, table.matrix td:first-child { position:sticky; left:0; background:#161b22; z-index:2; min-width:48px; }
   table.matrix th:nth-child(2), table.matrix td:nth-child(2) { position:sticky; left:48px; background:#161b22; z-index:2; min-width:40px; }
   table.matrix td:first-child { font-weight:700; color:#8b949e; }
@@ -85,7 +86,7 @@
   .rank-avg   { background:#161b22; color:#8b949e; }
   .rank-tough { background:#2e1a1a; color:#f85149; }
   .rank-avoid { background:#3d0d0d; color:#ff6b6b; }
-  .rank-bye   { background:#21262d; color:#484f58; }
+  .rank-bye   { background:#586069; color:#0d1117; border:1px solid #fff; }
 
   /* Legend */
   .legend { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px; }
@@ -432,7 +433,11 @@ function renderMatrix() {
 
   let html = '<table class="matrix"><thead><tr>';
   html += '<th>Slot</th><th>Team</th>';
-  for (let w = 1; w <= 18; w++) html += `<th>W${w}</th>`;
+  const doubleElim = [2, 9, 10];
+  for (let w = 1; w <= 18; w++) {
+    const cls = doubleElim.includes(w) ? ' class="double-elim"' : '';
+    html += `<th${cls}>W${w}</th>`;
+  }
   html += '</tr></thead><tbody>';
 
   activeSlots.forEach(slot => {
