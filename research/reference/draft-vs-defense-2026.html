@@ -43,6 +43,7 @@
   .poscolor-RB { color:#58a6ff; }
   .poscolor-WR { color:#d29922; }
   .poscolor-TE { color:#bc8cff; }
+  .poscolor-DEF { color:#00d4aa; }
   .poscolor-SF { color:#f85149; }
   .poscolor-BN { color:#8b949e; }
 
@@ -108,6 +109,7 @@
 <p class="subtitle">
   Drag NFL teams into position slots to see their full schedule with opponent defense ranks.
   Rank 1 = toughest defense (fewest fantasy points allowed) = hard matchup. Rank 32 = easiest = green light.
+  QB/RB/WR/TE ranks from DraftEdge (DK FPA). DEF ranks from Athlon Sports (DT column, inverted).
   <span class="updated-badge" id="data-updated">Defense data: Sep 12, 2026</span>
 </p>
 
@@ -161,7 +163,11 @@ const defData = {
   QB: [["MIN",10.4],["LAC",13.5],["CLE",13.8],["NO",13.9],["BUF",14.0],["SEA",14.4],["CAR",14.5],["HOU",14.5],["NE",15.0],["DEN",15.4],["PHI",15.5],["SF",15.9],["GB",16.0],["KC",16.0],["JAX",16.6],["LV",16.8],["LAR",17.9],["ATL",18.2],["NYG",18.5],["IND",18.6],["BAL",18.7],["CIN",18.7],["ARI",18.9],["MIA",19.4],["DET",19.7],["CHI",19.8],["PIT",20.4],["TEN",20.4],["WAS",20.5],["NYJ",20.7],["TB",22.2],["DAL",24.0]],
   RB: [["DEN",16.9],["JAX",18.3],["LAC",18.4],["NE",18.4],["SEA",18.4],["KC",19.6],["HOU",20.0],["MIN",20.2],["PIT",20.2],["DET",20.5],["ATL",20.6],["TEN",20.7],["IND",20.9],["NO",21.0],["CHI",21.4],["LAR",22.1],["TB",22.3],["BAL",22.7],["GB",22.8],["LV",23.5],["CLE",23.8],["PHI",23.8],["BUF",24.4],["SF",24.5],["CAR",25.3],["MIA",25.3],["DAL",25.6],["NYG",26.2],["CIN",27.9],["WAS",28.0],["ARI",28.4],["NYJ",30.4]],
   WR: [["MIN",23.3],["CIN",24.1],["SEA",24.8],["CLE",25.5],["BUF",25.9],["NO",26.4],["HOU",26.5],["PHI",26.6],["DEN",27.5],["LAC",27.9],["CAR",28.2],["KC",28.7],["SF",29.9],["NE",30.3],["ARI",30.4],["TB",30.8],["JAX",31.0],["NYJ",31.3],["MIA",31.5],["GB",32.1],["LV",32.4],["NYG",32.9],["PIT",34.9],["WAS",34.9],["ATL",35.2],["CHI",35.8],["TEN",36.3],["BAL",36.5],["DET",37.1],["LAR",37.2],["IND",37.4],["DAL",39.7]],
-  TE: [["BUF",8.0],["PHI",8.5],["MIN",9.4],["LV",10.3],["LAC",10.6],["BAL",11.1],["NYG",11.1],["ATL",11.2],["GB",11.3],["KC",11.3],["LAR",11.6],["NE",11.6],["DAL",11.9],["NO",11.9],["CHI",12.4],["CLE",13.1],["CAR",13.5],["HOU",13.5],["DET",13.9],["JAX",13.9],["SEA",13.9],["SF",14.1],["DEN",14.5],["TEN",15.0],["IND",15.3],["NYJ",15.5],["WAS",16.0],["MIA",16.5],["PIT",16.7],["TB",17.1],["ARI",17.8],["CIN",21.1]]
+  TE: [["BUF",8.0],["PHI",8.5],["MIN",9.4],["LV",10.3],["LAC",10.6],["BAL",11.1],["NYG",11.1],["ATL",11.2],["GB",11.3],["KC",11.3],["LAR",11.6],["NE",11.6],["DAL",11.9],["NO",11.9],["CHI",12.4],["CLE",13.1],["CAR",13.5],["HOU",13.5],["DET",13.9],["JAX",13.9],["SEA",13.9],["SF",14.1],["DEN",14.5],["TEN",15.0],["IND",15.3],["NYJ",15.5],["WAS",16.0],["MIA",16.5],["PIT",16.7],["TB",17.1],["ARI",17.8],["CIN",21.1]],
+  // DEF: from Athlon Sports (DT column), inverted to match our system
+  // Source: https://athlonsports.com/fantasy/2026-fantasy-football-strength-of-schedule
+  // Athlon rank 1 = easiest for DEF → we invert so rank 1 = hardest (red)
+  DEF: [["DEN",1],["GB",2],["CHI",3],["PIT",4],["PHI",5],["DAL",6],["HOU",7],["LAR",8],["DET",9],["BUF",10],["TB",11],["SF",12],["JAX",13],["WAS",14],["IND",15],["SEA",16],["ATL",17],["CAR",18],["KC",19],["BAL",20],["NE",21],["MIA",22],["NYG",23],["NO",24],["NYJ",25],["ARI",26],["CLE",27],["LAC",28],["TEN",29],["LV",30],["MIN",31],["CIN",32]]
 };
 
 // Build rank lookup: defRanks[pos][teamAbbr] = rank (1-32)
@@ -274,6 +280,7 @@ const slotsConfig = [
   {id:'wr1', pos:'WR', label:'WR1', flex:false},
   {id:'wr2', pos:'WR', label:'WR2', flex:false},
   {id:'te1', pos:'TE', label:'TE', flex:false},
+  {id:'def1', pos:'DEF', label:'DEF', flex:false},
   {id:'sf1', pos:'QB', label:'SUPERFLEX', flex:true},
   {id:'bn1', pos:'QB', label:'BENCH', flex:true}
 ];
