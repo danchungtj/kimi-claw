@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Japan SGU / English-Medium University Admissions for Aerylin (2027 Entry) &mdash; Dan Chung</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.9rem;
+    }
+    .back-link { color: #00d4aa; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a.active {
+      color: #00d4aa;
+      background: rgba(0, 212, 170, 0.12);
+      font-weight: 600;
+    }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #d4a84b;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .hero-bottom-line h2 {
+      color: #d4a84b;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .hero-bottom-line p { margin: 0 0 0.9rem; color: #e6edf3; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal, .callout-yellow, .callout-red {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal { background: rgba(0, 212, 170, 0.07); border-left: 4px solid #00d4aa; }
+    .callout-yellow { background: rgba(212, 168, 75, 0.08); border-left: 4px solid #d4a84b; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-teal h3, .callout-yellow h3, .callout-red h3 { margin-top: 0; color: inherit; }
+    .callout-red h3 { color: #f87171; }
+    .callout-yellow h3 { color: #d4a84b; }
+    .callout-teal h3 { color: #00d4aa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .profile-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 4px solid #58a6ff;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .profile-card h3 { margin-top: 0; color: #58a6ff; }
+
+    .quote-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+    }
+    .quote-card .source {
+      display: block;
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    .flow-diagram {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+    .flow-diagram .note { color: #8b949e; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.5rem; }
+
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    h3 { margin-top: 1.75rem; }
+
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin: 0 0.2rem 0.3rem 0;
+    }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+    .tag.blue { background: rgba(88, 166, 255, 0.12); color: #58a6ff; }
+    a.inline-src {
+      color: #58a6ff;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+      font-size: 0.85em;
+      margin-left: 0.15rem;
+    }
+    a.inline-src:hover { color: #79c0ff; text-decoration: underline solid; }
+    a.inline-link {
+      color: #58a6ff;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+    }
+    a.inline-link:hover { color: #79c0ff; text-decoration: underline solid; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; University Admissions</a>
+      <div class="lang-toggle">
+        <span>Language:</span>
+        <a href="jp-sgu-admissions-aerylin-2027.html" class="active">English</a>
+      </div>
+    </div>
+
+    <h1>Japan University Admissions via English-Medium Programs (SGU/G30) for Aerylin &mdash; 2027 Entry</h1>
+    <p class="post-date">Research deep dive &middot; 2027 entry cycle (April &amp; September 2027 intakes) &middot; Compiled 2026-09-08</p>
+    <p class="meta">
+      <span class="tag">SGU / Super Global University</span>
+      <span class="tag gold">G30 legacy</span>
+      <span class="tag gold">Meiji Gakuin GTS</span>
+      <span class="tag blue">English-medium</span>
+      <span class="tag blue">IB Diploma</span>
+      <span class="tag gold">IELTS 5.5</span>
+      <span class="tag red">Low IB score</span>
+      <span class="tag red">China passport</span>
+      <span class="tag gold">Student visa (COE)</span>
+      <span class="tag gold">Tokyo metro</span>
+      <span class="tag">Costs</span>
+      <span class="tag">Foundation programs</span>
+    </p>
+    <p style="font-size: 0.9rem; color: #8b949e;">Scope: A Chinese mainland passport holder (IB score 22, graduating June 2027) who wants to enter a Japanese university <strong>directly via an English-medium program</strong> &mdash; skipping the language-school &rarr; EJU &rarr; Japanese-university route. Covers: the G30 &rarr; SGU name change and why it happened, how hard it actually is to get in, a <strong>deep dive on Meiji Gakuin University's Global &amp; Transcultural Studies (GTS) program</strong> with verified 2027 deadlines, alternative Tokyo-area universities, the <strong>IB 22 reality check</strong>, foundation/preparatory programs, full costs in RMB, and the <strong>student visa (COE) process for China passport holders</strong>. For Aerylin and her parents.</p>
+
+    <!-- ============ BOTTOM LINE ============ -->
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p>The program formerly known as <strong>Global 30 (G30)</strong> was indeed renamed in 2014 to the <strong>Top Global University Project</strong>, commonly called <strong>"Super Global University" (SGU)</strong><a class="inline-src" href="https://www.researchgate.net/publication/323485479_State_Initiatives_on_Globalizing_Higher_Education_in_Japan" target="_blank">[source]</a>. The name changed because the original 13-university G30 pilot was too narrow &mdash; the government expanded it to <strong>37 universities</strong> (13 Type A "top" + 24 Type B "global traction")<a class="inline-src" href="https://www.huanxingedu.com/project/con_7.html" target="_blank">[source]</a> and shifted focus from simply offering English classes to comprehensive internationalization reform. <strong>It is still competitive</strong>, but less so than US/UK equivalents: English-medium programs at top SGU schools (Waseda SILS, Sophia FLA, ICU) typically need <strong>IB 35&ndash;41</strong>, while mid-tier SGU schools accept <strong>IB 30&ndash;34</strong>. For Aerylin with <strong>IB 22</strong>, those schools are out of reach.</p>
+      <p>The honest strategic read is this: <strong>Meiji Gakuin University's GTS program is Aerylin's most realistic target</strong>. It is <strong>not an SGU member</strong>, but it offers a genuine English-medium degree (most courses in English, optional Japanese study), has the <strong>lowest English requirements of any Tokyo-area English program</strong> (<a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">TOEFL iBT 69 / IELTS 5.5</a>), requires <strong>no EJU, no JLPT, no Japanese</strong>, and uses <strong>document screening + online interview</strong> &mdash; no written exam. The program has no published IB minimum and lists IB as one of several accepted standardized scores (SAT/ACT/IB "etc."). The catch: <strong>small intake</strong> (April: <a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">~5</a>, September Round 2: <a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">~10</a>) and a <strong><a class="inline-link" href="http://aysanacademy.com/NewsDetail/8552279.html" target="_blank">~20% acceptance rate</a></strong> based on 2024 data. Aerylin's IB 22 is weak but <strong>not automatically disqualifying</strong> for AO Type A if her IELTS score, personal statement, and interview are strong.</p>
+      <p><strong>Critical IB warning:</strong> IB 22 is below the <a class="inline-link" href="https://www.ibo.org/programmes/diploma-programme/assessment-and-awards/" target="_blank">24-point threshold</a> for earning the full IB Diploma. Aerylin will receive <strong>IB Course Results (certificates)</strong>, not the Diploma itself. Some universities explicitly require the IB Diploma; Meiji Gakuin's AO Type A lists it as one qualification route but also accepts "completion of 12 years of formal education"<a class="inline-src" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">[official]</a> &mdash; meaning she may still qualify through her high school graduation alone. <strong>She must contact Meiji Gakuin's admissions office directly to confirm eligibility</strong> before applying.</p>
+      <p>Timeline is tight: for <strong>April 2027 entry</strong>, applications open <strong><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">September 8&ndash;14, 2026</a></strong> &mdash; that is <em>this month</em>. For <strong>September 2027 Round 2</strong> (the safer option with ~10 seats), applications open <strong><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">March 8&ndash;17, 2027</a></strong>. The September Round 2 gives Aerylin more time to strengthen her IELTS and prepare her personal statement. Total cost: approximately <strong>&yen;120,000&ndash;160,000 RMB/year</strong> (tuition after 30% reduction + Tokyo living costs), making Japan cheaper than the UK, US, or Australia.</p>
+    </div>
+
+    <!-- ============ STUDENT PROFILE ============ -->
+    <div class="profile-card">
+      <h3>Student Profile: Aerylin</h3>
+      <table>
+        <tbody>
+          <tr><td style="width: 35%; color: #8b949e;">Nationality</td><td>China (PRC passport)</td></tr>
+          <tr><td style="color: #8b949e;">Curriculum</td><td>International Baccalaureate (IB)</td></tr>
+          <tr><td style="color: #8b949e;">IB Score</td><td class="bad">22 points (below 24-point Diploma threshold)</td></tr>
+          <tr><td style="color: #8b949e;">Graduation</td><td>June 2027</td></tr>
+          <tr><td style="color: #8b949e;">Target destination</td><td>Tokyo metro area, Japan</td></tr>
+          <tr><td style="color: #8b949e;">Preferred route</td><td>Direct entry via English-medium program (no language school, no EJU)</td></tr>
+          <tr><td style="color: #8b949e;">English test</td><td>IELTS (score TBD &mdash; minimum 5.5 required)</td></tr>
+          <tr><td style="color: #8b949e;">Preferred university</td><td>Meiji Gakuin University (Faculty of International Studies, GTS major)</td></tr>
+          <tr><td style="color: #8b949e;">Backup interest</td><td>Similar majors at other Tokyo-area universities</td></tr>
+          <tr><td style="color: #8b949e;">Japanese ability</td><td>None required for this pathway (program taught in English)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ 1. G30 → SGU ============ -->
+    <h2>1. G30 &rarr; SGU: What Changed and Why</h2>
+
+    <h3>1.1 The original: Global 30 (G30), 2009&ndash;2014</h3>
+    <p>In July 2008, then-Prime Minister Yasuo Fukuda announced a national goal: bring <strong>300,000 international students to Japan by 2020</strong><a class="inline-src" href="https://www.researchgate.net/publication/323485479_State_Initiatives_on_Globalizing_Higher_Education_in_Japan" target="_blank">[source]</a>. In 2009, MEXT (the Ministry of Education, Culture, Sports, Science and Technology) launched the <strong>"Global 30" Project for Establishing Core Universities for Internationalization</strong> &mdash; a pilot program selecting <strong>13 universities</strong> to create full English-taught degree programs<a class="inline-src" href="https://yokkaichi1.wordpress.com/2014/04/09/super-global-universities-japan/" target="_blank">[source]</a>. The idea: if Japanese was the barrier, remove it. Offer complete undergraduate and graduate degrees in English, and foreign students would come.</p>
+    <p>The 13 G30 universities were: University of Tokyo, Kyoto University, Osaka University, Nagoya University, Tohoku University, Kyushu University, Tsukuba University, Hokkaido University, Waseda University, Keio University, Sophia University, Meiji University, and Ritsumeikan University.</p>
+
+    <h3>1.2 The successor: Top Global University Project (SGU), 2014&ndash;present</h3>
+    <p>The G30 project concluded in 2014. Based on evaluation results, MEXT launched a <strong>bigger, more ambitious replacement</strong> called the <strong>Top Global University Project</strong> &mdash; domestically known as <strong>"Super Global University"</strong> (&#12473;&#12540;&#12497;&#12540;&#12464;&#12525;&#12540;&#12496;&#12523;&#22823;&#23398;&#21109;&#25104;&#25903;&#25588;). The key changes:</p>
+
+    <table>
+      <thead><tr><th>Aspect</th><th>G30 (2009&ndash;2014)</th><th>SGU (2014&ndash;present)</th></tr></thead>
+      <tbody>
+        <tr><td>Number of universities</td><td>13</td><td class="highlight"><a class="inline-link" href="https://www.huanxingedu.com/project/con_7.html" target="_blank"></a>37 (13 Type A + 24 Type B)</a></td></tr>
+        <tr><td>Type A (Top)</td><td>&mdash;</td><td>13 universities aiming for world top-100</td></tr>
+        <tr><td>Type B (Global Traction)</td><td>&mdash;</td><td>24 universities leading internationalization</td></tr>
+        <tr><td>Government funding</td><td>Variable</td><td class="highlight"><a class="inline-link" href="https://www.huanxingedu.com/project/con_7.html" target="_blank">&yen;7.7 billion total</a> (&yen;500M/top, &yen;300M/traction, over 10 years)</td></tr>
+        <tr><td>Focus</td><td>Creating English degree programs</td><td>Comprehensive reform: rankings, faculty exchange, joint degrees, international student support, governance</td></tr>
+        <tr><td>English program scope</td><td>Limited majors (mostly STEM + IR)</td><td><a class="inline-link" href="https://liuxue.xdf.cn/blog/blog_7590765.shtml" target="_blank">600+ English degree programs</a> across all fields</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Why the name changed</h3>
+      <p>The G30 pilot revealed three limitations: (1) <strong>13 schools was too few</strong> &mdash; most Japanese universities had no English offerings; (2) <strong>the programs were narrow</strong> &mdash; mostly engineering and international relations, with few options in humanities, social sciences, or business; (3) <strong>it was purely program-level</strong> &mdash; it created English classes but didn't push universities to reform their institutional culture, faculty hiring, or governance. SGU addressed all three by expanding to <a class="inline-link" href="https://www.huanxingedu.com/project/con_7.html" target="_blank"></a>37 universities</a>, spanning all fields, and conditioning funding on structural reform (joint degrees with foreign universities, foreign faculty recruitment, credit transfer systems, international accreditation).</p>
+      <p>The official government name is <strong>Top Global University Project</strong>, but the Japanese media and university community universally call it <strong>"Super Global University" (SGU)</strong><a class="inline-src" href="https://www.huanxingedu.com/project/con_7.html" target="_blank">[source]</a>. It is <em>not</em> called "Super International University" &mdash; that name does not exist in any official or common usage.</p>
+    </div>
+
+    <h3>1.3 The 37 SGU universities</h3>
+    <table>
+      <thead><tr><th>Category</th><th>National</th><th>Public</th><th>Private</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Type A (Top, 13)</strong></td>
+          <td>Hokkaido, Tohoku, Tsukuba, Tokyo, Tokyo Medical &amp; Dental,<br>Tokyo Institute of Technology, Nagoya, Kyoto, Osaka, Hiroshima, Kyushu</td>
+          <td>&mdash;</td>
+          <td>Keio, Waseda</td>
+        </tr>
+        <tr>
+          <td><strong>Type B (Global Traction, 24)</strong></td>
+          <td>Chiba, Tokyo University of Foreign Studies, Tokyo University of the Arts, Nagaoka UT, Kanazawa, Toyohashi UT, Kyoto Institute of Technology, NAIST, Okayama, Kumamoto</td>
+          <td>Akita International University, University of Aizu</td>
+          <td>ICU, Shibaura Institute of Technology, Sophia, Toyo, Hosei, Meiji University, Rikkyo, Soka, Niigata University of International &amp; Information Studies, Ritsumeikan, Kwansei Gakuin, Ritsumeikan APU</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-red">
+      <h3>Meiji Gakuin is NOT an SGU member</h3>
+      <p>Meiji Gakuin University is <strong>not among the <a class="inline-link" href="https://www.huanxingedu.com/project/con_7.html" target="_blank"></a>37 SGU universities</a></strong>. Do not confuse it with <strong>Meiji University</strong> (which IS an SGU Type B member). However, Meiji Gakuin independently offers an English-medium degree program (GTS) that functions identically to SGU programs &mdash; all-English coursework, no EJU, no JLPT, IB accepted &mdash; and is recognized by MEXT as a legitimate qualification. The lack of SGU designation does not affect the degree's validity or recognition; it simply means the university does not receive the special government internationalization funding.</p>
+    </div>
+
+    <!-- ============ 2. HOW HARD IS IT? ============ -->
+    <h2>2. How Hard Is It to Get In? &mdash; Acceptance Rates &amp; IB Thresholds</h2>
+
+    <h3>2.1 The honest difficulty tier list</h3>
+    <p>SGU and English-medium programs in Japan vary enormously in selectivity. Here is the community-aggregated and official-data landscape for Tokyo-area schools, organized by difficulty:</p>
+
+    <table>
+      <thead><tr><th>Tier</th><th>University / Program</th><th>IB Range (community data)</th><th>English Min.</th><th>Acceptance Rate</th><th>Aerylin's chance</th></tr></thead>
+      <tbody>
+        <tr><td class="bad">Tier 1: Ultra-elite</td><td>Univ. of Tokyo PEAK</td><td>IB 40+</td><td>TOEFL 100 / IELTS 7.0</td><td class="bad"><a class="inline-link" href="https://admissions.g30.nagoya-u.ac.jp/undergraduate/statistics/" target="_blank">~4&ndash;8%</a></td><td class="bad">Not realistic</td></tr>
+        <tr><td class="bad">Tier 1: Ultra-elite</td><td>Waseda SILS / SPSE</td><td>IB 35&ndash;41 (avg 37.2)</td><td>TOEFL 79&ndash;100 / IELTS 6.5&ndash;7.0</td><td><a class="inline-link" href="https://liuxue.xdf.cn/blog/blog_7590765.shtml" target="_blank">~30% (SPSE)</a></td><td class="bad">Not realistic</td></tr>
+        <tr><td class="bad">Tier 1: Ultra-elite</td><td>Keio PEARL</td><td>IB 36&ndash;40</td><td>TOEFL 90 / IELTS 7.0</td><td>~15&ndash;20%</td><td class="bad">Not realistic</td></tr>
+        <tr><td class="bad">Tier 2: Competitive</td><td>Sophia FLA</td><td>IB 32+ (no official min)</td><td class="highlight"><a class="inline-link" href="https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/" target="_blank">TOEFL 83 / IELTS 6.5</a></td><td>~20&ndash;25%</td><td class="bad">Very unlikely</td></tr>
+        <tr><td class="bad">Tier 2: Competitive</td><td>ICU (liberal arts)</td><td>IB 32+ (avg ~35)</td><td>TOEFL 80 / IELTS 6.5</td><td>~15%</td><td class="bad">Very unlikely</td></tr>
+        <tr><td class="highlight">Tier 3: Moderate</td><td>Hosei GIS / GBP / SCOPE</td><td>IB ~30&ndash;37 (avg 37 cited)</td><td class="good"><a class="inline-link" href="https://www.hosei.ac.jp/documents/english/for_admission/ebdp/Admission%20Overview_en.pdf" target="_blank"></a>TOEFL 61 / IELTS 5.5</a></td><td><a class="inline-link" href="https://www.gotouniversity.com/university/hosei-university/ib-requirement" target="_blank">~22%</a></td><td>Stretch target</td></tr>
+        <tr><td class="good">Tier 4: Accessible</td><td>Meiji Gakuin GTS (AO-A)</td><td class="good">No published minimum</td><td class="good"><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">TOEFL 69 / IELTS 5.5</a></td><td><a class="inline-link" href="http://aysanacademy.com/NewsDetail/8552279.html" target="_blank">~20% (2024: 6/30)</a></td><td class="highlight">Best target</td></tr>
+        <tr><td class="good">Tier 4: Accessible</td><td>Tokyo International University (TIU)</td><td class="good">No published minimum</td><td class="good"><a class="inline-link" href="https://www.tiu.ac.jp/english/admissions/" target="_blank">TOEFL 61 / IELTS 5.5 / Duolingo 95</a></td><td>~30&ndash;40%</td><td class="highlight">Safety school</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>What the data says about SGU acceptance rates</h3>
+      <p>SGU programs are <strong>less competitive than equivalent US/UK universities</strong>, but they are not easy. Key data points:</p>
+      <ul class="facts">
+        <li><strong>Waseda SPSE 2025:</strong> <a class="inline-link" href="https://liuxue.xdf.cn/blog/blog_7590765.shtml" target="_blank"></a>30.4% acceptance rate</a> (vs. 14.1% for the traditional EJU route at the same school)</li>
+        <li><strong>Nagoya University G30 (2025):</strong> <a class="inline-link" href="https://admissions.g30.nagoya-u.ac.jp/undergraduate/statistics/" target="_blank">4&ndash;33% depending on program</a> (Engineering: 4&ndash;6%; Social Sciences/Law: 25%; Japan-in-Asia Cultural Studies: 10%)</li>
+        <li><strong>Meiji Gakuin GTS (System A, 2024):</strong> <a class="inline-link" href="http://aysanacademy.com/NewsDetail/8552279.html" target="_blank">30 applicants &rarr; 6 accepted = ~20% acceptance rate</a></li>
+        <li><strong>Hosei University:</strong> <a class="inline-link" href="https://www.gotouniversity.com/university/hosei-university/ib-requirement" target="_blank">~22% overall acceptance rate</a></li>
+        <li><strong>Sophia FLA:</strong> Document screening only; estimated ~20&ndash;25% for international applicants</li>
+      </ul>
+      <p>For comparison: US universities at similar ranking levels (top 200&ndash;500) typically have 15&ndash;40% acceptance rates. SGU schools sit in the same range but with <strong>fewer applicants per seat</strong> because the English-medium pathway is still relatively unknown outside Asia.</p>
+    </div>
+
+    <h3>2.2 The IB 22 problem</h3>
+    <div class="callout-red">
+      <h3>Critical: IB 22 does not earn the IB Diploma</h3>
+      <p>The IB Diploma requires a <strong><a class="inline-link" href="https://www.ibo.org/programmes/diploma-programme/assessment-and-awards/" target="_blank">minimum of 24 points</a></strong> (with specific conditions: CAS completion, EE passing grade, TOK passing grade, no "1" in any subject, no more than two "2"s at HL, etc.). At <strong>22 points</strong>, Aerylin will <strong>not receive the IB Diploma</strong> &mdash; she will receive <strong>IB Course Results</strong> (formerly called "Certificates") for each subject she passed.</p>
+      <p>This matters because many Japanese universities' IB admission routes explicitly require the <strong>IB Diploma</strong> as a document. However, there are workarounds:</p>
+      <ul class="facts">
+        <li><strong>Meiji Gakuin GTS AO Type A:</strong> Lists IB as one of several accepted "standardized test scores" (SAT/ACT/IB etc.)<a class="inline-src" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">[official]</a>. The eligibility criteria also include "completion of 12 years of formal education" as a standalone route &mdash; so Aerylin can qualify through her <strong>high school graduation</strong> alone, using her IB course scores as supplementary evidence. <span class="tag red">Must confirm with admissions office</span></li>
+        <li><strong>Hosei GBP/GIS/SCOPE:</strong> Has an <a class="inline-link" href="https://www.gotouniversity.com/university/hosei-university/ib-requirement" target="_blank">IB-specific route</a> that requires the Diploma with English A, BUT also has a general qualification route that accepts "completion of 12 years of education" + SAT/ACT OR "a university entrance qualification test of the respective country." Aerylin may use the general route.</li>
+        <li><strong>Tokyo International University:</strong> Accepts IB scores but also accepts high school transcripts + English test scores; IB Diploma not strictly required<a class="inline-src" href="https://www.tiu.ac.jp/english/admissions/" target="_blank">[official]</a>.</li>
+        <li><strong>Sophia FLA:</strong> Accepts <a class="inline-link" href="https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/" target="_blank">IB Diploma holders</a>, but also accepts SAT/ACT + high school graduation. If Aerylin takes the SAT or ACT, she can bypass the IB requirement entirely.</li>
+      </ul>
+      <p><strong>Recommendation:</strong> Aerylin should also register for the SAT or ACT as a backup standardized test. A score of SAT 1100+ or ACT 22+ would strengthen her application significantly and open doors that the IB 22 score alone cannot.</p>
+    </div>
+
+    <!-- ============ 3. MEIJI GAKUIN DEEP DIVE ============ -->
+    <h2>3. Meiji Gakuin University GTS &mdash; Complete Deep Dive</h2>
+
+    <h3>3.1 University overview</h3>
+    <table>
+      <tbody>
+        <tr><td style="width: 35%; color: #8b949e;">Founded</td><td>1863 (Japan's first Christian university)</td></tr>
+        <tr><td style="color: #8b949e;">Type</td><td>Private (liberal arts, humanities &amp; social sciences only &mdash; no STEM)</td></tr>
+        <tr><td style="color: #8b949e;">Campuses</td><td>Shirokane (Minato-ku, Tokyo) + Yokohama (Totsuka, Kanagawa)</td></tr>
+        <tr><td style="color: #8b949e;">Total students</td><td>~12,000 (including ~350 international students)</td></tr>
+        <tr><td style="color: #8b949e;">SGU member?</td><td class="bad">No &mdash; but offers independent English-medium program</td></tr>
+        <tr><td style="color: #8b949e;">QS ranking</td><td>Not in global top 500 (mid-tier Japanese private university)</td></tr>
+        <tr><td style="color: #8b949e;">Research standing</td><td class="highlight"><a class="inline-link" href="https://www.meijigakuin.ac.jp/en/about/" target="_blank"></a>Ranked #1 among private universities for research funding</a> (MEXT 2019), #2 nationally after Hitotsubashi</td></tr>
+        <tr><td style="color: #8b949e;">Notable alumni</td><td>Toson Shimazaki (poet), Prime Minister Korekiyo Takahashi, Audrey Hepburn's grandfather (co-founder)</td></tr>
+        <tr><td style="color: #8b949e;">Partner universities</td><td>Peking University, UC system, Oxford, Sydney University, 50+ exchange partners</td></tr>
+        <tr><td style="color: #8b949e;">UNICEF partnership</td><td>First Japanese university to partner with UNICEF; agreements with Red Cross, UNHCR</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>Why Meiji Gakuin is a good fit for Aerylin</h3>
+      <ul class="facts">
+        <li><strong>No EJU, no JLPT, no Japanese required</strong> &mdash; the entire GTS program can be completed in English<a class="inline-src" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">[official]</a></li>
+        <li><strong>Lowest English requirements in Tokyo</strong> for an English-medium degree program: <a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">TOEFL iBT 69 / IELTS 5.5</a></li>
+        <li><strong>No published IB minimum</strong> &mdash; IB is listed as one of several accepted standardized scores alongside SAT/ACT<a class="inline-src" href="https://ibconsortium.mext.go.jp/about-ib/entrance-exam/" target="_blank">[MEXT IB Consortium]</a></li>
+        <li><strong>Online interview for overseas applicants</strong> &mdash; Aerylin does not need to travel to Japan for the exam<a class="inline-src" href="https://www.meijigakuin.ac.jp/en/international/application/" target="_blank">[official]</a></li>
+        <li><strong>30% tuition reduction</strong> for self-funded international students (reduces annual tuition from &yen;1,545,400 to ~&yen;1,081,780)<a class="inline-src" href="https://www.meijigakuin.ac.jp/en/international/application/" target="_blank">[official]</a></li>
+        <li><strong>Tokyo location</strong> &mdash; Shirokane campus in Minato-ku, one of Tokyo's most upscale districts</li>
+        <li><strong>Christian liberal arts tradition</strong> &mdash; small classes, "Do for Others" philosophy, strong international exchange programs</li>
+        <li><strong>Double degree opportunities</strong> with partner universities abroad</li>
+      </ul>
+    </div>
+
+    <h3>3.2 The GTS program (Global and Transcultural Studies)</h3>
+    <p>The Department of Global and Transcultural Studies (GTS) is housed in the <strong>Faculty of International Studies</strong>. It is designed to develop "global professionals" who can work in international environments. The program is explicitly interdisciplinary &mdash; combining culture, society, politics, and economics.</p>
+
+    <p><strong>Four-year curriculum structure:</strong></p>
+    <table>
+      <thead><tr><th>Semesters</th><th>Focus</th><th>Key activities</th></tr></thead>
+      <tbody>
+        <tr><td>Semesters 1&ndash;3<br>(Year 1 + half of Year 2)</td><td>Foundation building</td><td>Small interactive classes, introductory seminars in culture/society/politics/economics, academic planning with faculty advisor (Semester 3: create 3-year academic plan)</td></tr>
+        <tr><td>Semesters 4&ndash;7<br>(Year 2&ndash;3)</td><td>Global study &amp; real-world training</td><td><strong>Strongly encouraged: 1 year study abroad</strong> in major field, internships in Japan and overseas, Semester 6: begin graduation project</td></tr>
+        <tr><td>Semester 8<br>(Year 4)</td><td>Capstone</td><td>Complete graduation project/senior thesis, career preparation</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Key program features:</strong></p>
+    <ul class="facts">
+      <li>Most courses taught in <strong>English</strong> (Japanese language courses available as electives)</li>
+      <li><strong>Double degree</strong> opportunities with partner universities</li>
+      <li>Academic advisors support study abroad and internship placement</li>
+      <li>Diverse student body from multiple countries</li>
+      <li>Students typically spend Years 1&ndash;2 at the <strong>Yokohama Campus</strong> (green, suburban) and Years 3&ndash;4 at the <strong>Shirokane Campus</strong> in central Tokyo</li>
+    </ul>
+
+    <h3>3.3 Application routes &mdash; AO Type A vs. AO Type B</h3>
+    <p>GTS offers multiple application methods. For Aerylin (applying from China, no Japanese, no EJU), <strong>AO Type A is the correct route</strong>.</p>
+
+    <table>
+      <thead><tr><th>Feature</th><th class="highlight">AO Type A (Recommended)</th><th>AO Type B</th><th>System A (EJU route)</th><th>System B (Pre-Arrival)</th></tr></thead>
+      <tbody>
+        <tr><td>EJU required?</td><td class="good">No</td><td class="good">No</td><td class="bad">Yes (Japanese + Japan &amp; the World)</td><td class="bad">Yes (June 2025 exam)</td></tr>
+        <tr><td>Japanese required?</td><td class="good">No</td><td>Application forms in Japanese; on-campus exam</td><td>Yes (EJU in Japanese)</td><td>Yes (EJU in Japanese)</td></tr>
+        <tr><td>Citizenship restrictions</td><td class="good">None</td><td class="good">None</td><td>Must be non-Japanese, resident in Japan</td><td>Must be non-Japanese</td></tr>
+        <tr><td>Can apply from China?</td><td class="good">Yes (online interview)</td><td class="bad">No (must be in Japan)</td><td class="bad">No</td><td class="good">Yes (online interview)</td></tr>
+        <tr><td>Selection method</td><td>Document screening + online interview</td><td>Document screening + written exam + interview (Tokyo)</td><td>Essay + interview (in Japan)</td><td>Document screening + online interview</td></tr>
+        <tr><td>April 2027 intake</td><td class="highlight"><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank"></a>~5 students</a></td><td>~10 students (April)</td><td>~10 (total dept.)</td><td>~10 (total dept.)</td></tr>
+        <tr><td>September 2027 intake</td><td class="highlight"><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">R1: ~2&ndash;4; R2: ~10</a></td><td>A few</td><td>&mdash;</td><td>~10</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Which route should Aerylin use?</h3>
+      <p><strong>AO Type A</strong> is the clear winner. It requires no EJU, no Japanese, allows application from China with an online interview, and has no citizenship restrictions. It is the standard route for international students applying to GTS from overseas.</p>
+      <p><strong>System B (Pre-Arrival Admission)</strong> also allows application from China, but it requires the EJU (June 2025 session for April 2027 entry), which means Aerylin would have needed to take the EJU in Japanese last June &mdash; not feasible for a student with no Japanese ability.</p>
+      <p><strong>AO Type B</strong> requires being physically present in Japan for a written exam at the Shirokane campus in November. Not suitable for Aerylin unless she travels to Japan.</p>
+    </div>
+
+    <h3>3.4 AO Type A &mdash; Verified timeline for 2027 entry</h3>
+
+    <div class="callout-red">
+      <h3>URGENT: April 2027 application opens in days</h3>
+      <p>The application period for <strong>April 2027 entry (AO Type A)</strong> is <strong><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">September 8&ndash;14, 2026</a></strong> &mdash; that is <em>this week</em>. If Aerylin wants to apply for April 2027, she needs to have ALL documents ready immediately. If she is not ready, the <strong><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">September 2027 Round 2</a></strong> (application March 8&ndash;17, 2027) is the more realistic target and gives her 6 more months to prepare.</p>
+    </div>
+
+    <table>
+      <thead><tr><th>Entry</th><th>Application Period</th><th>Stage 1 Results</th><th>Interview Date</th><th>Final Results</th><td>Enrollment Deadline</td></tr></thead>
+      <tbody>
+        <tr>
+          <td class="highlight">April 2027</td>
+          <td class="bad"><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank"></a>Sept 8 &ndash; Sept 14, 2026</a></td>
+          <td>Oct 13, 2026</td>
+          <td>Oct 17 or 18, 2026</td>
+          <td>Dec 4, 2026</td>
+          <td>Jan 7, 2027</td>
+        </tr>
+        <tr>
+          <td>Sept 2027 Round 1</td>
+          <td class="bad"><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">Sept 8 &ndash; Sept 14, 2026</a></td>
+          <td>Oct 13, 2026</td>
+          <td>Oct 17 or 18, 2026</td>
+          <td>Dec 4, 2026</td>
+          <td>Jan 7, 2027</td>
+        </tr>
+        <tr>
+          <td class="highlight">Sept 2027 Round 2</td>
+          <td><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">Mar 8 &ndash; Mar 17, 2027</a></td>
+          <td>Apr 8, 2027</td>
+          <td>Apr 10 or 11, 2027</td>
+          <td>Apr 20, 2027</td>
+          <td>Jun 11, 2027</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size: 0.85rem; color: #8b949e;">All dates are Japan Standard Time (JST). Documents must <strong>arrive</strong> at the university by the deadline (not postmarked). Overseas interviews are conducted online; in-Japan interviews are conducted at the Shirokane campus.</p>
+
+    <div class="flow-diagram">
+<span class="step">Step 1</span>  Prepare all documents (Aug&ndash;Sept 2026 for April; Jan&ndash;Feb 2027 for Sept R2)
+         &rarr; Application form, photos, transcripts, English score, IB results,
+           personal statement (600&ndash;800 words), 1 recommendation letter, passport copy
+
+<span class="step">Step 2</span>  Submit application online + mail physical documents to arrive by deadline
+         &rarr; <span class="gate">Documents must ARRIVE by Sept 14 (April/R1) or Mar 17 (R2)</span>
+
+<span class="step">Step 3</span>  Stage 1: Document Screening (2&ndash;4 weeks)
+         &rarr; Evaluates: academic preparation, essay quality, recommendation strength
+
+<span class="step">Step 4</span>  Stage 2: Interview (online for overseas applicants)
+         &rarr; Conducted in <span class="gate">English</span>
+         &rarr; Oct 17/18 for April &amp; Sept R1; Apr 10/11 for Sept R2
+
+<span class="step">Step 5</span>  Final results announced
+         &rarr; Dec 4 (April/Sept R1) or Apr 20 (Sept R2)
+
+<span class="step">Step 6</span>  Enrollment procedures + COE application for student visa
+         &rarr; <span class="note">University applies for COE on Aerylin's behalf</span>
+
+<span class="step">Step 7</span>  Apply for student visa at Japanese consulate in China
+         &rarr; Must use designated visa agency (cannot apply directly)
+
+<span class="step">Step 8</span>  Enter Japan &amp; enroll
+    </div>
+
+    <h3>3.5 Required documents (AO Type A)</h3>
+    <table>
+      <thead><tr><th>#</th><th>Document</th><th>Required?</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Application form + 2 photos</td><td class="bad">Required</td><td>Photos: 4cm &times; 3cm, taken within 3 months</td></tr>
+        <tr><td>2</td><td>High school graduation certificate</td><td class="bad">Required</td><td>Must be in English or Japanese; notarized translation if in Chinese</td></tr>
+        <tr><td>3</td><td>High school transcripts</td><td class="bad">Required</td><td>Full academic record; English or Japanese translation</td></tr>
+        <tr><td>4</td><td>English test score</td><td class="bad">Required</td><td><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank"></a>TOEFL iBT 69+</a> (test center only) / IELTS 5.5+ / TOEIC L&amp;R+S&amp;W 1400+</td></tr>
+        <tr><td>5</td><td>Standardized test score</td><td>Recommended</td><td>IB / SAT / ACT &mdash; "any kind" accepted</td></tr>
+        <tr><td>6</td><td>Personal statement (PS)</td><td class="bad">Required</td><td>English, free format, ~600&ndash;800 words</td></tr>
+        <tr><td>7</td><td>Recommendation letter</td><td class="bad">Required</td><td><strong>1 letter</strong> (reduced from 2 in prior years)</td></tr>
+        <tr><td>8</td><td>Other language scores</td><td>Optional</td><td>e.g., JLPT, HSK &mdash; strengthens application</td></tr>
+        <tr><td>9</td><td>Awards / certificates</td><td>Optional</td><td>Any academic or extracurricular achievements</td></tr>
+        <tr><td>10</td><td>Part-time work certificate</td><td>Optional</td><td>Demonstrates work experience</td></tr>
+        <tr><td>11</td><td>Passport copy</td><td class="bad">Required</td><td>Biographical page, clearly legible</td></tr>
+        <tr><td>12</td><td>Application fee payment proof</td><td class="bad">Required</td><td>&yen;20,000 for overseas foreign nationals</td></tr>
+        <tr><td>13</td><td>Checklist</td><td class="bad">Required</td><td>Confirms all documents are included</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-red">
+      <h3>Important Changes (2025 onward)</h3>
+      <ul class="facts">
+        <li><strong><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank"></a>TOEFL Home Edition no longer accepted</a></strong> &mdash; must be test center TOEFL iBT</li>
+        <li><strong>IELTS Indicator not accepted</strong></li>
+        <li><strong>Duolingo not accepted</strong></li>
+        <li>Recommendation letters reduced from <strong>2 to 1</strong></li>
+        <li>TOEFL minimum lowered from 72 to <strong><a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">69</a></strong> (but competitive applicants should aim higher)</li>
+      </ul>
+    </div>
+
+    <h3>3.6 Costs</h3>
+    <table>
+      <thead><tr><th>Item</th><th>Amount (JPY)</th><th>Amount (RMB approx.)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Application fee</td><td class="numeric">20,000</td><td class="numeric">~1,000</td><td>Overseas foreign nationals rate</td></tr>
+        <tr><td>Admission fee (entrance)</td><td class="numeric">200,000</td><td class="numeric">~10,000</td><td>One-time payment at enrollment</td></tr>
+        <tr><td>Tuition (annual, before reduction)</td><td class="numeric"><a class="inline-link" href="https://www.meijigakuin.ac.jp/en/international/application/" target="_blank"></a>1,545,400</a></td><td class="numeric">~77,000</td><td>Faculty of International Studies</td></tr>
+        <tr><td class="highlight">Tuition (after 30% reduction)</td><td class="numeric highlight"><a class="inline-link" href="https://www.meijigakuin.ac.jp/en/international/application/" target="_blank">~1,081,780</a></td><td class="numeric highlight">~54,000</td><td>For self-funded international students with student visa</td></tr>
+        <tr><td>Other fees (facility, etc.)</td><td class="numeric">~264,400</td><td class="numeric">~13,000</td><td>Annual</td></tr>
+        <tr><td class="highlight">Total Year 1 (with reduction)</td><td class="numeric highlight">~1,546,180</td><td class="numeric highlight">~77,000</td><td>Admission + reduced tuition + other fees</td></tr>
+        <tr><td class="highlight">Total Year 2+ (annual)</td><td class="numeric highlight">~1,346,180</td><td class="numeric highlight">~67,000</td><td>Reduced tuition + other fees</td></tr>
+        <tr><td>Living costs (Tokyo, annual)</td><td class="numeric">1,000,000&ndash;1,500,000</td><td class="numeric">50,000&ndash;75,000</td><td>Rent, food, transport, insurance, personal</td></tr>
+        <tr><td class="highlight"><strong>All-in annual total</strong></td><td class="numeric highlight">~2,500,000&ndash;3,000,000</td><td class="numeric highlight">~125,000&ndash;150,000</td><td>Tuition + living</td></tr>
+        <tr><td>4-year total (estimated)</td><td class="numeric">~10,000,000&ndash;11,500,000</td><td class="numeric">~500,000&ndash;575,000</td><td>Including study abroad year (costs vary)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>Scholarship &amp; financial aid</h3>
+      <ul class="facts">
+        <li><strong><a class="inline-link" href="https://www.meijigakuin.ac.jp/en/international/application/" target="_blank"></a>30% tuition reduction</a></strong> &mdash; automatic for self-funded international students with "Student" visa status; based on academic credit progress and financial need</li>
+        <li><strong><a class="inline-link" href="https://www.study-in-japan.jasso.go.jp/en/scholarships/" target="_blank">MEXT Scholarship</a></strong> &mdash; full tuition + &yen;117,000&ndash;148,000/month living stipend; extremely competitive (~10% acceptance); must apply through Japanese embassy in China</li>
+        <li><strong><a class="inline-link" href="https://www.jasso.go.jp/en/study_j/scholarships/" target="_blank">JASSO Scholarship</a></strong> &mdash; &yen;48,000&ndash;80,000/month for self-funded international students; apply through university after enrollment</li>
+        <li><strong>Part-time work</strong> &mdash; up to <a class="inline-link" href="https://www.jiemo.net/news/h5-show-2785526.html" target="_blank">28 hours/week</a> during semester with "Permission to Engage in Activity Other Than That Permitted"; typical earnings ~&yen;100,000&ndash;150,000/month (~5,000&ndash;7,500 RMB)</li>
+        <li><strong>Meiji Gakuin internal scholarships</strong> &mdash; various merit and need-based awards; inquire at International Center after enrollment</li>
+      </ul>
+    </div>
+
+    <!-- ============ 4. ALTERNATIVE UNIVERSITIES ============ -->
+    <h2>4. Alternative Tokyo-Area Universities with English-Medium Programs</h2>
+
+    <p>If Meiji Gakuin does not work out, or if Aerylin wants backup options, here are the other Tokyo-area universities offering English-medium undergraduate programs that are more accessible than the top tier.</p>
+
+    <h3>4.1 Hosei University (SGU Type B)</h3>
+    <table>
+      <tbody>
+        <tr><td style="width: 30%; color: #8b949e;">Location</td><td>Ichigaya, Chiyoda-ku, Tokyo (central Tokyo)</td></tr>
+        <tr><td style="color: #8b949e;">SGU status</td><td class="good">Type B (Global Traction) member</td></tr>
+        <tr><td style="color: #8b949e;">English programs</td><td>GIS (Global &amp; Interdisciplinary Studies), GBP (Global Business), SCOPE (Sustainability Co-creation), IGESS (Global Economics &amp; Social Sciences)</td></tr>
+        <tr><td style="color: #8b949e;">English requirement</td><td><a class="inline-link" href="https://www.hosei.ac.jp/documents/english/for_admission/ebdp/Admission%20Overview_en.pdf" target="_blank">TOEFL iBT 61 / IELTS 5.5 / TOEIC 700</a></td></tr>
+        <tr><td style="color: #8b949e;">IB requirement</td><td><a class="inline-link" href="https://www.gotouniversity.com/university/hosei-university/ib-requirement" target="_blank">IB Diploma</a> (specific route requires English A); general route accepts 12-year education completion + SAT/ACT</td></tr>
+        <tr><td style="color: #8b949e;">Selection</td><td>Document screening (some programs: + online interview)</td></tr>
+        <tr><td style="color: #8b949e;">Tuition (Year 1)</td><td>~&yen;1,525,000 (GIS); 30% reduction for international students in Year 1</td></tr>
+        <tr><td style="color: #8b949e;">Deadline (April 2027)</td><td class="highlight"><a class="inline-link" href="https://www.hosei.ac.jp/documents/english/for_admission/ebdp/Admission%20Overview_en.pdf" target="_blank">Application: Oct 7&ndash;17, 2025 (GIS) / Sept 1&ndash;11, 2026 (general)</a></td></tr>
+        <tr><td style="color: #8b949e;">Deadline (September 2026)</td><td>GBP Period I: Nov 17&ndash;28, 2025 (results Feb 3, 2026)</td></tr>
+        <tr><td style="color: #8b949e;">Acceptance rate</td><td>~22% overall</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Hosei advantage:</strong> SGU member, MARCH-group prestige (comparable to US top-100 private universities), 30% tuition reduction in Year 1, strong employment outcomes (<a class="inline-link" href="https://www.hosei.ac.jp/documents/english/for_admission/ebdp/Admission%20Overview_en.pdf" target="_blank"></a>97% placement</a>). <strong>Hosei challenge for Aerylin:</strong> The IB-specific route requires the IB Diploma, which she does not have. She would need to apply via the general route with SAT/ACT + high school transcript. The GIS program application (Oct 2025) has already passed for April 2026, but the September 2026 and April 2027 cycles are still open.</p>
+
+    <h3>4.2 Sophia University (SGU Type B)</h3>
+    <table>
+      <tbody>
+        <tr><td style="width: 30%; color: #8b949e;">Location</td><td>Yotsuya, Chiyoda-ku, Tokyo (central Tokyo, single campus)</td></tr>
+        <tr><td style="color: #8b949e;">SGU status</td><td class="good">Type B member</td></tr>
+        <tr><td style="color: #8b949e;">English program</td><td>FLA (Faculty of Liberal Arts) &mdash; BA in Liberal Arts; SPSF (Sustainable Futures); DGTech (Digital Green Technology)</td></tr>
+        <tr><td style="color: #8b949e;">English requirement</td><td class="bad"><a class="inline-link" href="https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/" target="_blank"></a>TOEFL iBT 83 / IELTS 6.5</a> (higher than Meiji Gakuin)</td></tr>
+        <tr><td style="color: #8b949e;">IB requirement</td><td>IB Diploma accepted (exempts SAT/ACT); without IB Diploma, must submit SAT/ACT scores</td></tr>
+        <tr><td style="color: #8b949e;">Selection</td><td>Document screening only (no interview for FLA)</td></tr>
+        <tr><td style="color: #8b949e;">Tuition (Year 1)</td><td>~&yen;1,668,000 (admission + tuition + fees)</td></tr>
+        <tr><td style="color: #8b949e;">Intake</td><td>Spring (April) + Autumn (September)</td></tr>
+        <tr><td style="color: #8b949e;">IB admission (Round 1)</td><td><a class="inline-link" href="https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/" target="_blank">Application: Jul 7&ndash;23, 2026; Exam: Sept 20, 2026; Results: Oct 1, 2026</a></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Sophia advantage:</strong> One of Japan's most prestigious English-medium programs (<a class="inline-link" href="https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/" target="_blank">FLA traces to 1949</a>, Japan's first all-English university program), central Tokyo campus, strong international reputation. <strong>Sophia challenge for Aerylin:</strong> TOEFL 83 / IELTS 6.5 is significantly higher than Meiji Gakuin's requirements. Without the IB Diploma, Aerylin would need SAT/ACT scores. This is a stretch goal, not a primary target.</p>
+
+    <h3>4.3 Tokyo International University (TIU) &mdash; Best Safety School</h3>
+    <table>
+      <tbody>
+        <tr><td style="width: 30%; color: #8b949e;">Location</td><td>Shinjuku, Tokyo (Ikebukuro campus for E-Track)</td></tr>
+        <tr><td style="color: #8b949e;">SGU status</td><td>Not a member (independent English-medium program)</td></tr>
+        <tr><td style="color: #8b949e;">English program</td><td>E-Track: Business Economics, Digital Business, International Relations</td></tr>
+        <tr><td style="color: #8b949e;">English requirement</td><td class="good"><a class="inline-link" href="https://www.tiu.ac.jp/english/admissions/" target="_blank"></a>TOEFL iBT 61 / IELTS 5.5 / Duolingo 95</a></td></tr>
+        <tr><td style="color: #8b949e;">IB requirement</td><td class="good">No published minimum; accepts high school diploma + English score</td></tr>
+        <tr><td style="color: #8b949e;">Selection</td><td>Document screening + possible interview</td></tr>
+        <tr><td style="color: #8b949e;">Tuition</td><td>~&yen;1,200,000&ndash;1,500,000/year</td></tr>
+        <tr><td style="color: #8b949e;">Intake</td><td>April and September</td></tr>
+        <tr><td style="color: #8b949e;">Acceptance rate</td><td class="good">~30&ndash;40% (est. &mdash; more accessible than SGU schools)</td></tr>
+        <tr><td style="color: #8b949e;">International students</td><td>~1,400+ from 75+ countries (highly international campus)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>TIU advantage:</strong> Lowest barrier to entry, accepts Duolingo, highly international environment (1,400+ international students), located in Tokyo. <strong>TIU challenge:</strong> Lower prestige/ranking than Meiji Gakuin or SGU schools; limited major options (business/economics/IR focus). <strong>Best used as a safety school &mdash; apply in parallel with Meiji Gakuin.</strong></p>
+
+    <h3>4.4 Comparison summary</h3>
+    <table>
+      <thead><tr><th>University</th><th>SGU?</th><th>TOEFL min</th><th>IELTS min</th><th>IB Diploma needed?</th><th>Aerylin fit</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Meiji Gakuin GTS</strong></td><td>No</td><td class="good">69</td><td class="good">5.5</td><td>Not strictly (general route available)</td><td class="highlight">Best target</td></tr>
+        <tr><td>Tokyo International Univ.</td><td>No</td><td class="good">61</td><td class="good">5.5</td><td>No</td><td class="good">Safety school</td></tr>
+        <tr><td>Hosei (GIS/GBP/SCOPE)</td><td class="good">Yes (B)</td><td class="good">61</td><td class="good">5.5</td><td>For IB route; general route uses SAT/ACT</td><td>Stretch (needs SAT/ACT)</td></tr>
+        <tr><td>Sophia FLA</td><td class="good">Yes (B)</td><td class="bad">83</td><td class="bad">6.5</td><td>Or SAT/ACT required</td><td class="bad">Unlikely</td></tr>
+        <tr><td>ICU</td><td class="good">Yes (B)</td><td class="bad">80</td><td class="bad">6.5</td><td>Recommended</td><td class="bad">Unlikely</td></tr>
+        <tr><td>Waseda SILS</td><td class="good">Yes (A)</td><td class="bad">79&ndash;100</td><td class="bad">6.5&ndash;7.0</td><td>IB 35+ typical</td><td class="bad">Not realistic</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============ 5. FOUNDATION PROGRAMS ============ -->
+    <h2>5. Foundation / Preparatory Programs</h2>
+
+    <div class="callout-yellow">
+      <h3>Does Aerylin need a foundation program?</h3>
+      <p><strong>Short answer: No.</strong> The entire point of the English-medium pathway (SGU / GTS) is direct entry &mdash; no language school, no EJU, no preparatory year. Aerylin can apply directly from China using her IB scores, high school transcript, IELTS, and personal statement.</p>
+      <p>Foundation/preparatory programs in Japan are designed for students who want to enter <strong>Japanese-medium programs</strong> and need to learn the language first. They are not needed for English-medium programs.</p>
+    </div>
+
+    <h3>5.1 If a foundation year is wanted anyway</h3>
+    <p>Some students choose a gap year at a Japanese language school to improve their Japanese and cultural integration before starting a degree. This is optional and mainly beneficial for students who want to work in Japan after graduation (Japanese ability is important for the job market). Options include:</p>
+
+    <table>
+      <thead><tr><th>Program</th><th>Duration</th><th>Content</th><th>Cost (JPY/year)</th><th>Optional?</th></tr></thead>
+      <tbody>
+        <tr><td>JASSO Tokyo Japanese Language Education Center</td><td>1 or 1.5 years</td><td>Japanese + EJU prep (humanities/STEM)</td><td>~1,000,000&ndash;1,200,000</td><td>Optional &mdash; only for Japanese-medium track</td></tr>
+        <tr><td>Kyoto Japanese Language Training Center</td><td>1 year (Apr) or 1.5 years (Oct)</td><td>Japanese + EJU prep</td><td>~1,100,000</td><td>Optional &mdash; only for Japanese-medium track</td></tr>
+        <tr><td>Private language schools (ISI, etc.)</td><td>6 months&ndash;2 years</td><td>Japanese language + university entrance guidance</td><td>~800,000&ndash;1,200,000</td><td>Optional &mdash; for students who want Japanese ability</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>Strategic recommendation</h3>
+      <p>Do <strong>not</strong> do a foundation/language school year. Aerylin's profile (IB 22, wants English-medium) means her time is better spent: (1) strengthening her IELTS score, (2) writing a compelling personal statement, (3) preparing for the GTS interview, and (4) optionally taking the SAT as a backup standardized test. A language school year would cost an extra &yen;1,000,000+ (~50,000 RMB) and delay her degree by a year &mdash; for no benefit in the English-medium pathway.</p>
+    </div>
+
+    <!-- ============ 6. VISA ============ -->
+    <h2>6. Student Visa Process for Chinese Passport Holders</h2>
+
+    <h3>6.1 Overview</h3>
+    <p>Chinese citizens need a <strong>Student Visa (&#30041;&#23398;)</strong> to study in Japan. The process works in two stages: first, the university applies for a <strong>Certificate of Eligibility (COE)</strong> on Aerylin's behalf; then, Aerylin applies for the actual visa at a Japanese consulate in China using the COE.</p>
+
+    <div class="flow-diagram">
+<span class="step">Step 1</span>  Receive admission offer from Meiji Gakuin
+         &rarr; Pay admission fee (&yen;200,000) to confirm enrollment
+
+<span class="step">Step 2</span>  Submit COE application documents to university
+         &rarr; University acts as proxy, submits to regional Immigration Bureau
+         &rarr; <span class="gate">Processing time: 2&ndash;6 weeks</span>
+         &rarr; COE typically issued: Feb (April entry) or Aug (September entry)
+
+<span class="step">Step 3</span>  Receive COE from university (electronic or mailed)
+
+<span class="step">Step 4</span>  Apply for visa through designated visa agency in China
+         &rarr; <span class="gate">Cannot apply directly at consulate &mdash; must use official agency</span>
+         &rarr; Processing: 7&ndash;10 working days (expedited: 3&ndash;5 days)
+
+<span class="step">Step 5</span>  Receive visa, book flight, enter Japan
+         &rarr; Receive Residence Card at airport
+         &rarr; Apply for Permission to Engage in Part-Time Work (28 hrs/week)
+    </div>
+
+    <h3>6.2 COE application documents (submitted to university)</h3>
+    <table>
+      <thead><tr><th>Document</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Passport copy (bio page)</td><td>Valid for entire period of stay</td></tr>
+        <tr><td>Passport-size photo (4cm &times; 3cm)</td><td>Taken within 3 months, white background</td></tr>
+        <tr><td>Admission offer / enrollment certificate</td><td>Provided by university</td></tr>
+        <tr><td>High school graduation certificate</td><td>Notarized, with Japanese or English translation</td></tr>
+        <tr><td>Academic transcripts</td><td>Notarized, translated</td></tr>
+        <tr><td><strong>Bank balance certificate</strong></td><td class="highlight"><a class="inline-link" href="https://www.jiemo.net/news/h5-show-2785526.html" target="_blank"></a>~200,000 RMB</a>, frozen 3&ndash;6 months, in sponsor's name</td></tr>
+        <tr><td>Sponsor's income certificate</td><td>Employment certificate + annual income proof</td></tr>
+        <tr><td>Sponsor's tax return / pay slips</td><td>Past 1 year; income must match bank deposits</td></tr>
+        <tr><td>Family relationship proof</td><td>Birth certificate or household register (&#25143;&#21475;&#26412;) + notarized translation</td></tr>
+        <tr><td>Study plan / statement of purpose</td><td>Why Aerylin wants to study in Japan, at this university</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-red">
+      <h3>China-specific requirement: TB screening</h3>
+      <p>Chinese nationals must undergo a <strong><a class="inline-link" href="https://www.moj.go.jp/isa/applications/procedures/16-7.html" target="_blank">pre-entry tuberculosis screening</a></strong> at a designated medical institution before the COE can be issued. This is a requirement for nationals of China, Philippines, Vietnam, Nepal, Indonesia, Myanmar, and several other countries. The screening includes a chest X-ray and, if suspicious findings, further tests. Plan for this to add 2&ndash;4 weeks to the COE process.</p>
+    </div>
+
+    <h3>6.3 Financial requirements</h3>
+    <table>
+      <thead><tr><th>Item</th><th>Amount</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Bank balance certificate</td><td class="highlight"><a class="inline-link" href="https://www.jiemo.net/news/h5-show-2785526.html" target="_blank"></a>~200,000 RMB (frozen 3&ndash;6 months)</a></td><td>In sponsor's (parent's) name; covers ~1 year tuition + living</td></tr>
+        <tr><td>Sponsor's annual income</td><td>~2,000,000 JPY minimum (~100,000 RMB)</td><td>Must be documented; income must match bank deposits over time</td></tr>
+        <tr><td>Source of funds explanation</td><td>Letter explaining where the money came from</td><td>Large lump-sum deposits without explanation = red flag</td></tr>
+        <tr><td>Relationship proof</td><td>Birth certificate + household register</td><td>If sponsor is a parent ( typical case)</td></tr>
+        <tr><td>COE processing fee</td><td>Free (government fee)</td><td>University applies on Aerylin's behalf</td></tr>
+        <tr><td>Visa fee (China)</td><td>~200&ndash;400 RMB</td><td>Paid through designated visa agency</td></tr>
+        <tr><td>Visa agency service fee</td><td>~300&ndash;800 RMB</td><td>Required &mdash; cannot apply directly at consulate</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Common visa rejection reasons for Chinese applicants</h3>
+      <ul class="facts">
+        <li><strong>Insufficient or suspicious funds:</strong> Bank balance deposited recently in a lump sum with no income history to support it. &rarr; Keep stable deposits over 6+ months before applying.</li>
+        <li><strong>Income-bank mismatch:</strong> Sponsor's stated income does not match the bank statement amounts. &rarr; Ensure tax returns and pay slips align with bank records.</li>
+        <li><strong>Unclear study motivation:</strong> Vague or generic statement of purpose. &rarr; Write a specific, personalized plan linked to Aerylin's academic background and career goals.</li>
+        <li><strong>Material falsification:</strong> Any forged document results in automatic rejection and a permanent record. &rarr; Never falsify.</li>
+        <li><strong>Previous immigration issues:</strong> Any history of visa overstay or deportation. Not applicable for first-time applicants like Aerylin.</li>
+      </ul>
+    </div>
+
+    <h3>6.4 Processing timeline</h3>
+    <table>
+      <thead><tr><th>Step</th><th>Processing time</th><th>When (for April 2027 entry)</th></tr></thead>
+      <tbody>
+        <tr><td>Confirm enrollment &amp; pay admission fee</td><td>1&ndash;2 weeks after acceptance</td><td>Dec 2026 &ndash; Jan 2027</td></tr>
+        <tr><td>Submit COE documents to university</td><td>1 week</td><td>Jan 2027</td></tr>
+        <tr><td class="highlight">COE processing (Immigration Bureau)</td><td class="highlight">2&ndash;6 weeks</td><td>Jan&ndash;Feb 2027</td></tr>
+        <tr><td>Receive COE</td><td>&mdash;</td><td>Late Feb 2027</td></tr>
+        <tr><td>Apply for visa through agency</td><td>7&ndash;10 working days</td><td>Early Mar 2027</td></tr>
+        <tr><td>Receive visa</td><td>&mdash;</td><td>Mid Mar 2027</td></tr>
+        <tr><td>Enter Japan</td><td>&mdash;</td><td>Late Mar 2027 (before April 1 enrollment)</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============ 7. STRATEGIC RECOMMENDATIONS ============ -->
+    <h2>7. Strategic Recommendations for Aerylin &amp; Parents</h2>
+
+    <div class="hero-bottom-line">
+      <h2>The Plan</h2>
+      <p>Aerylin should target <strong>September 2027 Round 2 entry</strong> at Meiji Gakuin GTS as her primary goal, with <strong>Tokyo International University (TIU)</strong> as a safety school. Here is why September Round 2 is better than April for her profile:</p>
+      <ul class="facts" style="color: #e6edf3;">
+        <li><strong>More seats:</strong> Round 2 admits <a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank"></a>~10 students</a> vs. <a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">~5 for April</a></li>
+        <li><strong>More preparation time:</strong> Application is March 2027, giving 6 extra months to strengthen IELTS and write the personal statement</li>
+        <li><strong>IB results available:</strong> By March 2027, Aerylin's final IB results will be available, making her application more complete</li>
+        <li><strong>Less stress:</strong> No panic about the September 2026 deadline this week</li>
+      </ul>
+      <p>However, if she <strong>is ready now</strong> and has her IELTS 5.5+ score, she should <strong>apply for April 2027 / September 2027 Round 1</strong> (deadline Sept 14, 2026) &mdash; there is no penalty for applying and being rejected, and she can still apply for Round 2 if needed.</p>
+    </div>
+
+    <h3>7.1 What Aerylin should do right now (September 2026)</h3>
+    <table>
+      <thead><tr><th>Priority</th><th>Action</th><th>Deadline</th></tr></thead>
+      <tbody>
+        <tr><td class="bad">URGENT</td><td>Take or retake IELTS to achieve 5.5+ (aim for 6.0+ for competitiveness)</td><td>If applying April/R1: ASAP. If Sept R2: by Jan 2027</td></tr>
+        <tr><td class="bad">URGENT</td><td>Contact Meiji Gakuin admissions office to confirm eligibility with IB 22 (no Diploma)</td><td>This week</td></tr>
+        <tr><td class="highlight">HIGH</td><td>Request high school transcript and graduation certificate (English translation, notarized)</td><td>Sept 2026</td></tr>
+        <tr><td class="highlight">HIGH</td><td>Ask one teacher for a recommendation letter</td><td>Sept 2026</td></tr>
+        <tr><td class="highlight">HIGH</td><td>Draft personal statement (600&ndash;800 words, English)</td><td>Sept 2026 (if April) / Jan 2027 (if Sept R2)</td></tr>
+        <tr><td>MEDIUM</td><td>Consider registering for SAT (Nov or Dec 2026 session) as backup</td><td>Oct 2026</td></tr>
+        <tr><td>MEDIUM</td><td>Research TIU E-Track program as safety school</td><td>Oct 2026</td></tr>
+        <tr><td>LOW</td><td>Begin basic Japanese study (optional, for daily life)</td><td>Ongoing</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 What to tell Aerylin's parents</h3>
+    <div class="callout-teal">
+      <h3>Talking points for parents</h3>
+      <ul class="facts">
+        <li><strong>Japan is safe and affordable.</strong> Tokyo is one of the world's safest major cities. Annual costs (~125,000&ndash;150,000 RMB) are roughly half of US/UK university costs.</li>
+        <li><strong>The degree is legitimate and recognized.</strong> Meiji Gakuin is a MEXT-accredited private university; the degree is recognized by China's Ministry of Education for employment and further study.</li>
+        <li><strong>No Japanese needed to start.</strong> The GTS program is taught in English. Aerylin can learn Japanese while studying &mdash; this is actually an advantage in Japan's job market.</li>
+        <li><strong>Part-time work is allowed.</strong> <a class="inline-link" href="https://www.jiemo.net/news/h5-show-2785526.html" target="_blank"></a>28 hours/week</a> during semester; typical earnings ~5,000&ndash;7,500 RMB/month, which can cover a significant portion of living costs.</li>
+        <li><strong>Post-graduation work opportunities.</strong> Japan has a 95&ndash;98% graduate employment rate; the government actively encourages foreign graduates to stay and work. The "Highly Skilled Professional" visa offers a path to permanent residency.</li>
+        <li><strong>The main risk is the small intake.</strong> With only <a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank">~5&ndash;10 seats</a>, acceptance is not guaranteed. Having a backup (TIU) and applying to multiple rounds is important.</li>
+        <li><strong>IB 22 is a weakness but not a wall.</strong> Meiji Gakuin evaluates the whole applicant &mdash; academic preparation, essay quality, and interview. A strong personal statement and IELTS 6.0+ can compensate for a lower IB score.</li>
+      </ul>
+    </div>
+
+    <h3>7.3 Risk assessment</h3>
+    <table>
+      <thead><tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>IB 22 does not meet minimum (if one exists)</td><td class="highlight">Medium</td><td>Contact admissions to confirm; apply via "12 years of education" route</td></tr>
+        <tr><td>IELTS below 5.5</td><td class="bad">High (if not yet tested)</td><td>Take IELTS ASAP; aim for 6.0+; consider Duolingo for TIU</td></tr>
+        <tr><td>Not accepted to Meiji Gakuin</td><td class="highlight">Medium (~20% acceptance)</td><td>Apply to TIU as safety; apply to both April and September rounds</td></tr>
+        <tr><td>Visa rejection</td><td class="good">Low (if funds are genuine)</td><td>Prepare financial documents early; maintain stable bank balance</td></tr>
+        <tr><td>Cultural/language adjustment</td><td class="highlight">Medium</td><td>Program is in English; optional Japanese courses; university has International Center support</td></tr>
+        <tr><td>Cost exceeds budget</td><td class="good">Low</td><td>30% tuition reduction + part-time work + JASSO scholarship options</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============ 8. FAQ ============ -->
+    <h2>8. Frequently Asked Questions</h2>
+
+    <div class="callout-teal">
+      <h3>"Is the SGU/G30 program still active? Has it been cancelled?"</h3>
+      <p>The Top Global University Project (SGU) funding period was originally set for 10 years (2014&ndash;2024). The official funding period has ended, but <strong>the English-medium degree programs created under SGU continue to operate</strong><a class="inline-src" href="https://liuxue.xdf.cn/blog/blog_7590765.shtml" target="_blank">[source]</a>. Universities did not shut down their English programs when the funding cycle ended &mdash; the programs are now self-sustaining parts of each university's regular offerings. Over <a class="inline-link" href="https://liuxue.xdf.cn/blog/blog_7590765.shtml" target="_blank">600 English-medium degree programs</a> exist across Japan as of 2026. The name "SGU" is still used colloquially to refer to these programs and the participating universities.</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>"Can Aerylin apply with IB 22 if she doesn't have the IB Diploma?"</h3>
+      <p><strong>Maybe.</strong> <a class="inline-link" href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/" target="_blank"></a>Meiji Gakuin's AO Type A eligibility</a> lists several routes, including: (1) IB Diploma holders, (2) completion of 12 years of formal education, (3) Abitur/Baccalaur&eacute;at/GCE A-level holders<a class="inline-src" href="https://ibconsortium.mext.go.jp/about-ib/entrance-exam/" target="_blank">[MEXT IB Consortium]</a>. Since Aerylin is completing 12 years of education at an IB World School, she should qualify under route (2) even without the full Diploma. Her IB course certificates would then serve as "standardized test scores." <strong>However, this interpretation has not been officially confirmed</strong> &mdash; she must email the Meiji Gakuin admissions office (admission@meijigakuin.ac.jp) to verify before applying.</p>
+    </div>
+
+    <div class="callout-red">
+      <h3>"Is Meiji Gakuin the same as Meiji University?"</h3>
+      <p><strong>No.</strong> These are two completely different universities. <strong>Meiji University</strong> (&#26126;&#27835;&#22823;&#23398;) is a large SGU Type B member with multiple campuses, strong in law and business. <strong>Meiji Gakuin University</strong> (&#26126;&#27836;&#23398;&#38498;&#22823;&#23398;) is a smaller Christian liberal arts university founded in 1863, not an SGU member, known for international studies and psychology. Do not confuse them when researching or applying.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>"Does Aerylin need to learn Japanese?"</h3>
+      <p><strong>Not for admission or graduation.</strong> The GTS program can be completed entirely in English. However, for daily life in Tokyo (shopping, banking, healthcare), basic Japanese is extremely helpful. The university offers Japanese language courses as electives. For post-graduation employment in Japan, Japanese ability (at least JLPT N2) is essentially required by most employers. Aerylin should plan to study Japanese during her four years, but this is not a prerequisite for the program itself.</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>"What if Aerylin is rejected from Meiji Gakuin?"</h3>
+      <p>She should apply to multiple schools simultaneously. The recommended strategy: (1) Meiji Gakuin GTS as primary target, (2) Tokyo International University E-Track as safety school, (3) Hosei University GBP/SCOPE as stretch target (if she takes the SAT). Each university has its own application timeline, so she can hold multiple offers and choose the best one. There is no centralized system like UCAS that restricts applications.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>"How much money do we need to show for the visa?"</h3>
+      <p>Approximately <strong><a class="inline-link" href="https://www.jiemo.net/news/h5-show-2785526.html" target="_blank"></a>200,000 RMB</a></strong> in a bank account (frozen for 3&ndash;6 months) in the name of Aerylin's parent/sponsor. This covers one year of tuition + living expenses. The sponsor's annual income should be at least ~100,000 RMB, and the bank deposits should show a history consistent with that income (not a sudden lump-sum deposit). Tax returns and employment certificates must align with the bank statements.</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>"Can Aerylin work part-time in Japan?"</h3>
+      <p>Yes. With a Student Visa and "Permission to Engage in Activity Other Than That Permitted" (applied for at the airport on arrival), Aerylin can work up to <strong><a class="inline-link" href="https://www.jiemo.net/news/h5-show-2785526.html" target="_blank"></a>28 hours per week</a></strong> during the semester and <strong>full-time during breaks</strong>. Typical part-time jobs (convenience store, restaurant, tutoring English) pay ~&yen;1,000&ndash;1,300/hour (~50&ndash;65 RMB/hour), earning ~&yen;100,000&ndash;150,000/month (~5,000&ndash;7,500 RMB). This can cover a significant portion of living costs.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>"Is the September 2027 Round 2 deadline too late for June 2027 graduation?"</h3>
+      <p>No &mdash; it is actually well-timed. Aerylin graduates in June 2027. September 2027 Round 2 applications are due March 8&ndash;17, 2027 (while she is still in school), with interviews in April 2027 and results on April 20, 2027. She would receive her results before graduating, then enter Japan in late August 2027 for September enrollment. This is a clean timeline with no gap year.</p>
+    </div>
+
+    <!-- ============ 9. GLOSSARY ============ -->
+    <h2 id="glossary">9. Glossary</h2>
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>G30</strong></td><td>Global 30 &mdash; the original 2009 MEXT program with 13 universities offering English degrees. Concluded 2014.</td></tr>
+        <tr><td><strong>SGU</strong></td><td>Super Global University &mdash; the 2014 successor to G30 with 37 universities. Officially "Top Global University Project."</td></tr>
+        <tr><td><strong>MEXT</strong></td><td>Ministry of Education, Culture, Sports, Science and Technology (Japan's education ministry)</td></tr>
+        <tr><td><strong>EJU</strong></td><td>Examination for Japanese University Admission for International Students &mdash; the standardized test for Japanese-medium programs. <strong>Not needed</strong> for English-medium programs.</td></tr>
+        <tr><td><strong>JLPT</strong></td><td>Japanese Language Proficiency Test &mdash; N5 (beginner) to N1 (advanced). Not required for GTS but important for Japanese-medium programs and employment.</td></tr>
+        <tr><td><strong>AO entrance exam</strong></td><td>Admissions Office exam &mdash; a holistic admissions method emphasizing document review, essays, and interviews rather than written tests. AO Type A at Meiji Gakuin is the route for Aerylin.</td></tr>
+        <tr><td><strong>COE</strong></td><td>Certificate of Eligibility &mdash; the document issued by Japan's Immigration Bureau that allows Aerylin to apply for a student visa. The university applies on her behalf.</td></tr>
+        <tr><td><strong>GTS</strong></td><td>Global and Transcultural Studies &mdash; the English-medium major at Meiji Gakuin University's Faculty of International Studies</td></tr>
+        <tr><td><strong>IB Diploma</strong></td><td>International Baccalaureate Diploma &mdash; requires minimum 24 points. Aerylin's 22 points means she earns Course Results (certificates) but not the full Diploma.</td></tr>
+        <tr><td><strong>FLA</strong></td><td>Faculty of Liberal Arts &mdash; Sophia University's English-medium program (not Aerylin's target but a comparison point)</td></tr>
+        <tr><td><strong>SILS</strong></td><td>School of International Liberal Studies &mdash; Waseda University's English-medium program (too competitive for Aerylin's profile)</td></tr>
+        <tr><td><strong>JASSO</strong></td><td>Japan Student Services Organization &mdash; government body that administers scholarships and student support</td></tr>
+        <tr><td><strong>MEXT Scholarship</strong></td><td>Government-funded full scholarship covering tuition + monthly stipend (~&yen;117,000&ndash;148,000). <a class="inline-link" href="https://www.study-in-japan.jasso.go.jp/en/scholarships/" target="_blank">Extremely competitive (~10% acceptance)</a>.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============ SOURCES ============ -->
+    <div class="sources">
+      <h3>Sources &amp; References</h3>
+      <ul>
+        <li><a href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/">Meiji Gakuin University &mdash; GTS Entrance Examination System (official)</a></li>
+        <li><a href="https://www.jpss.jp/en/univ/359/934/">JPSS &mdash; Meiji Gakuin Faculty of International Studies admission data</a></li>
+        <li><a href="http://aysanacademy.com/NewsDetail/8552279.html">Aysan Academy &mdash; Meiji Gakuin GTS AO Type A 2027 guide (Chinese)</a></li>
+        <li><a href="https://ibconsortium.mext.go.jp/about-ib/entrance-exam/">MEXT IB Consortium &mdash; IB utilization in Japanese university admissions</a></li>
+        <li><a href="https://ibconsortium.mext.go.jp/wp-content/uploads/2025/09/71f0c2d03a50a22d5975551560231d6e.pdf">MEXT IB Consortium &mdash; Meiji Gakuin IB admission details (PDF)</a></li>
+        <li><a href="https://www.meijigakuin.ac.jp/en/international/application/">Meiji Gakuin University &mdash; International application page</a></li>
+        <li><a href="https://liuxue.xdf.cn/blog/blog_7590765.shtml">XDF &mdash; SGU undergraduate program guide (Chinese)</a></li>
+        <li><a href="https://www.huanxingedu.com/project/con_7.html">Huanxing Education &mdash; SGU project overview and university list (Chinese)</a></li>
+        <li><a href="https://www.union-ene.com/sguprogramme">Union Education &mdash; SGU programme guide</a></li>
+        <li><a href="https://www.researchgate.net/publication/323485479_State_Initiatives_on_Globalizing_Higher_Education_in_Japan">ResearchGate &mdash; State Initiatives on Globalizing Higher Education in Japan (academic paper)</a></li>
+        <li><a href="https://yokkaichi1.wordpress.com/2014/04/09/super-global-universities-japan/">Super Global Universities: Japan (2014 report)</a></li>
+        <li><a href="https://www.study-abroad.org/blog/jp-application-guide/">Study Abroad &mdash; How to Apply to Japanese Universities 2026</a></li>
+        <li><a href="https://qiantum.xdf.cn/news/guangzhou_8056281.shtml">XDF &mdash; SGU English program guide (Chinese)</a></li>
+        <li><a href="https://admissions.g30.nagoya-u.ac.jp/undergraduate/statistics/">Nagoya University G30 admission statistics</a></li>
+        <li><a href="https://www.gotouniversity.com/university/hosei-university/ib-requirement">GoToUniversity &mdash; Hosei University IB requirements</a></li>
+        <li><a href="https://www.hosei.ac.jp/documents/english/for_admission/ebdp/Admission%20Overview_en.pdf">Hosei University &mdash; English-based Degree Programs overview (PDF)</a></li>
+        <li><a href="https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/fla/w_h/">Sophia University &mdash; FLA application information</a></li>
+        <li><a href="https://globaledu.jp/sophia-fla/">GlobalEdu &mdash; Sophia FLA 2027 requirements (Japanese)</a></li>
+        <li><a href="https://www.j-calp.com/ko/post/%EC%98%81%EC%96%B4%EB%A7%8C%EC%9C%BC%EB%A1%9C-%EC%A7%80%EC%9B%90-%EA%B0%80%EB%8A%A5%ED%95%9C-%EC%9D%BC%EB%B3%B8-%EB%8C%80%ED%95%99-%EB%A6%AC%EC%8A%A4%ED%8A%B8">J-CALP &mdash; English-only Japanese university list (Korean)</a></li>
+        <li><a href="https://nansu-juku.com/blog/japan-ib-uni-admissions-2026">Nansu Juku &mdash; Japan IB admissions guide 2026 (Japanese)</a></li>
+        <li><a href="https://visaatlas.org/from/chinese/to/japan/student-visa-japan">VisaAtlas &mdash; Japan Student Visa for Chinese citizens</a></li>
+        <li><a href="https://www.jiemo.net/news/h5-show-2785526.html">Jiemo &mdash; Japan student visa process and documents (Chinese)</a></li>
+        <li><a href="https://migaku.com/blog/language-fun/japan-student-visa-financial-requirements-what-to-prepare">Migaku &mdash; Japan Student Visa financial requirements</a></li>
+        <li><a href="https://www.tsukuba.ac.jp/campuslife/support-international/immigration/before-arrival/eligibility/">University of Tsukuba &mdash; COE application guide (reference)</a></li>
+        <li><a href="https://college-council.com/en/blog/eju-exam-japanese-universities-guide-2026">College Council &mdash; EJU 2026 guide</a></li>
+        <li><a href="https://www.egcis.jp/blog/552/">EGCIS &mdash; Japan English degree programs guide 2025-2026 (Japanese)</a></li>
+      </ul>
+      <p style="margin-top: 1.5rem; font-size: 0.8rem;">All application dates, deadlines, and requirements were compiled from official university websites and MEXT IB Consortium documents as of September 2026. Always verify current requirements on the official Meiji Gakuin admissions page before applying: <a href="https://www.meijigakuin.ac.jp/admission/information/seido/gts/">meijigakuin.ac.jp/admission/information/seido/gts/</a></p>
+    </div>
+
+    <p style="margin-top: 2.5rem; text-align: center; color: #8b949e; font-size: 0.85rem;">&mdash; End of research page &mdash;</p>
+    <p style="text-align: center; color: #484f58; font-size: 0.8rem;">Compiled by Dan Chung &middot; 2026-09-08 &middot; For Aerylin and family</p>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan â€” Annie (é©¬ç”³ä½©) â€” Switzerland &amp; Germany â€” 2028 Entry</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.9rem;
+    }
+    .back-link { color: #00d4aa; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #d4a84b;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .hero-bottom-line h2 {
+      color: #d4a84b;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .hero-bottom-line p { margin: 0 0 0.9rem; color: #e6edf3; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal, .callout-yellow, .callout-red {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal { background: rgba(0, 212, 170, 0.07); border-left: 4px solid #00d4aa; }
+    .callout-yellow { background: rgba(212, 168, 75, 0.08); border-left: 4px solid #d4a84b; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-teal h3, .callout-yellow h3, .callout-red h3 { margin-top: 0; color: inherit; }
+    .callout-red h3 { color: #f87171; }
+    .callout-yellow h3 { color: #d4a84b; }
+    .callout-teal h3 { color: #00d4aa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .profile-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 4px solid #58a6ff;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .profile-card h3 { margin-top: 0; color: #58a6ff; }
+
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    h3 { margin-top: 1.75rem; }
+
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin: 0 0.2rem 0.3rem 0;
+    }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+    .tag.blue { background: rgba(88, 166, 255, 0.12); color: #58a6ff; }
+
+    .flow-diagram {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #c9d1d9;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+    .flow-diagram .note { color: #8b949e; }
+
+    a.inline-src {
+      color: #58a6ff;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+      font-size: 0.85em;
+      margin-left: 0.15rem;
+    }
+    a.inline-src:hover { color: #79c0ff; text-decoration: underline solid; }
+    a.inline-link {
+      color: #58a6ff;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+    }
+    a.inline-link:hover { color: #79c0ff; text-decoration: underline solid; }
+
+    .uni-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .uni-card.reach   { border-left: 4px solid #f87171; }
+    .uni-card.match   { border-left: 4px solid #00d4aa; }
+    .uni-card.safety  { border-left: 4px solid #fbbf24; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .badge.reach   { background: rgba(248,113,113,0.12); color: #f87171; }
+    .badge.match   { background: rgba(0,212,170,0.12); color: #00d4aa; }
+    .badge.safety  { background: rgba(251,191,36,0.12); color: #fbbf24; }
+    .badge.code    { background: rgba(88,166,255,0.12); color: #58a6ff; text-transform: none; letter-spacing: 0; }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .req-item {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 6px;
+      padding: 0.6rem 0.8rem;
+    }
+    .req-label { font-size: 0.78rem; color: #8b949e; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .req-value { font-size: 0.92rem; color: #e6edf3; font-weight: 500; }
+
+    .psych-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .psych-col {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .psych-col.strengths { background: rgba(0,212,170,0.06); border-left: 4px solid #00d4aa; }
+    .psych-col.concerns  { background: rgba(248,113,113,0.06); border-left: 4px solid #f87171; }
+    .psych-col h4 { margin-top: 0; font-size: 1rem; }
+    .psych-col.strengths h4 { color: #00d4aa; }
+    .psych-col.concerns h4  { color: #f87171; }
+    .psych-col ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    .psych-col li { margin-bottom: 0.5rem; font-size: 0.9rem; }
+
+    .email-box {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.86rem;
+      line-height: 1.8;
+      color: #c9d1d9;
+      white-space: pre-wrap;
+    }
+
+    tbody td.region-sw { color: #f0d080; font-weight: 600; }
+    tbody td.region-de { color: #00d4aa; font-weight: 600; }
+
+    .transition-divider {
+      text-align: center;
+      margin: 3rem 0 2rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, rgba(0,212,170,0.06), rgba(0,212,170,0.02));
+      border: 1px solid #00d4aa;
+      border-radius: 10px;
+    }
+    .transition-divider h2 { margin: 0 0 0.5rem; color: #00d4aa; }
+    .transition-divider p { margin: 0; color: #c9d1d9; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+      <a href="../index.html" class="back-link">University Admissions</a>
+    </div>
+
+    <h1>College Plan for Annie (é©¬ç”³ä½©) &mdash; Switzerland &amp; Germany &mdash; 2028 Entry</h1>
+    <p class="post-date">College plan &middot; 2028 entry cycle &middot; Updated 2026-09-17</p>
+    <p class="meta">
+      <span class="tag red">ETH Zurich</span>
+      <span class="tag">University of Zurich</span>
+      <span class="tag">University of Basel</span>
+      <span class="tag gold">TUM Munich</span>
+      <span class="tag gold">LMU Munich</span>
+      <span class="tag gold">Heidelberg University</span>
+      <span class="tag blue">German proficiency</span>
+      <span class="tag blue">Swiss exchange year</span>
+      <span class="tag">IB Diploma 2028</span>
+      <span class="tag">APS required (Germany)</span>
+      <span class="tag">Swiss entrance exam (ETH)</span>
+    </p>
+    <p style="font-size: 0.9rem; color: #8b949e;">Annie (é©¬ç”³ä½©) has agreed to complete the full IB Diploma Program (DP1 + DP2) at TEHS, graduating in 2028. Her Swiss exchange year is reframed as a gap-year experience that strengthens her profile and demonstrates genuine interest in Switzerland &mdash; it will not be used for academic credit. This page documents her background, the credential requirements for her target universities, and the application timeline for 2028 entry.</p>
+
+    <!-- ============ BOTTOM LINE ============ -->
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p><strong>Annie is on the right track.</strong> She has agreed to complete the full IB Diploma Program (DP1 + DP2) at TEHS, graduating in 2028 with an IB Diploma. This is the correct and only viable pathway to her target universities in Switzerland and Germany. The evidence research on this page (Sections 1&ndash;8) was instrumental in demonstrating to Annie and her family that European public universities are credential-based: no diploma = no application. That barrier is now being addressed.</p>
+      <p><strong>Strategy:</strong> Annie will complete DP1 (2026&ndash;27) and DP2 (2027&ndash;28), sitting IB exams in May 2028. Her Swiss exchange year is reframed as a gap-year experience that demonstrates genuine interest in Switzerland and adds depth to her personal statement &mdash; it will not be used for academic credit, since the credits are not transferable to the IB program. She is interested in <strong>environmental engineering</strong> (clean water, environmental cleanup solutions), so her HL subject selection should include Math HL and one science HL (Chemistry or Biology) to align with ETH's environmental engineering program requirements. She should target <strong>ETH Zurich</strong> (IB 38/42 + specific HL subjects) and <strong>University of Zurich / Basel</strong> (IB 32/42) for Switzerland, and <strong>TUM, LMU Munich, and Heidelberg</strong> for Germany (IB Diploma recognized via ZASt if KMK subject rules met, plus APS certification for Germany).</p>
+      <p><strong>Key watch:</strong> Annie's HL subject selection must align with ETH Zurich's requirements (Math HL + Physics/Chem/Bio HL + Language A HL). If she does not take the right HL combination, ETH's IB pathway closes and she would need the entrance exam instead. APS certification for Germany should also begin early, as it requires a Chinese high school Diploma + Gaokao registration &mdash; alternative APS routes for IB students need to be researched.</p>
+    </div>
+    <!-- ============ STUDENT PROFILE ============ -->
+    <div class="profile-card">
+      <h3>Student Profile: Annie (???)</h3>
+      <table>
+        <tbody>
+          <tr><td style="width: 35%; color: #8b949e;">English Name</td><td>Annie</td></tr>
+          <tr><td style="color: #8b949e;">Chinese Name</td><td>??? (Annie)</td></tr>
+          <tr><td style="color: #8b949e;">Age</td><td>17</td></tr>
+          <tr><td style="color: #8b949e;">Nationality</td><td>China (PRC passport)</td></tr>
+          <tr><td style="color: #8b949e;">Current Status</td><td class="good">Enrolled in TEHS IB Diploma Program &mdash; DP1 (Grade 11), attending classes</td></tr>
+          <tr><td style="color: #8b949e;">Entry Year</td><td>2028 (IB graduation May 2028)</td></tr>
+          <tr><td style="color: #8b949e;">IB Diploma Status</td><td class="good">DP1 in progress. Predicted grades TBD (will be available after first term).</td></tr>
+          <tr><td style="color: #8b949e;">HL/SL Subjects</td><td>TBD (subject selection in progress &mdash; must align with ETH requirements: Math HL + Physics/Chem/Bio HL + Language A HL)</td></tr>
+          <tr><td style="color: #8b949e;">IELTS / Language Test</td><td>Not yet taken. German proficiency reported (formal certification likely needed at C1 level for ETH/German universities). English proficiency TBD.</td></tr>
+          <tr><td style="color: #8b949e;">Gaokao</td><td>Not applicable (in IB track)</td></tr>
+          <tr><td style="color: #8b949e;">APS Certificate (Germany)</td><td class="bad">Required for German universities. Needs research: IB students may have an alternative APS pathway. Must be resolved before applying to TUM/LMU/Heidelberg.</td></tr>
+          <tr><td style="color: #8b949e;">Target Universities</td><td>ETH Zurich, Univ. of Zurich, Univ. of Basel, TUM Munich, LMU Munich, Heidelberg University</td></tr>
+          <tr><td style="color: #8b949e;">Target Destinations</td><td>Switzerland + Germany</td></tr>
+          <tr><td style="color: #8b949e;">Career Interests</td><td>Environmental Engineering &mdash; clean water projects, engineering solutions for environmental cleanup. Not interested in pharmacy or medical fields.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ STUDENT BACKGROUND ============ -->
+    <h2>Student Background</h2>
+
+    <div class="callout-teal">
+      <h3>Family Background &amp; International Exposure</h3>
+      <p>Annie has deep international exposure through her family. Both of her parents appear to have done exchange programs or post-doctoral programs in the United States, particularly in the South &mdash; including Kansas. Annie herself has travelled to Kansas. This family experience with international education likely influenced Annie's comfort with global academic pathways.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>Tianjin Foreign Languages High School (Xiao Wai / ??) &amp; Swiss Exchange</h3>
+      <p>During the tail end of Grade 10, Annie applied for and won a place in the international student exchange program at <strong>Tianjin Foreign Languages High School</strong> (commonly known as "Xiao Wai" / ??). The exchange was to a Swiss public school (referred to as a "Swiss boarding school") that was a sister school to Xiao Wai. Annie agreed to go.</p>
+      <p>At the Swiss school, Annie found the students <strong>far behind and less motivated</strong> compared to the rigorous Gaokao system she was accustomed to in China. She asked the teachers if she could study one grade ahead, and they agreed. This is where her idea of skipping ahead originated &mdash; she was academically ahead of her Swiss peers and felt she could accelerate.</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>The Credit Transfer Problem</h3>
+      <p>Despite Annie taking upper-level classes at the Swiss school, it has been determined that <strong>she is not getting course credit for Grade 11 from that school</strong>. The credits are not transferable to the IB program, and TEHS will not grant credit because she was taking the upper-level classes "unofficially." There is no formal paper trail for her Grade 11 academic work in Switzerland.</p>
+      <p>This means that despite completing Grade 11-level coursework in Switzerland, Annie cannot use this to skip DP1 in the IB program. She must complete both DP1 and DP2 from scratch at TEHS.</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>The Skipping-Ahead Conflict</h3>
+      <p>When Annie returned from Switzerland, she and her parents determined that doing an IB program was the best way to apply to Swiss and German universities &mdash; which is correct. Since she had completed Grade 11 courses in Switzerland, she wanted to skip DP1 and begin DP2 immediately. This seemed logical to her.</p>
+      <p>However, since TEHS cannot generate a paper trail for her Grade 11 experience in Switzerland, the school cannot allow her to skip the grade. This is why Annie was initially resistant &mdash; she was trying to apply to universities in September 2026 rather than complete Grade 11, believing her Swiss coursework should count.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>Resolution: Gap Year Framing</h3>
+      <p>The counselor (Dan) reframed Annie's Swiss experience as a <strong>gap year</strong> &mdash; one that adds to her profile and demonstrates genuine interest in Switzerland, but is not used for academic credit. This framing:</p>
+      <ul style="margin: 0.5rem 0 1rem; padding-left: 1.4rem;">
+        <li>Validates Annie's time in Switzerland as meaningful and valuable</li>
+        <li>Provides a compelling narrative for her personal statement (Swiss exchange &rarr; interest in Swiss universities)</li>
+        <li>Demonstrates cross-cultural adaptability and language skills</li>
+        <li>Shows she can thrive in a European academic environment</li>
+        <li>Avoids the credit-transfer dispute entirely</li>
+      </ul>
+      <p>Annie has agreed to this approach and will join the IB Diploma Program at TEHS, completing DP1 and DP2 as per normal. She will graduate with the Class of 2028.</p>
+    </div>
+
+    <!-- ============ 1. HOW SWISS TEENAGERS NORMALLY GO TO UNIVERSITY ============ --> ============ --> NORMALLY GO TO UNIVERSITY ============ -->
+    <h2>1. How Swiss Teenagers Normally Go to University</h2>
+
+    <p>Annie spent grade 10 in Switzerland, so it's worth understanding how a Swiss teenager normally reaches university &mdash; and at what age. The Swiss education system is structured as follows<a class="inline-src" href="https://www.swissprivate-schools.ch/en/blog/what-is-the-swiss-matura" target="_blank">[source]</a><a class="inline-src" href="https://eurydice.eacea.ec.europa.eu/national-education-systems/switzerland/organisation-general-upper-secondary-education" target="_blank">[Eurydice]</a>:</p>
+
+    <table>
+      <thead><tr><th>Stage</th><th>Ages</th><th>Years</th><th>What Happens</th></tr></thead>
+      <tbody>
+        <tr><td>Kindergarten</td><td class="numeric">4&ndash;6</td><td class="numeric">2</td><td>Optional but widely attended</td></tr>
+        <tr><td>Primary school</td><td class="numeric">6&ndash;12</td><td class="numeric">6</td><td>Mandatory. Grades 1&ndash;6.</td></tr>
+        <tr><td>Lower secondary</td><td class="numeric">12&ndash;15</td><td class="numeric">3</td><td>Mandatory. Grades 7&ndash;9. At the end, students are streamed: ~2/3 go to vocational apprenticeships, ~1/3 to gymnasium.</td></tr>
+        <tr><td><strong>Upper secondary (Gymnasium)</strong></td><td class="numeric"><strong>15&ndash;19</strong></td><td class="numeric"><strong>3&ndash;4</strong></td><td><strong>Academic track leading to Matura.</strong> Students enter at age 15-16 after passing an entrance exam. They study 12-15 subjects for 3-4 years (Kurzzeitgymnasium: 4 years; Langzeitgymnasium: 6 years from grade 7). The Matura exam is taken at the end<a class="inline-src" href="https://www.swissprivate-schools.ch/en/blog/what-is-the-swiss-matura" target="_blank">[source]</a>.</td></tr>
+        <tr><td class="good"><strong>University entry</strong></td><td class="numeric"><strong>18&ndash;19</strong></td><td class="numeric">&mdash;</td><td><strong>Normal age to start university in Switzerland is 18</strong><a class="inline-src" href="https://www.spainexchange.com/faq/what-age-do-you-finish-school-in-switzerland" target="_blank">[source]</a>. Swiss students apply <em>after</em> completing the Matura, not during grade 11.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Key point: Swiss students do NOT apply to university at age 16-17 during grade 11</h3>
+      <p>The Swiss Matura is a <strong>grade 12 leaving certificate</strong> &mdash; it is awarded after completing 12-13 years of education, at age 18-19<a class="inline-src" href="https://www.swissprivate-schools.ch/en/blog/what-is-the-swiss-matura" target="_blank">[source]</a>. Swiss students:</p>
+      <ul>
+        <li>Enter gymnasium at age <strong>15-16</strong> (after lower secondary)</li>
+        <li>Study for <strong>3-4 years</strong> (grades 10-12 or 9-12 depending on canton)</li>
+        <li>Take the Matura exam at age <strong>18-19</strong>, at the end of their final year</li>
+        <li>Apply to university <strong>after</strong> receiving Matura results (or with predicted Matura grades in their final year)</li>
+        <li>Start university at age <strong>18-19</strong> &mdash; this is the normal age<a class="inline-src" href="https://www.spainexchange.com/faq/what-age-do-you-finish-school-in-switzerland" target="_blank">[source]</a></li>
+      </ul>
+      <p><strong>No Swiss student applies to university at age 16-17 during grade 11.</strong> Grade 11 is the second-to-last year of gymnasium &mdash; students are still studying for their Matura. They have not yet graduated. They have no leaving certificate. The idea of applying to ETH Zurich or University of Zurich "starting from this month" (September 2026) at age 17 without a Matura, without predicted Matura grades, and without having completed grade 12 is not part of any normal Swiss educational pathway.</p>
+      <p>Annie is <strong>17 years old and has completed grade 10</strong>. A Swiss teenager her age would be in the first or second year of gymnasium &mdash; still two years away from the Matura and university application. Her Swiss exchange year gave her a taste of Swiss education, but it did not accelerate her to the point where she can skip grades 11-12 and apply to university.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>The "without Matura" exception &mdash; and why it doesn't apply</h3>
+      <p>Some Swiss universities (Bern, Fribourg, Geneva, Neuch&acirc;tel, Lausanne, Lugano, Luzern) do have a "without Matura" admission pathway for <strong>mature students</strong> &mdash; but the minimum ages are 20-30, and they require 3+ years of work experience<a class="inline-src" href="https://bl-api.webcloud7.ch/politik-und-behorden/direktionen/bildungs-kultur-und-sportdirektion/berufsbildung-mittelschulen-und-hochschulen/laufbahnzentrum/berufs-studien-und-laufbahnberatung/downloads-1/studienwahl/wege-an-die-uni_mb.pdf/@@download/file/Wege%20an%20die%20Uni_MB.pdf" target="_blank">[source]</a>. ETH Zurich and UZH do not offer this route at all &mdash; they require either a Matura or their own entrance examination, which itself requires a leaving certificate to register.</p>
+      <p>This pathway is designed for adults returning to education after years in the workforce. It is not available to a 17-year-old who simply hasn't finished high school.</p>
+    </div>
+
+    <!-- ============ 2. THE CORE PROBLEM ============ -->
+    <h2>2. The Core Problem: She Has Not Completed Secondary Education</h2>
+
+    <div class="callout-red">
+      <h3>The 12-year education barrier</h3>
+      <p>Every university on Annie's list &mdash; Swiss and German alike &mdash; requires applicants to have completed <strong>12 years of primary and secondary education</strong> culminating in a recognized leaving certificate. This is the <em>minimum threshold</em> for any application. Annie has completed <strong>10 years</strong>:</p>
+      <ul>
+        <li><strong>Grades 1&ndash;9</strong> (ages 6&ndash;15): Chinese magnet school in Tianjin. In China, grade 9 is the final year of <em>junior secondary</em> (&#21021;&#20013;). &ldquo;Finished&rdquo; means she completed junior secondary school &mdash; <strong>not</strong> senior secondary (high school). She holds a Chinese junior secondary graduation certificate, <strong>not</strong> a Chinese high school diploma (&#39640;&#20013;&#27605;&#19994;&#35777;).</li>
+        <li><strong>Grade 10</strong> (age 15&ndash;16): Swiss boarding school via a cultural exchange program. She received course credit for the year, but one year of attendance at a Swiss school does <strong>not</strong> result in a Swiss Matura (which requires 3&ndash;4 years of gymnasium study and a federal examination).</li>
+        <li><strong>Grade 11</strong> (age 16&ndash;17): Enrolled at TEHS in the IB Diploma Programme, but <strong>not attending classes</strong>. No transcript, no predicted grades, no coursework.</li>
+      </ul>
+      <p>The result: Annie has <strong>no recognized secondary school leaving certificate from any country</strong>. She is, in the eyes of every university on her list, an applicant who has not finished high school. No amount of German fluency or extracurricular excellence can compensate for the absence of a diploma.</p>
+    </div>
+
+    <table>
+      <thead><tr><th>What She Has</th><th>What Each University Requires</th><th>Gap</th></tr></thead>
+      <tbody>
+        <tr><td>Grade 9 completion (Chinese junior secondary)</td><td>Grade 12 completion (recognized diploma)</td><td class="bad">Missing 2 years + diploma</td></tr>
+        <tr><td>Grade 10 Swiss exchange transcript</td><td>Full Swiss Matura or equivalent</td><td class="bad">1 year â‰  3-year Matura</td></tr>
+        
+        <tr><td>German language proficiency</td><td>Formal certificate at C1 level (Goethe C1, TestDaF 4&times;4, DSH-2)</td><td class="bad">Likely missing formal certification</td></tr>
+        <tr><td>Good extracurriculars</td><td>Not considered in Swiss/German admissions (credential-based, not holistic)</td><td class="bad">Irrelevant for admission decision</td></tr>
+        <tr><td>IB enrollment (not attending)</td><td>IB Diploma with 32&ndash;38+ points, specific HL subjects</td><td class="bad">No predicted grades, no Diploma</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>European universities are not holistic</h3>
+      <p>Unlike US and UK universities, Swiss and German public universities do <strong>not</strong> use holistic admissions. There are no personal statements, no extracurricular reviews, no teacher recommendations, and no interviews (with very limited exceptions). Admission is <strong>credential-based</strong>: you either hold a recognized qualification or you do not.<a class="inline-src" href="https://www.study-abroad.org/blog/ch-application-guide/" target="_blank">[source]</a> If your diploma is not recognized, you are told which entrance exam to take. If you haven't finished secondary school, there is no application to submit &mdash; the portal will reject you at the document upload stage.</p>
+    </div>
+
+    <!-- ============ 3. SWISS UNIVERSITIES ============ -->
+    <h2>3. Swiss Universities: ETH Zurich, University of Zurich, University of Basel</h2>
+
+    <h3>3.1 How Swiss university admission works</h3>
+    <p>Swiss universities use the <a class="inline-link" href="https://www.swissuniversities.ch/en/topics/studying/admission-to-universities/countries-1" target="_blank">swissuniversities country-by-country recognition list</a> to determine whether a foreign certificate is equivalent to the Swiss Matura. China is <strong>not</strong> a signatory of the Lisbon Recognition Convention, so Chinese certificates are treated as non-equivalent. This means Chinese applicants generally face one of these requirements:</p>
+    <ul>
+      <li><strong>ETH Zurich:</strong> Comprehensive Entrance Examination (full exam) or Reduced Entrance Examination (if partial equivalence is recognized)</li>
+      <li><strong>UZH / Basel:</strong> ECUS complementary examination (&#30151;&#20805;&#32771;&#35797;, Erg&auml;nzungspr&uuml;fung der schweizerischen Hochschulen)</li>
+    </ul>
+
+    <div class="flow-diagram"><span class="gate">SWISS UNIVERSITY ADMISSION &mdash; CHINESE APPLICANT PATHWAY</span>
+
+<span class="step">Step 1:</span> Hold a Chinese upper secondary school-leaving certificate (high school diploma)
+<span class="note">         &rarr; Annie: DOES NOT HAVE (left after grade 9 / junior secondary only)</span>
+
+<span class="step">Step 2:</span> Submit application via eApply (ETH) or university portal (UZH/Basel)
+<span class="note">         &rarr; Must upload diploma + transcripts + language certificate
+         &rarr; Annie: NO DIPLOMA TO UPLOAD</span>
+
+<span class="gate">Step 3:</span> University assesses certificate against swissuniversities list
+<span class="note">         &rarr; Chinese diploma = not equivalent to Swiss Matura
+         &rarr; University assigns entrance exam (Reduced or Comprehensive)</span>
+
+<span class="gate">Step 4:</span> Pass entrance exam (ETH: Jan, results in Feb) OR ECUS exam (UZH/Basel)
+<span class="note">         &rarr; ETH Comprehensive: math, physics, chemistry, biology, German, 2nd language
+         &rarr; Pass rate: ~20-30% for Comprehensive exam</span>
+
+<span class="step">Step 5:</span> If passed &rarr; admission granted (ETH: Autumn semester start)
+<span class="note">         &rarr; If exam needed &rarr; earliest start is Autumn 2027 (not 2026)</span>
+
+<span class="gate">RESULT FOR Annie:</span> Cannot reach Step 2. No diploma = no application = no exam.</div>
+
+    <h3>3.2 ETH Zurich (&#33487;&#40654;&#19990;&#32893;&#29702;&#24037;&#23398;&#38498;)</h3>
+    <p>ETH Zurich is ranked <strong>#7 in the world</strong> (QS 2026)<a class="inline-src" href="https://www.topuniversities.com/universities/eth-zurich" target="_blank">[QS]</a> and is the highest-ranked university on the European continent. Its admission framework is:</p>
+
+    <table>
+      <thead><tr><th>Qualification</th><th>ETH Requirement</th><th>Annie Status</th></tr></thead>
+      <tbody>
+        <tr><td>Swiss Matura</td><td>Direct admission</td><td class="bad">Does not hold</td></tr>
+        <tr><td>German Abitur</td><td>Direct admission (if subject requirements met)</td><td class="bad">Does not hold</td></tr>
+        <tr><td><a class="inline-link" href="https://www.swissuniversities.ch/en/themen/zulassung/zulassung-universitaere-hochschulen/international-baccalaureate" target="_blank">IB Diploma</a></td><td class="highlight">38/42 points (excl. bonus) + Math HL + Physics/Chem/Bio HL + Language A HL. Below this: Reduced Entrance Exam.</td><td class="bad">No IB Diploma (not attending classes)</td></tr>
+        <tr><td>Chinese high school diploma</td><td>Comprehensive Entrance Examination (math, physics, chemistry, biology, German, 2nd language)</td><td class="bad">Does not hold (left after grade 9)</td></tr>
+        
+        
+        <tr><td>German language</td><td class="highlight">C1 mandatory (Goethe C1, TestDaF 4&times;5/4, DSH-3)</td><td>Claims proficiency; formal certificate likely missing</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Key dates:</strong> Application for Autumn 2026 entry (no exam needed) closed <strong>March 31, 2026</strong><a class="inline-src" href="https://ethz.ch/de/studium/bachelor/bewerbung/auslaendische-reifezeugnisse/eth-aufnahmepruefung.html" target="_blank">[ETH official]</a>. If an entrance exam is required, registration is <strong>September 15 &ndash; October 15, 2026</strong>, the exam takes place in <strong>January 2027</strong>, and the earliest possible start is <strong>Autumn 2027</strong>. Even if Annie somehow qualified to take the exam (which she doesn't, without a diploma), she could not start at ETH until September 2027 at the earliest.</p>
+
+    <p><strong>Tuition:</strong> CHF 1,460/year (&asymp; &yen;12,000 RMB) &mdash; remarkably affordable, but admission is the bottleneck, not cost.</p>
+
+    <div class="callout-yellow">
+      <h3>Primary source analysis: What the ETH PDFs actually say</h3>
+      <p>Dan downloaded three official ETH documents. Here is what they say, verbatim where critical:</p>
+
+      <p><strong>Document 1: ETH-ZulassungsbedingungenHS2026_EN.pdf</strong> (29 pages, Academic Year 2026/27) &mdash; the master admission requirements list. The China entry reads:</p>
+      <blockquote style="border-left: 3px solid #d4a84b; margin: 0.75rem 0; padding: 0.5rem 1rem; background: rgba(212,168,75,0.04); font-size: 0.9rem; color: #e6edf3;">
+        <strong>China</strong><br>
+        Upper secondary school-leaving certificate + certificate of university admission in the desired academic subject provided by a recognised Chinese university + <strong>Reduced Entrance Examination ETHZ</strong>.<br>
+        Otherwise: <strong>Comprehensive Entrance Examination ETHZ</strong><br>
+        Upper secondary school-leaving certificate: <em>Gaozhong</em> (general secondary education certificate)
+      </blockquote>
+      <p>Translation: A Chinese applicant needs a <strong>Gaozhong</strong> (&#39640;&#20013;&#27605;&#19994;&#35777;, the grade 12 high school diploma). If they also have a university admission certificate from a Chinese university, they take the <strong>Reduced exam</strong> (4 science subjects). If they have the Gaozhong but not the university admission certificate, they take the <strong>Comprehensive exam</strong> (8+ subjects). The "Otherwise" clause means "if you don't have the university admission certificate" &mdash; NOT "if you don't have any diploma at all."</p>
+
+      <p><strong>The USA entry</strong> in the same document is equally revealing:</p>
+      <blockquote style="border-left: 3px solid #d4a84b; margin: 0.75rem 0; padding: 0.5rem 1rem; background: rgba(212,168,75,0.04); font-size: 0.9rem; color: #e6edf3;">
+        <strong>USA</strong><br>
+        Upper secondary school-leaving certificate + <strong>Reduced Entrance Examination ETHZ</strong> if High School Diploma is accompanied by at least three Advanced Placement Tests, each one with a minimum score of 3 in: 1. mathematics; 2. biology or physics or chemistry; 3. one language. In addition, four of the following subjects must have been taken during the last three years of high school: physics, chemistry, biology, computer science, another language, geography, history, economics.<br>
+        Otherwise: <strong>Comprehensive Entrance Examination ETHZ</strong>
+      </blockquote>
+      <p>This is critical: even with a US High School Diploma, the student <strong>still takes the Reduced Entrance Examination</strong>. US qualifications do NOT grant direct admission to ETH. They only reduce the exam from Comprehensive (8 subjects) to Reduced (4 subjects). This pathway is not relevant to Annie, who will use the IB Diploma route.</p>
+
+      <p><strong>Document 2: rAP.pdf</strong> (8 pages) &mdash; <em>Reduzierte Aufnahmepr&uuml;fung</em> (Reduced Entrance Examination). Covers:</p>
+      <table style="margin: 0.75rem 0;">
+        <thead><tr><th>#</th><th>Subject</th><th>Format</th><th>Duration</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Mathematics</td><td>Written (2 parts) + Oral</td><td>1h (no tools) + 3h (calculator) + 15min oral</td></tr>
+          <tr><td>2</td><td>Biology</td><td>Oral</td><td>15 min</td></tr>
+          <tr><td>3</td><td>Chemistry</td><td>Written + Oral</td><td>Written + 15 min oral</td></tr>
+          <tr><td>4</td><td>Physics</td><td>Written + Oral</td><td>Written + 15 min oral</td></tr>
+        </tbody>
+      </table>
+
+      <p><strong>Document 3: uAP.pdf</strong> (14 pages) &mdash; <em>Umfassende Aufnahmepr&uuml;fung</em> (Comprehensive Entrance Examination). Covers <strong>8 subjects in 2 groups</strong>:</p>
+      <table style="margin: 0.75rem 0;">
+        <thead><tr><th>Group</th><th>#</th><th>Subject</th><th>Format</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4"><strong>Gruppe 1<br>(Sciences)</strong></td><td>1</td><td>Mathematics</td><td>Written + Oral</td></tr>
+          <tr><td>2</td><td>Biology</td><td>Oral</td></tr>
+          <tr><td>3</td><td>Chemistry</td><td>Written + Oral</td></tr>
+          <tr><td>4</td><td>Physics</td><td>Written + Oral</td></tr>
+          <tr><td rowspan="4"><strong>Gruppe 2<br>(Humanities)</strong></td><td>1</td><td>German (Deutsch)</td><td>Written + Oral</td></tr>
+          <tr><td>2</td><td>2nd Language (French, English, or Italian)</td><td>Written + Oral</td></tr>
+          <tr><td>3</td><td>History (Geschichte)</td><td>Written + Oral</td></tr>
+          <tr><td>4</td><td>Geography (Geografie)</td><td>Oral</td></tr>
+        </tbody>
+      </table>
+      <p>The exam documents note for German: "Kandidatinnen/Kandidaten, deren Muttersprache nicht Deutsch ist, wird dieser Umstand bei der Pr&uuml;fung ber&uuml;cksichtigt" (non-native German speakers will have this taken into account). However, "<em>Deutsch als Fremdsprache</em>" (German as a Foreign Language exam) is <strong>not allowed</strong> &mdash; the exam is the same German exam that Swiss mother-tongue students take for their Matura.</p>
+
+      <p><strong>Is the entrance examination what Annie is trying to do?</strong></p>
+      <p>It appears so. She likely found the ETH entrance examination page and concluded she can bypass the diploma requirement by taking the exam directly. The ETH documents <em>do</em> show an examination pathway &mdash; but every single country entry in the 29-page admission requirements document begins with "<strong>Upper secondary school-leaving certificate + ...</strong>". The exam is <em>additional</em> to the diploma, not a <em>replacement</em> for it. The "Otherwise: Comprehensive Entrance Examination" clause means "if you have the diploma but not the university admission certificate" &mdash; not "if you have no diploma at all."</p>
+      <p>Whether ETH would allow someone to register for the Comprehensive Entrance Examination with no upper secondary school-leaving certificate at all is not addressed in the document. The document assumes every applicant has one. Annie would need to contact ETH admissions directly to ask &mdash; but based on the document structure, the answer is very likely no.</p>
+      <p>Even in the best-case scenario where ETH permitted her to sit the exam, the Comprehensive Examination covers <strong>8 subjects including Swiss Matura-level German, History, and Geography</strong> &mdash; essentially a full Swiss Matura exam. Preparing for this without having completed grades 11-12 would be extraordinarily difficult.</p>
+    </div>
+
+    <h3>3.3 University of Zurich (&#33487;&#40654;&#19990;&#22823;&#23398;)</h3>
+    <p>UZH (QS #100, 2026) is Switzerland's largest university. Its admission for non-Swiss certificate holders requires<a class="inline-src" href="https://www.uzh.ch/en/studies/application/bachelor.html" target="_blank">[UZH official]</a>:</p>
+    <ul>
+      <li>The foreign upper secondary school-leaving certificate must be designed as a <strong>general university entrance qualification</strong> in the country of issue (not vocational/specialized)</li>
+      <li>It must include the <strong>6 general education subject categories</strong>: mother tongue, 2nd language, mathematics, natural science, humanities/social science, elective</li>
+      <li>Chinese certificates require the <strong>ECUS complementary examination</strong> (Examen compl&eacute;mentaire des universit&eacute;s suisses) &mdash; an exam covering subjects missing from the Chinese curriculum vs. Swiss Matura</li>
+      <li>UZH <strong>does not accept standardized test scores or TOEFL/IELTS</strong> for bachelor's admission<a class="inline-src" href="https://college-council.com/de/blog/uzh-zuerich-bewerbung-leitfaden-deutschland-2026" target="_blank">[source]</a> &mdash; admission is purely credential-based</li>
+    </ul>
+    <p>Annie's Chinese junior secondary certificate (grade 9) is <strong>not an upper secondary school-leaving certificate</strong> at all. It is not even in the same category. She cannot apply.</p>
+    <p><strong>Deadline:</strong> April 30 (for Autumn semester). <strong>Tuition:</strong> ~CHF 1,440/year.</p>
+
+    <div class="callout-teal">
+      <h3>Primary source analysis: UZH Admission Regulations 2026</h3>
+      <p>The University of Zurich's official <em>Admission Regulations (AR)</em> (dated 18 December 2018, version 18 November 2025, English translation) makes the 12-year requirement explicit in <strong>&sect; 16</strong>:</p>
+      <blockquote style="border-left: 3px solid #00d4aa; padding-left: 1rem; margin: 0.75rem 0; color: #e6edf3; font-style: italic;">
+        "&sect; 16 Recognition of Non-Swiss Upper Secondary School-Leaving Certificates<br>
+        3 Where the duration of education is concerned, the following must be fulfilled for a non-Swiss upper secondary school-leaving certificate to be recognized:<br>
+        a) Primary and secondary education together must last for <strong>at least twelve years</strong>; and<br>
+        b) Education at upper secondary school must last for at least three years."
+      </blockquote>
+      <p>UZH's <strong>&sect; 20</strong> also confirms that <strong>special admission requirements apply to the International Baccalaureate</strong>, published on the swissuniversities website. The IB is treated as a non-Swiss upper secondary school-leaving certificate &mdash; meaning &sect; 16's 12-year rule applies to it directly.</p>
+      <p><strong>What this means for Annie:</strong> UZH requires 12 years of primary + secondary education before recognizing any non-Swiss certificate, including the IB Diploma. She has 10 years. Even if she obtained an IB Diploma, UZH would not recognize it without proof of 12 years of prior education.</p>
+    </div>
+
+    <h3>3.4 University of Basel (&#24052;&#22622;&#23572;&#22823;&#23398;)</h3>
+    <p>Basel (founded 1460, Switzerland's oldest university) follows the same swissuniversities framework. For Chinese applicants, the ECUS complementary examination is required. For IB Diploma holders, Basel requires a <strong>minimum of 32/42 points</strong> (excluding bonus points), with 6 subjects from 6 categories and at least 3 at Higher Level (one must be mathematics or a natural science)<a class="inline-src" href="https://www.swissuniversities.ch/en/themen/zulassung/zulassung-universitaere-hochschulen/international-baccalaureate" target="_blank">[swissuniversities]</a>.</p>
+    <p>Annie has neither a Chinese high school diploma nor an IB Diploma. She cannot apply.</p>
+    <p><strong>Deadline:</strong> April 30. <strong>Tuition:</strong> ~CHF 1,500/year.</p>
+
+    <div class="callout-teal">
+      <h3>Primary source analysis: Basel Admission Regulations 2026/2027</h3>
+      <p>The University of Basel's official <em>Admission regulations for the academic year 2026/2027</em> (downloaded PDF, English translation of the German original, decided by the President's Board on 16 December 2025) makes the 12-year requirement explicit. The key passages:</p>
+
+      <p><strong>&sect; 1.3 Period of study (page 8)</strong> &mdash; verbatim quote:</p>
+      <blockquote style="border-left: 3px solid #00d4aa; padding-left: 1rem; margin: 0.75rem 0; color: #e6edf3; font-style: italic;">
+        "A non-Swiss secondary school leaving certificate will be recognized with regard to the period of study if the following criteria are cumulatively fulfilled:<br>
+        a. The holder's entire education (primary and secondary level) comprises <strong>at least twelve years</strong>, and<br>
+        b. upper secondary level education comprises at least three years."
+      </blockquote>
+
+      <p><strong>&sect; 8 Admission with the International Baccalaureate Diploma (IB) (page 10)</strong> &mdash; verbatim quote:</p>
+      <blockquote style="border-left: 3px solid #00d4aa; padding-left: 1rem; margin: 0.75rem 0; color: #e6edf3; font-style: italic;">
+        "The International Baccalaureate Diploma (IB) grants access to all bachelor's degree programs, providing a minimum of 32 out of 42 points is obtained (without bonus points / combined grade) in six subjects according to the following categories. One of the subjects in IB group 4 or 5 must have been taken at Higher Level."
+      </blockquote>
+
+      <p>The IB subject categories Basel requires are: (1) First language, (2) Second language, (3) History/geography/economics or business and management, (4) Physics/biology or chemistry, (5) Mathematics (Math studies are <strong>not accepted</strong>), (6) Computer science/music/philosophy/psychology or a further subject from groups 2-4.</p>
+
+      <p><strong>&sect; 6 Further provisions (page 10)</strong> also states that the following are <strong>not recognized</strong>:</p>
+      <ul>
+        <li>"distance education school leaving certificates, night school leaving certificates and school leaving certificates not attained in a school class"</li>
+        <li>"Entrance examination certificates from foreign higher education institutions"</li>
+        <li>"Secondary school leaving certificates for upper secondary level education completed in various education systems" (unless the last 3 years at upper secondary level are documented and passed)</li>
+      </ul>
+
+      <p><strong>What this means for Annie:</strong> The Basel regulations are unambiguous &mdash; the 12-year requirement applies to <em>all</em> non-Swiss certificates, including the IB Diploma. The IB Diploma itself is a 2-year program (grades 11-12); it does not replace the 12 years of education that must precede it. Even if Annie somehow obtained an IB Diploma, Basel would still require proof that her entire education (primary + secondary) comprised at least 12 years. She has completed only 10.</p>
+    </div>
+
+    <!-- ============ 4. GERMAN UNIVERSITIES ============ -->
+    <h2>4. German Universities: TUM, LMU Munich, Heidelberg</h2>
+
+    <h3>4.1 The German admission framework for Chinese students</h3>
+    <p>German public universities use a two-gate system for Chinese applicants:</p>
+
+    <div class="flow-diagram"><span class="gate">GERMAN UNIVERSITY ADMISSION &mdash; CHINESE APPLICANT PATHWAY</span>
+
+<span class="step">Gate 1:</span> APS Certificate (Akademische Pr&uuml;fstelle, Beijing)
+<span class="note">         Mandatory for ALL Chinese passport holders
+         Requires: Chinese high school diploma + huikao + gaokao scores
+         Cost: ~2,500 RMB | Processing: 2-4 weeks (Gaokao pathway)
+         Annie: CANNOT OBTAIN (no high school diploma, no gaokao)</span>
+
+<span class="step">Gate 2:</span> University Qualification (Hochschulzugangsberechtigung, HZB)
+<span class="note">         Determined by anabin database classification:
+         - Gaokao &ge;70% of province max &rarr; Direct, subject-restricted (H+ fachgebunden)
+         - Gaokao &ge;80% &rarr; Direct for medicine/law (H+ fachgebunden)
+         - Below 70% &rarr; Studienkolleg + FSP exam (N-Verfahren)
+         - No Gaokao &rarr; 1 semester at 211 university OR 3 semesters at non-211
+         Annie: NONE of these routes available</span>
+
+<span class="step">Gate 3:</span> Language Requirement
+<span class="note">         German: DSH-2 / TestDaF 4&times;4 / Goethe C2 (varies by program)
+         English (some programs): IELTS 6.5+ / TOEFL 88+
+         Annie: Claims German proficiency; formal cert likely missing</span>
+
+<span class="step">Gate 4:</span> University Application (via uni-assist or direct)
+<span class="note">         Submit: APS certificate + diploma + transcripts + language cert
+         Deadlines: Jan 15 (Summer) / Jul 15 (Winter) for most programs
+         Annie: Blocked at Gate 1. Cannot proceed.</span>
+
+<span class="gate">RESULT FOR Annie:</span> Blocked at Gate 1 (APS). Cannot apply to any German university.</div>
+
+    <h3>4.2 The APS Certificate &mdash; the absolute first step</h3>
+    <p>The <a class="inline-link" href="https://www.aps.org.cn/zh/" target="_blank">Akademische Pr&uuml;fstelle (APS)</a> is the German Embassy's Academic Evaluation Centre in Beijing. It verifies the authenticity of Chinese educational documents. <strong>Every Chinese passport holder applying to a German university must have an APS certificate</strong><a class="inline-src" href="https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/cn/" target="_blank">[uni-assist]</a> &mdash; there are no exceptions. The APS certificate is:</p>
+    <ul>
+      <li><strong>Mandatory</strong> regardless of which German university or program you apply to</li>
+      <li><strong>Required</strong> before you can submit any application to a German university</li>
+      <li><strong>Required</strong> for your student visa application</li>
+      <li>Obtained by submitting: Chinese high school diploma (å…¬è¯), huikao results (å…¬è¯), gaokao scores (å…¬è¯), and authentication reports from CHSI (&#23398;&#20449;&#32593;)</li>
+    </ul>
+    <p>Annie <strong>cannot obtain an APS certificate</strong> because she does not have a Chinese high school diploma, huikao results, or gaokao scores. She left the Chinese school system after grade 9 (junior secondary). This alone makes applying to any German university impossible &mdash; the APS certificate is the gatekeeper, and she does not have the key.</p>
+
+    <h3>4.3 The Gaokao pathway (&#39640;&#32771;&#31243;&#24207;)</h3>
+    <p>In 2019, the APS introduced the <strong>Gaokao Procedure</strong> (Gaokao-Verfahren) &mdash; a streamlined pathway for Chinese high school graduates with strong gaokao scores<a class="inline-src" href="https://liuxue.xdf.cn/blog/blog_8051631.shtml" target="_blank">[source]</a>. The requirements are:</p>
+    <ul>
+      <li>Completed <strong>12 years of full-time general secondary education</strong> (12&#24180;&#20840;&#26085;&#21046;&#26222;&#36890;&#39640;&#20013;&#25945;&#32946;)</li>
+      <li>Holds a high school diploma, huikao results, and gaokao scores (all from spring 2019 or later)</li>
+      <li>Gaokao score &ge; <strong>70% of province maximum</strong> for general direct, subject-restricted admission</li>
+      <li>Gaokao score &ge; <strong>80%</strong> for medicine, dentistry, pharmacy, veterinary medicine, and law</li>
+    </ul>
+    <p>Annie meets <strong>none</strong> of these conditions. She is in an IB track, not the Gaokao track. She has not taken the gaokao and has no path to do so without re-enrolling in the Chinese national curriculum for grades 10&ndash;12.
+
+    <div class="callout-teal">
+      <h3>Update: The IB Diploma pathway resolves all of the above</h3>
+      <p>Now that Annie has agreed to complete the full IB Diploma Program at TEHS (DP1 + DP2, graduating May 2028), <strong>the barriers described in Sections 1&ndash;4 above are being addressed.</strong> The IB Diploma is recognized by all Swiss and German universities on her list. The sections below detail her comprehensive college plan &mdash; target programs, admission requirements, deadlines, exchange/co-op opportunities, and action plan for 2028 entry.</p>
+    </div>
+
+    <!-- Link to college plan -->
+    <div style="text-align:center; margin:2rem 0;">
+      <a href="annie-environmental-eng-plan-2028.html" style="display:inline-block; background:rgba(0,212,170,0.1); border:1px solid #00d4aa; border-radius:8px; padding:0.8rem 1.5rem; color:#00d4aa; text-decoration:none; font-weight:600;">&rarr; Annie's College Plan &mdash; Environmental Engineering (2028 Entry)</a>
+    </div>
+
+  </div>
+</body>
+</html>

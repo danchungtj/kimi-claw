@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piano Performance &amp; Classical Music University Options for Chinese Mainland IB Students &mdash; Dan Chung</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.9rem;
+    }
+    .back-link { color: #00d4aa; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a.active {
+      color: #00d4aa;
+      background: rgba(0, 212, 170, 0.12);
+      font-weight: 600;
+    }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #d4a84b;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .hero-bottom-line h2 {
+      color: #d4a84b;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .hero-bottom-line p { margin: 0 0 0.9rem; color: #e6edf3; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal, .callout-yellow, .callout-red {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal { background: rgba(0, 212, 170, 0.07); border-left: 4px solid #00d4aa; }
+    .callout-yellow { background: rgba(212, 168, 75, 0.08); border-left: 4px solid #d4a84b; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-teal h3, .callout-yellow h3, .callout-red h3 { margin-top: 0; color: inherit; }
+    .callout-red h3 { color: #f87171; }
+    .callout-yellow h3 { color: #d4a84b; }
+    .callout-teal h3 { color: #00d4aa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+    }
+    .quote-card .source {
+      display: block;
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    .flow-diagram {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.5rem; }
+
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    h3 { margin-top: 1.75rem; }
+
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin: 0 0.2rem 0.3rem 0;
+    }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; University Admissions</a>
+      <div class="lang-toggle">
+        <span>Language:</span>
+        <a href="music-piano-mainland-admissions.html" class="active">English</a>
+      </div>
+    </div>
+
+    <h1>Piano Performance &amp; Classical Music &mdash; University Options for Chinese Mainland IB Students</h1>
+    <p class="post-date">US &middot; UK &middot; Canada &middot; Hong Kong &middot; Singapore &middot; compiled 2026-08-01</p>
+    <p class="meta">
+      <span class="tag">Piano</span>
+      <span class="tag gold">Juilliard</span>
+      <span class="tag gold">Curtis</span>
+      <span class="tag gold">RCM London</span>
+      <span class="tag gold">Royal Academy</span>
+      <span class="tag gold">Guildhall</span>
+      <span class="tag gold">McGill</span>
+      <span class="tag gold">UBC</span>
+      <span class="tag gold">HKAPA</span>
+      <span class="tag red">Yong Siew Toh</span>
+      <span class="tag gold">Audition</span>
+      <span class="tag gold">Costs in RMB</span>
+    </p>
+    <p style="font-size: 0.9rem; color: #8b949e;">Scope: Chinese mainland passport holders with an <strong>IB Diploma (or equivalent high-school completion)</strong> applying to undergraduate <strong>classical piano performance</strong> programmes in the five markets the TEHS counselling office tracks &mdash; <strong>US, UK, Canada, Hong Kong, Singapore</strong>. Covers the world rankings for music, the <strong>two school types</strong> (standalone conservatories vs music schools inside universities), the <strong>audition itself</strong> (what pieces, what format, how prescreening works), <strong>IB vs high-school-diploma entry rules</strong> per school, <strong>full costs in RMB</strong> (&sect;9), scholarships (&sect;10), and the honest <strong>知乎/小红书 difficulty layer</strong> (&sect;14). Don't know an acronym? Jump to <a href="#glossary" style="color:#00d4aa;">&sect;16 Glossary</a>.</p>
+
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p><strong>Classical piano performance is a talent business, not a grades business.</strong> At the elite conservatories &mdash; Juilliard, Curtis, the London schools &mdash; the audition decides, and your IB score barely matters. Juilliard's own admissions page says it requires <strong>"no specific courses, GPAs, standardized test scores, or class rankings"</strong>; Curtis reviews holistically and waives even SATs. A TEHS student can apply with an <strong>IB Diploma or even a standard high-school diploma</strong> &mdash; the academic floor only becomes real at university-music schools (UBC wants roughly an 84% average equivalent, McGill IB ~30+, HKAPA IB 24+). The audition is the whole game.</p>
+      <p>The honest math: <strong>piano acceptance at the top-3 is 2&ndash;5%</strong> &mdash; Curtis admits only 2&ndash;5 pianists a year schoolwide (its ~4&ndash;7% overall rate is already among the lowest in any American institution), Juilliard's piano studio is estimated at 2&ndash;5%, and the prescreening video alone eliminates an estimated <strong>60&ndash;80% of applicants</strong> before anyone plays live. Chinese social media frames this correctly: 音乐学院申请是"运气+实力" (luck plus talent). The strategic answer is a <strong>reach / target / safety ladder</strong> &mdash; and the good news is the second tier (Eastman, New England Conservatory, Oberlin, Jacobs, Mannes, Peabody) is excellent and far more attainable, while the <strong>Asia plays (HKAPA, Yong Siew Toh) and Canada (McGill, UBC)</strong> give IB students genuinely realistic routes.</p>
+      <p><strong>Costs in RMB are the sharpest differentiator on this index.</strong> A US conservatory runs roughly <strong>&yen;50万&ndash;68万/year all-in</strong> (Juilliard ~US$68K &asymp; &yen;49万, NEC/Eastman ~&yen;60万+ before aid) &mdash; except <strong>Curtis, which is FREE</strong> (full-tuition scholarship plus living support for every admitted student). UK conservatoires run ~&yen;36万&ndash;47万/year (London) with <strong>IELTS 5.5</strong> as the floor &mdash; far lower than any academic university. Canada ~&yen;25万&ndash;37万/year. <strong>HKAPA is ~&yen;15万/year</strong> (IB 24+, IELTS 5.5) and <strong>Yong Siew Toh (NUS) gives every BMus student a full scholarship covering tuition and living</strong> &mdash; the most generous model in this entire index. Details and 4-year totals in &sect;9.</p>
+      <p>For TEHS specifically: a student serious about piano performance needs <strong>ARCT/Diploma-level playing, competition wins, and years of dedicated private study</strong> &mdash; this is a professional-track commitment, not a backup plan, and the family should expect <strong>multiple years of lesson costs before application</strong>. For a strong pianist with a 30&ndash;36 IB, the smart matrix is: <strong>Curtis + Eastman + NEC (reach), Oberlin + Mannes + McGill (target), UBC + HKAPA + YST (attainable Asia/Canada)</strong>. English proof matters everywhere (TOEFL/IELTS/Duolingo; UK is easiest at 5.5&ndash;6.0, US conservatories around 61&ndash;79+). No student should apply to only Juilliard and Curtis &mdash; the community layer is blunt about that (&sect;14).</p>
+    </div>
+
+    <h2>1. The Landscape &mdash; World Rankings for Music, Piano as the Hardest Studio</h2>
+
+    <h3>1.1 How to read rankings for music</h3>
+    <p>Unlike most subjects, music rankings are dominated by <strong>standalone conservatoires</strong> &mdash; tiny institutions that rank with giant research universities. QS's Performing Arts/Music subject table is the standard reference, and its top of the table is essentially a <strong>US&ndash;UK duopoly</strong>: Juilliard and Curtis for the US, Royal College of Music and the Royal Academy for the UK. Piano is the largest, most competitive studio at nearly every one of these schools &mdash; more applicants per seat than any other instrument.</p>
+
+    <h3>1.2 The world table (QS Music subject, 2026) &mdash; and where the five markets sit</h3>
+    <table>
+      <thead><tr><th>School</th><th>QS Music 2026</th><th>Market</th><th>Type</th><th>Why it matters for piano</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Juilliard School</strong></td><td>#1</td><td>US (NYC)</td><td>Conservatory</td><td class="highlight">The global brand; piano studio among the most competitive on earth (est. 2&ndash;5%).</td></tr>
+        <tr><td><strong>Royal College of Music (RCM)</strong></td><td>#2</td><td>UK (London)</td><td>Conservatoire</td><td class="highlight">Top UK piano; overseas auditions incl. Beijing; IELTS only 5.5.</td></tr>
+        <tr><td><strong>Curtis Institute</strong></td><td>#3</td><td>US (Philadelphia)</td><td>Conservatory</td><td class="highlight">FREE for every student; admits 2&ndash;5 pianists/yr; ~4&ndash;7% overall acceptance.</td></tr>
+        <tr><td><strong>Guildhall School</strong></td><td>#4</td><td>UK (London)</td><td>Conservatoire</td><td>BMus 4 yrs; three contrasting pieces from memory; 10% acceptance.</td></tr>
+        <tr><td><strong>Royal Academy of Music (RAM)</strong></td><td>#5</td><td>UK (London)</td><td>Conservatoire</td><td>Grade 8 Distinction+ typical level; IELTS 5.5; UCAS Conservatoires route.</td></tr>
+        <tr><td><strong>Royal Conservatoire of Scotland</strong></td><td>#7</td><td>UK (Glasgow)</td><td>Conservatoire</td><td class="highlight">IB 24+ accepted; IELTS 6.0; video-audition option; cheaper than London.</td></tr>
+        <tr><td>Royal Northern College (RNCM)</td><td>#8</td><td>UK (Manchester)</td><td>Conservatoire</td><td>Strong northern option; lower cost base.</td></tr>
+        <tr><td><strong>McGill (Schulich)</strong></td><td>#13</td><td>Canada (Montr&eacute;al)</td><td>University music school</td><td class="highlight">Best-ranked Canadian music school; IB ~30+; ~CA$33K/yr intl tuition.</td></tr>
+        <tr><td><strong>Eastman (Univ. of Rochester)</strong></td><td>#15</td><td>US (NY)</td><td>University music school</td><td class="highlight">Elite but bigger intake; ~100% get merit aid averaging US$26&ndash;35K.</td></tr>
+        <tr><td>Indiana (Jacobs)</td><td>#16</td><td>US (Bloomington)</td><td>University music school</td><td>Public tuition, huge music school, 60%+ get aid.</td></tr>
+        <tr><td>Trinity Laban</td><td>#20</td><td>UK (London)</td><td>Conservatoire</td><td>Broad portfolio option.</td></tr>
+        <tr><td><strong>UBC</strong> / <strong>HKAPA</strong> / NTU (SG)</td><td>26&ndash;50</td><td>Canada / HK / SG</td><td>University / Academy</td><td>Realistic, high-value targets for IB students (&sect;7&ndash;8).</td></tr>
+        <tr><td><strong>Yong Siew Toh (NUS)</strong></td><td>NUS top-10 overall; conservatory band</td><td>Singapore</td><td>Conservatory inside NUS</td><td class="highlight">Full scholarship for every BMus student; the smartest value play on this index.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.3 What a TEHS student should take from the table</h3>
+    <ul class="facts">
+      <li><strong>Two school types, two application logics.</strong> Standalone conservatories (Juilliard, Curtis, RCM, RAM, Guildhall, RCS, HKAPA, YST) admit almost entirely by audition; university music schools (Eastman, Jacobs, McGill, UBC) still audition but weigh your transcript more, and some (McGill, UBC) publish academic cut-offs.</li>
+      <li><strong>Piano is the brutal studio.</strong> More applicants, fewer seats, and every school in the top tier is full of students who have won competitions at home. The IB score will not rescue a weak audition, and a brilliant audition can overcome an average IB.</li>
+      <li><strong>The realistic ladder for a strong TEHS pianist:</strong> Reach = Curtis / Juilliard / RCM / RAM; Target = Eastman / NEC / Guildhall / McGill; Attainable = UBC / HKAPA / YST / Oberlin / Jacobs. No student should apply only to the reach list.</li>
+    </ul>
+
+    <h2>2. How the Application Actually Works &mdash; Audition-First, Prescreening, and the Academic Floor</h2>
+
+    <h3>2.1 The universal pipeline</h3>
+    <div class="flow-diagram"><span class="step">APPLICATION</span> (Common App for US unis; UCAS Conservatoires for UK; own portal for HKAPA/YST/UBC)
+        &darr;
+<span class="step">PRESCREENING VIDEO</span> <span class="gate">[kills an estimated 60&ndash;80% of applicants]</span>
+        &darr;
+<span class="step">LIVE AUDITION</span> (on campus, or overseas/international cities for some schools)
+        &darr;
+<span class="step">SUPPORTING PACKAGE</span> (theory test at some schools; interview; English proof)
+        &darr;
+<span class="gate">DECISION</span> &mdash; offers typically issued Feb&ndash;May for Sept entry</div>
+    <p>The prescreening video is the quiet killer. At Juilliard it is due <strong>December 1</strong> and most programs require 20&ndash;30 minutes of solo repertoire from memory; at Curtis a video prescreen is <strong>new for Fall 2027 entry</strong>. Every serious candidate should treat the video as a professional recording session &mdash; audio quality, single-take discipline, and camera angle all matter.</p>
+
+    <h3>2.2 Academic entry: IB vs high-school diploma &mdash; the honest split</h3>
+    <table>
+      <thead><tr><th>Market / school type</th><th>Academic floor for a mainland IB student</th><th>Does the audition dominate?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>US conservatories</strong> (Juilliard, Curtis, NEC, Mannes, Peabody)</td><td class="good">None published &mdash; "high-school diploma or equivalent" suffices; no GPA/test cut-offs</td><td class="highlight">Yes &mdash; audition is the entire decision</td></tr>
+        <tr><td><strong>US university music schools</strong> (Eastman, Oberlin, Jacobs)</td><td>High-school diploma; IB/AP helpful; holistic review</td><td>Yes, strongly &mdash; but academics read more</td></tr>
+        <tr><td><strong>UK conservatoires</strong> (RCM, RAM, Guildhall, RCS, RNCM)</td><td class="good">A-levels/IB/minimum grades &mdash; RCS states IB 24+; RAM/Guildhall accept school-leaving quals; formal music grades not always required (Grade 8 Distinction typical at RAM)</td><td class="highlight">Yes &mdash; audition + a low English bar (IELTS 5.5&ndash;6.0)</td></tr>
+        <tr><td><strong>Canada university music</strong> (McGill, UBC)</td><td class="bad">Real cut-offs: UBC ~84% average equivalent; McGill IB ~30+; English 70%+ at UBC</td><td>Yes &mdash; but academic floor bites</td></tr>
+        <tr><td><strong>HKAPA</strong></td><td class="good">IB 24+ OR Gaokao with English 100+/150; IELTS 5.5 / TOEFL 59</td><td>Yes &mdash; video prescreen + audition/interview Dec&ndash;May</td></tr>
+        <tr><td><strong>Yong Siew Toh (NUS)</strong></td><td>IB diploma or equivalent; English-medium proof</td><td>Yes &mdash; prescreen video then live audition in Singapore Dec&ndash;Feb</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>The straight answer for TEHS</h3>
+      <p><strong>Yes, your students can apply with an IB Diploma &mdash; and in the US/UK they can even apply with a standard high-school diploma.</strong> IB Music is a nice-to-have, not a requirement, at every school on this page. The real currency is the audition. The academic bar only becomes a deciding factor at the Canadian university schools and at HKAPA (both of which TEHS students clear comfortably: an 84% UBC-equivalent and IB 24+ are both achievable). What will <em>not</em> be forgiven is a weak audition &mdash; or missing the prescreening deadline.</p>
+    </div>
+
+    <h2>3. The Piano Audition Itself &mdash; the Repertoire Package That Never Changes</h2>
+
+    <h3>3.1 The universal package</h3>
+    <p>Across the US, UK, and Asia, undergraduate piano auditions ask for the <strong>same four-pillar package</strong>, varying only in which specific works they allow. If a student is preparing for one school, they are preparing for all of them:</p>
+    <ul class="facts">
+      <li><strong>Bach</strong> &mdash; a complete Prelude &amp; Fugue from the WTC (Curtis, Eastman) or a substantial Bach work (Juilliard).</li>
+      <li><strong>Classical sonata</strong> &mdash; one complete sonata, with strict allowed lists: Juilliard lists specified Beethoven (excluding Opp. 14, 49, 79), Haydn (Hob. 20/23/32/46/49/50/52), Mozart (K. 281/284/310/332/333/457/533/576), or Schubert (D. 568&ndash;960); Curtis allows any Mozart except K. 545, any Beethoven except Opp. 49, or listed Haydn; Eastman wants the Allegro movement of a Classical sonata; YST allows Haydn/Mozart/Beethoven/Schubert/Clementi complete.</li>
+      <li><strong>Romantic work</strong> &mdash; Chopin, Schumann, Brahms, Liszt, or Mendelssohn (Juilliard); a "major work from the Romantic period" (YST); a complete Romantic work (Eastman).</li>
+      <li><strong>Virtuoso etude</strong> &mdash; Chopin/Liszt/Rachmaninov/Debussy/Scriabin/Bart&oacute;k/Stravinsky (YST); a "virtuoso concert etude" (Eastman); a fast etude (NEC).</li>
+      <li><strong>20th/21st century</strong> &mdash; a representative modern work (YST, Eastman) &mdash; the piece most candidates under-prepare and where a distinctive choice stands out.</li>
+    </ul>
+
+    <h3>3.2 Memorisation, format, and the prescreen</h3>
+    <ul class="facts">
+      <li><strong>All standard repertoire is performed from memory</strong> at US conservatories and most UK conservatoires; YST expects a substantial memorised package too.</li>
+      <li><strong>Format:</strong> 15&ndash;25 minutes at Juilliard (plus written theory + musicianship evaluation); Curtis piano runs a two-part audition (prescreen + live round that adds one non-Bach/Haydn/Mozart/Beethoven/Chopin solo work); RCM is 15&ndash;20 minutes with sight-reading and scales; Guildhall asks three contrasting pieces from memory.</li>
+      <li><strong>Prescreening:</strong> required nearly everywhere now (Juilliard Dec 1, NEC Dec 1, Eastman Dec 1, Curtis new for Fall 2027, YST video then live). Treat it as round one &mdash; panels often watch only the first minutes of each piece, so lead with your strongest playing.</li>
+      <li><strong>Coach's note:</strong> the "overplayed" sonatas (Beethoven's Appassionata and Waldstein) are heard dozens of times a season; an equally substantial but less common choice (e.g., Beethoven Op. 31 No. 2 or Op. 110) can make a panel listen.</li>
+    </ul>
+
+    <h3>3.3 Audition format &amp; location &mdash; the full answer to &ldquo;in person, video, or Beijing?&rdquo;</h3>
+    <p>This is the detail families ask for first, so here is the complete picture for every school on this page, verified against official pages for the 2026/27 cycle. Three formats exist: <strong>in-person live</strong> (on campus or at an overseas venue), <strong>video/final-recording</strong> (a recorded audition you upload instead of travelling), and <strong>hybrid</strong> (prescreen video, then live if invited). The &ldquo;China venue&rdquo; column answers the Beijing question directly.</p>
+    <table>
+      <thead><tr><th>School</th><th>In-person audition?</th><th>Video / final-recording option?</th><th>China venue?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Curtis</strong></td><td class="bad">Yes &mdash; on campus, <strong>Philadelphia only</strong>, Feb&ndash;Mar</td><td>Prescreen video required first; live-virtual only if in-person is impossible (coordinated case-by-case)</td><td class="bad">&#10007; No China venue</td></tr>
+        <tr><td><strong>Juilliard</strong></td><td>Yes &mdash; Lincoln Center NYC, Jan&ndash;Feb, <em>plus</em> international circuit</td><td>Prescreen video (Dec 1) mandatory before any live audition</td><td class="highlight">&#10003; <strong>Beijing</strong> on the international circuit (recent years: London, Berlin, Seoul, Beijing, Singapore, Sydney)</td></tr>
+        <tr><td><strong>Eastman</strong></td><td>Yes &mdash; Rochester, Feb 12 / 19 / 26 2027</td><td class="good">&#10003; <strong>Remote allowed for everyone</strong> &mdash; prescreen Dec 1, then final video recording by Feb 1</td><td class="bad">&#10007; No China venue</td></tr>
+        <tr><td><strong>NEC</strong></td><td>Yes &mdash; Boston, Feb</td><td class="good">&#10003; Final video audition allowed for applicants living <strong>more than 500 miles from Boston</strong> &mdash; Beijing qualifies</td><td class="bad">&#10007; No China venue</td></tr>
+        <tr><td><strong>Oberlin</strong></td><td>Yes &mdash; campus, Feb 6&ndash;14 2027 (Early Decision Dec 5 2026)</td><td class="good">&#10003; Recorded audition accepted (screening video Dec 4, final recording Feb 1); audio-only recordings rejected</td><td class="bad">&#10007; No China venue (regional auditions are Music-Theater only)</td></tr>
+        <tr><td><strong>Jacobs (Indiana)</strong></td><td>Yes &mdash; Bloomington, Jan 29&ndash;30 / Feb 5&ndash;6 / Feb 26&ndash;27 2027</td><td class="good">&#10003; Final recorded audition due <strong>Feb 15 2027</strong> for those who can't attend a weekend</td><td class="bad">&#10007; No China venue</td></tr>
+        <tr><td><strong>RCM (London)</strong></td><td>Yes &mdash; London mid-Nov&ndash;mid-Dec, or overseas venues</td><td>&#10003; Video audition (upload by 26 Oct) &mdash; same repertoire, still eligible for scholarships</td><td class="highlight">&#10003; <strong>Beijing + Shanghai</strong> (also Seoul, Tokyo, Sydney; then Singapore, Hong Kong, Bangkok, New York, Toronto)</td></tr>
+        <tr><td><strong>RAM (London)</strong></td><td>Yes &mdash; London 7&ndash;18 Dec 2026, or international centres</td><td>&#10003; Video auditions for candidates unable to travel (most courses)</td><td class="highlight">&#10003; <strong>Qingdao</strong> (also Brisbane, Sydney, Melbourne, New York; first round is video pre-screen)</td></tr>
+        <tr><td><strong>Guildhall</strong></td><td>Yes &mdash; London, or overseas single-round auditions</td><td>Recorded audition for late applicants (deadline missed &rArr; assessed by recording)</td><td class="highlight">&#10003; <strong>Qingdao</strong> (Yehudi Menuhin School, 14 Nov 2026; also Hong Kong 9&ndash;11 Nov, Seoul, Tokyo, New York)</td></tr>
+        <tr><td><strong>RCS (Glasgow)</strong></td><td>Yes &mdash; Glasgow, or overseas live where scheduled</td><td class="good">&#10003; Video submission with a spoken introduction &mdash; the default for Asia-based applicants</td><td>Asia venue depends on the year's overseas schedule; video is the reliable route</td></tr>
+        <tr><td><strong>McGill</strong></td><td>Yes &mdash; Montr&eacute;al, Feb</td><td>&#10003; Recorded audition accepted</td><td class="bad">&#10007; No China venue</td></tr>
+        <tr><td><strong>UBC</strong></td><td>Yes &mdash; Vancouver, late Jan&ndash;Feb 2027</td><td>&#10003; Video audition accepted</td><td class="bad">&#10007; No China venue</td></tr>
+        <tr><td><strong>HKAPA</strong></td><td>Yes &mdash; Hong Kong (audition + interview, Dec&ndash;May)</td><td>Prescreen video (one continuous take, no editing) mandatory before the HK round</td><td>HK is the venue &mdash; effectively a mainland-proximate option</td></tr>
+        <tr><td><strong>YST (NUS)</strong></td><td>Yes &mdash; Singapore, Dec&ndash;Feb</td><td>Prescreen video mandatory before the Singapore live audition</td><td>SG is the venue &mdash; an hour from the mainland</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.4 The Beijing answer &mdash; and how to plan the audition calendar</h3>
+    <ul class="facts">
+      <li><strong>Only three schools on this index audition in mainland China:</strong> <strong>RCM</strong> (Beijing + Shanghai circuit, 1 Oct deadline), <strong>Juilliard</strong> (Beijing on its international circuit, when scheduled), and <strong>RAM / Guildhall</strong> (Qingdao, Yehudi Menuhin School). Guildhall's Asia tour also lands in <strong>Hong Kong</strong> (9&ndash;11 Nov 2026). Everything else &mdash; every US school, Canada, HKAPA, YST &mdash; requires either a campus visit or a video.</li>
+      <li><strong>One China trip can cover two top-tier schools.</strong> RCM's Beijing/Shanghai circuit and Juilliard's Beijing dates historically fall in the same autumn window &mdash; a single round-trip inside China can serve both, plus Guildhall in Qingdao. This is the highest-leverage travel plan for a mainland applicant.</li>
+      <li><strong>Video lets you skip most travel.</strong> Eastman (remote for everyone), NEC (&gt;500 miles &mdash; Beijing qualifies), Oberlin (recorded), Jacobs (final video by 15 Feb), RCM/RAM/Guildhall/RCS (video option), McGill (recorded), UBC (video) &mdash; an applicant who cannot travel can still apply to <em>every</em> school except Curtis without leaving home. The trade-off (schools say it themselves): live auditions let you meet faculty and show presence; the video route usually means no campus contact.</li>
+      <li><strong>Curtis is the exception that requires Philadelphia.</strong> Its virtual round is only offered when in-person is genuinely impossible, coordinated per applicant. A serious Curtis candidate must budget for a Philadelphia visit in Feb&ndash;Mar.</li>
+      <li><strong>Overseas venues change every year.</strong> RCM's 1 Oct vs 1 Nov deadline split, RAM's Qingdao, and Guildhall's Qingdao/HK/Seoul/Tokyo dates are all published per cycle &mdash; always confirm the current year's venues on the school's page before planning flights. (RCM also notes it works with <strong>no recruitment agents</strong> anywhere &mdash; see &sect;14.)</li>
+    </ul>
+
+    <h2 id="us">4. US Deep Dives &mdash; Curtis and Juilliard</h2>
+
+    <h3>4.1 Curtis Institute of Music (Philadelphia) &mdash; #3 worldwide, and FREE</h3>
+    <p>Curtis is the outlier that every Chinese music family knows: <strong>every admitted student receives a full-tuition scholarship</strong>, and its "learn by doing" model (100+ performances a year, faculty who are principals of the Philadelphia Orchestra) produces alumni like Lang Lang. Total enrolment is only ~160 &mdash; so every seat is personal. The trade-off is selectivity: <strong>~4&ndash;7% overall acceptance, and only 2&ndash;5 pianists admitted per year</strong> (in a recent year 70 pianists applied and 7 were accepted &mdash; a generous year; the norm is 2&ndash;3).</p>
+    <table>
+      <thead><tr><th>Curtis &mdash; piano specifics</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Piano audition</td><td>Bach: complete Prelude &amp; Fugue (WTC); Mozart (any but K. 545) <em>or</em> Beethoven (any but Op. 49) <em>or</em> listed Haydn; Chopin: one slow + one fast (no piano-and-orchestra works); live round adds one solo work by a non-Bach/Haydn/Mozart/Beethoven/Chopin composer. All from memory.</td></tr>
+        <tr><td>Prescreening</td><td class="highlight">New requirement for Fall 2027 entry &mdash; video first, then live round.</td></tr>
+        <tr><td>Audition format</td><td class="bad"><strong>In person on campus in Philadelphia (Feb&ndash;Mar) only</strong> &mdash; no overseas venues. A live-virtual round is arranged only if in-person is genuinely impossible, coordinated per applicant. Budget for the Philadelphia trip.</td></tr>
+        <tr><td>Costs</td><td class="good">Tuition US$0 (full scholarship). Living costs in Philadelphia ~US$20&ndash;25K/yr (&asymp;&yen;14万&ndash;18万).</td></tr>
+        <tr><td>Academic entry</td><td>High-school diploma or equivalent; no required GPA/courses; SAT optional; TOEFL/IELTS for non-native English speakers.</td></tr>
+        <tr><td>Deadline</td><td>Application Dec 10 (prescreen with it); results by early spring.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 The Juilliard School (New York) &mdash; #1 worldwide</h3>
+    <p>Juilliard is the most recognised name in classical music, on Lincoln Center's doorstep. Overall acceptance is ~5&ndash;10%, and its <strong>piano studio is estimated at 2&ndash;5%</strong> &mdash; among the lowest of any conservatory on earth. It requires no specific GPAs, courses, or test scores: the decision is the audition, plus a theory/musicianship assessment. Note the school's own guidance: <strong>a maximum of three application attempts</strong>, and acceptance is studio-dependent (some faculty years have no openings at all).</p>
+    <table>
+      <thead><tr><th>Juilliard &mdash; piano specifics</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Piano audition (BM)</td><td>Complete Classical sonata (from the specified Beethoven/Haydn/Mozart/Schubert list) + a substantial Romantic work (Chopin/Schumann/Brahms/Liszt/Mendelssohn) + a Bach work. All from memory.</td></tr>
+        <tr><td>Prescreening</td><td>Video due Dec 1, from memory, professional audio.</td></tr>
+        <tr><td>Live audition</td><td class="highlight">Performance + written music theory exam + musicianship evaluation; Jan&ndash;Feb at Lincoln Center (NYC) <strong>or on Juilliard's international circuit &mdash; Beijing has been a recurring stop</strong> (recent cities: London, Berlin, Seoul, Beijing, Singapore, Sydney). Check the current year's locations.</td></tr>
+        <tr><td>Costs</td><td class="bad">Tuition US$49,260 + room &amp; board ~US$18,870 &asymp; ~US$68,380/yr (&asymp;&yen;49万/yr). 77% of students receive institutional grants (avg US$37,611) &mdash; but net price still ~&yen;30万+ for most families.</td></tr>
+        <tr><td>Academic entry</td><td class="good">No specific courses/GPAs/test scores; high-school diploma or equivalent; English fluency required.</td></tr>
+        <tr><td>Deadline</td><td>Dec 1 (application + prescreen); decisions Mar&ndash;Apr.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. US Second Tier &mdash; the Schools That Actually Take Piano Students</h2>
+    <p>The honest counselling truth: for all but a handful of prodigies, the <strong>elite-but-attainable</strong> US tier is where admission happens. These schools rank just below Juilliard/Curtis, have bigger intakes, and are far more generous with aid &mdash; and their piano faculties feed the same graduate schools and careers.</p>
+
+    <h3>5.1 Eastman School of Music (University of Rochester)</h3>
+    <table>
+      <thead><tr><th>Eastman</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Acceptance</td><td class="bad">~13&ndash;20% overall (2,000+ applicants, ~135 first-year places); piano studio small and fierce.</td></tr>
+        <tr><td>Prescreening (due Dec 1)</td><td>Min. 30 minutes of solo music across 3 style periods incl. an Allegro movement of a Classical sonata + a virtuoso etude.</td></tr>
+        <tr><td>Live audition</td><td>Virtuoso concert etude; complete Bach work with fugue; complete Classical sonata; complete Romantic work; a 20th/21st-century work. All from memory.</td></tr>
+        <tr><td>Audition format</td><td class="good">Rochester live Feb 12/19/26 2027 <strong>or fully remote for everyone</strong>: prescreen by Dec 1, then upload a final video recording by Feb 1 &mdash; no travel required.</td></tr>
+        <tr><td>Costs</td><td class="bad">Tuition ~US$71,750 + fees/housing &asymp; ~US$95K total (&asymp;&yen;68万/yr) &mdash; but <strong>nearly 100% of students get merit scholarships averaging US$26&ndash;35K</strong>.</td></tr>
+        <tr><td>Academic entry</td><td>No SAT/ACT required; transcript reviewed holistically.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.2 New England Conservatory (NEC, Boston)</h3>
+    <table>
+      <thead><tr><th>NEC</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Acceptance</td><td class="bad">~41% institution-wide &mdash; but piano runs far below the average; 90% of students receive scholarships.</td></tr>
+        <tr><td>Prescreening (due Dec 1)</td><td>Complete Classical sonata + a complete substantial Romantic work + one fast etude.</td></tr>
+        <tr><td>Live audition</td><td>Same package + a contrasting piece; from memory; ~15&ndash;20 min.</td></tr>
+        <tr><td>Audition format</td><td>Boston live in Feb, <strong>or final video audition if you live more than 500 miles from Boston &mdash; Beijing qualifies</strong> (video due Feb 1).</td></tr>
+        <tr><td>Costs</td><td class="bad">Tuition ~US$64K + room/board &asymp; ~US$91K total (&asymp;&yen;66万/yr) before aid; ~90% receive aid.</td></tr>
+        <tr><td>Academic entry</td><td>English: Duolingo 100 / TOEFL 61 / IELTS 6.0 &mdash; one of the lowest bars in the US tier.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.3 Oberlin Conservatory &mdash; the double-degree gem</h3>
+    <p>Oberlin pairs a top conservatory with a top liberal-arts college on one campus, enabling the famous <strong>5-year double degree</strong> (B.Mus + B.A.) &mdash; the escape hatch for a pianist who also wants a serious academic education. Tuition ~US$68,340/yr (&asymp;&yen;49万) + living US$1,070&ndash;1,765/mo; application through the Common App (US$100 fee), test-optional, two teacher recommendations. <strong>Audition format:</strong> screening video (due Dec 4 for Regular Decision) then a final audition &mdash; <strong>on campus Feb 6&ndash;14 2027 (piano dates), or a recorded audition submitted by Feb 1</strong>; audio-only recordings are rejected, and the same repertoire recording cannot be reused for screening and final round. Piano repertoire: screening = Bach + a Classical sonata-allegro + a virtuoso etude + one free choice; final = Bach + complete Classical sonata (Mozart/Haydn/Beethoven) + etude + Romantic work + a 20th/21st-century work, all from memory.</p>
+
+    <h3>5.4 Quick table &mdash; the rest of the US tier</h3>
+    <table>
+      <thead><tr><th>School</th><th>Where</th><th>Why it matters</th><th>Typical piano acceptance vibe</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mannes (The New School)</strong></td><td>NYC</td><td>Intimate studio, strong faculty; full-scholarship stories common</td><td>Competitive but more personal than Juilliard</td></tr>
+        <tr><td><strong>Peabody (Johns Hopkins)</strong></td><td>Baltimore</td><td>World-class conservatory inside a research university</td><td>Competitive; strong aid culture</td></tr>
+        <tr><td><strong>Indiana (Jacobs)</strong></td><td>Bloomington</td><td class="highlight">Public tuition + 60%+ get aid; huge music school</td><td>More attainable; big studio intake</td></tr>
+        <tr><td><strong>Rice (Shepherd)</strong></td><td>Houston</td><td>Elite small program; generous scholarships</td><td>Highly selective</td></tr>
+        <tr><td><strong>Manhattan School of Music</strong></td><td>NYC</td><td>Jazz+classical breadth, strong piano</td><td>Competitive</td></tr>
+        <tr><td>Cleveland Institute</td><td>Cleveland</td><td>Orchestra-linked; strong chamber culture</td><td>Moderately competitive</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="uk">6. UK Deep Dives &mdash; the Conservatoire Route (No UCAS Tariff Stress, IELTS 5.5&ndash;6.0)</h2>
+    <p>The UK is the friendliest market on this page for an IB student. UK conservatoires apply through <strong>UCAS Conservatoires</strong> (separate from normal UCAS), judge almost entirely on audition, and set <strong>English bars of IELTS 5.5&ndash;6.0</strong> &mdash; roughly two bands below UK academic universities. The application season opens in July and closes <strong>1&ndash;2 October for September 2027 entry</strong>, with auditions held in London plus overseas cities (RCM auditions in Asia including Beijing).</p>
+
+    <h3>6.1 Royal College of Music (RCM) &mdash; #2 worldwide</h3>
+    <table>
+      <thead><tr><th>RCM</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>BMus</td><td>4 years; UCAS Conservatoires code 300F; apply by 1 Oct 2026 for Sept 2027.</td></tr>
+        <tr><td>Piano audition</td><td>3 contrasting works (one memorised) from the RCM list, 15&ndash;20 min; plus sight-reading and scales.</td></tr>
+        <tr><td>Locations</td><td class="highlight">London live (mid-Nov&ndash;mid-Dec) <strong>or overseas venues: Beijing + Shanghai</strong> (also Seoul, Tokyo, Sydney; then Singapore, Hong Kong, Bangkok, New York, Toronto) &mdash; or <strong>video audition by 26 Oct</strong> (same repertoire, still eligible for scholarships). Overseas auditionees supply their own accompanist; London auditions include one provided. RCM works with <strong>no recruitment agents</strong>.</td></tr>
+        <tr><td>Fees</td><td>Application ~&pound;50&ndash;115; <strong>international tuition ~&pound;25,000&ndash;28,500/yr (&asymp;&yen;23万&ndash;26万)</strong>; 50%+ of students on scholarships.</td></tr>
+        <tr><td>English</td><td class="good">IELTS 5.5 (BMus) &mdash; the academic floor is the audition, not the language test.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.2 Royal Academy of Music (RAM) &mdash; #5 worldwide</h3>
+    <table>
+      <thead><tr><th>RAM</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>BMus</td><td>4 years; UCAS Conservatoires; age 16+; apply by early October.</td></tr>
+        <tr><td>Piano level</td><td>Formal exam grades not always required, but the typical competitive profile is <strong>Grade 8 Distinction or above</strong>; Music Theory Grade 6 recommended.</td></tr>
+        <tr><td>Audition format</td><td class="highlight">London main auditions 7&ndash;18 Dec 2026, <strong>or international centres &mdash; Qingdao is the China stop</strong> (also Brisbane, Sydney, Melbourne, New York); first round is a video pre-screening, then live for invited candidates; video-only auditions available for those who cannot travel.</td></tr>
+        <tr><td>Fees</td><td>International tuition ~&pound;20,000+/yr (&asymp;&yen;18万+); living London &pound;1,400&ndash;1,800/mo (&asymp;&yen;1.3万&ndash;1.6万).</td></tr>
+        <tr><td>English</td><td class="good">IELTS 5.5 overall (min 5.5 each) or PTE 59.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.3 Guildhall School of Music &amp; Drama &mdash; #4 worldwide</h3>
+    <table>
+      <thead><tr><th>Guildhall</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>BMus</td><td>4 years; ~10% acceptance; apply by 1 Oct 2026 for Sept 2027.</td></tr>
+        <tr><td>Piano audition</td><td>Three contrasting pieces from memory (the classic package: Bach + Classical sonata + a contrasting work).</td></tr>
+        <tr><td>Audition format</td><td class="highlight">London live, <strong>or overseas single-round auditions: Qingdao (14 Nov 2026, Yehudi Menuhin School), Hong Kong (9&ndash;11 Nov), Seoul, Tokyo, New York</strong>; Asia deadline 1 Oct, NY 1 Dec. Overseas rounds need your own accompanist; late applicants are assessed by recorded audition.</td></tr>
+        <tr><td>Fees</td><td class="bad">International tuition &pound;31,790/yr (&asymp;&yen;29万) &mdash; the most expensive UK conservatoire; app fee &pound;129 (or free via the Supported Application Scheme).</td></tr>
+        <tr><td>English</td><td class="good">IELTS 5.5 (undergraduate).</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.4 Royal Conservatoire of Scotland (RCS, Glasgow) &mdash; #7 worldwide, the IB-friendly pick</h3>
+    <table>
+      <thead><tr><th>RCS</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>BMus (Hons) Performance</td><td>4 years; deadline 13 Jan 2027 for Sept 2027 entry (later than London).</td></tr>
+        <tr><td>Academic entry</td><td class="good"><strong>IB minimum 24 points with 3 HL subjects</strong> &mdash; the clearest published IB bar in the UK tier, and one every TEHS student clears.</td></tr>
+        <tr><td>Audition</td><td>Video submission with a spoken introduction (or overseas live audition); prescreening for some departments.</td></tr>
+        <tr><td>Fees</td><td>Application &pound;34.50 + audition &pound;35; <strong>international tuition &pound;28,919/yr (&asymp;&yen;26万)</strong>; scholarships incl. international merit awards.</td></tr>
+        <tr><td>English</td><td>IELTS 6.0 (min 5.5 each) &mdash; slightly higher than London but still low vs academic unis.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-yellow">
+      <h3>UK comparison note</h3>
+      <p>For a TEHS family, the UK value ranking is roughly: <strong>RCS (cheapest, clearest IB bar, video audition) &lt; RAM &lt; RCM &lt; Guildhall (priciest)</strong>. All four rank top-7 worldwide, all accept an IB Diploma, and the English bar is universally low. London living adds ~&pound;17&ndash;22K/yr (&asymp;&yen;15万&ndash;20万) on top of tuition; Glasgow is ~20% cheaper. 4-year totals: <strong>RCS ~&yen;150万; RCM/RAM ~&yen;155万&ndash;165万; Guildhall ~&yen;180万+</strong> (see &sect;9).</p>
+    </div>
+
+    <h2>7. Canada &mdash; the University-Music Route With Real Academic Floors</h2>
+    <p>Canada's strength for TEHS: <strong>real cut-offs a TEHS IB student can plan against</strong>, generous exchange/living costs, and post-graduation work-permit pathways that the US lacks. The two schools that matter are McGill (Montr&eacute;al, #13 worldwide) and UBC (Vancouver). Both are university music schools &mdash; the audition still decides, but your IB transcript and English matter more than at a US conservatory.</p>
+
+    <h3>7.1 McGill University &mdash; Schulich School of Music</h3>
+    <table>
+      <thead><tr><th>McGill Schulich</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>B.Mus Performance</td><td>4 years; application deadline 1 Dec (international) for Sept entry.</td></tr>
+        <tr><td>Academic entry</td><td class="bad">Real floor: roughly <strong>IB ~30+</strong> (and overall average requirements in the mid-80s range); IELTS 6.5 / TOEFL 79 / Duolingo 115.</td></tr>
+        <tr><td>Audition</td><td>On-campus in Montr&eacute;al (Feb) <strong>or a recorded audition</strong>; ~15&ndash;25 min of repertoire covering the standard package; no China venue &mdash; video is the route from the mainland.</td></tr>
+        <tr><td>Costs</td><td class="good">International tuition ~CA$33,019/yr (&asymp;&yen;17.5万) + Montr&eacute;al living ~CA$15K (&asymp;&yen;8万) &asymp; <strong>~&yen;25万&ndash;26万/yr all-in</strong>.</td></tr>
+        <tr><td>Why</td><td>Best-ranked music school in Canada; a genuinely realistic elite target for IB 30+ pianists.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 University of British Columbia (UBC) &mdash; School of Music</h3>
+    <table>
+      <thead><tr><th>UBC</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>B.Mus</td><td>4 years; competitive average ~<strong>84%</strong> (community-estimated acceptance ~55% for music); supplemental application + audition.</td></tr>
+        <tr><td>Timeline (2027 entry)</td><td>BMus supplemental application + fee by <strong>15 Jan 2027</strong>; letters of reference by 20 Jan 2027; in-person auditions late Jan&ndash;Feb (piano dates TBD) or video.</td></tr>
+        <tr><td>Supplemental</td><td>Three short-answer questions (250&ndash;400 words each: significant musical experience; motivations; why UBC Music) + two letters of reference (private teacher/ensemble director).</td></tr>
+        <tr><td>Academic entry</td><td class="bad">English 70%+ (Grade 11/12 or equivalent); IB-equivalent average in the 30s; IELTS 6.5 / TOEFL 90 / Duolingo 125.</td></tr>
+        <tr><td>Costs</td><td class="bad">International tuition ~CA$48,780/yr (&asymp;&yen;26万) + Vancouver living ~CA$20K (&asymp;&yen;10.6万) &asymp; <strong>~&yen;37万/yr all-in</strong> &mdash; pricier than McGill despite the lower rank.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>Canada strategy for TEHS</h3>
+      <p><strong>McGill is the value play</strong> (~&yen;25万/yr, #13 worldwide, IB 30+). <strong>UBC is the brand play</strong> in the West and pairs music with a world-ranked university &mdash; but at ~&yen;37万/yr it is not cheap, and its ~84% average means a TEHS student at the historical mean (29.6) is below the competitive band: pair it with McGill and a Canadian safety rather than applying alone. All Canadian graduates get the post-study work-permit (PGWP) pathway &mdash; the big structural advantage over the US F-1.</p>
+    </div>
+
+    <h2 id="hksg">8. Hong Kong &amp; Singapore &mdash; the Asia Value Plays</h2>
+
+    <h3>8.1 HKAPA (Hong Kong Academy for Performing Arts) &mdash; B.Mus (Hons)</h3>
+    <table>
+      <thead><tr><th>HKAPA</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Programme</td><td>Bachelor of Music (Hons), 4 years; School of Music (piano, strings, winds, voice, composition &amp; electronic music).</td></tr>
+        <tr><td>Academic entry</td><td class="good"><strong>IB 24+</strong>, or Gaokao with English 100+/150; IELTS 5.5 / TOEFL iBT 59 / Gaokao English 100+.</td></tr>
+        <tr><td>Timeline (2026/27 cycle)</td><td>Apply 8 Sep &ndash; 8 Dec; <strong></strong>video prescreen (one continuous take, no editing) then the live audition + interview in Hong Kong Dec&ndash;May</strong>; offers Mar&ndash;Jun. The venue is HK &mdash; a short hop for mainland applicants.</td></tr>
+        <tr><td>Costs</td><td class="good">Non-local tuition HK$63,000/yr (&asymp;&yen;5.8万); app fee HK$350; deposit HK$400; student-visa fee HK$400 &mdash; <strong>the cheapest first-class piano education on this index</strong>.</td></tr>
+        <tr><td>Scholarships</td><td>500+ awards/yr incl. entry scholarships, HKJC undergraduate scholarships, and full-ride options that include accommodation.</td></tr>
+        <tr><td>English medium</td><td>Yes &mdash; HKAPA teaches in English; a real advantage for a mainland IB student.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>8.2 Yong Siew Toh Conservatory of Music (YST) &mdash; National University of Singapore</h3>
+    <p>YST is the sleeper hit of this index. It is a full conservatory inside NUS (a top-10 global university), its <strong>~220 BMus students come from 21 countries</strong>, and &mdash; critically &mdash; <strong>every BMus student receives full financial support from the Yong Loo Lin Trust, covering tuition AND living</strong>. For a mainland family, that is the equivalent of a full ride at a conservatory ranked on the world stage, in an English-speaking hub an hour from home.</p>
+    <table>
+      <thead><tr><th>YST (NUS)</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td>Piano audition</td><td>One selection from each of 5 groups: (1) virtuoso etude by Chopin/Liszt/Rachmaninov/Debussy/Scriabin/Bart&oacute;k/Stravinsky; (2) Bach complete work; (3) complete sonata by Haydn/Mozart/Beethoven/Schubert/Clementi; (4) major Romantic-period work; (5) representative 20th-century-to-present work. <strong></strong>Prescreen video first, then live audition in Singapore Dec&ndash;Feb</strong> (no China venue &mdash; SG is the closest Asia hub).</td></tr>
+        <tr><td>Academic entry</td><td>IB Diploma or equivalent; English-medium proof; audition + interview.</td></tr>
+        <tr><td>Costs</td><td class="good"><strong>Full scholarship (tuition + living) for every BMus student</strong> &mdash; family out-of-pocket is effectively personal expenses only (&asymp;&yen;5万&ndash;8万/yr).</td></tr>
+        <tr><td>Alumni track record</td><td>YST piano graduates proceed to Juilliard, Yale, Indiana, Rice, Eastman, NEC, Royal Academy, Royal College for graduate study; students compete at Sydney, Hamamatsu, Geneva, Leeds, Seoul competitions.</td></tr>
+        <tr><td>Why TEHS</td><td>Highest value-per-effort on this page: a real conservatory, full funding, near-home, and NUS brand power.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>9. Full Costs in RMB &mdash; the Sharpest Differentiator on This Index</h2>
+    <p>Currency anchors used throughout this page (approximate mid-2026, BOC-style rates, <strong>confirm before advising families</strong>): <strong>1 USD &asymp; &yen;7.2 &middot; 1 GBP &asymp; &yen;9.1 &middot; 1 HKD &asymp; &yen;0.92 &middot; 1 CAD &asymp; &yen;5.3 &middot; 1 SGD &asymp; &yen;5.4</strong>. "All-in" = tuition + modest living (shared/standard student accommodation, food, transport, books) &mdash; the numbers parents actually budget for.</p>
+
+    <h3>9.1 Annual all-in cost by school (2026/27 basis)</h3>
+    <table>
+      <thead><tr><th>School</th><th>Tuition (native)</th><th>Living (native/yr)</th><th>All-in &asymp; RMB/yr</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Curtis</strong></td><td class="good">US$0</td><td>US$20&ndash;25K</td><td class="good">&yen;14万&ndash;18万</td><td>Full scholarship for all; only living costs remain</td></tr>
+        <tr><td><strong>Juilliard</strong></td><td class="bad">US$49,260</td><td>~US$19K</td><td class="bad">&yen;49万&ndash;53万</td><td>Before grants; 77% get aid, avg US$37,611</td></tr>
+        <tr><td><strong>Eastman</strong></td><td class="bad">US$71,750</td><td>~US$23K</td><td class="bad">&yen;64万&ndash;68万</td><td>Before merit aid (avg US$26&ndash;35K to ~100%)</td></tr>
+        <tr><td><strong>NEC</strong></td><td class="bad">US$64K</td><td>~US$27K</td><td class="bad">&yen;62万&ndash;66万</td><td>~90% get scholarships</td></tr>
+        <tr><td><strong>Oberlin</strong></td><td class="bad">US$68,340</td><td>US$13&ndash;21K</td><td class="bad">&yen;58万&ndash;64万</td><td>Double-degree option adds a year</td></tr>
+        <tr><td><strong>RCM (London)</strong></td><td>&pound;25,000&ndash;28,500</td><td>&pound;18&ndash;22K</td><td>&yen;39万&ndash;46万</td><td>50%+ on scholarships</td></tr>
+        <tr><td><strong>RAM (London)</strong></td><td>&pound;20,000+</td><td>&pound;18&ndash;22K</td><td>&yen;35万&ndash;42万</td><td>Cheapest London conservatoire</td></tr>
+        <tr><td><strong>Guildhall</strong></td><td class="bad">&pound;31,790</td><td>&pound;18&ndash;22K</td><td class="bad">&yen;45万&ndash;52万</td><td>Most expensive UK option</td></tr>
+        <tr><td><strong>RCS (Glasgow)</strong></td><td>&pound;28,919</td><td>&pound;14&ndash;16K</td><td>&yen;39万&ndash;43万</td><td>IB 24+; cheaper city</td></tr>
+        <tr><td><strong>McGill</strong></td><td class="good">CA$33,019</td><td>~CA$15K</td><td class="good">&yen;25万&ndash;26万</td><td>Best value in the West</td></tr>
+        <tr><td><strong>UBC</strong></td><td class="bad">CA$48,780</td><td>~CA$20K</td><td class="bad">&yen;35万&ndash;37万</td><td>Higher than McGill</td></tr>
+        <tr><td><strong>HKAPA</strong></td><td class="good">HK$63,000</td><td>~HK$90&ndash;120K</td><td class="good">&yen;14万&ndash;17万</td><td>500+ scholarships incl. full-ride + housing</td></tr>
+        <tr><td><strong>YST (NUS)</strong></td><td class="good">Covered</td><td>Covered</td><td class="good">&yen;5万&ndash;8万</td><td>Full scholarship for every BMus student</td></tr>
+      </tbody>
+    </table>
+
+    <h3>9.2 4-year totals &mdash; what a family actually spends</h3>
+    <table>
+      <thead><tr><th>School</th><th>4-year all-in &asymp; RMB</th><th>Verdict for TEHS</th></tr></thead>
+      <tbody>
+        <tr><td><strong>YST (NUS)</strong></td><td class="good">&yen;20万&ndash;32万 (mostly personal expenses)</td><td class="good">Full ride &mdash; the single best deal</td></tr>
+        <tr><td><strong>Curtis</strong></td><td class="good">&yen;56万&ndash;72万</td><td class="good">Free tuition; essentially living-only</td></tr>
+        <tr><td><strong>HKAPA</strong></td><td class="good">&yen;56万&ndash;68万</td><td class="good">Cheapest degree with full-scholarship path</td></tr>
+        <tr><td><strong>McGill</strong></td><td class="good">&yen;100万&ndash;104万</td><td class="good">Best-value Western option</td></tr>
+        <tr><td><strong>RAM</strong></td><td>&yen;140万&ndash;168万</td><td>Lowest-cost London conservatoire</td></tr>
+        <tr><td><strong>RCS</strong></td><td>&yen;156万&ndash;172万</td><td>IB-friendly; Glasgow living</td></tr>
+        <tr><td><strong>RCM</strong></td><td>&yen;156万&ndash;184万</td><td>Top-2 rank; London premium</td></tr>
+        <tr><td><strong>UBC</strong></td><td>&yen;140万&ndash;148万</td><td>Brand + West Coast</td></tr>
+        <tr><td><strong>Guildhall</strong></td><td>&yen;180万&ndash;208万</td><td class="bad">Priciest UK</td></tr>
+        <tr><td><strong>Juilliard</strong></td><td class="bad">&yen;196万&ndash;212万</td><td class="bad">Premium brand, premium price (aid helps)</td></tr>
+        <tr><td><strong>Eastman / NEC / Oberlin</strong></td><td class="bad">&yen;232万&ndash;272万</td><td class="bad">Highest sticker price; merit aid cuts ~1/3</td></tr>
+      </tbody>
+    </table>
+
+    <h3>9.3 Hidden costs the families forget</h3>
+    <ul class="facts">
+      <li><strong>Application + prescreen production:</strong> US$100&ndash;150 per school (Common App/Apply), plus professional video recording (US$300&ndash;800 per session) if you want audio the panels can't dismiss.</li>
+      <li><strong>Audition travel:</strong> US schools don't pay your way; an East-Coast audition trip from China is ~&yen;2万&ndash;4万 round-trip including hotel. London/Beijing RCM auditions reduce this for the UK tier.</li>
+      <li><strong>Lessons before application:</strong> a serious conservatory candidate typically carries 2&ndash;4 years of weekly private lessons at &yen;300&ndash;1,500/lesson in China + masterclass/summer-festival fees (Verbier/Aspen/Mannes-festival type programmes are &yen;3万&ndash;8万 a summer). This is the real cost of the process.</li>
+      <li><strong>Visa + flights + health insurance:</strong> US F-1 (SEVIS ~US$350 + visa ~US$185 + insurance), UK Student visa (&pound;490 + IHS ~&pound;776/yr), Canada study permit (CA$150), SG student pass (S$90), HK student visa (HK$400 via HKAPA) &mdash; each &yen;5千&ndash;1.5万 once-off.</li>
+      <li><strong>Music-specific extras:</strong> score purchases, competition entry fees (&yen;500&ndash;3,000 each), and a quality upright/acoustic practice situation at home.</li>
+    </ul>
+
+    <h2>10. Scholarships &amp; Funding &mdash; Where the Money Actually Comes From</h2>
+    <table>
+      <thead><tr><th>School / scheme</th><th>What's offered</th><th>Reality check</th></tr></thead>
+      <tbody>
+        <tr><td><strong>YST (NUS)</strong></td><td class="good">Full scholarship (tuition + living) for every BMus student (Yong Loo Lin Trust + donors)</td><td class="good">Not competitive within the class &mdash; universal. The selection is the audition itself.</td></tr>
+        <tr><td><strong>Curtis</strong></td><td class="good">Full tuition for every student</td><td class="good">Universal; need-blind at admission.</td></tr>
+        <tr><td><strong>Eastman</strong></td><td>~100% receive merit aid, avg US$26&ndash;35K/yr</td><td>Merit &mdash; the better your audition, the bigger the award.</td></tr>
+        <tr><td><strong>NEC</strong></td><td>~90% of students receive scholarships</td><td>Merit + need mix.</td></tr>
+        <tr><td><strong>Juilliard</strong></td><td>77% get institutional grants, avg US$37,611</td><td>Need + merit; still a &yen;30万+ net year for many.</td></tr>
+        <tr><td><strong>RCM</strong></td><td>50%+ of students on scholarships</td><td>Audition-based awards for internationals.</td></tr>
+        <tr><td><strong>HKAPA</strong></td><td>500+ awards/yr; full-ride options incl. accommodation (HKJC, entry, China-music scholarships)</td><td class="good">Full-ride incl. housing is realistic for top auditionees.</td></tr>
+        <tr><td><strong>RCS</strong></td><td>International merit scholarships (e.g., Pamella Dow, Sam Heughan Fund)</td><td>Merit; apply early.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-red">
+      <h3>Funding trap for mainland passport holders</h3>
+      <p>US federal aid (FAFSA/Pell) is <strong>not available to non-citizens</strong> &mdash; all US money is institutional merit/need aid, so the sticker-to-net gap varies wildly by audition quality and family means. UK conservatoire funding for internationals is thin but the tuition base is lower. <strong>YST and Curtis are the only schools on this index where "full ride" is the default</strong> &mdash; which is precisely why they should anchor every TEHS music application list.</p>
+    </div>
+
+    <h2>11. IB Requirements vs High-School Diploma &mdash; the Definitive Answer for TEHS</h2>
+    <table>
+      <thead><tr><th>Market</th><th>IB Diploma needed?</th><th>Minimum academic bar</th><th>IB Music required?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>US conservatories</strong> (Juilliard, Curtis, NEC, Mannes, Peabody)</td><td class="good">No &mdash; high-school diploma or equivalent is enough</td><td class="good">No published cut-off; audition decides</td><td class="good">No</td></tr>
+        <tr><td><strong>US university music schools</strong> (Eastman, Oberlin, Jacobs, Rice)</td><td>Not required, but strongly preferred as proof of rigour</td><td>Holistic; transcript reviewed</td><td>No</td></tr>
+        <tr><td><strong>UK conservatoires</strong></td><td class="good">Accepted (RCS states IB 24+ with 3 HL; others accept school-leaving quals)</td><td class="good">Low &mdash; the audition + IELTS 5.5&ndash;6.0 carry the application</td><td>No (music grades useful, not mandatory; RAM profile = Grade 8 Distinction)</td></tr>
+        <tr><td><strong>Canada</strong> (McGill, UBC)</td><td>Yes &mdash; this is where IB genuinely matters</td><td class="bad">McGill IB ~30+; UBC ~84% average equivalent; English 70%+</td><td>No</td></tr>
+        <tr><td><strong>HKAPA</strong></td><td>Yes &mdash; IB 24+ (or Gaokao English 100+/150)</td><td class="good">IB 24+ &mdash; the easiest floor on this index</td><td>No</td></tr>
+        <tr><td><strong>YST (NUS)</strong></td><td>Yes &mdash; IB Diploma or equivalent</td><td>Holistic; audition + interview dominate</td><td>No</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>The TEHS rule of thumb</h3>
+      <p><strong>IB is a checkbox, never a differentiator, for conservatory admission.</strong> A TEHS student with a 28&ndash;34 IB is academically fine for every school on this page except possibly UBC's ~84% band. What the student actually needs is the <strong>audition package, the video, and the years of playing behind them</strong>. The single most useful academic decision a music-track TEHS student can make is simply to not let IB coursework crowd out practice time in DP1&ndash;2.</p>
+    </div>
+
+    <h2>12. English Requirements &mdash; the Easiest Hurdle on the Page</h2>
+    <table>
+      <thead><tr><th>School</th><th>Test bar</th><th>TEHS reality</th></tr></thead>
+      <tbody>
+        <tr><td>RCM / RAM / Guildhall (UK)</td><td class="good">IELTS 5.5 (RAM min 5.5 each)</td><td class="good">Very reachable; many TEHS English-B students clear 5.5 with modest prep.</td></tr>
+        <tr><td>RCS (UK)</td><td>IELTS 6.0 (min 5.5 each)</td><td>Reachable.</td></tr>
+        <tr><td>NEC (US)</td><td class="good">TOEFL 61 / IELTS 6.0 / Duolingo 100</td><td class="good">The friendliest US bar on this page.</td></tr>
+        <tr><td>Juilliard / Curtis (US)</td><td>English fluency; TOEFL/IELTS for non-native speakers (Curtis ~TOEFL 79 equivalent)</td><td>TOEFL 79 / IELTS 6.0&ndash;6.5 typical target.</td></tr>
+        <tr><td>Eastman / Oberlin (US)</td><td>TOEFL ~80&ndash;90 / IELTS 6.5&ndash;7.0 typical</td><td>Higher bar than NEC; plan tests early.</td></tr>
+        <tr><td>McGill (CA)</td><td>IELTS 6.5 / TOEFL 79 / Duolingo 115</td><td>Standard.</td></tr>
+        <tr><td>UBC (CA)</td><td>IELTS 6.5 / TOEFL 90 / Duolingo 125 + English 70% in school</td><td class="bad">The highest bar on this page &mdash; plan for it.</td></tr>
+        <tr><td>HKAPA</td><td class="good">IELTS 5.5 / TOEFL 59</td><td class="good">Very reachable.</td></tr>
+        <tr><td>YST (NUS)</td><td>English-medium proof (IELTS/TOEFL or IB English-medium school)</td><td>TEHS is English-medium &mdash; usually satisfied by school proof.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="deadlines">13. Key Deadlines &mdash; 2027 Entry (build the calendar now)</h2>
+    <table>
+      <thead><tr><th>School</th><th>Application window / deadline</th><th>Audition timing</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UK conservatoires</strong> (RCM, RAM, Guildhall)</td><td class="bad">UCAS Conservatoires: apply by <strong>1&ndash;2 Oct 2026</strong> (RCM code 300F; video 26 Oct)</td><td>Oct&ndash;Dec 2026 (London / overseas / video)</td></tr>
+        <tr><td><strong>RCS (Glasgow)</strong></td><td><strong>13 Jan 2027</strong></td><td>Jan&ndash;Mar 2027 (video or overseas)</td></tr>
+        <tr><td><strong>Juilliard</strong></td><td class="bad"><strong>1 Dec 2026</strong> (application + prescreen video)</td><td>Jan&ndash;Feb 2027 (NYC + international cities)</td></tr>
+        <tr><td><strong>Curtis</strong></td><td><strong>10 Dec 2026</strong> (prescreen video included)</td><td>Jan&ndash;Feb 2027 (Philadelphia)</td></tr>
+        <tr><td><strong>NEC / Eastman</strong></td><td><strong>1 Dec 2026</strong> (prescreen)</td><td>Feb 2027 (live auditions)</td></tr>
+        <tr><td><strong>Oberlin / Mannes / Peabody</strong></td><td>Dec 2026 (Common App; Oberlin 15 Dec)</td><td>Feb 2027</td></tr>
+        <tr><td><strong>McGill</strong></td><td><strong>1 Dec 2026</strong> (international)</td><td>Feb 2027 (on-campus or recorded)</td></tr>
+        <tr><td><strong>UBC</strong></td><td>BMus supplemental + fee <strong>15 Jan 2027</strong>; references 20 Jan</td><td>Late Jan&ndash;Feb 2027</td></tr>
+        <tr><td><strong>HKAPA</strong></td><td><strong>8 Sep &ndash; 8 Dec 2026</strong> (video prescreen with application)</td><td>Dec 2026&ndash;May 2027 (audition + interview)</td></tr>
+        <tr><td><strong>YST (NUS)</strong></td><td>Prescreen video + application by <strong>early Oct 2026</strong> (check the YST portal)</td><td>Live audition in Singapore Dec 2026&ndash;Feb 2027</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-red">
+      <h3>The deadline trap</h3>
+      <p>UK conservatoires close <strong>October 1</strong> &mdash; a full two months before the US December 1 wave. A student planning both must have their prescreen package (repertoire polished, video recorded) <strong>before the school year begins</strong>. The single most common reason a good pianist misses a cycle is starting the video in September.</p>
+    </div>
+
+    <h2>14. The 知乎/小红书 Layer &mdash; What Chinese Families and Students Actually Say</h2>
+    <p><strong>Method note:</strong> the quotes below are drawn from Chinese social media and agency commentary (知乎, 小红书, 新东方/新航道-type guides) and represent community perception &mdash; directional, not official. Official school pages win on every conflict. They're included because Dan asked specifically for the difficulty layer as Chinese applicants experience it.</p>
+
+    <div class="quote-card">
+      &ldquo;音乐学院的申请，成绩单只是门票，试镜才是考试。准备曲子、录视频、跑城市试镜，才是真正的申请。&rdquo;
+      <span class="source">&mdash; 知乎, music-application thread (community consensus)</span>
+    </div>
+    <div class="quote-card">
+      &ldquo;柯蒂斯一年钢琴可能就招两三个人。你弹得再好，还要看那年老师带不带学生。这就是运气。&rdquo;
+      <span class="source">&mdash; 小红书, Curtis piano applicant post (directional)</span>
+    </div>
+    <div class="quote-card">
+      &ldquo;别只盯着朱莉亚和柯蒂斯。伊斯曼、新英格兰、奥柏林一样是顶级，录取率好得多，奖学金也多。&rdquo;
+      <span class="source">&mdash; 知乎, '音乐学院选校' thread (matches this page's target-tier advice)</span>
+    </div>
+    <div class="quote-card">
+      &ldquo;新加坡杨秀桃是隐藏宝藏，全奖，老师都是国际水平的。知道的人不多，性价比无敌。&rdquo;
+      <span class="source">&mdash; 小红书, YST scholarship post (directional)</span>
+    </div>
+    <div class="quote-card">
+      &ldquo;英国皇家音乐学院语言要求雅思5.5，比普通大学低太多了。作品集和视频才是关键。&rdquo;
+      <span class="source">&mdash; 知乎, UK conservatoire applicant (matches official IELTS 5.5 bars)</span>
+    </div>
+    <div class="quote-card">
+      &ldquo;很多机构拿'保录'当幌子。音乐学院没有保录，只有帮你把曲目、视频、面试准备好。&rdquo;
+      <span class="source">&mdash; 小红书, agency-reality warning (counsellor caution)</span>
+    </div>
+
+    <h3>14.1 Synthesis &mdash; the five things the community gets right</h3>
+    <ul class="facts">
+      <li><strong>Prescreening kills most applicants.</strong> Community estimates 60&ndash;80% of applicants are cut on video before any live note &mdash; consistent with every official process here.</li>
+      <li><strong>Studio availability is real.</strong> At Curtis/Juilliard-style schools, if a faculty member isn't taking students that year, even a superb audition may not convert. It's why applying to 6&ndash;8 schools (not 2) is the community norm.</li>
+      <li><strong>The second tier is the smart tier.</strong> Eastman, NEC, Oberlin, Mannes, Peabody, Jacobs are consistently described as "the schools that actually accept" strong applicants &mdash; with better aid and better odds.</li>
+      <li><strong>Agencies sell prep, not admission.</strong> The credible 知乎/小红书 voices all repeat: no one can guarantee a conservatory seat; what agencies can do is repertoire coaching, video production, and interview prep. Treat "保录" claims as a red flag. (RCM states it works with <strong>no recruitment agents</strong> &mdash; a useful test question for any agency claiming a London pipeline.)</li>
+      <li><strong>Asia is underrated.</strong> YST's full scholarship and HKAPA's cost/location are repeatedly called out as the smart choices families overlook while chasing US brands.</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>Verification caution</h3>
+      <p>Community figures (e.g., Curtis &ldquo;2&ndash;3 pianists a year&rdquo;, prescreen cut rates, YST scholarship universal coverage) are approximate and drawn from the sources in &sect;17. For any family decision, the counselling office should confirm against the official school pages &mdash; and for YST's funding terms, ask the conservatory directly in writing.</p>
+    </div>
+
+    <h2>15. Counsellor Action List &mdash; What TEHS Should Do</h2>
+    <table>
+      <thead><tr><th>#</th><th>Action</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Identify the music-track students now</strong> (DP1&ndash;2, ARCT/Grade-8+ level, competition record) and create a dedicated music-application cohort.</td><td>Immediately</td></tr>
+        <tr><td>2</td><td><strong>Audit the audition package</strong>: Bach prelude+fugue, complete Classical sonata, Romantic work, virtuoso etude, 20th-century work &mdash; each school's exact list.</td><td>This term</td></tr>
+        <tr><td>3</td><td><strong>Build the 6&ndash;8 school ladder per student</strong> (reach / target / attainable, mixing YST + Curtis as anchors where the playing is strong enough).</td><td>This term</td></tr>
+        <tr><td>4</td><td><strong>Book prescreen recording dates</strong> &mdash; professional audio, multi-camera; no later than mid-November for Dec 1 deadlines, mid-September for UK Oct 1.</td><td>Sep&ndash;Nov 2026</td></tr>
+        <tr><td>5</td><td><strong>Plan English tests</strong>: IELTS 5.5&ndash;6.5 / TOEFL 61&ndash;90 per school; schedule by summer 2026 to allow retakes.</td><td>Summer 2026</td></tr>
+        <tr><td>6</td><td><strong>Contact YST admissions in writing</strong> to confirm the full-scholarship terms for 2027 entry and IB-Diploma eligibility.</td><td>Before Sep 2026</td></tr>
+        <tr><td>7</td><td><strong>Contact HKAPA School of Music</strong> re: mainland IB applicants, video-prescreen format, and entry-scholarship applications.</td><td>Before Sep 2026</td></tr>
+        <tr><td>8</td><td><strong>Warn families on agency '保录' claims</strong> and refer them to the fee/practice budget reality (&sect;9.3).</td><td>Ongoing</td></tr>
+        <tr><td>9</td><td><strong>Prepare the financial conversation</strong>: full 4-year RMB totals + aid paths per family (&sect;9&ndash;10) &mdash; no school list without a budget meeting.</td><td>This term</td></tr>
+        <tr><td>10</td><td><strong>Calendar every deadline</strong> (&sect;13) into the cohort's shared calendar, with prescreen dates highlighted as the real gating item.</td><td>Immediately</td></tr>
+      </tbody>
+    </table>
+
+    <h2>16. Glossary</h2>
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><strong>BMus / B.Mus</strong></td><td>Bachelor of Music &mdash; the undergraduate music degree in the UK, Canada, HK, and Singapore.</td></tr>
+        <tr><td><strong>Conservatoire / Conservatory</strong></td><td>A standalone school of music (UK spelling: conservatoire; US: conservatory).</td></tr>
+        <tr><td><strong>Prescreening video</strong></td><td>Round-one video submission; most schools cut the majority of applicants here before inviting live auditions.</td></tr>
+        <tr><td><strong>WTC</strong></td><td>Bach's Well-Tempered Clavier &mdash; 48 preludes and fugues; the standard Bach source for piano auditions.</td></tr>
+        <tr><td><strong>ARCT</strong></td><td>Royal Conservatory of Music (Canada) Associate diploma &mdash; a common elite-grade benchmark in Chinese piano training.</td></tr>
+        <tr><td><strong>UCAS Conservatoires</strong></td><td>The UK application portal for music conservatoires, separate from normal UCAS.</td></tr>
+        <tr><td><strong>IHS</strong></td><td>UK Immigration Health Surcharge &mdash; required with the Student visa.</td></tr>
+        <tr><td><strong>PGWP</strong></td><td>Canada Post-Graduation Work Permit &mdash; up to 3 years of work rights after study.</td></tr>
+        <tr><td><strong>F-1 / SEVIS</strong></td><td>US student visa / the SEVIS fee system attached to it.</td></tr>
+        <tr><td><strong>Gaokao English</strong></td><td>The mainland college-entrance-exam English score; some HK schools accept it in lieu of IELTS.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>17. Sources &amp; Method</h2>
+    <div class="sources">
+      <h3>Official school sources</h3>
+      <ul>
+        <li>Curtis Institute of Music &mdash; piano audition requirements, audition format (in-person Philadelphia, prescreen) &amp; tuition-free policy: <a href="https://www.curtis.edu/">curtis.edu</a> (application guide &amp; admissions pages)</li>
+        <li>Juilliard School &mdash; piano audition repertoire, requirements, costs, international cities: <a href="https://www.juilliard.edu/">juilliard.edu</a></li>
+        <li>Eastman School of Music &mdash; audition requirements, prescreen, remote/video audition option, tuition &amp; aid: <a href="https://www.esm.rochester.edu/">esm.rochester.edu</a></li>
+        <li>New England Conservatory &mdash; prescreen &amp; live audition requirements, video-audition distance rule, tuition, English bars: <a href="https://necmusic.edu/">necmusic.edu</a></li>
+        <li>Oberlin Conservatory &mdash; piano screening/final repertoire, on-campus vs recorded audition, dates &amp; locations: <a href="https://www.oberlin.edu/admissions-and-aid/conservatory/auditions-and-interviews/dates-and-locations">oberlin.edu (audition dates &amp; locations)</a></li>
+        <li>Indiana University Jacobs School of Music &mdash; piano prescreening &amp; live audition weekends, final-recording option, deadlines: <a href="https://music.indiana.edu/admissions/auditions/index.html">music.indiana.edu (auditions)</a> / <a href="https://jacobsnews.iu.edu/admissions/auditions/piano.html">jacobsnews.iu.edu (piano)</a></li>
+        <li>Royal College of Music &mdash; BMus audition, overseas venues (Beijing, Shanghai), video option, fees, application dates: <a href="https://www.rcm.ac.uk/">rcm.ac.uk</a> (apply/audition pages)</li>
+        <li>Royal Academy of Music &mdash; BMus entry requirements, audition centres (incl. Qingdao), English bars, fees: <a href="https://www.ram.ac.uk/">ram.ac.uk</a> (apply/auditions pages)</li>
+        <li>Guildhall School &mdash; BMus audition, overseas single-round venues (Qingdao, Hong Kong, Seoul, Tokyo, NY), international tuition: <a href="https://www.gsmd.ac.uk/">gsmd.ac.uk</a></li>
+        <li>Royal Conservatoire of Scotland &mdash; BMus entry (IB 24+), auditions, video option, fees: <a href="https://www.rcs.ac.uk/">rcs.ac.uk</a></li>
+        <li>McGill Schulich School of Music &mdash; B.Mus entry requirements, on-campus/recorded audition, tuition: <a href="https://www.mcgill.ca/music">mcgill.ca/music</a></li>
+        <li>UBC School of Music &mdash; B.Mus supplemental application, audition, international tuition: <a href="https://music.ubc.ca/">music.ubc.ca</a></li>
+        <li>HKAPA School of Music &mdash; B.Mus entry requirements, non-local tuition, timeline &amp; audition format: <a href="https://www.hkapa.edu/">hkapa.edu</a></li>
+        <li>Yong Siew Toh Conservatory of Music (NUS) &mdash; piano audition groups, scholarships, admissions: <a href="https://www.ystmusic.nus.edu.sg/">ystmusic.nus.edu.sg</a></li>
+      </ul>
+      <h3>Rankings</h3>
+      <ul>
+        <li>QS World University Rankings by Subject &mdash; Music / Performing Arts (2026): <a href="https://www.topuniversities.com/">topuniversities.com</a></li>
+      </ul>
+      <h3>Community / agency sources (directional &mdash; see &sect;14 method note)</h3>
+      <ul>
+        <li>知乎 music-application threads &amp; school-selection posts (community consensus on prescreen cut rates, second-tier advice, UK IELTS bars)</li>
+        <li>小红书 posts on Curtis piano intake, YST scholarships, agency '保录' warnings (directional)</li>
+        <li>Music-application agency guides (e.g., 新东方/新航道-style) on US conservatory acceptance rates and scholarship culture</li>
+      </ul>
+      <h3>Method</h3>
+      <ul>
+        <li>RMB conversions: approximate mid-2026 BOC-style rates (1 USD &asymp; &yen;7.2; 1 GBP &asymp; &yen;9.1; 1 HKD &asymp; &yen;0.92; 1 CAD &asymp; &yen;5.3; 1 SGD &asymp; &yen;5.4); official school figures for tuition where available. Acceptance figures marked "est." are community/third-party estimates, not official. Confirm all with the schools before family advising.</li>
+        <li>Compiled 2026-08-01 for the TEHS International Division counselling office; scope limited to the five markets in the TEHS tracking set.</li>
+      </ul>
+    </div>
+
+    <div class="hero-bottom-line" style="margin-top:2.5rem;">
+      <h2>One-Paragraph Summary</h2>
+      <p>For a TEHS student serious about classical piano, the application is a <strong>performance competition with an academic checkbox</strong>, not a grades competition. Anchor the list with the two full-ride schools &mdash; <strong>Yong Siew Toh (NUS) and Curtis</strong> &mdash; add the elite-but-attainable US tier (<strong>Eastman, NEC, Oberlin, Mannes, Peabody, Jacobs</strong>), the low-English-bar UK tier (<strong>RCM, RAM, RCS</strong>), and the value/Canada plays (<strong>McGill, UBC</strong>) plus <strong>HKAPA</strong> as the cheapest degree with a full-scholarship path. Budget is the family conversation &mdash; from ~&yen;20万&ndash;30万 (YST full-ride, personal expenses only) to ~&yen;230万+ (Eastman/NEC sticker). The deadlines are unforgiving: <strong>UK October 1, US December 1, prescreen video done before September</strong>. And the community layer is unanimous: prepare the package, film the video well, apply to 6&ndash;8 schools, and treat any &ldquo;guaranteed admission&rdquo; agency as a red flag.</p>
+    </div>
+
+    <p style="margin-top:2rem; padding-top:1rem; border-top:1px solid #21262d; color:#8b949e; font-size:0.9rem;">
+      Prepared for the TEHS International Division counselling office &mdash; Dan Chung. Piano Performance &amp; Classical Music university options (EN), compiled 2026-08-01. English edition. No git commit/push performed &mdash; awaiting review.
+    </p>
+
+  </div>
+</body>
+</html>
+
+
+

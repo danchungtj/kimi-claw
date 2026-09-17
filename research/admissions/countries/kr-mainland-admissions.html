@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>South Korea University Admissions for Chinese Mainland IB Students (2027 Entry) &mdash; Dan Chung</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.9rem;
+    }
+    .back-link { color: #00d4aa; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a.active {
+      color: #00d4aa;
+      background: rgba(0, 212, 170, 0.12);
+      font-weight: 600;
+    }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #d4a84b;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .hero-bottom-line h2 {
+      color: #d4a84b;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .hero-bottom-line p { margin: 0 0 0.9rem; color: #e6edf3; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal, .callout-yellow, .callout-red {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal { background: rgba(0, 212, 170, 0.07); border-left: 4px solid #00d4aa; }
+    .callout-yellow { background: rgba(212, 168, 75, 0.08); border-left: 4px solid #d4a84b; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-teal h3, .callout-yellow h3, .callout-red h3 { margin-top: 0; color: inherit; }
+    .callout-red h3 { color: #f87171; }
+    .callout-yellow h3 { color: #d4a84b; }
+    .callout-teal h3 { color: #00d4aa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+    }
+    .quote-card .source {
+      display: block;
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    .flow-diagram {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+      line-height: 1.9;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.5rem; }
+
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    h3 { margin-top: 1.75rem; }
+
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin: 0 0.2rem 0.3rem 0;
+    }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; University Admissions</a>
+      <div class="lang-toggle">
+        <span>Language:</span>
+        <a href="kr-mainland-admissions.html" class="active">English</a>
+      </div>
+    </div>
+
+    <h1>South Korea University Admissions for Chinese Mainland IB Students (2027 Entry)</h1>
+    <p class="post-date">News &amp; experience aggregation &middot; 2027 entry cycle (Spring 2027 intake = March 2027) &middot; Compiled 2026-07-31</p>
+    <p class="meta">
+      <span class="tag">SKY</span>
+      <span class="tag gold">SNU</span>
+      <span class="tag gold">Korea University</span>
+      <span class="tag gold">Yonsei</span>
+      <span class="tag red">Underwood (UIC)</span>
+      <span class="tag gold">TOPIK</span>
+      <span class="tag gold">English-track</span>
+      <span class="tag gold">D-2 visa</span>
+      <span class="tag gold">GKS Scholarship</span>
+      <span class="tag gold">Costs</span>
+      <span class="tag gold">Student Stories</span>
+    </p>
+    <p style="font-size: 0.9rem; color: #8b949e;">Scope: Chinese mainland passport holders with an <strong>IB Diploma</strong> applying to Korean universities for <strong>Spring 2027 entry</strong> (intake March 2027) &mdash; plus the Fall 2027 track where relevant. Covers how Korean admissions actually work (no central system, separate portals, two intakes), the <strong>Korean language question in detail</strong> (TOPIK levels, English-track exemptions, the language-school path, and Korea University's 2027 change that kills its internal Korean test), per-university deep dives (SNU, Korea University, Yonsei, with a <strong>dedicated section on Yonsei Underwood International College / UIC</strong>), <strong>full costs in RMB</strong> (&sect;8), the GKS government scholarship (&sect;9), the <strong>D-2 student visa</strong> with all fees and deposits (&sect;10), and the after-graduation visa menu including the 2026-extended <strong>D-10 job-seeker visa</strong>, E-7, and the F-2 points system (&sect;11). Don't know an acronym? Jump to <a href="#glossary" style="color:#00d4aa;">&sect;16 Glossary</a>.</p>
+
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p>Korea is the <strong>cheapest serious destination on this admissions index</strong> &mdash; a full year at a Seoul private university runs roughly <strong>&yen;130,000&ndash;190,000</strong> all-in, about half the UK or Singapore envelope. The catch is structural: <strong>admission is document-review + (sometimes) interview</strong>, decided mostly by your IB score and school record, and there are <strong>two distinct routes</strong> &mdash; the <strong>Korean-medium track</strong> (needs TOPIK; taught in Korean) and the <strong>English-track</strong> (Yonsei UIC, KU International Studies, etc.; taught in English, no TOPIK needed). For a TEHS IB student, the English track is the only sane route, and its crown jewel is <strong>Yonsei Underwood International College (UIC)</strong>.</p>
+      <p>UIC is the single most important thing to understand on this page. It is Korea's <strong>only fully English-taught liberal-arts college</strong> inside a research university &mdash; acceptance rate ~15.8%, selection by <strong>document review (200 pts) + interview (100 pts)</strong>, and <strong>IB English A counts as your English proof</strong> (no IELTS/TOEFL). First year is a residential-college year at the <strong>Songdo International Campus</strong>; tuition is the highest in Korea at ~<strong>S&#8361;8.4M/semester</strong> (&#8776;&yen;45,300/yr-1) but still below UK levels. Chinese families know UIC; it is the "Ivy League in Sinchon" in the community layer.</p>
+      <p>Language reality check for TEHS: <strong>you do not need Korean</strong> for the English track, and TEHS students take <strong>English B</strong> (not English A) &mdash; so the UIC English-proof question matters and is covered in &sect;7.4. If a student wanted the Korean-medium track instead (SKY regular colleges), the requirement is <strong>TOPIK 3&ndash;6 by field</strong>, which for most TEHS students means a year of Korean-language school first &mdash; a very different commitment.</p>
+      <p>Visa and post-graduation: the <strong>D-2 student visa</strong> is cheap (&#8776;&yen;700&ndash;1,300 in fees) but needs a <strong>financial proof deposit of ~&yen;70,000&ndash;100,000</strong> in the bank; post-study, Korea <strong>extended the D-10 job-seeker visa to 3 years in 2026</strong> and added the STEM-friendly <strong>K-STAR</strong> fast track &mdash; but the F-2 residence points system is the real gate for staying long-term, and for Chinese graduates the honest community consensus is: <strong>the language barrier is the real wall</strong>, not the paperwork. Full menu in &sect;11.</p>
+      <p>For TEHS scoring: Korean English-track IB thresholds sit at roughly <strong>IB 36&ndash;41</strong> for the SKY-tier schools (community-aggregated; official positions are "no fixed cut-off"). That is still above TEHS's historical mean of 29.6 &mdash; but Korea is the <em>most forgiving</em> of the destinations on this index for a student in the 34&ndash;38 band, and the cost profile makes it the natural "good but not elite" target. The honest strategic read for a TEHS counsellor: Korea is where a <strong>mid-30s IB student with a genuine interest in East Asia</strong> gets real value, and UIC is the premium pick within it.</p>
+    </div>
+
+    <h2>1. Why Korea Now &mdash; Overview &amp; the University Landscape</h2>
+
+    <h3>1.1 The pitch (and the honest counterweight)</h3>
+    <p>Korea has quietly become the <strong>default "affordable Asia" choice</strong> for Chinese families: SKY-tier universities ranked in the global top 70 (SNU #38, Yonsei #50, KU #61 in QS 2026), proximity, cultural similarity, and an all-in annual cost that undercuts every Western destination. Chinese communities frame it as "高性价比" (high value for money) &mdash; and for students who want East-Asia-based careers, Korean chaebol exposure, or a cheap strong brand, the pitch holds. The honest counterweights: <strong>the Korean-medium barrier</strong> (most regular colleges teach in Korean), <strong>a job market that rewards Korean fluency</strong>, and a social layer that is more isolated for Chinese students than the Anglophone destinations. The English track exists specifically to sidestep the first of those.</p>
+
+    <h3>1.2 The SKY tier &amp; what matters for IB internationals</h3>
+    <table>
+      <thead><tr><th>University</th><th>QS 2026</th><th>Type</th><th>English-track offering</th><th>Relevance for TEHS</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Seoul National (SNU)</strong></td><td>#38</td><td>National (flagship)</td><td>Global Talent Special Screening; International Studies via some colleges; mostly Korean-medium</td><td class="highlight">Top choice; hardest to enter; needs TOPIK 3 or TOEFL 80/IELTS 6.0 minimum.</td></tr>
+        <tr><td><strong>Yonsei</strong></td><td>#50</td><td>Private (SKY)</td><td><strong>Underwood International College (UIC)</strong> &mdash; fully English-taught</td><td class="highlight">The UIC deep dive (&sect;7) is the best TEHS fit in Korea.</td></tr>
+        <tr><td><strong>Korea University (KU)</strong></td><td>#61</td><td>Private (SKY)</td><td>International Studies (English track) + some departments; internal Korean test being removed 2027</td><td>Strong second; the 2027 language change (&sect;3.5) matters.</td></tr>
+        <tr><td>KAIST / POSTECH</td><td>Top-60</td><td>Specialist STEM national</td><td>Fully English-taught STEM</td><td>For IB 40+ STEM students; near-100% scholarships; different profile from SKY.</td></tr>
+        <tr><td>Sungkyunkwan (SKKU), Hanyang, Ewha, Kyunghee</td><td>Top-200</td><td>Private</td><td>Varying English-track capacity</td><td>Broader-fit options for IB 32&ndash;38.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.3 Two different admissions worlds</h3>
+    <ul class="facts">
+      <li><strong>Korean-medium track:</strong> regular colleges; teaching in Korean; requires TOPIK (see &sect;3). For a TEHS student this effectively means 1&ndash;1.5 years of Korean language school first, then entry.</li>
+      <li><strong>English track:</strong> UIC (Yonsei), KU International Studies, KAIST/POSTECH STEM, and scattered English-taught majors. No TOPIK; English proof instead. This is the TEHS lane.</li>
+      <li><strong>Same application system, different documents.</strong> Both tracks apply through each university's own portal; the difference is the language-evidence package.</li>
+    </ul>
+
+    <h2 id="apply">2. The Application System &mdash; No UCAS, Separate Portals, Two Intakes</h2>
+
+    <h3>2.1 How it works</h3>
+    <p>There is <strong>no central clearing-house</strong>. Each university runs its own online admissions portal (SNU: admissions.snu.ac.kr; KU: oia.korea.ac.kr; Yonsei: admission.yonsei.ac.kr). You can apply to multiple universities and <strong>hold multiple offers simultaneously</strong> (no JAP-style forced choice, unlike Singapore &mdash; but expect to pay deposits to hold places). There are <strong>two intakes a year: Spring (March) and Fall (September)</strong>; Spring is the main international intake for most universities.</p>
+
+    <h3>2.2 Verified timeline &mdash; Spring 2027 (intake March 2027)</h3>
+    <table>
+      <thead><tr><th>University</th><th>Online application</th><th>Documents by</th><th>Results</th><th>Fee (KRW)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SNU (GTSS)</strong></td><td class="highlight">6&ndash;9 Jul 2026 (3 days!)</td><td>10 Jul 2026</td><td>Preliminary 16 Oct 2026; final after review</td><td>70,000</td></tr>
+        <tr><td><strong>Korea University</strong></td><td>4 Aug &ndash; 1 Sep 2026 (model: 2026 cycle)</td><td>8 Sep 2026</td><td>28 Nov 2026 (model)</td><td>200,000</td></tr>
+        <tr><td><strong>Yonsei (regular)</strong></td><td>1&ndash;17 Sep 2026 (2027 cycle)</td><td>30 Sep 2026</td><td>4 Dec 2026</td><td>200,000&ndash;230,000</td></tr>
+        <tr><td><strong>Yonsei UIC</strong></td><td>Round 1: Aug&ndash;Oct; Round 2 (Fall): Feb&ndash;Apr (model: 2026)</td><td>R1: 17 Oct 2026 (model)</td><td>R1: mid-Dec; R2: mid-Jun</td><td>&#8776;200,000</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-yellow">
+      <h3>Timeline trap #1: SNU's 3-day window</h3>
+      <p>SNU's Global Talent Special Screening for Spring 2027 opened and closed in <strong>three calendar days (6&ndash;9 July 2026)</strong>. Any counsellor or family treating Korea like the UK (weeks of slack) will simply miss it. All documents, including recommendation letters, must be in within days of that window. SNU is first on any Korea calendar, not last.</p>
+    </div>
+    <div class="callout-yellow">
+      <h3>Timeline trap #2: Spring vs Fall confusion</h3>
+      <p>Korea's main intake is <strong>Spring (March)</strong> &mdash; the opposite of Western systems. TEHS students graduating in May 2027 with final IB results in July 2027 are targeting the <strong>Fall 2027 intake (September)</strong> or Spring 2028. A student applying for Spring 2027 does so in <em>mid-2026 on predicted grades</em>. This is the single most common planning error in Chinese applicant communities: parents assume "2027 entry = apply early 2027".</p>
+    </div>
+
+    <h3>2.3 Standard document list (English track / international admission)</h3>
+    <ul class="facts">
+      <li><strong>Application form</strong> + application fee (non-refundable; KRW 70,000&ndash;230,000 &asymp; &yen;380&ndash;1,240 by school).</li>
+      <li><strong>Predicted IB grades</strong> + official school transcripts (Year 10&ndash;12).</li>
+      <li><strong>Proof of English proficiency</strong> &mdash; for the English track this is TOEFL/IELTS, IB English A, or (at UIC) listed alternatives (&sect;7.4); for the Korean track it is TOPIK.</li>
+      <li><strong>Personal statement / study plan</strong> &mdash; essays carry real weight at Korean universities (document review is the core of selection).</li>
+      <li><strong>Recommendation letters</strong> &mdash; usually 1&ndash;2, from teachers/counsellors.</li>
+      <li><strong>Passport copy</strong> + proof of non-Korean nationality (applicant <em>and</em> both parents for the international-admission track).</li>
+      <li><strong>Optional:</strong> SAT/ACT or AP scores are accepted as additional evidence at most SKY universities (and meaningfully help at UIC per the community layer).</li>
+    </ul>
+    <div class="callout-teal">
+      <h3>What does <em>not</em> exist</h3>
+      <p>There is <strong>no national admissions test</strong> for international students (Korean domestic students take the 수능/CSAT; internationals do not), <strong>no UCAS-style shared system</strong>, and <strong>no interviews for most English-track programmes</strong> &mdash; UIC being the notable exception (it interviews; see &sect;7). Selection is document review plus, where relevant, a short interview. This makes Korea's application process the <em>lightest</em> on this index &mdash; and the documents themselves therefore matter more.</p>
+    </div>
+
+    <h3>2.4 The interview &amp; test format column &mdash; in person, video, or in China?</h3>
+    <table>
+      <thead><tr><th>School / stage</th><th>Format</th><th>China / remote answer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SNU GTSS &mdash; Track II</strong> (education abroad)</td><td><strong>Video interview</strong> (18 Sep 2026 for 2027 cycle)</td><td class="good">&#10003; Online &mdash; no travel to Seoul</td></tr>
+        <tr><td><strong>SNU GTSS &mdash; Track I</strong> (standard international)</td><td>Document review only &mdash; <strong>no interview</strong></td><td class="good">&#10003; Fully remote</td></tr>
+        <tr><td><strong>KU</strong></td><td>Document review; interviews only for Medicine, Dentistry, Nursing &amp; some Arts</td><td class="bad">&#10007; Interviewed departments = on campus in Seoul</td></tr>
+        <tr><td><strong>Yonsei</strong> (regular colleges)</td><td>Document review; some departments add interviews</td><td class="bad">&#10007; If interviewed &mdash; on campus in Seoul</td></tr>
+        <tr><td><strong>UIC (Yonsei)</strong></td><td class="highlight"><strong>English interview &mdash; in person OR via video</strong> (worth 100 of 300 selection points; see &sect;7)</td><td class="good">&#10003; Video accepted &mdash; the only top school on this index that interviews as a rule</td></tr>
+        <tr><td><strong>TOPIK</strong> (Korean track only)</td><td>National test, ~6 sittings/year, computer or paper</td><td class="highlight">&#10003; Sat in <strong>Chinese cities</strong> (Beijing, Shanghai, Shenyang, Chengdu, etc.) &mdash; scores valid internationally</td></tr>
+        <tr><td><strong>GKS scholarship</strong> (embassy track)</td><td>Interview stage after document screening</td><td class="bad">&#10007; In person at the Korean Embassy / consulate in China (or video per year's notice)</td></tr>
+      </tbody>
+    </table>
+    <p>The net effect for a mainland family: <strong>Korea is almost entirely a paper application</strong>. TOPIK is sat inside China when the Korean track is chosen, SNU's only interview is video, and the single must-prepare live interview is <strong>UIC's English interview</strong> &mdash; which accepts video. Compare this with the UK dossier, where every Oxbridge interview is online and every admissions test runs in Chinese Pearson VUE centres: both markets are fully remote-capable for a student who never leaves China.</p>
+
+    <h2>3. Korean Language Requirements &mdash; the Full Picture (TOPIK &amp; the English Track)</h2>
+    <p>This is the question every TEHS family asks, and the answer has two completely different branches. The <strong>short version: for an English-track applicant (UIC, KU International Studies, KAIST/POSTECH), you do not need any Korean</strong>. For the Korean-medium track at the regular colleges of SKY universities, you need <strong>TOPIK</strong> &mdash; and the level required varies by field.</p>
+
+    <h3>3.1 What TOPIK is</h3>
+    <p><strong>TOPIK (Test of Proficiency in Korean)</strong> is the national Korean-language proficiency test, run by the National Institute for International Education (NIIED) under the Ministry of Education. It has two components &mdash; TOPIK I (levels 1&ndash;2) and TOPIK II (levels 3&ndash;6) &mdash; with 6 levels total. Korean-medium university admission essentially requires <strong>TOPIK 3 as a floor</strong> and <strong>TOPIK 4&ndash;6 for competitive fields</strong>. The test is held roughly 6 times a year worldwide (including in China at several cities), costs about <strong>KRW 40,000&ndash;55,000</strong> (&#8776;&yen;215&ndash;295), and results arrive ~6&ndash;8 weeks later. Chinese applicants typically take TOPIK in China, but scores are valid internationally.</p>
+
+    <h3>3.2 The TOPIK requirement table by university &amp; field (Korean-medium track)</h3>
+    <table>
+      <thead><tr><th>University</th><th>Language requirement (Korean track)</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Seoul National (SNU)</strong></td><td class="highlight">TOPIK 3 <em>or</em> TOEFL iBT 80 <em>or</em> IELTS 6.0 (GTSS Track I/II)</td><td>SNU explicitly accepts English OR Korean proof; TOPIK 3 is the floor for Korean-medium programmes.</td></tr>
+        <tr><td><strong>Yonsei (regular colleges)</strong></td><td>TOPIK 3+ general; <strong>TOPIK 4&ndash;5</strong> popular majors (Business, Media, Economics); <strong>TOPIK 6</strong> for Pre-Med</td><td>Since 2023, Yonsei requires language proficiency <em>before</em> entering major courses &mdash; no more "unconditional admission" to majors on arrival.</td></tr>
+        <tr><td><strong>Korea University</strong></td><td>TOPIK 3&ndash;4 depending on programme (English track exempt)</td><td class="highlight"><strong>2027 change:</strong> KU's internal online Korean-level test is being <em>discontinued</em> from Spring 2027 &mdash; official TOPIK scores (or English proof) are now mandatory (see &sect;3.5).</td></tr>
+        <tr><td><strong>Sungkyunkwan / Hanyang / Ewha / Kyunghee</strong></td><td>TOPIK 3&ndash;4 by field (Korean track)</td><td>More flexible; some offer conditional admission pending TOPIK within the first year.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-yellow">
+      <h3>The Pre-Med trap</h3>
+      <p>Korean-medium <strong>Medicine/Dentistry at SKY requires TOPIK 6</strong> &mdash; essentially native-level Korean &mdash; and competition is brutal. A Chinese IB student aiming at Korean medicine through the Korean track is a multi-year Korean-language commitment. The English-track medical option at KAIST (Pre-med track, fully English) exists but is likewise hyper-competitive (IB 40+). For TEHS this is a niche scenario, but it belongs on the family-facing map.</p>
+    </div>
+
+    <h3>3.3 The English track &mdash; no Korean required</h3>
+    <p>The English-track programmes are the TEHS lane. They teach entirely in English, require <strong>no TOPIK</strong>, and accept English-proficiency proof instead:</p>
+    <table>
+      <thead><tr><th>Programme</th><th>English proof accepted</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Yonsei Underwood International College (UIC)</strong></td><td>TOEFL / IELTS / CEFR / <strong>IB DP English A</strong> / AP English &mdash; <strong>no minimum scores listed</strong> (holistic with interview)</td><td class="highlight">The most TEHS-relevant entry on this page. IB English A is explicitly accepted. (TEHS students take English B &mdash; see &sect;7.4.)</td></tr>
+        <tr><td><strong>Korea University International Studies (English track)</strong></td><td>English qualification mandatory; TOEFL/IELTS or IB English proof</td><td>KU requires English proof for this major specifically.</td></tr>
+        <tr><td><strong>KAIST / POSTECH (STEM)</strong></td><td>English-medium instruction (IB English B can satisfy via school letter at KAIST; POSTECH requires TOEFL/IELTS or IB English A)</td><td>KAIST accepts English-medium instruction evidence; POSTECH is stricter.</td></tr>
+        <tr><td><strong>SKKU International / Hanyang International</strong></td><td>English-medium or TOEFL/IELTS</td><td>Good mid-band options (IB 32&ndash;38).</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.4 The language-school (어학당) path &mdash; the zero-Korean route to the Korean track</h3>
+    <p>Chinese students who want the Korean-medium SKY colleges but have zero Korean typically spend <strong>1&ndash;1.5 years at a university-affiliated Korean language school</strong> (Yonsei KLI, SNU LEI, KU KLEC, etc.) on a <strong>D-4 language-study visa</strong>, then take TOPIK and reapply as regular internationals. Costs: language school runs ~<strong>KRW 1.5&ndash;1.8M per 10-week term</strong> (&#8776;&yen;8,000&ndash;9,700), typically 4 terms/year, plus living costs. This is a real route and very common for Chinese students &mdash; but it is a <em>different decision</em> than the English track, adding ~&yen;60,000&ndash;90,000 per year before the degree even starts.</p>
+    <div class="callout-teal">
+      <h3>The 2026 policy shift worth knowing</h3>
+      <p>XDF and other Chinese agents (2026) report the Korean government <strong>relaxing language-study to undergraduate-transition rules</strong>, and universities being more flexible about TOPIK-only admission. But the <em>binding</em> change for this cycle is KU's: <strong>no more internal Korean test from Spring 2027</strong> &mdash; you must show a real TOPIK score or English proof at application time. The era of "apply first, prove Korean later via an in-house test" is ending at the top schools. Always confirm on the university's own admissions site.</p>
+    </div>
+
+    <h2>4. Seoul National University (SNU) Deep Dive</h2>
+
+    <h3>4.1 Profile &amp; the GTSS system</h3>
+    <p>SNU is Korea's flagship national university (QS 2026: #38). International undergraduates enter through the <strong>Global Talent Special Screening (GTSS)</strong>, in two tracks:</p>
+    <ul class="facts">
+      <li><strong>Track I</strong> &mdash; applicant and both parents are non-Korean nationals (the standard international track; this is where a PRC-passport TEHS student applies).</li>
+      <li><strong>Track II</strong> &mdash; all of the applicant's primary/secondary education was completed abroad (regardless of nationality). Track II includes a <strong>video interview</strong> (Sep 2026 for the 2027 cycle).</li>
+    </ul>
+
+    <h3>4.2 Spring 2027 verified dates</h3>
+    <table>
+      <thead><tr><th>Step</th><th>Date (2026)</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Online application</td><td class="highlight">6&ndash;9 Jul 2026</td><td>3-day window &mdash; see Timeline trap #1.</td></tr>
+        <tr><td>Online recommendation submission</td><td>6&ndash;10 Jul 2026</td><td>Recommendations are submitted online by referees.</td></tr>
+        <tr><td>Document submission</td><td>~by 10 Jul 2026</td><td>All documents must arrive within the window.</td></tr>
+        <tr><td>Preliminary results</td><td>16 Oct 2026</td><td>Pass/fail screening; survivors proceed to full review.</td></tr>
+        <tr><td>Track II video interview</td><td>18 Sep 2026</td><td>For Track II applicants only.</td></tr>
+        <tr><td>Application fee</td><td>KRW 70,000 (&yen;378)</td><td>Non-refundable.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 IB reality &amp; language for SNU</h3>
+    <ul class="facts">
+      <li><strong>Language:</strong> TOPIK 3 <em>or</em> TOEFL iBT 80 <em>or</em> IELTS 6.0 (either Korean or English proof satisfies GTSS). For a TEHS student, the English route is the natural one &mdash; no TOPIK needed.</li>
+      <li><strong>IB:</strong> community data puts competitive IB at <strong>~36&ndash;41</strong> for most SNU English-track admits; STEM (Engineering, Computer Science) at the top of that range; the College of Humanities/Social Sciences at the bottom. Official position: "no fixed cut-off; holistic review."</li>
+      <li><strong>Documents:</strong> personal statement + study plan + recommendation + transcripts + predicted grades. SAT/ACT accepted as supporting evidence.</li>
+    </ul>
+
+    <h3>4.4 SNU costs (national rate, same for foreigners &amp; Koreans)</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Per semester (KRW)</th><th>Per year (KRW &asymp; CNY)</th></tr></thead>
+      <tbody>
+        <tr><td>Humanities / Social Sciences</td><td>&#8361;2,420,000</td><td>&#8361;4,840,000 (&yen;26,136)</td></tr>
+        <tr><td>Engineering / Sciences</td><td>&#8361;2,940,000</td><td>&#8361;5,880,000 (&yen;31,752)</td></tr>
+        <tr><td>Medicine</td><td>~&#8361;5,000,000+</td><td>&#8361;10,000,000+ (&yen;54,000+)</td></tr>
+      </tbody>
+    </table>
+    <p>SNU is the <strong>cheapest SKY tuition</strong> (national university; foreigners pay the same rate as Koreans by law). At &yen;26K&ndash;32K/year tuition, a full SNU year with living costs lands around <strong>&yen;85,000&ndash;110,000</strong> &mdash; the best "brand-to-price" ratio on this index.</p>
+
+    <h2>5. Korea University (KU) Deep Dive</h2>
+
+    <h3>5.1 Profile &amp; the 2027 language change</h3>
+    <p>KU is the third SKY pillar (QS 2026: #61), strongest in Law, Business (KUBS), and International Studies. Its <strong>International Studies major (English track)</strong> is the KU entry point for TEHS-style applicants. The headline change for this cycle: <strong>KU's internal online Korean-level test is discontinued from Spring 2027</strong> &mdash; every applicant must now submit official TOPIK scores (Korean track) or English proof (English track) at application time. No more "take our in-house test" shortcut.</p>
+
+    <h3>5.2 Application mechanics (verified Spring 2026 cycle as the model)</h3>
+    <table>
+      <thead><tr><th>Step</th><th>Date</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Online application + documents upload</td><td>4 Aug &ndash; 1 Sep</td><td>Portal: oia.korea.ac.kr; documents must be uploaded (max 40MB PDF).</td></tr>
+        <tr><td>Document submission (physical/registered)</td><td>by 8 Sep</td><td>Certified/express mail with tracking to the International Education Team.</td></tr>
+        <tr><td>Results</td><td>28 Nov</td><td>Online only; no individual notification.</td></tr>
+        <tr><td>Fee</td><td>KRW 200,000 (&yen;1,080)</td><td>Paid at application.</td></tr>
+      </tbody>
+    </table>
+    <p><em>KU's own 2027-cycle dates will be published on oia.korea.ac.kr; the pattern above is the verified 2026 cycle.</em></p>
+
+    <h3>5.3 IB reality &amp; language</h3>
+    <ul class="facts">
+      <li><strong>IB:</strong> community data puts KU competitive admission at <strong>~30&ndash;36</strong> for many programmes (one aggregator lists "minimum IB 30 to stand a good chance"); the English-track International Studies major is more competitive &mdash; realistically <strong>IB 36&ndash;40</strong>.</li>
+      <li><strong>Language:</strong> English track needs English proof (TOEFL/IELTS/IB English); Korean track needs TOPIK 3&ndash;4.</li>
+      <li><strong>KU Scholarships:</strong> Global Leader Scholarship (A: 100% tuition + living allowance; requires GPA + TOEFL 90/IELTS 7.0/TOPIK 6), B (60%), C (65% tuition; TOEFL 82/IELTS 6.0/TOPIK 4). Automatically evaluated with admission.</li>
+    </ul>
+
+    <h3>5.4 KU costs (private rate, ~avg &yen;19,000&ndash;26,000/yr tuition)</h3>
+    <table>
+      <thead><tr><th>Field</th><th>Per semester (KRW)</th><th>Per year (KRW &asymp; CNY)</th></tr></thead>
+      <tbody>
+        <tr><td>Humanities / Social Sciences</td><td>&#8361;3,800,000&ndash;4,200,000</td><td>&#8361;7,600,000&ndash;8,400,000 (&yen;41,040&ndash;45,360)</td></tr>
+        <tr><td>Engineering / Sciences</td><td>&#8361;4,400,000&ndash;4,900,000</td><td>&#8361;8,800,000&ndash;9,800,000 (&yen;47,520&ndash;52,920)</td></tr>
+        <tr><td>Business (KUBS)</td><td>&#8361;4,100,000&ndash;4,500,000</td><td>&#8361;8,200,000&ndash;9,000,000 (&yen;44,280&ndash;48,600)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Yonsei University Deep Dive (regular colleges &amp; the Songdo first year)</h2>
+
+    <h3>6.1 Profile</h3>
+    <p>Yonsei is Korea's oldest private university and the most outward-facing SKY member (QS 2026: #50; ~18% acceptance overall; largest international body among Korean universities &mdash; 4,300+ degree students). Founded 1885; three campuses (Sinchon main, Songdo international, Wonju). Its crown jewel for this dossier is <strong>UIC (&sect;7)</strong>, but the regular international admission also matters for students choosing the Korean-medium route.</p>
+
+    <h3 id="yonsei">6.2 International admission structure</h3>
+    <ul class="facts">
+      <li><strong>Two tracks:</strong> International Admission I (applicant + both parents non-Korean) and II (Korean nationals with foreign schooling history) &mdash; TEHS students fall under Admission I.</li>
+      <li><strong>Application:</strong> via admission.yonsei.ac.kr; fee KRW 200,000&ndash;230,000 (&#8776;&yen;1,080&ndash;1,242) for the 2027 cycle (raised from 150,000).</li>
+      <li><strong>Selection:</strong> document review; some departments add interviews (Medicine, Dentistry, Nursing, and some Arts).</li>
+      <li><strong>First-year GLC:</strong> international freshmen admitted to the Korean-medium track enter the <strong>Global Basic Education Division (GLC)</strong> for their first year &mdash; a foundation year covering Korean language + general education before joining a major. This is the university's response to the "unconditional admission" problem noted in &sect;3.2.</li>
+      <li><strong>Dates (2027 Spring cycle):</strong> online application 1&ndash;17 Sep 2026; documents by 30 Sep 2026; results 4 Dec 2026.</li>
+    </ul>
+
+    <h3>6.3 IB reality (regular colleges)</h3>
+    <p>Community data: <strong>IB 36&ndash;40</strong> for competitive Korean-medium regular colleges (Business, Economics, Media at the top); <strong>IB 34&ndash;38</strong> for humanities/social sciences. Yonsei has been more flexible than SNU at the margins for internationals, but the GLC first year means Korean ability gates your <em>major</em>, not your <em>entry</em>.</p>
+
+    <h2 id="uic">7. DEEP DIVE: Yonsei Underwood International College (UIC) &mdash; the TEHS Lane</h2>
+
+    <h3>7.1 What UIC is</h3>
+    <p><strong>Underwood International College</strong> is Korea's <strong>first and most prestigious fully English-taught liberal-arts college</strong> inside a research university &mdash; the community layer calls it "the Ivy League in Sinchon." Founded 2005, named for missionary-school founder Horace Underwood. It accepts ~<strong>15.8%</strong> of applicants, making it <em>more</em> selective than Yonsei's own average. All instruction, from freshmen seminar to the capstone, is in English. It is a genuine liberal-arts college (small seminars, writing-intensive, Socratic discussion) &mdash; structurally the closest thing in Korea to a US liberal-arts experience, but at Korean tuition levels and inside a QS-top-50 university.</p>
+
+    <h3>7.2 Structure &mdash; three divisions, one common curriculum</h3>
+    <table>
+      <thead><tr><th>Division</th><th>Focus</th><th>Majors / tracks</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Underwood Division (UD)</strong></td><td>Traditional humanities &amp; social sciences</td><td>Economics, International Studies, Comparative Literature, Political Science, etc. Classic pre-grad-school / pre-law / pre-academia path.</td></tr>
+        <tr><td><strong>HASS (Humanities, Arts &amp; Social Sciences)</strong></td><td>Interdisciplinary applied humanities</td><td>Asian Studies, <strong>Culture &amp; Design Management (CDM)</strong>, <strong>Creative Technology Management (CTM)</strong>, Justice &amp; Civil Leadership, etc. Employer-friendly; the "trendy, practical" division.</td></tr>
+        <tr><td><strong>ISE (Integrated Science &amp; Engineering)</strong></td><td>STEM with design thinking</td><td>Bio-convergence, Energy &amp; Environment, Techno-Art, etc. The STEM track; feeds global bio/tech employers and grad school.</td></tr>
+      </tbody>
+    </table>
+    <p>All UIC students share a <strong>Common Curriculum (CC)</strong> &mdash; first-year seminars in World Literature, History, and Philosophy, taught by international faculty in classes of ~20, with heavy reading and weekly essays. <strong>Year 1 is a residential-college year at the Songdo International Campus</strong> (Incheon), then Years 2&ndash;4 at Sinchon (Seoul). This Songdo first year is a deliberate "intellectual shock treatment": small discussion-based seminars plus mandatory dorm living.</p>
+
+    <h3>7.3 Admissions &mdash; the 300-point system</h3>
+    <table>
+      <thead><tr><th>Component</th><th>Weight</th><th>What's assessed</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Document review</strong></td><td class="highlight">200 pts</td><td>School record (IB predicted + transcript), personal statement / essays, recommendation letters, activities. Your IB score and academic trajectory dominate this half.</td></tr>
+        <tr><td><strong>Interview</strong></td><td class="highlight">100 pts</td><td>English interview (in person or via video) probing intellectual curiosity, critical thinking, and fit with the liberal-arts model. <strong>This is the differentiator</strong> &mdash; most Korean programmes don't interview; UIC does, and it is worth a third of the decision.</td></tr>
+      </tbody>
+    </table>
+    <ul class="facts">
+      <li><strong>Intakes:</strong> Spring (March) &amp; Fall (September). Two rounds per cycle for most applicants.</li>
+      <li><strong>Verified 2026 cycle:</strong> Spring 2026 &mdash; app 25 Aug&ndash;17 Oct 2025, docs 24 Oct, interview 12 Dec, results 19 Dec. Fall 2026 &mdash; app 6 Feb&ndash;3 Apr 2026, docs 10 Apr, interview 9&ndash;13 Jun, results 19 Jun. <em>The 2027 dates follow the same pattern &mdash; confirm on admission.yonsei.ac.kr.</em></li>
+      <li><strong>Eligibility:</strong> applicant + both parents non-Korean nationals (or equivalent international track).</li>
+      <li><strong>Application fee:</strong> ~KRW 200,000 (&yen;1,080).</li>
+    </ul>
+
+    <h3>7.4 English proof &mdash; the TEHS-relevant detail</h3>
+    <p>UIC accepts a <strong>wide range of English-proficiency evidence, with no published minimum scores</strong> (holistic with the interview). The accepted set includes:</p>
+    <ul class="facts">
+      <li><strong>TOEFL iBT</strong> / <strong>IELTS Academic</strong> / <strong>CEFR</strong> certificates</li>
+      <li><strong>IB Diploma English A</strong> (HL or SL) &mdash; explicitly listed</li>
+      <li><strong>AP English</strong> (English Language &amp; Composition or English Literature)</li>
+      <li>English-medium instruction evidence (in practice, a school letter for applicants from English-medium schools)</li>
+    </ul>
+    <div class="callout-red">
+      <h3>The English B catch for TEHS</h3>
+      <p>UIC's published lists cite <strong>IB English A</strong>. TEHS students take <strong>English B (HL or SL)</strong> &mdash; the IB language-acquisition course, not English A (literature/language &amp; literature). On the face of it, a TEHS student's IB transcript does <em>not</em> carry an English A entry. The practical reality: UIC assesses English proficiency <em>holistically</em> (no minimum, interview included), and English-medium schooling evidence + an interview + decent English B grades is a workable package &mdash; but this is exactly the kind of question a family should <strong>email UIC admissions about before applying</strong>, and it's the one point on this page where "official source wins" means checking UIC's current policy rather than relying on this dossier. If a TEHS student is genuinely UIC-set, options include taking TOEFL/IELTS (a one-time test removes all ambiguity) or confirming EMI-letter acceptance.</p>
+    </div>
+
+    <h3>7.5 UIC costs &amp; the value case</h3>
+    <table>
+      <thead><tr><th>Item</th><th>KRW</th><th>&asymp; CNY</th></tr></thead>
+      <tbody>
+        <tr><td>Tuition, Year 1 (Songdo RC year)</td><td class="highlight">&#8361;8,416,000/semester</td><td>&yen;45,446/semester &rarr; &yen;90,893/yr</td></tr>
+        <tr><td>Tuition, Years 2&ndash;4 (Sinchon)</td><td>&#8361;8,202,000/semester</td><td>&yen;44,291/semester &rarr; &yen;88,582/yr</td></tr>
+        <tr><td>Application fee</td><td>&#8361;200,000</td><td>&yen;1,080</td></tr>
+        <tr><td>Songdo RC dorm + meals (Year 1, approx.)</td><td>&#8361;1,200,000&ndash;1,800,000/term</td><td>&yen;6,480&ndash;9,720/term</td></tr>
+        <tr><td>Sinchon-area housing (Years 2&ndash;4)</td><td>&#8361;400,000&ndash;900,000/month</td><td>&yen;2,160&ndash;4,860/month</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>UIC value read (the honest version)</h3>
+      <p>UIC is the <strong>most expensive undergraduate education in Korea</strong> &mdash; ~&yen;90,000/year tuition &mdash; but compare like-for-like: a UK Russell Group year is &yen;250,000+; an SG NUS/NTU year is &yen;112,000&ndash;160,000 <em>with</em> a 3-year bond. UIC at ~&yen;90,000 tuition + &yen;50,000&ndash;60,000 living &asymp; <strong>&yen;140,000&ndash;155,000 all-in per year</strong>, with no bond, an English-taught liberal-arts curriculum, and access to Yonsei's network &amp; employer base. For the student who wants an English-taught East-Asia degree without the UK price tag, UIC is arguably the single best value on this index &mdash; <em>if</em> the English-proof question (&sect;7.4) is resolved and the student's profile clears the ~36&ndash;40 IB band plus interview.</p>
+    </div>
+
+    <h3>7.6 UIC alumni outcome pattern (community layer)</h3>
+    <ul class="facts">
+      <li>Korean sources describe strong placement into <strong>global firms &amp; consulting</strong>: Goldman Sachs, McKinsey, Google Korea, L'Or&eacute;al, plus multinational strategy roles (the "Track B: Global Corp &amp; Consulting" path).</li>
+      <li><strong>Graduate-school pipeline</strong> is real: UD graduates commonly go to US/UK law schools, PhD programmes, and top MPP/MBA programmes &mdash; the liberal-arts-to-grad-school bridge works because UIC grading/essay culture mirrors the US system.</li>
+      <li><strong>ISE graduates</strong> feed bio/tech employers and global STEM graduate programmes.</li>
+      <li>Expectation-setting: the outcomes above are <em>reported patterns</em>, not guarantees &mdash; UIC is competitive in, and its graduates compete for, the same global job market as any top-50 university's.</li>
+    </ul>
+
+    <h2 id="costs">8. The Full Cost Picture &mdash; Everything in RMB</h2>
+    <p>This is the section that makes Korea different. All RMB figures use <strong>1 KRW &asymp; &yen;0.0054</strong> (i.e., &#8361;1,000,000 &asymp; &yen;5,400; BOC mid-rate, 31 Jul 2026). Korea is the <strong>cheapest serious destination on this index</strong> &mdash; roughly half of a UK or Singapore year, all-in.</p>
+
+    <h3>8.1 Annual tuition summary (per year, international rate)</h3>
+    <table>
+      <thead><tr><th>University</th><th>Field</th><th>Per year (KRW)</th><th>&asymp; CNY/year</th></tr></thead>
+      <tbody>
+        <tr><td>SNU (national)</td><td>Humanities / SocSci</td><td>&#8361;4,840,000</td><td>&yen;26,136</td></tr>
+        <tr><td>SNU (national)</td><td>Engineering / Science</td><td>&#8361;5,880,000</td><td>&yen;31,752</td></tr>
+        <tr><td>Korea University (private)</td><td>Humanities / SocSci</td><td>&#8361;7,600,000&ndash;8,400,000</td><td>&yen;41,040&ndash;45,360</td></tr>
+        <tr><td>Korea University (private)</td><td>Engineering / Science</td><td>&#8361;8,800,000&ndash;9,800,000</td><td>&yen;47,520&ndash;52,920</td></tr>
+        <tr><td>Yonsei regular (private)</td><td>Humanities / SocSci</td><td>&#8361;8,400,000&ndash;9,100,000</td><td>&yen;45,360&ndash;49,140</td></tr>
+        <tr><td>Yonsei regular (private)</td><td>Engineering / Science</td><td>&#8361;9,900,000&ndash;11,200,000</td><td>&yen;53,460&ndash;60,480</td></tr>
+        <tr><td class="highlight">Yonsei UIC</td><td class="highlight">All (Year 1 / Years 2+)</td><td class="highlight">&#8361;16,832,000 / &#8361;16,404,000</td><td class="highlight">&yen;90,893 / &yen;88,582</td></tr>
+      </tbody>
+    </table>
+
+    <h3>8.2 Living costs &mdash; Seoul (monthly)</h3>
+    <table>
+      <thead><tr><th>Item</th><th>KRW/month</th><th>&asymp; CNY/month</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>University dorm (Seoul)</td><td>&#8361;300,000&ndash;800,000</td><td>&yen;1,620&ndash;4,320</td><td>Per-semester at most schools; first-year priority for internationals.</td></tr>
+        <tr><td>Off-campus room (one-room / goshiwon / share)</td><td>&#8361;400,000&ndash;1,200,000</td><td>&yen;2,160&ndash;6,480</td><td>Goshiwon cheapest (&#8361;200K&ndash;1M); deposit often required (&#8361;500K&ndash;5M for one-rooms).</td></tr>
+        <tr><td>Food</td><td>&#8361;300,000&ndash;500,000</td><td>&yen;1,620&ndash;2,700</td><td>Campus cafeterias &#8361;4,000&ndash;8,000/meal; cooking cheaper.</td></tr>
+        <tr><td>Transport</td><td>&#8361;50,000&ndash;100,000</td><td>&yen;270&ndash;540</td><td>T-money card; subway &#8361;1,400/trip; student passes.</td></tr>
+        <tr><td>Utilities + phone + misc.</td><td>&#8361;100,000&ndash;200,000</td><td>&yen;540&ndash;1,080</td><td>NHIS (~&#8361;40K&ndash;100K/mo) now mandatory for D-2; see &sect;10.5.</td></tr>
+        <tr><td><strong>Total &mdash; dorm scenario</strong></td><td><strong>&#8361;750,000&ndash;1,300,000</strong></td><td><strong>&yen;4,050&ndash;7,020</strong></td><td>Realistic monthly envelope.</td></tr>
+        <tr><td><strong>Total &mdash; private rent scenario</strong></td><td><strong>&#8361;900,000&ndash;1,700,000</strong></td><td><strong>&yen;4,860&ndash;9,180</strong></td><td>For students leaving the dorm from Year 2.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>8.3 The annual all-in budget (RMB) &mdash; the number families need</h3>
+    <table>
+      <thead><tr><th>Scenario</th><th>Tuition</th><th>Living (12 mo)</th><th>Other</th><th>Total / year</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SNU humanities (dorm)</strong></td><td>&yen;26,136</td><td>&yen;48,600&ndash;84,240</td><td>&yen;2,000&ndash;4,000</td><td><strong>&yen;77,000&ndash;114,000</strong></td></tr>
+        <tr><td><strong>KU / Yonsei regular (dorm)</strong></td><td>&yen;41,000&ndash;49,000</td><td>&yen;48,600&ndash;84,240</td><td>&yen;2,000&ndash;4,000</td><td><strong>&yen;92,000&ndash;137,000</strong></td></tr>
+        <tr><td><strong>Yonsei UIC (dorm Year 1)</strong></td><td>&yen;90,893</td><td>&yen;58,000&ndash;90,000 (incl. Songdo RC)</td><td>&yen;2,000&ndash;4,000</td><td><strong>&yen;151,000&ndash;185,000</strong></td></tr>
+        <tr><td><strong>Yonsei UIC (private rent, Years 2+)</strong></td><td>&yen;88,582</td><td>&yen;58,000&ndash;110,000</td><td>&yen;2,000&ndash;4,000</td><td><strong>&yen;149,000&ndash;203,000</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>The four-year total (most common TEHS scenario)</h3>
+      <p>For a <strong>4-year UIC degree</strong>, budget roughly <strong>&yen;600,000&ndash;750,000</strong> all-in. For the same 4 years at <strong>KU/Yonsei regular Korean-track</strong> (plus language-school year if needed), roughly <strong>&yen;400,000&ndash;550,000</strong>. For <strong>SNU</strong>, roughly <strong>&yen;310,000&ndash;460,000</strong>. Compared with UK (&#8361;250K+/yr) or SG (&#8361;200K+/yr with bond), Korea's total cost of attendance is the value proposition that sells itself &mdash; the real question is whether the <em>outcome</em> (language, job market, brand recognition in China) matches what the family wants. The honest read: Korea is exceptional value for the right student, not a universally "cheaper" substitute for an Anglophone degree.</p>
+    </div>
+
+    <h3>8.4 Hidden / one-time costs</h3>
+    <ul class="facts">
+      <li><strong>Application fees:</strong> KRW 70,000&ndash;230,000 per university (&yen;378&ndash;1,242); a 4-university Korea set &asymp; &yen;3,000&ndash;4,000 total.</li>
+      <li><strong>TOPIK test:</strong> KRW 40,000&ndash;55,000 (&yen;215&ndash;295) per sitting &mdash; only for the Korean track; English-track students don't need it.</li>
+      <li><strong>Visa fees:</strong> ~&yen;700&ndash;1,300 total (see &sect;10).</li>
+      <li><strong>Financial-proof deposit:</strong> ~&yen;70,000&ndash;100,000 must sit in a bank account at application/visa time (see &sect;10.3) &mdash; it's <em>shown</em>, not paid, but it ties up capital.</li>
+      <li><strong>NHIS health insurance:</strong> mandatory ~&yen;216&ndash;540/month for D-2 holders (2026).</li>
+      <li><strong>Return flights:</strong> ~&yen;1,500&ndash;4,000 per round trip (Seoul&ndash;Beijing/Tianjin short-haul).</li>
+      <li><strong>Textbooks:</strong> &yen;1,500&ndash;4,000/semester depending on major.</li>
+    </ul>
+
+    <h2>9. GKS (Global Korea Scholarship) &amp; University Scholarships</h2>
+
+    <h3>9.1 GKS/KGSP &mdash; the government full-ride</h3>
+    <p>The <strong>Global Korea Scholarship (GKS, formerly KGSP)</strong> is the Korean government's flagship international scholarship for undergraduate study. What it covers &mdash; this is the closest thing to "free study in Korea":</p>
+    <ul class="facts">
+      <li><strong>Full tuition</strong> for the degree (up to 8 semesters for a 4-year degree).</li>
+      <li><strong>Living allowance:</strong> &#8361;900,000/month (&yen;4,860).</li>
+      <li><strong>Airfare</strong> (one round trip), <strong>settlement allowance</strong> &#8361;200,000 (&yen;1,080), <strong>medical insurance</strong>, and <strong>Korean language training</strong> (1 year, &#8361;900,000/month stipend during it).</li>
+      <li><strong>Two tracks for undergrads:</strong> (a) <strong>Embassy track</strong> &mdash; apply via the Korean embassy in China (~Feb&ndash;Mar deadlines); (b) <strong>University track</strong> &mdash; apply directly to the university (~Sep deadlines).</li>
+      <li><strong>Competition:</strong> undergraduate acceptance is roughly <strong>7&ndash;10%</strong>; China is the largest applicant pool. English proof (TOEFL iBT 80 / IELTS 6.0) or TOPIK 3&ndash;6 required.</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>GKS vs the TEHS reality</h3>
+      <p>GKS is <em>extremely</em> competitive, and Chinese applicants face the largest field. Treat it as a lottery ticket attached to a real application &mdash; never as the plan. The binding constraint for a TEHS student is the same as for any Korea application: <strong>IB score</strong> and (for GKS embassy track) <strong>interview</strong> plus English/TOPIK proof. Note also: GKS grants are exclusive &mdash; you can't stack a KU scholarship with GKS.</p>
+    </div>
+
+    <h3>9.2 University scholarships (the realistic layer)</h3>
+    <table>
+      <thead><tr><th>Scholarship</th><th>Coverage</th><th>Bar</th></tr></thead>
+      <tbody>
+        <tr><td>KU Global Leader Scholarship (A)</td><td>100% tuition + living allowance</td><td>Top GPA + TOEFL 90 / IELTS 7.0 / TOPIK 6 + department recommendation</td></tr>
+        <tr><td>KU Foreign Student Scholarship (B)</td><td>60% tuition</td><td>GPA ~3.5/4.5 + TOEFL 82 / IELTS 6.0 / TOPIK 4</td></tr>
+        <tr><td>KU Foreign Student Scholarship (C)</td><td>65% tuition</td><td>Same bar as B (applied to STEM tracks)</td></tr>
+        <tr><td>SNU merit / international scholarships</td><td>Partial&ndash;full by performance</td><td>High predicted IB + strong documents; SNU publishes several merit tiers.</td></tr>
+        <tr><td>Yonsei international scholarships</td><td>Partial&ndash;full; UIC-specific awards exist</td><td>Merit-based; often auto-considered with admission.</td></tr>
+        <tr><td>KAIST/POSTECH</td><td>Near-100% for most admitted internationals</td><td>IB 40+ STEM; the exception that proves the rule.</td></tr>
+      </tbody>
+    </table>
+    <p>Community data (2026): scholarship coverage rates of <strong>30&ndash;70% of international students</strong> at mid-band private universities are commonly cited (with TOPIK-advanced or high-GPA holders getting 30&ndash;100% tuition reductions). Always verify the exact scheme on the university's scholarship page &mdash; they change every cycle.</p>
+
+    <h2>10. The D-2 Student Visa &mdash; Fees, Deposits, Timeline</h2>
+
+    <h3>10.1 What it is</h3>
+    <p>International students study on the <strong>D-2 visa</strong> (D-2-1 through D-2-8 by level: associate, bachelor's, master's, doctorate, research, exchange, etc.). It is issued by the Korean embassy/consulate in China, and it requires a <strong>Certificate of Admission (CoA)</strong> from the university. There is no separate "university-managed SOLAR" like Singapore &mdash; <strong>you apply for the visa yourself</strong> at the Korean consulate with the university's admission documents.</p>
+
+    <h3>10.2 The process</h3>
+    <div class="flow-diagram"><span class="step">1. Admission letter + CoA from university</span> &rarr; <span class="gate">2. Apply at Korean consulate (in China)</span> &rarr; <span class="step">3. Pay fee; submit passport + financial proof + photos + forms</span> &rarr; <span class="gate">4. D-2 sticker issued (~1&ndash;4 weeks)</span> &rarr; <span class="step">5. Enter Korea; register ARC within 90 days</span></div>
+    <ul class="facts">
+      <li><strong>Where:</strong> Korean Embassy in Beijing + consulates in Shanghai, Guangzhou, Shenyang, Chengdu, Xi'an, Wuhan, Qingdao, etc. (D-2 applications typically at the consulate with jurisdiction over your <em>registered residence</em>).</li>
+      <li><strong>Timeline:</strong> processing usually <strong>1&ndash;4 weeks</strong>; apply as soon as you have the CoA (typically March&ndash;April for Fall entry; September&ndash;October for Spring entry). Do not book flights until the visa is in hand.</li>
+      <li><strong>Validity:</strong> the D-2 is issued for the programme duration (renewable via the university's foreign-student office); the ARC (Alien Registration Card) is the in-country ID you'll use for everything.</li>
+    </ul>
+
+    <h3>10.3 Costs &mdash; the complete fee table (KRW &asymp; CNY)</h3>
+    <table>
+      <thead><tr><th>Item</th><th>Cost</th><th>&asymp; CNY</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>D-2 visa application</td><td>&#8361;130,000 (single-entry)</td><td>&yen;702</td><td>Multi-entry &#8361;90,000&ndash;130,000 depending on category.</td></tr>
+        <tr><td>ARC issuance</td><td>&#8361;30,000</td><td>&yen;162</td><td>Alien Registration Card, required within 90 days of arrival.</td></tr>
+        <tr><td>NHIS (mandatory health insurance)</td><td>~&#8361;40,000&ndash;100,000/mo</td><td>&yen;216&ndash;540/mo</td><td>D-2 holders staying 6+ months; enrolled via the NHIS system.</td></tr>
+        <tr><td><strong>Total typical first-year outlay</strong></td><td><strong>~&#8361;170,000&ndash;300,000</strong></td><td><strong>&yen;918&ndash;1,620</strong></td><td>Plus NHIS monthly thereafter.</td></tr>
+        <tr><td>Financial-proof deposit</td><td>~&#8361;13,000,000&ndash;18,000,000</td><td>&yen;70,000&ndash;97,000</td><td>Must be shown in a bank account (balance certificate); not paid.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-red">
+      <h3>Financial proof &mdash; the one that catches families</h3>
+      <p>Korean consulates require a <strong>bank balance certificate</strong> showing funds to cover tuition + living for at least one year &mdash; typically ~<strong>&yen;70,000&ndash;100,000</strong> held for <strong>30&ndash;90 days</strong> before application (consulate-specific). It is <em>shown</em>, not spent &mdash; but the money must actually sit in the account during the waiting period, which families routinely underestimate. Start the deposit <strong>3&ndash;4 months before visa application</strong>, not 2 weeks before.</p>
+    </div>
+
+    <h3>10.4 Working while studying (D-2 rules)</h3>
+    <ul class="facts">
+      <li><strong>Part-time work:</strong> D-2 holders may work part-time <strong>after 6 months</strong> of study, with <strong>consulate/immigration permission</strong> (application via HiKorea), typically <strong>20&ndash;25 hrs/week during term</strong> and full-time in vacations.</li>
+      <li><strong>Restrictions:</strong> work must be in permitted categories (simple labour, tutoring, caf&eacute;s, internships, etc.); working in prohibited fields (e.g., private tutoring in some cases, certain industries) can void the visa.</li>
+      <li><strong>Internships:</strong> curriculum-required internships are allowed; paid internships need permission if during term.</li>
+      <li><strong>Practical note from the community layer:</strong> most Chinese students in Seoul work part-time in caf&eacute;s, restaurants, tutoring Chinese, or campus jobs; earnings typically cover a third to half of living costs &mdash; they do <em>not</em> meaningfully offset tuition.</li>
+    </ul>
+
+    <h3>10.5 NHIS health insurance &mdash; mandatory since 2021</h3>
+    <p>Since 2021, international students staying 6+ months are <strong>automatically enrolled in the National Health Insurance Service (NHIS)</strong>. Premiums for students are discounted (~&#8361;40,000&ndash;100,000/month in 2026; the exact figure depends on the published student rate each year). This is one of the few places Korea is <em>not</em> cheaper than alternatives &mdash; but it replaces the "buy your own insurance" line item that the UK/SG budgets carry.</p>
+
+    <h2>11. After Graduation &mdash; the Full Visa Menu (names &amp; numbers)</h2>
+    <p>Korea's post-study system is genuinely different from the UK/SG: <strong>no automatic post-study work visa</strong>, but a <strong>job-seeker visa that was extended to 3 years in 2026</strong>, a points-based residence system, and a new STEM fast track. This is the section Dan asked to be named in full.</p>
+    <table>
+      <thead><tr><th>Pass</th><th>What it is</th><th>Key numbers (2026&ndash;27)</th><th>For TEHS grads</th></tr></thead>
+      <tbody>
+        <tr><td><strong>D-10 (job-seeker)</strong></td><td>The post-graduation job-search visa; the closest thing to a "graduate visa."</td><td class="highlight"><strong>Valid up to 3 years</strong> (extended from 2 in 2026); <strong>no right to work</strong> while on it (only job-search + limited internship); D-2&rarr;D-10 conversion is <em>exempt from the points test and financial proof</em> on first application.</td><td class="highlight">The realistic first step for any graduate who wants to stay. New rules allow up to 1 year of internship (no total cap) &mdash; a big 2026 improvement.</td></tr>
+        <tr><td><strong>E-7 (specific activity)</strong></td><td>The employer-sponsored work visa; the standard "get a job and convert" route.</td><td>Employer sponsorship required; must match your degree field (E-7-1 to E-7-4 by occupation); salary varies by role.</td><td>This is the visa a D-10 holder converts to once hired. Korean-language ability strongly influences employability.</td></tr>
+        <tr><td><strong>F-2 (points-based residence)</strong></td><td>The long-term residence visa, awarded by a <strong>points system</strong>.</td><td>80+ points across age, education, income, Korean language (TOPIK), and settlement; effectively the "are you a valuable resident" test.</td><td>The real gate for staying long-term. TOPIK is worth points &mdash; the language wall shows up again here.</td></tr>
+        <tr><td><strong>K-STAR (new, 2026)</strong></td><td>STEM fast-track for graduates of 32 designated universities (incl. SKY, KAIST, POSTECH).</td><td>STEM master's/PhD graduates can get F-2 via <strong>president's recommendation</strong> &mdash; bypassing the points test; extends to family.</td><td>Not relevant at undergrad level, but a real 2026 change for TEHS students who continue to a Korean STEM master's.</td></tr>
+        <tr><td><strong>F-5 (permanent residence)</strong></td><td>Permanent residency.</td><td>Requires long-term residence + points/income bars; the end-state of the F-2 path.</td><td>Rare for fresh grads; a multi-year goal.</td></tr>
+        <tr><td><strong>F-4 (overseas Koreans)</strong></td><td>Visa for ethnic Koreans abroad.</td><td><strong>Not applicable to PRC mainland passport holders</strong> (unless the applicant has Korean ethnic status through the overseas-Korean framework &mdash; a rare and specific situation).</td><td>Included so no one hopes for it; not a route for TEHS students.</td></tr>
+        <tr><td><strong>D-4 (language study)</strong></td><td>Visa for language-school study.</td><td>For the 어학당 path in &sect;3.4.</td><td>Only relevant for the Korean-track route.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>11.1 The D-10 extension &mdash; the big 2026 change</h3>
+    <p>In 2026 Korea <strong>extended the D-10 job-seeker visa from 2 years to 3 years</strong> and relaxed the internship rules (up to <strong>1 year of internship, with no total limit</strong> across the visa's life). For a graduating international this is a materially better position than the UK's shrinking Graduate Route. But the D-10 carries <strong>no work right</strong> beyond permitted job-search activity/internships &mdash; it buys <em>time to find an E-7 sponsor</em>, not a job.</p>
+    <div class="callout-red">
+      <h3>The community consensus (知乎/小红书, 2025&ndash;26)</h3>
+      <p>Chinese graduates in Korea describe a two-tier reality. Tier 1: <strong>graduates of SKY/KAIST with TOPIK 4+ and Korean-fluent profiles</strong> convert D-10 &rarr; E-7 into chaebol (Samsung, Hyundai, LG) or K-bank/fintech roles &mdash; genuinely strong outcomes, including PR-track F-2 later. Tier 2: <strong>graduates of lower-tier universities with weak Korean</strong> describe a grinding job market where the D-10 expires and they return to China or move on. The <em>language barrier is the differentiator</em> &mdash; far more than for the Anglophone destinations. UIC graduates are the exception: their English-taught profile targets global firms (Seoul branches of MNCs, consulting, finance) where English is the working language &mdash; the community layer consistently frames UIC as the "escape hatch" from the Korean-language gate.</p>
+    </div>
+
+    <h3>11.2 The employment reality &mdash; what the numbers say</h3>
+    <ul class="facts">
+      <li><strong>Korean fresh-grad salaries:</strong> median annual ~&#8361;40&ndash;48M (&#8776;&yen;216,000&ndash;259,000) for SKY-tier graduates; chaebol entry roles higher. English-track (UIC) roles in global firms vary widely but start higher at MNCs.</li>
+      <li><strong>Employability signal:</strong> Korean employers rank the SKY brand highly; the churn is real but the top tier clears it.</li>
+      <li><strong>F-2 points:</strong> TOPIK contributes directly to the score &mdash; reinforcing that Korea's "stay" system is language-weighted by design.</li>
+      <li><strong>PR track:</strong> F-2 &rarr; F-5 after several years; the K-STAR path is faster for STEM master's/PhD (2026).</li>
+    </ul>
+
+    <h2>12. Housing &amp; the Korean Rental System</h2>
+    <h3>12.1 Options</h3>
+    <table>
+      <thead><tr><th>Type</th><th>Monthly (KRW)</th><th>&asymp; CNY</th><th>Deposit</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>University dorm</td><td>&#8361;300K&ndash;800K</td><td>&yen;1,620&ndash;4,320</td><td>None</td><td>First-year priority for internationals; per-semester billing.</td></tr>
+        <tr><td>Goshiwon</td><td>&#8361;200K&ndash;1M</td><td>&yen;1,080&ndash;5,400</td><td>&#8361;0&ndash;200K</td><td>Micro-rooms (3&ndash;7 m&sup2;); zero-deposit budget option.</td></tr>
+        <tr><td>Hasuk (boarding)</td><td>&#8361;400K&ndash;700K</td><td>&yen;2,160&ndash;3,780</td><td>None</td><td>Meals included; short leases.</td></tr>
+        <tr><td>Sharehouse</td><td>&#8361;400K&ndash;800K</td><td>&yen;2,160&ndash;4,320</td><td>1&ndash;2 mo rent</td><td>Often intentionally mixes Korean + international residents.</td></tr>
+        <tr><td>One-room (studio)</td><td>&#8361;400K&ndash;1.5M</td><td>&yen;2,160&ndash;8,100</td><td>&#8361;1M&ndash;5M</td><td>The standard off-campus choice from Year 2; 1-year lease.</td></tr>
+        <tr><td>Officetel</td><td>&#8361;1M&ndash;2M</td><td>&yen;5,400&ndash;10,800</td><td>&#8361;5M&ndash;20M</td><td>Premium option; usually overkill for students.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>12.2 The deposit gotcha</h3>
+    <p>Korean rentals use <strong>deposit-heavy leases</strong>: a one-room studio commonly demands <strong>&#8361;1M&ndash;5M (&yen;5,400&ndash;27,000) deposit</strong> up front (returned at lease end). Families who budget only monthly rent get a surprise at move-in. Dorm/goshiwon/hasuk avoid this &mdash; another reason first-year dorms make sense for internationals.</p>
+
+    <h2 id="deadlines">13. The Deadlines You'll Actually Miss &mdash; Korea Edition</h2>
+    <table>
+      <thead><tr><th>Deadline / trap</th><th>Date</th><th>Why it bites</th></tr></thead>
+      <tbody>
+        <tr><td>SNU GTSS application</td><td>6&ndash;9 Jul 2026</td><td>Three-day window; treat it like a hard event, not a period.</td></tr>
+        <tr><td>Korea University application</td><td>4 Aug &ndash; 1 Sep (model)</td><td>Documents (physical/registered mail) must arrive by 8 Sep &mdash; mail transit time is part of the deadline.</td></tr>
+        <tr><td>Yonsei (regular) 2027 Spring</td><td>1&ndash;17 Sep 2026; docs 30 Sep</td><td>Application fee raised for 2027 (KRW 200K&ndash;230K) &mdash; budget for it.</td></tr>
+        <tr><td>Yonsei UIC Round 1</td><td>~25 Aug &ndash; 17 Oct (model)</td><td>UIC's interview in mid-Dec is the deciding third &mdash; students who don't prepare for English interviews get caught out.</td></tr>
+        <tr><td>Spring vs Fall confusion</td><td>&mdash;</td><td>Korea's main intake is March (Spring). May-2027 IB graduates target Fall 2027/Spring 2028.</td></tr>
+        <tr><td>KU internal Korean test removal</td><td>Spring 2027</td><td>No more in-house Korean test &mdash; official TOPIK/English proof now required at application.</td></tr>
+        <tr><td>Financial-proof holding period</td><td>30&ndash;90 days before visa</td><td>The ~&yen;70K&ndash;100K must sit in the account <em>in advance</em>.</td></tr>
+        <tr><td>D-2 visa application</td><td>~2 months before term</td><td>1&ndash;4 week processing + embassy scheduling; late CoA = late visa.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>14. What Chinese Students Actually Say (Social Media Layer)</h2>
+    <p>Aggregated from 知乎, 小红书 and bilibili in the 2025&ndash;26 cycle, plus Korean-language sources (입시CUBE, namu.wiki). Directional signals, not statistics &mdash; same discipline as the other dossiers.</p>
+
+    <div class="quote-card">
+      <p>"韩国留学的真相是：要么学韩语，要么读UIC。英语授课就那么几条路，UIC是最正的那条。"</p>
+      <span class="source">&mdash; 小红书/知乎 composite on the English-track reality, 2026 (paraphrase of recurring UIC-vs-Korean-track framing)</span>
+    </div>
+
+    <div class="quote-card">
+      <p>"延世UIC是'新村的常春藤'，全英文通识课，第一年还住松岛校区，读书体验像美国文理学院。录取率15%出头，面试占三分之一。"</p>
+      <span class="source">&mdash; 知乎 UIC overview post, 2025&ndash;26 (matches the 300-point doc+interview system and ~15.8% acceptance in &sect;7)</span>
+    </div>
+
+    <div class="quote-card">
+      <p>"D-10从2年变3年了，2026的新政。但没工作就是没工作，签证时长救不了就业市场。韩语不好，延毕也没用。"</p>
+      <span class="source">&mdash; 知乎 2026 policy thread on the D-10 extension (matches the official 2&rarr;3-year change; the blunt framing is the community's own)</span>
+    </div>
+
+    <div class="quote-card">
+      <p>"SKY里面，首尔大最便宜，学费一年才2-3万人民币，国立就是香。但录取也最难，IB不到36别硬冲。"</p>
+      <span class="source">&mdash; 小红书 cost-threshold post, 2026 (matches SNU national tuition in &sect;4.4 and the IB 36&ndash;41 band)</span>
+    </div>
+
+    <h3>14.1 What the signals add up to</h3>
+    <ul class="facts">
+      <li><strong>UIC is the community's favourite answer to "Korea in English."</strong> The framing "English track = UIC" recurs; KU International Studies and KAIST/POSTECH are the runner-ups. Cost is never the objection &mdash; value is the point.</li>
+      <li><strong>The cost story is real and celebrated.</strong> SKY at &yen;90K&ndash;140K/yr all-in vs UK/SG at &yen;200K+ is consistently framed as the reason to consider Korea seriously.</li>
+      <li><strong>The language wall is the honest counterweight.</strong> Korean-track students who underestimated TOPIK dominate the "劝退" (talk-you-out-of-it) threads; the English-track crowd has a different, sunnier tone.</li>
+      <li><strong>The job market after graduation is the third theme</strong> &mdash; D-10 extension welcomed, but the E-7 conversion and F-2 points are described as "the real test," with TOPIK fluency as the gate.</li>
+    </ul>
+
+    <h3>14.2 Verification caution</h3>
+    <p>As with the other dossiers, much "student experience" content in Chinese search results is agency marketing (新东方/启德/qiantum.xdf.cn, etc.). Quotes were selected only where they match verified figures elsewhere in this dossier (SNU dates from admissions.snu.ac.kr, KU test-removal notice from the official KU transfer/admissions PDF, Yonsei UIC tuition from the 2027 fee table, D-10 extension from MIA/immigration reporting). Treat every number as needing confirmation at decision time &mdash; Korean university admissions pages change more frequently than Western ones.</p>
+
+    <h2>15. Counselor Action List &mdash; What TEHS Should Do, and When</h2>
+    <table>
+      <thead><tr><th>#</th><th>Action</th><th>When</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="numeric">1</td><td><strong>Identify the Korea lane per student</strong> &mdash; English track (UIC/KU-Intl) vs Korean track (needs TOPIK). Only the English track is realistic for most TEHS students.</td><td>Year 12</td><td>Frames every downstream decision (language, essays, timeline).</td></tr>
+        <tr><td class="numeric">2</td><td><strong>Email UIC admissions about the English B / EMI question</strong> for TEHS (see &sect;7.4) &mdash; this is the one unresolved policy point on this page.</td><td>Before Sept (Round 1)</td><td>Determines whether a TEHS student needs TOEFL/IELTS for UIC or can rely on English-medium evidence.</td></tr>
+        <tr><td class="numeric">3</td><td><strong>Calendar the 2027 deadlines</strong> &mdash; SNU 6&ndash;9 Jul 2026, KU Aug&ndash;Sep, Yonsei Sep, UIC Round 1 to ~Oct.</td><td>Now</td><td>SNU's 3-day window makes calendar discipline critical.</td></tr>
+        <tr><td class="numeric">4</td><td><strong>Resolve the Spring-vs-Fall planning question</strong> &mdash; May-2027 graduates target Fall 2027 (apply spring 2027) or Spring 2028.</td><td>Year 12/13</td><td>The most common family confusion in Korea applications.</td></tr>
+        <tr><td class="numeric">5</td><td><strong>Budget the financial-proof deposit</strong> (~&yen;70K&ndash;100K held 30&ndash;90 days) into every Korea family plan.</td><td>Before visa application</td><td>It's shown, not spent &mdash; but the holding period is a real constraint.</td></tr>
+        <tr><td class="numeric">6</td><td><strong>Prepare UIC interview training</strong> for applicants &mdash; UIC is the only major English-track programme that interviews, and it's worth a third of the decision.</td><td>Before Dec (Round 1) / Jun (Round 2)</td><td>Students treat Korea as "no interview" (true for most schools) and arrive cold to UIC.</td></tr>
+        <tr><td class="numeric">7</td><td><strong>If any student takes the Korean track:</strong> plan 1&ndash;1.5 yrs at a language school (D-4) + TOPIK 4+ targeting.</td><td>Gap-year planning</td><td>TOPIK is the binding constraint; treat it as a real commitment.</td></tr>
+        <tr><td class="numeric">8</td><td><strong>Include GKS (KGSP) as a lottery-ticket layer</strong> for strong candidates &mdash; embassy track ~Feb&ndash;Mar, university track ~Sep.</td><td>Year 12/13</td><td>Full-ride + stipend; 7&ndash;10% acceptance; never the primary plan.</td></tr>
+        <tr><td class="numeric">9</td><td><strong>Calibrate the post-graduation talk</strong> &mdash; D-10 (3 yrs, no work right) &rarr; E-7 sponsor &rarr; F-2 points (TOPIK-weighted).</td><td>Ongoing</td><td>Korea's stay-system is language-weighted; families must know that before choosing Korea over Anglophone destinations.</td></tr>
+        <tr><td class="numeric">10</td><td><strong>D-2 visa logistics</strong> &mdash; consulate application (China), CoA, financial proof, ARC within 90 days, NHIS enrollment.</td><td>~2 months before term</td><td>Cheap but sequential; the deposit timing is the usual failure point.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="glossary">16. Glossary &mdash; Korea Application Acronyms</h2>
+    <p>Plain-English reference for the acronyms on this page. <em>Fees at 1 KRW &asymp; &yen;0.0054 (&#8361;1M &asymp; &yen;5,400; 31 Jul 2026).</em></p>
+
+    <h3>A. Universities &amp; programmes</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full name</th><th>Meaning for applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SKY</strong></td><td>Seoul National + Korea + Yonsei</td><td>The three most prestigious Korean universities (Seoul/Korea/Yonsei initialism).</td></tr>
+        <tr><td><strong>SNU</strong></td><td>Seoul National University</td><td>Flagship national university; cheapest tuition; hardest to enter.</td></tr>
+        <tr><td><strong>KU</strong></td><td>Korea University</td><td>SKY private; strong Law/Business/International Studies; internal Korean test ending 2027.</td></tr>
+        <tr><td><strong>UIC</strong></td><td>Underwood International College (Yonsei)</td><td>Korea's first fully English-taught liberal-arts college; ~15.8% acceptance; 300-point doc+interview selection.</td></tr>
+        <tr><td><strong>UD / HASS / ISE</strong></td><td>UIC divisions</td><td>Underwood Division (humanities/soc sci), Humanities Arts Social Sciences (applied), Integrated Science &amp; Engineering (STEM).</td></tr>
+        <tr><td><strong>GTSS</strong></td><td>Global Talent Special Screening (SNU)</td><td>SNU's international-admission system; Track I (non-Korean family) / Track II (foreign-schooled).</td></tr>
+        <tr><td><strong>GLC</strong></td><td>Global Basic Education Division (Yonsei)</td><td>First-year foundation unit for international freshmen on the Korean-medium track.</td></tr>
+        <tr><td><strong>KAIST / POSTECH</strong></td><td>Korea Advanced Institute of Science and Technology / Pohang University of Science and Technology</td><td>Specialist English-medium STEM universities; near-full scholarships; IB 40+ bar.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>B. Language &amp; admission</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full name</th><th>Meaning for applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TOPIK</strong></td><td>Test of Proficiency in Korean</td><td>National Korean-language test (levels 1&ndash;6); required for Korean-medium tracks (3 floor, 4&ndash;6 by field).</td></tr>
+        <tr><td><strong>TOPIK I / II</strong></td><td>&mdash;</td><td>TOPIK I = levels 1&ndash;2; TOPIK II = levels 3&ndash;6.</td></tr>
+        <tr><td><strong>어학당 (eo-hak-dang)</strong></td><td>Korean language school</td><td>University-affiliated Korean courses (e.g., Yonsei KLI, SNU LEI); the D-4 route to the Korean track.</td></tr>
+        <tr><td><strong>수능 (CSAT)</strong></td><td>College Scholastic Ability Test</td><td>Korean domestic university entrance exam &mdash; international applicants do NOT take it.</td></tr>
+        <tr><td><strong>CoA</strong></td><td>Certificate of Admission</td><td>University-issued document required for the D-2 visa.</td></tr>
+        <tr><td><strong>Personal statement / study plan</strong></td><td>&mdash;</td><td>The essays Korean universities weigh heavily in document review.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>C. Visas &amp; residency</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full name</th><th>Meaning for applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>D-2</strong></td><td>Student visa</td><td>The visa for degree study (D-2-1&ndash;D-2-8 by level).</td></tr>
+        <tr><td><strong>D-4</strong></td><td>Language-study visa</td><td>Visa for Korean language school.</td></tr>
+        <tr><td><strong>D-10</strong></td><td>Job-seeker visa</td><td>Post-graduation job search; <strong>3 years</strong> from 2026; no work right; D-2&rarr;D-10 first conversion exempt from points/financial proof.</td></tr>
+        <tr><td><strong>E-7</strong></td><td>Specific-activity work visa</td><td>Employer-sponsored work visa matching your degree; the D-10&rarr;job conversion target.</td></tr>
+        <tr><td><strong>F-2</strong></td><td>Points-based residence visa</td><td>80+ points; TOPIK scores count toward points.</td></tr>
+        <tr><td><strong>F-4</strong></td><td>Overseas-Korean visa</td><td>Not available to PRC mainland passport holders in the normal course.</td></tr>
+        <tr><td><strong>F-5</strong></td><td>Permanent residence</td><td>Long-term end-state after F-2.</td></tr>
+        <tr><td><strong>K-STAR</strong></td><td>Korea Science Talent Attraction &amp; Retention</td><td>2026 STEM fast-track: master's/PhD grads of 32 designated universities get F-2 via president's recommendation.</td></tr>
+        <tr><td><strong>ARC</strong></td><td>Alien Registration Card</td><td>In-Korea ID card for foreigners; register within 90 days of arrival.</td></tr>
+        <tr><td><strong>NHIS</strong></td><td>National Health Insurance Service</td><td>Mandatory Korean health insurance for D-2 holders staying 6+ months.</td></tr>
+        <tr><td><strong>NIIED</strong></td><td>National Institute for International Education</td><td>Ministry body running TOPIK and GKS.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>D. Scholarships &amp; money</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Full name</th><th>Meaning for applicants</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GKS (KGSP)</strong></td><td>Global Korea Scholarship</td><td>Government full-ride: tuition + &#8361;900K/mo + airfare + language training; 7&ndash;10% acceptance.</td></tr>
+        <tr><td><strong>KRW (&#8361;)</strong></td><td>South Korean won</td><td>Currency; &#8361;1M &asymp; &yen;5,400 (31 Jul 2026).</td></tr>
+        <tr><td><strong>Financial proof</strong></td><td>Bank balance certificate</td><td>~&yen;70K&ndash;100K shown (not paid) for the D-2 visa; held 30&ndash;90 days.</td></tr>
+        <tr><td><strong>Goshiwon / One-room</strong></td><td>&mdash;</td><td>Budget micro-room / standard studio rental; deposits matter in Korea (see &sect;12).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>17. Sources &amp; Method</h2>
+    <div class="sources">
+      <h3>Official / first-party (fact base)</h3>
+      <ul>
+        <li><a href="https://admission.snu.ac.kr" target="_blank" rel="noopener">SNU Office of Admissions &mdash; GTSS</a> &mdash; Spring 2027 dates (6&ndash;9 Jul 2026), fee KRW 70,000, Track I/II, language requirement (TOPIK 3 or TOEFL 80/IELTS 6.0), preliminary results 16 Oct 2026, Track II video interview 18 Sep 2026.</li>
+        <li><a href="https://oia.korea.ac.kr" target="_blank" rel="noopener">Korea University Office of International Affairs</a> &mdash; Spring 2026 application guide (4 Aug&ndash;1 Sep, docs 8 Sep, results 28 Nov, fee KRW 200,000); <strong>official notice that the internal Korean-level test is discontinued from Spring 2027</strong>; KU scholarship tiers (A/B/C with TOEFL/IELTS/TOPIK bars).</li>
+        <li><a href="https://admission.yonsei.ac.kr" target="_blank" rel="noopener">Yonsei Office of Admissions</a> &mdash; 2027 Spring timeline (app 1&ndash;17 Sep 2026, docs 30 Sep, results 4 Dec), application fee raise to KRW 200K&ndash;230K, GLC first-year structure, UIC application rounds, UIC tuition table (&#8361;8,416,000 yr-1 / &#8361;8,202,000 yr 2+).</li>
+        <li><a href="https://uic.yonsei.ac.kr" target="_blank" rel="noopener">Yonsei UIC</a> &mdash; divisions (UD/HASS/ISE), 300-point selection (doc 200 + interview 100), English proof options (TOEFL/IELTS/CEFR/IB English A/AP English), Songdo RC year, transfer credit for IB subjects.</li>
+        <li><a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener">Study in Korea (NIIED)</a> &mdash; GKS scholarship details, TOPIK structure, D-2 visa guidance, NHIS rules.</li>
+        <li><a href="https://www.hikorea.go.kr" target="_blank" rel="noopener">HiKorea</a> &mdash; D-2/D-4/D-10/E-7/F-2/F-5 visa framework, ARC, part-time work permission, 2026 D-10 extension to 3 years.</li>
+        <li><a href="https://www.qs.com" target="_blank" rel="noopener">QS World University Rankings 2026</a> &mdash; SNU #38, Yonsei #50, KU #61 (positioning only).</li>
+        <li>Korean Ministry of Justice / immigration news releases (2026) &mdash; D-10 extension (2&rarr;3 yrs), internship relaxation, K-STAR scheme (32 universities, F-2 via president's recommendation).</li>
+      </ul>
+
+      <h3>Community / social layer (directional, cross-checked)</h3>
+      <ul>
+        <li>知乎 &mdash; UIC overview &amp; "English track vs Korean track" threads; D-10 extension discussions; SKY cost comparisons (2025&ndash;26).</li>
+        <li>小红书 &mdash; IB-threshold posts (SNU "IB 36+ or don't push"), cost diaries, UIC student life, TOPIK study logs.</li>
+        <li>XDF / qiantum.xdf.cn (2026) &mdash; Korea study overview (costs &#8361;12&ndash;18万/yr, scholarship coverage 30&ndash;70%, D-10 extension summary). Used only where it matches official figures; agency marketing otherwise.</li>
+        <li>Korean sources &mdash; namu.wiki (Yonsei/UIC history &amp; structure), 입시CUBE ROI report (UIC curriculum, tuition ~&#8361;6.9&ndash;8.5M/semester, career tracks: Goldman Sachs, McKinsey, Google Korea, L'Or&eacute;al), on-boardkorea/krsnap dorm &amp; housing guides.</li>
+        <li>gotouniversity.com &mdash; KU aggregate (min IB ~30 for a chance; fee KRW 200,000) &mdash; treated as third-party, cross-checked.</li>
+      </ul>
+
+      <h3>Method &amp; confidence notes</h3>
+      <ul>
+        <li><strong>2027 dates:</strong> SNU Spring 2027 dates are official; Yonsei 2027 Spring dates are official; KU's are the verified 2026 cycle used as the model (KU publishes its 2027 guide separately). UIC dates are the verified 2026 rounds as the pattern. Confirm all on official portals.</li>
+        <li><strong>IB thresholds are community-aggregated</strong> (36&ndash;41 SKY English track; 30&ndash;36 KU; 34&ndash;38 mid-tier). Official positions: "no fixed cut-off; holistic review." Treat as calibration.</li>
+        <li><strong>Tuition:</strong> SNU national rates (same for foreigners) from published schedules; Yonsei UIC from the official 2027 fee table; KU/Yonsei regular private rates are ranges across published college schedules. 2027 rates may adjust.</li>
+        <li><strong>RMB conversions:</strong> 1 KRW &asymp; &yen;0.0054 (&#8361;1M &asymp; &yen;5,400), BOC mid-rate 31 Jul 2026. Re-check at decision time.</li>
+        <li><strong>Visa/pass figures</strong> from HiKorea/immigration guidance and 2026 change notices; the D-10 3-year extension and K-STAR are 2026 policy &mdash; verify current status when advising.</li>
+      </ul>
+    </div>
+
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      <p>Prepared for the TEHS International Division counselling office &mdash; Dan Chung. South Korea admissions dossier (English), 2026-07-31. All KRW figures converted at 1 KRW &asymp; &yen;0.0054 (BOC mid-rate, 31 Jul 2026); confirm current rates and official figures before advising families. Community quotes are directional signals, not statistics.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
+
+
+
+

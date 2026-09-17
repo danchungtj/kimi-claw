@@ -34,6 +34,9 @@ hk-admissions-notes/
 # Frankist/Sabbateanism research — local only (sensitive religious content)
 philosophers/frankist-sabbateanism/
 
+# Quiz data — local only
+quiz/
+
 # Local tool config & scratch
 .obsidian/
 .trae/

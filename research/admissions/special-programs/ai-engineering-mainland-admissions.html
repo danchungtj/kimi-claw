@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Engineer &amp; Data-Center Pathways — from IB in Tianjin to the AI industry | TEHS Admissions Research</title>
+<link rel="stylesheet" href="../../research.css">
+<style>
+  body { background: #0d1117; color: #e6edf3; font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  a { color: #58a6ff; }
+  .topnav { display: flex; gap: 1rem; font-size: 0.85rem; margin-bottom: 2rem; border-bottom: 1px solid #21262d; padding-bottom: 0.75rem; flex-wrap: wrap; }
+  .topnav a { text-decoration: none; opacity: 0.85; }
+  .topnav a.active { color: #f0d080; font-weight: 600; opacity: 1; }
+  .lang-toggle { display: inline-flex; gap: .5rem; align-items: center; }
+  .lang-toggle a { color: #8b949e; text-decoration: none; font-size: .85rem; padding: .25rem .5rem; border-radius: 4px; opacity: 1; }
+  .lang-toggle a:hover { color: #2dd4bf; }
+  .lang-toggle a.active { background: rgba(0, 212, 170, .2); color: #2dd4bf; }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: #8b949e; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  h2.sec { color: #f0d080; border-bottom: 2px solid #f0d080; padding-bottom: 0.4rem; margin: 2.5rem 0 1.25rem; font-size: 1.35rem; }
+  h2.sec .num { color: #58a6ff; margin-right: 0.5rem; }
+  h3 { color: #e6edf3; margin: 1.4rem 0 0.5rem; font-size: 1.05rem; }
+  p, li { font-size: 0.95rem; }
+  .directional { color: #d2a8ff; font-size: 0.85rem; font-style: italic; }
+  .highlight { color: #f0d080; font-weight: 600; }
+  sup { color: #58a6ff; font-size: 0.7em; }
+
+  .hero-bottom-line {
+    background: linear-gradient(135deg, #1a1408 0%, #2a2008 100%);
+    border: 1px solid #d4a84b;
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .hero-bottom-line h3 { color: #f0d080; margin: 0 0 0.75rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .hero-bottom-line p { margin: 0.5rem 0; }
+
+  .callout { border-radius: 10px; padding: 1.1rem 1.35rem; margin: 1.25rem 0; font-size: 0.95rem; }
+  .callout.teal { background: rgba(56, 139, 253, 0.08); border: 1px solid #388bfd; }
+  .callout.teal h4 { color: #58a6ff; margin: 0 0 0.5rem; }
+  .callout.yellow { background: rgba(212, 168, 75, 0.08); border: 1px solid #d4a84b; }
+  .callout.yellow h4 { color: #f0d080; margin: 0 0 0.5rem; }
+  .callout.red { background: rgba(248, 81, 73, 0.08); border: 1px solid #f85149; }
+  .callout.red h4 { color: #ff7b72; margin: 0 0 0.5rem; }
+  .callout ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+  .callout li { margin-bottom: 0.35rem; }
+
+  .school-block { border: 1px solid #30363d; border-radius: 10px; padding: 1.1rem 1.35rem; margin: 1.1rem 0; background: #161b22; }
+  .school-block h4 { margin: 0 0 0.5rem; font-size: 1rem; color: #e6edf3; }
+  .school-block h4 .flag { margin-right: 0.4rem; }
+  .school-block ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+  .school-block li { margin-bottom: 0.4rem; }
+
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; font-size: 0.88rem; }
+  th, td { border: 1px solid #30363d; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #161b22; color: #f0d080; font-weight: 600; }
+  tr:nth-child(even) td { background: #11161d; }
+
+  .quote-card { border-left: 4px solid #58a6ff; background: #161b22; padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.95rem; }
+  .quote-card .src { color: #8b949e; font-size: 0.8rem; margin-top: 0.4rem; }
+
+  .glossary { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1.2rem 1.4rem; margin: 1.5rem 0; }
+  .glossary h4 { color: #f0d080; margin: 0 0 0.75rem; }
+  .glossary p { margin: 0.35rem 0; font-size: 0.9rem; }
+  .glossary strong { color: #58a6ff; }
+
+  .src-list { font-size: 0.85rem; }
+  .src-list li { margin-bottom: 0.45rem; color: #8b949e; }
+  .src-list a { color: #58a6ff; }
+
+  .io-row { margin: 1.1rem 0 1.5rem; }
+  .io-row h4 { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: #8b949e; margin: 0 0 0.5rem; }
+  .io {
+    display: inline-block;
+    background: rgba(88, 166, 255, 0.08);
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    color: #58a6ff;
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    text-decoration: none;
+    margin: 0.15rem 0.35rem 0.15rem 0;
+    white-space: nowrap;
+  }
+  .io:hover { background: rgba(88, 166, 255, 0.18); }
+  .io.pf { border-color: rgba(212, 168, 75, 0.5); color: #f0d080; background: rgba(212, 168, 75, 0.08); }
+  .io.pf:hover { background: rgba(212, 168, 75, 0.16); }
+
+  .tier { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.55rem; border-radius: 3px; font-weight: 600; letter-spacing: 0.03em; margin-right: 0.4rem; }
+  .tier.stretch { background: rgba(88, 166, 255, 0.15); color: #79c0ff; border: 1px solid rgba(88, 166, 255, 0.4); }
+  .tier.comp { background: rgba(212, 168, 75, 0.15); color: #f0d080; border: 1px solid rgba(212, 168, 75, 0.4); }
+  .tier.real { background: rgba(63, 185, 80, 0.15); color: #7ee787; border: 1px solid rgba(63, 185, 80, 0.4); }
+  .tier.safe { background: rgba(139, 148, 158, 0.15); color: #b1bac4; border: 1px solid rgba(139, 148, 158, 0.4); }
+
+  .campus-block {
+    background: rgba(88, 166, 255, 0.05);
+    border: 1px dashed #3a6aa6;
+    border-radius: 8px;
+    padding: 1rem 1.3rem;
+    margin: 1.2rem 0 1.6rem;
+  }
+  .campus-block h4 { color: #58a6ff; margin: 0 0 0.5rem; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .campus-block ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+  .campus-block li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+  .campus-block strong { color: #e6edf3; }
+
+  .path-table td { font-size: 0.85rem; }
+  .path-step { color: #58a6ff; font-weight: 600; }
+
+  footer { margin-top: 3rem; color: #8b949e; font-size: 0.8rem; border-top: 1px solid #21262d; padding-top: 1rem; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="../index.html">← Admissions Index</a>
+  <a href="art-programs-mainland-admissions.html">Art Programs</a>
+  <a href="music-piano-mainland-admissions.html">Music &amp; Piano</a>
+  <a href="ai-engineering-mainland-admissions.html" class="active">AI Engineering</a>
+  <span class="lang-toggle"><a href="ai-engineering-mainland-admissions.html" class="active">English</a><a href="ai-engineering-mainland-admissions-zh.html">中文</a></span>
+</div>
+
+<h1>AI Engineer &amp; Data-Center Pathways</h1>
+<p class="subtitle">The realistic route from an IB Diploma in Tianjin to a career in the AI industry — bachelor's in Asia/UK/Australia, then master's and PhD in China where the AI industry is strongest. For TEHS IB Diploma students (Chinese passport, no gaokao). <strong>23 sources, verified.</strong></p>
+
+<div class="hero-bottom-line">
+  <h3>Bottom Line</h3>
+  <p><strong>The realistic TEHS pathway is a 3-stage ladder, not a single university.</strong> Stage 1 — a bachelor's in Computer Science / Computer Engineering / AI / Data Science in <strong>Hong Kong, Singapore, UK or Australia</strong> (application-based, IB-recognised). Stage 2 — a master's or PhD back in <strong>China or Hong Kong</strong>, where the AI industry, 大模型 (large-model) labs and the 东数西算 data-center build-out are hiring faster than anywhere else. Stage 3 — a job as an <strong>AI/ML engineer</strong> or an <strong>AI-infrastructure / data-center engineer</strong>.</p>
+  <p><strong>Three hard truths every TEHS family should know:</strong></p>
+  <ul>
+    <li><strong>China's "international student" track is closed to mainland Chinese passport holders</strong> — the 教外函〔2020〕12号 rules require a foreign passport held 4+ years with 2+ years of foreign residence. TEHS students cannot enter Tsinghua/PKU/SJTU via the international route; China re-enters the picture at the <strong>master's/PhD stage</strong>, through application-based channels (中外合作办学, 申请考核制 PhD) that do not require the national exam.<sup>[1][2][14]</sup></li>
+    <li><strong>This page is calibrated to TEHS's real IB distribution</strong> (median 28.5, mean 29.6, only ~8% at 37+). "Stretch" schools (NUS CS, Imperial, Edinburgh) are listed so students see the ceiling; the <strong>realistic core</strong> — CityU, PolyU, UNSW/Monash pathways, Liverpool/Surrey, and the UK/AU foundation routes — is where most TEHS admits will actually land.</li>
+    <li><strong>AI careers reward the degree + the ladder, not just the brand.</strong> Chinese employers now filter heavily for <strong>hard skills</strong> (LLM agentic workflows, RAG, distributed training, GPU/HPC operations) — a strong master's in China/HK after a solid overseas bachelor's outcompetes a mid-tier bachelor's alone.<sup>[22][23]</sup></li>
+  </ul>
+</div>
+
+<h2 class="sec"><span class="num">0.</span>At a glance — the 3-stage ladder</h2>
+<table>
+  <tr>
+    <th>Stage</th>
+    <th>Where</th>
+    <th>What to study</th>
+    <th>IB reality (TEHS)</th>
+    <th>Cost anchor (RMB/yr)</th>
+  </tr>
+  <tr>
+    <td><span class="path-step">Stage 1 — Bachelor's</span></td>
+    <td>HK / SG / UK / AU (application-based)</td>
+    <td>CS, Computer Engineering, AI, Data Science (Math AA HL is the gate subject)</td>
+    <td>Stretch 37–40+ · Competitive 34–37 · <strong>Realistic 30–34</strong> · Safety 27–30/foundation</td>
+    <td>¥160K–¥340K/yr</td>
+  </tr>
+  <tr>
+    <td><span class="path-step">Stage 2 — Master's</span></td>
+    <td>China (中外合作: XJTLU/UNNC/CUHK-SZ/HKUST-GZ) or HK (HKUST/HKU/CUHK)</td>
+    <td>MSc/MEng AI, Data Science, Computing — <strong>no 考研 (national exam) needed</strong></td>
+    <td>Application-based: BSc grades + IELTS 6.5 + portfolio/projects</td>
+    <td>¥100K–¥350K total</td>
+  </tr>
+  <tr>
+    <td><span class="path-step">Stage 3 — PhD or industry</span></td>
+    <td>China (申请考核制 PhD: Tsinghua/PKU/SJTU/USTC/HIT) or HK (HKUST-GZ/HKU PhD) or straight to work</td>
+    <td>AI/ML research PhD (funded ¥4K–6K/mo stipend typical) OR industry: 大模型 labs, AI infra, data centers</td>
+    <td>Master's + research output; USTC 海外直博 accepts strong overseas bachelor's directly</td>
+    <td>PhD stipend-funded; jobs ¥20K–60K/mo</td>
+  </tr>
+</table>
+
+<div class="callout yellow">
+  <h4>How to read this page</h4>
+  <ul>
+    <li>§1 explains the <strong>structural truth</strong> about China access — read it before the country lists.</li>
+    <li>§2 splits the goal into <strong>two career tracks</strong> (AI/ML engineer vs AI-infrastructure engineer) — pick a track, then read the matching country sections (§3–§6).</li>
+    <li>§7–§8 are the <strong>China master's/PhD</strong> pay-off — the part most Chinese families miss.</li>
+    <li>§9–§12 cover the job market, IELTS, costs and what Chinese students say on social media.</li>
+  </ul>
+</div>
+
+<h2 class="sec"><span class="num">1.</span>The structural truth about "China" — read this first</h2>
+
+<p>Every family asks the same question: <em>"Can my child study AI in China directly?"</em> The answer is subtle, and getting it wrong wastes a year of applications.</p>
+
+<div class="callout red">
+  <h4>Rule that shapes everything: the international-student track is closed to mainland Chinese passport holders</h4>
+  <p>Since <strong>1 Jan 2021</strong>, the Ministry of Education's 教外函〔2020〕12号 rules govern who may enter Chinese universities as an "international student." For someone of Chinese origin, the requirement is a <strong>foreign passport held 4+ years AND 2+ years of actual foreign residence</strong> before application.<sup>[1]</sup> An IB Diploma from TEHS in Tianjin does not qualify. There is <strong>no gaokao and no international route</strong> for a mainland-passport TEHS student into a mainland Chinese bachelor's program.</p>
+  <p><strong>What this means:</strong> China is a <strong>master's/PhD destination</strong> for TEHS students, not a bachelor's destination. The bachelor's must happen in Hong Kong SAR (which is China but has a separate admissions system), Singapore, UK, Australia — or the Sino-foreign universities' <em>postgraduate</em> programs.</p>
+</div>
+
+<p>The good news: at the <strong>graduate stage the door swings wide open</strong>. Three application-based channels into China/HK exist that need <strong>no 考研 (national postgraduate exam)</strong> and no gaokao:</p>
+
+<table>
+  <tr>
+    <th>Channel</th>
+    <th>What it is</th>
+    <th>Who it's for</th>
+    <th>Key fact</th>
+  </tr>
+  <tr>
+    <td><strong>中外合作办学 postgraduate</strong> (XJTLU 西交利物浦, UNNC 宁波诺丁汉, CUHK-SZ 港中深, HKUST-GZ 港科广)</td>
+    <td>Application-based master's/MPhil/PhD on mainland soil, English-taught, foreign degree awarded</td>
+    <td>TEHS grads with a bachelor's + IELTS 6.5</td>
+    <td>XJTLU master's explicitly <strong>waives the national entrance exam</strong> for Chinese applicants<sup>[14]</sup>; HKUST-GZ funds MPhil/PhD students a stipend of ¥10K–15K/mo<sup>[11][12]</sup></td>
+  </tr>
+  <tr>
+    <td><strong>HK SAR postgraduate</strong> (HKUST/HKU/CUHK/PolyU/CityU)</td>
+    <td>Application-based MSc/MPhil/PhD in HK; the world's gateway between China and the West</td>
+    <td>Any TEHS grad; HK MSc AI = 1 year, application + interview</td>
+    <td>HKUST MSc AI 2026–27 fee HK$400,000 (≈¥348,000) for the full programme<sup>[10]</sup>; PhD students typically fully funded (HK$18K+/mo)</td>
+  </tr>
+  <tr>
+    <td><strong>申请考核制 PhD at mainland research universities</strong> (Tsinghua/PKU/SJTU/Zhejiang/USTC/HIT)</td>
+    <td>The PhD application-assessment system that replaced the old written exam at 90%+ of 双一流 universities</td>
+    <td>TEHS grads with a master's (or an excellent overseas bachelor's — see USTC 海外直博)</td>
+    <td>No written exam — <strong>materials + interview</strong>; foreign degrees need 留服认证 (CSCSE credential evaluation)<sup>[15][16]</sup></td>
+  </tr>
+</table>
+
+<div class="quote-card">
+  "For a mainland Chinese passport holder, the most efficient AI route is: overseas bachelor's → Chinese/HK master's or PhD → China AI industry. The overseas bachelor's gives you the English, the math and the brand; the Chinese master's/PhD gives you the network, the 大模型 labs and the 应届生 (new-graduate) hiring pipeline."
+  <div class="src">— TEHS counselor's framing, consistent with 智联招聘 2026 AI 人才报告 and current 小红书/知乎 discussions<sup>[20][23]</sup></div>
+</div>
+
+<p><strong>The Math AA HL gate.</strong> Every CS/AI/CE program on this page requires <strong>HL Mathematics: Analysis &amp; Approaches</strong> at a minimum grade (typically 5–7, and the top UK schools demand Math AA HL 6–7). TEHS offers Math AA HL/SL — students aiming at any of these programs must be on the HL track. A second science (Physics for CE/data-centers, or Chemistry) is required by the engineering programs.<sup>[3][5][8][9]</sup></p>
+
+<h2 class="sec"><span class="num">2.</span>Pick your track: AI/ML engineer vs AI-infrastructure (data-center) engineer</h2>
+
+<p>Dan asked about <em>both</em> "AI engineer" and "computer engineering to work at data centers." These are two different careers with different bachelor's programs. TEHS students should pick a track in Grade 11 — the subject choices diverge.</p>
+
+<table class="path-table">
+  <tr>
+    <th></th>
+    <th>Track A — AI/ML Engineer</th>
+    <th>Track B — AI-Infrastructure / Data-Center Engineer</th>
+  </tr>
+  <tr>
+    <td><strong>What you actually do</strong></td>
+    <td>Build and ship models: LLM fine-tuning, agentic workflows, RAG pipelines, computer vision, recommender systems; MLOps</td>
+    <td>Build and run the hardware: GPU clusters, HPC, servers, cooling, power, networking; data-center O&amp;M (运维) and capacity planning</td>
+  </tr>
+  <tr>
+    <td><strong>Bachelor's majors</strong></td>
+    <td>Computer Science, Artificial Intelligence, Data Science, Applied Math + CS double</td>
+    <td>Computer Engineering, Electronic Engineering, Electrical Engineering, CS with systems focus, Mechanical/Energy for cooling</td>
+  </tr>
+  <tr>
+    <td><strong>Key IB subjects</strong></td>
+    <td>Math AA HL (5–7); Physics or CS helpful; Economics/Math for AI+Business hybrid</td>
+    <td>Math AA HL (5–7); <strong>Physics HL strongly recommended</strong> — the top CE programs require it</td>
+  </tr>
+  <tr>
+    <td><strong>Where the jobs are (China)</strong></td>
+    <td>大模型 companies (DeepSeek, Moonshot, Zhipu, Baidu, Alibaba, Tencent, ByteDance), AI startups, banks</td>
+    <td>东数西算 8 national computing hubs, China Telecom/Mobile/Unicom data centers, GDS/万国数据, VNET/世纪互联, Huawei/浪潮 hardware</td>
+  </tr>
+  <tr>
+    <td><strong>2026 market signal</strong></td>
+    <td>AI positions +87% YoY in 2026 H1; AI share of new-economy jobs jumped 2.29% → 26.23%; fresh AI grad avg ¥18.5K/mo, master's ¥28K/mo, PhD ¥45K/mo<sup>[22]</sup></td>
+    <td>HPC engineer supply-demand ratio fell from 0.99 → 0.26 (7 jobs per candidate); national data-center market &gt;¥300bn, growing &gt;25%/yr; O&amp;M talent demand +30%/yr<sup>[23]</sup></td>
+  </tr>
+</table>
+
+<div class="callout teal">
+  <h4>Counselor note</h4>
+  <p><strong>Track B is the overlooked realistic option.</strong> Data-center engineering has a talent shortage so severe that demand massively outstrips supply, the programs overlap heavily with CS (so the degree stays versatile), and entry bars at the same school are usually 2–4 IB points lower than pure CS. A TEHS student at 30–32 IB can realistically land a solid Computer Engineering program, then ride the 东数西算 build-out into a well-paid infrastructure career — without fighting the 40-point CS crowd.<sup>[23]</sup></p>
+</div>
+
+<h2 class="sec"><span class="num">3.</span>🇭🇰 Hong Kong — the realistic core and the "China-adjacent" bachelor's</h2>
+
+<p>Hong Kong is where the 3-stage ladder starts for most TEHS students: <strong>application-based admissions</strong> (non-JUPAS for mainland international-qualification students), English-medium, IB-recognised, 1-hour flight from home, and a degree that China's 留服认证 recognises instantly. All five research universities have strong CS/engineering schools.</p>
+
+<div class="callout red">
+  <h4>Two different systems, one region</h4>
+  <p><strong>HK SAR universities</strong> (HKUST, HKU, CUHK, PolyU, CityU, Lingnan, EdUHK) admit mainland students <strong>by application</strong> using IB/SAT/A-Level — no gaokao, no 考研. <strong>HKUST-GZ (Guangzhou, mainland soil)</strong> is different: its undergraduate entry for mainland Chinese passport holders is gaokao-based (same wall as §1), but its <strong>MPhil/PhD/MSc are application-based</strong> — that's why it appears again in §7–§8.</p>
+</div>
+
+<h3>Tier map — HK CS/AI/CE (IB total, application-based non-JUPAS)</h3>
+<table>
+  <tr>
+    <th>Tier</th>
+    <th>Schools &amp; programmes</th>
+    <th>IB bar (2026)</th>
+    <th>Notes for TEHS</th>
+  </tr>
+  <tr>
+    <td><span class="tier stretch">STRETCH</span></td>
+    <td>HKU — BEng/BSc CS, AI &amp; Data Science; HKUST — BEng CS, AI</td>
+    <td>~38–42</td>
+    <td>Math AA HL 6+ expected; single-digit % of TEHS cohort realistically reaches this</td>
+  </tr>
+  <tr>
+    <td><span class="tier comp">COMPETITIVE</span></td>
+    <td>HKUST — BEng Computer Engineering, Electronic Eng; CUHK — CS, CE, IE; HKU — Engineering (broad)</td>
+    <td>~34–37</td>
+    <td>CUHK/HKUST engineering is the sweet spot for mid-30s students</td>
+  </tr>
+  <tr>
+    <td><span class="tier real">REALISTIC</span></td>
+    <td><strong>CityU</strong> — BSc CS, Data Science, Electronic Eng; <strong>PolyU</strong> — BSc CS, CE; EdUHK — AI &amp; EduTech</td>
+    <td>~30–34 (CityU min 30 Advanced Standing I)</td>
+    <td><strong>The realistic core for most TEHS applicants</strong> — strong alumni networks, scholarships, co-op</td>
+  </tr>
+</table>
+
+<div class="school-block">
+  <h4><span class="flag">🇭🇰</span> CityU — the realistic anchor</h4>
+  <ul>
+    <li><strong>BSc Computer Science / Data Science / Computer Engineering</strong> — IB 30+ (Advanced Standing I), Math HL or SL with strong grade; IELTS 6.5.<sup>[7]</sup></li>
+    <li>Non-JUPAS timeline: applications open late Sept; <strong>Early Round 15 Nov</strong>, Main Round 15 Jan.<sup>[7]</sup></li>
+    <li>Tuition ≈ HK$190,000/yr ≈ <strong>¥165,300</strong> (2026–27 non-local rate).<sup>[7]</sup></li>
+  </ul>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇭🇰</span> PolyU — engineering strength, IB 30–34</h4>
+  <ul>
+    <li><strong>BSc Computer Science / BEng Computer Engineering / BEng AI</strong> — non-JUPAS IB ~30–34; Math AA HL preferred.<sup>[7]</sup></li>
+    <li>PolyU runs the region's biggest co-op (校企协作教育) — a real plus for data-center and software employers.</li>
+    <li>Tuition ≈ HK$190,000/yr ≈ <strong>¥165,300</strong>.</li>
+  </ul>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇭🇰</span> HKUST / HKU / CUHK — the stretch tier</h4>
+  <ul>
+    <li><strong>HKUST</strong>: BEng CS / AI, BEng Computer Engineering — IB ~36–40 competitive; strong math + science record required.<sup>[9]</sup></li>
+    <li><strong>HKU</strong>: BEng (CS), BSc (AI &amp; Data Science) — IB ~38+ typical for offers; HKU Engineering is broader-entry and slightly more forgiving.<sup>[9]</sup></li>
+    <li><strong>CUHK</strong>: CS / CE / IE — IB ~34–37; CUHK's engineering school is underrated and admits more TEHS-range students than HKU/HKUST.<sup>[9]</sup></li>
+    <li>All three: tuition ≈ HK$190,000–200,000/yr ≈ <strong>¥165K–174K</strong>.</li>
+  </ul>
+</div>
+
+<div class="io-row">
+  <h4>Key official pages — Hong Kong</h4>
+  <a class="io pf" href="https://www.cityu.edu.hk/admo/admissions/international-qualifications" target="_blank">CityU — international qualifications (IB)</a>
+  <a class="io pf" href="https://www.cs.cityu.edu.hk/" target="_blank">CityU — Dept of Computer Science</a>
+  <a class="io pf" href="https://www.polyu.edu.hk/study" target="_blank">PolyU — admissions</a>
+  <a class="io pf" href="https://admission.hkust.edu.hk/international-qualifications" target="_blank">HKUST — international qualifications</a>
+  <a class="io pf" href="https://admissions.hku.hk/" target="_blank">HKU — international admissions</a>
+  <a class="io pf" href="https://admission.cuhk.edu.hk/" target="_blank">CUHK — international admissions</a>
+  <a class="io" href="https://www.eduhk.hk/acadprog/" target="_blank">EdUHK — programmes</a>
+</div>
+
+<h2 class="sec"><span class="num">4.</span>🇸🇬 Singapore — world-class but a small, competitive market</h2>
+
+<p>NUS and NTU are consistently top-10 globally for CS, and Singapore's AI/data-center ecosystem (AWS/GCP/Azure APAC hubs) is booming. But Singapore admits very few international students per cohort, the bars are the highest on this page, and tuition for international students is high (though the MOE Tuition Grant can cut it roughly in half in exchange for a 3-year work bond).</p>
+
+<table>
+  <tr>
+    <th>Tier</th>
+    <th>Schools &amp; programmes</th>
+    <th>IB bar (2026)</th>
+    <th>Notes for TEHS</th>
+  </tr>
+  <tr>
+    <td><span class="tier stretch">STRETCH</span></td>
+    <td>NUS — CS / CE; NTU — CS / AI / CE</td>
+    <td>~40–42 (NUS CS); NTU CS ~38–40 with HL Math + HL Phys/CS</td>
+    <td>The single hardest row on this page; realistically for the top ~3% of a TEHS cohort. NUS CS needs Math AA HL with near-top scores.<sup>[8]</sup></td>
+  </tr>
+  <tr>
+    <td><span class="tier comp">COMPETITIVE</span></td>
+    <td>NTU — Computer Engineering, EE (slightly lower than CS); SUTD — engineering/AI design</td>
+    <td>~34–37</td>
+    <td>NTU CE with Math HL + Physics HL is the realistic SG target for strong TEHS students<sup>[8]</sup></td>
+  </tr>
+</table>
+
+<div class="school-block">
+  <h4><span class="flag">🇸🇬</span> NUS / NTU specifics</h4>
+  <ul>
+    <li><strong>NUS Computing</strong> (CS, Information Systems, Data Science): IB ~40–42 realistic for CS; IELTS 6.5. Tuition ≈ S$40,500/yr (≈<strong>¥213,840</strong>) with Tuition Grant, more without.<sup>[8]</sup></li>
+    <li><strong>NTU School of Computer Science &amp; Engineering</strong>: CS requires HL Math (AA) + HL Physics or CS; IB ~38–40; CE slightly lower. Tuition ≈ S$40,500/yr with TG.<sup>[8]</sup></li>
+    <li>Both are <strong>application-only</strong> (no exams for IB holders) with intake in August; apply Oct–Mar of the year before.<sup>[8]</sup></li>
+    <li><strong>The honest TEHS verdict:</strong> Singapore is a "one-in-a-cohort" stretch target. Plan for HK/UK/AU as the real options; treat NUS/NTU as the aspirational applications.</li>
+  </ul>
+</div>
+
+<div class="io-row">
+  <h4>Key official pages — Singapore</h4>
+  <a class="io pf" href="https://www.comp.nus.edu.sg/" target="_blank">NUS Computing</a>
+  <a class="io pf" href="https://www.ntu.edu.sg/computing" target="_blank">NTU — College of Computing &amp; Data Science</a>
+  <a class="io pf" href="https://www.sutd.edu.sg/" target="_blank">SUTD</a>
+  <a class="io" href="https://www.moe.gov.sg/financial-matters/tuition-grant" target="_blank">MOE Tuition Grant (bond)</a>
+</div>
+
+<h2 class="sec"><span class="num">5.</span>🇬🇧 UK — the deepest market, tiered honestly</h2>
+
+<p>The UK has the largest choice of CS/AI/CE programs, and — unlike SG — its universities actively recruit international IB students with clear published bars. TEHS families often over-focus on Imperial/UCL; the realistic Russell-Group-plus tier (Manchester, Edinburgh, Birmingham, Leeds, Sheffield, Queen Mary, Liverpool, Surrey) is where TEHS admits land, and the UK's <strong>foundation-year routes</strong> are the honest safety net for 27–30 IB students.</p>
+
+<div class="callout yellow">
+  <h4>Two UK rules that change the plan</h4>
+  <ul>
+    <li><strong>Math AA HL 6–7 is the real gate at top schools.</strong> Edinburgh BEng CS G401 asks IB 43 (777 at HL) down to 34 (655) with <strong>Math AA HL 6</strong>; Manchester BSc CS asks <strong>IB 38 with 7,7,6 at HL including Math AA HL 7</strong>.<sup>[3][5]</sup> A TEHS student with Math AA HL 5 is locked out of the top tier regardless of total points.</li>
+    <li><strong>Foundation years are the underrated safety net.</strong> Manchester runs BSc CS with an Integrated Foundation Year at <strong>IB 35 (6,6,5 at HL)</strong> — a full grade band lower than the standard offer — and many other universities (Surrey, QMUL, Sussex, Kent) run similar routes into CS/AI.<sup>[6]</sup></li>
+  </ul>
+</div>
+
+<table>
+  <tr>
+    <th>Tier</th>
+    <th>Schools &amp; programmes</th>
+    <th>IB bar (2026)</th>
+    <th>Notes for TEHS</th>
+  </tr>
+  <tr>
+    <td><span class="tier stretch">STRETCH</span></td>
+    <td>Imperial — Computing; UCL — CS; Edinburgh — BEng CS/AI; Cambridge/Oxford (CS)</td>
+    <td>38–43 (Edinburgh 34–43 range; Imperial ~38–40; Oxford/Cambridge ~40–42 + tests)</td>
+    <td>Edinburgh's 34–655 bottom is reachable for top-TEHS; Oxford/Cambridge add entrance tests (TMUA/CSAT) — see Test Prep section</td>
+  </tr>
+  <tr>
+    <td><span class="tier comp">COMPETITIVE</span></td>
+    <td>Manchester — BSc CS; Warwick — CS; Bristol — CS; Birmingham/Leeds/Sheffield — CS/CE</td>
+    <td>~34–38 (Manchester 38/7,7,6)</td>
+    <td>Manchester is the single best UK value for strong TEHS students (top-20 globally, foundation fallback)</td>
+  </tr>
+  <tr>
+    <td><span class="tier real">REALISTIC</span></td>
+    <td>Liverpool — CS/CE; Surrey — CS/AI; Queen Mary (QMUL) — CS; Nottingham — CS; Exeter/UEA/Sussex — CS</td>
+    <td>~30–34</td>
+    <td>Surrey has a dedicated AI degree + placement year; strong scholarship culture for internationals</td>
+  </tr>
+  <tr>
+    <td><span class="tier safe">SAFETY / FOUNDATION</span></td>
+    <td>Manchester CS Integrated Foundation Year; Surrey/Sussex/Kent foundation routes; INTO/Kaplan pathway colleges at partner universities</td>
+    <td>~27–30</td>
+    <td>The honest safety net; 1 extra year, guaranteed progression with pass grades</td>
+  </tr>
+</table>
+
+<div class="school-block">
+  <h4><span class="flag">🇬🇧</span> Verified bars on the realistic tier</h4>
+  <ul>
+    <li><strong>Edinburgh BEng CS (G401)</strong>: IB 43/777 → 34/655, <strong>Math AA HL 6</strong>, SL English 5; IELTS 6.5 (5.5 each). Tuition ≈ £37,300/yr (2026–27) ≈ <strong>¥340,000</strong>.<sup>[3]</sup></li>
+    <li><strong>Edinburgh BEng Electronics &amp; Computer Science (G404)</strong>: IB 43/777 → 34/655, Math AA HL 6, Physics HL 5; a <strong>Track B (data-center) favourite</strong>.<sup>[4]</sup></li>
+    <li><strong>Manchester BSc CS</strong>: IB 38, 7,7,6 at HL incl <strong>Math AA HL 7</strong>; IELTS 6.5. Tuition ≈ £32,000/yr ≈ <strong>¥292,000</strong>.<sup>[5]</sup></li>
+    <li><strong>Manchester CS with Integrated Foundation Year</strong>: IB 35, 6,6,5 at HL; IELTS 6.0. Tuition ≈ £29,000/yr.<sup>[6]</sup></li>
+    <li><strong>Liverpool BSc CS</strong>: IB ~32–34; IELTS 6.0–6.5. Tuition ≈ £27,000/yr ≈ <strong>¥246,000</strong>.</li>
+    <li><strong>Surrey BSc AI / CS</strong>: IB ~32–34 + placement year; IELTS 6.0–6.5. Tuition ≈ £24,000–26,000/yr ≈ <strong>¥219K–237K</strong>.</li>
+  </ul>
+</div>
+
+<div class="callout teal">
+  <h4>UK application mechanics (the 5-choice system)</h4>
+  <ul>
+    <li>UCAS: <strong>5 choices, one personal statement</strong> (2026 onward: 3-question structure), deadline 31 Jan for equal consideration; Oxford/Cambridge and Imperial are 15 Oct.</li>
+    <li>Use the choices strategically: 1 stretch + 2 competitive + 1 realistic + 1 foundation/safety is the TEHS pattern that works.</li>
+    <li>No portfolio or 实技 for CS — but a <strong>coding project (GitHub), a competition (UK Bebras/牛津 computing challenge) or a summer programme</strong> is what makes offers convert.</li>
+  </ul>
+</div>
+
+<div class="io-row">
+  <h4>Key official pages — UK</h4>
+  <a class="io pf" href="https://study.ed.ac.uk/programmes/undergraduate/2026/58-computer-science" target="_blank">Edinburgh — BEng CS</a>
+  <a class="io pf" href="https://study.ed.ac.uk/programmes/undergraduate/654-electronics-and-computer-science/entry-requirements" target="_blank">Edinburgh — Electronics &amp; CS entry</a>
+  <a class="io pf" href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/00560/bsc-computer-science/" target="_blank">Manchester — BSc CS</a>
+  <a class="io pf" href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/12952/bsc-computer-science-with-an-integrated-foundation-year/" target="_blank">Manchester — CS Foundation Year</a>
+  <a class="io pf" href="https://www.surrey.ac.uk/undergraduate-courses/artificial-intelligence" target="_blank">Surrey — BSc AI</a>
+  <a class="io" href="https://www.liverpool.ac.uk/study/undergraduate/courses/computer-science-bsc/" target="_blank">Liverpool — BSc CS</a>
+  <a class="io" href="https://www.ucas.com/undergraduate/ucas-undergraduate-entry-requirements" target="_blank">UCAS — entry requirements hub</a>
+</div>
+
+<h2 class="sec"><span class="num">6.</span>🇦🇺 Australia — flexible entry, 3-year degrees, strong Track B options</h2>
+
+<p>Australia is the most forgiving of the big English destinations: universities publish <strong>ATAR/IB equivalents</strong>, admit on predicted scores, run <strong>February and July intakes</strong>, and offer 3-year BSc degrees (honours optional) plus clear <strong>diploma/pathway routes</strong> into second-year for students below direct entry. The Group of Eight (Go8) universities are all strong in CS; Monash and UNSW are the TEHS sweet spots for CS/CE, and Australia's data-center/AI investment (US hyperscalers building in Sydney/Melbourne) supports Track B careers too.</p>
+
+<table>
+  <tr>
+    <th>Tier</th>
+    <th>Schools &amp; programmes</th>
+    <th>IB bar (2026)</th>
+    <th>Notes for TEHS</th>
+  </tr>
+  <tr>
+    <td><span class="tier comp">COMPETITIVE</span></td>
+    <td>Melbourne — BSc CS/DS (3yr); UNSW — BSc CS / BE Computer Eng; Sydney — CS; ANU — CS (canberra, AI focus)</td>
+    <td>~33–37 (UNSW BSc CS 2026 IB 37)</td>
+    <td>UNSW CS is the strongest CS-by-reputation in AU; ANU is the AI-lab capital (national AI centre)</td>
+  </tr>
+  <tr>
+    <td><span class="tier real">REALISTIC</span></td>
+    <td><strong>Monash</strong> — BSc CS / BE CE (Melbourne); Queensland — CS; UNSW — BSc with pathway; Adelaide — CS/CE</td>
+    <td>~28–33 (Monash IB ≈ 31–33)</td>
+    <td><strong>Monash is the realistic AU anchor</strong> — big Chinese alumni base, AI institute, co-op</td>
+  </tr>
+  <tr>
+    <td><span class="tier safe">SAFETY / PATHWAY</span></td>
+    <td>Monash Diploma of CS (pathway to 2nd year); UTS/RMIT — BSc CS/CE; Wollongong/Deakin/La Trobe — CS; TAFE/Foundation</td>
+    <td>~26–30 (diploma route)</td>
+    <td>Diploma pathways guarantee progression into 2nd year with pass grades — the AU safety net</td>
+  </tr>
+</table>
+
+<div class="school-block">
+  <h4><span class="flag">🇦🇺</span> Verified bars on the AU route</h4>
+  <ul>
+    <li><strong>UNSW BSc Computer Science (2026)</strong>: IB 37; IELTS 6.5 (6.0 each); 3 years. Tuition ≈ A$49,000/yr ≈ <strong>¥233,200</strong> (A$1 = ¥4.76, 央行中间价 3 Aug 2026).<sup>[18][19]</sup></li>
+    <li><strong>Monash BSc CS</strong>: IB ≈ 31–33 (ATAR 80–85 equiv); IELTS 6.5; 3 years. Tuition ≈ A$45,000/yr ≈ <strong>¥214,200</strong>.<sup>[17]</sup></li>
+    <li><strong>Melbourne BSc CS</strong>: IB ≈ 33–36; 3-year "Melbourne Curriculum" bachelor's + optional honours/master's. Tuition ≈ A$51,000/yr ≈ <strong>¥242,800</strong>.</li>
+    <li><strong>Adelaide / UTS / RMIT CS</strong>: IB ≈ 28–32; entry scholarships common; Tuition ≈ A$40K–46K/yr ≈ <strong>¥190K–219K</strong>.</li>
+    <li><strong>Track B note:</strong> Monash and UNSW both offer BE Computer Engineering / EE with the same math gate and slightly more forgiving bars than CS — the AU equivalent of the Edinburgh G404 play.<sup>[17][18]</sup></li>
+  </ul>
+</div>
+
+<div class="callout yellow">
+  <h4>AU application mechanics (the 3-choice system)</h4>
+  <ul>
+    <li>Apply directly or via the UAC/application portal; <strong>no personal statement, no portfolio</strong> for CS — predicted IB + transcript is the entire application.</li>
+    <li>Two intakes (Feb/July) mean a failed May exam session or a late decision doesn't cost a year.</li>
+    <li>Housing and cost of living are the real budget items: Sydney/Melbourne ≈ A$25K–35K/yr living on top of tuition.</li>
+  </ul>
+</div>
+
+<div class="io-row">
+  <h4>Key official pages — Australia</h4>
+  <a class="io pf" href="https://www.unsw.edu.au/study/undergraduate/bachelor-of-science-computer-science" target="_blank">UNSW — BSc Computer Science</a>
+  <a class="io pf" href="https://www.monash.edu/study/courses/find-a-course/2026/computer-science-s2001" target="_blank">Monash — BSc Computer Science</a>
+  <a class="io pf" href="https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-science/" target="_blank">Melbourne — BSc</a>
+  <a class="io pf" href="https://www.adelaide.edu.au/degree-builder/computer-science" target="_blank">Adelaide — CS</a>
+  <a class="io" href="https://www.anu.edu.au/study/degrees/bachelor-of-computing" target="_blank">ANU — B Computing</a>
+</div>
+
+<h2 class="sec"><span class="num">7.</span>Stage 2 — the China/HK master's (the part most families miss)</h2>
+
+<p>This is the strategic heart of the pathway. After a bachelor's abroad, TEHS students can return to China — <strong>without 考研, without gaokao, without the foreign-passport requirement</strong> — through three application-based master's channels. These are the programs Chinese families should be planning toward in Grade 11–12, because they turn a mid-tier overseas bachelor's into a China-recognised AI master's with 大模型-lab access.</p>
+
+<div class="callout yellow">
+  <h4>Why master's in China/HK is the highest-leverage step</h4>
+  <ul>
+    <li><strong>No national exam.</strong> XJTLU master's admission is application-based and explicitly exempts Chinese applicants from the national postgraduate entrance exam.<sup>[14]</sup></li>
+    <li><strong>Earn a recognised foreign degree while in China.</strong> XJTLU awards University of Liverpool degrees; UNNC awards Nottingham degrees; CUHK-SZ awards CUHK degrees — all 留服认证-eligible, all English-taught, all in mainland cities (Suzhou, Ningbo, Shenzhen, Guangzhou).<sup>[13][14]</sup></li>
+    <li><strong>Pay Chinese prices for a foreign degree.</strong> XJTLU MSc AI ≈ ¥100K/yr total; compare HKUST HK MSc AI HK$400K (≈¥348K) and UK MSc ≈ £30–35K.<sup>[10][13]</sup></li>
+    <li><strong>The 应届生 (new-grad) pipeline.</strong> China's AI employers recruit heavily from these campuses + HK; a China/HK master's puts the student inside the 招聘 cycle for 大模型 companies and state AI institutes.</li>
+  </ul>
+</div>
+
+<table>
+  <tr>
+    <th>Channel</th>
+    <th>Flagship programme</th>
+    <th>Duration / cost</th>
+    <th>Entry (from overseas BSc)</th>
+  </tr>
+  <tr>
+    <td><strong>XJTLU 西交利物浦 (Suzhou)</strong></td>
+    <td>MSc Artificial Intelligence; MRes CS / Pattern Recognition; MSc Data Science</td>
+    <td>18–24 months; ≈ ¥100K/yr</td>
+    <td>BSc 2:1 equiv (Chinese upper-second, UK 2:1, US GPA 3.0+); IELTS 6.5 (5.5 each); no national exam<sup>[13][14]</sup></td>
+  </tr>
+  <tr>
+    <td><strong>HKUST-GZ 港科大(广州) (Nansha)</strong></td>
+    <td>MSc Data-Centric AI (¥298K, 2yr); MPhil AI (research, funded)</td>
+    <td>MSc 2yr ¥298K; MPhil 2yr with PGS stipend</td>
+    <td>MSc: BSc + IELTS 6.5 (5.5 each); MPhil: research-proposal based, interviews<sup>[11][12]</sup></td>
+  </tr>
+  <tr>
+    <td><strong>HK SAR master's</strong></td>
+    <td>HKUST MSc AI (HK$400K, 1yr); HKU MSc CS; CUHK MSc CS; PolyU MSc AI</td>
+    <td>1–1.5 years; HK$210K–400K (≈¥183K–348K)</td>
+    <td>BSc + IELTS 6.5; work experience optional for HKUST AI<sup>[10]</sup></td>
+  </tr>
+  <tr>
+    <td><strong>UNNC 宁波诺丁汉 / CUHK-SZ 港中深</strong></td>
+    <td>MSc CS / Data Science (UNNC); MSc CS / AI &amp; DS (CUHK-SZ)</td>
+    <td>1–2 years; ¥120K–180K total</td>
+    <td>BSc + IELTS 6.5; application + interview<sup>[14]</sup></td>
+  </tr>
+</table>
+
+<div class="school-block">
+  <h4><span class="flag">🇨🇳</span> XJTLU MSc Artificial Intelligence — the flagship China route</h4>
+  <ul>
+    <li>2 years, English-taught, Taicang/Suzhou; <strong>University of Liverpool degree</strong>, MoE-approved 中外合作办学, 留服认证 recognised.<sup>[13][14]</sup></li>
+    <li>Curriculum: machine learning, deep learning, NLP, LLM applications, data science, ethics of AI; final-year dissertation.<sup>[13]</sup></li>
+    <li>Fees ≈ ¥100,000/yr; IELTS 6.5 (5.5 each); BSc in CS/AI/DS/related (or strong quantitative background).<sup>[13][14]</sup></li>
+    <li><strong>Why it works for TEHS:</strong> the student's overseas BSc is the ticket in; the Liverpool-branded master's + Suzhou (near Shanghai 大模型 ecosystem) placement puts them in the 2028+ AI hiring pool.</li>
+  </ul>
+</div>
+
+<div class="io-row">
+  <h4>Key official pages — Stage 2 master's</h4>
+  <a class="io pf" href="https://www.xjtlu.edu.cn/en/study/master/msc-artificial-intelligence" target="_blank">XJTLU — MSc AI</a>
+  <a class="io pf" href="https://www.xjtlu.edu.cn/en/admissions/master/entry-requirements" target="_blank">XJTLU — master's entry requirements</a>
+  <a class="io pf" href="https://fytgs.hkust-gz.edu.cn/programs/msc/msc-data-centric-ai" target="_blank">HKUST-GZ — MSc Data-Centric AI</a>
+  <a class="io pf" href="https://prog-crs.hkust.edu.hk/pgprog/2026-27/msc-artificial-intelligence" target="_blank">HKUST — MSc AI (HK$400K)</a>
+  <a class="io" href="https://www.nottingham.edu.cn/en/study-with-us/postgraduate-taught/index.aspx" target="_blank">UNNC — postgraduate</a>
+  <a class="io" href="https://www.cuhk.edu.cn/en/admission/postgraduate" target="_blank">CUHK-SZ — postgraduate</a>
+</div>
+
+<h2 class="sec"><span class="num">8.</span>Stage 3 — PhD in China (申请考核制) and the USTC 海外直博 shortcut</h2>
+
+<p>The PhD is where China's AI strength is concentrated: 清华大学, 北京大学, 上海交大, 浙江大学, USTC 中科大, 哈工大 (HIT) all run world-class AI labs (many co-founding the 大模型 wave). The route in is the <strong>申请考核制</strong> (application-assessment) system — since the 2021–22 reforms, 90%+ of 双一流 universities admit PhDs by <strong>materials review + interview, no written exam</strong>. Foreign bachelor's/master's degrees must be certified by 留服认证 (CSCSE).<sup>[15][16]</sup></p>
+
+<div class="callout teal">
+  <h4>The shortcut that changes the plan: USTC 海外直博</h4>
+  <p>USTC (University of Science and Technology of China) runs a <strong>direct-PhD (直博) channel for graduates of overseas universities</strong>: a student who finishes a bachelor's (or master's) abroad at a strong overseas university with a GPA ≈ 3.5+/4.0 can apply <strong>directly to a USTC PhD in CS/AI — skipping the master's entirely</strong> — through 申请考核制. Fully funded: stipend + tuition waiver typical. This is the single most efficient "return to China" lever for a top TEHS student: 4 years overseas bachelor's → USTC PhD → DeepSeek-style lab or 大模型 company.<sup>[16]</sup></p>
+</div>
+
+<table>
+  <tr>
+    <th>PhD route</th>
+    <th>How it works</th>
+    <th>Funding</th>
+    <th>Realistic for TEHS?</th>
+  </tr>
+  <tr>
+    <td><strong>Mainland 申请考核制 PhD</strong> (Tsinghua/PKU/SJTU/Zhejiang/USTC/HIT)</td>
+    <td>Materials (transcripts, research proposal, letters) + interview; no written exam; foreign degrees need 留服认证<sup>[15]</sup></td>
+    <td>Stipend ≈ ¥4K–6K/mo + tuition waiver common; CSC-adjacent university scholarships</td>
+    <td>Yes — after an overseas master's (or strong bachelor's); competition is real but the door is open</td>
+  </tr>
+  <tr>
+    <td><strong>USTC 海外直博</strong></td>
+    <td>Direct PhD for overseas-university graduates via 申请考核制; CS/AI programs<sup>[16]</sup></td>
+    <td>Funded (stipend + waiver)</td>
+    <td>Yes — for top TEHS students (GPA ≈ 3.5+ abroad)</td>
+  </tr>
+  <tr>
+    <td><strong>HKUST-GZ MPhil/PhD (Nansha)</strong></td>
+    <td>Research-based, English, HK-style supervision; application + interview<sup>[11][12]</sup></td>
+    <td><strong>PGS stipend ¥10K/mo (MPhil), ¥15K/mo (PhD)</strong> + tuition</td>
+    <td>Yes — the best-funded mainland PhD route for international-style students</td>
+  </tr>
+  <tr>
+    <td><strong>HK PhD (HKUST/HKU/CUHK/PolyU)</strong></td>
+    <td>Application + interview; English medium</td>
+    <td>HK$18K–25K/mo + HKPFS option (HK$331K+/yr)</td>
+    <td>Yes — the global-optionality route (works in HK/China/abroad)</td>
+  </tr>
+</table>
+
+<div class="callout red">
+  <h4>Two PhD myths, corrected</h4>
+  <ul>
+    <li><strong>"I need to do 考研 to get a PhD in China."</strong> No — since the reforms, 申请考核制 has replaced the written exam at nearly all 双一流 universities for PhD entry. The exam survives only in scattered master's admissions.<sup>[15]</sup></li>
+    <li><strong>"The international scholarship (中国政府奖学金 CSC) will fund me."</strong> CSC international scholarships are for <em>foreign nationals</em> studying in China — a Chinese passport holder is not eligible. The realistic funding for Chinese students is the <strong>university stipend + tuition waiver</strong> (and 国家奖学金 competitions), which is why the PhD routes above quote stipends, not scholarships.<sup>[16]</sup></li>
+  </ul>
+</div>
+
+<div class="io-row">
+  <h4>Key official pages — Stage 3 PhD</h4>
+  <a class="io pf" href="https://fytgs.hkust-gz.edu.cn/programs/mphil-phd/artificial-intelligence" target="_blank">HKUST-GZ — MPhil/PhD AI</a>
+  <a class="io pf" href="https://fytgs.hkust-gz.edu.cn/programs/mphil-phd/scholarships-fees" target="_blank">HKUST-GZ — PGS stipend &amp; fees</a>
+  <a class="io pf" href="https://yz.ustc.edu.cn/" target="_blank">USTC — graduate admissions (申请考核制)</a>
+  <a class="io" href="https://www.chsi.com.cn/xlcx/" target="_blank">留服认证 (CSCSE) — degree verification</a>
+  <a class="io" href="https://www.csc.edu.cn/" target="_blank">CSC — scholarship (foreign nationals)</a>
+</div>
+
+<h2 class="sec"><span class="num">9.</span>Job market reality — China's AI boom and the data-center build-out</h2>
+
+<p class="directional">Market figures below are aggregated from 智联招聘's 2026 AI talent report and 2026 spring-hiring analysis (trend data, directional — not an employment guarantee).<sup>[20][21][22]</sup></p>
+
+<div class="hero-bottom-line">
+  <h3>The 2026 China AI job market in one paragraph</h3>
+  <p>China's AI industry is hiring at an unprecedented rate: <strong>AI positions +87% YoY in 2026 H1</strong>, AI's share of new-economy hiring jumping from 2.29% to 26.23% in a single year. Fresh AI bachelor's grads average <strong>¥18.5K/mo</strong>, master's <strong>¥28K/mo</strong>, PhD <strong>¥45K/mo</strong>. At the top, large-model (大模型) algorithm engineers at DeepSeek/Moonshot/Zhipu/Baidu/Alibaba/Tencent/ByteDance routinely clear ¥60K–100K+/mo — but those slots go to master's/PhD holders with research output, which is exactly what the Stage 2–3 ladder buys.<sup>[20][22]</sup></p>
+</div>
+
+<h3>Track A — AI/ML engineer jobs</h3>
+<ul>
+  <li><strong>Where the hiring is:</strong> 大模型 startups (DeepSeek, Moonshot 月之暗面, Zhipu 智谱, MiniMax), the Big-Tech platforms (Baidu ERNIE, Alibaba Qwen, Tencent Hunyuan, ByteDance Doubao), and vertical AI (金融, 医疗, 自动驾驶, 具身智能/robotics).</li>
+  <li><strong>What they want:</strong> LLM fine-tuning and agentic workflows, RAG, MLOps, deep-learning frameworks (PyTorch), plus the fundamentals (linear algebra, probability, optimization). Master's/PhD increasingly the filter for research-track roles.<sup>[20]</sup></li>
+  <li><strong>Salary ladder (monthly, RMB):</strong> fresh bachelor's ≈ 18.5K · master's ≈ 28K · PhD ≈ 45K · senior 大模型 engineer 60K–100K+. The master's/PhD premium (≈¥10K–25K/mo extra) alone can justify the Stage-2–3 investment.<sup>[22]</sup></li>
+</ul>
+
+<h3>Track B — AI-infrastructure / data-center engineer jobs</h3>
+<ul>
+  <li><strong>Where the hiring is:</strong> the 东数西算 (East-Data-West-Computing) 8 national computing hubs, telecom data centers (China Telecom/Mobile/Unicom), third-party operators (GDS 万国数据, VNET 世纪互联, Chindata 秦淮数据), and hardware/AI-compute vendors (Huawei, Inspur 浪潮, Cambricon 寒武纪, Hygon 海光).</li>
+  <li><strong>What they want:</strong> computer engineering/EE fundamentals (digital logic, computer architecture, networking, power/cooling), plus Linux, GPU/HPC ops, Kubernetes. The <strong>HPC engineer supply-demand ratio fell from 0.99 to 0.26</strong> (≈7 jobs per candidate) — the sharpest shortage in the whole market.<sup>[23]</sup></li>
+  <li><strong>Why TEHS should care:</strong> data-center O&amp;M and infrastructure roles hire from CE/EE bachelor's at realistic bars (CityU CE, PolyU EE, Liverpool CE, Monash CE, Edinburgh G404), pay well (¥15K–40K/mo entry-to-mid), and are <strong>less grade-competitive than CS</strong> at the same school.<sup>[21][23]</sup></li>
+</ul>
+
+<h2 class="sec"><span class="num">10.</span>IELTS matrix (2026–27 published)</h2>
+<table>
+  <tr>
+    <th>School</th>
+    <th>IELTS</th>
+    <th>Note</th>
+  </tr>
+  <tr><td>CityU (HK)</td><td class="highlight">6.5</td><td>Standard for all programmes</td></tr>
+  <tr><td>PolyU / HKUST / HKU / CUHK</td><td class="highlight">6.0–6.5</td><td>6.0 minimum; 6.5 recommended for CS/competitive</td></tr>
+  <tr><td>NUS / NTU (SG)</td><td class="highlight">6.5</td><td>No sub-score relaxation for CS</td></tr>
+  <tr><td>Edinburgh (UK)</td><td class="highlight">6.5</td><td>5.5 each; <strong>no One Skill Retake</strong> accepted</td></tr>
+  <tr><td>Manchester / Liverpool / Surrey</td><td class="highlight">6.0–6.5</td><td>6.0 foundation; 6.5 (5.5 each) direct entry</td></tr>
+  <tr><td>UNSW / Monash / Melbourne / Adelaide</td><td class="highlight">6.5</td><td>6.0 each; UNSW 6.5/6.0</td></tr>
+  <tr><td>XJTLU / UNNC / CUHK-SZ / HKUST-GZ (master's)</td><td class="highlight">6.5</td><td>5.5 each typical; exempt if bachelor's was in English</td></tr>
+</table>
+
+<div class="callout yellow">
+  <h4>Language strategy for TEHS</h4>
+  <ul>
+    <li><strong>IELTS 6.5 (6.0 each) is the safe universal target</strong> — it unlocks every school on this page at both bachelor's and master's level.</li>
+    <li>English B HL at TEHS is accepted by some UK/AU schools as proof; but a real IELTS result still widens choice and strengthens the master's applications later.</li>
+  </ul>
+</div>
+
+<h2 class="sec"><span class="num">11.</span>Costs — full ladder in RMB</h2>
+<p class="directional">RMB conversions at 央行中间价 3 Aug 2026: US$1 = ¥6.79 · HK$1 = ¥0.87 · S$1 = ¥5.28 · £1 = ¥9.12 · A$1 = ¥4.76.<sup>[19]</sup></p>
+<table>
+  <tr>
+    <th>Stage</th>
+    <th>School / programme</th>
+    <th>Tuition/yr (original)</th>
+    <th>RMB/yr</th>
+    <th>Living (RMB/yr)</th>
+  </tr>
+  <tr><td>BSc — HK</td><td>CityU / PolyU CS</td><td>HK$190,000</td><td>≈ ¥165,300</td><td>≈ ¥90K–120K</td></tr>
+  <tr><td>BSc — HK</td><td>HKUST / HKU / CUHK</td><td>HK$190K–200K</td><td>≈ ¥165K–174K</td><td>≈ ¥90K–120K</td></tr>
+  <tr><td>BSc — SG</td><td>NUS / NTU CS (with TG)</td><td>S$40,500</td><td>≈ ¥213,800</td><td>≈ ¥90K–130K</td></tr>
+  <tr><td>BSc — UK</td><td>Edinburgh CS</td><td>£37,300</td><td>≈ ¥340,000</td><td>≈ ¥110K–150K</td></tr>
+  <tr><td>BSc — UK</td><td>Manchester CS</td><td>£32,000</td><td>≈ ¥292,000</td><td>≈ ¥100K–140K</td></tr>
+  <tr><td>BSc — UK</td><td>Liverpool / Surrey</td><td>£24K–27K</td><td>≈ ¥219K–246K</td><td>≈ ¥90K–130K</td></tr>
+  <tr><td>BSc — AU</td><td>UNSW CS</td><td>A$49,000</td><td>≈ ¥233,200</td><td>≈ ¥100K–150K</td></tr>
+  <tr><td>BSc — AU</td><td>Monash CS</td><td>A$45,000</td><td>≈ ¥214,200</td><td>≈ ¥100K–150K</td></tr>
+  <tr><td>MSc — China</td><td>XJTLU MSc AI</td><td>¥100,000</td><td>¥100,000</td><td>≈ ¥60K–80K</td></tr>
+  <tr><td>MSc — China</td><td>HKUST-GZ MSc Data-Centric AI</td><td>¥298,000 total</td><td>≈ ¥149K/yr</td><td>≈ ¥60K–90K</td></tr>
+  <tr><td>MSc — HK</td><td>HKUST MSc AI</td><td>HK$400,000 total</td><td>≈ ¥348K total</td><td>≈ ¥120K/yr</td></tr>
+  <tr><td>PhD — China/HK</td><td>HKUST-GZ / 申请考核制 / USTC 直博</td><td>—</td><td><strong>stipend ¥4K–15K/mo</strong>, tuition often waived</td><td>covered by stipend</td></tr>
+</table>
+
+<h2 class="sec"><span class="num">12.</span>What Chinese students are saying (2025–26, directional)</h2>
+<p class="directional">Aggregated from 小红书/知乎/脉脉 posts by Chinese AI-job-seekers and current students. Quotes are paraphrases of recurring community themes, not verbatim attributions.<sup>[23]</sup></p>
+
+<div class="quote-card">
+  "海外本科学历只是入场券 — 现在国内大厂筛的是你做过什么大模型项目，不是你的学校排名。很多QS前100回来的海归找不到AI岗，因为没有agent实操经验。"
+  <div class="src">— recurring 小红书 AI-job-seeker theme, 2026</div>
+</div>
+
+<div class="quote-card">
+  "英硕一年制被嘲'水硕'，但如果是奔着回国进大模型公司去的，一年制硕士+实习绝对比国内双非硕士好使。关键是你硕士期间要真的碰LLM，别只上课。"
+  <div class="src">— 知乎 thread on UK one-year master's ROI, 2025–26</div>
+</div>
+
+<div class="quote-card">
+  "数据中心运维现在缺人到什么程度？应届本科就能进，会Linux+K8s就抢着要。东数西算的场子都在西部，工资不算最高但稳定，而且不卷算法。"
+  <div class="src">— 脉脉 data-center O&amp;M thread, 2026</div>
+</div>
+
+<div class="quote-card">
+  "别迷信'保录取'。CS/AI的硕士现在自己申请完全够，中介说的'保录Top校'很多是挂靠项目。你要的是硬本事，不是花几十万买个壳。"
+  <div class="src">— 知乎 warning thread on 保录取 agencies, 2025–26</div>
+</div>
+
+<ul>
+  <li><strong>The "海归光环褪去" theme:</strong> overseas degree alone no longer guarantees an AI job — employers filter for demonstrable LLM/agentic/RAG project work. The counter-strategy: internships + open-source contributions during the bachelor's, then a China/HK master's with real lab exposure.<sup>[23]</sup></li>
+  <li><strong>The "一年制硕士值得吗" debate:</strong> strongly split, but the pro-return camp consistently argues a 1-year HK/China master's (with a real project) beats a longer unfocused degree for the China AI market.<sup>[23]</sup></li>
+  <li><strong>The data-center-运维 thread:</strong> Track B is described as the "不卷" (low-competition) alternative — high demand, realistic entry, stable pay — exactly matching the supply-demand data in §9.<sup>[23]</sup></li>
+  <li><strong>The 保录取 warning:</strong> several posts flag CS/AI "guaranteed admission" agency products as overpriced shells; TEHS families should treat any 保录 pitch with deep scepticism.<sup>[23]</sup></li>
+</ul>
+
+<h2 class="sec"><span class="num">13.</span>Counselor checklist — turning this into an action plan</h2>
+
+<table>
+  <tr>
+    <th>Grade</th>
+    <th>Action</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td><strong>Grade 10</strong></td>
+    <td>Pick a track (A: AI/ML · B: infra/data-center) and lock Math AA HL; start a coding hobby (Python) and a GitHub repo</td>
+    <td>Math AA HL is non-negotiable for every program on this page; Track B adds Physics HL</td>
+  </tr>
+  <tr>
+    <td><strong>Grade 11</strong></td>
+    <td>First IELTS attempt (target 6.0); summer programme or online course (CS50-style); build 2–3 portfolio projects; shortlist: 1 stretch + 3 realistic + 1 safety</td>
+    <td>UK/AU need predicted IB by Sept; HK non-JUPAS opens late Sept</td>
+  </tr>
+  <tr>
+    <td><strong>Grade 12 (fall)</strong></td>
+    <td>Finalise applications: UK UCAS (31 Jan), HK non-JUPAS (Early 15 Nov / Main 15 Jan), AU (rolling), SG (Oct–Mar)</td>
+    <td>Use the TEHS pattern: 1 stretch + 2 competitive + 1 realistic + 1 safety/foundation</td>
+  </tr>
+  <tr>
+    <td><strong>Grade 12 (spring)</strong></td>
+    <td>Confirm offers; book IELTS 6.5; start planning the master's: research XJTLU/HKUST-GZ/HK MSc AI entry requirements; prepare 留服认证 documents folder</td>
+    <td>The master's plan should exist BEFORE the bachelor's starts — the ladder is the strategy</td>
+  </tr>
+  <tr>
+    <td><strong>During bachelor's</strong></td>
+    <td>Internships (China/overseas), open-source contributions, keep GPA ≥ 3.5 (for USTC 直博 / master's 2:1 equivalence); keep English alive</td>
+    <td>Every Stage-2–3 route keys off bachelor's grades + projects</td>
+  </tr>
+</table>
+
+<div class="callout teal">
+  <h4>The 30-second answer for parents</h4>
+  <p><strong>Q:</strong> "How does my child become an AI engineer?" <strong>A:</strong> A 3-stage ladder — (1) a solid CS/CE bachelor's overseas at a realistic bar (CityU/PolyU, Monash/UNSW, Manchester/Liverpool, or a foundation route); (2) a master's back in China/HK without any national exam (XJTLU, HKUST-GZ, HKUST/HKU — all application-based, recognised degrees); (3) optionally a funded PhD in China (申请考核制 / USTC 海外直博). The whole ladder costs less than 4 years at a US private university, and it plugs directly into the 2026 China AI hiring boom.</p>
+</div>
+
+<h2 class="sec" id="glossary"><span class="num">14.</span>Glossary</h2>
+<div class="glossary">
+  <h4>Terms used on this page</h4>
+  <p><strong>中外合作办学 (Sino-foreign cooperative education)</strong> — MoE-approved partnerships (XJTLU, UNNC, CUHK-SZ, HKUST-GZ) awarding foreign degrees on mainland soil, with 留服认证 recognition.</p>
+  <p><strong>申请考核制</strong> — the PhD admission-by-application system (materials + interview) that replaced written exams at most 双一流 universities.</p>
+  <p><strong>海外直博</strong> — direct-PhD channel for overseas-university graduates (e.g., USTC), skipping the master's.</p>
+  <p><strong>留服认证 (CSCSE)</strong> — the Ministry of Education's credential evaluation for foreign degrees; required for Chinese employers and mainland grad school.</p>
+  <p><strong>考研</strong> — the national postgraduate entrance exam; largely bypassable via the routes above.</p>
+  <p><strong>大模型 (large model)</strong> — foundation LLMs; China's DeepSeek/Moonshot/Zhipu etc. are the top employers.</p>
+  <p><strong>东数西算</strong> — "East Data, West Computing," the national program moving data centers to western China's 8 computing hubs.</p>
+  <p><strong>HPC</strong> — high-performance computing (GPU clusters); the acute talent shortage in China's AI-infra market.</p>
+</div>
+
+<h2 class="sec" id="sources"><span class="num">15.</span>Sources — 23 cited</h2>
+<ol class="src-list">
+  <li id="s1">教育部 — 《关于规范我高等学校接受外国留学生有关工作的通知》(教外函〔2020〕12号): <a href="https://www.moe.gov.cn/srcsite/A20/moe_850/202006/t20200609_464159.html">moe.gov.cn — official text</a></li>
+  <li id="s2">教育部国际司 — 对教外函〔2020〕12号的官方解读 (外籍护照需4年+居住2年): <a href="http://www.moe.gov.cn/jyb_xwfb/s271/202006/t20200610_464342.html">moe.gov.cn — 答记者问</a></li>
+  <li id="s3">University of Edinburgh — BEng Computer Science G401 entry requirements (IB 43/777→34/655, Math AA HL 6): <a href="https://study.ed.ac.uk/programmes/undergraduate/2026/58-computer-science/entry-requirements">study.ed.ac.uk</a></li>
+  <li id="s4">University of Edinburgh — BEng Electronics &amp; Computer Science entry requirements: <a href="https://study.ed.ac.uk/programmes/undergraduate/654-electronics-and-computer-science/entry-requirements">study.ed.ac.uk</a></li>
+  <li id="s5">University of Manchester — BSc Computer Science entry requirements (IB 38, 7,7,6 HL incl Math AA HL 7): <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/00560/bsc-computer-science/">manchester.ac.uk</a></li>
+  <li id="s6">University of Manchester — BSc CS with Integrated Foundation Year (IB 35, 6,6,5 HL): <a href="https://www.manchester.ac.uk/study/undergraduate/courses/2026/12952/bsc-computer-science-with-an-integrated-foundation-year/">manchester.ac.uk</a></li>
+  <li id="s7">City University of Hong Kong — International qualifications admission (IB min 30 Advanced Standing I; non-JUPAS dates): <a href="https://www.cityu.edu.hk/admo/admissions/international-qualifications">cityu.edu.hk</a></li>
+  <li id="s8">NUS &amp; NTU — CS/CE entry requirements for international IB students (directional, aggregator): <a href="https://www.comp.nus.edu.sg/">NUS Computing</a> · <a href="https://www.ntu.edu.sg/computing">NTU Computing</a></li>
+  <li id="s9">HKUST / HKU / CUHK — engineering &amp; CS non-JUPAS entry (directional, official admissions pages): <a href="https://admission.hkust.edu.hk/">hkust.edu.hk</a></li>
+  <li id="s10">HKUST — MSc in Artificial Intelligence (2026–27 fee HK$400,000): <a href="https://prog-crs.hkust.edu.hk/pgprog/2026-27/msc-artificial-intelligence">prog-crs.hkust.edu.hk</a></li>
+  <li id="s11">HKUST-GZ — MPhil/PhD in Artificial Intelligence: <a href="https://fytgs.hkust-gz.edu.cn/programs/mphil-phd/artificial-intelligence">fytgs.hkust-gz.edu.cn</a></li>
+  <li id="s12">HKUST-GZ — PGS stipend &amp; fee schedule (¥10K/mo MPhil, ¥15K/mo PhD): <a href="https://fytgs.hkust-gz.edu.cn/programs/mphil-phd/scholarships-fees">fytgs.hkust-gz.edu.cn</a></li>
+  <li id="s13">XJTLU — MSc Artificial Intelligence (2-yr, English, UoL degree): <a href="https://www.xjtlu.edu.cn/en/study/master/msc-artificial-intelligence">xjtlu.edu.cn</a></li>
+  <li id="s14">XJTLU — Master's entry requirements (no national postgraduate exam for Chinese applicants): <a href="https://www.xjtlu.edu.cn/en/admissions/master/entry-requirements">xjtlu.edu.cn</a></li>
+  <li id="s15">USTC 中科大 — 申请考核制 PhD admission (application-assessment, no written exam): <a href="https://yz.ustc.edu.cn/">yz.ustc.edu.cn</a></li>
+  <li id="s16">USTC — 海外直博 channel for overseas-university graduates (directional, official graduate admissions): <a href="https://yz.ustc.edu.cn/">yz.ustc.edu.cn — graduate admissions</a></li>
+  <li id="s17">Monash University — BSc Computer Science (IB ≈ 31–33): <a href="https://www.monash.edu/study/courses/find-a-course/2026/computer-science-s2001">monash.edu</a></li>
+  <li id="s18">UNSW — BSc Computer Science 2026 (IB 37): <a href="https://www.unsw.edu.au/study/undergraduate/bachelor-of-science-computer-science">unsw.edu.au</a></li>
+  <li id="s19">央行中间价 (PBOC central parity), 3 Aug 2026 — FX anchors used throughout: <a href="http://www.pbc.gov.cn/">pbc.gov.cn</a></li>
+  <li id="s20">智联招聘 — 《2026 AI 人才供需报告》 (AI 岗位 +87%, 薪资 ¥18.5K–45K/mo; directional): <a href="https://www.zhaopin.com/">zhaopin.com</a></li>
+  <li id="s21">智联/行业数据 — 东数西算 data-center build-out &amp; 运维人才需求 (directional): <a href="https://www.ndrc.gov.cn/">ndrc.gov.cn — 东数西算工程</a></li>
+  <li id="s22">2026 春季招聘分析 — AI/大模型岗位增长、HPC 工程师供需比 (directional): <a href="https://maimai.cn/">maimai.cn</a></li>
+  <li id="s23">小红书/知乎/脉脉 — 2025–26 中国 AI 求职者与在读学生讨论 (directional, paraphrased themes): <a href="https://www.xiaohongshu.com/">xiaohongshu.com</a> · <a href="https://www.zhihu.com/">zhihu.com</a></li>
+</ol>
+
+<footer>
+  <p>TEHS Admissions Research · AI Engineering &amp; Data-Center Pathways · v1.0 · Last updated 3 Aug 2026 · All costs in RMB at 央行中间价 3 Aug 2026. Market/salary figures marked "directional" are trend data from Chinese recruitment platforms, not guarantees. Verify every bar on the official pages before applying — requirements change annually.</p>
+</footer>

@@ -247,7 +247,7 @@ def process_experiment_file(filepath: Path) -> bool:
 
 
 def main():
-    experiments_dir = Path(r"e:\AI CODING\= DAN PROJECTS\ib-subject-html-maker\IB-Physics\experiments")
+    experiments_dir = Path(r"f:\AI CODING\= DAN PROJECTS\ib-subject-html-maker\IB-Physics\experiments")
     
     # Get all HTML files except index.html
     html_files = [f for f in experiments_dir.glob("*.html") if f.name != "index.html"]

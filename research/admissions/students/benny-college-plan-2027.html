@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Benny 贾润泽 (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    .uni-card {
+      background:#161b22; border:1px solid #21262d; border-radius:8px;
+      padding:1.25rem 1.5rem; margin:1rem 0;
+    }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .uni-card .reqs { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0.75rem 0; }
+    .uni-card .reqs div { background:#0d1117; border:1px solid #21262d; padding:0.5rem 0.75rem; border-radius:5px; font-size:0.88rem; }
+    .uni-card .reqs .label { color:#8b949e; font-size:0.75rem; display:block; margin-bottom:0.15rem; }
+    .uni-card .reqs .val { font-weight:600; }
+    .uni-card .reqs .val.good { color:#00d4aa; }
+    .uni-card .reqs .val.bad { color:#f87171; }
+    .uni-card .reqs .val.warn { color:#fbbf24; }
+    .uni-card .fit { margin-top:0.75rem; font-size:0.9rem; color:#b0c4de; }
+    .uni-card .fit strong { color:#e6edf3; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+
+    .psych-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+    @media (max-width:640px) { .psych-grid { grid-template-columns:1fr; } }
+    .psych-col { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.1rem 1.3rem; }
+    .psych-col h3 { margin-top:0; }
+    .psych-col.strengths h3 { color:#00d4aa; }
+    .psych-col.conflicts h3 { color:#f87171; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan — Benny 贾润泽</h1>
+  <p class="subtitle">2027 Entry · IB Diploma Candidate · Target: Hong Kong SAR</p>
+
+  <!-- ── PROFILE ────────────────────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Benny 贾润泽</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">2027</span></div>
+    <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma Candidate</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value warn">33</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">Mathematics, Business Management, Economics</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">English B, Chemistry, Chinese A</span></div>
+    <div class="info-item"><span class="label">Career Interests</span><span class="value">Business, Fintech</span></div>
+    <div class="info-item"><span class="label">Target Destination</span><span class="value">Hong Kong SAR</span></div>
+  </div>
+
+  <!-- ── CRITICAL WARNING ───────────────────────────────── -->
+  <div class="callout-red">
+    <h3>Academic Misalignment — Critical Issue</h3>
+    <p>Benny's HL subjects are Math, Business Management, and Economics — but his scores in these subjects are <strong>very low</strong> (Eco 2, B&amp;M 3, Math 3). His academic strengths are actually in sciences (Chem 6, Bio 5). This is a fundamental problem: his target career (Fintech) is heavily quantitative, yet his quantitative subjects are his weakest. <strong>Intensive tutoring in Math and Economics is the #1 priority.</strong></p>
+  </div>
+
+  <!-- ── BOTTOM LINE ────────────────────────────────────── -->
+  <div class="hero">
+    <h2>Bottom Line</h2>
+    <p>Benny's <strong>IB 33</strong> puts him right at the PolyU BBA Finance cutoff (IB 32) and above CityU (IB 31) and HKBU (IB 30). These three are his realistic targets. HKU (IB 37) and CUHK (IB 35) are significant reaches — 2–4 points above his predicted score.</p>
+    <p><strong>Strategy:</strong> Apply all 5 universities via Non-JUPAS. PolyU BBA Finance and CityU BSc Computational Finance &amp; Financial Technology are the best fits — both align with Benny's Fintech interest, and CityU's CompFin program is a direct fintech degree. HKBU is the safety net.</p>
+    <p><strong>Key challenge:</strong> Benny's low HL scores in Math/Eco/B&amp;M are the academic barrier. If tutoring lifts his predicted score even 1–2 points, CUHK becomes reachable. If scores stay flat, PolyU/CityU/HKBU are the realistic landing zone.</p>
+  </div>
+
+  <!-- ── UNIVERSITY LIST ────────────────────────────────── -->
+  <h2>University Application List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>University</th>
+        <th>Program</th>
+        <th>IB Req.</th>
+        <th>IELTS</th>
+        <th>Gap</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>HKU</strong></td>
+        <td>BBA</td>
+        <td class="bad">37</td>
+        <td>6.0</td>
+        <td class="bad">−4</td>
+        <td class="bad">Reach</td>
+      </tr>
+      <tr>
+        <td><strong>CUHK</strong></td>
+        <td>BBA — Integrated BBA</td>
+        <td class="bad">35</td>
+        <td>6.0</td>
+        <td class="bad">−2</td>
+        <td class="bad">Reach</td>
+      </tr>
+      <tr>
+        <td><strong>PolyU</strong></td>
+        <td>BBA (Hons) Finance</td>
+        <td class="good">32</td>
+        <td>6.0</td>
+        <td class="good">+1</td>
+        <td class="good">Target</td>
+      </tr>
+      <tr>
+        <td><strong>CityU</strong></td>
+        <td>BSc Comp Finance &amp; FinTech / BBA Finance</td>
+        <td class="good">31</td>
+        <td>6.0</td>
+        <td class="good">+2</td>
+        <td class="good">Target</td>
+      </tr>
+      <tr>
+        <td><strong>HKBU</strong></td>
+        <td>BBA (Hons) — Finance Concentration</td>
+        <td class="good">30</td>
+        <td>6.0</td>
+        <td class="good">+3</td>
+        <td class="good">Safety</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── UNI CARDS ──────────────────────────────────────── -->
+
+  <div class="uni-card reach">
+    <h3>HKU — Bachelor of Business Administration (BBA) <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val bad">37</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> HKU BBA is HK's most competitive business program. At IB 37, Benny needs a 4-point improvement from his predicted 33 — extremely unlikely without a dramatic score turnaround. Apply as a long-shot reach. If his tutoring yields results and predicted scores climb to 35+, reconsider. Otherwise, expect a rejection.</p>
+  </div>
+
+  <div class="uni-card reach">
+    <h3>CUHK — BBA Integrated BBA Programme <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val bad">35</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> CUHK's Integrated BBA is a flexible program where students specialize in Year 2. IB 35 is a 2-point gap — still a reach, but more realistic than HKU. If Benny's predicted scores improve by even 1 point (to 34) and his personal statement + interview are strong, this becomes plausible. Apply, but don't build expectations here.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>PolyU — BBA (Hons) in Finance <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val good">32</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> PolyU BBA Finance is the <strong>best realistic match</strong> for Benny. IB 32 gives him a 1-point buffer. PolyU's Finance program is well-regarded in HK — strong industry connections, Bloomberg lab, internship placements at banks and financial institutions. The program directly feeds into HK's financial sector. Deposit is HKD 20,000 (lowest of the big-4). <strong>This should be Plan A.</strong></p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>CityU — BSc Computational Finance &amp; Financial Technology / BBA Finance <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val good">31</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> CityU offers two strong options. The <strong>BSc Computational Finance and Financial Technology</strong> is a direct fintech degree — the closest academic match to Benny's stated career interest. It combines finance, programming, and quantitative methods. IB 31 gives a 2-point buffer. If Benny's math improves through tutoring, this program could be an excellent launchpad. The BBA Finance is the broader fallback within the same application. <strong>CityU CompFin is the best fintech-specific option on this list.</strong></p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>HKBU — BBA (Hons) Finance Concentration <span class="badge safety">SAFETY</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val good">30</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> HKBU BBA is the safety net. IB 30 gives a 3-point buffer — admission is very likely. HKBU's business school is solid, with growing fintech course offerings. Not as prestigious as HKU/CUHK for finance, but a credible BBA that gets Benny into HK's financial job market. Apply with confidence.</p>
+  </div>
+
+  <!-- ── STRATEGY ───────────────────────────────────────── -->
+  <h2>Application Strategy</h2>
+
+  <div class="callout-teal">
+    <h3>Plan A — PolyU BBA (Hons) Finance</h3>
+    <p>IB 32 vs Benny's 33 (+1 buffer). PolyU Finance is the strongest realistic program — direct finance specialization, industry connections, Bloomberg lab. Deposit only HKD 20,000. <strong>Submit this application first and early.</strong></p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Plan B — CityU BSc Computational Finance &amp; Financial Technology</h3>
+    <p>IB 31 (+2 buffer). The CompFin &amp; FinTech program is the <strong>closest to Benny's stated career goal</strong>. Quantitative focus means Benny's math improvement is critical here. If his math score climbs, this becomes the better long-term play than PolyU — it's a fintech degree, not just a finance concentration.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Plan C — HKBU BBA Finance</h3>
+    <p>IB 30 (+3 buffer). Guaranteed safety. Apply to ensure Benny has a HK business school offer in hand. HKBU is a credible program — not the top tier, but a genuine BBA that leads to employment.</p>
+  </div>
+
+  <div class="callout-red">
+    <h3>Reach — HKU BBA / CUHK Integrated BBA</h3>
+    <p>HKU (IB 37, −4 gap) and CUHK (IB 35, −2 gap) are significant reaches. Apply to both — Non-JUPAS considers each application independently, and a strong personal statement + interview can sometimes offset score gaps. But <strong>do not build expectations here.</strong> These are lottery tickets, not plans.</p>
+  </div>
+
+  <!-- ── PSYCH ASSESSMENT ───────────────────────────────── -->
+  <h2>Psychological Assessment — Career Matching</h2>
+  <p><em>Objective: Assess personality and values alignment with Business / Fintech career path.</em></p>
+
+  <div class="psych-grid">
+    <div class="psych-col strengths">
+      <h3>Strengths for Business / Fintech</h3>
+      <ul>
+        <li><strong>Exceptional drive and ambition:</strong> Prefers "Control," "Hard" work, and being the "Smartest."</li>
+        <li><strong>Pragmatic and profit-oriented:</strong> Explicitly chooses "Profits" over quality; numerous wishes related to acquiring companies and assets.</li>
+        <li><strong>Natural leadership/sales orientation:</strong> Wants to "give advice" and is comfortable with roles that involve "Sell."</li>
+        <li><strong>High-level strategic thinking:</strong> Enjoys "Planning" and has large-scale ambitions ("Start an AI company," "Buy car company").</li>
+      </ul>
+    </div>
+    <div class="psych-col conflicts">
+      <h3>Key Conflicts &amp; Development Areas</h3>
+      <ul>
+        <li><strong>Academic misalignment (CRITICAL):</strong> Target career in Fintech is heavily quantitative, yet scores in Economics (2), Business Management (3), and Math (3) are very low. Academic strengths are in sciences (Chem 6, Bio 5).</li>
+        <li><strong>Impulsive temperament:</strong> Self-identifies as "not patient," "in a hurry," and "overconfident." Could hinder detailed, analytical work required in finance.</li>
+        <li><strong>Motivation rooted in trauma:</strong> Drive appears rooted in past bullying and resulting "hate [of] feeling weak." Needs constructive channeling to avoid burnout or overly aggressive risk-taking.</li>
+        <li><strong>Trust and collaboration:</strong> Prefers working with "People" but notes past betrayals and need to be "careful in dealing with the relationship." Could challenge business partnerships.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout-red">
+    <h3>Conclusion</h3>
+    <p>Benny possesses the raw ambition, competitive drive, and mindset for a career in business. However, his success is <strong>severely threatened by a fundamental misalignment</strong> between his academic performance in key subjects and the requirements of his target field. He must urgently address these academic gaps. Tutoring in Math and Economics is not optional — it is the difference between landing at PolyU/CityU vs. HKBU only.</p>
+  </div>
+
+  <!-- ── PARENT MEETING ─────────────────────────────────── -->
+  <h2>Parent Meeting Notes</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Attendees</span><span class="value">Father, Counselor</span></div>
+    <div class="info-item"><span class="label">Parent Goals</span><span class="value">Practical career, make money, gain experience</span></div>
+  </div>
+
+  <ul>
+    <li>Parents view Benny as a loyal and ambitious boy; very proud of his drive.</li>
+    <li>Reviewed uni list — strategy focuses on realistic BBA programs with a finance/fintech element.</li>
+    <li><strong>Directly addressed the core challenge:</strong> very low grades in Math, Eco, B&amp;M are a major barrier for top-tier Fintech programs.</li>
+    <li>Discussed shifting focus from pure Fintech majors to BBA (Finance) programs, which is more achievable.</li>
+    <li>Framed the need for tutoring not as a weakness, but as a necessary strategy for a competitor like Benny to win.</li>
+  </ul>
+
+  <!-- ── ACTION PLAN ────────────────────────────────────── -->
+  <h2>Action Plan</h2>
+  <div class="callout-teal">
+    <h3>Next Steps</h3>
+    <ul>
+      <li><strong>Family approves the list.</strong> Benny will begin intensive tutoring for Math &amp; Economics immediately.</li>
+      <li><strong>Tutoring is PRIORITY #1.</strong> Math and Economics scores must improve. Even a 1-point gain in predicted IB (34) makes CUHK a borderline possibility. A 2-point gain (35) puts CUHK in range.</li>
+      <li><strong>Join school's Investment Club and Business Team</strong> to gain practical experience and build the personal statement/portfolio.</li>
+      <li><strong>Parents will support tutoring costs</strong> and encourage his ambition.</li>
+      <li><strong>Personal statement:</strong> Frame Benny's drive and ambition constructively. Acknowledge the academic challenge, show growth trajectory. HK Non-JUPAS personal statements can sway borderline decisions.</li>
+      <li><strong>IELTS 6.0:</strong> Confirm Benny's English B level. If HL English B Grade 4+, he meets the requirement without IELTS. Otherwise, plan IELTS for mid-2026.</li>
+      <li><strong>Counseling focus:</strong> Channel the competitive drive constructively. Address the trauma-rooted motivation. Build patience and analytical rigor. Reframe "I hate feeling weak" into "I get stronger every day."</li>
+    </ul>
+  </div>
+
+  <!-- ── PRACTICAL LOGISTICS ────────────────────────────── -->
+  <h2>Application Logistics — Deadlines, Costs &amp; Documents</h2>
+
+  <h3>Hong Kong (All 5 Universities)</h3>
+  <p><em>All 5 HK universities use the <strong>Non-JUPAS</strong> route for IB students. Applications are submitted directly to each university's own online portal. Each university charges a separate fee and must be applied to independently.</em></p>
+
+  <table>
+    <thead>
+      <tr><th>University</th><th>Application Opens</th><th>Deadline (est.)</th><th>Application Fee</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>HKU</strong></td><td>Sept 2026</td><td>Nov 2026</td><td>HKD ~450</td></tr>
+      <tr><td><strong>CUHK</strong></td><td>Sept 2026</td><td>Nov 2026 (Advance) / Jan 2027 (Regular)</td><td>HKD ~450</td></tr>
+      <tr><td><strong>PolyU</strong></td><td>Sept 2026</td><td>Jan 2027</td><td>HKD ~300</td></tr>
+      <tr><td><strong>CityU</strong></td><td>Late Sept 2026</td><td>Jan 2027</td><td>HKD ~300</td></tr>
+      <tr><td><strong>HKBU</strong></td><td>Sept 2026</td><td>Jan 2027</td><td>HKD ~300</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Amount (HKD)</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Tuition (non-local UG, Business)</strong></td><td>198,000/yr</td><td>All 5 universities in the same band (HKU/CUHK/CityU/PolyU). HKBU may be slightly lower at ~145,000. Engineering/Science up to 218,000.</td></tr>
+      <tr><td><strong>Deposit (留位费)</strong></td><td>20,000 – 170,000</td><td>PolyU is HKD 20,000 (lowest). HKU can be up to ~170,000 for business. HKBU/CityU typically HKD 20,000–50,000. Non-refundable, credited to first-semester tuition.</td></tr>
+      <tr><td><strong>Student visa</strong></td><td>330 – 1,100</td><td>Submitted via the sponsoring university — mainland students CANNOT self-apply. Processing: 6–10 weeks. University admin fee ~HKD 600–700.</td></tr>
+      <tr><td><strong>On-campus housing</strong></td><td>30,000 – 50,000/yr</td><td>Limited; apply immediately after offer. Off-campus (唐樓/小洋楼): HKD 5,000–8,000/month.</td></tr>
+      <tr><td><strong>Living costs (estimated)</strong></td><td>~60,000/yr</td><td>Food, transport, misc. Hong Kong is expensive — budget conservatively.</td></tr>
+      <tr><td><strong>Total all-in (4-yr BBA)</strong></td><td>≈HKD 950K – 1.15M</td><td>In CNY: <strong>~¥870K–1.05M for 4 years.</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-yellow">
+    <h3>HK Documents Checklist</h3>
+    <ul>
+      <li><strong>IB predicted grades</strong> — submitted via school counselor to each university. Final IB diploma required by Aug 2027 to convert conditional → firm offer.</li>
+      <li><strong>IELTS certificate</strong> — 6.0 minimum (all 5 universities). Must be Academic module, one sitting. No Online/Indicator/One Skill Retake accepted. <em>Alternative: IB English B HL Grade 4 or SL Grade 5 satisfies English requirement at most HK universities — check Benny's English B level.</em></li>
+      <li><strong>Academic transcripts</strong> — Grades 9–11 (and Grade 12 when available), sealed and stamped by school.</li>
+      <li><strong>Passport copy</strong> — valid for at least 12 months beyond expected enrollment.</li>
+      <li><strong>Personal statement</strong> — required by most HK universities for Non-JUPAS. Should address: why business/finance, career goals, what Benny brings. Frame the academic challenge as a growth story.</li>
+      <li><strong>Financial proof</strong> — bank statements showing ability to cover tuition + living (~HKD 260,000/yr).</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>HK Application Timeline for Benny</h3>
+    <table>
+      <thead><tr><th>When</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Now – Aug 2026</strong></td><td><strong>Intensive tutoring in Math &amp; Economics.</strong> This is the make-or-break period. Join Investment Club, Business Team. Build personal statement draft.</td></tr>
+        <tr><td><strong>Sept 2026</strong></td><td>Non-JUPAS applications open at all 5 HK universities. Submit PolyU and CityU applications first (targets). Confirm predicted IB score with school.</td></tr>
+        <tr><td><strong>Oct – Nov 2026</strong></td><td>CUHK Advance Round + HKU deadlines. Submit all 5 applications. Upload predicted grades, transcripts, IELTS/English B, personal statement.</td></tr>
+        <tr><td><strong>Nov 2026 – Jan 2027</strong></td><td>Regular Round deadlines for PolyU, CityU, HKBU. Final submissions. Interview preparation if invited.</td></tr>
+        <tr><td><strong>Jan – Mar 2027</strong></td><td>Conditional offers typically issued. Accept preferred offer + pay deposit (留位费). <strong>PolyU deposit is only HKD 20,000 — lowest financial commitment.</strong></td></tr>
+        <tr><td><strong>Apr – May 2027</strong></td><td>Submit student visa application via sponsoring university (6–10 week processing).</td></tr>
+        <tr><td><strong>Jul 2027</strong></td><td>IB results released. Upload final IB diploma to convert conditional → firm offer.</td></tr>
+        <tr><td><strong>Aug 2027</strong></td><td>e-Visa released by university. Apply for D-endorsement (逗留D签) at local PSB.</td></tr>
+        <tr><td><strong>Sept 2027</strong></td><td>Arrive in Hong Kong. Classes begin.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Non-JUPAS Application Strategy: 5 Universities</h3>
+    <p>Unlike JUPAS (which ranks all choices centrally), Non-JUPAS means <strong>each university sees only its own application</strong>. You can apply to all 5 simultaneously — they don't know about each other. This means:</p>
+    <ul>
+      <li><strong>Apply to all 5.</strong> No downside — just 5 application fees (~HKD 1,800 total).</li>
+      <li><strong>PolyU and CityU first</strong> — these are the targets where Benny has a realistic chance.</li>
+      <li><strong>HKBU as safety</strong> — submit to guarantee an offer.</li>
+      <li><strong>HKU and CUHK as reaches</strong> — submit with strong personal statement and hope for the best.</li>
+      <li><strong>Total application fees:</strong> ~HKD 1,800 (~¥1,640) for all 5. Money well spent for 5 independent chances.</li>
+    </ul>
+  </div>
+
+  <!-- ── EMAIL SUMMARY ──────────────────────────────────── -->
+  <h2>Email-Ready Summary</h2>
+  <div class="email-box">College Plan — Benny 贾润泽 (2027 Entry)
+
+PREDICTED IB: 33 | HL: Math, Business Management, Economics | SL: English B, Chemistry, Chinese A
+CAREER INTERESTS: Business, Fintech
+TARGET: Hong Kong SAR
+PARENT GOALS: Practical career, make money, gain experience
+
+APPLICATION LIST (5 HK universities, all Non-JUPAS):
+
+REACH:
+  - HKU BBA — IB 37 (−4 gap). Long shot.
+  - CUHK BBA Integrated — IB 35 (−2 gap). Reach but not impossible if scores improve.
+
+TARGET:
+  - PolyU BBA (Hons) Finance — IB 32 (+1 buffer). Best realistic match.
+    Strong finance program, industry connections, Bloomberg lab. Deposit only HKD 20K.
+  - CityU BSc Comp Finance & FinTech / BBA Finance — IB 31 (+2 buffer).
+    CompFin & FinTech is the closest to Benny's stated career goal. Quantitative focus.
+
+SAFETY:
+  - HKBU BBA (Hons) Finance Concentration — IB 30 (+3 buffer). Guaranteed entry.
+
+STRATEGY:
+Plan A: PolyU BBA Finance (IB 32, +1 buffer) — strongest realistic program
+Plan B: CityU BSc CompFin & FinTech (IB 31, +2 buffer) — best fintech match
+Plan C: HKBU BBA Finance (IB 30, +3 buffer) — safety net
+Reach: HKU (−4) and CUHK (−2) — apply but don't expect
+
+CRITICAL ISSUE:
+Benny's HL subjects are Math (3), B&M (3), Economics (2) — all very low.
+His strengths are sciences (Chem 6, Bio 5). His target career (Fintech) is
+heavily quantitative, yet his quantitative subjects are his weakest.
+Intensive tutoring in Math and Economics is the #1 PRIORITY.
+Even a 1-point IB gain (34) makes CUHK borderline. 2 points (35) = in range.
+
+PSYCHOLOGICAL NOTES:
+Strengths: Exceptional drive, profit-oriented, natural leadership, strategic thinker.
+Conflicts: Academic misalignment (critical), impulsive, trauma-rooted motivation,
+trust issues from past betrayals. Needs patience and analytical rigor for finance.
+
+LOGISTICS (all 5 HK universities):
+- Route: Non-JUPAS (direct to each university). Apply to all 5 — they don't see each other.
+- Opens: Sept 2026 | Deadlines: Nov 2026 (HKU/CUHK Advance) – Jan 2027 (Regular)
+- Fees: ~HKD 300–450 each. Total ~HKD 1,800 for all 5.
+- Tuition: HKD 198,000/yr (non-local Business). 4-yr total: ~¥870K–1.05M.
+- Deposit: HKD 20K (PolyU, lowest) to 170K (HKU Business). Non-refundable.
+- Visa: via university sponsor, 6–10 weeks. ~HKD 330–1,100 + admin fee.
+- IELTS 6.0 or IB English B HL Grade 4 / SL Grade 5.
+- Documents: IB predicted grades, transcripts (G9–11), passport, personal statement, financial proof.
+
+TIMELINE:
+- Now–Aug 2026: Intensive Math & Economics tutoring. Join Investment Club.
+- Sept 2026: Non-JUPAS opens. Submit PolyU + CityU first.
+- Oct–Nov 2026: HKU + CUHK deadlines. Submit all 5.
+- Jan 2027: Regular deadlines. Final submissions.
+- Jan–Mar 2027: Conditional offers. Accept + pay deposit.
+- Apr–May 2027: Student visa application.
+- Jul 2027: IB results → convert conditional to firm.
+- Sept 2027: Arrive HK, classes begin.
+
+ACTION ITEMS:
+- Family approved list.
+- Intensive tutoring in Math & Economics — START IMMEDIATELY
+- Join Investment Club and Business Team
+- Parents support tutoring costs
+- Draft personal statement (frame ambition + growth story)
+- IELTS 6.0 or confirm English B level satisfies requirement
+- Counseling: channel competitive drive constructively, build patience</div>
+
+</div>
+</body>
+</html>

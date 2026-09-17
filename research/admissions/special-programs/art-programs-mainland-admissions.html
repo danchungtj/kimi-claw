@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animation &amp; Illustration — University Options for Chinese Mainland IB Students &mdash; Dan Chung</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.9rem;
+    }
+    .back-link { color: #00d4aa; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a.active {
+      color: #00d4aa;
+      background: rgba(0, 212, 170, 0.12);
+      font-weight: 600;
+    }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #d4a84b;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .hero-bottom-line h2 {
+      color: #d4a84b;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .hero-bottom-line p { margin: 0 0 0.9rem; color: #e6edf3; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal, .callout-yellow, .callout-red {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal { background: rgba(0, 212, 170, 0.07); border-left: 4px solid #00d4aa; }
+    .callout-yellow { background: rgba(212, 168, 75, 0.08); border-left: 4px solid #d4a84b; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-teal h3, .callout-yellow h3, .callout-red h3 { margin-top: 0; color: inherit; }
+    .callout-red h3 { color: #f87171; }
+    .callout-yellow h3 { color: #d4a84b; }
+    .callout-teal h3 { color: #00d4aa; }
+
+    h2.sec { margin-top: 2.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid #21262d; color: #e6edf3; letter-spacing: 0.03em; }
+    h2.sec .num { color: #d4a84b; margin-right: 0.4rem; }
+    h3.sub { color: #f0d080; margin-top: 2rem; }
+
+    .school-block {
+      background: #11161d;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0;
+    }
+    .school-block h4 { margin: 0 0 0.6rem; color: #e6edf3; font-size: 1.05rem; }
+    .school-block h4 .jp { color: #8b949e; font-weight: 400; font-size: 0.9rem; }
+    .school-block ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    .school-block li { margin-bottom: 0.4rem; }
+    .school-block .tag-row { margin-bottom: 0.5rem; }
+    .school-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      margin-right: 0.4rem;
+    }
+    .school-tag.gold { border-color: #d4a84b; color: #f0d080; }
+    .school-tag.good { border-color: #00d4aa; color: #00d4aa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+    }
+    .quote-card .source {
+      display: block;
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    .mini-timeline { clear: both; }
+    .directional {
+      font-size: 0.78rem;
+      color: #8b949e;
+      background: #11161d;
+      border: 1px dashed #30363d;
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+    }
+    .glossary dt { color: #f0d080; font-weight: 600; margin-top: 0.7rem; }
+    .glossary dd { margin: 0.15rem 0 0; }
+    sup { color: #d4a84b; font-size: 0.72rem; }
+    .src-list { font-size: 0.85rem; }
+    .src-list li { margin-bottom: 0.45rem; color: #8b949e; }
+    .src-list a { color: #58a6ff; }
+
+    .io-row { margin: 1.1rem 0 1.5rem; }
+    .io-row h4 { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: #8b949e; margin: 0 0 0.5rem; }
+    .io {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.08);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      color: #58a6ff;
+      border-radius: 4px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.8rem;
+      text-decoration: none;
+      margin: 0.15rem 0.35rem 0.15rem 0;
+      white-space: nowrap;
+    }
+    .io:hover { background: rgba(88, 166, 255, 0.18); }
+    .io.pf { border-color: rgba(212, 168, 75, 0.5); color: #f0d080; background: rgba(212, 168, 75, 0.08); }
+    .io.pf:hover { background: rgba(212, 168, 75, 0.16); }
+
+    .campus-block {
+      background: rgba(88, 166, 255, 0.05);
+      border: 1px dashed #3a6aa6;
+      border-radius: 8px;
+      padding: 1rem 1.3rem;
+      margin: 1.2rem 0 1.6rem;
+    }
+    .campus-block h4 { color: #58a6ff; margin: 0 0 0.5rem; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .campus-block ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    .campus-block li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+    .campus-block strong { color: #e6edf3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">&larr; Admissions Index</a>
+      <div class="lang-toggle">
+        <a href="art-programs-mainland-admissions.html" class="active">English</a>
+        <a href="art-programs-mainland-admissions-zh.html">中文</a>
+      </div>
+    </div>
+
+    <header>
+      <div class="tag-line">research / admissions / special programs</div>
+      <h1>Animation &amp; Illustration — University Options for Chinese Mainland IB Students</h1>
+      <p class="subtitle">Gold-tier schools in Japan, Hong Kong, Singapore, the UK and the US — admissions, IELTS, portfolio requirements, costs in RMB, and what Chinese students are saying now. For TEHS IB Diploma students (Chinese passport, no gaokao). <strong>46 sources, verified.</strong></p>
+    </header>
+
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p><strong>Art-school admissions are portfolio-first, not score-first.</strong> An IB 27–36 student can be competitive at schools that would never look at the same scores in engineering — but the portfolio is the whole game, and it is judged <em>differently in each region</em>. Japan grades in-person drawing skill (実技試験), the UK grades research and process, the US grades range and observational drawing, HK/Singapore grade design thinking.</p>
+      <p><strong>Three hard truths up front:</strong> (1) Japan's gold-tier art schools are <strong>Japanese-taught</strong> — JLPT N2 or EJU Japanese 200+ is the floor, exams happen in Japan, entry is April only; an IB score alone opens nothing there. (2) <strong>CalArts has no illustration program</strong> and Tokyo University of the Arts has <strong>no undergraduate animation</strong> — the "gold" names and the gold <em>programs</em> are not always the same list. (3) For Chinese applicants the real bottleneck is the <strong>portfolio agency market</strong> (作品集中介), where 15–30万 RMB is normal spend and quality varies wildly — plan around that, not through it.</p>
+      <p><strong>The practical ranking for a TEHS IB student in 2027:</strong> strongest fit per track is Kyoto Seika (manga/animation) and PolyU + CityU (design/creative media) for Asia; UAL LCC/Camberwell + Kingston + Edinburgh for the UK; Ringling, CalArts (animation only), SVA and SCAD for the US; NTU ADM and LASALLE/NAFA for Singapore.</p>
+    </div>
+
+    <h2 class="sec"><span class="num">0.</span>At a glance — five routes, one page</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Route</th>
+          <th>Language bar</th>
+          <th>Key deadline (2027 entry)</th>
+          <th>Portfolio</th>
+          <th>First-year tuition (RMB)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">🇯🇵 Japan</td>
+          <td>JLPT N2 (N1 for Geidai realistically); exams in Japanese</td>
+          <td>Apply Nov–Feb; exams Dec–Feb in Japan; April entry</td>
+          <td>実技試験 (in-person drawing/practical) + essay + interview</td>
+          <td>¥0.8–2.3万 JPY ≈ <strong>¥4–10万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇭🇰 Hong Kong</td>
+          <td>IELTS 6.5</td>
+          <td>Non-JUPAS apply by ~Jan</td>
+          <td>8–20 works PDF (CityU ≤10 A4; PolyU 20–30 A3 ≤20MB)</td>
+          <td>HK$190,000 ≈ <strong>¥16.5万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇸🇬 Singapore</td>
+          <td>IELTS 6.0–6.5</td>
+          <td>NTU ADM ~mid-March 2027; LASALLE/NAFA rolling</td>
+          <td>15–20 pages PDF + time-based clips + intro video</td>
+          <td>S$30–37K ≈ <strong>¥16–19.5万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇬🇧 UK</td>
+          <td>IELTS 6.0 (5.5 each) practice-based; 6.5 for theory</td>
+          <td>UCAS 31 Jan (Edinburgh portfolio window 1 Dec–27 Jan)</td>
+          <td>Digital submission (PebblePad); ≤5-min durationals</td>
+          <td>£20,700–30,890 ≈ <strong>¥19–28万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇺🇸 US</td>
+          <td>IELTS 6.5 (RISD 7.0)</td>
+          <td>EA Nov 1–15; RD Jan 15–20</td>
+          <td>Common App + SlideRoom; 12–20 works (CalArts direct, 20 slides)</td>
+          <td>US$43K–80K ≈ <strong>¥29–54万</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="directional">Exchange anchor: Xinhua central parity, 3 Aug 2026 — US$1=¥6.79 · HK$1=¥0.87 · S$1=¥5.28 · £1=¥9.12 · ¥100(JPY)=¥4.29.<sup>[25]</sup> Tuition only, not living costs. US figures are the most expensive because art-school tuition is effectively sticker price.</p>
+
+    <h2 class="sec" id="japan"><span class="num">1.</span>🇯🇵 Japan — the priority ask, and the reality check</h2>
+
+    <div class="callout-red">
+      <h3>The Japan reality check (read first)</h3>
+      <p>All four gold-tier Japanese art schools — Tokyo University of the Arts (東京藝術大学), Tama (多摩美術大学), Musashino (武蔵野美術大学) and Kyoto Seika (京都精華大学) — are <strong>Japanese-taught</strong>. There is no English-taught BFA in manga/animation/illustration at any of them.<sup>[5][6][7]</sup> Admission is by <strong>外国人留学生選抜</strong> (foreign-student selection): an in-person 実技試験 (practical/drawing exam) held in Japan, plus a written essay (小論文) and interview, mostly conducted in Japanese.</p>
+      <p>The practical consequence for a TEHS IB student: <strong>Japanese language is the gate, not your IB score.</strong> Plan on JLPT N2 (or EJU Japanese 200+, depending on the school) by December of the year before entry, and a 1–2 year 日本語学校 (language-school) bridge if you don't already have it. IB Diploma itself is accepted as a qualification, but it is not the deciding input.</p>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — manga &amp; animation</span><span class="school-tag">Private · Kyoto</span></div>
+      <h4>Kyoto Seika University <span class="jp">京都精華大学</span></h4>
+      <ul>
+        <li>Japan's first university with a dedicated <strong>Manga Faculty</strong> (マンガ学部): Story Manga (ストーリーマンガ), New-Generation Manga, <strong>Character Design</strong>, and <strong>Animation</strong> (アニメーション学科) — the single most relevant Japanese target for an animation/illustration applicant.<sup>[3][4]</sup></li>
+        <li>The Design Faculty (デザイン学部) runs an <strong>Illustration department (イラスト学科)</strong> with an Illustration major and a Motion Illustration major.<sup>[4]</sup></li>
+        <li>Tuition: ¥1,579,000/yr ≈ <strong>¥67,700</strong>; first-year total (incl. entrance fee ¥200,000) ≈ ¥1,779,000 ≈ <strong>¥76,300</strong>; exam fee ¥35,000.<sup>[1][2]</sup></li>
+        <li>2027 exam rhythm (published): Animation 1st-round exam 21–22 Nov 2026 (application 1–9 Nov); Manga 1st-round exam 4 Feb 2027 (application 6–14 Jan).<sup>[3]</sup> Foreign-student rounds follow the same Nov–Feb window.</li>
+        <li>Portfolios: story-manga 12–24 finished pages; animation — character sheets, storyboards, and a 2–3 min animation reel (2D) or 3D stills; illustration dept — 15–20 works across media.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — design &amp; avant-garde</span><span class="school-tag">Private · Tokyo (Hachiōji / Kamata)</span></div>
+      <h4>Tama Art University <span class="jp">多摩美術大学</span></h4>
+      <ul>
+        <li>Strongest general art/design name among private Tokyo schools; known for experimental, contemporary work.<sup>[5]</sup></li>
+        <li>Foreign-student selection: JLPT N2 minimum; written essay + practical exam (学科により 素描/色彩 実技) + interview.</li>
+        <li>Tuition ≈ ¥1.25M/yr ≈ <strong>¥54,000</strong> (per official English pages).</li>
+        <li>Relevance: general Design/Media faculties rather than a named Illustration track; students who want "Tama" fit a broader design portfolio.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — skill &amp; logic</span><span class="school-tag">Private · Tokyo (Musashino)</span></div>
+      <h4>Musashino Art University <span class="jp">武蔵野美術大学</span></h4>
+      <ul>
+        <li>Reputation: rigorous, process-driven foundation training; the 素描 (sketch/drawing) exam is the differentiator.<sup>[6]</sup></li>
+        <li>Foreign-student selection: JLPT N2 or EJU Japanese 200+; practical exam (heavy 素描 for design departments); portfolio submitted before the practical (not shown at interview).</li>
+        <li>First-year total ≈ ¥2.3M ≈ <strong>¥98,000</strong> (per published 2025–26 fee schedules).</li>
+        <li>Design/Visual Communication direction — closest fit for illustration-oriented applicants; seats are small and the exam is brutally competitive.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag">National university</span><span class="school-tag bad">No UG animation</span></div>
+      <h4>Tokyo University of the Arts <span class="jp">東京藝術大学</span></h4>
+      <ul>
+        <li>Japan's national art university — cheapest tuition (~¥535,800/yr ≈ <strong>¥23,000</strong>) and the hardest to enter.<sup>[7]</sup></li>
+        <li><strong>Critical: animation exists only at the Graduate School of Film and New Media (postgraduate).</strong> Undergrad is painting, sculpture, design, etc. — for a student aiming at animation as a first degree, this is not the target.<sup>[7]</sup></li>
+        <li>Realistically requires N1-level Japanese + years of competitive 実技 training; treat as a long-shot unless the student is already a serious Japanese-language artist.</li>
+      </ul>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>The route most Chinese students actually take: 语言学校 + 校内考</h3>
+      <p>The standard path is <strong>language school (1–2 years) → in-school entrance exams (校内考) → April entry</strong>. The timeline: JLPT N2 by ~Dec, entrance exams Nov–Feb, results Feb–Mar, April start. Agency packages (SFK/新东方系, ACG, SIA, AF etc.) bundle language-school placement, exam prep and portfolio — budget ¥10–30万+ depending on school and 実技 prep hours. This is the single biggest planning variable for a Japan application; see the social-media section (§7) for what students report about these packages.<sup>[26][27]</sup></p>
+    </div>
+
+    <h3 class="sub">Portfolio style by school — what the examiners want</h3>
+    <table>
+      <thead>
+        <tr><th>School</th><th>What wins</th><th>What kills you</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="highlight">Kyoto Seika</td><td>Industry-ready manga/animation craft; story sense; character work</td><td>Fine-art abstraction with no commercial storytelling</td></tr>
+        <tr><td class="highlight">Tama</td><td>Concept, experimentation, contemporary references</td><td>Safe, academic realism</td></tr>
+        <tr><td class="highlight">Musashino</td><td>Foundation skill (素描), logic, visible process</td><td>Style over substance; unfinished process pages</td></tr>
+        <tr><td class="highlight">Geidai</td><td>Traditional technique + social/political engagement</td><td>Anything that looks like anime/manga style</td></tr>
+      </tbody>
+    </table>
+    <p class="directional">Style guidance aggregated from Japanese admissions coaching content (中文机构转述 + official 入試要項). Verify each year's 入試要項 (selection guidelines) before applying — guidelines are reissued each June–July.<sup>[5][6][7]</sup></p>
+
+    <div class="io-row">
+      <h4>Key official pages — Japan</h4>
+      <a class="io pf" href="https://www.kyoto-seika.ac.jp/admissions/admission-Procedure.html" target="_blank">Kyoto Seika — 入試要項 / admission procedure</a>
+      <a class="io pf" href="https://www.tamabi.ac.jp/english/" target="_blank">Tama — international admission</a>
+      <a class="io pf" href="https://www.musabi.ac.jp/english/" target="_blank">Musashino — international admission</a>
+      <a class="io pf" href="https://www.geidai.ac.jp/english/" target="_blank">Geidai — admission</a>
+      <a class="io" href="https://www.jlpt.jp/" target="_blank">JLPT — official test info (N2 gate)</a>
+      <a class="io" href="https://www.jasso.go.jp/en/eju/" target="_blank">EJU (JASSO) — official exam info</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>Asia / China footprint — Japan</h4>
+      <ul>
+        <li><strong>None of the four gold-tier schools operates a campus anywhere in Asia outside Japan.</strong> The entrance exam (実技試験) is physical, in Japan — there is no overseas examination center route for the standard foreign-student selection.</li>
+        <li>The only "China footprint" is the <strong>agency prep ecosystem</strong> (SFK/新東方系, ACG, SIA, AF etc.): private coaching studios in Chinese cities that prepare portfolios and 素描/実技 skills and place students in Japanese language schools. These are private companies — not university campuses, and they carry no official status.<sup>[26]</sup></li>
+        <li>One niche exception: <strong>Kyoto Seika's off-campus "manga campus" events</strong> and overseas info sessions run via agencies; they are marketing, not teaching sites.</li>
+      </ul>
+    </div>
+
+    <!-- @@SECTION-HK@@ -->
+
+    <h2 class="sec" id="hongkong"><span class="num">2.</span>🇭🇰 Hong Kong — closest serious option, thin animation offering</h2>
+
+    <p class="directional">HK has <strong>no dedicated Illustration BFA</strong> at the gold-tier level. The creative targets are CityU's School of Creative Media (creative media / animation) and PolyU's School of Design (design scheme, Digital Media specialism). Both are English-medium, portfolio + interview, IELTS 6.5.<sup>[12][13]</sup></p>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — creative media &amp; animation</span><span class="school-tag">UGC · 76 places total</span></div>
+      <h4>CityU School of Creative Media (SCM)</h4>
+      <ul>
+        <li>Three programmes — <strong>BA Creative Media</strong> (26 UGC places), BSc Creative Media (20), BAS New Media (30) — tiny cohorts by design.<sup>[12]</sup></li>
+        <li>Portfolio: 8–12 works for BA; ≥6 computational/generative works (Processing/Unity/Python/Arduino) for BSc; upload as one PDF ≤8MB, ≤10 A4 pages, ≤5 hyperlinks.<sup>[12]</sup></li>
+        <li>IELTS 6.5 for non-JUPAS applicants; apply by ~Jan for Aug entry.<sup>[12]</sup></li>
+        <li>Tuition: HK$190,000/yr ≈ <strong>¥164,500</strong>.</li>
+        <li>Animation content exists (Understanding Animation, Life Drawing, Character Design electives) but the school's DNA is media-art/theory + computation, not studio animation pipelines.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — design</span><span class="school-tag">UGC · 292 design places</span></div>
+      <h4>PolyU School of Design</h4>
+      <ul>
+        <li>Hong Kong's largest design intake (292 UGC places) under the <strong>BA (Hons) Scheme in Design</strong>: Year 1 foundation then specialism — closest to animation is <strong>Digital Media</strong>.<sup>[13]</sup></li>
+        <li>Portfolio (2026–27 official): <strong>20–30 A3 pages, ≤20MB PDF</strong> showing 5–10 best projects including development work for one; 3–5 <strong>direct-observation drawings</strong>; AI-generated content must be labeled.<sup>[13][36]</sup></li>
+        <li>IELTS 6.5; IB ≈ 32+ for non-JUPAS; tuition ≈ HK$190,000/yr ≈ <strong>¥164,500</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>Key official pages — Hong Kong</h4>
+      <a class="io pf" href="https://admission.scm.cityu.edu.hk/ApplicantInstruction/UGApplicantAttentionPage.pdf" target="_blank">CityU SCM — portfolio instructions (PDF, ≤8MB / ≤10 A4 / ≤5 links)</a>
+      <a class="io pf" href="https://www.sd.polyu.edu.hk/admission/Non-JUPASLocalYear1_2026-27.pdf" target="_blank">PolyU SD — Non-JUPAS 2026–27 info sheet (20–30 A3 pages)</a>
+      <a class="io" href="https://www.cityu.edu.hk/admo/admissions/international-admissions" target="_blank">CityU — international admissions</a>
+      <a class="io" href="https://www.polyu.edu.hk/sd/study/admissions/faq-ba-scheme/" target="_blank">PolyU SD — portfolio FAQ</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>Asia / China footprint — Hong Kong</h4>
+      <ul>
+        <li><strong>No foreign art school operates a teaching campus in Hong Kong today.</strong> The only one ever was <strong>SCAD Hong Kong</strong> (North Kowloon Magistracy Building, 2010–2020), which permanently closed on <strong>1 Jun 2020</strong> after the global restructuring; students were offered transfers to Savannah/Atlanta or SCAD eLearning (details in §5).<sup>[28][29]</sup></li>
+        <li>CityU and PolyU are <strong>local public universities</strong>, not foreign branches — and the only creative programs in HK open to mainland non-JUPAS applicants.</li>
+        <li>For recruitment only: <strong>UAL's official HK representative</strong> (Chamberlain, listed on arts.ac.uk) does admissions advising and interviews, not teaching.<sup>[30]</sup></li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="singapore"><span class="num">3.</span>🇸🇬 Singapore — the portfolio-first alternative</h2>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — animation in SG</span><span class="school-tag">Public · NTU</span></div>
+      <h4>NTU School of Art, Design &amp; Media (ADM)</h4>
+      <ul>
+        <li>BFA in Design Art + Media Art (Animation, Filmmaking, Photography, Game tracks). Singapore's strongest university-level animation program.<sup>[8]</sup></li>
+        <li>Portfolio: 15–20 pages PDF (2D/3D works) + time-based entries (≤4 min each, ≤3 entries) + an <strong>intro video</strong> + ADM creative assignments + observational drawing. No AI-assisted work.<sup>[8]</sup></li>
+        <li>From 2026 intake ADM admits into a <strong>single BFA in Art, Design &amp; Media</strong> with four specialisations: <strong>Animation &amp; Game Art</strong>, Cinematic Arts, Communication Design, and Transversal Design.<sup>[38]</sup></li>
+        <li><strong>Deadline: ~mid-March 2027</strong> (NTU's international UG window runs Nov–mid-Mar). IELTS 6.5 / TOEFL 90.<sup>[8][39]</sup></li>
+        <li>Tuition: S$36,750/yr ≈ <strong>¥194,000</strong>; living ≈ S$14,000/yr. MOE Tuition Grant (bonded) is available — the work-in-Singapore obligation needs a family decision (§7 covers the bond debate).<sup>[8]</sup></li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — arts university</span><span class="school-tag">LASALLE + NAFA → UAS</span></div>
+      <h4>University of the Arts Singapore — LASALLE &amp; NAFA</h4>
+      <ul>
+        <li>Since Aug 2024 LASALLE and NAFA jointly form <strong>UAS, Singapore's first arts university</strong>, issuing UAS degrees.<sup>[9][10][11]</sup></li>
+        <li><strong>LASALLE</strong> BA (Hons): 10 portfolio images; IELTS 6.0 / TOEFL 80 / PTE 50 / Duolingo 105; animation, illustration and design pathways.<sup>[9]</sup></li>
+        <li><strong>NAFA</strong>: Diploma in <strong>Digital Illustration &amp; Narrative</strong> (10–15 pieces or admission test + 100-word intent statement, no AI) and BA (Hons) routes with UAL/Royal College of Music partnerships.<sup>[10]</sup></li>
+        <li>MOE Tuition Grant applies to many UAS programmes — read the bond terms carefully.</li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>Key official pages — Singapore</h4>
+      <a class="io pf" href="https://www.ntu.edu.sg/adm/programmes/undergraduate-admissions/application-procedures" target="_blank">NTU ADM — application procedures (portfolio + intro video + creative projects)</a>
+      <a class="io pf" href="https://www.ntu.edu.sg/docs/librariesprovider114/adm-information-pdf/undergraduates/adm-admission-requirements/adm-admission-requirements-2026.pdf" target="_blank">NTU ADM — admission requirements 2026 (official PDF)</a>
+      <a class="io pf" href="https://www.lasalle.edu.sg/study/admissions/ba-hons-admissions/" target="_blank">LASALLE — BA (Hons) admissions &amp; portfolio</a>
+      <a class="io" href="https://www.nafa.edu.sg/" target="_blank">NAFA — admissions</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>Asia / China footprint — Singapore</h4>
+      <ul>
+        <li><strong>None of the SG schools (NTU, LASALLE, NAFA) has a mainland China campus.</strong> The only China-connected route into the SG system is <strong>Raffles Education</strong>: the Singapore-headquartered group (Raffles College of Higher Education in SG) also runs <strong>Raffles Shanghai</strong>, a design college at Donghua University in Shanghai since 1994 — a 2+1 model: 2 years in Shanghai, then the final year at the Singapore campus, graduating with a UK Coventry University bachelor's degree.<sup>[33]</sup></li>
+        <li>Separately, <strong>SIVA Shanghai</strong> (上海视觉艺术学院) runs a 1+3 international pre-foundation explicitly targeting Singapore and Australia partners, plus 2+2 routes to UK/SG/AU — a mainstream Chinese-college pathway that can end at a Singapore university.<sup>[32]</sup></li>
+        <li>Neither route is NTU/LASALLE/NAFA itself — both are brand-adjacent, so check degree recognition and MoE 留服认证 status before committing.</li>
+      </ul>
+    </div>
+
+    <!-- @@SECTION-UK@@ -->
+
+    <h2 class="sec" id="uk"><span class="num">4.</span>🇬🇧 UK — UAL, Kingston, Edinburgh, Bournemouth</h2>
+
+    <div class="callout-teal">
+      <h3>The UK two-bar rule (from the UK dossier)</h3>
+      <p>Every UK application passes two gates: the <strong>university's own English bar</strong> and the <strong>UKVI student-visa SELT bar</strong>. For practice-based art courses the university bar is almost always <strong>IELTS 6.0 overall, 5.5 in each component</strong> (UAL, Kingston, Bournemouth); Edinburgh sits at 6.5/5.5. The visa gate is a separate IELTS-for-UKVI test at B2 (5.5 per skill).<sup>[14][15]</sup> Portfolio is submitted digitally, after the UCAS application, and interviews are 15–20 min online.</p>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — UAL · animation</span><span class="school-tag">LCC · UCAS W617 · 3 yr</span></div>
+      <h4>UAL — London College of Communication (BA Animation)</h4>
+      <ul>
+        <li>Two pathways (Character / Experimental); Toon Boom Centre of Excellence + Nuke certification; Guardian top-10 UK animation.<sup>[14]</sup></li>
+        <li>IELTS 6.0 (5.5 each). Portfolio via PebblePad digital submission; durational piece ≤5 min + contextual statement; online interview 15–20 min.<sup>[14]</sup></li>
+        <li>Tuition £30,890/yr ≈ <strong>¥281,700</strong>. UCAS deadline 31 Jan.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — UAL · illustration</span><span class="school-tag">Camberwell · UCAS W222 · 3 yr</span></div>
+      <h4>UAL — Camberwell College of Arts (BA Illustration)</h4>
+      <ul>
+        <li>The UAL home college for illustration; portfolio assessed on idea-exploration, research, range of skills, and visual/verbal communication.<sup>[15]</sup></li>
+        <li>IELTS 6.0 (5.5 each); IB Diploma 24 points minimum entry.<sup>[15]</sup> <strong>Planning flag:</strong> UAL has been raising bars across colleges for 2026–27 — Camberwell's Interior &amp; Spatial Design and Chelsea's Fine Art course pages now list <strong>112 UCAS tariff points (≈ IB 28)</strong> even though BA Illustration still shows IB 24; always re-check the course page for the entry year before assuming the IB bar.<sup>[43][44]</sup></li>
+        <li>Tuition £30,890/yr ≈ <strong>¥281,700</strong>. Note: CSM is the UAL brand name, but for illustration specifically, Camberwell is the program home.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — first Illustration+Animation degree</span><span class="school-tag">UCAS 120–136 · 3 yr</span></div>
+      <h4>Kingston University (BA Illustration Animation)</h4>
+      <ul>
+        <li>The UK's first combined Illustration Animation degree; graduates placed at Cartoon Network, Netflix, Nickelodeon, Google.<sup>[16]</sup></li>
+        <li>IELTS 6.0 (5.5 each); UCAS tariff 120–136 points; Foundation Diploma in Art &amp; Design preferred.<sup>[16]</sup></li>
+        <li>Tuition £21,400/yr ≈ <strong>¥195,200</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — 4-year portfolio culture</span><span class="school-tag">ECA · W615 / W220 · 4 yr</span></div>
+      <h4>Edinburgh College of Art (BA Animation / BA Illustration)</h4>
+      <ul>
+        <li>4-year Scottish degrees; separate digital portfolio submission after UCAS application. <strong>Portfolio window for 2027 entry: 1 Dec 2026 – 27 Jan 2027</strong>; one PDF, ≤20 pages, ≤50MB.<sup>[17]</sup></li>
+        <li>Assessment weighting (Animation): drawing/observation 25%, storytelling 20%, animation skill 15%, creativity 20%, process 15%, presentation 5%. Aardman Academy partner.<sup>[17]</sup></li>
+        <li><strong>Academic bar (official): IB 34 points with 655 at Higher Level</strong> (SL English 5); IELTS 6.5 (5.5 each). Edinburgh <strong>does not accept IELTS One Skill Retake</strong> for entry — the full four-component test is required.<sup>[41][42]</sup></li>
+        <li>Tuition ≈ £36,800/yr (2026–27 published, up from ≈ £28,950) ≈ <strong>¥336,000</strong>; 4-yr total ≈ <strong>¥134万</strong>.<sup>[42]</sup></li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — computer animation</span><span class="school-tag">NCCA · W616 · 3 yr + Jan intake</span></div>
+      <h4>Bournemouth University — National Centre for Computer Animation (BA Computer Animation &amp; VFX)</h4>
+      <ul>
+        <li>Ranked <strong>UK #1 for animation</strong> (Animation Career Review 2024), top-4 internationally; 30-year legacy; BFX Festival host.<sup>[18]</sup></li>
+        <li>IELTS 6.0 (5.5 each); separate <strong>January intake</strong> available for international students in the same cycle.<sup>[18]</sup></li>
+        <li>Life drawing + math are the real prerequisites; field-of-interest statement + portfolio.<sup>[18]</sup></li>
+        <li>Tuition ≈ £20,700/yr ≈ <strong>¥188,800</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>Key official pages — UK</h4>
+      <a class="io pf" href="https://www.arts.ac.uk/subjects/animation-interactive-film-and-sound/undergraduate/ba-hons-animation-lcc" target="_blank">UAL LCC — BA Animation (portfolio spec)</a>
+      <a class="io pf" href="https://www.arts.ac.uk/subjects/illustration/undergraduate/ba-hons-illustration-camberwell" target="_blank">UAL Camberwell — BA Illustration</a>
+      <a class="io pf" href="https://www.kingston.ac.uk/undergraduate-course/illustration-animation/" target="_blank">Kingston — BA Illustration Animation</a>
+      <a class="io pf" href="https://study.ed.ac.uk/programmes/undergraduate/495-animation" target="_blank">Edinburgh — BA Animation (fees, portfolio, entry reqs)</a>
+      <a class="io pf" href="https://www.bournemouth.ac.uk/study/courses/ba-hons-computer-animation-visual-effects" target="_blank">Bournemouth NCCA — BA Computer Animation &amp; VFX</a>
+      <a class="io" href="https://www.arts.ac.uk/study-at-ual/international/your-country/east-asia" target="_blank">UAL — official reps in China (East Asia)</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>Asia / China footprint — UK</h4>
+      <ul>
+        <li><strong>UAL has no teaching campus anywhere in China.</strong> Its official China presence is a network of <strong>authorized recruitment representatives</strong> listed on arts.ac.uk: <strong>Shanghai</strong> (UAL official admissions office, ualsh.com — Tianyaoqiao Rd, does free portfolio guidance and hosts in-person UAL interviews), plus reps in <strong>Beijing, Chengdu, Guangzhou and Hong Kong</strong>. These are advising/interview sites — no classes, no UAL faculty, no degrees.<sup>[30][31]</sup></li>
+        <li>The closest thing to "UAL-style education in Shanghai" is <strong>SIVA 上海视觉艺术学院</strong> (ex-Fudan-affiliated, independent private art college since 2013): its international program runs a <strong>2+2 route to UK partners</strong> (UAL among the named options) on a Pearson BTEC Level 4 Foundation in Art &amp; Design, plus a 1+3 pre-foundation to Singapore/Australia. QS 2025 ranks SIVA 201–260 globally for art &amp; design.<sup>[32]</sup></li>
+        <li><strong>Kingston, Edinburgh and Bournemouth have no China campus or branch.</strong> They recruit via the standard agency/rep market only; portfolio and interviews are online.</li>
+        <li>Caution on the parallel market: "UAL 1+3 / 2+2" agency ads often conflate SIVA-style pathway partnerships with a UAL degree — a UAL qualification is only ever issued for study in London.<sup>[27]</sup></li>
+      </ul>
+    </div>
+
+    <!-- @@SECTION-US@@ -->
+
+    <h2 class="sec" id="us"><span class="num">5.</span>🇺🇸 US — CalArts, RISD, SVA, Pratt, SCAD, Ringling</h2>
+
+    <p class="directional">US art admissions run on <strong>Common App + SlideRoom</strong> (CalArts is the exception — its own application). Two decision rounds: EA/ED ~Nov 1–15, RD ~Jan 15–20. IELTS is 6.5 at most schools — <strong>RISD requires 7.0</strong>. F-1 visa; art-school tuition is effectively sticker price (US$43K–80K/yr).<sup>[19][20][21][22][23][24]</sup></p>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — animation (industry pipeline)</span><span class="school-tag bad">No illustration program</span></div>
+      <h4>CalArts — Character Animation BFA</h4>
+      <ul>
+        <li>The industry gold standard (Pixar/Disney recruitment pipeline); ~50 seats/yr; ranked #1 US animation program repeatedly (Animation Career Review).<sup>[19]</sup></li>
+        <li><strong>CalArts does not offer illustration or comics programs</strong> — it is fine art + experimental + character animation. If your student's track is illustration, CalArts is not a target.<sup>[19]</sup></li>
+        <li>Portfolio: ~20 slides submitted through CalArts' <strong>own application</strong> (not SlideRoom); works from the last 3 years; sketchbook + life drawing; video introduction 30–90 sec; artist statement 500–1000 words. "Don't submit finished cartoons" — they want drawing ability.<sup>[19]</sup></li>
+        <li>Deadline ~5 Jan for fall; IELTS 6.5 / TOEFL 80 / Duolingo 115.<sup>[19]</sup></li>
+        <li>Tuition ≈ US$58,740/yr ≈ <strong>¥399,000</strong>; total with living ≈ US$82K ≈ <strong>¥557,000</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — illustration</span><span class="school-tag">RISD · BFA Illustration</span></div>
+      <h4>RISD — BFA Illustration</h4>
+      <ul>
+        <li>Top-ranked US illustration; portfolio 12–20 works via SlideRoom (direct observation recommended).<sup>[20]</sup></li>
+        <li><strong>IELTS 7.0 / TOEFL 93 / Duolingo 120</strong> (official; Chinese agency sites that quote 6.5 are wrong).<sup>[20]</sup></li>
+        <li>Deadlines: ED 1 Nov, RD 20 Jan. Common App $60 + SlideRoom $10; test-optional SAT/ACT.<sup>[20]</sup></li>
+        <li>Tuition ≈ US$61,000/yr ≈ <strong>¥414,000</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — NYC · illustration + animation</span><span class="school-tag">SVA · rolling</span></div>
+      <h4>School of Visual Arts (SVA) — BFA Illustration &amp; BFA Animation</h4>
+      <ul>
+        <li>New York; both illustration and animation BFAs; rolling admission with a <strong>non-binding EA at 1 Dec</strong>; scholarship deadline 1 Feb.<sup>[21]</sup></li>
+        <li>Portfolio 15–20 images (freshman illustration: include a recent observational drawing); statement of intent ~500 words; no AI text tools.<sup>[21]</sup></li>
+        <li>IELTS 6.5 / TOEFL 80 / PTE 53 / Duolingo 115; application fee $50.<sup>[21]</sup></li>
+        <li>Tuition ≈ US$43,400 (illustration) ≈ <strong>¥295,000</strong>; animation track ≈ US$52,800 ≈ <strong>¥358,000</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — Brooklyn · communications design</span><span class="school-tag">Pratt · EA 15 Nov · RD 15 Jan</span></div>
+      <h4>Pratt Institute — BFA Illustration (Communications Design), 2D/3D Animation</h4>
+      <ul>
+        <li>Brooklyn; illustration sits in Communications Design; 2D Animation, 3D Animation and Digital Arts BFAs.<sup>[22]</sup></li>
+        <li>Portfolio via SlideRoom (recent work, last 18 months) + 250–500 word essay; strict AI rules (no AI-rendered images, no AI text).<sup>[22]</sup></li>
+        <li>IELTS 6.5 (Brooklyn campus; TOEFL 79–80); deadlines EA 15 Nov, RD 15 Jan, later rolling rounds.<sup>[22]</sup></li>
+        <li>Tuition ≈ US$62,200/yr ≈ <strong>¥422,000</strong>; acceptance ≈ 73%.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — animation + illustration, rolling</span><span class="school-tag">SCAD · no fixed deadline</span></div>
+      <h4>SCAD — Animation &amp; Illustration BFA</h4>
+      <ul>
+        <li>Largest independent art &amp; design college in the US; Savannah + Atlanta; rolling admission across four quarters (Jan/Mar/Jun/Sep starts) — apply ≥6 months ahead, ≥30 days before term.<sup>[23]</sup></li>
+        <li><strong>IELTS 6.5 with 6.5 in reading AND writing specifically</strong> (unusual sub-score rule).<sup>[23]</sup></li>
+        <li>Portfolio not required for admission but recommended for scholarships; application fee $100.<sup>[23]</sup></li>
+        <li>Tuition ≈ US$42,975/yr ≈ <strong>¥292,000</strong> — cheapest of the US gold tier.</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">Gold tier — computer animation</span><span class="school-tag">Ringling · EA 1 Nov · RD 15 Jan</span></div>
+      <h4>Ringling College — Computer Animation BFA</h4>
+      <ul>
+        <li>Consistently ranked <strong>#1 US computer animation program</strong> (Animation Career Review 2024/2026); senior thesis film doubles as the hiring reel; 100+ recruiters/yr (Netflix, Disney, DreamWorks, Blizzard).<sup>[24]</sup></li>
+        <li>Computer Animation deadlines: <strong>EA 1 Nov</strong> (deposit by 15 Jan unlocks a $4,000 EA scholarship), <strong>RD 15 Jan</strong>. Other majors are rolling; 15 Feb Presidential Scholarship deadline.<sup>[24]</sup></li>
+        <li>Portfolio required for most majors; Common App + $70 fee; no SAT required.<sup>[24]</sup></li>
+        <li>2026–27 first-year cost: tuition $55,760 + fees $5,710 + room &amp; board $18,510 = <strong>$79,980 ≈ ¥543,000</strong> (plus ~$2,200 supplies and ~$2,180 insurance).<sup>[24]</sup></li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>Key official pages — US</h4>
+      <a class="io pf" href="https://calarts.edu/apply/undergraduate-admissions" target="_blank">CalArts — undergraduate application &amp; portfolio</a>
+      <a class="io pf" href="https://www.risd.edu/admissions/apply/portfolio" target="_blank">RISD — portfolio requirements</a>
+      <a class="io pf" href="https://sva.edu/admissions/international-students" target="_blank">SVA — international admission requirements</a>
+      <a class="io pf" href="https://www.pratt.edu/admissions/undergraduate-application-requirements/" target="_blank">Pratt — application &amp; portfolio</a>
+      <a class="io pf" href="https://www.scad.edu/admissions/portfolio-requirements" target="_blank">SCAD — portfolio &amp; scholarship requirements</a>
+      <a class="io pf" href="https://www.ringling.edu/admissions/" target="_blank">Ringling — admission &amp; portfolio requirements</a>
+      <a class="io" href="https://www.scad.edu/hktransition" target="_blank">SCAD — official HK campus closure notice</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>Asia / China footprint — US</h4>
+      <ul>
+        <li><strong>SCAD was the only US art school with an Asian campus — and it closed.</strong> SCAD Hong Kong (North Kowloon Magistracy Building) operated 2010–2020 and <strong>permanently closed 1 Jun 2020</strong> amid the global restructuring; the Hong Kong Government was formally notified in Mar 2020. Affected students were offered transfer to Savannah/Atlanta or SCAD eLearning. Remaining campuses: Savannah, Atlanta, Lacoste (France) + fully online <strong>SCADnow</strong> (the only way to study SCAD from mainland China today).<sup>[28][29]</sup></li>
+        <li><strong>No other US school on this page (CalArts, RISD, SVA, Pratt, Ringling) has an Asian campus or branch.</strong> CalArts has no overseas presence at all; the rest run Chinese recruitment offices/agencies for advising and interviews only.</li>
+        <li>Distance options for China-based students: <strong>SCADnow online</strong> (BFA-eligible, English-taught) and US summer pre-college programs (SVA/RISD/Pratt run July programs in NY) — the latter don't count as campuses, but are the most common "touch the school from China" route before committing to the F-1 visa.</li>
+      </ul>
+    </div>
+
+    <!-- @@SECTION-MATRIX@@ -->
+
+    <h2 class="sec" id="ielts"><span class="num">6.</span>English requirements — the IELTS matrix</h2>
+    <p>Every gold-tier target outside Japan is English-medium. The bars below are the official minimums; treat the component rule as binding (most art schools insist on the per-skill minimum, not just the overall band).<sup>[8][9][12][14][15][16][17][18][19][20][21][22][23]</sup></p>
+    <table>
+      <thead>
+        <tr><th>School</th><th>IELTS overall</th><th>Per-skill rule</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CityU SCM</td><td class="good">6.5</td><td>—</td><td>Non-JUPAS; confirmed on the official page</td></tr>
+        <tr><td>PolyU Design</td><td class="good">6.5</td><td>—</td><td>Standard PolyU non-JUPAS bar</td></tr>
+        <tr><td>NTU ADM</td><td class="good">6.5</td><td>—</td><td>TOEFL 90 equivalent</td></tr>
+        <tr><td>LASALLE</td><td class="good">6.0</td><td>—</td><td>TOEFL 80 / PTE 50 / Duolingo 105</td></tr>
+        <tr><td>NAFA</td><td class="good">6.0</td><td>—</td><td>Diploma + BA (Hons) routes</td></tr>
+        <tr><td>UAL (LCC / Camberwell)</td><td class="good">6.0</td><td class="highlight">5.5 each</td><td>Practice-based; 6.5 for theory-based courses</td></tr>
+        <tr><td>Kingston</td><td class="good">6.0</td><td class="highlight">5.5 each</td><td>—</td></tr>
+        <tr><td>Edinburgh</td><td class="highlight">6.5</td><td class="highlight">5.5 each</td><td>ECA bar; <strong>no One Skill Retake</strong> accepted</td></tr>
+        <tr><td>Bournemouth NCCA</td><td class="good">6.0</td><td class="highlight">5.5 each</td><td>—</td></tr>
+        <tr><td>CalArts</td><td class="good">6.5</td><td>—</td><td>TOEFL 80 / Duolingo 115</td></tr>
+        <tr><td>RISD</td><td class="bad">7.0</td><td>—</td><td><strong>Highest bar on this page</strong>; TOEFL 93 / Duolingo 120</td></tr>
+        <tr><td>SVA</td><td class="good">6.5</td><td>—</td><td>TOEFL 80 / PTE 53 / Duolingo 115</td></tr>
+        <tr><td>Pratt</td><td class="good">6.5</td><td>—</td><td>Brooklyn campus; TOEFL 79–80</td></tr>
+        <tr><td>SCAD</td><td class="highlight">6.5</td><td class="highlight">6.5 reading AND writing</td><td>Unusual sub-score rule — plan for it</td></tr>
+        <tr><td>Ringling</td><td class="good">6.5</td><td>—</td><td>TOEFL/Duolingo accepted</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Counselor note on IELTS timing</h3>
+      <p>Every target except Japan needs IELTS <strong>no later than December</strong> of the application year (US RD + UK UCAS both land in January; portfolio windows open 1 Dec). Book by late August/September — November and December slots fill up. IB English B HL meets most schools' expectation for the interview, but <strong>none of these schools waive IELTS on IB English B alone</strong> — the test is still required. RISD (7.0) and SCAD (6.5 reading &amp; writing) are the two cases where a 6.0 student will be filtered out early, so choose the list around the real band.</p>
+    </div>
+
+    <h2 class="sec" id="portfolio"><span class="num">7.</span>The portfolio playbook — different rules per region</h2>
+    <table>
+      <thead>
+        <tr><th>Region</th><th>Format</th><th>What admission officers actually grade</th><th>Absolute rules</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="highlight">🇯🇵 Japan</td><td>In-person 実技試験 + submitted works</td><td>Foundation drawing (素描), craft, school-specific style</td><td>Be in Japan for the exam; Japanese-language interview; N2 floor</td></tr>
+        <tr><td class="highlight">🇭🇰 HK</td><td>PDF (CityU ≤8MB/10 A4 pages; PolyU 20–30 A3 ≤20MB)</td><td>Observation drawing, process, digital craft</td><td>AI work labeled; observation drawings required</td></tr>
+        <tr><td class="highlight">🇸🇬 SG</td><td>PDF + time-based clips + intro video</td><td>Narrative, originality, technical range</td><td>No AI-assisted work; read the ADM assignment brief</td></tr>
+        <tr><td class="highlight">🇬🇧 UK</td><td>Digital (PebblePad / PDF), ≤5-min durationals</td><td>Research, idea-exploration, process, visual communication</td><td>≤20 pages; context statement; interview is part of the grade</td></tr>
+        <tr><td class="highlight">🇺🇸 US</td><td>SlideRoom 12–20 works (CalArts direct, ~20 slides)</td><td>Range, observational drawing, individuality</td><td>No AI; recent work (≤3 yr); statement + video intro at CalArts</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>The one piece of advice that applies everywhere: start the observational drawing now</h3>
+      <p>Every region's rubric — 素描 in Japan, direct-observation drawings at PolyU and RISD, life drawing at Bournemouth and Ringling, the ECA drawing/observation weighting — comes back to the same thing: <strong>drawing from life, on paper, every week.</strong> The strongest portfolios all start 12–18 months out. A student who starts sketching 30 minutes a day today is materially ahead of the same student starting in December.</p>
+    </div>
+
+    <h2 class="sec" id="socialmedia"><span class="num">8.</span>What Chinese students are saying now — the social-media layer</h2>
+    <p class="directional">Directional, community-sourced content (小红书/知乎/bilibili, 2025–26), paraphrased with a verification caveat. Agency and influencer claims are flagged, not laundered. Official sources in §11 always win over this section.<sup>[26][27]</sup></p>
+
+    <div class="quote-card">
+      "作品集机构水很深。15万的套餐，最后带你的是兼职老师；老师不换你根本看不出来。伦艺和RISD的招生官一眼就能看出模板化的作品集。"
+      <span class="source">Paraphrased consensus across 小红书 art-school applicants, 2026 — portfolio-agency quality complaints are the single most repeated theme</span>
+    </div>
+
+    <h3 class="sub">The agency market (the biggest spend item, and the biggest risk)</h3>
+    <ul>
+      <li><strong>Price bands (2026 Shanghai rates, marketing pages + applicant reports):</strong> single project ¥2–6万; UK/US full packages ¥6.8–15.8万; "top-tier" (RISD/RCA-level) packages ¥15.8–20.8万; Japan bundles (language school + exam prep + portfolio) ¥10–30万+. VIP tiers (SFK/斯芬克 style) reportedly ¥18–25万+.<sup>[26]</sup></li>
+      <li><strong>Named agencies repeatedly discussed:</strong> SFK (斯芬克, 新东方系), ACG (上市机构), SIA, SKD (Japan/Korea focus), AF (新航道), RoSSo, 汉艺, 所样 — each with vocal supporters and detractors; no agency is uniformly trusted.<sup>[26][27]</sup></li>
+      <li><strong>Consistent red flags reported:</strong> advertised "famous teachers" swapped for part-time assistants; template/流水线 portfolios that admissions officers reject instantly; hidden fees; 保录 ("guaranteed admission") offers that are not what they claim; teacher turnover mid-project.<sup>[26][27]</sup></li>
+    </ul>
+
+    <h3 class="sub">Region-specific chatter</h3>
+    <ul>
+      <li><strong>🇯🇵 Japan:</strong> the dominant route is 语言学校 (1–2 yr) then 校内考; students stress that N2 is only the baseline — the interview and 実技 decide; many report 2+ years total prep; Kyoto Seika is discussed as the realistic manga/animation target vs. the "dream" Geidai which is widely acknowledged as out of reach for late-starting applicants.<sup>[26]</sup></li>
+      <li><strong>🇭🇰 HK:</strong> praised for proximity and English; complaints center on tiny SCM cohorts and thin animation course lists vs. UK/US; PolyU's portfolio workload (observation drawings + AI labeling) is a frequent surprise.<sup>[26]</sup></li>
+      <li><strong>🇸🇬 SG:</strong> the NTU ADM assignment-based portfolio is described as "the hardest part"; the MOE Tuition Grant bond (work in Singapore after graduation) splits opinion sharply — some call it a trap, others a fast PR track.<sup>[26][27]</sup></li>
+      <li><strong>🇬🇧 UK:</strong> UAL is the #1 searched brand for Chinese art applicants; common complaints: expensive London living, one-to-many teaching at foundation level, and post-study visa realities for the graduate route. Kingston and Bournemouth are increasingly discussed as value picks.<sup>[26][27]</sup></li>
+      <li><strong>🇺🇸 US:</strong> CalArts is discussed with near-mythic status among animation students (and agency pricing for it runs at the top of the market); RISD's 7.0 IELTS is a common rude surprise; SCAD's rolling admission and scholarship culture get warm reviews from families who want predictability.<sup>[26][27]</sup></li>
+    </ul>
+
+    <h2 class="sec" id="costs"><span class="num">9.</span>Costs — the full RMB picture</h2>
+    <table>
+      <thead>
+        <tr><th>School</th><th>First-year tuition</th><th>≈ RMB/yr</th><th>Typical 4-yr total (tuition)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Kyoto Seika (manga/design)</td><td>¥1,779,000</td><td>¥76,000</td><td>≈ ¥30万</td></tr>
+        <tr><td>Geidai (national)</td><td>¥535,800</td><td>¥23,000</td><td>≈ ¥9万</td></tr>
+        <tr><td>Tama</td><td>≈ ¥1.25M</td><td>≈ ¥54,000</td><td>≈ ¥22万</td></tr>
+        <tr><td>Musashino</td><td>≈ ¥2.3M</td><td>≈ ¥98,000</td><td>≈ ¥39万</td></tr>
+        <tr><td>CityU SCM</td><td>HK$190,000</td><td>¥164,500</td><td>≈ ¥66万</td></tr>
+        <tr><td>PolyU Design</td><td>≈ HK$190,000</td><td>≈ ¥164,500</td><td>≈ ¥66万</td></tr>
+        <tr><td>NTU ADM</td><td>S$36,750</td><td>¥194,000</td><td>≈ ¥78万</td></tr>
+        <tr><td>LASALLE / NAFA</td><td>S$30–36K</td><td>≈ ¥158–190,000</td><td>≈ ¥63–76万</td></tr>
+        <tr><td>UAL (LCC / Camberwell)</td><td>£30,890</td><td>¥281,700</td><td>≈ ¥85万</td></tr>
+        <tr><td>Kingston</td><td>£21,400</td><td>¥195,200</td><td>≈ ¥59万</td></tr>
+        <tr><td>Edinburgh</td><td>≈ £36,800</td><td>≈ ¥336,000</td><td>≈ ¥134万 (4-yr)</td></tr>
+        <tr><td>Bournemouth NCCA</td><td>≈ £20,700</td><td>≈ ¥188,800</td><td>≈ ¥57万</td></tr>
+        <tr><td>SVA (illustration / animation)</td><td>US$43,400 / 52,800</td><td>¥295,000 / 358,000</td><td>≈ ¥118–143万</td></tr>
+        <tr><td>SCAD</td><td>US$42,975</td><td>¥292,000</td><td>≈ ¥117万</td></tr>
+        <tr><td>CalArts</td><td>US$58,740</td><td>¥399,000</td><td>≈ ¥160万</td></tr>
+        <tr><td>RISD</td><td>≈ US$61,000</td><td>≈ ¥414,000</td><td>≈ ¥166万</td></tr>
+        <tr><td>Pratt</td><td>≈ US$62,200</td><td>≈ ¥422,000</td><td>≈ ¥169万</td></tr>
+        <tr><td>Ringling</td><td>US$79,980 (all-in first year)</td><td>¥543,000</td><td>≈ ¥217万+</td></tr>
+      </tbody>
+    </table>
+    <p class="directional">Exchange anchor: Xinhua central parity, 3 Aug 2026 — US$1=¥6.79 · HK$1=¥0.87 · S$1=¥5.28 · £1=¥9.12 · ¥100(JPY)=¥4.29.<sup>[25]</sup> Tuition only. Ringling's figure includes room &amp; board + fees because it publishes an all-in first-year number; other US schools' living costs add roughly ¥10–15万/yr on top.</p>
+
+    <div class="callout-red">
+      <h3>The real sticker-shock line</h3>
+      <p>For the US gold tier, a four-year degree runs <strong>¥120万–220万</strong> in tuition alone — before living costs, supplies (US art schools expect ~US$2,000+/yr), insurance, and the agency spend. A US application list is a family-finance decision first. The comparable Asia lists (Japan ¥9–40万 total; HK ¥66万; SG ¥63–78万) are the budget story this page exists to tell.</p>
+    </div>
+
+    <h2 class="sec" id="checklist"><span class="num">10.</span>Counselor checklist — if a TEHS student is serious about art school</h2>
+    <ul>
+      <li><strong>Pick the track first:</strong> animation or illustration? Then the regional shortlist follows automatically (e.g., animation → Kyoto Seika, Ringling, CalArts, Bournemouth, NTU ADM; illustration → Camberwell, Kingston, RISD, SVA, SCAD, Kyoto Seika's イラスト学科).<sup>[19]</sup></li>
+      <li><strong>Book IELTS now</strong> (Aug–Sep) for a December score; target 6.5+ with per-skill 6.0, or 7.0 if RISD is on the list.<sup>[20]</sup></li>
+      <li><strong>Japan track only:</strong> verify JLPT N2 (or the school's EJU threshold) is actually scheduled — language-school entry is January or April; missing the window costs a year.</li>
+      <li><strong>Decide the agency question openly:</strong> budget the portfolio spend (¥6–25万) with the family, interview ≥2 agencies, and insist on meeting the actual teaching teacher — the 名师 bait-and-switch is the most-reported failure mode.<sup>[26]</sup></li>
+      <li><strong>Calendar anchors:</strong> US EA ~1 Nov; UK UCAS 31 Jan + Edinburgh portfolio 1 Dec–27 Jan; NTU ADM ~mid-March 2027; Kyoto Seika animation 1st exam 21–22 Nov 2026 (application 1–9 Nov); CityU/PolyU non-JUPAS ~Jan.<sup>[3][8][14][17][22][24]</sup></li>
+      <li><strong>No AI shortcuts:</strong> every serious school now labels AI rules; NTU/Pratt/NAFA/SVA explicitly restrict AI work. Treat AI use as an application risk, not a feature.<sup>[8][10][21][22]</sup></li>
+    </ul>
+
+    <h2 class="sec" id="glossary"><span class="num">Glossary</span></h2>
+    <dl class="glossary">
+      <dt>実技試験 (jitsugi shiken)</dt><dd>In-person practical/drawing exam used by Japanese art universities; the core of Japanese selection.</dd>
+      <dt>素描 (sobyō)</dt><dd>Life/drawing-from-observation foundation skill; the core of Musashino and Geidai exams.</dd>
+      <dt>小論文 (shōronbun)</dt><dd>Short Japanese-language essay required by most Japanese art-school entrance exams.</dd>
+      <dt>校内考 (kōnaikō)</dt><dd>In-school entrance exams taken in Japan, typically Nov–Feb for April entry.</dd>
+      <dt>言語学校 / 语言学校</dt><dd>Japanese language school — the standard 1–2 year bridge for Chinese applicants.</dd>
+      <dt>外国人留学生選抜</dt><dd>Special foreign-student admission selection used by Japanese universities.</dd>
+      <dt>作品集 (zuòpǐnjí)</dt><dd>Portfolio. In the Chinese market the word is inseparable from the agency industry that builds it (作品集中介).</dd>
+      <dt>保录 (bǎolù)</dt><dd>"Guaranteed admission" — agency marketing term; widely reported as unreliable.</dd>
+      <dt>SlideRoom / PebblePad</dt><dd>The digital portfolio platforms used by US (SlideRoom) and UAL (PebblePad) admissions.</dd>
+      <dt>MOE Tuition Grant / bond</dt><dd>Singapore's subsidized tuition in exchange for working in Singapore after graduation (typically 3 years).</dd>
+    </dl>
+
+    <h2 class="sec" id="sources"><span class="num">11.</span>Sources — 46 cited</h2>
+    <ol class="src-list">
+      <li id="s1">Kyoto Seika University — Tuition &amp; Fees (official): <a href="https://www.kyoto-seika.ac.jp/about/tuition-and-fee/">kyoto-seika.ac.jp/about/tuition-and-fee/</a></li>
+      <li id="s2">Kyoto Seika University — Admission Procedure (official): <a href="https://www.kyoto-seika.ac.jp/admissions/admission-Procedure.html">kyoto-seika.ac.jp/admissions/admission-Procedure.html</a></li>
+      <li id="s3">Kyoto Seika Manga Faculty — 2027 exam dates (Benesse manabi): <a href="https://manabi.benesse.ne.jp/daigaku/school/3596/nyushi/manga/">manabi.benesse.ne.jp (マンガ学部入試)</a></li>
+      <li id="s4">Kyoto Seika Manga Faculty — fees (JASSO up-j): <a href="https://up-j.shigaku.go.jp/department/category06/00000000504601007.html">up-j.shigaku.go.jp (マンガ学部)</a></li>
+      <li id="s5">Tama Art University — official international pages: <a href="https://www.tamabi.ac.jp/english/">tamabi.ac.jp/english/</a></li>
+      <li id="s6">Musashino Art University — official: <a href="https://www.musabi.ac.jp/english/">musabi.ac.jp/english/</a></li>
+      <li id="s7">Tokyo University of the Arts — official: <a href="https://www.geidai.ac.jp/english/">geidai.ac.jp/english/</a></li>
+      <li id="s8">NTU School of Art, Design &amp; Media (ADM) — portfolio, deadlines, fees: <a href="https://adm.ntu.edu.sg/">adm.ntu.edu.sg</a></li>
+      <li id="s9">LASALLE College of the Arts — <a href="https://www.lasalle.edu.sg/">lasalle.edu.sg</a></li>
+      <li id="s10">NAFA — <a href="https://www.nafa.edu.sg/">nafa.edu.sg</a></li>
+      <li id="s11">University of the Arts Singapore — <a href="https://uas.edu.sg/">uas.edu.sg</a></li>
+      <li id="s12">CityU School of Creative Media — portfolio guidelines, seats: <a href="https://www.scm.cityu.edu.hk/">scm.cityu.edu.hk</a></li>
+      <li id="s13">PolyU School of Design — scheme &amp; portfolio requirements: <a href="https://www.sd.polyu.edu.hk/">sd.polyu.edu.hk</a></li>
+      <li id="s14">UAL — BA (Hons) Animation, LCC (course page): <a href="https://www.arts.ac.uk/subjects/animation-interactive-film-and-sound/undergraduate/ba-hons-animation-lcc">arts.ac.uk — BA Animation LCC</a></li>
+      <li id="s15">UAL — BA (Hons) Illustration, Camberwell (course page): <a href="https://www.arts.ac.uk/subjects/illustration/undergraduate/ba-hons-illustration-camberwell">arts.ac.uk — BA Illustration Camberwell</a></li>
+      <li id="s16">Kingston University — BA (Hons) Illustration Animation: <a href="https://www.kingston.ac.uk/undergraduate-course/illustration-animation/">kingston.ac.uk — Illustration Animation</a></li>
+      <li id="s17">Edinburgh College of Art — BA Animation / BA Illustration: <a href="https://www.eca.ed.ac.uk/">eca.ed.ac.uk</a></li>
+      <li id="s18">Bournemouth University NCCA — BA Computer Animation &amp; VFX: <a href="https://www.bournemouth.ac.uk/study/courses/ba-hons-computer-animation-visual-effects">bournemouth.ac.uk — BA Computer Animation &amp; VFX</a></li>
+      <li id="s19">CalArts — portfolio requirements, programs: <a href="https://calarts.edu/">calarts.edu</a></li>
+      <li id="s20">RISD — English proficiency (IELTS 7.0), deadlines: <a href="https://www.risd.edu/">risd.edu</a></li>
+      <li id="s21">School of Visual Arts — international requirements: <a href="https://sva.edu/">sva.edu</a></li>
+      <li id="s22">Pratt Institute — deadlines &amp; requirements (Brooklyn): <a href="https://www.pratt.edu/">pratt.edu</a></li>
+      <li id="s23">SCAD — English proficiency (6.5 / 6.5 R&amp;W): <a href="https://www.scad.edu/">scad.edu</a></li>
+      <li id="s24">Ringling College — tuition schedule &amp; international factsheet: <a href="https://www.ringling.edu/admissions/financial-aid-and-tuition/tuition/">ringling.edu — Tuition</a></li>
+      <li id="s25">Exchange rates — Xinhua central parity, 3 Aug 2026</li>
+      <li id="s26">小红书 — art-school application community threads, 2025–26 (directional): <a href="https://www.xiaohongshu.com/">xiaohongshu.com</a></li>
+      <li id="s27">知乎 — art-school application discussions, 2025–26 (directional): <a href="https://www.zhihu.com/">zhihu.com</a></li>
+      <li id="s28">SCAD — official Hong Kong campus closure announcement: <a href="https://www.scad.edu/hktransition">scad.edu/hktransition</a></li>
+      <li id="s29">Hong Kong Government (Development Bureau) notification of SCAD closure, Mar 2020 (via Dimsum Daily): <a href="https://www.dimsumdaily.hk/savannah-college-of-art-and-design-scad-to-close-down-from-1st-june/">dimsumdaily.hk — SCAD closure report</a></li>
+      <li id="s30">UAL — official representatives in China / East Asia (arts.ac.uk): <a href="https://www.arts.ac.uk/study-at-ual/international/your-country/east-asia">arts.ac.uk — East Asia</a></li>
+      <li id="s31">UAL Shanghai representative office (上海凯瑟琳艺术设计咨询有限公司): <a href="https://www.ualsh.com/aboutus.shtml">ualsh.com — about</a></li>
+      <li id="s32">SIVA 上海视觉艺术学院 — International undergraduate pathways 1+3 / 2+2 + BTEC Level 4 Foundation (official 2026 brochure): <a href="https://info.siva.edu.cn/2026/0420/c896a31595/page.htm">info.siva.edu.cn — 国际艺术本科</a></li>
+      <li id="s33">Raffles Design Institute China (Shanghai / Guangzhou) — 2+1 &amp; 3+0 programmes, UK Coventry degree: <a href="https://raffles.onyxcina.com/shanghai/">raffles.onyxcina.com — Raffles Shanghai</a></li>
+      <li id="s34">CityU SCM — Portfolio submission instructions (official PDF, ≤8MB / ≤10 A4 pages / ≤5 hyperlinks): <a href="https://admission.scm.cityu.edu.hk/ApplicantInstruction/UGApplicantAttentionPage.pdf">admission.scm.cityu.edu.hk — UG portfolio PDF</a></li>
+      <li id="s35">CityU — International admissions (portfolio via SCM online system): <a href="https://www.cityu.edu.hk/admo/admissions/international-admissions">cityu.edu.hk — international admissions</a></li>
+      <li id="s36">PolyU School of Design — Non-JUPAS Year 1 Admission 2026–27 info sheet (20–30 A3 pages ≤20MB): <a href="https://www.sd.polyu.edu.hk/admission/Non-JUPASLocalYear1_2026-27.pdf">sd.polyu.edu.hk — Non-JUPAS PDF</a></li>
+      <li id="s37">PolyU School of Design — FAQ, BA (Hons) Scheme in Design: <a href="https://www.polyu.edu.hk/sd/study/admissions/faq-ba-scheme/">polyu.edu.hk/sd — FAQ</a></li>
+      <li id="s38">NTU ADM — Undergraduate application procedures (portfolio + intro video + creative projects + observational drawing): <a href="https://www.ntu.edu.sg/adm/programmes/undergraduate-admissions/application-procedures">ntu.edu.sg — ADM application procedures</a></li>
+      <li id="s39">NTU ADM — Admission requirements 2026 (official PDF): <a href="https://www.ntu.edu.sg/docs/librariesprovider114/adm-information-pdf/undergraduates/adm-admission-requirements/adm-admission-requirements-2026.pdf">ntu.edu.sg — ADM requirements PDF</a></li>
+      <li id="s40">LASALLE — BA (Hons) admissions &amp; portfolio guidance: <a href="https://www.lasalle.edu.sg/study/admissions/ba-hons-admissions/">lasalle.edu.sg — BA (Hons) admissions</a></li>
+      <li id="s41">University of Edinburgh — BA Animation programme page: <a href="https://study.ed.ac.uk/programmes/undergraduate/495-animation">study.ed.ac.uk — BA Animation</a></li>
+      <li id="s42">University of Edinburgh — BA Animation entry requirements (IB 34/655 at HL, no IELTS One Skill Retake): <a href="https://study.ed.ac.uk/programmes/undergraduate/495-animation/entry-requirements">study.ed.ac.uk — entry requirements</a></li>
+      <li id="s43">UAL — BA Interior &amp; Spatial Design, Camberwell (112 UCAS tariff, 2026–27): <a href="https://www.arts.ac.uk/subjects/architecture-spatial-and-interior-design/undergraduate/ba-hons-interior-and-spatial-design-camberwell">arts.ac.uk — Camberwell Interior &amp; Spatial</a></li>
+      <li id="s44">UAL — BA Fine Art, Chelsea (112 UCAS tariff, 2026–27): <a href="https://www.arts.ac.uk/subjects/fine-art/undergraduate/ba-hons-fine-art-chelsea">arts.ac.uk — Chelsea Fine Art</a></li>
+      <li id="s45">JLPT — official Japanese-Language Proficiency Test information (N2 floor for Japan art schools): <a href="https://www.jlpt.jp/">jlpt.jp</a></li>
+      <li id="s46">EJU / JASSO — official Examination for Japanese University Admission info: <a href="https://www.jasso.go.jp/en/eju/">jasso.go.jp — EJU</a></li>
+    </ol>
+
+    <footer>
+      <p><a href="../index.html">&larr; Back to Admissions Index</a></p>
+    </footer>
+  </div>
+</body>
+</html>

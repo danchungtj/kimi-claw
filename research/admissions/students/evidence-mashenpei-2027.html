@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence: Diploma Required for University Entrance Exams — Ma Shenpei 2027</title>
+<style>
+  body {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #21262d;
+    font-size: 0.9rem;
+  }
+  .back-link { color: #00d4aa; text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+
+  /* Hero — gold/amber gradient */
+  .hero {
+    background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+    border: 1px solid #d4a84b;
+    border-left: 6px solid #d4a84b;
+    border-radius: 10px;
+    padding: 2rem 2rem 1.75rem;
+    margin: 0 0 2.5rem;
+  }
+  .hero h1 {
+    color: #d4a84b;
+    font-size: 1.5rem;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.75rem;
+  }
+  .hero p { margin: 0 0 0.85rem; color: #e6edf3; }
+  .hero p:last-child { margin-bottom: 0; }
+  .hero strong { color: #f0d080; }
+  .hero .headline {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #f0d080;
+    line-height: 1.5;
+  }
+
+  /* Section headers */
+  h2 {
+    color: #58a6ff;
+    font-size: 1.25rem;
+    border-bottom: 1px solid #21262d;
+    padding-bottom: 0.5rem;
+    margin: 2.5rem 0 1rem;
+  }
+  h3 {
+    color: #d4a84b;
+    font-size: 1rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  p { margin: 0.6rem 0; }
+
+  /* Evidence card */
+  .ev-card {
+    background: rgba(0, 212, 170, 0.04);
+    border: 1px solid #21262d;
+    border-left: 4px solid #00d4aa;
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    margin: 1.25rem 0;
+  }
+  .ev-card .label {
+    color: #00d4aa;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+  .ev-card blockquote {
+    border-left: 3px solid #58a6ff;
+    padding: 0.5rem 1rem;
+    margin: 0.75rem 0;
+    background: rgba(88, 166, 255, 0.04);
+    border-radius: 0 6px 6px 0;
+    color: #e6edf3;
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+  .ev-card .translation {
+    color: #8b949e;
+    font-size: 0.9rem;
+    margin: 0.4rem 0 0.6rem;
+    padding-left: 1rem;
+  }
+  .ev-card .where {
+    margin: 0.75rem 0 0;
+    font-size: 0.88rem;
+    color: #c9d1d9;
+  }
+  .ev-card .where strong { color: #f0d080; }
+  .ev-card .source-link {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.4rem 0.9rem;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: #00d4aa;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .ev-card .source-link:hover {
+    background: #1c2330;
+    border-color: #00d4aa;
+  }
+  .ev-card .source-link .file-icon::before { content: "\01F4C4\00a0"; }
+  .orig-url {
+    margin: 0.5rem 0 0;
+    font-size: 0.82rem;
+    color: #8b949e;
+    word-break: break-all;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+  .orig-url strong { color: #c9d1d9; }
+
+  /* Highlight callout */
+  .callout-red {
+    background: rgba(248, 113, 113, 0.08);
+    border-left: 4px solid #f87171;
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    margin: 1.5rem 0;
+  }
+  .callout-red h3 { color: #f87171; margin-top: 0; }
+  .callout-red strong { color: #f0d080; }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.9rem;
+  }
+  thead th {
+    background: #161b22;
+    color: #d4a84b;
+    text-align: left;
+    padding: 0.7rem 0.75rem;
+    border-bottom: 2px solid #d4a84b;
+    font-weight: 600;
+  }
+  tbody td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #21262d;
+    vertical-align: top;
+  }
+  tbody td.bad { color: #f87171; font-weight: 600; }
+
+  /* Section divider */
+  .section-intro {
+    color: #8b949e;
+    font-size: 0.95rem;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .claim-num {
+    display: inline-block;
+    background: #d4a84b;
+    color: #0d1117;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Top nav -->
+<div class="top-nav">
+  <a class="back-link" href="annie-college-plan-2028.html">&larr; Full Admissions Analysis</a>
+  <span style="color:#8b949e;">Evidence Page — Meeting with Ma Shenpei — September 2026</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Evidence: Diploma Required for University Entrance Exams</h1>
+  <p class="headline">A completed 12-year secondary education diploma is required before any university entrance exam can be taken or any application can be submitted — in both Switzerland and Germany.</p>
+  <p><strong>For ETH Zurich:</strong> You cannot register for the entrance exam without first submitting a complete application (which requires a diploma).</p>
+  <p><strong>For German universities:</strong> You cannot apply without an APS certificate, which requires a Chinese high school diploma, huikao, and gaokao.</p>
+  <p style="font-size:0.85rem; color:#8b949e; margin-top:1rem;">All sources below are hosted locally. Click any link to open the original document. Each entry tells you exactly where to look (page number, section, or paragraph).</p>
+</div>
+
+<!-- ============ SECTION 1: ETH ============ -->
+<h2><span class="claim-num">1</span>ETH Zurich — Cannot Take the Entrance Exam Without a Diploma</h2>
+<p class="section-intro">ETH's own website and admission documents make clear: the entrance exam is only available to applicants who have already submitted a complete application with a recognized school-leaving certificate. The exam is IN ADDITION to the diploma, not a replacement for it.</p>
+
+<!-- Evidence 1a: ETH webpage — exam requires prior application -->
+<div class="ev-card">
+  <div class="label">Evidence 1 &mdash; ETH Official Website: Exam Requires Prior Application</div>
+  <p>The ETH entrance examination page explicitly states that you cannot take the exam without first applying and receiving an admission decision:</p>
+  <blockquote>
+    "Die Teilnahme an der ETH-Aufnahmepr&uuml;fung ohne vorangehende Bewerbung und ohne Zulassungsentscheid ist ausgeschlossen!"
+  </blockquote>
+  <p class="translation"><em>Translation: "Participation in the ETH entrance examination without prior application and without an admission decision is excluded!"</em></p>
+  <blockquote>
+    "Ob Sie unsere ETH-Aufnahmepr&uuml;fung (reduzierte oder umfassende) ablegen m&uuml;ssen oder nicht, k&ouml;nnen wir erst abschliessend beurteilen, wenn uns Ihre vollst&auml;ndige Bewerbung frist- und formgerecht in eApply vorliegt."
+  </blockquote>
+  <p class="translation"><em>Translation: "Whether you need to take our ETH entrance examination (reduced or comprehensive) — or not — can only be finally assessed once your complete application has been submitted via eApply in due form and time."</em></p>
+  <p class="where"><strong>Where to look:</strong> Section "Anmeldung zur ETH-Aufnahmepr&uuml;fung" (Registration for the ETH Entrance Examination). The two critical quotes are highlighted in red boxes on the archived page.</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://ethz.ch/de/studium/bachelor/bewerbung/auslaendische-reifezeugnisse/eth-aufnahmepruefung.html</p>
+  <a class="source-link" href="mashenpei-assets/evidence-sources/ETH-aufnahmepruefung.html" target="_blank">Open ETH Entrance Exam Page (Local Archive)</a>
+</div>
+
+<!-- Evidence 1b: ETH Zulassungsbedingungen PDF — China entry -->
+<div class="ev-card">
+  <div class="label">Evidence 2 &mdash; ETH Admission Requirements PDF: China Entry (29 pages)</div>
+  <p>The master admission requirements document lists every country. <strong>Every single entry begins with "Upper secondary school-leaving certificate +..."</strong> &mdash; the exam is additional to the diploma, not a replacement.</p>
+  <h3>China entry (verbatim):</h3>
+  <blockquote>
+    <strong>China</strong><br>
+    Upper secondary school-leaving certificate + certificate of university admission in the desired academic subject provided by a recognised Chinese university + <strong>Reduced Entrance Examination ETHZ</strong>.<br>
+    Otherwise: <strong>Comprehensive Entrance Examination ETHZ</strong><br>
+    Upper secondary school-leaving certificate: <em>Gaozhong</em> (general secondary education certificate)
+  </blockquote>
+  <p>The "Otherwise: Comprehensive Entrance Examination" clause means "if you have the diploma but NOT the university admission certificate" &mdash; NOT "if you have no diploma at all." The exam presupposes you have a diploma.</p>
+  <h3>USA entry (verbatim):</h3>
+  <blockquote>
+    <strong>USA</strong><br>
+    Upper secondary school-leaving certificate + <strong>Reduced Entrance Examination ETHZ</strong> if High School Diploma is accompanied by at least three Advanced Placement Tests, each one with a minimum score of 3 in: 1. mathematics; 2. biology or physics or chemistry; 3. one language...<br>
+    Otherwise: <strong>Comprehensive Entrance Examination ETHZ</strong>
+  </blockquote>
+  <p>This is critical: <strong>even with a US High School Diploma + 3 APs at score 3+, the student still takes the Reduced Entrance Examination.</strong> AP scores do NOT grant direct admission. They only reduce the exam scope. Ma Shenpei's AP 5555 scores &mdash; while excellent &mdash; would only qualify her for the Reduced exam IF she also held a US High School Diploma, which she does not.</p>
+  <p class="where"><strong>Where to look:</strong> Search for "China" and "USA" in the country list (approximately pages 10-15). Each entry is structured as: Country name &rarr; "Upper secondary school-leaving certificate + ..."</p>
+  <p class="orig-url"><strong>Download page:</strong> https://ethz.ch/de/studium/bachelor/bewerbung/auslaendische-reifezeugnisse/zulassungsvoraussetzungen.html<br><strong>Direct PDF:</strong> https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/ETH-Zulassungsbedingungen.pdf</p>
+  <a class="source-link" href="mashenpei-assets/ETH-ZulassungsbedingungenHS2026_EN.pdf" target="_blank">Open ETH Admission Requirements PDF (29 pages)</a>
+</div>
+
+<!-- Evidence 1c: rAP.pdf -->
+<div class="ev-card">
+  <div class="label">Evidence 3 &mdash; ETH Reduced Entrance Examination (8 pages)</div>
+  <p>Details the 4 subjects tested in the Reduced exam (Mathematics, Biology, Chemistry, Physics). This document presupposes the applicant has already been approved to take the exam (which requires a diploma first).</p>
+  <p class="where"><strong>Where to look:</strong> Full document &mdash; 4 subjects: Mathematics (written + oral), Biology (oral), Chemistry (written + oral), Physics (written + oral).</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/pruefungsinhalte/rAP.pdf</p>
+  <a class="source-link" href="mashenpei-assets/rAP.pdf" target="_blank">Open Reduced Entrance Exam PDF (8 pages)</a>
+</div>
+
+<!-- Evidence 1d: uAP.pdf -->
+<div class="ev-card">
+  <div class="label">Evidence 4 &mdash; ETH Comprehensive Entrance Examination (14 pages)</div>
+  <p>Details the 8 subjects tested in the Comprehensive exam. This is what Ma Shenpei would face if she somehow obtained a diploma without university admission certification.</p>
+  <p class="where"><strong>Where to look:</strong> 8 subjects across 2 groups &mdash; Group 1 (Sciences): Mathematics, Biology, Chemistry, Physics. Group 2 (Humanities): German, 2nd Language, History, Geography. The German exam is the same Swiss Matura-level exam that native speakers take.</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/pruefungsinhalte/uAP.pdf</p>
+  <a class="source-link" href="mashenpei-assets/uAP.pdf" target="_blank">Open Comprehensive Entrance Exam PDF (14 pages)</a>
+</div>
+
+<div class="callout-red">
+  <h3>ETH Summary: No Diploma = No Application = No Exam</h3>
+  <p>ETH's own documents prove a three-step sequence:</p>
+  <ol style="padding-left:1.4rem;">
+    <li><strong>Submit complete application</strong> via eApply (requires uploading a school-leaving certificate)</li>
+    <li><strong>Receive admission decision</strong> (ETH tells you whether you need an exam)</li>
+    <li><strong>Take the entrance exam</strong> (only if ETH permits, based on your credentials)</li>
+  </ol>
+  <p>Ma Shenpei is stuck at Step 1. She has no school-leaving certificate to upload. ETH's website explicitly states: <strong>"Participation in the ETH entrance examination without prior application and without an admission decision is excluded!"</strong></p>
+</div>
+
+<!-- ============ SECTION 2: Swiss Universities ============ -->
+<h2><span class="claim-num">2</span>Swiss Universities — 12-Year Education Is Federal Law</h2>
+<p class="section-intro">Swiss university admission regulations (which implement the swissuniversities framework) explicitly require 12 years of education for all non-Swiss certificate holders, including the IB Diploma.</p>
+
+<!-- Evidence 2a: UZH § 16 -->
+<div class="ev-card">
+  <div class="label">Evidence 5 &mdash; UZH Admission Regulations: &sect; 16 (12-Year Rule)</div>
+  <p>The University of Zurich's official Admission Regulations make the 12-year requirement explicit:</p>
+  <blockquote>
+    "&sect; 16 Recognition of Non-Swiss Upper Secondary School-Leaving Certificates<br>
+    3 Where the duration of education is concerned, the following must be fulfilled for a non-Swiss upper secondary school-leaving certificate to be recognized:<br>
+    a) Primary and secondary education together must last for <strong>at least twelve years</strong>; and<br>
+    b) Education at upper secondary school must last for at least three years."
+  </blockquote>
+  <p>UZH's &sect; 20 also confirms that <strong>special admission requirements apply to the International Baccalaureate</strong> &mdash; the IB is treated as a non-Swiss certificate, meaning &sect; 16's 12-year rule applies to it.</p>
+  <p class="where"><strong>Where to look:</strong> <strong>&sect; 16, Section 3</strong> &mdash; search for "twelve years" in the PDF.</p>
+  <p class="orig-url"><strong>Download page:</strong> https://www.uzh.ch/en/studies/application/bachelor.html</p>
+  <a class="source-link" href="mashenpei-assets/UZH-Admission-Regulations-2026.pdf" target="_blank">Open UZH Admission Regulations PDF</a>
+</div>
+
+<!-- Evidence 2b: Basel § 1.3 -->
+<div class="ev-card">
+  <div class="label">Evidence 6 &mdash; Basel Admission Regulations: &sect; 1.3 (Page 8)</div>
+  <p>The University of Basel's official 2026/2027 admission regulations make the same 12-year requirement explicit:</p>
+  <blockquote>
+    "&sect; 1.3 Period of study (page 8)<br>
+    A non-Swiss secondary school leaving certificate will be recognized with regard to the period of study if the following criteria are cumulatively fulfilled:<br>
+    a. The holder's entire education (primary and secondary level) comprises <strong>at least twelve years</strong>, and<br>
+    b. upper secondary level education comprises at least three years."
+  </blockquote>
+  <p>&sect; 8 (page 10) covers IB Diploma recognition: requires minimum 32/42 points, 6 subjects from 6 categories, at least 3 at HL (one must be mathematics or natural science).</p>
+  <p>&sect; 6 (page 10) explicitly lists what is <strong>NOT recognized</strong>:</p>
+  <blockquote>
+    "distance education school leaving certificates, night school leaving certificates and school leaving certificates not attained in a school class"<br>
+    "Entrance examination certificates from foreign higher education institutions"<br>
+    "Secondary school leaving certificates for upper secondary level education completed in various education systems" (unless last 3 years documented)
+  </blockquote>
+  <p class="where"><strong>Where to look:</strong> <strong>&sect; 1.3 on page 8</strong> for the 12-year rule. <strong>&sect; 6 and &sect; 8 on page 10</strong> for IB requirements and exclusions.</p>
+  <p class="orig-url"><strong>Download page:</strong> https://www.unibas.ch/en/Studies/Application.html</p>
+  <a class="source-link" href="mashenpei-assets/Admission%20regulations%20of%20the%20University%20of%20Basel%20for%20the%20academic%20year%202026_2027.2026-01-20-11-15-16.pdf" target="_blank">Open Basel Admission Regulations PDF</a>
+</div>
+
+<!-- Evidence 2c: swissuniversities IB page -->
+<div class="ev-card">
+  <div class="label">Evidence 7 &mdash; swissuniversities: IB Recognition Requirements</div>
+  <p>The official swissuniversities website lists IB recognition requirements for every Swiss university. The IB is recognized as an <em>upper secondary school-leaving certificate</em> &mdash; meaning it certifies completion of grades 11-12. It does NOT replace the 10 years of primary + lower secondary education that must precede it.</p>
+  <blockquote>
+    <strong>ETHZ:</strong> Admission without entrance examination if 38/42 points + Math HL + Physics/Chem/Bio HL + Language A HL. Otherwise: Reduced Entrance Examination ETHZ.<br><br>
+    <strong>Basel, Zürich, Bern, Fribourg, Genève, Lausanne, etc.:</strong> Minimum 32/42 points, 6 subjects from 6 categories, at least 3 at HL (one must be mathematics or natural science).
+  </blockquote>
+  <p class="where"><strong>Where to look:</strong> The table showing each university's IB requirements. ETH row requires 38/42 for direct admission; all others require 32/42 minimum.</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://www.swissuniversities.ch/en/themen/zulassung/zulassung-universitaere-hochschulen/international-baccalaureate</p>
+  <a class="source-link" href="mashenpei-assets/evidence-sources/swissuniversities-IB.html" target="_blank">Open swissuniversities IB Page (Local Archive)</a>
+</div>
+
+<!-- ============ SECTION 3: German Universities ============ -->
+<h2><span class="claim-num">3</span>German Universities — APS Certificate Requires a Diploma</h2>
+<p class="section-intro">Every Chinese passport holder applying to a German university must obtain an APS certificate from the German Embassy in Beijing. The APS certificate requires a Chinese high school diploma, huikao results, and gaokao scores. Without these documents, no APS certificate can be issued, and no German university application can be submitted.</p>
+
+<!-- Evidence 3a: uni-assist China page -->
+<div class="ev-card">
+  <div class="label">Evidence 8 &mdash; uni-assist: Mandatory Documents for Chinese Applicants</div>
+  <p>The official uni-assist (German university application service) China page lists every document required from Chinese applicants:</p>
+  <blockquote>
+    "You finished secondary school in 2019 or afterwards? Then we will need the following documents:<br>
+    &bull; The original <strong>APS certificate</strong>...<br>
+    &bull; Your <strong>University entrance exam (gaokao)</strong><br>
+    &bull; Your <strong>national high school graduation examination (huikao)</strong><br>
+    &bull; Your <strong>senior middle school diploma</strong><br>
+    &bull; An overview of your subjects and grades from <strong>grades 10 to 12</strong>"
+  </blockquote>
+  <p>uni-assist also confirms: <strong>"This is necessary irrespective of your citizenship."</strong> &mdash; meaning the APS requirement applies to anyone from the Chinese education system.</p>
+  <p class="where"><strong>Where to look:</strong> Top section "Notes on documents" &mdash; the bulleted list of 5 required documents.</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/cn/</p>
+  <a class="source-link" href="mashenpei-assets/evidence-sources/uni-assist-china.html" target="_blank">Open uni-assist China Page (Local Archive)</a>
+</div>
+
+<!-- Evidence 3b: APS official -->
+<div class="ev-card">
+  <div class="label">Evidence 9 &mdash; APS Official Website: Verification of Chinese Educational Documents</div>
+  <p>The APS (Akademische Pr&uuml;fstelle) is the German Embassy's Academic Evaluation Centre in Beijing. It verifies the authenticity of Chinese educational documents. Every Chinese passport holder applying to a German university must have an APS certificate.</p>
+  <p>The APS certificate requires submitting:</p>
+  <ul style="padding-left:1.5rem;">
+    <li>Chinese high school diploma (公证 / notarized)</li>
+    <li>Huikao results (公证 / notarized)</li>
+    <li>Gaokao scores (公证 / notarized)</li>
+    <li>Authentication reports from CHSI (学信网)</li>
+  </ul>
+  <p>Ma Shenpei <strong>cannot obtain an APS certificate</strong> because she has none of these documents. She left the Chinese school system after grade 9.</p>
+  <p class="where"><strong>Where to look:</strong> Main page confirms APS role and document requirements. The detailed document list is in the <a href="mashenpei-assets/evidence-sources/uni-assist-china.html" style="color:#00d4aa;">uni-assist China page</a>.</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://www.aps.org.cn/zh/</p>
+  <a class="source-link" href="mashenpei-assets/evidence-sources/APS-official.html" target="_blank">Open APS Official Page (Local Archive)</a>
+</div>
+
+<!-- Evidence 3c: TUM IB PDF -->
+<div class="ev-card">
+  <div class="label">Evidence 10 &mdash; TUM IB Diploma Requirements: 12 Years Mandatory (Page 1)</div>
+  <p>TUM School of Management's official "Applying with an IB Diploma" document (March 2024) states the 12-year requirement in the very first paragraph:</p>
+  <blockquote>
+    "With the International Baccalaureate Diploma/Dipl&ocirc;me du Baccalaur&eacute;at International, or IB for short, an application at TUM (or any other German university) may be successful if certain preconditions are met. Applicants must meet the following requirements:<br><br>
+    The IB must be obtained after attending <strong>at least twelve years of full-time education</strong>."
+  </blockquote>
+  <p>The document also notes: <strong>"The equivalence of the university entrance qualification has to be checked by Uni-assist"</strong> &mdash; meaning even a perfect IB score does not guarantee admission; the 12-year foundation must be verified first.</p>
+  <p class="where"><strong>Where to look:</strong> <strong>First paragraph, page 1</strong> &mdash; the very first requirement listed.</p>
+  <p class="orig-url"><strong>Download page:</strong> https://www.tum.de/en/studies/application/application-info-portal/applicants-with-international-baccalaureate<br><strong>IB page (German):</strong> https://www.tum.de/studium/bewerbung/infoportal-bewerbung/bewerberinnen-mit-international-baccalaureate</p>
+  <a class="source-link" href="mashenpei-assets/TUM-IB-Diploma-Requirements.pdf" target="_blank">Open TUM IB Diploma Requirements PDF</a>
+</div>
+
+<!-- Evidence 3d: TUM application page -->
+<div class="ev-card">
+  <div class="label">Evidence 11 &mdash; TUM Application Page: Higher Education Entrance Qualification</div>
+  <p>TUM's official application page states that international applicants need "an international higher education entrance qualification" (Hochschulzugangsberechtigung) &mdash; this is a school-leaving certificate that qualifies you for university study.</p>
+  <blockquote>
+    "International Applicants &mdash; Here you find everything you need to know when applying with an <strong>international higher education entrance qualification</strong>."
+  </blockquote>
+  <p class="where"><strong>Where to look:</strong> "International Applicants" section on the landing page. The link to "Bachelor's degree programs" lists specific requirements for bachelor's admission.</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://www.tum.de/en/studies/application</p>
+  <a class="source-link" href="mashenpei-assets/evidence-sources/TUM-application.html" target="_blank">Open TUM Application Page (Local Archive)</a>
+</div>
+
+<!-- Evidence 3e: LMU prerequisites -->
+<div class="ev-card">
+  <div class="label">Evidence 12 &mdash; LMU Prerequisites: University Entrance Qualification Required</div>
+  <p>LMU Munich's official prerequisites page defines the first requirement as:</p>
+  <blockquote>
+    "<strong>1. A university entrance qualification:</strong><br>
+    The university entrance qualification is a <strong>high school leaving certificate which qualifies you to embark on a degree program at a German university</strong>. In Germany, this is known as Abitur... If you have a high school leaving certificate from another country, an official assessment will be required to ensure it is equivalent to the German Abitur."
+  </blockquote>
+  <p>LMU also notes that the Studienkolleg pathway (preparatory course) requires a school leaving certificate first: <em>"Applicants without a foreign higher education entrance qualification cannot attend the Studienkolleg."</em></p>
+  <p class="where"><strong>Where to look:</strong> Section 1 &mdash; "1. A university entrance qualification" under "Prerequisites for undergraduate studies".</p>
+  <p class="orig-url"><strong>Original URL:</strong> https://www.lmu.de/en/study/degree-students/prerequisites/</p>
+  <a class="source-link" href="mashenpei-assets/evidence-sources/LMU-prerequisites.html" target="_blank">Open LMU Prerequisites Page (Local Archive)</a>
+</div>
+
+<!-- Evidence 3f: LMU Checklist PDF -->
+<div class="ev-card">
+  <div class="label">Evidence 13 &mdash; LMU Checklist: APS Mandatory for Chinese Applicants</div>
+  <p>LMU's official "Checklist: Required Documents for Application" lists the documents every applicant must submit:</p>
+  <blockquote>
+    "For undergraduate degree courses (bachelor's degree and state examination): certified copy of <strong>university entrance qualification</strong> in the original language..."
+  </blockquote>
+  <blockquote>
+    "A recognition notification from the <strong>Zeugnisanerkennungsstelle f&uuml;r den Freistaat Bayern (ZASt)</strong> is required for holders of the International Baccalaureate..."
+  </blockquote>
+  <blockquote>
+    "<strong>Applicants from PR China, India and Vietnam should submit the certificate of the Akademische Pr&uuml;fstelle bei der Deutschen Botschaft (APS)</strong>"
+  </blockquote>
+  <p class="where"><strong>Where to look:</strong> Checklist items &mdash; look for (1) "university entrance qualification" (first document requirement), (2) "ZASt" (for IB holders), and (3) "PR China" (APS requirement, near the end of the checklist).</p>
+  <p class="orig-url"><strong>Direct PDF:</strong> https://cms-cdn.lmu.de/media/lmu/downloads/studium/international-office/neuer-ordner/checklist-required-documents-for-application_checkliste_en-2.pdf</p>
+  <a class="source-link" href="mashenpei-assets/LMU-Checklist-Required-Documents.pdf" target="_blank">Open LMU Checklist PDF</a>
+</div>
+
+<!-- Evidence 3g: LMU Information Sheet PDF -->
+<div class="ev-card">
+  <div class="label">Evidence 14 &mdash; LMU Information Sheet: ZASt Recognition for IB Holders</div>
+  <p>LMU's Information Sheet on Application for Admission confirms the ZASt recognition requirement and the APS requirement:</p>
+  <blockquote>
+    "A recognition letter from the Zeugnisanerkennungsstelle f&uuml;r den Freistaat Bayern (ZASt) is required for holders of the International Baccalaureate who have not yet received their final certificate."
+  </blockquote>
+  <blockquote>
+    "Applicants with school leaving certificates and/or university degrees from the PR China, Vietnam and India should submit the certificate of the <strong>Akademische Pr&uuml;fstelle bei der Deutschen Botschaft (APS)</strong>."
+  </blockquote>
+  <p class="where"><strong>Where to look:</strong> "Documents required" section &mdash; look for "ZASt" and "PR China" mentions.</p>
+  <p class="orig-url"><strong>Direct PDF:</strong> https://cms-cdn.lmu.de/media/lmu/downloads/studium/international-office/neuer-ordner/informations-sheet-on-application-for-admission-non-eu_merkblatt_en_zulantrag_non-eu-2.pdf</p>
+  <a class="source-link" href="mashenpei-assets/LMU-Information-Sheet-Admission.pdf" target="_blank">Open LMU Information Sheet PDF</a>
+</div>
+
+<!-- Evidence 3h: Heidelberg PDF -->
+<div class="ev-card">
+  <div class="label">Evidence 15 &mdash; Heidelberg University: Higher-Education Entrance Qualification Required</div>
+  <p>Heidelberg University's official "Information for International Student Applicants" brochure (60-page PDF) states the requirement clearly:</p>
+  <blockquote>
+    "Applicants to all study programmes at Heidelberg University are required to have obtained a <strong>higher-education entrance qualification</strong> (Baccalaur&eacute;at, GCE - A &amp; O-Levels, etc.) in order to be considered in the admission process."
+  </blockquote>
+  <blockquote>
+    "Officially certified photocopy of the <strong>certificate or diploma entitling the student to embark on a university course in his or her home country</strong>... including a list of grades."
+  </blockquote>
+  <p class="where"><strong>Where to look:</strong> First section "Information for International Student Applicants" + the document checklist section (look for "higher-education entrance qualification" and "certificate or diploma").</p>
+  <p class="orig-url"><strong>Download page:</strong> https://www.uni-heidelberg.de/en/study/application-and-enrolment/international-applicants</p>
+  <a class="source-link" href="mashenpei-assets/Heidelberg-General-Information-International-Applicants.pdf" target="_blank">Open Heidelberg Information PDF</a>
+</div>
+
+<div class="callout-red">
+  <h3>German Universities Summary: No Diploma = No APS = No Application</h3>
+  <p>The German admission system has a strict gatekeeper sequence:</p>
+  <ol style="padding-left:1.4rem;">
+    <li><strong>Obtain a Chinese high school diploma</strong> (Gaozhong / senior middle school diploma)</li>
+    <li><strong>Take the huikao and gaokao</strong> (national examinations)</li>
+    <li><strong>Apply to APS</strong> with notarized diploma + huikao + gaokao + CHSI authentication</li>
+    <li><strong>Receive APS certificate</strong> (verifies authenticity of documents)</li>
+    <li><strong>Submit university application</strong> via uni-assist with APS certificate + diploma + transcripts</li>
+  </ol>
+  <p>Ma Shenpei is stuck at Step 1. She has no high school diploma, no huikao, no gaokao. She cannot obtain an APS certificate. Without an APS certificate, <strong>no German university will process her application</strong>. TUM, LMU, and Heidelberg all explicitly require the APS certificate for Chinese applicants.</p>
+
+  <h3 style="color:#d4a84b; margin-top:1.25rem;">Timeline reality: Even with a diploma, application is the following year</h3>
+  <p>The APS certificate requires the high school diploma, huikao, and gaokao &mdash; <strong>all obtained at graduation</strong> (typically June). APS processing takes 2&ndash;4 weeks, then uni-assist takes additional weeks to evaluate documents.</p>
+  <p>German university deadlines:</p>
+  <ul style="padding-left:1.5rem;">
+    <li><strong>Winter semester:</strong> July 15 (documents must be received by deadline)</li>
+    <li><strong>Summer semester:</strong> January 15 (documents must be received by deadline)</li>
+  </ul>
+  <p>This means a student graduating in June <strong>misses the July 15 Winter deadline</strong> (APS + uni-assist processing takes too long). The earliest possible application is the <strong>following year's Summer semester</strong> (January 15) or <strong>Winter semester</strong> (July 15) &mdash; a full year after graduation. Even in the best case, a Chinese student who graduates high school in June 2028 could not start at a German university until <strong>April 2029 (Summer) or October 2029 (Winter)</strong>.</p>
+</div>
+
+<!-- ============ SECTION 4: SUMMARY TABLE ============ -->
+<h2>Summary: Evidence at a Glance</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>University</th>
+      <th>Claim Being Proven</th>
+      <th>Source Document</th>
+      <th>Where to Look</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>ETH Zurich</strong></td>
+      <td>Cannot take exam without prior application (which requires diploma)</td>
+      <td>ETH Entrance Exam webpage (local archive)</td>
+      <td>"Anmeldung" section &mdash; "ausgeschlossen!" quote</td>
+    </tr>
+    <tr>
+      <td><strong>ETH Zurich</strong></td>
+      <td>Every country entry requires "Upper secondary school-leaving certificate +..."</td>
+      <td>ETH-ZulassungsbedingungenHS2026_EN.pdf</td>
+      <td>China entry &amp; USA entry in country list</td>
+    </tr>
+    <tr>
+      <td><strong>UZH</strong></td>
+      <td>12 years of education required for certificate recognition</td>
+      <td>UZH-Admission-Regulations-2026.pdf</td>
+      <td>&sect; 16, Section 3 &mdash; "at least twelve years"</td>
+    </tr>
+    <tr>
+      <td><strong>Basel</strong></td>
+      <td>12 years + 3 years upper secondary required</td>
+      <td>Basel Admission Regulations PDF</td>
+      <td>&sect; 1.3, page 8 &mdash; "at least twelve years"</td>
+    </tr>
+    <tr>
+      <td><strong>Basel</strong></td>
+      <td>Distance education, night school, etc. NOT recognized</td>
+      <td>Basel Admission Regulations PDF</td>
+      <td>&sect; 6, page 10</td>
+    </tr>
+    <tr>
+      <td><strong>All Swiss</strong></td>
+      <td>IB recognition requirements (ETH 38/42, others 32/42)</td>
+      <td>swissuniversities IB page (local archive)</td>
+      <td>Table of university requirements</td>
+    </tr>
+    <tr>
+      <td><strong>German unis (all)</strong></td>
+      <td>Chinese applicants must submit: APS + gaokao + huikao + diploma</td>
+      <td>uni-assist China page (local archive)</td>
+      <td>"Notes on documents" &mdash; 5-item list</td>
+    </tr>
+    <tr>
+      <td><strong>German unis (all)</strong></td>
+      <td>APS verifies Chinese educational documents</td>
+      <td>APS official page (local archive)</td>
+      <td>Main page &mdash; APS role description</td>
+    </tr>
+    <tr>
+      <td><strong>TUM</strong></td>
+      <td>IB requires 12 years of full-time education</td>
+      <td>TUM-IB-Diploma-Requirements.pdf</td>
+      <td>First paragraph, page 1</td>
+    </tr>
+    <tr>
+      <td><strong>LMU</strong></td>
+      <td>University entrance qualification (diploma) required</td>
+      <td>LMU Prerequisites page (local archive)</td>
+      <td>Section 1 &mdash; "A university entrance qualification"</td>
+    </tr>
+    <tr>
+      <td><strong>LMU</strong></td>
+      <td>APS mandatory for Chinese applicants</td>
+      <td>LMU-Checklist-Required-Documents.pdf</td>
+      <td>Checklist &mdash; "PR China" item</td>
+    </tr>
+    <tr>
+      <td><strong>Heidelberg</strong></td>
+      <td>Higher-education entrance qualification required</td>
+      <td>Heidelberg-General-Information-International-Applicants.pdf</td>
+      <td>First section + document checklist</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="hero" style="margin-top:2.5rem;">
+  <h1>Bottom Line</h1>
+  <p class="headline">No diploma = no exam registration (ETH) = no APS certificate (Germany) = no university application anywhere.</p>
+  <p>This is not a school policy or a counselor's opinion. It is <strong>Swiss and German federal law</strong>, codified in university admission regulations and enforced by the APS and uni-assist systems.</p>
+  <p>The fastest solution: <strong>Attend classes and complete the IB Diploma at TEHS.</strong> This activates all pathways &mdash; ETH (with 38+ points or entrance exam), UZH/Basel (32+ points), and TUM/LMU/Heidelberg (via ZASt recognition).</p>
+</div>
+
+<p style="text-align:center; margin-top:2rem; font-size:0.85rem; color:#8b949e;">All 9 PDFs and 6 web archives are stored locally. No internet connection required for the meeting.<br>Full analysis: <a href="annie-college-plan-2028.html" style="color:#00d4aa;">College Plan for Annie (马申佩) — Switzerland &amp; Germany — 2028 Entry</a></p>
+
+</div>
+
+</body>
+</html>

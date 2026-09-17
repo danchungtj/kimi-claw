@@ -1,0 +1,1143 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Poker Tells — A Field Guide</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    :root {
+      --felt: #0b3d2e;
+      --felt-light: #145040;
+      --cream: #f4f1ea;
+      --gold: #d4a84b;
+      --red-suit: #e53935;
+      --black-suit: #1a1a1a;
+      --border: #214d3c;
+      --tier1: #43d17a;
+      --tier2: #f1c40f;
+      --tier3: #e0a458;
+      --tier4: #4d9de0;
+    }
+
+    body {
+      background: var(--felt);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container { max-width: 920px; }
+    a { color: var(--gold); }
+    h1 { color: var(--gold); font-size: 2rem; }
+    h2 {
+      color: var(--gold);
+      border-color: var(--border);
+      margin-top: 2.75rem;
+    }
+    h3 { color: var(--cream); margin-top: 1.75rem; }
+    .subtitle { color: #a8c5b8; font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .tag-line { color: #7fb59a; }
+
+    /* Cards */
+    .hand { display: inline-flex; gap: 0.35rem; align-items: center; margin: 0 0.35rem 0 0; vertical-align: middle; }
+    .card {
+      width: 2.2rem; height: 3rem; background: #fff; border-radius: 0.35rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 0.2rem 0; font-size: 0.85rem; line-height: 1;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.35); font-weight: 700;
+    }
+    .card.red { color: var(--red-suit); }
+    .card.black { color: var(--black-suit); }
+    .card .rank { font-size: 0.75rem; }
+    .card .suit { font-size: 1rem; line-height: 0.8; }
+
+    .example {
+      display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+      background: rgba(0,0,0,0.15); padding: 0.75rem 1rem; border-radius: 8px;
+      margin-bottom: 1rem; border: 1px solid var(--border);
+    }
+    .example-label { color: #a8c5b8; font-size: 0.85rem; flex-shrink: 0; }
+
+    .back-link { color: #7fb59a; }
+    .back-link:hover { color: var(--gold); }
+
+    .toc {
+      background: rgba(0,0,0,0.15); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0;
+    }
+    .toc ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.35rem; }
+    .toc a { text-decoration: none; font-size: 0.9rem; }
+    .toc a:hover { text-decoration: underline; }
+
+    /* Reliability hierarchy bar */
+    .hierarchy { margin: 1.25rem 0 1.5rem; }
+    .hier-bar { display: flex; width: 100%; height: 2.2rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+    .hier-seg { display: flex; align-items: center; justify-content: center; font-size: 0.74rem; font-weight: 700; color: rgba(0,0,0,0.8); min-width: 0; overflow: hidden; white-space: nowrap; padding: 0 0.4rem; }
+    .hier-seg.dark { color: rgba(255,255,255,0.95); }
+    .hier-cap { display: flex; font-size: 0.72rem; color: #7fb59a; margin-top: 0.4rem; }
+    .hier-cap span { text-align: center; }
+
+    .law {
+      background: rgba(0,0,0,0.18); border-left: 4px solid var(--gold);
+      padding: 0.85rem 1.1rem; border-radius: 6px; margin-bottom: 1rem;
+    }
+    .law .law-name { color: var(--gold); font-weight: 700; }
+    .law .law-source { font-size: 0.78rem; color: #7fb59a; display: block; margin-top: 0.25rem; }
+
+    /* Tell cards */
+    .tier-band {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem; border-radius: 999px; text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .tier-band.t1 { background: var(--tier1); color: #1a1a1a; }
+    .tier-band.t2 { background: var(--tier2); color: #1a1a1a; }
+    .tier-band.t3 { background: var(--tier3); color: #1a1a1a; }
+    .tier-band.t4 { background: var(--tier4); color: #1a1a1a; }
+
+    .tell {
+      background: rgba(0,0,0,0.2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 1.1rem;
+    }
+    .tell-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .tell-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 1.7rem; height: 1.7rem; border-radius: 50%;
+      background: var(--felt-light); color: var(--gold); font-weight: 700; font-size: 0.92rem; flex-shrink: 0;
+    }
+    .tell-name { color: var(--gold); font-size: 1.25rem; font-weight: 700; line-height: 1.1; }
+    .tell-sci { color: #a8c5b8; font-size: 0.85rem; font-style: italic; }
+
+    .tell-grid {
+      display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-top: 0.65rem;
+    }
+    .tell-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.65rem; align-items: start; }
+    .tell-row .lbl { color: #7fb59a; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; padding-top: 0.1rem; }
+    .tell-row .val { font-size: 0.95rem; }
+
+    .meter { display: flex; align-items: center; gap: 0.6rem; }
+    .meter-track {
+      flex: 1; max-width: 170px; height: 0.7rem; background: rgba(0,0,0,0.4);
+      border-radius: 999px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .meter-fill { height: 100%; border-radius: 999px; }
+    .meter-fill.h { background: var(--tier1); }
+    .meter-fill.m { background: var(--tier2); }
+    .meter-fill.l { background: var(--tier3); }
+    .meter-fill.v { background: var(--tier4); }
+    .meter-val { font-size: 0.8rem; color: #a8c5b8; font-weight: 600; }
+
+    .verdict { font-weight: 700; }
+    .verdict.strong { color: var(--tier1); }
+    .verdict.weak { color: #e76f51; }
+    .verdict.bluff { color: #e76f51; }
+    .verdict.value { color: var(--tier1); }
+
+    .cheat { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: rgba(0,0,0,0.15); }
+    th, td { padding: 0.6rem 0.8rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--felt-light); color: var(--gold); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .note { font-size: 0.85rem; color: #a8c5b8; margin-top: -1rem; margin-bottom: 1.5rem; }
+
+    .sources { font-size: 0.82rem; color: #7fb59a; }
+    .sources li { margin-bottom: 0.4rem; }
+
+    @media (max-width: 600px) {
+      .card { width: 1.9rem; height: 2.6rem; font-size: 0.75rem; }
+      .card .suit { font-size: 0.85rem; }
+      h1 { font-size: 1.55rem; }
+      .subtitle { font-size: 0.98rem; }
+      .top-nav { gap: 0.45rem; }
+      .top-sep { display: none; }
+      .toc { padding: 0.85rem 1rem; }
+      .toc ul { grid-template-columns: 1fr; }
+      .example { padding: 0.7rem 0.85rem; }
+      .hier-bar {
+        flex-direction: column;
+        height: auto;
+      }
+      .hier-seg {
+        justify-content: flex-start;
+        min-height: 2rem;
+        padding: 0.45rem 0.65rem;
+      }
+      .hier-cap { display: none; }
+      .tell { padding: 0.95rem 1rem; }
+      .tell-head { gap: 0.45rem; }
+      .tell-name { font-size: 1.08rem; }
+      .tell-row { grid-template-columns: 1fr; gap: 0.15rem; }
+      .tell-row .lbl { padding-top: 0.4rem; }
+      .meter { align-items: stretch; flex-direction: column; gap: 0.3rem; }
+      .meter-track { max-width: none; }
+      .cheat table { font-size: 0.82rem; }
+      .cheat th,
+      .cheat td { padding: 0.5rem 0.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">&larr; Back to Research</a>
+      <span class="top-sep" aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+      <a href="poker-math.html" class="back-link">Poker Math Reference</a>
+    </div>
+
+    <div class="tag-line">kimi-claw / live poker tells</div>
+    <h1>Live Poker Tells &mdash; A Field Guide</h1>
+    <p class="subtitle">The most useful live poker tells, condensed into quick reads, fast explanations, and clear counter-moves.</p>
+
+    <nav class="toc">
+      <ul>
+        <li><a href="#how-to-use">How to Read Tells</a></li>
+        <li><a href="#reliability">Reliability</a></li>
+        <li><a href="#laws">Meta-Laws</a></li>
+        <li><a href="#tier1">Tier 1 &mdash; Gold</a></li>
+        <li><a href="#tier2">Tier 2 &mdash; Acting</a></li>
+        <li><a href="#tier3">Tier 3 &mdash; Baseline</a></li>
+        <li><a href="#tier4">Tier 4 &mdash; Verbal</a></li>
+        <li><a href="#betting">Betting Tells</a></li>
+        <li><a href="#baseline">Player Profiles</a></li>
+        <li><a href="#mirror">Hide Your Tells</a></li>
+        <li><a href="#cheat">Cheat Sheet</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="how-to-use">How to Use This Guide</h2>
+    <p>Tells are not mind-reading. They are probability clues. Use them with betting pattern, board texture, and player baseline. The hierarchy below shows where to look first; the tell cards show what to watch and how to react.</p>
+
+    <div class="example">
+      <span class="example-label">The right question:</span>
+      <span>don't ask &ldquo;what is he doing?&rdquo; &mdash; ask &ldquo;<strong style="color:var(--gold)">does he want me to call, or does he want me to fold?</strong>&rdquo; Every tell is a clue to that answer.</span>
+    </div>
+
+    <h2 id="reliability">The Reliability Hierarchy</h2>
+    <p>Not all tells are created equal. Trust them in this order, from hardest to fake to easiest to fake:</p>
+    <div class="hierarchy">
+      <div class="hier-bar">
+        <div class="hier-seg" style="flex:4;background:var(--tier1)">1. Timing &amp; Bet-Sizing</div>
+        <div class="hier-seg" style="flex:3;background:var(--tier2)">2. Involuntary Physical</div>
+        <div class="hier-seg" style="flex:2.5;background:var(--tier3)">3. Behavioral Patterns</div>
+        <div class="hier-seg dark" style="flex:2;background:var(--tier4)">4. Verbal &amp; Eyes</div>
+      </div>
+      <div class="hier-cap">
+        <span style="flex:4">Most reliable &mdash; quantifiable, hard to fake</span>
+        <span style="flex:3">Very reliable &mdash; limbic system</span>
+        <span style="flex:2.5">Reliable &mdash; needs baseline</span>
+        <span style="flex:2">Least reliable &mdash; easily faked</span>
+      </div>
+    </div>
+    <p class="note">Source: synthesis of Caro, Navarro, and Elwood; corroborated across casino.us, GTOGecko, and PokerRailbird guides.</p>
+
+    <h2 id="laws">The Five Meta-Laws</h2>
+    <div class="law">
+      <span class="law-name">1. Caro's Acting Principle &mdash; &ldquo;Strong means weak, weak means strong.&rdquo;</span>
+      Recreational players unconsciously act the opposite of their hand. Someone trying to look strong is usually weak; someone trying to look weak is usually strong. This is the engine behind most profitable tells.
+      <span class="law-source">Mike Caro, <em>Caro's Book of Poker Tells</em> (1984)</span>
+    </div>
+    <div class="law">
+      <span class="law-name">2. Navarro's Limbic Honesty &mdash; &ldquo;The face lies. The feet, hands, and breathing don't.&rdquo;</span>
+      The limbic brain (survival: freeze, flight, fight) reacts before the conscious mind can edit. We spend a lifetime training our faces to lie for social harmony; we almost never train our feet. Look down and away from the face for truth.
+      <span class="law-source">Joe Navarro, <em>Read 'em and Reap</em> (2006) &amp; <em>What Every Body is Saying</em></span>
+    </div>
+    <div class="law">
+      <span class="law-name">3. Elwood's Fear vs. Relaxation &mdash; &ldquo;Tells are just stress leaking out.&rdquo;</span>
+      Every tell reduces to one question: does this opponent want me to call, or want me to fold? A relaxed opponent inviting action is strong; a tense opponent hoping you'll go away is weak. Map the emotion first, then the behavior.
+      <span class="law-source">Zachary Elwood, <em>Reading Poker Tells</em> (2012)</span>
+    </div>
+    <div class="law">
+      <span class="law-name">4. The Cardinal Rule &mdash; &ldquo;Never act on one tell.&rdquo;</span>
+      A tell in isolation is noise. Confirm with at least one other channel: betting pattern, board texture, or a baseline deviation. Treat each tell as a Bayesian update, not a verdict.
+      <span class="law-source">Consensus across all three authorities</span>
+    </div>
+    <div class="law">
+      <span class="law-name">5. Don't Back-Solve A Read &mdash; &ldquo;I had a read&rdquo; is not a strategy.</span>
+      Start with the line, the sizing, and the range story. Then let the tell nudge the decision. If you begin with a feeling and reverse-engineer a heroic call or fold around it, you're usually just justifying a bad decision after the fact.
+      <span class="law-source">Corroborated by PokerCoaching's Alex Fitzgerald / Jonathan Little discussion on false live reads</span>
+    </div>
+
+    <h2 id="tier1">Tier 1 &mdash; The Involuntary Gold Standard</h2>
+    <span class="tier-band t1">Tier 1 &middot; Hardest to fake</span>
+    <p>These are physiological reactions driven by the limbic system or adrenaline. They are nearly impossible to suppress without extensive practice, which is why they're the most profitable tells against recreational players.</p>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">A</span>
+        <span class="tell-name">The Adrenaline Tremor</span>
+      </div>
+      <div class="tell-sci">Trembling hands on a big bet &mdash; adrenaline from excitement, not fear.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Flopping the nuts or rivering a monster triggers an adrenaline surge the body can't fully suppress, causing visible hand tremors as chips are pushed in. <strong>Bluffing <em>suppresses</em> this</strong> &mdash; the brain is busy constructing a narrative, so the physical tells freeze up. This is the counterintuitive flip that makes the tell so profitable: recreational players misread shaking as weakness.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Watch the hands, not the face, as the chips go forward on a sizable bet. Trembling fingers, a slight shake in the wrist, or chips rattling against each other.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:95%"></div></div>
+            <span class="meter-val">Very High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Monster hand</span> &mdash; fold everything but the nuts.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">B</span>
+        <span class="tell-name">The Held Breath</span>
+      </div>
+      <div class="tell-sci">Respiratory freeze &mdash; the limbic system's &ldquo;freeze&rdquo; response to threat.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Stress constricts the airway. A bluffer waiting for your decision will often literally hold their breath or breathe shallowly and rapidly &mdash; the body preparing for a strike. A strong hand produces deep, controlled breathing as the player tries to calm down and avoid revealing excitement.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Watch shoulders and chest. The chest stops moving; shoulders rise and lock. In low-collar shirts you may see a rapid pulse in the neck (stress = bluff) vs. a slow strong pulse (excitement = value).</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:88%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict bluff">Shallow/held breath = bluff</span> &middot; <span class="verdict value">deep, slow = strong</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">C</span>
+        <span class="tell-name">Happy Feet</span>
+      </div>
+      <div class="tell-sci">Bouncing or pointing feet &mdash; the most honest part of the body per Navarro.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">The feet are farthest from the conscious brain and the last thing we learn to control. The limbic system drives them toward what we want and away from what threatens us. Excitement from a big hand leaks straight down into the feet before the player is even aware of it.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Glance under the table (or at the gap between chair and rail). Bouncing toes = excitement. Feet pointing toward the door = wants to leave (weak). Feet pointed at you, planted = committed, strong.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:90%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Bouncing/inward-pointing feet = strong</span> &middot; <span class="verdict weak">door-pointing = weak</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">D</span>
+        <span class="tell-name">The Stack Glance</span>
+      </div>
+      <div class="tell-sci">Eyes dropping to chips the instant the flop lands &mdash; the brain has already decided to bet.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">When the flop connects, the decision to invest is made in milliseconds. The brain subconsciously queues the body to size up the bet, and the eyes drop to the stack before any conscious &ldquo;acting&rdquo; kicks in. Phil Hellmuth calls this one of the most consistent tells he uses.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Watch the opponent's eyes in the half-second after the flop is revealed. A quick flick down to their own stack, then back up, is the tell. A player who keeps staring at the board is usually calculating draws &mdash; not committed yet.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:85%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Hit the flop, planning to bet</span> &mdash; respect the bet that follows.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="tier2">Tier 2 &mdash; The Acting Tells</h2>
+    <span class="tier-band t2">Tier 2 &middot; Caro's principle, high profit vs. recs</span>
+    <p>Recreational players unconsciously act the opposite of their hand. These tells are profitable because they're predictable &mdash; but they require the player to be <em>acting</em>, not just sitting. Confirm with a baseline.</p>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">E</span>
+        <span class="tell-name">The Reluctant Monster</span>
+      </div>
+      <div class="tell-sci">Sighs, shrugs, &ldquo;I guess I have to&rdquo; &mdash; then bets big. Pure Caro &ldquo;weak means strong.&rdquo;</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">A player with the nuts wants action. Acting disappointed encourages calls (you sense weakness, you call). The shrug or sigh is the player selling a story they don't believe. The bigger the theatrical discomfort, the stronger the hand.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Listen for the &ldquo;ugh&rdquo; or audible sigh, watch shoulders rise then drop, or any verbal downgrade (&ldquo;well, I'm probably behind&rdquo;) followed by a bet or raise. The disconnect between sad body and aggressive action is the tell.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:80%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Value bet</span> &mdash; fold medium-strength hands.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">F</span>
+        <span class="tell-name">The Casual Look-Away</span>
+      </div>
+      <div class="tell-sci">Sudden disinterest &mdash; staring at the TV, waitress, ceiling &mdash; after the flop.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">A player who flopped big wants you to think nothing happened. Forced casualness is the act. The genuine air-ball keeps staring at the board, hoping to find a draw &mdash; they can't look away because they're engaged with the problem.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">After the flop, does the opponent's attention drift away from the action too easily, too soon? Looking at the TV, chatting with a neighbor, picking up the phone &mdash; all classic.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:75%"></div></div>
+            <span class="meter-val">Medium-High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Strong</span> &mdash; the disinterest is the tell. Approach with caution.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">G</span>
+        <span class="tell-name">The Stare-Down</span>
+      </div>
+      <div class="tell-sci">After betting, locks eyes with you vs. looks away. Intimidation vs. indifference.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">A bluffer feels exposed and wants you to fold; prolonged eye contact is the intimidation tactic. A value better wants you to call and feels no need to threaten &mdash; they look away to seem non-threatening. This is Elwood's &ldquo;do they want me to call or fold?&rdquo; question made visible.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">After their bet, where do their eyes go? Locked on you = threat display. Drifting to the board, the dealer, their chips = relaxed, inviting action.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:72%"></div></div>
+            <span class="meter-val">Medium-High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict bluff">Stare-down = bluff</span> &middot; <span class="verdict value">look-away = value</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">H</span>
+        <span class="tell-name">The Talk-Tell Inversion</span>
+      </div>
+      <div class="tell-sci">Sudden chatter vs. sudden silence &mdash; nervous energy needs an outlet.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Bluffing creates nervous energy that the body wants to discharge. A previously quiet player who suddenly starts chatting during your decision is leaking that energy. Conversely, a normally chatty player who clams up with a monster is going silent to avoid saying something excited. Stress constricts the throat; relaxation loosens it.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Compare to <em>their</em> baseline, not a universal one. New chatter from a quiet player = bluff. New silence from a chatty player = value.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:68%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict bluff">New chatter = bluff</span> &middot; <span class="verdict value">new silence = strong</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="tier3">Tier 3 &mdash; Behavioral Patterns</h2>
+    <span class="tier-band t3">Tier 3 &middot; Need a baseline to read</span>
+    <p>These tells rely on patterns specific to each player. Establish their baseline behavior in low-pressure spots first, then exploit deviations.</p>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">I</span>
+        <span class="tell-name">The Bluffer's Freeze</span>
+      </div>
+      <div class="tell-sci">Total motionlessness after betting &mdash; the limbic &ldquo;freeze&rdquo; to a threat.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">When threatened (and a big bluff is genuinely threatening &mdash; your money is on the line), the limbic system's freeze response kicks in: &ldquo;if I don't move, the predator won't see me.&rdquo; A value better has no threat to hide from, so their body stays loose.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">After their bet, do they go statue? No chip riffling, no fidgeting, no neck stretches, rigid posture. Compare to how they look after a relaxed value bet &mdash; you'll see small loose movements there.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:62%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict bluff">Frozen = bluff</span> &middot; loose-relaxed = value</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">J</span>
+        <span class="tell-name">The Chip Shield</span>
+      </div>
+      <div class="tell-sci">Fondling or forward-placing chips before action is on them &mdash; defensive posture.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">A player with a weak or medium hand<em> doesn't want to face a bet</em>. Subconsciously they handle chips (&ldquo;I might call&rdquo;) to discourage you from betting &mdash; a defensive display. Elwood's key insight: a player doing this is unlikely to <em>raise</em>, which lets you value-bet thinner.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Watch hands in the moments before it's their turn. Hand on chips, slight forward push, gentle finger-drumming on a stack &mdash; all imply interest that usually isn't there. The bigger your bet, the more likely they fold.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:58%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Weak/medium, won't raise</span> &mdash; value-bet thin; they'll call or fold, rarely raise.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">K</span>
+        <span class="tell-name">The Gentle Slide</span>
+      </div>
+      <div class="tell-sci">How chips enter the pot &mdash; soft slide vs. forceful splash.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">A value better wants your call, so the bet motion is non-threatening: a measured slide forward, chips stacked neatly. A bluffer wants to scare you out, so the motion is forceful: a splash, a shove, chips scattered. The unconscious goal shapes the physical delivery.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Watch the path of the chips. Gentle forward slide with intact stacks = value. Aggressive splash or chaotic push forward = bluff. Especially reliable on the river.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:55%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Soft slide = value</span> &middot; <span class="verdict bluff">forceful splash = bluff</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">L</span>
+        <span class="tell-name">The Card Shuttle</span>
+      </div>
+      <div class="tell-sci">Card fidgeted side-to-side between thumb and middle finger &mdash; pre-fold behavior.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Navarro catalogued the &ldquo;card shuttle&rdquo; as an intention tell: the repetitive motion signals the hand is already mentally discarded. It's the body's &ldquo;ready to dispose of this&rdquo; rehearsal. Strong hands get protected or pointedly not touched &mdash; never shuttled.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Look for the side-to-side fidget of the hole cards between thumb and middle finger. The player has already decided to fold; they're just waiting for permission.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:60%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">About to fold</span> &mdash; you can bluff them off, but cheaply; they're leaving anyway.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">M</span>
+        <span class="tell-name">The Flush Recheck</span>
+      </div>
+      <div class="tell-sci">Board has three of a suit; opponent peeks back at their hole cards.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">A made flush is instantly obvious. A player who looks again is almost always asking: &ldquo;Do I have <em>one</em> of that suit?&rdquo; That means a flush draw, not the nuts. Zach Elwood's footage on long looks and double-checks supports the broader pattern: repeated card-checking usually points to weak or medium-strength uncertainty, not immediate strength recognition. They'd also recheck if they had zero of the suit (air), but against aggression they usually would not linger; the extra look signals some relevant equity worth a thought.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Flop or turn brings a possible flush. Watch whether an opponent instantly knows their hand or glances back at the cards. Instant recognition = made flush or uninvolved; quick recheck = flush draw or one-card draw.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:62%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Flush draw / one-card equity</span> &mdash; not a made flush. Apply pressure on blank turns.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">AA</span>
+        <span class="tell-name">The Long Hole-Card Look</span>
+      </div>
+      <div class="tell-sci">Before acting, a player studies their hole cards for too long or keeps double-checking them.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Zach Elwood repeatedly flags this as one of the most practical recreational-player tells: long looks at hole cards make strong hands less likely and weak or medium-strength hands more likely. Premiums are recognized instantly. The prolonged stare usually means the player is sorting out suitedness, kickers, or whether the hand is merely playable. Double-checking cards often sits in the same family of uncertainty.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Preflop, watch for the player who peels their cards, pauses, studies them again, or squeezes them open slowly before entering the pot. Postflop, the same pattern can show up as repeated card-checking before a passive action. Quick glance = routine. Long study = curiosity, not confidence.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:68%"></div></div>
+            <span class="meter-val">Medium-High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Speculative / middling hand</span> &mdash; suited junk, medium pairs, weak broadways, or other &ldquo;maybe playable&rdquo; hands; strong premiums become less likely.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">N</span>
+        <span class="tell-name">The Long Board Stare</span>
+      </div>
+      <div class="tell-sci">On a wet board, opponent stares at the community cards for an extended moment.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Strong made hands are recognized immediately. A long stare means the player is <em>working out the hand</em> &mdash; counting outs, checking straight/flush combinations, deciding whether their pair is good. This is the thinking pattern of a draw or a marginal made hand, not the nuts.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">After the flop on a coordinated board (e.g. 9&hearts; 8&diams; 7&clubs;), does the opponent's gaze linger while you watch them? Long stare + then check = draw/marginal. Long stare + then bet = often a semi-bluff or vulnerable pair.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:58%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Draw or marginal made hand</span> &mdash; vulnerable; value-bet thinner.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="tier4">Tier 4 &mdash; Verbal Tells</h2>
+    <span class="tier-band t4">Tier 4 &middot; Elwood's specialty &middot; Need pattern-mapping</span>
+    <p>Spoken tells are the easiest to fake, the hardest to read in isolation. Elwood's framework: most players <em>dislike outright lying</em> &mdash; they prefer true-but-incomplete statements or stories attached to actions to mislead without the discomfort of a direct lie. Map patterns across multiple hands before trusting these.</p>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">O</span>
+        <span class="tell-name">The &ldquo;Because&rdquo; Tell</span>
+      </div>
+      <div class="tell-sci">Any action with a story attached: &ldquo;I'm only betting because everyone checked.&rdquo;</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">When someone attaches a <em>reason</em> to their action, the reason is cover. The truth is usually the opposite. &ldquo;I have no choice but to shove&rdquo; = big hand. &ldquo;Everyone checked, so I'll bet&rdquo; = has a real hand. The story is what they want you to believe; reality is what they're hiding.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Listen for the prefix: &ldquo;Well,&rdquo; &ldquo;I guess,&rdquo; &ldquo;Since you,&rdquo; &ldquo;I don't really&hellip;&rdquo; followed by an aggressive action. The verbal softening always hides strength; the verbal aggression usually hides weakness.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill v" style="width:52%"></div></div>
+            <span class="meter-val">Medium-Low</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Story opposite of reality</span> &mdash; usually strong.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">P</span>
+        <span class="tell-name">The Reluctant Confession</span>
+      </div>
+      <div class="tell-sci">An unsolicited, specific hand reveal when all-in: &ldquo;I have a set.&rdquo;</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Elwood found most players won't make a direct, provable lie when cards might still be shown. When someone volunteers a specific hand description (&ldquo;set,&rdquo; &ldquo;ace-king,&rdquo; &ldquo;flush&rdquo;) it's frequently the truth &mdash; they want you to fold a vulnerable strong hand, or they don't believe you'll believe them. Vague claims (&ldquo;I've got you beat&rdquo;) are usually bluffs.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Specificity is the signal. &ldquo;I have two pair, kings and sevens&rdquo; is far more likely true than &ldquo;you're beat.&rdquo; The more detail, the more truthful; the more bluff-like behavior accompanying it, the less so.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill v" style="width:48%"></div></div>
+            <span class="meter-val">Medium-Low</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Specific = often the truth</span> &middot; <span class="verdict bluff">vague = usually bluffing</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="betting">Betting Tells &mdash; Sizing, Donks, and Timing</h2>
+    <p>Betting tells are among the most reliable because they leave a physical record of intent. Against weak opponents, sizing leaks hand strength; against strong opponents, sizing is strategic but still readable if you track patterns. Donk bets especially reveal how a player feels about range advantage.</p>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">S</span>
+        <span class="tell-name">The Dry Low Donk</span>
+      </div>
+      <div class="tell-sci">Out-of-position caller leads into the preflop raiser on a dry, low board.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Classic theory says the caller should check to the aggressor. A donk on a dry low board (e.g. 7-3-2 rainbow) is usually a recreational player trying to &ldquo;protect&rdquo; a marginal made hand &mdash; weak top pair, middle pair, or even ace-high. They don't want to face a c-bet, so they lead small to see where they stand. Monsters usually check-raise or slow-play, not donk.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">The preflop raiser raises, one or more players call, and the caller leads out on a dry, low, rainbow flop. The sizing is usually small (25&ndash;50% pot).</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:72%"></div></div>
+            <span class="meter-val">Medium-High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Marginal made hand / weak pair</span> &mdash; raise with a wide range; they'll often fold or call one street weakly.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">T</span>
+        <span class="tell-name">The Wet Board Donk</span>
+      </div>
+      <div class="tell-sci">Out-of-position caller leads on a coordinated, draw-heavy board.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">On wet boards the caller's range often connects harder than the preflop raiser's. A donk here can be a strong draw, a semi-bluff, or a vulnerable made hand trying to deny equity. It's less transparent than the dry-low donk &mdash; but it is rarely pure air, because leading into the raiser on a scary board with nothing is expensive.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Boards like J-T-9 two-tone or 9-8-7 monotone. The lead is often larger than the dry-low donk (50&ndash;75% pot) because the player is either protecting equity or building a pot with a big draw.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:62%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Draw / semi-bluff / vulnerable pair</span> &mdash; proceed with caution; equity denial is real.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">U</span>
+        <span class="tell-name">The Mini-Bet / Block Bet</span>
+      </div>
+      <div class="tell-sci">A bet much smaller than the pot, often on the river or turn, facing a stronger range.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">A small bet is usually a blocking bet: &ldquo;I have a marginal hand and I want to control the price, not face a larger bet.&rdquo; It can occasionally be an under-bet for value from a strong hand, but at recreational tables the block-bet interpretation dominates. The player is saying they want to stay cheaply &mdash; treat it as capped.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Bet is 10&ndash;33% of the pot, often out of position, into a board that favors your range. Common on river when they have a bluff-catcher they don't want to check-call large.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:68%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Capped / marginal</span> &mdash; raise with a polarized range; thin value-bets become clearer.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">V</span>
+        <span class="tell-name">The Polarized Bomb</span>
+      </div>
+      <div class="tell-sci">A suddenly large bet or overbet after smaller sizing patterns.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Large bets (pot-sized or overbets) are polarized: nuts or bluff, rarely in between. The player is forcing a tough decision, which means they either have a hand that can stand a raise or no hand at all. Against most opponents, an overbet on the river is more often a bluff than value at low-to-mid stakes; at higher stakes it's more balanced.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Bet size suddenly jumps from their normal 50% pot to 100% or 150% pot, especially on a river card that completes a draw or pairs the board.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill m" style="width:64%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Polarized: very strong or air</span> &mdash; fold medium strength; call with bluff-catchers only if they have enough bluffs in range.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">W</span>
+        <span class="tell-name">The Instant Check</span>
+      </div>
+      <div class="tell-sci">A snap check usually signals weakness; what matters is what happens after you bet.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Instant checking usually means the decision was made before the action arrived: &ldquo;I'm checking no matter what.&rdquo; That is usually passive and weak, because strong hands more often pause to consider leading, check-raising, or trapping. If the instant check is followed by an instant fold, it is usually air. If it is followed by a quick call, that usually means a capped, marginal continue: one pair, a weak draw, ace-high curiosity, or a hand that wants cheap showdown rather than a big pot. Zach Elwood's quick-check footage adds the main caveat: when the preflop aggressor checks very quickly in a live hand, keep a small trap branch in mind, especially if later aggression appears on a static turn.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Action comes to them and they tap the table almost before the dealer finishes. Then watch the second action. Instant check then fold = full whiff. Instant check then call = weak continue. Instant check from the preflop aggressor, followed by delayed turn aggression, deserves more respect than the same line from a passive caller.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:85%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Instant check = generally weak / capped</span> &middot; instant check-fold = air &middot; instant check-call = marginal showdown hand or draw.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">X</span>
+        <span class="tell-name">The Tanked Raise</span>
+      </div>
+      <div class="tell-sci">Long pause, then a raise &mdash; online and live.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Bluffers often decide quickly (&ldquo;I'm bluffing, let's go&rdquo;). A long pause followed by a raise is usually calculation: &ldquo;How much value can I extract?&rdquo; RiverOdds and training-site data both flag this as one of the most consistent timing tells. A tanked call, by contrast, is marginal &mdash; they're debating whether to throw good money after bad.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">They wait 10&ndash;30 seconds, sometimes longer, then raise (not call). The delay implies they were sizing a value bet, not deciding whether to bluff.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:78%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Tanked raise = value</span> &middot; <span class="verdict weak">tanked call = marginal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">Y</span>
+        <span class="tell-name">The Tank-Then-Call</span>
+      </div>
+      <div class="tell-sci">Long pause, visible discomfort, then a call instead of a raise.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">This came up repeatedly in Live Poker Guide's timing-tells breakdown: when players go deep into the tank and finally call, they are often saying, &ldquo;I don't love this spot, but I can't fold yet.&rdquo; Strong hands are easier to play. The long pause usually comes from discomfort, and discomfort usually means medium strength, draws, or bluff-catchers rather than monsters.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">They count chips, put them back, look at the board again, maybe sigh or take a deep breath, then finally just call. The key is that the long tank ends in a <strong>call</strong>, not a raise.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:82%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Capped / uncomfortable continue</span> &mdash; usually one pair, a draw, or a bluff-catcher. Good target for bigger river barrels; value-bet thinner with sizes that still get crying calls.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">Z</span>
+        <span class="tell-name">The Tank-Then-Check</span>
+      </div>
+      <div class="tell-sci">Long river tank out of position, then a check instead of a bet.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Live Poker Guide frames this as a two-part message: they probably do not have a monster, and they really do not want to face a bet. A long river tank followed by a check usually means showdown value that is too weak to value-bet and too strong to fold instantly. In plain English: a bluff-catcher.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">River goes check-or-bet to them out of position. They spend a long time staring at the board, maybe count chips or recheck their hand, then check. That line is much weaker than an immediate trap-check from a genuinely strong hand.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill h" style="width:76%"></div></div>
+            <span class="meter-val">High</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict weak">Showdown hand / bluff-catcher</span> &mdash; size up for value with strong hands; bluff more often if the runout favors your story and this player can fold a capped river range.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="example-label">Sizing quick-reference:</span>
+      <ul style="margin:0; padding-left:1.2rem; line-height:1.7;">
+        <li><strong style="color:var(--gold)">Small (10&ndash;33% pot):</strong> block/probe, marginal, capped.</li>
+        <li><strong style="color:var(--gold)">Medium (50&ndash;66% pot):</strong> standard value/bluff balance.</li>
+        <li><strong style="color:var(--gold)">Large (75&ndash;100%+ pot):</strong> polarized, nuts or air, denies equity.</li>
+        <li><strong style="color:var(--gold)">Sudden size change:</strong> hand-strength shift &mdash; especially reliable from habitually consistent opponents.</li>
+      </ul>
+    </div>
+
+    <h2 id="baseline">Player-Profile Tells (Not Hand-Specific)</h2>
+    <p>Two classic Caro tells that aren't about a single hand &mdash; they're about the player. Use them to set expectations before a hand even starts.</p>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">Q</span>
+        <span class="tell-name">The Stack Signature</span>
+      </div>
+      <div class="tell-sci">Neatly stacked chips vs. messy piles &mdash; Caro's Law of Tells.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Personality leaks into chip handling. A player who keeps stacks in tidy, evenly-colored columns is methodical and risk-averse &mdash; they'll play tight, rarely bluff, and value-bet honestly. A chaotic pile signals a loose, gamble-happy style. The same logic applies to attire: rumpled clothes often correlate with loose play; pressed clothes with tight play.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Look at the stack, not the player. Symmetric columns, all edges aligned = tight. Scattered chips of mixed denominations = loose.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:65%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val">Neat = <span class="verdict weak">tight/passive</span> &middot; messy = <span class="verdict bluff">loose/aggressive</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tell">
+      <div class="tell-head">
+        <span class="tell-num">R</span>
+        <span class="tell-name">The Gravity Rise</span>
+      </div>
+      <div class="tell-sci">Posture change during a hand &mdash; chin-lift, sitting up straighter, rising on the balls of the feet.</div>
+      <div class="tell-grid">
+        <div class="tell-row">
+          <div class="lbl">The Science</div>
+          <div class="val">Navarro's &ldquo;gravity-defying&rdquo; behaviors. Confidence literally lifts the body: a small chin-lift, the chest opens, the posture straightens, the player rises slightly on the feet. It's an involuntary dominance display from the limbic system. Weakness collapses the body: shoulders round, head drops, the player sinks into the chair.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">How to Detect</div>
+          <div class="val">Watch posture from the moment the flop hits. Any upward motion &mdash; chin, shoulders, chest, heels lifting slightly &mdash; signals interest and strength. Any collapse signals weakness or a whiff.</div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reliability</div>
+          <div class="meter">
+            <div class="meter-track"><div class="meter-fill l" style="width:60%"></div></div>
+            <span class="meter-val">Medium</span>
+          </div>
+        </div>
+        <div class="tell-row">
+          <div class="lbl">Reads As</div>
+          <div class="val"><span class="verdict value">Rise = strong</span> &middot; <span class="verdict weak">sink = weak</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 id="mirror">Hiding Your Own Tells &mdash; The Mirror</h2>
+    <p>Every tell above, inverted, is a leak you're giving off. The cheapest way to hide them isn't to fake &mdash; it's to <strong>remove the signal entirely</strong>:</p>
+    <div class="example">
+      <span class="example-label">Three rules for being unreadable:</span>
+      <ol style="margin:0; padding-left:1.2rem; line-height:1.7;">
+        <li><strong>Same motion, every bet.</strong> Same arm, same chip stack, same delivery speed, whether you have the nuts or air. Routine kills tells.</li>
+        <li><strong>Look at the board, not the opponent.</strong> Don't give them a stare-down by accident. Pick a neutral focal point in your decision time.</li>
+        <li><strong>Pre-commit a breathing pattern.</strong> Slow, steady breathing on every street prevents both the held breath (bluff) and the deep calming breath (value).</li>
+      </ol>
+    </div>
+    <p class="note">Against strong players who read tells, your goal is not to <em>perform</em> false tells &mdash; it's to emit <em>no</em> signal. A blank baseline is harder to exploit than a fake one, because they can't even find the channel to read.</p>
+
+    <h2 id="cheat">Cheat Sheet</h2>
+    <div class="cheat">
+      <table>
+        <thead>
+          <tr><th>Letter</th><th></th>Tell</th><th>Signal</th><th>Reads As</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>Adrenaline Tremor</td><td>Shaking hands betting</td><td><span class="verdict value">Monster</span></td></tr>
+          <tr><td>B</td><td>Held Breath</td><td>Shallow or frozen breathing</td><td><span class="verdict bluff">Bluff / weak</span></td></tr>
+          <tr><td>C</td><td>Happy Feet</td><td>Toes bouncing under table</td><td><span class="verdict value">Strong</span></td></tr>
+          <tr><td>D</td><td>Stack Glance</td><td>Eyes drop to chips post-flop</td><td><span class="verdict value">Hit it, betting</span></td></tr>
+          <tr><td>E</td><td>Reluctant Monster</td><td>Sigh or shrug, then bet big</td><td><span class="verdict value">Value</span></td></tr>
+          <tr><td>F</td><td>Casual Look-Away</td><td>Looks away after flop</td><td><span class="verdict value">Strong</span></td></tr>
+          <tr><td>G</td><td>Stare-Down</td><td>Locks eyes after betting</td><td><span class="verdict bluff">Bluff</span></td></tr>
+          <tr><td>H</td><td>Talk-Tell Inversion</td><td>New chatter vs. new silence</td><td>Chatter = bluff, silence = strong</td></tr>
+          <tr><td>I</td><td>Bluffer's Freeze</td><td>Totally motionless post-bet</td><td><span class="verdict bluff">Bluff</span></td></tr>
+          <tr><td>J</td><td>Chip Shield</td><td>Fondling chips out of turn</td><td><span class="verdict weak">Weak, won't raise</span></td></tr>
+          <tr><td>K</td><td>Gentle Slide</td><td>Soft chip slide vs. splash</td><td>Slide = value, splash = bluff</td></tr>
+          <tr><td>L</td><td>Card Shuttle</td><td>Cards fidgeted side to side</td><td><span class="verdict weak">About to fold</span></td></tr>
+          <tr><td>M</td><td>Flush Recheck</td><td>Rechecks cards on 3-flush board</td><td><span class="verdict weak">Flush draw, not made</span></td></tr>
+          <tr><td>N</td><td>Long Board Stare</td><td>Long stare at wet board</td><td><span class="verdict weak">Draw / marginal</span></td></tr>
+          <tr><td>AA</td><td>Long Hole-Card Look</td><td>Studies or rechecks hole cards</td><td><span class="verdict weak">Speculative / middling</span></td></tr>
+          <tr><td>O</td><td>&ldquo;Because&rdquo; Tell</td><td>Story attached to action</td><td><span class="verdict value">Opposite of story</span></td></tr>
+          <tr><td>P</td><td>Reluctant Confession</td><td>Specific verbal hand reveal</td><td>Specific = true, vague = bluff</td></tr>
+          <tr><td>Q</td><td>Stack Signature</td><td>Neat vs. messy chip stacks</td><td>Neat = tight, messy = loose</td></tr>
+          <tr><td>R</td><td>Gravity Rise</td><td>Posture lifts during hand</td><td><span class="verdict value">Rise = strong</span>, sink = weak</td></tr>
+          <tr><td>S</td><td>Dry Low Donk</td><td>Donk lead on dry low flop</td><td><span class="verdict weak">Marginal / weak pair</span></td></tr>
+          <tr><td>T</td><td>Wet Board Donk</td><td>Donk lead on wet board</td><td><span class="verdict weak">Draw / semi-bluff</span></td></tr>
+          <tr><td>U</td><td>Mini-Bet / Block</td><td>Small bet (10&ndash;33% pot)</td><td><span class="verdict weak">Capped / marginal</span></td></tr>
+          <tr><td>V</td><td>Polarized Bomb</td><td>Sudden large or overbet</td><td>Polarized: nuts or air</td></tr>
+          <tr><td>W</td><td>Instant Check</td><td>Snap check, then fold or call</td><td><span class="verdict weak">Usually weak / capped</span></td></tr>
+          <tr><td>X</td><td>Tanked Raise</td><td>Long pause, then raises</td><td><span class="verdict value">Value</span></td></tr>
+          <tr><td>Y</td><td>Tank-Then-Call</td><td>Long pause, then call</td><td><span class="verdict weak">Capped / marginal</span></td></tr>
+          <tr><td>Z</td><td>Tank-Then-Check</td><td>Long river tank, then check</td><td><span class="verdict weak">Bluff-catcher / showdown hand</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Print this page &mdash; it's the only cheat sheet you need for live play.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Mike Caro, <em>Caro's Book of Poker Tells</em> (1984; revised 2003). Foundation of the &ldquo;strong means weak&rdquo; acting principle and the stack-signature law.</li>
+      <li>Joe Navarro with Marvin Karlins, <em>Phil Hellmuth Presents Read 'em and Reap</em> (HarperCollins, 2006); <em>200 Poker Tells</em>; <em>What Every Body is Saying</em>. FBI-based limbic-system framework; feet, breathing, and gravity behaviors.</li>
+      <li>Zachary Elwood, <em>Reading Poker Tells</em> (2012) and <em>Verbal Poker Tells</em> (2012). Fear-vs-relaxation framework; verbal pattern analysis; defensive chip handling.</li>
+      <li><a href="https://www.youtube.com/@livepokerguide">Live Poker Guide</a>, especially <a href="https://www.youtube.com/watch?v=HtV4ZMTd7HI">The Only 3 Tells That Really Matter in Live Poker</a>. Used the channel's accessible English auto-captions to extract the timing-tell ideas behind tank-then-call and tank-then-check lines.</li>
+      <li><a href="https://www.youtube.com/@ReadingPokerTells">ReadingPokerTells</a>, especially <a href="https://www.youtube.com/watch?v=v23sqFVsL6U">Free poker tells video: Long Looks At Hole Cards</a>, <a href="https://www.youtube.com/watch?v=lpdLH2HcFnY">Poker tells: ostentatious behavior from non-aggressors</a>, and <a href="https://www.youtube.com/watch?v=O-4PgvKylyo">Sample clip: Quick checks from pre-flop raisers</a>. Used accessible English captions to refine the card-recheck logic, add the long-hole-card-look tell, and add the trap caveat to snap checks.</li>
+      <li><a href="https://www.youtube.com/@PokerCoaching">Jonathan Little - Poker Coaching</a>, especially <a href="https://www.youtube.com/watch?v=6m7pk045CEI">Poker TELLS - Are They REAL? Alex Fitzgerald EXPLAINS!</a>. Used accessible English captions to reinforce the anti-pattern of reverse-engineering heroic live reads after the fact.</li>
+      <li>Corroborating guides and online sources: <a href="https://www.casino.us/poker/strategy/poker-tells/">Casino.us &mdash; Elwood's Top 10 Live Poker Tells</a>; <a href="https://riverodds.app/poker-tells/">RiverOdds Poker Tells Guide</a>; <a href="https://theartofcasino.com/articles/live-poker-tells">The Art of Casino &mdash; Live Poker Tells (2025)</a>; <a href="https://www.chicagopokerclub.net/blog-posts/strategy-discussion/219-joe-navarro-learning-to-read-poker-tells.html">Joe Navarro for Ante Up Magazine</a>; <a href="https://www.888poker.com/magazine/strategy/poker-donk-bet">888poker &mdash; What is a Donk Bet?</a>; <a href="https://www.gipsyteam.com/en/pokernews/poker-tells">GipsyTeam &mdash; Poker Tells Guide</a>; <a href="https://www.pokerlistings.com/strategy/10-tells">PokerListings &mdash; Top 10 Poker Tells</a>.</li>
+    </ul>
+
+    <footer>
+      <p>A field guide to live poker tells. Tells are probabilistic &mdash; always combine with betting patterns, board texture, and a baseline read. Sourced from Caro, Navarro, and Elwood.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1309 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poker Tournament Strategy — ICM & Stack-Depth Reference</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    :root {
+      --felt: #0b3d2e;
+      --felt-light: #145040;
+      --cream: #f4f1ea;
+      --gold: #d4a84b;
+      --gold-soft: #e8c84c;
+      --red-suit: #e53935;
+      --black-suit: #1a1a1a;
+      --border: #214d3c;
+      --teal: #7fb59a;
+      --warn: #d98324;
+      --danger: #c0594a;
+    }
+
+    body {
+      background: var(--felt);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container { max-width: 940px; }
+
+    a { color: var(--gold); }
+
+    h1 { color: var(--gold); font-size: 2rem; }
+    h2 {
+      color: var(--gold);
+      border-color: var(--border);
+      margin-top: 2.5rem;
+    }
+    h3 { color: var(--cream); margin-top: 1.75rem; }
+
+    .subtitle { color: #a8c5b8; font-size: 1.05rem; margin-bottom: 1.5rem; }
+    .tag-line { color: var(--teal); }
+
+    .top-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .back-link { color: var(--teal); }
+    .back-link:hover { color: var(--gold); }
+    .cross-link {
+      color: var(--gold);
+      font-size: 0.85rem;
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(0,0,0,0.2);
+    }
+    .cross-link:hover { background: rgba(212,168,75,0.15); }
+
+    /* Hero / TL;DR */
+    .hero {
+      background: linear-gradient(135deg, #102d23 0%, #1c3d31 100%);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+    }
+    .hero .hero-title {
+      color: var(--gold);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.01em;
+    }
+    .hero p { color: var(--cream); margin: 0.4rem 0; }
+    .hero .axes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .axis {
+      background: rgba(0,0,0,0.25);
+      border-left: 3px solid var(--gold);
+      padding: 0.7rem 0.9rem;
+      border-radius: 4px;
+    }
+    .axis .axis-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 0.25rem;
+    }
+    .axis .axis-body { font-size: 0.95rem; color: var(--cream); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: rgba(0,0,0,0.15);
+    }
+    th, td {
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--felt-light);
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    td.hand-string {
+      color: var(--cream);
+      line-height: 2.2;
+    }
+    .table-wrap.compact table { font-size: 0.82rem; }
+    .table-wrap.compact th,
+    .table-wrap.compact td { padding: 0.5rem 0.6rem; }
+
+    /* Playing card visuals in range cells */
+    .hand {
+      display: inline-flex;
+      gap: 0.12rem;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .card {
+      width: 1.35rem;
+      height: 1.85rem;
+      background: #fff;
+      border-radius: 0.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.1rem 0;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      line-height: 1;
+    }
+    .card.red { color: var(--red-suit); }
+    .card.black { color: var(--black-suit); }
+    .card .rank { font-size: 0.6rem; }
+    .card .suit { font-size: 0.7rem; line-height: 0.7; }
+
+    /* Aligned columns inside a hand-string cell */
+    .hand-string-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .range-row {
+      display: grid;
+      grid-template-columns: 2.6rem 1fr;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .range-pos {
+      color: #a8c5b8;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .range-hands {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .range-hands .range-hand {
+      display: inline-flex;
+      align-items: center;
+      /* Reserve width for cards + plus sign so every slot is the same width */
+      width: calc(2 * 1.35rem + 0.12rem + 0.55rem + 0.1rem);
+      justify-content: flex-start;
+    }
+    .range-hands .range-hand.no-plus {
+      width: calc(2 * 1.35rem + 0.12rem + 0.45rem);
+    }
+    .hand-plus {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.85rem;
+      width: 0.55rem;
+      text-align: left;
+      margin-left: 0.1rem;
+      flex-shrink: 0;
+    }
+    .range-sep {
+      color: #a8c5b8;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+    .plain-text {
+      color: var(--cream);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .plain-text em { color: #cfeede; font-style: italic; }
+
+    .table-wrap.compact .card { width: 1.15rem; height: 1.55rem; border-radius: 0.15rem; }
+    .table-wrap.compact .card .rank { font-size: 0.5rem; }
+    .table-wrap.compact .card .suit { font-size: 0.58rem; }
+    .table-wrap.compact .hand { gap: 0.08rem; }
+    .table-wrap.compact .hand-plus { font-size: 0.72rem; width: 0.45rem; }
+    .table-wrap.compact .range-hands .range-hand {
+      width: calc(2 * 1.15rem + 0.08rem + 0.45rem + 0.08rem);
+    }
+    .table-wrap.compact .range-hands .range-hand.no-plus {
+      width: calc(2 * 1.15rem + 0.08rem + 0.4rem);
+    }
+    .table-wrap.compact .range-row { grid-template-columns: 2.2rem 1fr; gap: 0.3rem; }
+    .table-wrap.compact .range-pos { font-size: 0.72rem; }
+    .table-wrap.compact .range-hands { gap: 0.25rem; }
+    .table-wrap.compact .range-sep { font-size: 0.7rem; }
+    .table-wrap.compact .plain-text { font-size: 0.78rem; }
+
+    .note {
+      font-size: 0.84rem;
+      color: #a8c5b8;
+      margin-top: -1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Callouts */
+    .callout {
+      padding: 0.85rem 1.05rem;
+      border-radius: 8px;
+      border-left: 4px solid;
+      margin: 1rem 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    .callout.teal { background: rgba(127,181,154,0.12); border-color: var(--teal); color: #cfeede; }
+    .callout.gold { background: rgba(212,168,75,0.12); border-color: var(--gold); color: #f0e3c0; }
+    .callout.red  { background: rgba(192,89,74,0.14); border-color: var(--danger); color: #f0d4cf; }
+    .callout.warn { background: rgba(217,131,36,0.14); border-color: var(--warn); color: #f0dcbf; }
+
+    /* Tier cards (stack-depth gears) */
+    .tier {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .tier-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-bb {
+      color: var(--gold);
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .tier-name { color: var(--cream); font-size: 1.05rem; font-weight: 600; }
+    .tier-tag {
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--teal);
+      background: rgba(127,181,154,0.15);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .tier-tag.warn { color: var(--warn); background: rgba(217,131,36,0.12); }
+    .tier-tag.danger { color: #e59a90; background: rgba(192,89,74,0.16); }
+    .tier-style {
+      color: #a8c5b8;
+      font-size: 0.92rem;
+      font-style: italic;
+      margin-bottom: 0.85rem;
+    }
+
+    /* Decision matrix */
+    .matrix-table th, .matrix-table td {
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 0.7rem 0.5rem;
+    }
+    .matrix-table th:first-child, .matrix-table td:first-child {
+      text-align: left;
+      color: var(--gold);
+      font-weight: 700;
+      width: 5rem;
+      white-space: nowrap;
+    }
+    .matrix-table td.cell {
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .cell.calm { background: rgba(127,181,154,0.10); color: #cfeede; }
+    .cell.light { background: rgba(212,168,75,0.10); color: #f0e3c0; }
+    .cell.warn { background: rgba(217,131,36,0.14); color: #f0dcbf; }
+    .cell.danger { background: rgba(192,89,74,0.16); color: #f0d4cf; }
+    .cell .gear { display:block; font-size:0.7rem; font-weight:400; opacity:0.85; margin-top:2px; }
+
+    /* Stage table */
+    .stage-table th, .stage-table td { padding: 0.65rem 0.8rem; }
+
+    /* Quick rules list */
+    .rules {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .rule {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 0.85rem;
+      align-items: start;
+      background: rgba(0,0,0,0.15);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+    }
+    .rule-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(212,168,75,0.12);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .rule-tag.warn { color: var(--warn); background: rgba(217,131,36,0.14); }
+    .rule-tag.danger { color: #e59a90; background: rgba(192,89,74,0.16); }
+    .rule-tag.calm { color: var(--teal); background: rgba(127,181,154,0.12); }
+    .rule-text { font-size: 0.92rem; color: var(--cream); line-height: 1.55; }
+
+    /* Decision tree */
+    .tree {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .tree-step {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .tree-step:last-child { border-bottom: none; }
+    .tree-num {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .tree-q {
+      color: var(--cream);
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .tree-a { color: #a8c5b8; font-size: 0.9rem; }
+
+    /* Position badge */
+    .pos {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(127,181,154,0.15);
+      color: var(--teal);
+      border: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .toc {
+      background: rgba(0,0,0,0.15);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .toc ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem 1rem;
+    }
+    .toc a { text-decoration: none; font-size: 0.88rem; }
+    .toc a:hover { text-decoration: underline; }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #7a8f84;
+    }
+
+    /* Seat-position diagram */
+    .seats-wrap {
+      background: radial-gradient(ellipse at center, #0e4a39 0%, #082a20 100%);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem 1.5rem 1.25rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .seats-table {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 1rem;
+    }
+    /* Poker table: rounded oval with a wooden rail */
+    .seats-table::before {
+      content: "";
+      position: absolute;
+      inset: 4%;
+      background:
+        linear-gradient(180deg, #3d2817 0%, #2a1c10 100%);
+      border-radius: 50% / 38%;
+      padding: 8px;
+      box-shadow: inset 0 0 22px rgba(0,0,0,0.55);
+    }
+    .seats-table::after {
+      content: "";
+      position: absolute;
+      inset: 9%;
+      background: radial-gradient(ellipse at center, #1a5b48 0%, #0e4a39 60%, #082a20 100%);
+      border: 2px solid #1a5b48;
+      border-radius: 50% / 38%;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.4);
+    }
+    .seats-table .table-label {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: #7fb59a;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      opacity: 0.9;
+      z-index: 1;
+    }
+    .seat {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      width: 4.5rem;
+      z-index: 2;
+    }
+    .seat-chip {
+      width: 2.7rem;
+      height: 2.7rem;
+      border-radius: 50%;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.55), inset 0 -3px 6px rgba(0,0,0,0.18), inset 0 2px 4px rgba(255,255,255,0.5);
+      border: 2px solid;
+      white-space: nowrap;
+    }
+    .seat-chip.early { background: linear-gradient(145deg, #f4f1ea 0%, #d4c8a8 100%); border-color: #b89c5c; }
+    .seat-chip.mid   { background: linear-gradient(145deg, #fff7d0 0%, #e8c84c 100%); border-color: #b89c5c; }
+    .seat-chip.late  { background: linear-gradient(145deg, #ffd58a 0%, #d4a84b 100%); border-color: #b89c5c; }
+    .seat-chip.blind { background: linear-gradient(145deg, #d8d4c8 0%, #8a8478 100%); color: #f4f1ea; border-color: #5c5848; }
+    .seat-chip.btn   { background: linear-gradient(145deg, #ffe6a8 0%, #d98324 100%); border-color: #b86b1c; }
+    .seat-label {
+      font-size: 0.62rem;
+      color: var(--cream);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+      text-align: center;
+      line-height: 1.1;
+      max-width: 4.5rem;
+    }
+
+    /* 9-max layout: action goes clockwise starting from UTG (left-center).
+       Positions are evenly spaced around the table edge. */
+    .seat-bb      { left: 11%;  top: 50%;  }   /* BB — far left */
+    .seat-utg     { left: 21%;  top: 28%;  }   /* UTG — upper-left */
+    .seat-utg1    { left: 35%;  top: 13%;  }   /* UTG+1 — top-left */
+    .seat-utg2    { left: 52%;  top: 8%;   }   /* UTG+2 — top */
+    .seat-lj      { left: 69%;  top: 13%;  }   /* LJ — top-right */
+    .seat-hj      { left: 83%;  top: 28%;  }   /* HJ — upper-right */
+    .seat-co      { left: 89%;  top: 50%;  }   /* CO — far right */
+    .seat-btn     { left: 75%;  top: 78%;  }   /* BTN — lower-right */
+    .seat-sb      { left: 50%;  top: 90%;  }   /* SB — bottom */
+
+    .seat-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+    }
+    .seat-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #cfeede;
+    }
+    .seat-legend-dot {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid;
+    }
+    .seat-legend-dot.early { background: #d4c8a8; border-color: #b89c5c; }
+    .seat-legend-dot.mid   { background: #e8c84c; border-color: #b89c5c; }
+    .seat-legend-dot.late  { background: #d4a84b; border-color: #b89c5c; }
+    .seat-legend-dot.btn   { background: #d98324; border-color: #b86b1c; }
+    .seat-legend-dot.blind { background: #8a8478; border-color: #5c5848; }
+
+    @media (max-width: 600px) {
+      .seats-table { aspect-ratio: 4 / 5; max-width: 380px; }
+      .seat { width: 4rem; }
+      .seat-chip { width: 2.4rem; height: 2.4rem; font-size: 0.7rem; }
+      .seat-label { font-size: 0.58rem; }
+      .seat-sub { font-size: 0.5rem; }
+      .seat-legend { grid-template-columns: repeat(2, 1fr); font-size: 0.72rem; }
+    }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 1.55rem; }
+      .subtitle { font-size: 0.98rem; }
+      .hero .axes { grid-template-columns: 1fr; }
+      .toc ul { grid-template-columns: 1fr; }
+      .table-wrap table { font-size: 0.78rem; }
+      .table-wrap th, .table-wrap td { padding: 0.48rem 0.55rem; }
+      .matrix-table th, .matrix-table td { padding: 0.5rem 0.35rem; font-size: 0.72rem; }
+      .rule { grid-template-columns: 1fr; gap: 0.3rem; }
+      .card { width: 1rem; height: 1.4rem; }
+      .card .rank { font-size: 0.44rem; }
+      .card .suit { font-size: 0.5rem; }
+      .hand { gap: 0.06rem; margin-right: 0.1rem; }
+      .hand-plus { font-size: 0.65rem; margin-right: 0.08rem; }
+      td.hand-string { line-height: 1.7; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← Back to Research</a>
+      <a href="poker-math.html" class="cross-link">See also: Texas Hold'em Math →</a>
+    </div>
+
+    <div class="tag-line">kimi-claw / tournament poker</div>
+    <h1>Tournament Strategy — ICM &amp; Stack Depth</h1>
+    <p class="subtitle">A quick reference for preflop tournament play: what to raise, call, and shove based on (1) how many big blinds you have and (2) how close you are to the money.</p>
+
+    <nav class="toc">
+      <ul>
+        <li><a href="#hero">TL;DR — The Two Axes</a></li>
+        <li><a href="#icm-60">ICM in 60 Seconds</a></li>
+        <li><a href="#stack-depth-chart">Stack-Depth Infographic</a></li>
+        <li><a href="#gears">Stack-Depth Gears (200→10 BB)</a></li>
+        <li><a href="#icm-chart">ICM Pressure Infographic</a></li>
+        <li><a href="#stages">ICM Pressure Zones</a></li>
+        <li><a href="#matrix">The Decision Matrix</a></li>
+        <li><a href="#shove">Open-Shove Chart (5–15 BB)</a></li>
+        <li><a href="#rejam">Rejam / Call-Shove Chart (15–25 BB)</a></li>
+        <li><a href="#bubble-factor">Bubble Factor &amp; Risk Premium</a></li>
+        <li><a href="#rules">Stage × Stack Quick Rules</a></li>
+        <li><a href="#tree">Quick Decision Tree</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+        <li><a href="#seats">Seat Positions</a></li>
+      </ul>
+    </nav>
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <div class="hero" id="hero">
+      <div class="hero-title">★ Two numbers drive every tournament preflop decision ★</div>
+      <p>Forget "is my hand good?" — ask <strong>what gear am I in?</strong> and <strong>how much is survival worth right now?</strong></p>
+      <div class="axes">
+        <div class="axis">
+          <div class="axis-label">Axis 1 — Stack Depth</div>
+          <div class="axis-body">How many big blinds (BB) you have decides your <em>play style</em>: deep and speculative (200 BB), standard (100 BB), tight (50 BB), reshove (20 BB), or pure push/fold (10 BB).</div>
+        </div>
+        <div class="axis">
+          <div class="axis-label">Axis 2 — ICM Pressure</div>
+          <div class="axis-body">How close you are to the money decides how much survival is worth. Far from the bubble, play ~cash game. On the bubble or at a final table with pay jumps, chips lost &gt; chips won.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout gold">
+      Read this page in order: learn your <strong>gear</strong> (Section 3), learn your <strong>pressure zone</strong> (Section 4), then scan the <strong>Decision Matrix</strong> (Section 5) to combine them.
+    </div>
+
+    <!-- ── ICM IN 60 SECONDS ────────────────────────────────── -->
+    <h2 id="icm-60">ICM in 60 Seconds</h2>
+    <p><strong>ICM</strong> = Independent Chip Model. It converts your tournament chips into a dollar-equivalent share of the prize pool. The key idea in plain English:</p>
+
+    <div class="callout teal">
+      <strong>Chips you lose are worth more than chips you win.</strong> Doubling up from 10 BB to 20 BB does not double your tournament equity — you already had a piece of the prize pool, and now you have a slightly bigger piece. But busting loses <em>everything</em>.
+    </div>
+
+    <h3>What that means at the table</h3>
+    <ul style="margin: 0 0 1rem 1.2rem; color: var(--cream);">
+      <li><strong>Calling an all-in needs more than 50% equity</strong> when ICM matters. Near the bubble, you often need 60%+ to call off — sometimes 65%.</li>
+      <li><strong>Big stacks can bully short stacks</strong>, because short stacks can't call light. Fold equity is the most valuable resource near the money.</li>
+      <li><strong>Two mid-stacks should avoid each other</strong> on the bubble. The shortest stacks benefit when you fight — let them bust.</li>
+      <li><strong>Chip EV (cEV) ≈ Dollar EV ($EV)</strong> only when you're far from the money or in a winner-take-all. Otherwise $EV &lt; cEV for high-variance lines.</li>
+    </ul>
+
+    <h3>When ICM matters vs. when it doesn't</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Situation</th><th>ICM matters?</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Day 1, 200 BB average, hundreds left</td><td class="num">Barely</td><td>Far from money; survival has near-zero value; play ≈ cEV</td></tr>
+          <tr><td>Middle of tournament, 40 BB avg, 30% left</td><td class="num">Lightly</td><td>Begin protecting edges slightly; tight vs very short stacks</td></tr>
+          <tr><td>Approaching the bubble (1–2 orbits out)</td><td class="num">Strongly</td><td>Bust = $0; survive = min-cash. Fold equity soars.</td></tr>
+          <tr><td>On the bubble</td><td class="num">Maximum</td><td>Big stacks print money bullying; short stacks fold strong hands</td></tr>
+          <tr><td>Just ITM, small pay jumps</td><td class="num">Eases</td><td>Between min-cash and meaningful jumps, you can open up again</td></tr>
+          <tr><td>Final table, big pay jumps</td><td class="num">Maximum+</td><td>Every bust pays a real jump; chipleader applies max pressure</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── STACK-DEPTH INFOGRAPHIC ──────────────────────────── -->
+    <h2 id="stack-depth-chart">Stack-Depth Strategy at a Glance</h2>
+    <p>A visual summary of how your play style changes with each tier of stack depth. The deeper you are, the more speculative hands gain value; the shallower you are, the more the game tilts toward fold equity and all-in equity.</p>
+    <figure style="margin: 1rem 0 2rem;">
+      <img src="../images/poker-tournament/stack-depth-strategy.jpg"
+           alt="Stack-depth strategy infographic showing the five tiers from 200 BB (Deep & Speculative) down to 10 BB (Push/Fold)"
+           style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 0 auto;">
+      <figcaption style="text-align: center; color: #a8c5b8; font-size: 0.82rem; margin-top: 0.5rem;">
+        Stack-depth strategy cheat sheet — five tiers, with deeper tiers using speculative play and shallower tiers tilting toward fold equity.
+      </figcaption>
+    </figure>
+
+    <!-- ── STACK-DEPTH GEARS ────────────────────────────────── -->
+    <h2 id="gears">Stack-Depth Gears (200 → 10 BB)</h2>
+    <p>Each tier below is a different <strong>gear</strong>: the deeper you are, the more speculative hands gain value (implied odds). The shallower you are, the more high-card and blocker value dominates (fold equity &amp; all-in equity).</p>
+    <p class="note">All ranges below are <strong>approximate</strong>, derived from standard solver/Nash references. Adapt to table dynamics — looser vs passive tables, tighter vs aggressive 3-bettors. "RFI" = raise-first-in; "3bet" includes light 3bets; positions are 6-max: <span class="pos">UTG</span> <span class="pos">HJ</span> <span class="pos">CO</span> <span class="pos">BTN</span> <span class="pos">SB</span>.</p>
+
+    <!-- ===== 200 BB ===== -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-bb">200 BB</span>
+        <span class="tier-name">Deep / Speculative</span>
+        <span class="tier-tag">Cash-like</span>
+      </div>
+      <div class="tier-style">Play like deep cash. Implied odds are huge — small pairs, suited connectors, suited aces all gain value. One-pair hands lose value; beware going broke with just top pair.</div>
+
+      <div class="table-wrap compact">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>Range notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>RFI (open)</strong></td><td class="hand-string">UTG: 55+, A8s+, ATo+, KTs+, QTs+, JTs, T9s, 98s, 87s, 76s<br>HJ: 44+, A2s+, A8o+, K9s+, Q9s+, J9s+, T8s+, 97s+, 86s+, 76s<br>CO: 22+, A2s+, A5o+, K8s+, Q8s+, J8s+, T8s+, 97s+, 75s+, 65s<br>BTN: 22+, A2s+, A2o+, K5s+, Q6s+, J7s+, T7s+, 96s+, 85s+, 64s+, 54s<br>SB: 22+, A2s+, A2o+, K8s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 64s+</td></tr>
+            <tr><td><strong>Call vs open (in position)</strong></td><td class="hand-string">22–TT, A8s–ATs, KTs–KQs, QTs+, JTs, T9s, 98s, 87s, 76s — call wide in position, realize equity postflop</td></tr>
+            <tr><td><strong>Call vs open (out of position)</strong></td><td class="hand-string">Tighter: 55–TT, ATs+, KQs, QJs, JTs — drop the weakest suited connectors out of position</td></tr>
+            <tr><td><strong>3bet for value</strong></td><td class="hand-string">QQ+, AKs, AKo</td></tr>
+            <tr><td><strong>Light 3bet</strong></td><td class="hand-string">A5s, A4s, KQs, 87s, 76s (blockers + postflop playability)</td></tr>
+            <tr><td><strong>Go all-in preflop?</strong></td><td class="hand-string">Only KK/AA vs a 4bet — at 200 BB, never get it in light</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:-0.5rem;">Postflop style: <strong>pot control with one pair, build pots with sets/draws/2pair+</strong>. Stack-off range is very narrow (sets, big draws, two pair+).</p>
+    </div>
+
+    <!-- ===== 100 BB ===== -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-bb">100 BB</span>
+        <span class="tier-name">Standard</span>
+        <span class="tier-tag">Cash-like</span>
+      </div>
+      <div class="tier-style">Standard online MTT/cash gear. SPR ≈ 13 on the flop after a single raise. This is the "default" gear — most solver study assumes this depth.</div>
+
+      <div class="table-wrap compact">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>Range notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>RFI (open)</strong></td><td class="hand-string">UTG: 55+, A8s+, ATo+, KTs+, QTs+, JTs, T9s<br>HJ: 22+, A2s+, A9o+, KTs+, QTs+, JTs, T9s, 98s<br>CO: 22+, A2s+, A5o+, K8s+, Q9s+, J9s+, T8s+, 97s+, 86s+, 75s+<br>BTN: 22+, A2s+, A2o+, K5s+, Q7s+, J7s+, T7s+, 97s+, 86s+, 75s+, 54s<br>SB: 22+, A2s+, A5o+, K9s+, Q9s+, J9s+, T8s+, 97s+, 86s+, 76s</td></tr>
+            <tr><td><strong>Call vs open (in position)</strong></td><td class="hand-string">TT–22, AJ–ATs, KQ–KTs, QJ–QTs, JTs, T9s, 98s, 87s, 76s</td></tr>
+            <tr><td><strong>Call vs open (out of position)</strong></td><td class="hand-string">77–TT, AQs–ATs, KQs, QJs, JTs — drop smallest pairs and weakest connectors</td></tr>
+            <tr><td><strong>3bet for value</strong></td><td class="hand-string">JJ+, AQs+, AKo</td></tr>
+            <tr><td><strong>Light 3bet</strong></td><td class="hand-string">A5s–A2s, KQs, KJs, QJs, JTs, T9s (in position vs CO/BTN opens)</td></tr>
+            <tr><td><strong>4bet / stack off</strong></td><td class="hand-string">KK+, AA, AKs, AKo (call off QQ, AK vs sane 5bet sizes)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:-0.5rem;">Postflop style: <strong>default c-bet ⅓–½ pot</strong>, build the pot with TP-gk or better, careful with TPTK on wet boards at 100 BB effective.</p>
+    </div>
+
+    <!-- ===== 50 BB ===== -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-bb">50 BB</span>
+        <span class="tier-name">Tight / Mid-Stack</span>
+        <span class="tier-tag warn">Implied odds halved</span>
+      </div>
+      <div class="tier-style">Implied odds shrink — set-mining pays less, suited connectors lose value. 3bet/fold with mid pairs becomes awkward. Reverse-implied-odds hands (small suited aces out of position) bleed.</div>
+
+      <div class="table-wrap compact">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>Range notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>RFI (open)</strong></td><td class="hand-string">UTG: 77+, A9s+, ATo+, KTs+, QTs+, JTs<br>HJ: 55+, A7s+, A9o+, KTs+, QTs+, JTs, T9s<br>CO: 22+, A2s+, A7o+, K9s+, Q9s+, J9s+, T9s, 98s, 87s<br>BTN: 22+, A2s+, A2o+, K7s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+<br>SB: 22+, A2s+, A6o+, K9s+, Q9s+, J9s+, T8s+, 97s+, 86s+</td></tr>
+            <tr><td><strong>Call vs open (in position)</strong></td><td class="hand-string">88–TT, AJs–ATs, KQs, KJs, QJs, JTs — drop small pairs (22–55) and weakest connectors</td></tr>
+            <tr><td><strong>Call vs open (out of position)</strong></td><td class="hand-string">99–TT, AQs, AJs, KQs only — out of position tightening is sharp at 50 BB</td></tr>
+            <tr><td><strong>3bet for value</strong></td><td class="hand-string">QQ+, AKs, AKo (JJ, AQs go in 3bet/call-off bucket)</td></tr>
+            <tr><td><strong>Light 3bet</strong></td><td class="hand-string">A5s, A4s, KQs (must be willing to call a 4bet shove with the top of your range)</td></tr>
+            <tr><td><strong>4bet / stack off</strong></td><td class="hand-string">QQ+, AKs, AKo — TT/JJ 4bet/call or 4bet/fold depending on villain</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:-0.5rem;">Postflop style: <strong>SPR ≈ 6 on the flop</strong>. Top-pair-good-kicker often stacks off by the river. Draws to nuts (not baby flushes) are the value hands.</p>
+    </div>
+
+    <!-- ===== 20 BB ===== -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-bb">20 BB</span>
+        <span class="tier-name">Reshove Stack</span>
+        <span class="tier-tag danger">Push/fold adjacent</span>
+      </div>
+      <div class="tier-style">Open-raising is now risky: a single 3bet commits you. The dominant play is the <strong>rejam</strong> (shove over an opener) — you get fold equity plus your share when called. Open-shove from late position with stack-killer hands.</div>
+
+      <div class="table-wrap compact">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>Range notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>RFI (open-raise)</strong></td><td class="hand-string">UTG/HJ: 99+, ATs+, AJo+, KQs (tight; opening light invites a reshove)<br>CO: 77+, A8s+, ATo+, KTs+, QTs+, KJs<br>BTN: 44+, A2s+, A7o+, K9s+, Q9s+, J9s+, T9s<br>SB: 55+, A5s+, A9o+, KTs+, QTs+ (open-fold trash — it's a 3bet magnet)</td></tr>
+            <tr><td><strong>Call vs open</strong></td><td class="hand-string">Almost never out of position — calling 20 BB effective is a leak. Fold or shove.</td></tr>
+            <tr><td><strong>Rejam (shove over open)</strong></td><td class="hand-string">vs UTG: 88+, ATs+, AJo+, KQs<br>vs HJ: 77+, A8s+, ATo+, KQs, KJs<br>vs CO: 55+, A4s+, A8o+, K9s+, QTs+, JTs<br>vs BTN: 44+, A2s+, A5o+, K8s+, Q9s+, J9s+, T9s, 98s<br>vs SB: 22+, A2s+, A2o+, K5s+, Q7s+, J8s+, T8s+, 97s+</td></tr>
+            <tr><td><strong>3bet small (non-shove)</strong></td><td class="hand-string">Risky at 20 BB — only with QQ+, AKs, AKo, and you're never folding to a shove</td></tr>
+            <tr><td><strong>Open-shove (no limpers)</strong></td><td class="hand-string">BTN/CO with 15–20 BB and stack-killer hands: 88+, A7s+, A9o+, KTs+, KJo+</td></tr>
+            <tr><td><strong>Call a shove</strong></td><td class="hand-string">99+, AJs+, AQo+, KQs — very tight: calling 20 BB off needs &gt;50% vs their range</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:-0.5rem;">Postflop style: <strong>SPR ≈ 2–3 on the flop</strong> — single raise + c-bet commits. Play straightforward: bet/commit with top pair or better, check-fold everything else.</p>
+    </div>
+
+    <!-- ===== 10 BB ===== -->
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-bb">10 BB</span>
+        <span class="tier-name">Push/Fold</span>
+        <span class="tier-tag danger">Pure Nash</span>
+      </div>
+      <div class="tier-style">No more raise-calling. No more calling opens to "see a flop." Every decision is open-shove or fold (and fold-or-call-shove when facing one). Use Nash push/fold charts by position.</div>
+
+      <div class="table-wrap compact">
+        <table>
+          <thead>
+            <tr><th>Action</th><th>Range notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Open-shove 10 BB</strong></td><td class="hand-string">UTG: 77+, A8s+, ATo+, KQs (very tight first-in)<br>HJ: 55+, A4s+, A8o+, K9s+, Q9s+, JTs, T9s<br>CO: 33+, A2s+, A5o+, K7s+, Q8s+, J8s+, T8s+, 98s<br>BTN: 22+, A2s+, A2o+, K2s+, Q5s+, J7s+, T7s+, 97s+, 86s+, 76s<br>SB: 22+, A2s+, A2o+, K2s+, Q2s+, J4s+, T6s+, 96s+, 85s+, 75s+, 65s</td></tr>
+            <tr><td><strong>Call a shove (vs typical)</strong></td><td class="hand-string">TT+, AKs, AKo, AQs (tight — you need ≈50%+ equity vs wide shover)</td></tr>
+            <tr><td><strong>Call-shove wider (vs very wide BTN/SB shove)</strong></td><td class="hand-string">88+, AJs+, AQo+, KQs — broaden when their range is 50%+ of hands</td></tr>
+            <tr><td><strong>Min-raise / limp</strong></td><td class="hand-string">Generally <strong>no</strong> at 10 BB — invites reshoves and exposes you to ICM damage</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:-0.5rem;">See <a href="#shove">Open-Shove Chart</a> below for the 5–15 BB progression by position.</p>
+    </div>
+
+    <!-- ── ICM PRESSURE ZONES ────────────────────────────────── -->
+    <h2 id="icm-chart">ICM Pressure Zones at a Glance</h2>
+    <p>A visual summary of how ICM pressure grows as you approach the money. The closer you are to cashing — or to a meaningful pay jump — the more survival is worth and the tighter your ranges must be.</p>
+    <figure style="margin: 1rem 0 2rem;">
+      <img src="../images/poker-tournament/icm-pressure-zones.jpg"
+           alt="ICM pressure zones infographic showing five stages from Far From Money (calm) to Final Table (highest pressure)"
+           style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 0 auto;">
+      <figcaption style="text-align: center; color: #a8c5b8; font-size: 0.82rem; margin-top: 0.5rem;">
+        ICM pressure intensifies from top (calm) to bottom (highest). The deeper into the bubble you get, the tighter you play.
+      </figcaption>
+    </figure>
+
+    <h2 id="stages">ICM Pressure Zones — How Close to the Money?</h2>
+    <p>Your stack depth says <em>how</em> to play. The tournament stage says <em>how much survival is worth</em> — which tightens or loosens those ranges.</p>
+
+    <div class="table-wrap stage-table">
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Pressure</th><th>Effect on your ranges</th><th>Key behavior</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Far from money</strong><br><span class="note" style="margin:0;">&gt;2 avg stacks per player to the bubble</span></td>
+            <td class="num">None</td>
+            <td>Play ≈ cEV. Use the stack-depth ranges above unchanged.</td>
+            <td>Treat like a cash game — survival has near-zero value.</td>
+          </tr>
+          <tr>
+            <td><strong>Approaching bubble</strong><br><span class="note" style="margin:0;">1–3 orbits to the money</span></td>
+            <td class="num">Rising</td>
+            <td>Tighten calls against shorter stacks. Open-raise ranges stay similar but calling/shoving ranges against short stacks shrink.</td>
+            <td>Don't bust before the shortest stack does. Preserve fold equity.</td>
+          </tr>
+          <tr>
+            <td><strong>On the bubble</strong></td>
+            <td class="num">Max</td>
+            <td>Big stacks widen (bully). Short stacks fold everything but premiums. Mid-stacks avoid each other.</td>
+            <td>Never call a shove from the chipleader light. Chipleader: raise every unopened pot.</td>
+          </tr>
+          <tr>
+            <td><strong>Just ITM</strong><br><span class="note" style="margin:0;">Small pay jumps</span></td>
+            <td class="num">Eases briefly</td>
+            <td>Open up again between min-cash and meaningful jumps. Aggression returns.</td>
+            <td>Play ~cEV for a window — until the next big jump approaches.</td>
+          </tr>
+          <tr>
+            <td><strong>Final table</strong><br><span class="note" style="margin:0;">Big pay jumps</span></td>
+            <td class="num">Highest</td>
+            <td>Every bust pays a real jump. Stack-preservation mode for everyone but the chipleader.</td>
+            <td>Chipleader applies max pressure. Shortest stacks: tight push/fold only.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <strong>Bubble vs. final table:</strong> bubble pressure is about <em>survival</em> (bust = $0). Final-table pressure is about <em>pay jumps</em> (5th → 4th might be +50% of the prize). At a final table, even a chipleader can be ICM-pressured when 3 stacks are short.
+    </div>
+
+    <!-- ── DECISION MATRIX ──────────────────────────────────── -->
+    <h2 id="matrix">★ The Decision Matrix — Stack × Stage</h2>
+    <p>This is the centerpiece. Rows are your stack depth (your gear). Columns are the tournament stage (your pressure). Each cell says, in one line, what your dominant play style should be.</p>
+
+    <div class="table-wrap matrix-table">
+      <table>
+        <thead>
+          <tr>
+            <th>BB ↓ / Stage →</th>
+            <th>Far from money</th>
+            <th>Approaching bubble</th>
+            <th>On the bubble</th>
+            <th>Just ITM</th>
+            <th>Final table</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>200 BB</td>
+            <td class="cell calm">Speculative, deep<span class="gear">play like cash</span></td>
+            <td class="cell light">Tighten slightly vs short stacks<span class="gear">avoid high-variance flips</span></td>
+            <td class="cell warn">Bully if big; tighten calls vs anyone<span class="gear">no calling off light</span></td>
+            <td class="cell calm">Open up again<span class="gear">~cEV</span></td>
+            <td class="cell warn">Risky: chipleader can hurt you<span class="gear">avoid other big stacks</span></td>
+          </tr>
+          <tr>
+            <td>100 BB</td>
+            <td class="cell calm">Standard ranges<span class="gear">default solver play</span></td>
+            <td class="cell light">Drop high-variance calls<span class="gear">tighten 3bet/calls</span></td>
+            <td class="cell warn">Avoid similar stacks; bully short<span class="gear">don't get involved with peers</span></td>
+            <td class="cell calm">Play normally<span class="gear">~cEV between jumps</span></td>
+            <td class="cell warn">Survival matters<span class="gear">let short stacks fight</span></td>
+          </tr>
+          <tr>
+            <td>50 BB</td>
+            <td class="cell calm">Tight RFI, no small pairs<span class="gear">SPR ≈ 6</span></td>
+            <td class="cell warn">Tighten further; small ball<span class="gear">no big flips vs shorter</span></td>
+            <td class="cell danger">Fold or raise-fold only<span class="gear">don't call off without KK/AA</span></td>
+            <td class="cell light">Resume tight 3betting<span class="gear">open up slightly</span></td>
+            <td class="cell danger">Preserve stack<span class="gear">only premiums commit</span></td>
+          </tr>
+          <tr>
+            <td>20 BB</td>
+            <td class="cell light">Rejam-heavy<span class="gear">shove over opens</span></td>
+            <td class="cell warn">Tighten reshove range<span class="gear">need stronger to shove</span></td>
+            <td class="cell danger">Push/fold; <strong>any</strong> reshove risks ICM death<span class="gear">only premium reshoves</span></td>
+            <td class="cell light">Reopen reshove range<span class="gear">~cEV push/fold</span></td>
+            <td class="cell danger">Pick spots very carefully<span class="gear">first-in shoves only, tight</span></td>
+          </tr>
+          <tr>
+            <td>10 BB</td>
+            <td class="cell light">Open-shove wide late<span class="gear">Nash push/fold</span></td>
+            <td class="cell warn">Tighten shoves — survival matters<span class="gear">shove top of range only</span></td>
+            <td class="cell danger">Fold almost everything; let others bust<span class="gear">shove only AK/AA/KK</span></td>
+            <td class="cell light">Return to Nash shoves<span class="gear">first-in from late</span></td>
+            <td class="cell danger">Tightest push/fold of all<span class="gear">wait for spots, fold equity matters</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Cell shading: <span style="color:#cfeede;">green = play ~normally</span>, <span style="color:#f0e3c0;">gold = begin tightening</span>, <span style="color:#f0dcbf;">orange = careful</span>, <span style="color:#f0d4cf;">red = stack-preservation mode</span>.</p>
+
+    <!-- ── OPEN-SHAVE CHART ─────────────────────────────────── -->
+    <h2 id="shove">Open-Shove Chart (5–15 BB)</h2>
+    <p>When you're short enough that open-shoving is the only sane play, here are approximate Nash-derived first-in shoving ranges by position and stack depth. <strong>First-in only</strong> (no limpers, no raisers ahead). All ranges are <strong>approximate</strong>.</p>
+
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Stack</th><th>UTG</th><th>HJ</th><th>CO</th><th>BTN</th><th>SB</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>15 BB</strong></td>
+            <td class="hand-string">88+, AJs+, AQo+, KQs</td>
+            <td class="hand-string">77+, ATs+, AJo+, KQs, KJs</td>
+            <td class="hand-string">55+, A8s+, ATo+, KTs+, QTs+, JTs</td>
+            <td class="hand-string">33+, A2s+, A5o+, K8s+, Q9s+, J9s+, T9s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K6s+, Q8s+, J8s+, T8s+, 97s+</td>
+          </tr>
+          <tr>
+            <td><strong>12 BB</strong></td>
+            <td class="hand-string">77+, ATs+, AJo+, KQs</td>
+            <td class="hand-string">55+, A8s+, ATo+, KTs+, QTs+, JTs</td>
+            <td class="hand-string">44+, A4s+, A8o+, K9s+, Q9s+, J9s+, T9s, 98s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K5s+, Q7s+, J7s+, T7s+, 97s+, 86s+</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q5s+, J6s+, T7s+, 96s+, 85s+, 75s+</td>
+          </tr>
+          <tr>
+            <td><strong>10 BB</strong></td>
+            <td class="hand-string">77+, A8s+, ATo+, KQs</td>
+            <td class="hand-string">55+, A4s+, A8o+, K9s+, Q9s+, JTs, T9s</td>
+            <td class="hand-string">33+, A2s+, A5o+, K7s+, Q8s+, J8s+, T8s+, 98s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q5s+, J7s+, T7s+, 97s+, 86s+, 76s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q2s+, J5s+, T6s+, 96s+, 85s+, 75s+, 65s</td>
+          </tr>
+          <tr>
+            <td><strong>8 BB</strong></td>
+            <td class="hand-string">55+, A6s+, A9o+, KTs+, QTs+</td>
+            <td class="hand-string">44+, A2s+, A5o+, K8s+, Q9s+, J9s+, T9s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K5s+, Q7s+, J7s+, T7s+, 97s+, 86s+</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q2s+, J5s+, T6s+, 96s+, 85s+, 75s+, 65s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q2s+, J2s+, T5s+, 95s+, 84s+, 74s+, 64s+, 53s+</td>
+          </tr>
+          <tr>
+            <td><strong>5 BB</strong></td>
+            <td class="hand-string">22+, A2s+, A2o+, K5s+, Q9s+, J9s+, T9s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q6s+, J7s+, T8s+, 97s+, 87s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q2s+, J5s+, T6s+, 96s+, 85s+, 75s+, 65s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K2s+, Q2s+, J2s+, T5s+, 95s+, 84s+, 74s+, 64s+, 53s+, 43s</td>
+            <td class="hand-string">any 2 (fold equity + dead money)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Nash assumes the players behind call with their own Nash calling ranges. Real opponents often over-call or under-call — adjust: tighter callers = shove wider, looser callers = shove tighter. Also, all these ranges shrink under heavier ICM pressure (see Decision Matrix).</p>
+
+    <h3>Calling an open-shove (vs typical Nash shover)</h3>
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Effective stack</th><th>vs UTG shove</th><th>vs CO shove</th><th>vs BTN shove</th><th>vs SB shove</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>10 BB</strong></td><td class="hand-string">99+, AJs+, AQo+, KQs</td><td class="hand-string">77+, A8s+, ATo+, KQs</td><td class="hand-string">55+, A4s+, A8o+, KTs+, QTs+</td><td class="hand-string">22+, A2s+, A2o+, K8s+, Q9s+, JTs</td></tr>
+          <tr><td><strong>8 BB</strong></td><td class="hand-string">88+, ATs+, AJo+, KQs</td><td class="hand-string">66+, A7s+, A9o+, KTs+</td><td class="hand-string">44+, A2s+, A5o+, K9s+, Q9s+, J9s+</td><td class="hand-string">22+, A2s+, A2o+, K5s+, Q7s+, J8s+, T8s+</td></tr>
+          <tr><td><strong>5 BB</strong></td><td class="hand-string">66+, A8s+, AJo+, KTs+</td><td class="hand-string">33+, A4s+, A7o+, K9s+, QTs+</td><td class="hand-string">22+, A2s+, A2o+, K7s+, Q8s+, J9s+, T9s</td><td class="hand-string">22+, A2s+, A2o+, K2s+, Q5s+, J7s+, T7s+, 97s+</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Under ICM pressure on the bubble, these calling ranges narrow significantly — sometimes by 30–50%. A hand you'd call off with at 10 BB far from the money (like 88 or AJs) becomes a clear fold on the bubble vs. most shovers.</p>
+
+    <!-- ── REJAM CHART ─────────────────────────────────────── -->
+    <h2 id="rejam">Rejam / Call-Shove Chart (15–25 BB)</h2>
+    <p>Between 15 and 25 BB, your most powerful weapon is the <strong>rejam</strong> — shoving over a single open-raise. You collect the dead money when they fold, and you have live equity when called. Approximate reshove ranges below.</p>
+
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Your stack</th><th>vs UTG open</th><th>vs HJ open</th><th>vs CO open</th><th>vs BTN open</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>25 BB</strong></td>
+            <td class="hand-string">99+, ATs+, AJo+, KQs</td>
+            <td class="hand-string">88+, A9s+, AJo+, KQs, KJs</td>
+            <td class="hand-string">66+, A7s+, A9o+, KTs+, QTs+, JTs</td>
+            <td class="hand-string">44+, A4s+, A7o+, K9s+, Q9s+, J9s+, T9s</td>
+          </tr>
+          <tr>
+            <td><strong>20 BB</strong></td>
+            <td class="hand-string">88+, ATs+, AJo+, KQs</td>
+            <td class="hand-string">77+, A8s+, ATo+, KQs, KJs</td>
+            <td class="hand-string">55+, A4s+, A8o+, K9s+, QTs+, JTs</td>
+            <td class="hand-string">44+, A2s+, A5o+, K8s+, Q9s+, J9s+, T9s</td>
+          </tr>
+          <tr>
+            <td><strong>15 BB</strong></td>
+            <td class="hand-string">77+, A8s+, ATo+, KQs</td>
+            <td class="hand-string">55+, A6s+, A8o+, KTs+, QTs+</td>
+            <td class="hand-string">44+, A2s+, A5o+, K9s+, Q9s+, J9s+, T9s</td>
+            <td class="hand-string">22+, A2s+, A2o+, K6s+, Q8s+, J8s+, T8s+, 97s+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Three rules for the rejam: (1) <strong>fold equity matters most</strong> — if the opener calls too wide, tighten sharply; (2) <strong>shove size</strong> should be effective-stack small enough that the opener can't profitably call wide (≤25 BB usually); (3) under ICM pressure on the bubble, drop the bottom ~30% of these ranges — survival matters more than fold equity.</p>
+
+    <h3>What about 3betting small (non-shove)?</h3>
+    <p>At 15–25 BB, a <strong>small 3bet</strong> commits you to a 4bet shove — so only do it with hands you'd call a shove with: <span style="font-family:'SF Mono',monospace;">QQ+, AKs, AKo</span>. Light 3bets go in the trash at this depth — you cannot fold to a 4bet, so blocker-only 3bets (like A5s) become unprofitable.</p>
+
+    <!-- ── BUBBLE FACTOR ────────────────────────────────────── -->
+    <h2 id="bubble-factor">Bubble Factor &amp; Risk Premium</h2>
+    <p><strong>Bubble factor</strong> is the ratio of "chips lost hurts" to "chips gained helps." When it's 1.0, you're playing cEV. When it's 2.0, losing hurts twice as much as winning helps.</p>
+
+    <div class="callout teal">
+      <strong>Risk premium</strong> = the extra equity you need on top of pot-odds-acceptable equity to make a call. If your pot-odds break-even is 50% and your risk premium is 10%, you need <strong>60% equity</strong> to call off.
+    </div>
+
+    <h3>Typical bubble factors by stage</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Bubble factor (typical)</th><th>Risk premium on calls</th><th>What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Far from money</td><td class="num">1.0</td><td class="num">0%</td><td>Call with 50%+ equity</td></tr>
+          <tr><td>Approaching bubble</td><td class="num">1.3–1.5</td><td class="num">+5–10%</td><td>Need 55–60% to call off</td></tr>
+          <tr><td>On the bubble</td><td class="num">1.5–2.0+</td><td class="num">+10–20%</td><td>Need 60–70% to call off</td></tr>
+          <tr><td>Final table (3-way, big jumps)</td><td class="num">2.0–2.5+</td><td class="num">+15–25%</td><td>Need 65–75%. Calling off light = tournament life.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Worked example</h3>
+    <div class="callout gold">
+      You have <strong>20 BB</strong> on the bubble. TheBTN open-raises 2.2 BB. You hold <strong>AJs</strong> in the big blind.<br><br>
+      <strong>Far from money:</strong> Rejam AJs vs BTN open is +cEV (you have fold equity + ~33% when called). Shove.<br>
+      <strong>On the bubble:</strong> BTN is the chipleader. If you lose, you bust for $0. If you win, you double but you're still ~3rd in chips. The bubble factor pushes your required equity from ~50% to ~65%. Rejamming AJs is now <strong>clearly -EV</strong> — fold and survive.
+    </div>
+
+    <p class="note">The exact numbers shift based on stack distribution, payout structure, and bubble factor between specific pairs of stacks. The principle is constant: when ICM bites, your calling and reshoving ranges shrink — sometimes dramatically.</p>
+
+    <!-- ── QUICK RULES ──────────────────────────────────────── -->
+    <h2 id="rules">Stage × Stack Quick Rules</h2>
+    <p>One-liners you can recall at the table.</p>
+
+    <div class="rules">
+      <div class="rule"><span class="rule-tag calm">200 / far</span><span class="rule-text">Play like deep cash. Speculative hands (small pairs, suited connectors, suited aces) gain value. One-pair hands stack off very rarely.</span></div>
+      <div class="rule"><span class="rule-tag calm">100 / far</span><span class="rule-text">Default solver ranges. 3bet JJ+/AQ+, light 3bet A5s/A4s/KQs. Stack off with KK/AA/AK.</span></div>
+      <div class="rule"><span class="rule-tag calm">50 / far</span><span class="rule-text">Drop small pairs and weakest suited connectors from cold-calls. 3bet or fold mid pairs; rarely flat.</span></div>
+      <div class="rule"><span class="rule-tag warn">50 / bubble</span><span class="rule-text">Fold or raise-fold only. Don't call a 3bet without TT+/AK. Survival &gt; chip accumulation.</span></div>
+      <div class="rule"><span class="rule-tag warn">20 / bubble</span><span class="rule-text">Reshove only the top of your range (88+, ATs+, AJo+). Min-raising/calling invites ICM death — push or fold.</span></div>
+      <div class="rule"><span class="rule-tag danger">10 / bubble</span><span class="rule-text">Fold almost everything. Let the other short stacks bust first. Open-shove only AK+/KK+ from any position.</span></div>
+      <div class="rule"><span class="rule-tag danger">any / FT (short)</span><span class="rule-text">Tightest push/fold of all. Wait for first-in spots. Fold equity is everything; calls are for premiums only.</span></div>
+      <div class="rule"><span class="rule-tag calm">any / big stack on bubble</span><span class="rule-text">Raise every unopened pot. Bully the mid-stacks — they can't call you light. Avoid the other big stack.</span></div>
+      <div class="rule"><span class="rule-tag calm">any / just ITM</span><span class="rule-text">Open up between min-cash and next jump. Push/fold returns ~cEV for a window. Aggression pays.</span></div>
+      <div class="rule"><span class="rule-tag warn">20 / approaching</span><span class="rule-text">Tighten reshove range by ~30%. Stop reshoving hands like A8s/KQo that are +cEV — they become -$EV.</span></div>
+      <div class="rule"><span class="rule-tag warn">100 / bubble</span><span class="rule-text">Avoid fights with other mid-stacks. Don't 4bet light. Fold AJ/99 to a 3bet from a similar stack.</span></div>
+      <div class="rule"><span class="rule-tag danger">10 / FT</span><span class="rule-text">Chipleader applies max pressure — you must fold hands you'd shove at 10 BB far from money. Survival first.</span></div>
+      <div class="rule"><span class="rule-tag calm">50 / approaching</span><span class="rule-text">Tighten cold-calls. Drop small suited connectors in position. 3bet/fold for value rather than flat.</span></div>
+      <div class="rule"><span class="rule-tag danger">200 / FT (shorter side)</span><span class="rule-text">Even with 200 BB, a final table means big-stack vs big-stack confrontations carry ICM tax. Avoid them.</span></div>
+      <div class="rule"><span class="rule-tag warn">any / 3 short stacks</span><span class="rule-text">Avoid calling all-ins. The shortest stacks benefit when you fight. Let them bust — your equity rises passively.</span></div>
+    </div>
+
+    <!-- ── DECISION TREE ────────────────────────────────────── -->
+    <h2 id="tree">Quick Decision Tree</h2>
+    <p>When it's your turn, walk these steps in order.</p>
+
+    <div class="tree">
+      <div class="tree-step">
+        <div class="tree-num">1</div>
+        <div>
+          <div class="tree-q">How many BB do I have?</div>
+          <div class="tree-a">Pick your gear: 200 (speculative) · 100 (standard) · 50 (tight) · 20 (reshove) · 10 (push/fold). This sets your base ranges.</div>
+        </div>
+      </div>
+      <div class="tree-step">
+        <div class="tree-num">2</div>
+        <div>
+          <div class="tree-q">What stage am I in?</div>
+          <div class="tree-a">Far from money → play ~cEV. Approaching/bubble/FT → multiply your risk premium. The Decision Matrix tells you how tight to go.</div>
+        </div>
+      </div>
+      <div class="tree-step">
+        <div class="tree-num">3</div>
+        <div>
+          <div class="tree-q">What's facing me?</div>
+          <div class="tree-a">Unopened pot? Use RFI range or open-shove chart. Opener ahead? Use call or rejam chart. 3bet/4bet facing you? Compare to your stack-off range (tightens sharply under ICM).</div>
+        </div>
+      </div>
+      <div class="tree-step">
+        <div class="tree-num">4</div>
+        <div>
+          <div class="tree-q">Who is acting after / against me?</div>
+          <div class="tree-a">Three short stacks behind on the bubble → tighten, they're desperate and will call wide (bad for you). Chipleader behind → tighten further, they can hurt you. Passive table → widen. Aggressive 3-bettors → tighten RFI.</div>
+        </div>
+      </div>
+      <div class="tree-step">
+        <div class="tree-num">5</div>
+        <div>
+          <div class="tree-q">Decide.</div>
+          <div class="tree-a">If you're in 10–20 BB push/fold territory and ICM is biting, default to <strong>fold</strong>. If you're 100+ BB deep and far from money, play your ranges. The Decision Matrix tells you the rest.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── GLOSSARY ─────────────────────────────────────────── -->
+    <h2 id="glossary">Glossary</h2>
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Term</th><th>Meaning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>BB</strong></td><td>Big blind — the unit of stack measurement in tournaments. "50 BB" = 50× the current big blind amount.</td></tr>
+          <tr><td><strong>cEV</strong></td><td>Chip EV — expected value measured in chips. The "ignore survival" baseline.</td></tr>
+          <tr><td><strong>$EV</strong></td><td>Dollar EV — expected value measured in tournament dollars. Equals cEV only far from the money; otherwise $EV &lt; cEV for high-variance lines.</td></tr>
+          <tr><td><strong>ICM</strong></td><td>Independent Chip Model — converts chip stacks into a $ share of the prize pool. The basis of ICM pressure.</td></tr>
+          <tr><td><strong>Bubble factor</strong></td><td>Ratio of "chips lost hurts" to "chips gained helps." 1.0 = cEV. Higher = more ICM pressure.</td></tr>
+          <tr><td><strong>Risk premium</strong></td><td>Extra equity required on top of pot-odds break-even to make a call under ICM.</td></tr>
+          <tr><td><strong>RFI</strong></td><td>Raise-first-in — open-raising when no one has entered the pot ahead of you.</td></tr>
+          <tr><td><strong>3bet</strong></td><td>Re-raise after an open. "3bet/fold" = you 3bet and fold to a 4bet; "3bet/call" = you 3bet and call a shove.</td></tr>
+          <tr><td><strong>4bet / 5bet shove</strong></td><td>4bet = re-re-raise; 5bet shove = the final all-in after a 4bet. At 20–50 BB these are commitment lines.</td></tr>
+          <tr><td><strong>Rejam</strong></td><td>Shoving over a single open-raise. Your weapon at 15–25 BB.</td></tr>
+          <tr><td><strong>Open-shove</strong></td><td>Shoving first-in (no limpers/raisers ahead). The dominant play below ~12 BB.</td></tr>
+          <tr><td><strong>Push / fold</strong></td><td>Strategy of only open-shoving or folding (no raise-calling, no limp-calling). Optimal below ~12 BB.</td></tr>
+          <tr><td><strong>Nash</strong></td><td>Game-theoretically optimal push/fold equilibrium. Nash ranges assume opponents also play Nash — true in a heads-up push/fold spot, less true at a full table of real opponents.</td></tr>
+          <tr><td><strong>ITM</strong></td><td>In the money — past the bubble, in a paid position.</td></tr>
+          <tr><td><strong>Bubble</strong></td><td>The position just outside the money. Busting "on the bubble" = $0.</td></tr>
+          <tr><td><strong>M-ratio (M)</strong></td><td>Stack divided by (SB + BB + antes) per orbit. An older measure of stack health; M of 10 = push/fold territory. M of 20+ = comfortable.</td></tr>
+          <tr><td><strong>Fold equity</strong></td><td>The value of opponents folding — the most valuable resource under ICM pressure. A bigger fold-equity edge justifies wider shoves.</td></tr>
+          <tr><td><strong>Implied odds</strong></td><td>Future money you'll win if you hit. Shrinks with stack depth — that's why small pairs lose value at 50 BB and vanish at 20 BB.</td></tr>
+          <tr><td><strong>SPR</strong></td><td>Stack-to-pot ratio on the flop. ≈13 at 100 BB single-raised pot; ≈6 at 50 BB; ≈2–3 at 20 BB. Low SPR = top pair stacks off; high SPR = need stronger.</td></tr>
+          <tr><td><strong>Blocker</strong></td><td>A card in your hand that reduces opponent combinations (e.g., A♠ blocks AA/AK combos). Light 3bets rely on blockers.</td></tr>
+          <tr><td><strong>TP-gk</strong></td><td>Top pair, good kicker — the highest card on the board paired with a non-trash second card in your hand (e.g., AK on an A-x-x board). Strong enough to bet for value and often stack off at 50–100 BB.</td></tr>
+          <tr><td><strong>TPTK</strong></td><td>Top pair, top kicker — the highest card on the board paired with the best possible kicker in your hand (e.g., AK on an A-Q-x board). The strongest form of "top pair."</td></tr>
+          <tr><td><strong>In Position / Out of Position</strong></td><td>In position = acting last postflop (the goal). Out of position = acting first. In position is a meaningful advantage; out of position is the "position tax" — play more cautiously when out of position and capitalize when in position.</td></tr>
+          <tr><td><strong>Open-ended straight draw</strong></td><td>Eight outs to a straight on a connected run (e.g., 7-8 on a 5-6-9 board needs any 4 or 10).</td></tr>
+          <tr><td><strong>gk / bk</strong></td><td>Good kicker / bad kicker — describes the quality of your second card when you pair your top card. A8 on an A-board is TP-bk (often dominated by every other Ax).</td></tr>
+          <tr><td><strong>FT (final table)</strong></td><td>The last table of the tournament — usually 6 to 9 players, with pay jumps between adjacent finishes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── SEAT POSITION DIAGRAM ───────────────────────────── -->
+    <h2 id="seats">Seat Positions at the Table (9-Max)</h2>
+    <p>A full-ring (9-max) tournament has nine seats. Action moves clockwise. The button (BTN) is the most powerful position because it acts last on every postflop street; the small and big blinds (SB, BB) are out of position postflop against everyone else.</p>
+
+    <div class="seats-wrap">
+      <div class="seats-table">
+        <div class="table-label">9-Max Full Ring</div>
+
+        <div class="seat seat-bb">
+          <div class="seat-chip blind">BB</div>
+          <div class="seat-label">Big Blind</div>
+        </div>
+        <div class="seat seat-utg">
+          <div class="seat-chip early">UTG</div>
+          <div class="seat-label">Under the Gun</div>
+        </div>
+        <div class="seat seat-utg1">
+          <div class="seat-chip early">UTG+1</div>
+          <div class="seat-label">UTG+1</div>
+        </div>
+        <div class="seat seat-utg2">
+          <div class="seat-chip early">UTG+2</div>
+          <div class="seat-label">UTG+2</div>
+        </div>
+        <div class="seat seat-lj">
+          <div class="seat-chip mid">LJ</div>
+          <div class="seat-label">Lojack</div>
+        </div>
+        <div class="seat seat-hj">
+          <div class="seat-chip mid">HJ</div>
+          <div class="seat-label">Hijack</div>
+        </div>
+        <div class="seat seat-co">
+          <div class="seat-chip late">CO</div>
+          <div class="seat-label">Cutoff</div>
+        </div>
+        <div class="seat seat-btn">
+          <div class="seat-chip btn">BTN</div>
+          <div class="seat-label">Button</div>
+        </div>
+        <div class="seat seat-sb">
+          <div class="seat-chip blind">SB</div>
+          <div class="seat-label">Small Blind</div>
+        </div>
+      </div>
+
+      <div class="seat-legend">
+        <div class="seat-legend-item"><span class="seat-legend-dot early"></span><strong style="color:var(--cream);">UTG · UTG+1 · UTG+2</strong> · early position</div>
+        <div class="seat-legend-item"><span class="seat-legend-dot mid"></span><strong style="color:var(--cream);">LJ · HJ</strong> · middle position</div>
+        <div class="seat-legend-item"><span class="seat-legend-dot late"></span><strong style="color:var(--cream);">CO</strong> · cutoff (late)</div>
+        <div class="seat-legend-item"><span class="seat-legend-dot btn"></span><strong style="color:var(--cream);">BTN</strong> · button (best seat)</div>
+        <div class="seat-legend-item"><span class="seat-legend-dot blind"></span><strong style="color:var(--cream);">SB · BB</strong> · blinds (worst postflop)</div>
+        <div class="seat-legend-item" style="grid-column: 1 / -1; color: #a8c5b8;">Action order preflop: <strong style="color:var(--gold);">UTG → UTG+1 → UTG+2 → LJ → HJ → CO → BTN → SB → BB</strong>. Postflop: <strong style="color:var(--gold);">SB → BB → UTG → UTG+1 → UTG+2 → LJ → HJ → CO → BTN</strong>.</div>
+      </div>
+    </div>
+
+    <p class="note"><strong>6-max note:</strong> most online MTTs and most pages above run as 6-max (UTG, HJ, CO, BTN, SB, BB) by dropping UTG+1, UTG+2, and LJ. The principle is identical — the closer to the button, the more position you have postflop, and the wider you can open-raise.</p>
+
+    <footer>
+      <p>Tournament poker quick reference. All hand ranges are approximate, derived from standard Nash and solver references — adapt to your table, opponent tendencies, and exact payout structure. ICM calculations vary with the specific stack distribution; the principles here are general heuristics, not exact solutions.</p>
+    </footer>
+  </div>
+
+  <script>
+  (function() {
+    'use strict';
+    function makeCard(rank, suit, color) {
+      return '<span class="card ' + color + '"><span class="rank">' + rank + '</span><span class="suit">' + suit + '</span></span>';
+    }
+    function makeHand(r1, r2, type, plus) {
+      var c1, c2;
+      if (type === 's') {
+        c1 = makeCard(r1, '\u2665', 'red');
+        c2 = makeCard(r2, '\u2665', 'red');
+      } else if (type === 'o') {
+        c1 = makeCard(r1, '\u2660', 'black');
+        c2 = makeCard(r2, '\u2665', 'red');
+      } else {
+        c1 = makeCard(r1, '\u2665', 'red');
+        c2 = makeCard(r2, '\u2660', 'black');
+      }
+      return '<span class="range-hand"><span class="hand">' + c1 + c2 + '</span><span class="hand-plus">' + (plus ? '+' : '') + '</span></span>';
+    }
+
+    function processLine(text) {
+      // Split text by hand tokens: alternate plain-text and hand segments.
+      var handPattern = /([2-9TJQKA])\1\+?|[2-9TJQKA]([2-9TJQKA])([so])\+?/g;
+      var parts = [];
+      var lastIdx = 0;
+      var m;
+      while ((m = handPattern.exec(text)) !== null) {
+        if (m.index > lastIdx) {
+          parts.push({ type: 'text', value: text.slice(lastIdx, m.index) });
+        }
+        var token = m[0];
+        var plus = token.endsWith('+');
+        if (token[0] === token[1]) {
+          parts.push({ type: 'hand', r1: token[0], r2: token[0], t: 'pair', plus: plus });
+        } else {
+          parts.push({ type: 'hand', r1: token[0], r2: token[1], t: token[2], plus: plus });
+        }
+        lastIdx = m.index + token.length;
+      }
+      if (lastIdx < text.length) {
+        parts.push({ type: 'text', value: text.slice(lastIdx) });
+      }
+      var cur = '';
+      for (var p = 0; p < parts.length; p++) {
+        var part = parts[p];
+        if (part.type === 'text') {
+          cur += '<span class="plain-text">' + part.value + '</span>';
+        } else {
+          cur += makeHand(part.r1, part.r2, part.t, part.plus);
+        }
+      }
+      return '<div class="range-hands">' + cur + '</div>';
+    }
+
+    var cells = document.querySelectorAll('td.hand-string');
+    for (var c = 0; c < cells.length; c++) {
+      var html = cells[c].innerHTML;
+      var lines = html.split(/<br\s*\/?>/i);
+      var inner = '';
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li].trim();
+        if (!line) continue;
+        var posMatch = line.match(/^(\S+?):\s*(.*)$/);
+        if (posMatch) {
+          var pos = posMatch[1];
+          var rest = posMatch[2];
+          inner += '<div class="range-row"><span class="range-pos">' + pos + ':</span>' + processLine(rest) + '</div>';
+        } else {
+          inner += '<div class="range-row"><span class="range-pos"></span>' + processLine(line) + '</div>';
+        }
+      }
+      cells[c].innerHTML = '<div class="hand-string-inner">' + inner + '</div>';
+    }
+  })();
+  </script>
+</body>
+</html>

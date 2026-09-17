@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Selena 刘沛祺 (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    .uni-card {
+      background:#161b22; border:1px solid #21262d; border-radius:8px;
+      padding:1.25rem 1.5rem; margin:1rem 0;
+    }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; }
+    .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .uni-card .reqs { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0.75rem 0; }
+    .uni-card .reqs div { background:#0d1117; border:1px solid #21262d; padding:0.5rem 0.75rem; border-radius:5px; font-size:0.88rem; }
+    .uni-card .reqs .label { color:#8b949e; font-size:0.75rem; display:block; margin-bottom:0.15rem; }
+    .uni-card .reqs .val { font-weight:600; }
+    .uni-card .reqs .val.good { color:#00d4aa; }
+    .uni-card .reqs .val.bad { color:#f87171; }
+    .uni-card .reqs .val.warn { color:#fbbf24; }
+    .uni-card .fit { margin-top:0.75rem; font-size:0.9rem; color:#b0c4de; }
+    .uni-card .fit strong { color:#e6edf3; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+
+    .psych-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+    @media (max-width:640px) { .psych-grid { grid-template-columns:1fr; } }
+    .psych-col { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.1rem 1.3rem; }
+    .psych-col h3 { margin-top:0; }
+    .psych-col.strengths h3 { color:#00d4aa; }
+    .psych-col.conflicts h3 { color:#f87171; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan — Selena 刘沛祺</h1>
+  <p class="subtitle">2027 Entry · IB Diploma Candidate · Target: Australia, Hong Kong</p>
+
+  <!-- ── PROFILE ────────────────────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Selena 刘沛祺</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">2027</span></div>
+    <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma Candidate</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">39</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">Chemistry, Biology, Math AA</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">Economics, English B, Chinese A</span></div>
+    <div class="info-item"><span class="label">Career Interests</span><span class="value">Biochemistry, Pharmacy, Lab Work</span></div>
+    <div class="info-item"><span class="label">Target Destinations</span><span class="value">Australia · Hong Kong</span></div>
+  </div>
+
+  <!-- ── BOTTOM LINE ────────────────────────────────────── -->
+  <div class="hero">
+    <h2>Bottom Line</h2>
+    <p>Selena's <strong>IB 39</strong> puts her in the top band for Australian Go8 universities — she clears Melbourne BSc (IB 35), ANU (IB 34), and USYD Pharmacy (IB 32) comfortably. Her HL Chemistry + Biology + Math AA combination is <strong>exactly the prerequisite profile</strong> for pharmacy and biomedical science programs. HKU (IB 40) is a 1-point stretch; CUHK Pharmacy (IB 37) is within reach.</p>
+    <p>The priority is <strong>Australia</strong>: three excellent programs with clear pharmacy/research pathways, direct IB admission (no interview for most), and strong post-study work rights. HK is the stretch/backup. Selena's stated PhD goal aligns perfectly with her parents' hope for her to become a professor.</p>
+    <p>Key watch: <strong>IELTS 7.0 for USYD Pharmacy</strong> is the highest English bar on this list. Selena takes English B, so she cannot exempt — she must sit IELTS. Plan the test early.</p>
+  </div>
+
+  <!-- ── UNIVERSITY LIST ────────────────────────────────── -->
+  <h2>University Application List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>University</th>
+        <th>Program</th>
+        <th>IB Req.</th>
+        <th>IELTS</th>
+        <th>Fit</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Melbourne</strong></td>
+        <td>BSc (Biochemistry / Pharmacology)</td>
+        <td class="good">35</td>
+        <td>6.5</td>
+        <td class="good">+4 over req</td>
+        <td class="good">Target</td>
+      </tr>
+      <tr>
+        <td><strong>ANU</strong></td>
+        <td>BSc / B Pharmacy &amp; Management</td>
+        <td class="good">34</td>
+        <td>6.5</td>
+        <td class="good">+5 over req</td>
+        <td class="good">Target</td>
+      </tr>
+      <tr>
+        <td><strong>USYD</strong></td>
+        <td>B Pharmacy (Hons) / M Pharmacy</td>
+        <td class="good">32</td>
+        <td class="warn">7.0</td>
+        <td class="warn">IB clears, IELTS gap</td>
+        <td class="good">Target</td>
+      </tr>
+      <tr>
+        <td><strong>HKU</strong></td>
+        <td>Pharmacy / Biomedical Sciences</td>
+        <td class="warn">40</td>
+        <td>6.0</td>
+        <td class="warn">1-point stretch</td>
+        <td class="warn">Reach</td>
+      </tr>
+      <tr>
+        <td><strong>CUHK</strong></td>
+        <td>BSc in Pharmacy</td>
+        <td class="good">37</td>
+        <td>6.0</td>
+        <td class="good">+2 over req</td>
+        <td class="good">Match</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── UNI CARDS ──────────────────────────────────────── -->
+
+  <div class="uni-card match">
+    <h3>University of Melbourne — BSc (Biochemistry / Pharmacology) <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val good">35</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val warn">6.5</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> Melbourne is Australia's #1 university (QS ~19). At IB 35 requirement, Selena's predicted 39 gives a 4-point buffer. The BSc is a 3-year flex­ible degree — she can major in Biochemistry or Pharmacology and pivot between lab research and pharmacy pathways. <strong>HL Chemistry + Biology are the exact prerequisites.</strong> Melbourne's Biomedicine pathway is the standard route for PhD-track researchers. IELTS 6.5 is the main task (Selena takes English B, so she must sit IELTS).</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>ANU — BSc / Bachelor of Pharmacy &amp; Management <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val good">34</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val warn">6.5</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> ANU (QS ~32) is Australia's research flagship, based in Canberra with lower living costs than Sydney/Melbourne. IB 34 gives Selena a 5-point cushion. The <strong>B Pharmacy &amp; Management</strong> is a unique dual-degree combining pharmacy with business — a practical hedge if lab research doesn't suit. The BSc offers the standard biochemistry/research track. ANU's research culture aligns perfectly with Selena's PhD ambition.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>University of Sydney — B Pharmacy (Hons) / M Pharmacy <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val good">32</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val bad">7.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> USYD (QS ~25) has the oldest pharmacy school in Australia. The B Pharmacy (Hons) → M Pharmacy is an integrated 5-year pathway to pharmacist registration. IB 32 is well within Selena's reach (+7 buffer). <strong>But IELTS 7.0 is the highest bar on this list</strong> — 0.5 above most Go8 science programs. This is Selena's key English challenge. If she hits 7.0, this is the strongest pharmacy career pipeline of any university listed.</p>
+  </div>
+
+  <div class="uni-card reach">
+    <h3>HKU — Pharmacy / Biomedical Sciences <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val warn">40</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> HKU is the top university in Hong Kong. At IB 40, this is a 1-point stretch above Selena's predicted 39 — close but not guaranteed. Biomedical Sciences is slightly less competitive than Pharmacy. IELTS 6.0 is easily achievable. HKU's 6-year PharmD is the gold standard for HK pharmacy registration, but note: HK pharmacy registration does <strong>not transfer to Australia.</strong> If the family's immigration goal is Australia, HKU Pharmacy is a detour, not a path. <strong>Apply as a reach, but prioritize the AU offers.</strong></p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>CUHK — BSc in Pharmacy <span class="badge match">MATCH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Requirement</span><span class="val good">37</span></div>
+      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
+    </div>
+    <p class="fit"><strong>Assessment:</strong> CUHK BSc Pharmacy at IB 37 gives Selena a 2-point buffer. IELTS 6.0 is easy. CUHK's Pharmacy program is well-regarded and feeds into HK hospital/retail pharmacy. Same caveat as HKU: HK pharmacy registration doesn't transfer to Australia. <strong>Strong backup if AU doesn't work out,</strong> but not the primary migration path.</p>
+  </div>
+
+  <!-- ── STRATEGY ───────────────────────────────────────── -->
+  <h2>Application Strategy</h2>
+
+  <div class="callout-teal">
+    <h3>Plan A — Melbourne BSc (Biochemistry / Pharmacology)</h3>
+    <p>IB 39 vs requirement 35 (+4 buffer). Melbourne is Australia's #1 university and the natural stepping stone to a PhD. The BSc is flexible — Selena can major in Biochemistry, do lab research in Year 2-3, and transition to Honours → PhD. Her HL Chemistry + Biology + Math AA is the ideal subject combination. IELTS 6.5 is the one task.</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Plan B — USYD B Pharmacy (Hons) / M Pharmacy</h3>
+    <p>If Selena decides she wants a professional pharmacy degree (registration as a pharmacist, not just a BSc), USYD's integrated program is the strongest. IB 32 clears the academic bar easily. <strong>The challenge is IELTS 7.0</strong> — if Selena can hit that score, this becomes an excellent 5-year pathway to Australian pharmacist registration with direct employability.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Plan C — ANU BSc / B Pharmacy &amp; Management</h3>
+    <p>ANU's dual-degree gives Selena both a science foundation and a management credential. Canberra's lower living costs and ANU's research reputation make this a strong value choice. The 5-point IB buffer makes admission very likely.</p>
+  </div>
+
+  <div class="callout-red">
+    <h3>HKU / CUHK — Stretch / Backup</h3>
+    <p>HKU (IB 40) is a 1-point reach. CUHK (IB 37) is a match. Both are strong programs, but HK pharmacy registration does not transfer to Australia. If the family's goal is Australian immigration, these are not the primary path. Apply as stretch/backup, but build expectations around the AU offers.</p>
+  </div>
+
+  <!-- ── PSYCH ASSESSMENT ───────────────────────────────── -->
+  <h2>Psychological Assessment — Career Matching</h2>
+  <p><em>Objective: Assess personality and values alignment with Biochemistry / Pharmacy career path.</em></p>
+
+  <div class="psych-grid">
+    <div class="psych-col strengths">
+      <h3>Strengths for Science / Research</h3>
+      <ul>
+        <li><strong>Strong drive for mastery:</strong> Wants to be the "Smartest," prefers "Hard" work, desires "Control" over her tasks.</li>
+        <li><strong>Suited for lab work:</strong> Explicitly prefers a "Doing type job" — hands-on, concrete tasks.</li>
+        <li><strong>Ethical and purpose-driven:</strong> Values "Quality" over profit; wants to "Cure diseases in my family" — aligns with health sciences.</li>
+        <li><strong>Long-term academic ambition:</strong> Clearly states a goal to "do a PhD" — essential for a high-level research career.</li>
+      </ul>
+    </div>
+    <div class="psych-col conflicts">
+      <h3>Key Conflicts &amp; Development Areas</h3>
+      <ul>
+        <li><strong>Working "Alone" vs. collaboration:</strong> Stated preference for solitary work conflicts with the highly collaborative nature of modern research labs. <strong>Critical area for development.</strong></li>
+        <li><strong>Emotional regulation:</strong> Self-identifies with "Rumination," "procrastination," and getting "overly emotional" — significant challenge under PhD pressure.</li>
+        <li><strong>Divided interests:</strong> Deepest wishes involve art ("Buy a university... Fine arts and then piano"). Counseling should address whether science is a true passion or a practical path to "financial freedom" that enables artistic hobbies.</li>
+        <li><strong>Need for independence:</strong> Strong desire for "House of my own" and distance from family dynamics ("except for grandpa") — the push for an international career is driven by personal autonomy needs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Conclusion</h3>
+    <p>Selena is a highly capable student who is academically well-suited for a career in science. Her success will depend on <strong>developing collaborative skills</strong> and <strong>managing emotional regulation</strong>. It is also vital to ensure her career choice feels authentic — not just a means to achieve personal freedom and fund other passions. The PhD goal is a powerful motivator and aligns with the parents' professor aspiration.</p>
+  </div>
+
+  <!-- ── PARENT MEETING ─────────────────────────────────── -->
+  <h2>Parent Meeting Notes</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Attendees</span><span class="value">Mother, Counselor</span></div>
+    <div class="info-item"><span class="label">Parent Goals</span><span class="value">College professor, lab work, stability, immigration/green card to Australia</span></div>
+  </div>
+
+  <ul>
+    <li>Reviewed uni list — strong focus on top Australian universities with clear pathways to pharmacy/research.</li>
+    <li>Parents <strong>very pleased with the immigration potential</strong> of the Australian university choices.</li>
+    <li>Discussed aligning Selena's stated PhD goal with parents' hope for her to be a professor — <strong>perfect match.</strong></li>
+    <li>Framed the move to Australia as a <strong>shared family goal</strong>, providing a strong sense of purpose.</li>
+    <li>Acknowledged Selena's interest in the arts (piano, painting). Presented as a passion she can pursue alongside her stable science career, funded by the "financial freedom" she hopes for.</li>
+  </ul>
+
+  <!-- ── ACTION PLAN ────────────────────────────────────── -->
+  <h2>Action Plan</h2>
+  <div class="callout-teal">
+    <h3>Next Steps</h3>
+    <ul>
+      <li><strong>Family approves the list.</strong> Selena to focus on research and research projects for AU offers.</li>
+      <li><strong>IELTS prep — PRIORITY.</strong> Need 6.5 for Melbourne/ANU, 7.0 for USYD Pharmacy. Selena takes English B, so she must sit IELTS. Plan first test for mid-2026, second attempt by Nov 2026. <strong>One test serves both university entry and the later 485 visa</strong> (IELTS must be ≤1 year old at visa application).</li>
+      <li><strong>Begin preliminary research on visa/immigration logistics.</strong> Sent Skilled Occupation List to mother. Key: Pharmacy (ANZSCO 251511) is on the Skilled Occupation List — a genuine PR pathway if Selena completes Australian pharmacy registration.</li>
+      <li><strong>Counseling focus:</strong> Build collaborative skills (group lab work, research partnerships). Address emotional regulation strategies for high-pressure environments. Ensure science career feels authentic, not just instrumental.</li>
+      <li><strong>Research portfolio:</strong> Begin documenting lab experience and research projects NOW — Melbourne BSc and USYD Pharmacy both value evidence of scientific engagement beyond coursework.</li>
+    </ul>
+  </div>
+
+  <!-- ── PRACTICAL LOGISTICS ────────────────────────────── -->
+  <h2>Application Logistics — Deadlines, Costs &amp; Documents</h2>
+
+  <h3>Australia (Melbourne · ANU · USYD)</h3>
+  <p><em>Australian universities accept the IB Diploma directly — no central portal (like UCAS), no interview for most programs. You apply <strong>directly to each university's own admissions portal</strong>. Rolling admission means <strong>places fill before the deadline</strong> — apply early (Aug–Nov 2026). Main intake is <strong>Semester 1 (Feb 2027)</strong>.</em></p>
+
+  <table>
+    <thead>
+      <tr><th>University</th><th>Apply Via</th><th>2027 S1 Deadline (model)</th><th>Application Fee</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Melbourne</strong></td><td>Direct (international portal)</td><td>Rolling; ~late-Nov 2026 (confirm)</td><td>AUD ~130</td></tr>
+      <tr><td><strong>ANU</strong></td><td>Direct</td><td>15 Dec 2026 (model)</td><td>AUD ~110</td></tr>
+      <tr><td><strong>USYD</strong></td><td>Direct (international)</td><td>1 Dec 2026 (rolling; earlier is safer)</td><td>AUD ~140</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Amount (AUD)</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Tuition (Science/Pharmacy, intl.)</strong></td><td>≈A$44,000–62,000/yr</td><td>Melbourne BSc ~A$44,832–55,000; USYD Pharmacy ~A$57,000–60,000; ANU BSc ~A$44,000–50,000. 2027 fees up ~3.6–8%.</td></tr>
+      <tr><td><strong>Total all-in (3-yr BSc)</strong></td><td>≈A$170,000–210,000</td><td>Tuition + living (Sydney/Melbourne ≈ A$25,000–30,000/yr). In CNY: <strong>¥800K–1.0M for 3 years.</strong></td></tr>
+      <tr><td><strong>USYD Pharmacy (5-yr integrated)</strong></td><td>≈A$290,000–340,000</td><td>5 years × ~A$57K tuition + living. In CNY: <strong>¥1.35M–1.6M for 5 years.</strong></td></tr>
+      <tr><td><strong>Student visa (Subclass 500)</strong></td><td>A$2,500</td><td>From 1 Jul 2026 (up from A$1,600). Lodged online via ImmiAccount after receiving CoE. Processing: ~4 weeks.</td></tr>
+      <tr><td><strong>OSHC (health insurance)</strong></td><td>≈A$600–800/yr</td><td>Mandatory for visa. Purchased from approved provider (Bupa, Medibank, etc.).</td></tr>
+      <tr><td><strong>Living costs (Sydney/Melbourne)</strong></td><td>≈A$25,000–30,000/yr</td><td>Accommodation, food, transport. Canberra (ANU) is ~20% cheaper.</td></tr>
+      <tr><td><strong>Financial proof (visa)</strong></td><td>A$29,710/yr + tuition + travel</td><td>Bank statements (3 months). Cash deposits + income documents only — no house/stock as "proof of funds."</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-yellow">
+    <h3>Australia Documents Checklist</h3>
+    <ul>
+      <li><strong>IB predicted grades</strong> — uploaded to each university portal; final IB diploma by Jul 2027 to convert conditional → unconditional offer → CoE.</li>
+      <li><strong>IELTS certificate</strong> — 6.5 for Melbourne/ANU, 7.0 for USYD Pharmacy. <strong>Must be Academic module.</strong> English B does NOT exempt at most Go8 schools. Plan early — this is Selena's key bottleneck.</li>
+      <li><strong>Academic transcripts</strong> — Grades 9–11, sealed and stamped by school.</li>
+      <li><strong>Passport copy</strong> — valid 12+ months.</li>
+      <li><strong>GS (Genuine Student) statement</strong> — replaced GTE in Mar 2024. Must be authentic, non-boilerplate (AI-checked). Explains why this course, why Australia.</li>
+      <li><strong>Financial proof</strong> — bank statements showing A$29,710/yr + tuition + travel funds. Cash deposits + income documents only.</li>
+      <li><strong>CoE (Confirmation of Enrolment)</strong> — issued by university after you accept offer and pay deposit. <strong>No CoE = no visa application.</strong></li>
+      <li><strong>OSHC</strong> — health insurance purchased before visa lodgement.</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Australia Application Timeline for Selena</h3>
+    <table>
+      <thead><tr><th>When</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mar–Jun 2026</strong></td><td>University portals open. Begin IELTS prep — target first test by mid-2026.</td></tr>
+        <tr><td><strong>Aug–Nov 2026</strong></td><td><strong>Apply early</strong> — submit all 3 AU applications with predicted IB + IELTS (or conditional offer if IELTS pending). Hot programs fill first under the 295,000-place cap.</td></tr>
+        <tr><td><strong>Oct–Dec 2026</strong></td><td>Conditional offers issued. Accept preferred offer, pay deposit. University issues CoE.</td></tr>
+        <tr><td><strong>Dec 2026–Feb 2027</strong></td><td>Apply for Subclass 500 student visa online (A$2,500). Processing ~4 weeks. <em>Avoid Chinese New Year peak — slows everything.</em></td></tr>
+        <tr><td><strong>Jan–Feb 2027</strong></td><td>Visa granted. Book flights, arrange accommodation, purchase OSHC if not already done.</td></tr>
+        <tr><td><strong>Feb 2027</strong></td><td>Arrive in Australia. Enroll, activate work rights (48 hrs/fortnight). Semester 1 begins.</td></tr>
+        <tr><td><strong>Jul 2027</strong></td><td>IB results released. Upload final IB diploma to convert conditional → firm.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Post-Study Work &amp; PR Pathway (Australia)</h3>
+    <p><strong>485 Temporary Graduate Visa (2026 rules):</strong> Bachelor graduates get <strong>2 years</strong> of full work rights. Age cap ≤ 35. IELTS must be ≤1 year old at application. Fee: A$5,750. Must apply within 6 months of course completion.</p>
+    <p><strong>PR pathway:</strong> Pharmacy (ANZSCO 251511) is on the <strong>Skilled Occupation List</strong> — a genuine PR route via 189/190/491 visas. Points test: need 75–90+ for invitation. Pharmacy qualification + Australian work experience + superior English (IELTS 8/PTE equivalent) gives the best shot. <strong>This is why the USYD Pharmacy pathway is so valuable</strong> — it leads directly to pharmacist registration, which is on the SOL.</p>
+    <p><strong>Key strategy:</strong> If immigration is the goal, USYD Pharmacy (5-yr integrated → registration → 485 → PR) is the strongest path on this list. Melbourne BSc → Honours → PhD is the academic/professor route. Both are valid — Selena should decide by Year 2 which direction feels right.</p>
+  </div>
+
+  <h3>Hong Kong (HKU · CUHK)</h3>
+  <p><em>Both universities use the <strong>Non-JUPAS</strong> route for IB students. Applications submitted directly to each university's online portal.</em></p>
+
+  <table>
+    <thead>
+      <tr><th>University</th><th>Application Opens</th><th>Deadline (est.)</th><th>Application Fee</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>HKU</strong></td><td>Sept 2026</td><td>Nov 2026 (est.)</td><td>HKD ~450</td></tr>
+      <tr><td><strong>CUHK</strong></td><td>Sept 2026</td><td>Nov 2026 (Advance) / Jan 2027 (Regular)</td><td>HKD ~450</td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Amount (HKD)</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Tuition (non-local UG, Science)</strong></td><td>198,000/yr</td><td>HKU / CUHK Band 1 (Arts/Science/Business). Up to 218,000 for Engineering/Medicine/Dental.</td></tr>
+      <tr><td><strong>Deposit (留位费)</strong></td><td>20,000–170,000</td><td>HKU can be up to ~170,000 for business/medicine. CUHK is typically lower. Non-refundable, credited to first-semester tuition.</td></tr>
+      <tr><td><strong>Student visa</strong></td><td>330–1,100</td><td>Submitted via sponsoring university — mainland students CANNOT self-apply. Processing: 6–10 weeks. University also charges HKD 600–700 admin fee.</td></tr>
+      <tr><td><strong>Living costs (HK)</strong></td><td>~60,000/yr</td><td>Food, transport, misc. On-campus housing HKD 30,000–50,000/yr (limited).</td></tr>
+      <tr><td><strong>Total all-in (4-yr BSc)</strong></td><td>≈HKD 1.03M–1.15M</td><td>In CNY: <strong>¥940K–1.05M for 4 years.</strong> Comparable to AU for BSc, but HK Pharmacy is 6 years.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-yellow">
+    <h3>HK Documents Checklist</h3>
+    <ul>
+      <li><strong>IB predicted grades</strong> — submitted via school counselor; final IB diploma by Aug 2027.</li>
+      <li><strong>IELTS certificate</strong> — 6.0 minimum. Academic module, one sitting. No Online/Indicator/One Skill Retake accepted.</li>
+      <li><strong>Academic transcripts</strong> — Grades 9–11, sealed and stamped by school.</li>
+      <li><strong>Passport copy</strong> — valid 12+ months.</li>
+      <li><strong>Financial proof</strong> — bank statements showing ability to cover tuition + living (~HKD 260,000/yr).</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>HK Application Timeline for Selena</h3>
+    <table>
+      <thead><tr><th>When</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sept 2026</strong></td><td>Non-JUPAS applications open. Submit HKU + CUHK applications.</td></tr>
+        <tr><td><strong>Oct–Nov 2026</strong></td><td>CUHK Advance Round + HKU deadlines. Submit all HK applications.</td></tr>
+        <tr><td><strong>Jan 2027</strong></td><td>CUHK Regular Round deadline (if not applied in Advance). Conditional offers issued.</td></tr>
+        <tr><td><strong>Jan–Mar 2027</strong></td><td>Accept offer + pay deposit (留位费). Submit student visa application via university.</td></tr>
+        <tr><td><strong>Apr–May 2027</strong></td><td>Visa processing (6–10 weeks). University holds e-visa until conditions met.</td></tr>
+        <tr><td><strong>Jul 2027</strong></td><td>IB results. Upload final diploma to convert conditional → firm.</td></tr>
+        <tr><td><strong>Aug 2027</strong></td><td>e-Visa released. Apply for D-endorsement (逗留D签) at local PSB.</td></tr>
+        <tr><td><strong>Sept 2027</strong></td><td>Arrive in Hong Kong. Classes begin.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout-red">
+    <h3>Important: HK Pharmacy ≠ AU Registration</h3>
+    <p>HKU/CUHK pharmacy degrees lead to <strong>Hong Kong pharmacist registration only</strong>. They do <strong>not</strong> transfer to Australian pharmacist registration. If the family's goal is Australian immigration via the Skilled Occupation List, the AU pharmacy pathway (USYD) is the correct route — not HK. HK Pharmacy is a strong backup for a Hong Kong career, but it's a migration dead-end for Australia.</p>
+  </div>
+
+  <!-- ── EMAIL SUMMARY ──────────────────────────────────── -->
+  <h2>Email-Ready Summary</h2>
+  <div class="email-box">College Plan Update — Selena 刘沛祺 (2027 Entry)
+
+PREDICTED IB: 39 | HL: Chemistry, Biology, Math AA | SL: Economics, English B, Chinese A
+CAREER INTERESTS: Biochemistry, Pharmacy, Lab Work
+TARGET DESTINATIONS: Australia, Hong Kong
+PARENT GOALS: College professor, lab work, stability, Australian immigration/PR
+
+APPLICATION LIST (5 schools, 3 tiers):
+
+TARGET — AUSTRALIA (IB clears comfortably):
+  - Melbourne BSc (Biochemistry/Pharmacology) — IB 35, IELTS 6.5
+    #1 AU university. 3-yr flexible BSc → Honours → PhD. +4 IB buffer.
+  - ANU BSc / B Pharmacy & Management — IB 34, IELTS 6.5
+    Research flagship. Dual-degree option. +5 IB buffer. Canberra = lower costs.
+  - USYD B Pharmacy (Hons) / M Pharmacy — IB 32, IELTS 7.0
+    5-yr integrated → pharmacist registration. IB easy, but IELTS 7.0 is the challenge.
+    KEY: Pharmacy is on the Skilled Occupation List → direct PR pathway.
+
+MATCH — HONG KONG:
+  - CUHK BSc Pharmacy — IB 37, IELTS 6.0
+    +2 buffer. Strong HK pharmacy program. But HK registration ≠ AU registration.
+
+REACH — HONG KONG:
+  - HKU Pharmacy / Biomedical Sciences — IB 40, IELTS 6.0
+    1-point stretch. HK's top university. Same HK ≠ AU registration caveat.
+
+STRATEGY:
+Plan A: Melbourne BSc (biochem/pharmacology) → Honours → PhD (academic route)
+Plan B: USYd Pharmacy (5-yr → registration → 485 visa → PR via SOL)
+Plan C: ANU BSc / B Pharmacy & Management (value + research culture)
+Stretch: HKU/CUHK (strong programs, but HK pharmacy ≠ AU migration path)
+
+KEY BOTTLENECK:
+IELTS — need 6.5 for Melbourne/ANU, 7.0 for USYD Pharmacy.
+Selena takes English B, so she MUST sit IELTS. Plan first test mid-2026.
+One test serves both university entry AND the later 485 visa (must be ≤1 yr old).
+
+AUSTRALIA LOGISTICS:
+- Apply direct to each university (no central portal). Rolling admission.
+- Submit Aug–Nov 2026. Deadlines: USYD 1 Dec, ANU 15 Dec, Melbourne ~late Nov.
+- Tuition: A$44K–62K/yr. Total 3-yr BSc: ¥800K–1.0M. 5-yr USYD Pharmacy: ¥1.35M–1.6M.
+- Visa (Subclass 500): A$2,500. Need CoE + GS statement + financial proof (A$29,710/yr + tuition).
+- 485 post-study visa: 2 yrs for bachelors. Age ≤35. IELTS ≤1 yr old. Fee A$5,750.
+- PR via Pharmacy (ANZSCO 251511) on SOL: need 75–90+ points. USYD pathway is strongest.
+
+HONG KONG LOGISTICS:
+- Non-JUPAS route. Apply Sept–Nov 2026.
+- Tuition: HKD 198,000/yr. Total 4-yr: ¥940K–1.05M.
+- Deposit: HKD 20K–170K. Visa via university (6–10 weeks).
+
+COUNSELING FOCUS:
+- Build collaborative skills (lab work is team-based, not solo)
+- Address emotional regulation (rumination, procrastination under pressure)
+- Ensure science career feels authentic, not just instrumental to "financial freedom"
+- Document research experience NOW for AU applications
+
+ACTION ITEMS:
+- Family approved list. Sent Skilled Occupation List to mother.
+- IELTS prep is PRIORITY (6.5–7.0 needed)
+- Begin research projects for AU offer evidence
+- Preliminary visa/immigration research started
+- Selena to decide by Year 2: academic/PhD route (Melbourne) vs professional/PR route (USYD)</div>
+
+</div>
+</body>
+</html>

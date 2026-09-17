@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Environmental Engineering — Annie (马申佩) — 2028 Entry</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.9rem;
+    }
+    .back-link { color: #00d4aa; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #d4a84b;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .hero-bottom-line h2 {
+      color: #d4a84b;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .hero-bottom-line p { margin: 0 0 0.9rem; color: #e6edf3; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal, .callout-yellow, .callout-red {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal { background: rgba(0, 212, 170, 0.07); border-left: 4px solid #00d4aa; }
+    .callout-yellow { background: rgba(212, 168, 75, 0.08); border-left: 4px solid #d4a84b; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-teal h3, .callout-yellow h3, .callout-red h3 { margin-top: 0; color: inherit; }
+    .callout-red h3 { color: #f87171; }
+    .callout-yellow h3 { color: #d4a84b; }
+    .callout-teal h3 { color: #00d4aa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .profile-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 4px solid #58a6ff;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .profile-card h3 { margin-top: 0; color: #58a6ff; }
+
+    .meta { color: #8b949e; font-size: 0.875rem; margin-bottom: 2rem; }
+    h2 { margin-top: 2.5rem; }
+    h3 { margin-top: 1.75rem; }
+
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources h3 { color: #e6edf3; margin-top: 1.5rem; }
+    .sources ul { list-style: none; padding-left: 0; }
+    .sources li { margin-bottom: 0.4rem; padding-left: 0.5rem; }
+    .sources a { color: #58a6ff; text-decoration: none; word-break: break-all; }
+    .sources a:hover { text-decoration: underline; }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      margin: 0 0.2rem 0.3rem 0;
+    }
+    .tag.gold { background: rgba(212, 168, 75, 0.12); color: #d4a84b; }
+    .tag.red { background: rgba(248, 113, 113, 0.12); color: #f87171; }
+    .tag.blue { background: rgba(88, 166, 255, 0.12); color: #58a6ff; }
+
+    a.inline-src {
+      color: #58a6ff;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+      font-size: 0.85em;
+      margin-left: 0.15rem;
+    }
+    a.inline-src:hover { color: #79c0ff; text-decoration: underline solid; }
+    a.inline-link {
+      color: #58a6ff;
+      text-decoration: underline dotted;
+      text-underline-offset: 2px;
+    }
+    a.inline-link:hover { color: #79c0ff; text-decoration: underline solid; }
+
+    .uni-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .uni-card.reach   { border-left: 4px solid #f87171; }
+    .uni-card.match   { border-left: 4px solid #00d4aa; }
+    .uni-card.safety  { border-left: 4px solid #fbbf24; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .badge.reach   { background: rgba(248,113,113,0.12); color: #f87171; }
+    .badge.match   { background: rgba(0,212,170,0.12); color: #00d4aa; }
+    .badge.safety  { background: rgba(251,191,36,0.12); color: #fbbf24; }
+    .badge.code    { background: rgba(88,166,255,0.12); color: #58a6ff; text-transform: none; letter-spacing: 0; }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .req-item {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 6px;
+      padding: 0.6rem 0.8rem;
+    }
+    .req-label { font-size: 0.78rem; color: #8b949e; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+    .req-value { font-size: 0.92rem; color: #e6edf3; font-weight: 500; }
+
+    .psych-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .psych-col {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .psych-col.strengths { background: rgba(0,212,170,0.06); border-left: 4px solid #00d4aa; }
+    .psych-col.concerns  { background: rgba(248,113,113,0.06); border-left: 4px solid #f87171; }
+    .psych-col h4 { margin-top: 0; font-size: 1rem; }
+    .psych-col.strengths h4 { color: #00d4aa; }
+    .psych-col.concerns h4  { color: #f87171; }
+    .psych-col ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+    .psych-col li { margin-bottom: 0.5rem; font-size: 0.9rem; }
+
+    .email-box {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.5rem 0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.86rem;
+      line-height: 1.8;
+      color: #c9d1d9;
+      white-space: pre-wrap;
+    }
+
+    tbody td.region-sw { color: #f0d080; font-weight: 600; }
+    tbody td.region-de { color: #00d4aa; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="annie-college-plan-2028.html" class="back-link">&larr; Evidence &amp; Background Page</a>
+      <a href="../students-index.html" class="back-link">&larr; All Students</a>
+      <a href="../index.html" class="back-link">&larr; Admissions Index</a>
+    </div>
+
+    <h1>College Plan — Environmental Engineering</h1>
+    <p class="meta">
+      <strong>Annie (马申佩)</strong> &middot; Switzerland + Germany &middot; 2028 Entry &middot;
+      <span class="tag">IB Diploma 2028</span>
+      <span class="tag gold">Environmental Engineering</span>
+      <span class="tag blue">Clean Water</span>
+      <span class="tag gold">Swiss Exchange Year</span>
+    </p>
+
+    <!-- ============ STUDENT PROFILE ============ -->
+    <h2>Student Profile</h2>
+    <div class="profile-card">
+      <h3>Annie (马申佩)</h3>
+      <table>
+        <tbody>
+          <tr><td style="color: #8b949e; width: 30%;">English Name</td><td>Annie</td></tr>
+          <tr><td style="color: #8b949e;">Chinese Name</td><td>马申佩</td></tr>
+          <tr><td style="color: #8b949e;">Nationality</td><td>Chinese (PRC)</td></tr>
+          <tr><td style="color: #8b949e;">Current Status</td><td>IB DP1 student at TEHS, graduating May 2028</td></tr>
+          <tr><td style="color: #8b949e;">Entry Year</td><td>2028 (Fall semester)</td></tr>
+          <tr><td style="color: #8b949e;">Career Interests</td><td>Environmental Engineering — clean water projects, engineering solutions for environmental cleanup. <strong>Not</strong> interested in pharmacy or medical fields.</td></tr>
+          <tr><td style="color: #8b949e;">Target Destinations</td><td>Switzerland + Germany</td></tr>
+          <tr><td style="color: #8b949e;">Language Status</td><td>Reports German proficiency; formal C1 certification <strong>not yet obtained</strong> — required for all target programs</td></tr>
+          <tr><td style="color: #8b949e;">Gap Year</td><td>Swiss public school exchange year (Grade 10&ndash;11) — reframed as gap year, not for academic credit</td></tr>
+          <tr><td style="color: #8b949e;">Family Background</td><td>Parents did exchange programs / postdoc in the US (Kansas area). Family is internationally oriented and supportive of studying abroad.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============ CRITICAL CALLOUTS ============ -->
+    <h2>Critical Callouts</h2>
+    <div class="callout-red">
+      <h3>HL Subject Selection is Make-or-Break</h3>
+      <p>ETH Zurich's direct-admission pathway requires <strong>Math HL + a Science HL (Physics/Chem/Bio) + Language A HL</strong>. If Annie does not select this exact combination at the start of DP1, the ETH pathway closes and she must take the entrance exam (4 subjects in German). This decision must be made by <strong>September&ndash;October 2026</strong>.</p>
+      <p><strong>Critical for Annie:</strong> "Language A" means a <em>first-language / native-language</em> course. English B is a Language B course and does <strong>not</strong> satisfy this requirement. Annie must take <strong>Chinese A Literature HL</strong> &mdash; which the school offers as part of its bilingual diploma program. Her HL combination must be: Math HL + Science HL (Physics/Chem/Bio) + Chinese A Literature HL. English B goes to SL. <a href="../mashenpei-assets/evidence-annie-eth-hl-requirements-2028.html" style="color: #58a6ff;">See evidence page with primary sources &rarr;</a></p>
+    </div>
+    <div class="callout-yellow">
+      <h3>German C1 &amp; APS Certificate — Two Bureaucratic Gates</h3>
+      <p>All 7 target programs require formal German C1 certification (Goethe C1, TestDaF 4&times;4, or DSH-2). Additionally, all German universities require an <strong>APS certificate</strong> from Beijing for Chinese passport holders. Annie must resolve <strong>both</strong> during DP1 (2026&ndash;27) to avoid a DP2 crunch. <a href="../language-tests/german-language-tests.html" style="color: #58a6ff;">Full German exam guide &rarr;</a></p>
+    </div>
+    <div class="callout-teal">
+      <h3>Final IB Diploma, Not Predicted Grades</h3>
+      <p>Swiss and German universities use <strong>final IB Diploma results</strong> (released July 2028) for admission decisions. Applications can be submitted earlier with predicted grades, but admission is always conditional on final results. Annie must perform in May 2028 IB exams &mdash; there is no early admission based on predictions.</p>
+    </div>
+
+    <!-- ============ BOTTOM LINE ============ -->
+    <div class="hero-bottom-line">
+      <h2>Bottom Line</h2>
+      <p><strong>7 programs across 6 universities in 2 countries.</strong> ETH Zurich (2 programs, REACH) is the dream &mdash; IB 38/42 required. TUM Munich (MATCH, open admission) is the strongest practical fit for clean water engineering. UZH and Basel (MATCH) offer Swiss alternatives at lower IB thresholds. LMU and Heidelberg (SAFETY) provide German backup options with no/low tuition.</p>
+      <p><strong>Critical path:</strong> HL subject selection (Sept 2026) &rarr; German C1 certificate (by Mar 2027) &rarr; APS certificate (by Jul 2027) &rarr; Swiss applications (Mar&ndash;Apr 2028) &rarr; IB exams (May 2028) &rarr; German applications (Jul 2028) &rarr; Final IB results (Jul 2028) &rarr; University starts (Sep&ndash;Oct 2028).</p>
+    </div>
+
+    <!-- ============ UNIVERSITY APPLICATION LIST ============ -->
+    <h2>University Application List</h2>
+    <p>Annie's target universities all offer programs aligned with her interest in environmental engineering and clean water solutions. The table below lists each program with verified admission requirements, language needs, deadlines, and tier classification.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Region</th><th>University</th><th>Program</th><th>IB Competitive</th><th>German</th><th>Deadline</th><th>Tier</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="region-sw">Switzerland</td>
+          <td>ETH Zurich</td>
+          <td><a href="https://ethz.ch/de/studium/bachelor/studienangebot/architektur-und-bauwissenschaften/umweltingenieurwissenschaften.html" target="_blank" class="inline-link">Umweltingenieurwissenschaften (Environmental Engineering) BSc</a></td>
+          <td class="highlight">38/42 + HL Math + Science + Lang A</td>
+          <td>C1</td>
+          <td>Mar 31, 2028</td>
+          <td class="bad">REACH</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="region-sw">Switzerland</td>
+          <td>ETH Zurich</td>
+          <td><a href="https://ethz.ch/de/studium/bachelor/studienangebot/systemorientierte-naturwissenschaften/umweltnaturwissenschaften.html" target="_blank" class="inline-link">Umweltnaturwissenschaften (Environmental Sciences) BSc</a></td>
+          <td class="highlight">38/42 + HL Math + Science + Lang A</td>
+          <td>C1</td>
+          <td>Mar 31, 2028</td>
+          <td class="bad">REACH</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="region-de">Germany</td>
+          <td>TUM Munich</td>
+          <td><a href="https://www.ed.tum.de/en/ed/studies/degree-programs/environmental-engineering-b-sc/" target="_blank" class="inline-link">Umweltingenieurwesen (Environmental Engineering) BSc</a></td>
+          <td>24+ (KMK rules, HL Math/Science)</td>
+          <td>C1 (DSH-2)</td>
+          <td>Jul 15, 2028</td>
+          <td class="good">MATCH</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="region-sw">Switzerland</td>
+          <td>Univ. of Zurich</td>
+          <td><a href="https://www.geo.uzh.ch/de/studying/prospective-students/bachelor/earth-system-science-bachelor.html" target="_blank" class="inline-link">Erdsystemwissenschaften (Earth System Science) BSc</a></td>
+          <td>32/42, 6 subjects, 3+ HL</td>
+          <td>C1</td>
+          <td>Apr 30, 2028</td>
+          <td class="good">MATCH</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="region-sw">Switzerland</td>
+          <td>Univ. of Basel</td>
+          <td><a href="https://duw.unibas.ch/en/studies/" target="_blank" class="inline-link">Geowissenschaften (Geosciences) BSc</a></td>
+          <td>32/42, 6 subjects, 3+ HL</td>
+          <td>C1</td>
+          <td>Apr 30, 2028</td>
+          <td class="good">MATCH</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="region-de">Germany</td>
+          <td>LMU Munich</td>
+          <td><a href="https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/" target="_blank" class="inline-link">Geographie (Geography) BSc</a></td>
+          <td>32+ (legal minimum)</td>
+          <td>C1 (DSH-2)</td>
+          <td>Jul 15, 2028</td>
+          <td style="color: #fbbf24; font-weight: 600;">SAFETY</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="region-de">Germany</td>
+          <td>Heidelberg</td>
+          <td><a href="https://www.uni-heidelberg.de/de/studium/alle-studienfaecher/geographie/geographie-bachelor-100" target="_blank" class="inline-link">Geographie (Geography) BSc, 100%</a></td>
+          <td>30+ baseline, 35+ competitive</td>
+          <td>C1 (DSH-2)</td>
+          <td>Jul 15, 2028</td>
+          <td style="color: #fbbf24; font-weight: 600;">SAFETY</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Tier classification explanation</h3>
+      <p><strong>REACH</strong> (ETH Zurich): Requires IB 38/42 + specific HL combination (Math HL + Physics/Chem/Bio HL + Language A HL). This is a very high bar &mdash; Annie must achieve near-perfect IB scores. If the IB pathway's HL requirements are not met, the ETH Reduced Entrance Exam (4 subjects, German-taught) becomes the alternative.</p>
+      <p><strong>MATCH</strong> (TUM, UZH, Basel): IB 24&ndash;32 depending on program. Achievable with a solid IB Diploma. TUM is open-admission (zulassungsfrei) &mdash; if you meet the IB + KMK subject rules + German C1, you're in. UZH/Basel require 32/42 with specific subject distribution.</p>
+      <p><strong>SAFETY</strong> (LMU, Heidelberg): Lower IB thresholds (30&ndash;32). LMU has no non-EU tuition surcharge (Bavaria doesn't charge one). Heidelberg charges &euro;1,500/semester for non-EU students (Baden-W&uuml;rttemberg surcharge since 2017).</p>
+    </div>
+
+    <!-- ============ SWITZERLAND — PROGRAM DEEP DIVE ============ -->
+    <h2>Switzerland &mdash; Program Deep Dive</h2>
+    <p>Swiss universities use <strong>final IB Diploma results</strong> (not predicted grades) for admission decisions. Applications are submitted directly to each university. ETH Zurich uses its own eApply system; UZH and Basel use their respective online portals. All Swiss universities require German C1 for German-taught bachelor programs.</p>
+
+    <!-- ETH Environmental Engineering -->
+    <div class="uni-card reach">
+      <h3>
+        <a href="https://ethz.ch/de/studium/bachelor/studienangebot/architektur-und-bauwissenschaften/umweltingenieurwissenschaften.html" target="_blank">ETH Zurich &mdash; Umweltingenieurwissenschaften (Environmental Engineering) BSc</a>
+        <span class="badge reach">REACH</span>
+      </h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-label">IB Competitive</div>
+          <div class="req-value" style="color: #f0d080;">38/42 (excl. bonus) + HL Math + Science HL + Lang A HL</div>
+        </div>
+        <div class="req-item">
+          <div class="req-label">German Requirement</div>
+          <div class="req-value">C1 (Goethe C1 / TestDaF 4&times;5/4 / DSH-3)</div>
+        </div>
+      </div>
+      <p><strong>Program overview:</strong> 3-year BSc, 180 ECTS, taught in German. Housed in the Department of Civil, Environmental and Geomatic Engineering (<a href="https://baug.ethz.ch/studium/umwelting/" target="_blank" class="inline-link">D-BAUG</a>). The program focuses on developing <strong>technical engineering solutions for environmental challenges</strong> &mdash; clean water infrastructure, wastewater treatment, flood protection, sustainable urban planning, and renewable energy integration<a class="inline-src" href="https://ethz.ch/de/studium/bachelor/studienangebot/architektur-und-bauwissenschaften/umweltingenieurwissenschaften.html" target="_blank">[ETH]</a>.</p>
+      <p><strong>Curriculum:</strong> Year 1 covers Mathematics, Chemistry, Physics, Computer Science, Technical Mechanics, Microbiology, Ecology, GIS, and Air Pollution Control. Years 2&ndash;3 deepen core competencies in water systems (hydrology, water engineering, urban water management), environmental geotechnics, spatial planning, transportation, and energy technology. A Bachelor's thesis is completed in Year 3.</p>
+      <p><strong>Why this fits Annie:</strong> This is the <em>closest match to Annie's stated interest</em> in "clean water projects" and "engineering solutions to clean up the environment." The program's central focus on water &mdash; drinking water treatment, wastewater engineering, flood management &mdash; is exactly what she described. It's an engineering degree (not a science degree), meaning she'll learn to <strong>design and build solutions</strong>, not just analyze environmental systems.</p>
+      <p><strong>Exchange &amp; co-op opportunities:</strong> D-BAUG offers exchange semesters at <a href="https://baug.ethz.ch/studium/umwelting/dokumente.html" target="_blank" class="inline-link">150+ partner universities</a> worldwide, with mobility windows in the Bachelor's program. ETH also operates field research stations in the Alps and at lakes for environmental monitoring. The <a href="https://ethz.ch/content/dam/ethz/special-interest/baug/department/studium/umwelting/dokumente/broschuere/ETH_UMWNvsUMWI2017_web.pdf" target="_blank" class="inline-link">Umweltnaturwissenschaften vs. Umweltingenieurwissenschaften comparison</a> helps students choose between the engineering and science tracks.</p>
+      <p><strong>Tuition:</strong> CHF 2,190/semester for non-Swiss/non-EU students (from Autumn 2025; previously CHF 730). Annual cost: ~CHF 4,380. Living costs in Zurich: ~CHF 2,000&ndash;2,500/month.</p>
+      <p><strong>Application:</strong> Via <a href="https://ethz.ch/de/studium/bachelor/bewerbung.html" target="_blank" class="inline-link">ETH eApply</a>. Deadline: <strong>March 31, 2028</strong> (for applicants requiring a visa). Final IB Diploma must be submitted by July 2028 to confirm admission. No personal statement, no interview &mdash; purely credential-based.</p>
+      <p><strong>Fallback:</strong> If Annie's IB score is below 38/42 or HL subjects don't meet requirements, she must take the <strong>Reduced Entrance Examination</strong> (4 subjects: Mathematics, Biology, Chemistry, Physics &mdash; all in German). Exam registration: Sep&ndash;Oct 2027, exam in January 2028<a class="inline-src" href="https://ethz.ch/de/studium/bachelor/bewerbung/auslaendische-reifezeugnisse/eth-aufnahmepruefung.html" target="_blank">[ETH]</a>.</p>
+    </div>
+
+    <!-- ETH Environmental Sciences -->
+    <div class="uni-card reach">
+      <h3>
+        <a href="https://ethz.ch/de/studium/bachelor/studienangebot/systemorientierte-naturwissenschaften/umweltnaturwissenschaften.html" target="_blank">ETH Zurich &mdash; Umweltnaturwissenschaften (Environmental Sciences) BSc</a>
+        <span class="badge reach">REACH</span>
+      </h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-label">IB Competitive</div>
+          <div class="req-value" style="color: #f0d080;">38/42 (excl. bonus) + HL Math + Science HL + Lang A HL</div>
+        </div>
+        <div class="req-item">
+          <div class="req-label">German Requirement</div>
+          <div class="req-value">C1 (Goethe C1 / TestDaF 4&times;5/4 / DSH-3)</div>
+        </div>
+      </div>
+      <p><strong>Program overview:</strong> 3-year BSc, 180 ECTS, taught in German. Housed in the <a href="https://www.usys.ethz.ch/" target="_blank" class="inline-link">Department of Environmental Systems Science (D-USYS)</a>. This program takes a <strong>natural science approach</strong> to understanding environmental systems &mdash; how the atmosphere, hydrosphere, pedosphere, and biosphere interact, and how human activity impacts them<a class="inline-src" href="https://ethz.ch/de/studium/bachelor/studienangebot/systemorientierte-naturwissenschaften/umweltnaturwissenschaften/details.html" target="_blank">[ETH details]</a>.</p>
+      <p><strong>Curriculum:</strong> Years 1&ndash;2 build foundations in Chemistry, Physics, Biology, Mathematics, and Earth Sciences, complemented by Law and Economics. Students then study environmental systems (atmosphere/air, hydrosphere/water, pedosphere/soil, and land-use systems). Year 3 offers <strong>five specializations</strong><a class="inline-src" href="https://www.usys.ethz.ch/studium/umweltnaturwissenschaften/bachelor/systemvertiefungen.html" target="_blank">[ETH]</a>:</p>
+      <ul>
+        <li><strong>Atmosphere &amp; Climate</strong> &mdash; atmospheric chemistry, climate dynamics</li>
+        <li><strong>Biogeochemistry</strong> &mdash; nutrient cycles, pollutant transport</li>
+        <li><strong>Human-Environment Systems</strong> &mdash; social-ecological interactions</li>
+        <li><strong>Environmental Biology</strong> &mdash; ecosystems, biodiversity</li>
+        <li><strong>Forest &amp; Landscape</strong> &mdash; forest management, landscape ecology</li>
+      </ul>
+      <p><strong>Why this fits Annie:</strong> The "Biogeochemistry" and "Atmosphere &amp; Climate" specializations both involve water quality and environmental chemistry. The <a href="https://ethz.ch/content/dam/ethz/special-interest/baug/department/studium/umwelting/dokumente/broschuere/ETH_UMWNvsUMWI2017_web.pdf" target="_blank" class="inline-link">UWW vs. UIW comparison</a> shows UWW is more research/science-oriented while UIW is more engineering/design-oriented. If Annie wants to <em>understand</em> environmental systems and conduct research, UWW is the better choice. If she wants to <em>build</em> solutions, UIW is better.</p>
+      <p><strong>Exchange &amp; mobility:</strong> Exchange semester in Year 3 at partner universities across Europe and beyond. Options include ecological agriculture, forestry, environmental medicine, environmental management, and ecotourism programs. The <a href="https://ethz.ch/content/dam/ethz/special-interest/usys/department/documents/studium/umweltnaturwissenschaften/bachelor/bsc-umnw-wegleitung.pdf" target="_blank" class="inline-link">program guide (Wegleitung)</a> details mobility windows.</p>
+      <p><strong>Tuition:</strong> Same as Environmental Engineering: CHF 2,190/semester (non-EU), ~CHF 4,380/year.</p>
+      <p><strong>Application:</strong> Same ETH eApply system, March 31 deadline, same IB requirements and entrance exam fallback.</p>
+    </div>
+
+    <!-- UZH Earth System Science -->
+    <div class="uni-card match">
+      <h3>
+        <a href="https://www.geo.uzh.ch/de/studying/prospective-students/bachelor/earth-system-science-bachelor.html" target="_blank">University of Zurich &mdash; Erdsystemwissenschaften (Earth System Science) BSc</a>
+        <span class="badge match">MATCH</span>
+      </h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-label">IB Competitive</div>
+          <div class="req-value">32/42 (excl. bonus), 6 subjects, 3+ at HL</div>
+        </div>
+        <div class="req-item">
+          <div class="req-label">German Requirement</div>
+          <div class="req-value">C1 (for German-taught programs)</div>
+        </div>
+      </div>
+      <p><strong>Program overview:</strong> 3-year BSc, 180 ECTS, taught in German. A <em>Monostudiengang</em> (single major, no minor required). The program is housed in UZH's <a href="https://www.geo.uzh.ch/" target="_blank" class="inline-link">Department of Geography</a> but incorporates courses from UZH's Institute of Evolutionary Biology and Environmental Sciences AND ETH Zurich's Department of Earth Sciences &mdash; meaning Annie would take classes at <strong>both UZH and ETH</strong><a class="inline-src" href="https://www.geo.uzh.ch/de/studying/prospective-students/bachelor/earth-system-science-bachelor.html" target="_blank">[UZH]</a>.</p>
+      <p><strong>Curriculum:</strong> Years 1&ndash;2 build foundations in Paleontology, Geochemistry, Remote Sensing, Geography, Environmental Sciences, Geology, and Biology. Year 3 offers <strong>three specializations</strong>:</p>
+      <ul>
+        <li><strong>Geo-Biosphere System</strong> &mdash; Geology, paleontology, soil science</li>
+        <li><strong>Water-Atmosphere System</strong> &mdash; Hydrological processes, climate and weather phenomena, and their interactions <em>(closest to Annie's clean water interest)</em></li>
+        <li><strong>Umwelt-Mensch System</strong> &mdash; Natural and human processes influencing our environment</li>
+      </ul>
+      <p><strong>Why this fits Annie:</strong> The "Water-Atmosphere System" specialization directly addresses hydrological processes, water cycles, and climate interactions &mdash; the science behind clean water. The cross-registration with ETH means Annie gets access to ETH's world-class earth sciences faculty and labs while studying at UZH (with its lower IB requirement of 32 vs. ETH's 38).</p>
+      <p><strong>Mobility:</strong> UZH offers <a href="https://www.int.uzh.ch/en/out.html" target="_blank" class="inline-link">mobility programs</a> for exchange semesters. The program also includes excursions, laboratory exercises, and small research projects throughout.</p>
+      <p><strong>Tuition:</strong> ~CHF 780/semester (~CHF 1,560/year). Lower than ETH. No non-EU surcharge at UZH (unlike ETH).</p>
+      <p><strong>Application:</strong> Direct via <a href="https://www.uzh.ch/en/studies/application/apply.html" target="_blank" class="inline-link">UZH online application</a>. Deadline: <strong>April 30, 2028</strong> (Fall semester). IB Diploma must meet swissuniversities requirements: 32/42 minimum, 6 subjects from 6 categories, at least 3 at HL (one must be Mathematics or a natural science)<a class="inline-src" href="https://www.swissuniversities.ch/en/themen/zulassung/zulassung-universitaere-hochschulen/international-baccalaureate" target="_blank">[swissuniversities]</a>.</p>
+    </div>
+
+    <!-- Basel Geosciences -->
+    <div class="uni-card match">
+      <h3>
+        <a href="https://duw.unibas.ch/en/studies/" target="_blank">University of Basel &mdash; Geowissenschaften (Geosciences) BSc</a>
+        <span class="badge match">MATCH</span>
+      </h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-label">IB Competitive</div>
+          <div class="req-value">32/42 (excl. bonus), 6 subjects, 3+ at HL</div>
+        </div>
+        <div class="req-item">
+          <div class="req-label">German Requirement</div>
+          <div class="req-value">C1</div>
+        </div>
+      </div>
+      <p><strong>Program overview:</strong> 3-year BSc, 180 ECTS, taught in German. Basel's Geosciences program uniquely <strong>fuses Geography, Geology, and Environmental Sciences</strong> into a single interdisciplinary degree. Students develop a holistic understanding of the Earth system, from geological processes to environmental challenges<a class="inline-src" href="https://www.unibas.ch/en/Studies/Before-My-Studies/Degree-Programs/Degree-Programs.html" target="_blank">[Uni Basel]</a>.</p>
+      <p><strong>Focus areas</strong> include: Atmosphere Sciences, Aquatic and Isotope Biogeochemistry, Quaternary Geology, Geoecology, Hydrogeology, Land Use Change, Physical Geography, and Environmental Geosciences. The <strong>Aquatic Biogeochemistry</strong> and <strong>Hydrogeology</strong> tracks are directly relevant to clean water and environmental remediation.</p>
+      <p><strong>Why this fits Annie:</strong> Basel's program covers both the science of water systems (hydrogeology, aquatic chemistry) and practical environmental assessment (geoecology, environmental geosciences). Basel is also Switzerland's oldest university (founded 1460) and is situated at the meeting point of Switzerland, Germany, and France &mdash; an ideal base for environmental field research in the Upper Rhine valley.</p>
+      <p><strong>Tuition:</strong> ~CHF 750/semester (~CHF 1,500/year). Among the lowest in Switzerland. No non-EU surcharge.</p>
+      <p><strong>Application:</strong> Via <a href="https://www.unibas.ch/anmeldung" target="_blank" class="inline-link">Uni Basel online application</a>. Deadline: <strong>April 30, 2028</strong> (Fall semester). Late applications accepted until July 31, 2028 with CHF 150 additional fee<a class="inline-src" href="https://www.unibas.ch/dam/jcr:0a2b8ac2-5c75-4753-9f55-a42aecdffec2/Admission%20regulations%20of%20the%20University%20of%20Basel%20for%20the%20academic%20year%202026_2027.pdf" target="_blank">[Basel admission regulations]</a>.</p>
+    </div>
+
+    <!-- ============ GERMANY — PROGRAM DEEP DIVE ============ -->
+    <h2>Germany &mdash; Program Deep Dive</h2>
+    <p>German universities recognize the IB Diploma via the <strong>KMK (Kultusministerkonferenz)</strong> framework if specific subject rules are met. Chinese passport holders must also obtain an <strong>APS certificate</strong> from the Akademische Pr&uuml;fstelle in Beijing before applying. Applications are typically submitted via <a href="https://www.uni-assist.de/" target="_blank" class="inline-link">uni-assist</a>, which evaluates international credentials for German universities. <strong>Final IB Diploma results</strong> are required (predicted grades generally not accepted). All bachelor programs listed below are taught in German, requiring C1 proficiency (DSH-2 or TestDaF 4&times;4).</p>
+
+    <div class="callout-red">
+      <h3>Critical: APS certificate for Germany</h3>
+      <p>Annie must obtain an <strong>APS certificate</strong> from the <a href="https://www.aps.org.cn/zh/" target="_blank" class="inline-link">Akademische Pr&uuml;fstelle (APS)</a> at the German Embassy in Beijing. For IB students, the APS verification process may differ from the standard Gaokao pathway &mdash; Annie should contact APS directly to confirm the required documents for IB Diploma holders. This is the <strong>absolute first step</strong> for any German university application and must be resolved during DP1 (2026&ndash;27).</p>
+    </div>
+
+    <!-- TUM Environmental Engineering -->
+    <div class="uni-card match">
+      <h3>
+        <a href="https://www.ed.tum.de/en/ed/studies/degree-programs/environmental-engineering-b-sc/" target="_blank">TUM Munich &mdash; Umweltingenieurwesen (Environmental Engineering) BSc</a>
+        <span class="badge match">MATCH</span>
+        <span class="badge code">zulassungsfrei</span>
+      </h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-label">IB Competitive</div>
+          <div class="req-value">24+ (KMK rules: HL Math + Science + Lang A + 2nd Lang)</div>
+        </div>
+        <div class="req-item">
+          <div class="req-label">German Requirement</div>
+          <div class="req-value">C1 (DSH-2 / TestDaF 4&times;4)</div>
+        </div>
+      </div>
+      <p><strong>Program overview:</strong> 6-semester BSc, 180 ECTS, taught in German. Housed in the <a href="https://www.ed.tum.de/ed/" target="_blank" class="inline-link">TUM School of Engineering and Design</a>. Starts <strong>Winter semester only</strong> (October). Application period: <strong>May 15 &ndash; July 15</strong><a class="inline-src" href="https://www.ed.tum.de/en/ed/studies/degree-programs/environmental-engineering-b-sc/" target="_blank">[TUM]</a>.</p>
+      <p><strong>Open admission (zulassungsfrei):</strong> TUM's Environmental Engineering BSc has no numerus clausus (NC) or competitive selection. If you meet the IB Diploma + KMK subject requirements + German C1 + APS certificate, you are admitted. This makes TUM the most accessible strong environmental engineering program for Annie.</p>
+      <p><strong>Curriculum:</strong> The program centers on <strong>water as a core theme</strong> &mdash; understanding natural water systems (groundwater, surface water), technical water treatment systems, and their connections to weather, climate, and energy<a class="inline-src" href="https://www.ed.tum.de/en/ed/studies/degree-programs/environmental-engineering-b-sc/" target="_blank">[TUM]</a>. Key modules:</p>
+      <ul>
+        <li>Higher Mathematics 1&ndash;2, Hydromechanics, Technical Mechanics</li>
+        <li>Hydrology, Water Engineering (Wasserbau), Urban Water Management (Siedlungswasserwirtschaft)</li>
+        <li>Environmental Informatics, Environmental Monitoring, Environmental Geotechnics</li>
+        <li>Geology, Meteorology, Chemistry, Photogrammetry &amp; Remote Sensing</li>
+        <li>Spatial Planning, Transportation Planning, Energy Technology</li>
+        <li>Elective specialization in: Water Resources Management, Urban Water Engineering, Hydraulic Engineering, Hydrogeology, Environmental Geotechnics, Sustainable Urban Mobility</li>
+      </ul>
+      <p><strong>Why this fits Annie:</strong> TUM's program is <strong>the best match for Annie's interest in clean water engineering</strong>. The curriculum explicitly covers drinking water treatment, wastewater engineering, flood protection, and water resource management &mdash; exactly what she described. The program also includes a <strong>10-week mandatory internship (Praktikum)</strong> during studies, providing hands-on industry experience.</p>
+      <p><strong>Co-op &amp; internship:</strong> The mandatory 10-week Praktikum can be completed at engineering firms, water authorities, environmental agencies, or research institutes. TUM's strong industry connections in the Munich area (BMW, Siemens, municipal water authorities) provide ample opportunities.</p>
+      <p><strong>Master's pathway:</strong> After the BSc, TUM offers an <strong>MSc in Environmental Engineering (taught in English)</strong> with 11 specialization fields including Urban Water Engineering, Water Resources Management, Hydrogeology/Groundwater/Geothermal Energy, and Environmental Hazards &amp; Risk<a class="inline-src" href="https://www.ed.tum.de/en/ed/studies/degree-programs/environmental-engineering-b-sc/" target="_blank">[TUM]</a>.</p>
+      <p><strong>Tuition:</strong> TUM charges non-EU students <strong>&euro;2,000&ndash;3,000/semester</strong> (depending on program) since 2024/25. Plus a semester fee of ~&euro;144. Annual cost: ~&euro;4,000&ndash;6,000 tuition + living costs ~&euro;1,000/month in Munich.</p>
+      <p><strong>Application:</strong> Via uni-assist or TUMdirect. Deadline: <strong>July 15, 2028</strong> (for Winter semester 2028/29, starting October 2028).</p>
+    </div>
+
+    <!-- LMU Geography -->
+    <div class="uni-card safety">
+      <h3>
+        <a href="https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/" target="_blank">LMU Munich &mdash; Geographie (Geography) BSc</a>
+        <span class="badge safety">SAFETY</span>
+      </h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-label">IB Competitive</div>
+          <div class="req-value">32+ (legal minimum for university access)</div>
+        </div>
+        <div class="req-item">
+          <div class="req-label">German Requirement</div>
+          <div class="req-value">C1 (DSH-2)</div>
+        </div>
+      </div>
+      <p><strong>Program overview:</strong> 6-semester BSc, 180 ECTS, taught in German and English. LMU's Geography BSc provides balanced training in <strong>Physical Geography, Human Geography, and Geoinformatics</strong>. The program includes field exercises, laboratory methods, excursions, and a mandatory 4-week external internship<a class="inline-src" href="https://cms-cdn.lmu.de/media/contenthub/studiengangsfinder/downloads/modulhandbuecher/modulhandbuch_bachelor_hf.pdf" target="_blank">[LMU Modulhandbuch]</a>.</p>
+      <p><strong>Key modules:</strong> Physical Geography (climatology, soil science, hydrology), Anthropogeography (human-environment relations, sustainable development), Geoinformatics (GIS, remote sensing, computer cartography), Environmental Remote Sensing, Environmental Management, Field/Lab Methods, Great Excursion, and a Bachelor's thesis.</p>
+      <p><strong>Why this fits Annie:</strong> The Physical Geography track includes <strong>hydrology and climatology</strong> modules relevant to water resources and climate-related environmental challenges. The Environmental Management module (P 19) covers practical environmental problem-solving. LMU also launched a new <strong>Bachelor minor in "Nachhaltigkeit" (Sustainability)</strong> from Winter 2026/27, housed in the Faculty of Geosciences &mdash; Annie could potentially combine Geography with this<a class="inline-src" href="https://www.geo.lmu.de/elmundo/de/aktuelles/newsuebersicht/news/ein-meilenstein-fuer-die-nachhaltigkeitsbildung-an-der-lmu-das-bachelor-nebenfach-nachhaltigkeit-ist-offiziell-beschloss-b524a4a0.html" target="_blank">[LMU]</a>.</p>
+      <p><strong>Tuition:</strong> <strong>&euro;0 tuition</strong> (Bavaria does not charge non-EU students). Plus ~&euro;144/semester administrative fee. This makes LMU the most affordable option on Annie's list.</p>
+      <p><strong>Application:</strong> Via uni-assist. Deadlines: <strong>January 15</strong> (Summer semester) / <strong>July 15</strong> (Winter semester). IB Diploma must meet KMK requirements.</p>
+      <p><strong>Internship requirement:</strong> Module P 17 includes a mandatory <strong>Berufspraktikum</strong> (professional internship) of at least 4 weeks, completed outside the university. This provides industry/environmental sector exposure.</p>
+    </div>
+
+    <!-- Heidelberg Geography -->
+    <div class="uni-card safety">
+      <h3>
+        <a href="https://www.uni-heidelberg.de/de/studium/alle-studienfaecher/geographie/geographie-bachelor-100" target="_blank">Heidelberg University &mdash; Geographie (Geography) BSc, 100%</a>
+        <span class="badge safety">SAFETY</span>
+      </h3>
+      <div class="req-grid">
+        <div class="req-item">
+          <div class="req-label">IB Competitive</div>
+          <div class="req-value">30+ baseline, 35+ competitive</div>
+        </div>
+        <div class="req-item">
+          <div class="req-label">German Requirement</div>
+          <div class="req-value">C1 (DSH-2 / TestDaF 4&times;4)</div>
+        </div>
+      </div>
+      <p><strong>Program overview:</strong> 6-semester BSc, 180 ECTS, taught in German and English. <strong>Winter semester start only.</strong> Heidelberg's "100% Bachelor" is a full major (vs. 50% or 25% variants). The program balances <strong>Physical Geography and Human Geography</strong> with a third pillar in <strong>Geoinformatics</strong><a class="inline-src" href="https://www.uni-heidelberg.de/de/studium/alle-studienfaecher/geographie/geographie-bachelor-100" target="_blank">[Heidelberg]</a>.</p>
+      <p><strong>Key modules:</strong> Foundations of Physical Geography (geomorphology, climatology, hydrology), Foundations of Human Geography, Methods in Geography (GIS, statistics, cartography), Research Methods (field and lab), Regional Geography, Applied Physical Geography, Applied Geoinformatics, and a Bachelor's thesis.</p>
+      <p><strong>Why this fits Annie:</strong> Physical Geography includes <strong>hydrology and landscape ecology</strong> modules relevant to water resources. The program includes field exercises (Gel&auml;ndepraktikum) and excursions that provide hands-on environmental fieldwork experience. Heidelberg's <a href="https://www.geog.uni-heidelberg.de/" target="_blank" class="inline-link">Geographical Institute</a> has research strengths in environmental modeling and sustainability.</p>
+      <p><strong>Internship:</strong> A mandatory <strong>4-week external internship</strong> (au&szlig;eruniversit&auml;res Praktikum) is included in the &Uuml;bergreifende Kompetenzen (cross-cutting competencies) module, providing professional experience in an environmental, planning, or governmental organization.</p>
+      <p><strong>Heidelberg model:</strong> The "polyvalent Bachelor" allows students to pursue either a Master of Science or a Master of Education (teaching credential). This flexibility means Annie could pivot to environmental education if she develops an interest in teaching.</p>
+      <p><strong>Tuition:</strong> <strong>&euro;1,500/semester</strong> for non-EU students (Baden-W&uuml;rttemberg surcharge, mandatory since 2017). Plus ~&euro;190/semester administrative fee. Annual cost: ~&euro;3,380 in fees + living costs ~&euro;900/month in Heidelberg.</p>
+      <p><strong>Application:</strong> Via <a href="https://www.uni-heidelberg.de/de/studium/bewerbung" target="_blank" class="inline-link">Heidelberg's application portal</a> or uni-assist. Deadline: <strong>July 15, 2028</strong> (Winter semester 2028/29).</p>
+    </div>
+
+    <!-- ============ APPLICATION STRATEGY ============ -->
+    <h2>Application Strategy</h2>
+
+    <div class="callout-teal">
+      <h3>Plan A &mdash; ETH Zurich (Reach)</h3>
+      <p><strong>Target:</strong> ETH Environmental Engineering BSc (Umweltingenieurwissenschaften) &mdash; the closest academic match to Annie's clean water interest.</p>
+      <p><strong>Requirements:</strong> IB 38/42 (excluding bonus), HL Math (AA or AI), HL Physics/Chemistry/Biology (one), HL Language A. German C1 certificate.</p>
+      <p><strong>Timeline:</strong> Apply via eApply by <strong>March 31, 2028</strong>. Submit final IB Diploma by July 2028. If IB &lt; 38 or HL subjects don't match, pivot to Plan B.</p>
+      <p><strong>Risk:</strong> The 38/42 threshold is very high. Annie must excel across all 6 subjects. The HL subject selection is critical &mdash; if she doesn't take Math HL + a science HL + Language A HL, the direct-admission pathway closes and she'd need the entrance exam (4 subjects in German, January 2028).</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>Plan B &mdash; TUM Munich (Match, strong program fit)</h3>
+      <p><strong>Target:</strong> TUM Environmental Engineering BSc (Umweltingenieurwesen) &mdash; open admission, excellent curriculum focus on water engineering, 10-week mandatory internship.</p>
+      <p><strong>Requirements:</strong> IB Diploma 24+ with KMK subject rules (Math + Science + Language A + 2nd Language at appropriate levels). German C1 (DSH-2 or TestDaF 4&times;4). APS certificate.</p>
+      <p><strong>Timeline:</strong> Apply via uni-assist by <strong>July 15, 2028</strong> (Winter semester 2028/29, starting October 2028).</p>
+      <p><strong>Advantage:</strong> <em>Zulassungsfrei</em> (open admission) means no competitive selection &mdash; meet the requirements and you're in. TUM's curriculum is the strongest match for Annie's clean water engineering interest after ETH. The mandatory internship provides industry exposure. Master's program available in English.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>Plan C &mdash; UZH / Basel + LMU / Heidelberg (Match/Safety spread)</h3>
+      <p><strong>Swiss match:</strong> UZH Earth System Science (32/42 IB, Water-Atmosphere specialization) or Basel Geosciences (32/42 IB, Hydrogeology/Aquatic Biogeochemistry). Both have lower IB thresholds than ETH and no non-EU tuition surcharge. UZH's cross-registration with ETH is a unique advantage.</p>
+      <p><strong>German safety:</strong> LMU Geography (&euro;0 tuition, 32+ IB) or Heidelberg Geography (30+ IB, &euro;1,500/sem non-EU). Both provide solid environmental geography foundations with mandatory internships.</p>
+      <p><strong>Timeline:</strong> UZH/Basel by <strong>April 30, 2028</strong>. LMU/Heidelberg by <strong>July 15, 2028</strong> (Winter semester).</p>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>Cross-destination strategy</h3>
+      <p>Swiss and German applications are <strong>independent</strong> &mdash; Annie can apply to all 7 programs simultaneously. There is no common application system (unlike UCAS in the UK). Each application is submitted directly to the university or via uni-assist (for Germany). This means:</p>
+      <ul>
+        <li><strong>Swiss applications</strong> (ETH, UZH, Basel): 3 separate applications, each with its own portal and fee. All use final IB Diploma.</li>
+        <li><strong>German applications</strong> (TUM, LMU, Heidelberg): 3 applications via uni-assist (or TUMdirect for TUM). All require APS certificate + IB Diploma + German C1.</li>
+        <li><strong>Total: 7 applications across 2 countries.</strong> No conflict between Swiss and German applications.</li>
+      </ul>
+      <p><strong>Recommended application count:</strong> Apply to all 7. There are no downsides to submitting multiple applications &mdash; Swiss and German universities don't see each other's applications. This maximizes Annie's chances and gives her options when results come out in summer 2028.</p>
+    </div>
+
+    <!-- ============ PSYCHOLOGICAL ASSESSMENT ============ -->
+    <h2>Psychological Assessment &mdash; Career Matching</h2>
+    <div class="psych-grid">
+      <div class="psych-col strengths">
+        <h4>Strengths</h4>
+        <ul>
+          <li><strong>Clear career direction:</strong> Annie has a specific interest in environmental engineering &mdash; clean water projects, engineering solutions for environmental cleanup. This is far more focused than most students her age.</li>
+          <li><strong>Swiss exchange experience:</strong> Her year in Switzerland gives her genuine cross-cultural adaptability, first-hand knowledge of the Swiss education system, and a compelling personal narrative for her interest in Swiss universities.</li>
+          <li><strong>Academic confidence:</strong> She asked to study ahead in Switzerland, indicating intellectual ambition and self-awareness about her academic level.</li>
+          <li><strong>Family international exposure:</strong> Parents' US exchange/postdoc experience normalizes international education and suggests family support for studying abroad.</li>
+          <li><strong>German language skills:</strong> Reported German proficiency is a significant asset for German-taught bachelor programs. Formal C1 certification is the remaining gap.</li>
+          <li><strong>Pragmatic resolution:</strong> Annie accepted the gap-year reframing and agreed to complete the full IB Diploma &mdash; showing maturity and the ability to adjust plans when confronted with evidence.</li>
+        </ul>
+      </div>
+      <div class="psych-col concerns">
+        <h4>Concerns</h4>
+        <ul>
+          <li><strong>Skipping-ahead mindset:</strong> Annie initially resisted completing DP1, believing her Swiss coursework should count for credit. This impulse to accelerate may resurface if she finds DP1 material repetitive. Monitor engagement carefully.</li>
+          <li><strong>HL subject selection risk:</strong> If Annie doesn't select the right HL combination (Math HL + Science HL + Language A HL), the ETH direct-admission pathway closes. She must understand this from Day 1 of DP1.</li>
+          <li><strong>IB score pressure:</strong> ETH requires 38/42 &mdash; near-perfect scores across all subjects. This is extremely demanding and may create stress, especially if Annie is also pursuing German C1 certification simultaneously.</li>
+          <li><strong>APS uncertainty:</strong> The APS certificate process for IB students (vs. Gaokao students) is not well-documented. This bureaucratic hurdle could become a stress point if not resolved early in DP1.</li>
+          <li><strong>German C1 timeline:</strong> Annie must obtain a formal German C1 certificate (Goethe C1, TestDaF, or DSH-2) before applying. If her spoken/written German isn't at C1 level yet, this is a significant preparation burden alongside IB coursework.</li>
+          <li><strong>Narrow geographic focus:</strong> Annie is targeting only Switzerland and Germany. While this aligns with her Swiss exchange experience and language skills, it limits her options if admission doesn't work out. Consider adding 1&ndash;2 backup destinations (e.g., Netherlands, Scandinavia) where English-taught environmental programs exist.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ============ ACTION PLAN ============ -->
+    <h2>Action Plan</h2>
+
+    <h3>DP1 &mdash; 2026&ndash;27 (Grade 11)</h3>
+    <table>
+      <thead><tr><th>When</th><th>Action</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sept&ndash;Oct 2026</strong></td><td>Confirm HL subject selection: Math HL (AA or AI) + Chemistry or Biology HL + <strong>Chinese A Literature HL</strong>. SL: 3 subjects including English B SL.</td><td>ETH requires "1 language A" at HL &mdash; English B is Language B, not Language A. The school offers Chinese A Literature HL as part of its bilingual diploma. <a href="../mashenpei-assets/evidence-annie-eth-hl-requirements-2028.html" style="color: #58a6ff;">See evidence</a>.</td></tr>
+        <tr><td><strong>Sept&ndash;Nov 2026</strong></td><td>Contact APS Beijing to confirm IB student document requirements. Begin APS application process.</td><td>APS certificate is mandatory for Germany and takes months. Resolve during DP1 to avoid DP2 crunch.</td></tr>
+        <tr><td><strong>Oct 2026</strong></td><td>Register for Goethe C1 or TestDaF exam (target: Spring 2027 sitting).</td><td>German C1 is required by ALL 7 programs. Cannot apply without it. TestDaF offered 4x/year; Goethe C1 monthly at test centers.</td></tr>
+        <tr><td><strong>Nov 2026&ndash;Mar 2027</strong></td><td>Intensive German C1 preparation. Take Goethe C1 or TestDaF 4&times;4 exam.</td><td>Must have certificate in hand before university applications open (Dec 2027&ndash;Mar 2028).</td></tr>
+        <tr><td><strong>Jan&ndash;May 2027</strong></td><td>Research ETH entrance exam syllabus as backup. Download past papers from <a href="https://ethz.ch/de/studium/bachelor/bewerbung/auslaendische-reifezeugnisse/eth-aufnahmepruefung.html" target="_blank" class="inline-link">ETH admissions</a>.</td><td>If predicted IB score looks below 38, pivot to entrance exam preparation (Sep&ndash;Oct 2027 registration, Jan 2028 exam).</td></tr>
+        <tr><td><strong>May&ndash;Jul 2027</strong></td><td>End-of-DP1 exams. Request predicted grades from teachers. Assess whether 38/42 is realistic.</td><td>Predicted grades determine strategy: if 38+ is realistic, push for ETH direct. If not, focus on TUM/UZH/Basel.</td></tr>
+        <tr><td><strong>Jul&ndash;Aug 2027</strong></td><td>Visit target universities if possible (ETH Open Day, TUM campus tour). Alternatively, attend online info sessions.</td><td>Demonstrates genuine interest. Annie's Swiss exchange year already gives her a visit rationale.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>DP2 &mdash; 2027&ndash;28 (Grade 12)</h3>
+    <table>
+      <thead><tr><th>When</th><th>Action</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sep 2027</strong></td><td>Register for ETH entrance exam (if needed). Registration window: Sep 15 &ndash; Oct 15, 2027.</td><td>Backup if IB predicted &lt; 38. Exam in January 2028.</td></tr>
+        <tr><td><strong>Oct&ndash;Nov 2027</strong></td><td>Finalize university shortlist. Prepare application documents: IB transcripts, predicted grades (where accepted), passport, passport photos, CV, APS certificate, German certificate.</td><td>Swiss applications open December 2027. German uni-assist applications open months before deadlines.</td></tr>
+        <tr><td><strong>Dec 2027&ndash;Mar 2028</strong></td><td>Submit Swiss applications: ETH eApply (by Mar 31), UZH portal (by Apr 30), Basel portal (by Apr 30).</td><td>Swiss deadlines are earlier for visa-requiring applicants. ETH: Mar 31. UZH/Basel: Apr 30.</td></tr>
+        <tr><td><strong>Jan 2028</strong></td><td>ETH entrance exam (if registered). Results in February.</td><td>If Annie needed the exam pathway, this is the exam date.</td></tr>
+        <tr><td><strong>May 2028</strong></td><td><strong>IB Exams.</strong> This is the culmination of two years of DP study. Score determines final admission.</td><td>All 7 programs require the final IB Diploma. Admission offers (where given) are conditional on final results.</td></tr>
+        <tr><td><strong>May&ndash;Jul 2028</strong></td><td>Submit German applications: uni-assist for TUM, LMU, Heidelberg (by Jul 15).</td><td>German Winter semester deadline is Jul 15. uni-assist processing takes 4&ndash;6 weeks.</td></tr>
+        <tr><td><strong>Jul 2028</strong></td><td>IB results released (~July 5, 2028). Submit final IB Diploma to all universities.</td><td>Swiss universities confirm admission based on final diploma. German universities finalize enrollment.</td></tr>
+        <tr><td><strong>Aug&ndash;Sep 2028</strong></td><td>Apply for student visa (Switzerland or Germany). Arrange housing, health insurance, bank account.</td><td>Swiss visa: 8&ndash;12 weeks via embassy. German visa: via APS-verified documents, 6&ndash;8 weeks.</td></tr>
+        <tr><td><strong>Sep&ndash;Oct 2028</strong></td><td><strong>University begins.</strong> ETH/UZH/Basel start mid-September. TUM/LMU/Heidelberg start October.</td><td>Goal achieved. Annie enters her environmental engineering/science program.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ============ APPLICATION LOGISTICS ============ -->
+    <h2>Application Logistics</h2>
+
+    <h3>Switzerland</h3>
+    <table>
+      <thead><tr><th>Item</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td style="color: #8b949e; width: 25%;">Application procedure</td><td>Direct to each university. ETH uses <a href="https://ethz.ch/de/studium/bachelor/bewerbung.html" target="_blank" class="inline-link">eApply</a>; UZH and Basel use their own online portals. <strong>Final IB Diploma required</strong> &mdash; predicted grades generally not accepted. Applications can be submitted with predicted grades, but admission is conditional on final results (July 2028). No personal statement, no interview, no recommendations &mdash; purely credential-based.</td></tr>
+        <tr><td style="color: #8b949e;">Deadlines</td><td>ETH Zurich: <strong>March 31, 2028</strong> (visa-requiring applicants). UZH: <strong>April 30, 2028</strong> (Fall semester). Basel: <strong>April 30, 2028</strong> (Fall semester). Basel accepts late applications until July 31 with CHF 150 fee.</td></tr>
+        <tr><td style="color: #8b949e;">Application fees</td><td>ETH: CHF 150. UZH: CHF 100. Basel: CHF 100. Non-refundable.</td></tr>
+        <tr><td style="color: #8b949e;">Tuition (non-Swiss)</td><td>ETH: <strong>CHF 2,190/semester</strong> (CHF 4,380/year) &mdash; increased from CHF 730 in Autumn 2025 for non-Swiss/non-EU students. UZH: ~CHF 780/semester (CHF 1,560/year). Basel: ~CHF 750/semester (CHF 1,500/year). UZH and Basel do not charge non-EU surcharges.</td></tr>
+        <tr><td style="color: #8b949e;">Living costs</td><td>Zurich (ETH/UZH): ~CHF 2,000&ndash;2,500/month. Basel: ~CHF 1,500&ndash;1,800/month. Annual living costs: CHF 18,000&ndash;30,000 depending on city.</td></tr>
+        <tr><td style="color: #8b949e;">Visa</td><td>Swiss student visa (Type D). Applied via Swiss embassy/consulate in China. Requires: university admission letter, proof of financial means (~CHF 21,000/year), health insurance, passport. Processing time: 8&ndash;12 weeks. Cost: ~CHF 80&ndash;200.</td></tr>
+        <tr><td style="color: #8b949e;">Language requirements</td><td><strong>German C1</strong> mandatory for all programs (all are German-taught bachelors). Accepted certificates: Goethe-Zertifikat C1 (¥2,200, Beijing, modular retake), TestDaF TDN 4 in all 4 sections (¥1,500, Nankai University Tianjin, 2-3 dates/year), DSH-2 (Germany only, not available in China). <strong>Recommended for Annie:</strong> Goethe C1 (primary, can take in Beijing) or TestDaF (backup, can take in Tianjin). <a href="../language-tests/german-language-tests.html" style="color: #58a6ff;">Full guide with test centers, dates, costs &rarr;</a></td></tr>
+        <tr><td style="color: #8b949e;">Documents checklist</td><td>&#9744; IB Diploma (final, July 2028) &nbsp; &#9744; IB transcripts &nbsp; &#9744; German C1 certificate &nbsp; &#9744; Passport copy &nbsp; &#9744; Passport photo &nbsp; &#9744; CV (ETH only) &nbsp; &#9744; Swiss exchange year documentation (for personal context, not required for application)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Germany</h3>
+    <table>
+      <thead><tr><th>Item</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td style="color: #8b949e; width: 25%;">Application procedure</td><td>Via <a href="https://www.uni-assist.de/" target="_blank" class="inline-link">uni-assist</a> or TUMdirect for TUM. <strong>Final IB Diploma required</strong>. APS certificate mandatory. No personal statement for most programs.</td></tr>
+        <tr><td style="color: #8b949e;">APS certificate</td><td><strong>Mandatory</strong> for Chinese passport holders. Obtained from <a href="https://www.aps.org.cn/zh/" target="_blank" class="inline-link">APS Beijing</a>. Processing: 2&ndash;4 months. Must be completed during DP1.</td></tr>
+        <tr><td style="color: #8b949e;">IB KMK rules</td><td>IB recognized if: 6 subjects (3 HL, 3 SL); includes Math, Science, Language A, Language B; total &ge; 24; no subject below grade 3 (HL)<a class="inline-src" href="https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/cn/" target="_blank">[uni-assist]</a>.</td></tr>
+        <tr><td style="color: #8b949e;">Deadlines</td><td>TUM: <strong>Jul 15, 2028</strong>. LMU: <strong>Jan 15</strong> (Summer) / <strong>Jul 15</strong> (Winter). Heidelberg: <strong>Jul 15, 2028</strong> (Winter only).</td></tr>
+        <tr><td style="color: #8b949e;">Application fees</td><td>uni-assist: &euro;75 first university, &euro;30 each additional. TUMdirect: free. Total for 3 universities: ~&euro;135.</td></tr>
+        <tr><td style="color: #8b949e;">Tuition</td><td>TUM: <strong>&euro;2,000&ndash;3,000/sem</strong> (non-EU). LMU: <strong>&euro;0</strong> (Bavaria). Heidelberg: <strong>&euro;1,500/sem</strong> (Baden-W&uuml;rttemberg surcharge).</td></tr>
+        <tr><td style="color: #8b949e;">Living costs</td><td>Munich: ~&euro;1,000&ndash;1,200/mo. Heidelberg: ~&euro;900/mo. <strong>Blocked account for visa:</strong> &euro;11,208.</td></tr>
+        <tr><td style="color: #8b949e;">Visa</td><td>German Student Visa. Requires: admission letter, APS certificate, blocked account, health insurance. Processing: 6&ndash;8 weeks.</td></tr>
+        <tr><td style="color: #8b949e;">Language</td><td><strong>German C1</strong>. Accepted: DSH-2, TestDaF 4&times;4, Goethe C2.</td></tr>
+        <tr><td style="color: #8b949e;">Documents</td><td>&#9744; IB Diploma &nbsp; &#9744; IB transcripts &nbsp; &#9744; APS certificate &nbsp; &#9744; German C1 &nbsp; &#9744; Passport &nbsp; &#9744; Photo &nbsp; &#9744; uni-assist form</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Cost comparison: Annual tuition + living costs (non-EU)</h3>
+      <table>
+        <thead><tr><th>University</th><th>Tuition/year</th><th>Living/year</th><th>Total/year</th></tr></thead>
+        <tbody>
+          <tr><td>ETH Zurich</td><td class="numeric">CHF 4,380</td><td class="numeric">CHF 24K&ndash;30K</td><td class="numeric highlight">~&yen;233K&ndash;283K</td></tr>
+          <tr><td>UZH</td><td class="numeric">CHF 1,560</td><td class="numeric">CHF 24K&ndash;30K</td><td class="numeric">~&yen;200K&ndash;250K</td></tr>
+          <tr><td>Basel</td><td class="numeric">CHF 1,500</td><td class="numeric">CHF 18K&ndash;22K</td><td class="numeric">~&yen;150K&ndash;180K</td></tr>
+          <tr><td>TUM Munich</td><td class="numeric">&euro;4K&ndash;6K</td><td class="numeric">&euro;12K&ndash;14K</td><td class="numeric">~&yen;125K&ndash;159K</td></tr>
+          <tr><td>LMU Munich</td><td class="numeric">&euro;0 (+&euro;144)</td><td class="numeric">&euro;12K&ndash;14K</td><td class="numeric good">~&yen;95K&ndash;113K</td></tr>
+          <tr><td>Heidelberg</td><td class="numeric">&euro;3,000 (+&euro;380)</td><td class="numeric">&euro;10,800</td><td class="numeric">~&yen;111K</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Most affordable:</strong> LMU Munich (&euro;0 tuition). <strong>Best value for environmental engineering:</strong> TUM (strong program, moderate cost). <strong>Best Swiss value:</strong> Basel (lowest Swiss costs).</p>
+    </div>
+
+    <!-- ============ SOURCES ============ -->
+    <h2>Sources</h2>
+    <div class="sources">
+      <h3>Swiss Universities</h3>
+      <ul>
+        <li><a href="https://ethz.ch/de/studium/bachelor/studienangebot/architektur-und-bauwissenschaften/umweltingenieurwissenschaften.html" target="_blank">ETH Zurich &mdash; Umweltingenieurwissenschaften (Environmental Engineering) BSc</a></li>
+        <li><a href="https://ethz.ch/de/studium/bachelor/studienangebot/systemorientierte-naturwissenschaften/umweltnaturwissenschaften.html" target="_blank">ETH Zurich &mdash; Umweltnaturwissenschaften (Environmental Sciences) BSc</a></li>
+        <li><a href="https://ethz.ch/de/studium/bachelor/studienangebot/systemorientierte-naturwissenschaften/umweltnaturwissenschaften/details.html" target="_blank">ETH Zurich &mdash; Environmental Sciences curriculum details</a></li>
+        <li><a href="https://baug.ethz.ch/studium/umwelting/" target="_blank">ETH D-BAUG &mdash; Environmental Engineering department</a></li>
+        <li><a href="https://baug.ethz.ch/studium/umwelting/dokumente.html" target="_blank">ETH D-BAUG &mdash; Documents &amp; exchange info</a></li>
+        <li><a href="https://ethz.ch/de/studium/bachelor/bewerbung.html" target="_blank">ETH Zurich &mdash; Bachelor application (eApply)</a></li>
+        <li><a href="https://ethz.ch/de/studium/bachelor/bewerbung/auslaendische-reifezeugnisse/eth-aufnahmepruefung.html" target="_blank">ETH Zurich &mdash; Entrance examination</a></li>
+        <li><a href="https://www.swissuniversities.ch/en/themen/zulassung/zulassung-universitaere-hochschulen/international-baccalaureate" target="_blank">swissuniversities &mdash; IB Diploma recognition</a></li>
+        <li><a href="https://www.geo.uzh.ch/de/studying/prospective-students/bachelor/earth-system-science-bachelor.html" target="_blank">UZH &mdash; Earth System Science BSc</a></li>
+        <li><a href="https://www.uzh.ch/en/studies/application/apply.html" target="_blank">UZH &mdash; Application portal</a></li>
+        <li><a href="https://duw.unibas.ch/en/studies/" target="_blank">University of Basel &mdash; Department of Environmental Sciences</a></li>
+        <li><a href="https://www.unibas.ch/anmeldung" target="_blank">University of Basel &mdash; Application portal</a></li>
+      </ul>
+      <h3>German Universities</h3>
+      <ul>
+        <li><a href="https://www.ed.tum.de/en/ed/studies/degree-programs/environmental-engineering-b-sc/" target="_blank">TUM &mdash; Environmental Engineering BSc (English)</a></li>
+        <li><a href="https://www.ed.tum.de/ed/studium/studienangebot/umweltingenieurwesen-b-sc/" target="_blank">TUM &mdash; Umweltingenieurwesen BSc (German)</a></li>
+        <li><a href="https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/cn/" target="_blank">uni-assist &mdash; China country information</a></li>
+        <li><a href="https://www.aps.org.cn/zh/" target="_blank">APS Beijing &mdash; Akademische Pr&uuml;fstelle</a></li>
+        <li><a href="https://www.lmu.de/de/studium/studienangebot/alle-studienfaecher-und-studiengaenge/" target="_blank">LMU Munich &mdash; Program finder</a></li>
+        <li><a href="https://cms-cdn.lmu.de/media/contenthub/studiengangsfinder/downloads/modulhandbuecher/modulhandbuch_bachelor_hf.pdf" target="_blank">LMU &mdash; Geography BSc Modulhandbuch (PDF)</a></li>
+        <li><a href="https://www.uni-heidelberg.de/de/studium/alle-studienfaecher/geographie/geographie-bachelor-100" target="_blank">Heidelberg University &mdash; Geographie (Geography) BSc, 100%</a></li>
+        <li><a href="https://www.uni-heidelberg.de/de/studium/bewerbung" target="_blank">Heidelberg University &mdash; Application portal</a></li>
+      </ul>
+    </div>
+
+    <!-- ============ EMAIL-READY SUMMARY ============ -->
+    <h2>Email-Ready Summary</h2>
+    <p>Copy and paste the text below for parent communications:</p>
+    <div class="email-box">COLLEGE PLAN SUMMARY — Annie (马申佩) — 2028 Entry
+Target: Environmental Engineering / Environmental Sciences
+Destinations: Switzerland + Germany
+All programs are German-taught — C1 certification required
+
+UNIVERSITY APPLICATION LIST (7 programs, 6 universities):
+1. ETH Zurich — Environmental Engineering BSc [REACH] — IB 38/42 + HL Math/Science/LangA — Deadline: Mar 31, 2028
+2. ETH Zurich — Environmental Sciences BSc [REACH] — IB 38/42 + HL Math/Science/LangA — Deadline: Mar 31, 2028
+3. TUM Munich — Environmental Engineering BSc [MATCH, open admission] — IB 24+ (KMK rules) — Deadline: Jul 15, 2028
+4. Univ. of Zurich — Earth System Science BSc [MATCH] — IB 32/42 — Deadline: Apr 30, 2028
+5. Univ. of Basel — Geosciences BSc [MATCH] — IB 32/42 — Deadline: Apr 30, 2028
+6. LMU Munich — Geography BSc [SAFETY] — IB 32+ — Deadline: Jul 15, 2028 — €0 tuition
+7. Heidelberg — Geography BSc [SAFETY] — IB 30+ — Deadline: Jul 15, 2028
+
+KEY REQUIREMENTS:
+- HL subjects: Math HL + Science HL + Language A HL (for ETH)
+- German C1 certificate: Goethe C1 / TestDaF 4x4 / DSH-2
+- APS certificate (for Germany only): mandatory for Chinese passport holders
+- Final IB Diploma (not predicted grades) used for all admission decisions
+
+CRITICAL TIMELINE:
+Sept 2026: Confirm HL subjects (make-or-break for ETH)
+Oct 2026: Register for German C1 exam
+Nov 2026–Mar 2027: German C1 prep + exam
+Sept 2026–Nov 2026: Start APS application
+May 2027: DP1 predicted grades assessment
+Dec 2027–Apr 2028: Submit Swiss applications
+May 2028: IB Exams
+Jul 2028: IB results → submit final diploma
+Jul 2028: Submit German applications (uni-assist)
+Sep–Oct 2028: University begins
+
+COSTS (annual, non-EU):
+Most affordable: LMU Munich (~¥95K–113K/year, €0 tuition)
+Best engineering value: TUM Munich (~¥125K–159K/year)
+Best Swiss value: University of Basel (~¥150K–180K/year)
+Most expensive: ETH Zurich (~¥233K–283K/year)
+
+EVIDENCE & BACKGROUND PAGE: annie-college-plan-2028.html</div>
+
+  </div>
+</body>
+</html>

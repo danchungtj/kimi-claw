@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Vivian (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    .uni-card {
+      background:#161b22; border:1px solid #21262d; border-radius:8px;
+      padding:1.25rem 1.5rem; margin:1rem 0;
+    }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .uni-card .reqs { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0.75rem 0; }
+    .uni-card .reqs div { background:#0d1117; border:1px solid #21262d; padding:0.5rem 0.75rem; border-radius:5px; font-size:0.88rem; }
+    .uni-card .reqs .label { color:#8b949e; font-size:0.75rem; display:block; margin-bottom:0.15rem; }
+    .uni-card .reqs .val { font-weight:600; }
+    .uni-card .reqs .val.good { color:#00d4aa; }
+    .uni-card .reqs .val.bad { color:#f87171; }
+    .uni-card .reqs .val.warn { color:#fbbf24; }
+    .uni-card .fit { margin-top:0.75rem; font-size:0.9rem; color:#b0c4de; }
+    .uni-card .fit strong { color:#e6edf3; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+
+    .program-type {
+      display:inline-block; font-size:0.72rem; padding:0.25rem 0.7rem; border-radius:4px;
+      letter-spacing:0.04em; font-weight:600; margin-left:0.5rem; vertical-align:middle;
+    }
+    .program-type.teacher { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .program-type.nonteacher { background:rgba(251,191,36,0.12); color:#fbbf24; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan — Vivian</h1>
+  <p class="subtitle">2027 Entry · IB Diploma Candidate · Dream: Education University of Hong Kong (EdUHK)</p>
+
+  <!-- ── PROFILE ────────────────────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Vivian</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">2027</span></div>
+    <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma Candidate</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">~36</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">TBD</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">TBD</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value good">6.0 (target met)</span></div>
+    <div class="info-item"><span class="label">Career Goal</span><span class="value">Teacher</span></div>
+    <div class="info-item"><span class="label">Experience</span><span class="value">Teaching experience + summer internship at English training school for children</span></div>
+    <div class="info-item"><span class="label">Target Destination</span><span class="value">Hong Kong</span></div>
+  </div>
+
+  <!-- ── BOTTOM LINE ────────────────────────────────────── -->
+  <div class="hero">
+    <h2>Bottom Line</h2>
+    <p>Vivian's <strong>IB ~36</strong> puts her well above the EdUHK average admitted IB score of <strong>30</strong> (2025 entry, including TOK &amp; EE). She is a strong candidate for EdUHK's flagship teacher education programs. Her teaching experience and internship at an English training school <strong>directly strengthen her application</strong> — EdUHK interviews weigh portfolio and motivation heavily.</p>
+    <p><strong>IELTS 6.0</strong> meets EdUHK's general English requirement and may exempt her from the University English course (mandatory for all non-English programs). One critical task: <strong>choose the right program</strong>. EdUHK offers 5-year double degrees (teacher education + subject degree, Registered Teacher status) and 4-year non-teacher degrees (need PGDE later to teach). Vivian should target the double degree path.</p>
+    <p><strong>Backup plan:</strong> If predicted scores drop, the <strong>BSc in Integrated Environmental Management (IEM)</strong> is a 4-year non-teacher program with likely lower IB requirements (~26+). But this path requires a PGDE (1 extra year) to become a teacher. The double degree BSc(IEM) &amp; BEd(Science) is the better backup — it still grants teacher qualification in 5 years.</p>
+  </div>
+
+  <!-- ── EDUHK OVERVIEW ─────────────────────────────────── -->
+  <h2>EdUHK — Why This Is Her Dream School</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">QS Education Subject Ranking</span><span class="value good">12th globally · 4th in Asia (2025)</span></div>
+    <div class="info-item"><span class="label">Overall QS Ranking</span><span class="value">Top 35% globally (2026)</span></div>
+    <div class="info-item"><span class="label">BEd Graduate Employment</span><span class="value good">95.8% employed or further study</span></div>
+    <div class="info-item"><span class="label">BEd Avg Monthly Salary</span><span class="value">HKD 34,931/month (2024 grads)</span></div>
+    <div class="info-item"><span class="label">Campus</span><span class="value">Tai Po, New Territories</span></div>
+    <div class="info-item"><span class="label">Non-local Tuition (2026/27)</span><span class="value good">HKD 180,000/yr (lowest among HK UGC)</span></div>
+  </div>
+
+  <p>EdUHK is Hong Kong's only public university focused exclusively on education. Over <strong>80% of HK kindergarten and primary school teachers are EdUHK alumni</strong>. Graduates of the 5-year double degree programs are eligible to apply as <strong>fully qualified Registered Teachers</strong> in Hong Kong without needing a separate PGDE.</p>
+
+  <!-- ── WHAT IS IEM? ───────────────────────────────────── -->
+  <h2>What Is IEM?</h2>
+  <div class="callout-yellow">
+    <h3>BSc (Honours) in Integrated Environmental Management</h3>
+    <p><strong>IEM = Integrated Environmental Management.</strong> It is a 4-year BSc program focused on environmental science, pollution control, conservation, and sustainability. It is NOT an education program — it is one of EdUHK's non-teacher education offerings.</p>
+    <p><strong>Why it's discussed as a backup:</strong> IEM likely has lower IB score requirements than EdUHK's flagship education programs. Based on student intelligence, IB ~26+ may be feasible for IEM, while BA programs (non-education) may need ~28+, and education programs are most competitive at ~30+. At Vivian's predicted 36, she clears all thresholds comfortably.</p>
+    <p><strong>Two IEM options exist:</strong></p>
+    <ul>
+      <li><strong>BSc(IEM) — 4 years, standalone.</strong> No teacher qualification. Would need PGDE (1 year) afterward to teach. <span class="program-type nonteacher">Non-Teacher</span></li>
+      <li><strong>BSc(IEM) &amp; BEd(Science) — 5 years, double degree.</strong> Graduates become Registered Teachers (Science, primary/secondary). Includes teaching practice + environmental internship. <span class="program-type teacher">Teacher Education</span></li>
+    </ul>
+  </div>
+
+  <!-- ── PROGRAM LIST ───────────────────────────────────── -->
+  <h2>EdUHK Program Options for Vivian</h2>
+  <p><em>EdUHK accepts IB Diploma holders via the Non-Local / International Qualifications route. Maximum 2 program choices per application. All teacher education programs are 5-year double degrees; non-teacher programs are 4 years.</em></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Program</th>
+        <th>Type</th>
+        <th>Duration</th>
+        <th>Teacher Status?</th>
+        <th>IB Est.</th>
+        <th>Fit for Vivian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BA English Studies &amp; BEd (English)</strong></td>
+        <td>5-yr Double Degree</td>
+        <td>5 years</td>
+        <td class="good">Yes — Registered Teacher</td>
+        <td class="warn">~30+ (competitive)</td>
+        <td class="good">Best fit — English teaching exp</td>
+      </tr>
+      <tr>
+        <td><strong>BSocSc Psychology &amp; BEd (Early Childhood)</strong></td>
+        <td>5-yr Double Degree</td>
+        <td>5 years</td>
+        <td class="good">Yes — Registered Teacher</td>
+        <td class="warn">~30+ (competitive)</td>
+        <td class="good">Strong fit — children teaching exp</td>
+      </tr>
+      <tr>
+        <td><strong>BSc(IEM) &amp; BEd (Science)</strong></td>
+        <td>5-yr Double Degree</td>
+        <td>5 years</td>
+        <td class="good">Yes — Registered Teacher</td>
+        <td class="warn">~28-30+ (likely lower)</td>
+        <td class="good">Good backup — still a teacher path</td>
+      </tr>
+      <tr>
+        <td><strong>BA English Studies &amp; Digital Communication</strong></td>
+        <td>4-yr Non-Teacher</td>
+        <td>4 years</td>
+        <td class="bad">No — need PGDE</td>
+        <td class="good">~28+</td>
+        <td class="warn">Safety — would need PGDE</td>
+      </tr>
+      <tr>
+        <td><strong>BSc Integrated Environmental Management</strong></td>
+        <td>4-yr Non-Teacher</td>
+        <td>4 years</td>
+        <td class="bad">No — need PGDE</td>
+        <td class="good">~26+</td>
+        <td class="warn">Last resort — wrong field</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── UNI CARDS ──────────────────────────────────────── -->
+
+  <div class="uni-card match">
+    <h3>BA English Studies &amp; Digital Communication &amp; BEd (English Language) <span class="badge match">TARGET</span> <span class="program-type teacher">Teacher Education</span></h3>
+    <div class="reqs">
+      <div><span class="label">JUPAS Code</span><span class="val">JS8004</span></div>
+      <div><span class="label">Duration</span><span class="val">5 years</span></div>
+      <div><span class="label">IB Estimate</span><span class="val warn">~30+ (competitive)</span></div>
+      <div><span class="label">English Req</span><span class="val">English B HL Grade 4 / SL Grade 5 / IELTS 6.0</span></div>
+    </div>
+    <p class="fit"><strong>Why this is the best fit:</strong> This program combines English Studies with a full teaching qualification. Graduates are eligible to become Registered Teachers (English Language) in HK primary/secondary schools. <strong>Vivian's teaching experience at an English training school is a direct portfolio match</strong> — this is exactly the kind of evidence EdUHK interviewers look for. The English Studies component also includes digital communication skills, adding career flexibility. At IB ~36, she clears the competitive threshold.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>BSocSc Psychology &amp; BEd (Early Childhood Education) <span class="badge match">TARGET</span> <span class="program-type teacher">Teacher Education</span></h3>
+    <div class="reqs">
+      <div><span class="label">JUPAS Code</span><span class="val">JS8006</span></div>
+      <div><span class="label">Duration</span><span class="val">5 years</span></div>
+      <div><span class="label">IB Estimate</span><span class="val warn">~30+ (competitive)</span></div>
+      <div><span class="label">English Req</span><span class="val">English B HL Grade 4 / SL Grade 5 / IELTS 6.0</span></div>
+    </div>
+    <p class="fit"><strong>Strong alternative:</strong> Combines Psychology with Early Childhood Education teaching qualification. Vivian's internship was at an <strong>English training school for children</strong> — this directly aligns with early childhood education. The Psychology component adds depth for understanding child development. Graduates become Registered Teachers (ECE). 5-year program includes field experience in kindergartens/preschools.</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>BSc(IEM) &amp; BEd (Science) <span class="badge safety">BACKUP (TEACHER)</span> <span class="program-type teacher">Teacher Education</span></h3>
+    <div class="reqs">
+      <div><span class="label">JUPAS Code</span><span class="val">JS8011</span></div>
+      <div><span class="label">Duration</span><span class="val">5 years</span></div>
+      <div><span class="label">IB Estimate</span><span class="val good">~28-30+ (likely less competitive)</span></div>
+      <div><span class="label">English Req</span><span class="val">IELTS 6.0</span></div>
+    </div>
+    <p class="fit"><strong>Best backup option:</strong> Still a 5-year double degree with full teacher qualification (Science, primary/secondary). This is the "IEM with teaching" path — if Vivian's IB drops below the threshold for English/Psychology education programs, this is the smartest fallback because <strong>she still graduates as a Registered Teacher</strong>. Includes teaching practice + environmental internship. Biology &amp; Chemistry major offered 2027/28. <strong>This is much better than standalone IEM</strong> — no need for a separate PGDE year.</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>BSc Integrated Environmental Management (standalone) <span class="badge safety">LAST RESORT</span> <span class="program-type nonteacher">Non-Teacher</span></h3>
+    <div class="reqs">
+      <div><span class="label">Non-JUPAS Code</span><span class="val">NJ8702S</span></div>
+      <div><span class="label">Duration</span><span class="val">4 years</span></div>
+      <div><span class="label">IB Estimate</span><span class="val good">~26+ (lowest threshold)</span></div>
+      <div><span class="label">English Req</span><span class="val">IELTS 6.0</span></div>
+    </div>
+    <p class="fit"><strong>Only if scores drop significantly:</strong> This is the "IEM" program referenced in the student intelligence — IB ~26+ likely feasible. BUT it is <strong>NOT a teaching qualification</strong>. Vivian would need to complete a PGDE (Postgraduate Diploma in Education, 1 year full-time) after graduating to become a teacher — adding a 6th year and extra cost. Environmental management is also <strong>far from her stated interest in teaching English/children</strong>. Use only as a last-resort entry point into EdUHK.</p>
+  </div>
+
+  <!-- ── STRATEGY ───────────────────────────────────────── -->
+  <h2>Application Strategy</h2>
+
+  <div class="callout-teal">
+    <h3>Plan A — BA English Studies &amp; BEd (English Language) [JS8004]</h3>
+    <p>5-year double degree. Direct match with Vivian's teaching experience in English education. IB ~36 clears the ~30+ competitive threshold. IELTS 6.0 meets the English requirement. Graduates become Registered Teachers (English). <strong>This should be Choice 1 on the application.</strong></p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Plan B — BSocSc Psychology &amp; BEd (Early Childhood Education) [JS8006]</h3>
+    <p>5-year double degree. Aligns with Vivian's experience teaching children. Psychology adds child development expertise. Same IB threshold. <strong>This should be Choice 2 on the application</strong> — EdUHK allows maximum 2 program choices per application.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Plan C — BSc(IEM) &amp; BEd (Science) [JS8011]</h3>
+    <p>If Vivian's predicted scores drop below ~30, switch to this program as Choice 1. Still grants teacher qualification in 5 years. Lower IB threshold (~28+). Not an English/children focus, but a genuine teaching path. <strong>Much better than standalone IEM</strong> — no PGDE needed.</p>
+  </div>
+
+  <div class="callout-red">
+    <h3>Last Resort — Standalone BSc(IEM) [NJ8702S]</h3>
+    <p>Only if IB drops below 28 AND the double degree options are deemed unreachable. 4-year program, lowest entry threshold (~26+), but NO teacher qualification. Would require PGDE afterward (1 extra year). Wrong field for Vivian's interests. <strong>Avoid unless absolutely necessary.</strong></p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Application Strategy: 2 Choices</h3>
+    <p>EdUHK allows <strong>maximum 2 program choices</strong> per application. Recommended combo:</p>
+    <ul>
+      <li><strong>Choice 1:</strong> BA English Studies &amp; BEd (English Language) [JS8004]</li>
+      <li><strong>Choice 2:</strong> BSocSc Psychology &amp; BEd (Early Childhood Education) [JS8006]</li>
+    </ul>
+    <p>If predicted scores are uncertain, swap Choice 2 to BSc(IEM) &amp; BEd (Science) [JS8011] for a safer backup that still gives teacher qualification.</p>
+  </div>
+
+  <!-- ── APPLICATION LOGISTICS ──────────────────────────── -->
+  <h2>Application Logistics — Deadlines, Costs &amp; Documents</h2>
+
+  <h3>EdUHK Admissions (Non-Local / International Qualifications Route)</h3>
+  <p><em>Vivian applies via the <strong>Non-Local / International Qualifications</strong> route using her IB Diploma. Applications are submitted directly through EdUHK's <a href="https://www.eduhk.hk/acadprog/online/" style="color:#58a6ff;">online application system</a>. No JUPAS. No central portal. Rolling basis — apply early.</em></p>
+
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Details</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Application Opens</strong></td><td>~Nov 2026 (est.)</td><td>EdUHK opens early; rolling admissions</td></tr>
+      <tr><td><strong>Application Deadline</strong></td><td>~May 2027 (est.)</td><td>Reference: 2026/27 deadline was 6 May 2026. Rolling basis — <strong>do not wait until the deadline</strong>.</td></tr>
+      <tr><td><strong>Application Fee</strong></td><td>HKD 300</td><td>Non-refundable. Paid via VISA/Master/UnionPay/Alipay/WeChat Pay.</td></tr>
+      <tr><td><strong>Max Program Choices</strong></td><td>2</td><td>Choose strategically. Both assessed independently.</td></tr>
+      <tr><td><strong>Interview</strong></td><td>Required for shortlisted</td><td>Conducted for eligible applicants. <strong>Vivian's teaching experience is her key differentiator here.</strong></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <thead>
+      <tr><th>Item</th><th>Amount (HKD)</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Tuition (non-local, 2026/27)</strong></td><td>180,000/yr</td><td>Lowest among HK UGC universities. 2027/28 fees TBD — expect ~5.5% annual increase (government policy). 2027/28 est. ~HKD 190,000.</td></tr>
+      <tr><td><strong>5-year total tuition</strong></td><td>~HKD 900,000–950,000</td><td>In CNY: <strong>~¥820K–870K for 5 years.</strong> Cheaper than HKU/CUHK 4-year programs.</td></tr>
+      <tr><td><strong>Student visa</strong></td><td>330–1,100</td><td>Submitted via EdUHK as sponsor. Processing: 6–10 weeks. University admin fee ~HKD 600–700.</td></tr>
+      <tr><td><strong>On-campus housing</strong></td><td>~14,000–28,000/yr</td><td>EdUHK has student hostels at Tai Po campus. Limited — apply immediately after offer.</td></tr>
+      <tr><td><strong>Living costs</strong></td><td>~50,000–60,000/yr</td><td>Food, transport, misc. Tai Po is cheaper than HK Island.</td></tr>
+      <tr><td><strong>Total all-in (5 years)</strong></td><td>~HKD 1.05M–1.2M</td><td>In CNY: <strong>~¥950K–1.1M for 5 years.</strong> Best value among HK universities.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-yellow">
+    <h3>Documents Checklist</h3>
+    <ul>
+      <li><strong>IB predicted grades</strong> — uploaded to online portal. Request IB organization to send scores directly to EdUHK (Institution Code: <strong>004307</strong>). Final IB diploma by Jul 2027 to convert conditional → firm offer.</li>
+      <li><strong>IELTS certificate</strong> — 6.0 overall (no band below 5.5 per general requirements). Or: IB English B HL Grade 4 / SL Grade 5. <strong>IELTS 6.0 also exempts from University English course</strong> (mandatory for all non-English programs).</li>
+      <li><strong>Academic transcripts</strong> — Grades 9–11, sealed and stamped by school.</li>
+      <li><strong>Passport copy</strong> — valid 12+ months.</li>
+      <li><strong>Personal statement</strong> — should emphasize teaching motivation, internship experience, and why EdUHK.</li>
+      <li><strong>Portfolio / evidence of teaching experience</strong> — letter from the English training school, lesson plans, photos, references. <strong>This is Vivian's biggest advantage</strong> — most IB applicants don't have teaching experience.</li>
+      <li><strong>Recommendation letters</strong> — from school counselor + from the English training school supervisor.</li>
+      <li><strong>Financial proof</strong> — bank statements showing ability to cover tuition + living (~HKD 240,000/yr).</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Application Timeline for Vivian</h3>
+    <table>
+      <thead><tr><th>When</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Now – Oct 2026</strong></td><td>Finalize HL/SL subjects. Confirm predicted IB score. Gather teaching portfolio evidence (letters, photos, references from training school). Draft personal statement.</td></tr>
+        <tr><td><strong>Nov 2026</strong></td><td>EdUHK applications open. Submit early — rolling basis. Upload predicted grades, transcripts, IELTS, personal statement, teaching portfolio.</td></tr>
+        <tr><td><strong>Dec 2026 – Feb 2027</strong></td><td>Interview invitation (if shortlisted). Prepare interview: teaching philosophy, why education, why EdUHK, demonstrate awareness of HK education system.</td></tr>
+        <tr><td><strong>Mar – May 2027</strong></td><td>Conditional offers typically issued. Accept offer + pay deposit. Apply for student visa via EdUHK (6–10 week processing).</td></tr>
+        <tr><td><strong>May 2027</strong></td><td>Application deadline (est. ~May 2027). <strong>Do not wait until deadline — rolling admissions mean places fill early.</strong></td></tr>
+        <tr><td><strong>Jul 2027</strong></td><td>IB results released. Upload final IB diploma to convert conditional → firm offer.</td></tr>
+        <tr><td><strong>Aug 2027</strong></td><td>Student e-visa issued by EdUHK. Apply for D-endorsement (逗留D签) at local PSB.</td></tr>
+        <tr><td><strong>Sept 2027</strong></td><td>Arrive in Hong Kong. Classes begin at Tai Po campus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── KEY INTEL ──────────────────────────────────────── -->
+  <h2>Key Intelligence from EdUHK Students</h2>
+  <div class="callout-yellow">
+    <h3>Notes from a Student Familiar with EdUHK Admissions</h3>
+    <ul>
+      <li><strong>Few IB students at EdUHK.</strong> Most non-local students apply using Gaokao or AP scores. IB applicants are relatively rare, which can work to Vivian's advantage — less competition in the IB pool.</li>
+      <li><strong>IB Diploma qualifies for general entrance</strong> — but different majors have varying admission standards. IEM likely has the lowest threshold (~26+); BA programs ~28+; education programs (flagship) are most competitive at ~30+. At IB ~36, Vivian clears all.</li>
+      <li><strong>IELTS 6.0 is strategic.</strong> Achieving 6.0 or higher may exempt Vivian from the University English course. Without it, all programs except English require this mandatory course. <strong>She already meets this at 6.0.</strong></li>
+      <li><strong>EdUHK is the #1 teacher education institution in HK.</strong> Education programs are the flagship — ranked 12th globally (QS Education Subject 2025). The most competitive and rewarding path.</li>
+      <li><strong>Self-Nomination Admissions Scheme</strong> — for applicants with exceptional talent in music, sports, STEM, or visual arts. Deadline ~May. Worth checking if Vivian has relevant talent.</li>
+      <li><strong>Non-local student cap raised to 50%</strong> starting 2027 entry (up from 40%). More seats available for international/mainland students.</li>
+    </ul>
+  </div>
+
+  <!-- ── ACTION PLAN ────────────────────────────────────── -->
+  <h2>Action Plan</h2>
+  <div class="callout-teal">
+    <h3>Next Steps</h3>
+    <ul>
+      <li><strong>Confirm HL/SL subjects.</strong> If Vivian takes English B HL and achieves Grade 4+, she meets the English requirement without IELTS — but having IELTS 6.0 as backup is wise.</li>
+      <li><strong>Build the teaching portfolio NOW.</strong> Collect: letter from English training school supervisor, lesson plans, teaching photos/videos, student feedback. This is her differentiator — most IB applicants have no teaching experience.</li>
+      <li><strong>Draft personal statement.</strong> Focus on: why teaching, why EdUHK, what she learned from the internship, career vision as a teacher.</li>
+      <li><strong>Choose 2 program preferences:</strong>
+        <ul>
+          <li>Choice 1: BA English Studies &amp; BEd (English Language) — best career match</li>
+          <li>Choice 2: BSocSc Psychology &amp; BEd (Early Childhood) — strong backup, same teacher qualification</li>
+        </ul>
+        If predicted scores uncertain, swap Choice 2 to BSc(IEM) &amp; BEd (Science) for a safer entry with teacher status.
+      </li>
+      <li><strong>Prepare for interview.</strong> EdUHK interviews all shortlisted applicants. Practice: teaching philosophy, HK education awareness, classroom scenarios.</li>
+      <li><strong>IELTS 6.0 already met</strong> — but confirm it's valid (scores valid for 2 years). If taken before Sept 2025, may need to retake before application.</li>
+      <li><strong>Financial planning.</strong> Total 5-year cost ~¥950K–1.1M. Lowest among HK universities for non-local students.</li>
+    </ul>
+  </div>
+
+  <!-- ── EMAIL SUMMARY ──────────────────────────────────── -->
+  <h2>Email-Ready Summary</h2>
+  <div class="email-box">College Plan — Vivian (2027 Entry)
+
+PREDICTED IB: ~36 | IELTS: 6.0 (target met)
+CAREER GOAL: Teacher
+EXPERIENCE: Teaching experience + summer internship at English training school for children
+TARGET: Education University of Hong Kong (EdUHK) — dream school
+
+EDUHK SNAPSHOT:
+- QS Education Subject: 12th globally, 4th in Asia (2025)
+- BEd graduate employment: 95.8% | Avg salary: HKD 34,931/month
+- Non-local tuition: HKD 180,000/yr (lowest among HK UGC universities)
+- 5-year total: ~¥950K–1.1M (best value in HK)
+- Non-local cap raised to 50% for 2027 entry — more seats available
+
+WHAT IS IEM?
+IEM = Bachelor of Science (Honours) in Integrated Environmental Management.
+It's a 4-year non-teaching program — NOT an education degree.
+Likely lowest IB threshold (~26+). Backup option only.
+If IEM is needed, the BSc(IEM) & BEd(Science) double degree (5 years) is better —
+still gives teacher qualification without needing a separate PGDE year.
+
+PROGRAM OPTIONS (2 choices allowed per application):
+
+CHOICE 1 (TARGET): BA English Studies & BEd (English Language)
+  - 5-year double degree → Registered Teacher (English)
+  - Direct match with Vivian's English teaching experience
+  - IB ~30+ competitive threshold; Vivian's ~36 clears comfortably
+  - JUPAS code: JS8004
+
+CHOICE 2 (TARGET): BSocSc Psychology & BEd (Early Childhood Education)
+  - 5-year double degree → Registered Teacher (ECE)
+  - Aligns with children teaching experience
+  - Same IB threshold; same 5-year duration
+  - JUPAS code: JS8006
+
+BACKUP (if scores drop): BSc(IEM) & BEd (Science)
+  - Still a 5-year double degree with full teacher qualification
+  - Likely lower IB threshold (~28+)
+  - JUPAS code: JS8011
+
+LAST RESORT: Standalone BSc(IEM)
+  - 4-year, IB ~26+, but NO teacher qualification
+  - Would need PGDE (1 extra year) to teach
+  - Wrong field — avoid unless absolutely necessary
+
+ADMISSIONS:
+- Route: Non-Local / International Qualifications (IB Diploma)
+- Apply: Direct via EdUHK online portal (www.eduhk.hk/acadprog/online)
+- Opens: ~Nov 2026 | Deadline: ~May 2027 (rolling — apply early!)
+- Fee: HKD 300 | Max 2 program choices
+- IB Institution Code: 004307
+- English req: IB English B HL Grade 4 / SL Grade 5, or IELTS 6.0
+- IELTS 6.0 exempts from mandatory University English course
+- Interview required for shortlisted applicants
+
+DOCUMENTS NEEDED:
+- IB predicted grades (send via IB org, code 004307)
+- IELTS certificate (6.0, no band below 5.5)
+- Transcripts (Grades 9–11)
+- Personal statement (teaching motivation, why EdUHK)
+- Teaching portfolio (letter from training school, lesson plans, references) ← KEY ADVANTAGE
+- Recommendation letters (counselor + training school supervisor)
+- Financial proof (~HKD 240,000/yr)
+
+TIMELINE:
+- Now–Oct 2026: Build teaching portfolio, draft personal statement
+- Nov 2026: Applications open — submit early (rolling basis)
+- Dec 2026–Feb 2027: Interview preparation
+- Mar–May 2027: Conditional offers, accept + pay deposit, apply visa
+- Jul 2027: IB results → convert conditional to firm
+- Sept 2027: Arrive HK, classes begin
+
+KEY INSIGHT:
+IB students are rare at EdUHK — most non-locals use Gaokao/AP.
+At IB ~36, Vivian is well above the average admitted IB score of 30.
+Her teaching experience is the differentiator — most IB applicants don't have it.
+Emphasize this heavily in personal statement and interview.</div>
+
+</div>
+</body>
+</html>

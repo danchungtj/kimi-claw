@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Dynasty Rookie Draft Blueprint — Half PPR, 1QB, 10-Team</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; margin: 0; padding: 0; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+    h1 { color: #e6edf3; font-size: 2.2rem; font-weight: 800; margin: 0 0 0.4rem 0; line-height: 1.2; }
+    h2 { color: #e6edf3; font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem 0; padding-top: 1.5rem; border-top: 1px solid #21262d; }
+    h3 { color: #e6edf3; font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 0.6rem 0; }
+    h4 { color: #e6edf3; font-size: 1rem; font-weight: 600; margin: 1rem 0 0.4rem 0; }
+    .subtitle { color: #8b949e; font-size: 1rem; margin: 0 0 1.5rem 0; font-style: italic; }
+    .meta { color: #6e7681; font-size: 0.8rem; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 2rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid #21262d; }
+    p { color: #c9d1d9; }
+    .lead { font-size: 1.05rem; color: #c9d1d9; background: rgba(0, 212, 170, 0.05); border-left: 3px solid #00d4aa; padding: 1rem 1.25rem; margin: 0 0 2rem 0; }
+
+    .pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin: 1rem 0 1.5rem 0; }
+    .pick { background: rgba(0, 212, 170, 0.08); border: 1px solid rgba(0, 212, 170, 0.3); border-radius: 8px; padding: 0.8rem 1rem; text-align: center; }
+    .pick .num { font-size: 1.6rem; font-weight: 800; color: #00d4aa; }
+    .pick .lbl { font-size: 0.8rem; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .settings-box { background: rgba(88, 166, 255, 0.05); border: 1px solid rgba(88, 166, 255, 0.2); border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 1.5rem 0; }
+    .settings-box h4 { color: #58a6ff; margin: 0 0 0.4rem 0; }
+    .settings-box ul { margin: 0.4rem 0 0 1.2rem; padding: 0; }
+
+    .tier-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; font-size: 0.92rem; }
+    .tier-table th, .tier-table td { padding: 0.5rem 0.65rem; text-align: left; border-bottom: 1px solid #21262d; }
+    .tier-table th { background: #161b22; color: #8b949e; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .tier-table tr:hover td { background: rgba(0, 212, 170, 0.04); }
+    .tier-table .pos { color: #8b949e; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; }
+    .tier-table .nfl { color: #6e7681; font-size: 0.85rem; }
+    .tier-table .note { font-size: 0.85rem; color: #8b949e; font-style: italic; }
+    .tier-table .user-row { background: rgba(255, 215, 0, 0.06); }
+    .tier-table .user-row td { border-bottom: 1px solid rgba(255, 215, 0, 0.3); }
+
+    .tier-header { display: inline-block; background: #00d4aa; color: #0d1117; font-weight: 800; padding: 0.2rem 0.7rem; border-radius: 4px; font-size: 0.85rem; margin: 1.2rem 0 0.6rem 0; }
+    .tier-1 { background: #00d4aa; }
+    .tier-2 { background: #58a6ff; }
+    .tier-3 { background: #d2a8ff; color: #0d1117; }
+    .tier-4 { background: #f0883e; }
+    .tier-5 { background: #6e7681; }
+
+    .recap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .recap { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.1rem 1.25rem; }
+    .recap .pick-num { display: inline-block; background: rgba(0, 212, 170, 0.2); color: #00d4aa; padding: 0.15rem 0.6rem; border-radius: 4px; font-size: 0.78rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .recap h4 { color: #e6edf3; margin: 0 0 0.4rem 0; }
+    .recap .pos-lbl { color: #8b949e; font-size: 0.85rem; margin-bottom: 0.4rem; display: block; }
+    .recap .target { background: rgba(0, 212, 170, 0.08); border-left: 2px solid #00d4aa; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.9rem; border-radius: 0 4px 4px 0; }
+    .recap .fallback { background: rgba(88, 166, 255, 0.05); border-left: 2px solid #58a6ff; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.9rem; border-radius: 0 4px 4px 0; }
+    .recap .avoid { background: rgba(255, 123, 114, 0.05); border-left: 2px solid #ff7b72; padding: 0.4rem 0.7rem; margin: 0.5rem 0; font-size: 0.9rem; border-radius: 0 4px 4px 0; }
+
+    .verdict-box { background: rgba(255, 215, 0, 0.05); border: 1px solid rgba(255, 215, 0, 0.25); border-radius: 8px; padding: 1.1rem 1.25rem; margin: 1.5rem 0; }
+    .verdict-box h4 { color: #ffd700; margin: 0 0 0.4rem 0; }
+    .verdict-box p { margin: 0.4rem 0 0 0; font-size: 0.95rem; }
+
+    .trap { background: rgba(255, 123, 114, 0.05); border-left: 3px solid #ff7b72; padding: 0.9rem 1.2rem; margin: 0.8rem 0; border-radius: 0 4px 4px 0; }
+    .trap h4 { color: #ff7b72; margin: 0 0 0.4rem 0; }
+    .trap p { margin: 0; color: #c9d1d9; font-size: 0.92rem; }
+
+    .sleeper { background: rgba(0, 212, 170, 0.05); border-left: 3px solid #00d4aa; padding: 0.9rem 1.2rem; margin: 0.8rem 0; border-radius: 0 4px 4px 0; }
+    .sleeper h4 { color: #00d4aa; margin: 0 0 0.4rem 0; }
+    .sleeper p { margin: 0; color: #c9d1d9; font-size: 0.92rem; }
+
+    .source-list { font-size: 0.88rem; }
+    .source-list li { margin-bottom: 0.4rem; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { color: #79c0ff; text-decoration: underline; }
+    .back-link { color: #8b949e; font-size: 0.85rem; }
+    .back-link:hover { color: #00d4aa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="../../index.html" class="back-link">← Back to Research</a>
+
+    <h1>2026 Dynasty Rookie Draft Blueprint</h1>
+    <p class="subtitle">A pick-by-pick guide for a 10-team, 1QB, Half PPR league — informed by expert consensus, Matt Harmon's YPRR data, and landing spot analysis</p>
+    <p class="meta">Sourced from FantasyPros, RotoBaller, CBS Sports, Draft Sharks, NBC Sports, ESPN, Dynasty Nerds · 12 sources cited · Last updated 2026-06-05</p>
+
+    <div class="lead">
+      The 2026 NFL Draft has come and gone. Dynasty rookie drafts are firing off in June. This page maps the consensus 2026 dynasty rookie board to your specific five picks (1.04, 3.04, 3.06, 4.04, 4.04) and shows your own YPRR-based research alongside the broader market rankings so you can spot where the public is over- or under-valuing a player relative to your view.
+    </div>
+
+    <div class="settings-box">
+      <h4>Your League Settings</h4>
+      <ul>
+        <li><strong>Format:</strong> Half PPR, 1QB, IDP not in play</li>
+        <li><strong>Teams:</strong> 10</li>
+        <li><strong>Draft picks:</strong> 1.04 · 3.04 · 3.06 · 4.04 · 4.04 (5 picks total)</li>
+        <li><strong>Positions in scope:</strong> WR, RB, TE, QB only — no kickers or defenses</li>
+        <li><strong>Your draft board to evaluate:</strong> Matt Harmon's YPRR-based WR rankings (Rounds 1–2 of your notes), against the consensus market</li>
+      </ul>
+    </div>
+
+    <h2>Your Picks at a Glance</h2>
+    <div class="pick-grid">
+      <div class="pick"><div class="num">1.04</div><div class="lbl">Round 1</div></div>
+      <div class="pick"><div class="num">3.04</div><div class="lbl">Round 3</div></div>
+      <div class="pick"><div class="num">3.06</div><div class="lbl">Round 3</div></div>
+      <div class="pick"><div class="num">4.04</div><div class="lbl">Round 4</div></div>
+      <div class="pick"><div class="num">4.04</div><div class="lbl">Round 4</div></div>
+    </div>
+
+    <p>You have a long gap (Round 1 to Round 3). That's the most important structural fact for your draft — you <strong>must leave Round 1 with a player who can carry value alone for two rounds</strong>. A tier-break WR or the workhorse RB is far more valuable to you than to a team with picks 1.04 and 2.04 back-to-back.</p>
+
+    <h2>Your YPRR Board vs. The Market</h2>
+    <p>Your research in <a href="plans/Rooke%20Drraft%20Rankings%20for%20Fantasy%20Football%20(Dynasty).md" target="_blank">Rooke Drraft Rankings for Fantasy Football (Dynasty).md</a> ranks WRs by Matt Harmon's YPRR model. The big takeaway from that work: <strong>Carnell Tate and Makai Lemon form their own tier, with no coverage weakness</strong> (3.00+ YPRR vs both man and zone). Your board has Tate at #1, Lemon at #2, Omar Cooper at #3, Brazzell at #4. The market broadly agrees with the top of your board, with two notable disagreements:</p>
+
+    <h3>Where your YPRR model and the consensus differ</h3>
+    <table class="tier-table">
+      <thead>
+        <tr><th>Player</th><th>Your YPRR Rank</th><th>Consensus Rank</th><th>Verdict</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Carnell Tate</strong> <span class="nfl">(Tennessee Titans)</span></td>
+          <td>1</td>
+          <td>1.02 (WR1 overall)</td>
+          <td class="note">Aligned — consensus 1.02, you have him as the top WR.</td>
+        </tr>
+        <tr>
+          <td><strong>Makai Lemon</strong> <span class="nfl">(Philadelphia Eagles)</span></td>
+          <td>2</td>
+          <td>1.03 (WR2 overall)</td>
+          <td class="note">Aligned — landing spot boosts him, A.J. Brown traded.</td>
+        </tr>
+        <tr>
+          <td><strong>Jordyn Tyson</strong> <span class="nfl">(New Orleans Saints)</span></td>
+          <td>7 (you had him at 5 with ACL flag)</td>
+          <td>1.04 — 1.05</td>
+          <td class="note"><strong>Consensus has him above your model.</strong> Kellen Moore's quick game suits him; elite contested catch. <strong>Important for you at 1.04.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>KC Concepcion</strong> <span class="nfl">(Cleveland Browns)</span></td>
+          <td>6</td>
+          <td>2.01 — 2.03</td>
+          <td class="note">Slight disagreement. Your YPRR rank (#6 WR) puts him Round 1; consensus has him Round 2.</td>
+        </tr>
+        <tr>
+          <td><strong>Jadarian Price</strong> <span class="nfl">(Seattle Seahawks)</span></td>
+          <td>n/a in your board (RB)</td>
+          <td>1.05 — 1.06</td>
+          <td class="note"><strong>Reaches at 1.04 in your league (10-team) is rare; the top 3 RBs and top 2 WRs may all be gone by 1.04.</strong> See "What 1.04 looks like".</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2026 Consensus Dynasty Rookie Top 50 (1QB, Half PPR)</h2>
+    <p>Synthesized from FantasyPros ECR, RotoBaller Top 100 (post-draft May/June updates), CBS Sports roundtable, Draft Sharks, NBC Sports, ESPN Mike Clay, Dynasty Nerds. ADP = average pick across recent June drafts. For 10-team 1QB, the 1.04 falls in the range of pick 31 overall.</p>
+
+    <span class="tier-header tier-1">Tier 1 — Cornerstones (1.01 – 1.04 territory)</span>
+    <table class="tier-table">
+      <thead>
+        <tr><th>#</th><th>Player</th><th>Pos</th><th>NFL Team</th><th>Pick Range</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Jeremiyah Love</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">Arizona Cardinals</td>
+          <td>1.01 lock</td>
+          <td class="note">Top-3 pick, 4.36u 40, 23 15+ yard runs, 52.9% breakaway rate, pass-catcher. The 1.01 in 97% of drafts.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Carnell Tate</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Tennessee Titans</td>
+          <td>1.02</td>
+          <td class="note">51-875-9 in 2025, 17.2 YPC, elite ball skills, YPRR king at 3.52.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Makai Lemon</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Philadelphia Eagles</td>
+          <td>1.03</td>
+          <td class="note">Eagles traded up for him at 20; A.J. Brown traded to NE. Slot alpha role from day one.</td>
+        </tr>
+        <tr class="user-row">
+          <td>4</td>
+          <td><strong>Jordyn Tyson</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">New Orleans Saints</td>
+          <td>1.04 — 1.05</td>
+          <td class="note"><strong>Available at 1.04. Kellen Moore's slot-heavy scheme is perfect for him. Some 4.63 YPRR games. ACL concern, but consensus slot.</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <span class="tier-header tier-2">Tier 2 — Strong Dynasty Assets (1.05 – 2.05)</span>
+    <table class="tier-table">
+      <thead>
+        <tr><th>#</th><th>Player</th><th>Pos</th><th>NFL Team</th><th>Pick Range</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5</td>
+          <td><strong>Jadarian Price</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">Seattle Seahawks</td>
+          <td>1.05 — 1.06</td>
+          <td class="note">Pick 32. Kenneth Walker left; Charbonnet recovering. Path to early lead role.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Fernando Mendoza</strong></td>
+          <td class="pos">QB</td>
+          <td class="nfl">Las Vegas Raiders</td>
+          <td>1.06 — 1.08 (1QB drops him)</td>
+          <td class="note">Klint Kubiak's scheme. Brock Bowers target. In 1QB he's 2nd-round value.</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>KC Concepcion</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Cleveland Browns</td>
+          <td>2.01 — 2.03</td>
+          <td class="note">Elite route runner, especially vs man. YPRR 2.46. Slot weapon.</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>De'Zhaun Stribling</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">San Francisco 49ers</td>
+          <td>2.01 — 2.04</td>
+          <td class="note">Pick 33, 6'2" 200, 7.4 YAC. Behind McLaurin-thin depth chart in some mocks (SF room actually competitive).</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>Kenyon Sadiq</strong></td>
+          <td class="pos">TE</td>
+          <td class="nfl">New York Jets</td>
+          <td>2.03 — 2.05</td>
+          <td class="note">Oregon, 4-star. Mid-Round 1 NFL capital. TE1 of the class, but short-term volume crowded.</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>Denzel Boston</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Cleveland Browns (Washington in mocks)</td>
+          <td>2.04 — 2.06</td>
+          <td class="note">Boom/bust WR2; big-play dependent. 77% contested-catch winner, but zone weakness.</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td><strong>Eli Stowers</strong></td>
+          <td class="pos">TE</td>
+          <td class="nfl">Philadelphia Eagles</td>
+          <td>2.05 — 2.08</td>
+          <td class="note">TE2 of the class. Behind Goedert short-term, but upside is there.</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td><strong>Omar Cooper Jr.</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">New York Jets</td>
+          <td>2.04 — 2.07</td>
+          <td class="note">Zone-beating specialist, 3.15 YPRR vs zone. Your YPRR board had him WR3.</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td><strong>Chris Bell</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Miami Dolphins</td>
+          <td>2.06 — 2.09</td>
+          <td class="note">ACL risk. YPRR 2.55, profile is intriguing when healthy.</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td><strong>Jonah Coleman</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">Denver Broncos</td>
+          <td>2.07 — 2.10</td>
+          <td class="note">Was on pace for 1,044/21 before injury. Sleeper RB2 upside.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <span class="tier-header tier-3">Tier 3 — Solid Depth (2.10 – 3.10)</span>
+    <table class="tier-table">
+      <thead>
+        <tr><th>#</th><th>Player</th><th>Pos</th><th>NFL Team</th><th>Pick Range</th><th>Note</th></th>
+      </thead>
+      <tbody>
+        <tr>
+          <td>15</td>
+          <td><strong>Zachariah Branch</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Atlanta Falcons</td>
+          <td>2.10 — 3.02</td>
+          <td class="note">4.35 40, 38" vertical. Slot gadget. 81-811-6 final year at Georgia.</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td><strong>Malachi Fields</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">New York Giants</td>
+          <td>2.10 — 3.04</td>
+          <td class="note">Your YPRR board had him WR10. Volume and target share matter more than efficiency in a thin NYG room.</td>
+        </tr>
+        <tr>
+          <td>17</td>
+          <td><strong>Emmett Johnson</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">Kansas City Chiefs</td>
+          <td>2.10 — 3.04</td>
+          <td class="note">1,451 yards, 12 TDs, 22.4 age. Andy Reid scheme, handcuff/spot start upside.</td>
+        </tr>
+        <tr>
+          <td>18</td>
+          <td><strong>Elijah Sarratt</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Baltimore Ravens</td>
+          <td>3.01 — 3.04</td>
+          <td class="note">Designated man-beater. Your YPRR board had him WR11. Ravens target competition real.</td>
+        </tr>
+        <tr>
+          <td>19</td>
+          <td><strong>Ted Hurst</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Tampa Bay Buccaneers</td>
+          <td>3.02 — 3.05</td>
+          <td class="note">Pick 84 (3rd round), 6'3" 206, vertical speed. Crowded depth chart with Evans/Godwin.</td>
+        </tr>
+        <tr>
+          <td>20</td>
+          <td><strong>Chris Brazzell II</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Carolina Panthers</td>
+          <td>3.03 — 3.06</td>
+          <td class="note">3rd-round capital, 6'5, vertical specialist. Bryce Young's volume is the cap. <strong>Available at your 3.04.</strong></td>
+        </tr>
+        <tr>
+          <td>21</td>
+          <td><strong>Mike Washington Jr.</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">Las Vegas Raiders</td>
+          <td>3.03 — 3.07</td>
+          <td class="note">Behind Jeanty but in a high-powered offense. Pure handcuff value.</td>
+        </tr>
+        <tr>
+          <td>22</td>
+          <td><strong>Carson Beck</strong></td>
+          <td class="pos">QB</td>
+          <td class="nfl">(team varies)</td>
+          <td>3.05 — 3.10</td>
+          <td class="note">11,725 career yards, 88 TDs. 1QB pushes him to Round 3. Drafted in Round 3 of NFL Draft.</td>
+        </tr>
+        <tr>
+          <td>23</td>
+          <td><strong>Antonio Williams</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Washington Commanders</td>
+          <td>3.06 — 3.10</td>
+          <td class="note">Your YPRR board had him WR8. Slot role in thin WAS room behind McLaurin. 2.27 YPRR, 44.44% success vs man. <strong>Available at your 3.06.</strong></td>
+        </tr>
+        <tr>
+          <td>24</td>
+          <td><strong>Deion Burks</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Indianapolis Colts</td>
+          <td>3.07 — 4.02</td>
+          <td class="note">Your YPRR board flagged him as an "Athletic Question Mark." 1.30 YPRR vs zone, 1.98 vs man. Avoid.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <span class="tier-header tier-4">Tier 4 — Lottery Tickets (3.10 – 4.10)</span>
+    <table class="tier-table">
+      <thead>
+        <tr><th>#</th><th>Player</th><th>Pos</th><th>NFL Team</th><th>Pick Range</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>25</td>
+          <td><strong>Ty Simpson</strong></td>
+          <td class="pos">QB</td>
+          <td class="nfl">Detroit Lions (behind Stafford)</td>
+          <td>3.10 — 4.04</td>
+          <td class="note">Stash only. Won't play for at least a year behind Stafford. Big expert-over-ADP value.</td>
+        </tr>
+        <tr>
+          <td>26</td>
+          <td><strong>Nicholas Singleton</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">Tennessee Titans</td>
+          <td>3.10 — 4.04</td>
+          <td class="note">5th-round capital, but Tony Pollard in contract year + Spears as 3rd-down. Path to work.</td>
+        </tr>
+        <tr>
+          <td>27</td>
+          <td><strong>Germie Bernard</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">Pittsburgh Steelers</td>
+          <td>4.01 — 4.05</td>
+          <td class="note">64-862-7. 1.5% drop rate, 6.2 YAC/reception. Some rankers have him Round 1. <strong>Available at your 4.04.</strong></td>
+        </tr>
+        <tr>
+          <td>28</td>
+          <td><strong>Kaelon Black</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">(varies)</td>
+          <td>4.01 — 4.06</td>
+          <td class="note">Mid-round capital. RB3/4 with handcuff upside if he lands behind a workhorse.</td>
+        </tr>
+        <tr>
+          <td>29</td>
+          <td><strong>Bryce Lance</strong></td>
+          <td class="pos">WR</td>
+          <td class="nfl">New Orleans Saints</td>
+          <td>4.04 — 4.09</td>
+          <td class="note">Pick 136, 6'3" 204, 4.34 40, brother of Trey. 1,000-yard back-to-back seasons in FCS. Speculative.</td>
+        </tr>
+        <tr>
+          <td>30</td>
+          <td><strong>Adam Randall</strong></td>
+          <td class="pos">RB</td>
+          <td class="nfl">Baltimore Ravens</td>
+          <td>4.05 — 4.10</td>
+          <td class="note">Round 5 capital. Good landing spot. Henry/Derrick Hill veterans ahead of him.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <span class="tier-header tier-5">Tier 5 — Deep Sleepers & Stashes (5.01+)</span>
+    <table class="tier-table">
+      <thead>
+        <tr><th>#</th><th>Player</th><th>Pos</th><th>NFL Team</th><th>Pick Range</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>31+</td>
+          <td>Kevin Coleman Jr. (MIA), Malik Benson (LV), Kacmarek (MIA), Kaytron Allen (WAS)</td>
+          <td class="pos">WR/TE/RB</td>
+          <td class="nfl">Various</td>
+          <td>5.01+</td>
+          <td class="note">Late-round dart throws. Kaytron Allen: 6th round, 187th pick, in a good WAS situation.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Pick-by-Pick Plan for Your 5 Picks</h2>
+
+    <div class="recap-grid">
+      <div class="recap">
+        <span class="pick-num">Pick 1.04</span>
+        <h4>Jordyn Tyson, WR, Saints</h4>
+        <span class="pos-lbl">Primary target — strong consensus 1.04</span>
+        <p>Tyson is the consensus 1.04 in 1QB. Kellen Moore's slot-heavy scheme has historically created a "printing factory" for slot receivers (Keenan Allen, etc.). His contested catch is elite. The ACL flag is real, but the talent and scheme are too strong to pass on at this slot.</p>
+        <div class="target"><strong>Target:</strong> Jordyn Tyson, WR (Saints)</div>
+        <div class="fallback"><strong>Fallback:</strong> KC Concepcion, WR (Browns) — your YPRR model rates him higher than consensus (WR6 in your board). If he slips past the top 3, he offers real Tier 1 upside at 1.04.</div>
+        <div class="fallback"><strong>Fallback 2:</strong> Jadarian Price, RB (Seahawks) — only if both WRs are gone. Bellcow profile.</div>
+        <div class="avoid"><strong>Avoid:</strong> Reaching on a QB at 1.04 in 1QB is a mistake. Fernando Mendoza goes 1.06–1.08; let someone else overpay.</div>
+      </div>
+
+      <div class="recap">
+        <span class="pick-num">Pick 3.04</span>
+        <h4>Chris Brazzell II, WR, Panthers</h4>
+        <span class="pos-lbl">Primary target — vertical X receiver with size</span>
+        <p>You have a long wait between Round 1 and Round 3 (24 picks). At 3.04 you need a player who can become a real asset by Year 2, not a handcuff. Brazzell has 6'5 frame, 17.2 YPC, contested-catch profile. The Carolina depth chart is thin (McMillan, Coker), and 3rd-round capital means he plays early.</p>
+        <div class="target"><strong>Target:</strong> Chris Brazzell II, WR (Panthers)</div>
+        <div class="fallback"><strong>Fallback:</strong> Ted Hurst, WR (Buccaneers) — 6'3", vertical, but crowded depth chart in TB (Evans, Godwin, Egbuka). Lower upside floor.</div>
+        <div class="fallback"><strong>Fallback 2:</strong> Malachi Fields, WR (Giants) — your YPRR board had him WR10. With thin NYG depth chart, volume is more likely than efficiency, but the role is real.</div>
+        <div class="avoid"><strong>Avoid:</strong> Mike Washington Jr., RB (Raiders) — pure handcuff behind Jeanty. Don't burn a Round 3 pick on a handcuff in 10-team.</div>
+      </div>
+
+      <div class="recap">
+        <span class="pick-num">Pick 3.06</span>
+        <h4>Antonio Williams, WR, Commanders</h4>
+        <span class="pos-lbl">Primary target — your YPRR model loves him</span>
+        <p>Your YPRR board had Antonio Williams at WR8. He's a slot specialist with elite route running (2.27 YPRR, 44.44% success vs man) and a clear path to targets in Washington (behind McLaurin in a thin room). The 3.06 slot fits his consensus range perfectly.</p>
+        <div class="target"><strong>Target:</strong> Antonio Williams, WR (Commanders)</div>
+        <div class="fallback"><strong>Fallback:</strong> Carson Beck, QB — if you don't have a young QB on your roster, Beck is a 1QB stash. Won't start Year 1 in most cases, but has the arm talent.</div>
+        <div class="fallback"><strong>Fallback 2:</strong> Emmett Johnson, RB (Chiefs) — handcuff/spot-start upside. Andy Reid + 1,451 college yards.</div>
+        <div class="avoid"><strong>Avoid:</strong> Deion Burks, WR (Colts) — your own YPRR model flagged him as the "Athletic Question Mark." 1.30 YPRR vs zone is a serious red flag.</div>
+      </div>
+
+      <div class="recap">
+        <span class="pick-num">Pick 4.04 (Pick 1)</span>
+        <h4>Germie Bernard, WR, Steelers</h4>
+        <span class="pos-lbl">Primary target — high-floor WR3 with PPR profile</span>
+        <p>Bernard is a consensus Round 1 WR in some rankers' eyes. Crisp routes, 1.5% drop rate, 6.2 YAC/reception, 17 forced missed tackles. He's the third WR in Pittsburgh behind DK Metcalf and Michael Pittman Jr., but his floor is high. At 4.04 in 10-team, that's good value.</p>
+        <div class="target"><strong>Target:</strong> Germie Bernard, WR (Steelers)</div>
+        <div class="fallback"><strong>Fallback:</strong> Ty Simpson, QB (Lions) — stash behind Stafford. Long play, but cheap.</div>
+        <div class="fallback"><strong>Fallback 2:</strong> Nicholas Singleton, RB (Titans) — handcuff value if Tony Pollard leaves. Modest ceiling.</div>
+        <div class="avoid"><strong>Avoid:</strong> Reaching for a TE here. Kenyon Sadiq and Eli Stowers go in Round 2; no TE worth a 4.04 in 1QB.</div>
+      </div>
+
+      <div class="recap">
+        <span class="pick-num">Pick 4.04 (Pick 2)</span>
+        <h4>Bryce Lance, WR, Saints</h4>
+        <span class="pos-lbl">Primary target — high-upside lottery ticket</span>
+        <p>You're doubling up at 4.04 because that's your two picks. The Saints already have Tyson, so Lance has a different path — the 4.34 40 speed gives him a clear role as a deep threat. With 1,000-yard back-to-back seasons in FCS, the production profile is real even if the level was lower. Pure upside play.</p>
+        <div class="target"><strong>Target:</strong> Bryce Lance, WR (Saints)</div>
+        <div class="fallback"><strong>Fallback:</strong> Adam Randall, RB (Ravens) — good scheme, decent capital. RB3 with handcuff upside.</div>
+        <div class="fallback"><strong>Fallback 2:</strong> Kaytron Allen, RB (Commanders) — 6th-round pick, but the Washington situation is good. Lotto ticket.</div>
+        <div class="avoid"><strong>Avoid:</strong> Reaching on QB like Jaxson Dart or Shedeur Sanders here. They're stash plays, not Round 4 picks, in 1QB.</div>
+      </div>
+    </div>
+
+    <div class="verdict-box">
+      <h4>Final Blueprint</h4>
+      <p><strong>Round 1:</strong> Jordyn Tyson, WR (Saints) — Tier 1 talent, scheme fit, contested-catch elite.<br>
+      <strong>Round 3 (3.04):</strong> Chris Brazzell II, WR (Panthers) — big-frame X receiver, thin depth chart.<br>
+      <strong>Round 3 (3.06):</strong> Antonio Williams, WR (Commanders) — your YPRR model, slot PPR value.<br>
+      <strong>Round 4 (4.04 #1):</strong> Germie Bernard, WR (Steelers) — PPR floor, contested catch, high floor.<br>
+      <strong>Round 4 (4.04 #2):</strong> Bryce Lance, WR (Saints) — lottery speed, family pedigree.</p>
+    </div>
+
+    <h2>Big Strategic Decisions for Your League</h2>
+
+    <div class="sleeper">
+      <h4>Your team is WR-heavy in this plan (5 of 5 picks are WRs). Is that right for you?</h4>
+      <p>That's the natural outcome of your draft slot (1.04 + late Rounds 3-4) in a 2026 class where the WR tier is deep into Round 3 and the RBs thin out fast after Price. If your roster is already WR-strong, swap one of the Round 3/4 picks for Emmett Johnson (RB handcuff) or Carson Beck (QB stash). The board is positional-value-driven; your roster composition should drive the swap, not the class.</p>
+    </div>
+
+    <div class="sleeper">
+      <h4>You have a Round 2 void. Should you trade back into Round 2?</h4>
+      <p>In 10-team, the cost to buy into Round 2 (a 2027 first + a 3.04) is steep. The Tier 2 players (Stribling, Kenyon Sadiq, Concepcion if you didn't take him at 1.04, Denzel Boston) are tempting, but you've got a Round 1 + 3 picks in Rounds 3-4. The volume of picks in Rounds 3-4 means you can absorb a Tier 2 player slipping to 3.04. <strong>Recommendation: stand pat unless someone offers 2.04 for your 3.04 + a future 2nd.</strong></p>
+    </div>
+
+    <div class="trap">
+      <h4>Trap: Reaching on Fernando Mendoza at 1.04 in 1QB</h4>
+      <p>Mendoza is the QB1 in 2026, but in 1QB he falls to 1.06–1.08 in most mocks. If you take him at 1.04, you lose Tier 1 WR value. In 1QB, <strong>the only QBs worth reaching on are the ones you can start Week 1</strong>. Mendoza in Vegas could be that, but Klint Kubiak's scheme + the Raiders' WR room is unproven. Don't reach on a QB when a Tier 1 WR is on the board.</p>
+    </div>
+
+    <div class="trap">
+      <h4>Trap: Taking both TEs (Sadiq + Stowers) in the same draft</h4>
+      <p>TEs are scarce in 1QB scoring and the Tier 1/2 of this class (Sadiq, Stowers) are the only ones with real upside. But in 10-team, you can usually start a single TE and the difference between a top-5 TE and a TE10 is small enough that burning two picks on the position is wasteful. Take at most one. Sadiq at 2.05 is fair value; Stowers at 2.08 is fair value; both is overkill.</p>
+    </div>
+
+    <h2>How Your YPRR Research Compares to the Market</h2>
+    <p>Your pre-draft YPRR model (Matt Harmon data) was broadly correct on the top of the class, with two notable market disagreements that are useful for your draft:</p>
+    <ol>
+      <li><strong>You had Jordyn Tyson at WR5, market has him at WR3.</strong> The market is right — Kellen Moore's scheme plus his contested catch rate has pushed him up. The ACL is the only thing keeping him from WR1. He should be your Round 1 target.</li>
+      <li><strong>You had Deion Burks at WR12 (last), market has him at WR24.</strong> Both your model and the market agree he's a risk. He should not be drafted in your league.</li>
+    </ol>
+
+    <h2>Sources</h2>
+    <ul class="source-list">
+      <li>FantasyPros — <a href="https://www.fantasypros.com/2026/05/dynasty-rookie-draft-rankings-tiers-2026-fantasy-football/" target="_blank">Dynasty Rookie Draft Rankings & Tiers (2026 Fantasy Football)</a></li>
+      <li>FantasyPros — <a href="https://www.fantasypros.com/2026/06/dynasty-rookie-draft-rankings-tiers-2026-fantasy-football-sadiq-concepcion/" target="_blank">Dynasty Rookie Draft Rankings & Tiers (June 4, 2026 update)</a></li>
+      <li>FantasyPros — <a href="https://www.fantasypros.com/2026/05/dynasty-rookie-draft-rankings-2026-fantasy-football-jeremiyah-love/" target="_blank">Dynasty Rookie Draft Rankings — Jeremiyah Love profile</a></li>
+      <li>FantasyPros — <a href="https://www.fantasypros.com/2026/05/superflex-dynasty-rookie-adp-analysis-tiers-values-sleepers-2026/" target="_blank">Superflex Dynasty Rookie ADP Analysis: Tiers, Values & Sleepers</a></li>
+      <li>RotoBaller — <a href="https://www.rotoballer.com/2026-dynasty-rookie-rankings-for-fantasy-football-june-updates/1870768" target="_blank">Updated Dynasty Rookie Rankings (June 2026): KC Concepcion, Jadarian Price, Denzel Boston, Germie Bernard, Carnell Tate</a></li>
+      <li>RotoBaller — <a href="https://www.rotoballer.com/dynasty-rookie-running-back-rankings-for-fantasy-football-post-nfl-draft-2026/1860926" target="_blank">2026 Dynasty Rookie Running Back Rankings</a></li>
+      <li>CBS Sports — <a href="https://new.cbssports.com/fantasy/football/news/fantasy-football-2026-dynasty-rookie-rankings-roundtable/" target="_blank">Fantasy Football 2026: Dynasty Rookie Rankings Roundtable</a></li>
+      <li>CBS Sports — <a href="https://www.cbssports.com/fantasy/football/news/updated-2026-dynasty-fantasy-football-rookie-top-50/" target="_blank">2026 Dynasty Fantasy Football Rookie Top 50 (Superflex)</a></li>
+      <li>Draft Sharks — <a href="https://www.draftsharks.com/dynasty-rankings/rookies" target="_blank">2026 Dynasty Rookie Rankings</a></li>
+      <li>Draft Sharks — <a href="https://www.draftsharks.com/article/dynasty-rookie-draft-pick-tiers" target="_blank">The 2026 Rookie Dynasty Tier List: Because Rankings Lie</a></li>
+      <li>Draft Sharks — <a href="https://www.draftsharks.com/article/dynasty-rookie-mock-draft" target="_blank">2026 Dynasty Rookie Mock Draft (1-QB): Jeremiyah Love … Then What?</a></li>
+      <li>Draft Sharks — <a href="https://www.draftsharks.com/dynasty-rankings/wr/rookies/half-ppr" target="_blank">Dynasty Half-PPR Rookie WR Rankings 2026</a></li>
+      <li>NBC Sports — <a href="https://www.nbcsports.com/fantasy/football/news/2026-nfl-rookie-running-back-dynasty-rankings-jeremiyah-love-runs-away-with-the-rb1-crown" target="_blank">2026 NFL Rookie Running Back Dynasty Rankings: Jeremiyah Love runs away with the RB1 crown</a></li>
+      <li>NBC Sports — <a href="https://www.nbcsports.com/fantasy/football/news/2025-nfl-rookie-report-final-words-on-this-seasons-rookies" target="_blank">Matthew Berry's 2025 Dynasty Rookie Rankings (cam ward context)</a></li>
+      <li>ESPN — <a href="http://www.espn.com/ffl/story/_/id/15698900/crossDomain" target="_blank">Mike Clay's Fantasy Football Dynasty and Rookie Rankings (April 27, 2026)</a></li>
+      <li>Dynasty Nerds — <a href="https://www.dynastynerds.com/uncategorized/1st-round-adp-release/" target="_blank">1st Round 2026 NFL Draft Rookies | New ADP Release</a></li>
+      <li>PFF — <a href="https://www.pff.com/news/fantasy-football-2026-top-60-dynasty-rookie-1qb-rankings" target="_blank">Fantasy Football 2026: Top 60 Dynasty Rookie 1QB Rankings</a></li>
+      <li>Brainyballers — <a href="https://brainyballers.com/2026-nfl-draft-first-round-recap-dynasty-fantasy-impact/" target="_blank">2026 NFL Draft First Round Recap: Dynasty Fantasy Impact</a></li>
+      <li>CBS Sports — <a href="https://www.cbssports.com/fantasy/football/news/eagles-draft-makai-lemon-fantasy-football-outlook/" target="_blank">Eagles stop draft fall for Makai Lemon: Fantasy outlook</a></li>
+      <li>CBS Sports — <a href="https://www.cbssports.com/fantasy/football/news/2026-nfl-draft-jadarian-price-lands-in-seattle/" target="_blank">2026 NFL Draft: Jadarian Price lands in Seattle</a></li>
+      <li>FanDuel — <a href="https://www.fanduel.com/research/dynasty-fantasy-football-rookie-rankings-for-2026-rookie-drafts" target="_blank">Dynasty Fantasy Football Rookie Rankings for 2026 Rookie Drafts</a></li>
+      <li>SI — <a href="https://www.si.com/fantasy/nfl-draft-fantasy-rookie-running-back-rankings-2026" target="_blank">NFL Draft Fantasy Rookie Running Back Rankings 2026</a></li>
+      <li>SI — <a href="https://www.si.com/fantasy/rookie-only-fantasy-football-mock-draft-2026" target="_blank">Rookie-Only Fantasy Football Mock Draft 2026</a></li>
+      <li>Your pre-draft research — <a href="plans/Rooke%20Drraft%20Rankings%20for%20Fantasy%20Football%20(Dynasty).md" target="_blank">Rooke Drraft Rankings for Fantasy Football (Dynasty).md</a> (Matt Harmon YPRR model, in-repo)</li>
+    </ul>
+  </div>
+</body>
+</html>

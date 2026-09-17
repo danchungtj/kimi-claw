@@ -1,0 +1,1275 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poker Math Quick Reference — Texas Hold'em</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    :root {
+      --felt: #0b3d2e;
+      --felt-light: #145040;
+      --cream: #f4f1ea;
+      --gold: #d4a84b;
+      --red-suit: #e53935;
+      --black-suit: #1a1a1a;
+      --border: #214d3c;
+    }
+
+    body {
+      background: var(--felt);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container {
+      max-width: 900px;
+    }
+
+    a { color: var(--gold); }
+
+    h1 {
+      color: var(--gold);
+      font-size: 2rem;
+    }
+
+    h2 {
+      color: var(--gold);
+      border-color: var(--border);
+      margin-top: 2.5rem;
+    }
+
+    h3 {
+      color: var(--cream);
+      margin-top: 1.75rem;
+    }
+
+    .subtitle {
+      color: #a8c5b8;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-line {
+      color: #7fb59a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    th, td {
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--felt-light);
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    td.num {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #a8c5b8;
+      margin-top: -1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Cards */
+    .hand {
+      display: inline-flex;
+      gap: 0.35rem;
+      align-items: center;
+      margin: 0 0.35rem 0 0;
+      vertical-align: middle;
+    }
+
+    .card {
+      width: 2.2rem;
+      height: 3rem;
+      background: #fff;
+      border-radius: 0.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.2rem 0;
+      font-size: 0.85rem;
+      line-height: 1;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+      font-weight: 700;
+    }
+
+    .card.red { color: var(--red-suit); }
+    .card.black { color: var(--black-suit); }
+
+    .card .rank { font-size: 0.75rem; }
+    .card .suit { font-size: 1rem; line-height: 0.8; }
+
+    .example {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: rgba(0,0,0,0.15);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .example-label {
+      color: #a8c5b8;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Calculator */
+    .calc {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1rem;
+    }
+
+    .calc-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      flex: 1 1 140px;
+    }
+
+    .calc-group label {
+      font-size: 0.8rem;
+      color: #a8c5b8;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .calc-group input,
+    .calc-group select {
+      padding: 0.5rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--felt);
+      color: var(--cream);
+      font-size: 1rem;
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .calc-result {
+      background: var(--felt-light);
+      border-radius: 8px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .calc-result .value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .calc-result .label {
+      font-size: 0.75rem;
+      color: #a8c5b8;
+      margin-top: 0.25rem;
+    }
+
+    .back-link { color: #7fb59a; }
+    .back-link:hover { color: var(--gold); }
+
+    .toc {
+      background: rgba(0,0,0,0.15);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .toc ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(6, auto);
+      grid-auto-flow: column;
+      gap: 0.35rem 1rem;
+    }
+
+    .toc a {
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    .table-wrap.compact table { font-size: 0.82rem; }
+    .table-wrap.compact th,
+    .table-wrap.compact td { padding: 0.5rem 0.6rem; }
+
+    /* === Flop Defense (opponent range bars) === */
+    :root {
+      --c-overpair: #9b5de5;
+      --c-toppair: #f1c40f;
+      --c-midpair: #e0a458;
+      --c-monster: #00b4a6;
+      --c-nuts: #43d17a;
+      --c-flushdraw: #4d9de0;
+      --c-straightdraw: #77c6c0;
+      --c-combo: #e76f51;
+      --c-air: #6c7a6f;
+    }
+
+    .flop-block { margin-bottom: 1.4rem; }
+    .flop-head {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 0.6rem; margin-bottom: 0.45rem;
+    }
+    .flop-name { color: var(--gold); font-weight: 600; }
+    .flop-take { color: #a8c5b8; font-size: 0.85rem; font-style: italic; margin-left: auto; }
+    .bar {
+      display: flex; width: 100%; height: 2.1rem;
+      border-radius: 6px; overflow: hidden;
+      border: 1px solid var(--border); background: rgba(0,0,0,0.25);
+    }
+    .seg {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.74rem; font-weight: 700; color: rgba(0,0,0,0.78);
+      min-width: 0; overflow: hidden; white-space: nowrap;
+    }
+    .seg.dark { color: rgba(255,255,255,0.95); }
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 0.4rem 1rem;
+      font-size: 0.78rem; color: #a8c5b8; margin: 0.75rem 0 1.25rem;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; }
+    .flop-mobile-stats { display: none; }
+    .flop-mobile-stats span {
+      display: inline-block;
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.24);
+      border: 1px solid var(--border);
+      color: #a8c5b8;
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* === Blockers === */
+    .blocker-card {
+      background: rgba(0,0,0,0.2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 1.1rem;
+    }
+    .blocker-card h3 { margin-top: 0; color: var(--gold); font-size: 1.15rem; }
+    .outs-comp {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+    }
+    .outs-box {
+      background: rgba(0,0,0,0.25); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.7rem 0.8rem; text-align: center;
+    }
+    .outs-box .label { font-size: 0.75rem; color: #a8c5b8; }
+    .outs-box .big { font-size: 1.5rem; font-weight: 800; color: var(--gold); }
+    .outs-box .small { font-size: 0.78rem; color: #7fb59a; }
+    .blocker-arrow {
+      display: flex; align-items: center; justify-content: center;
+      color: #7fb59a; font-size: 0.8rem; margin-bottom: 0.6rem;
+    }
+    .blocker-arrow span { background: var(--felt-light); border-radius: 999px; padding: 0.25rem 0.7rem; }
+
+    /* === Position EV === */
+    .pos-chart { margin: 1rem 0 1.5rem; }
+    .pos-axis {
+      display: grid; grid-template-columns: 3.5rem 1fr 4.5rem;
+      gap: 0.5rem; font-size: 0.72rem; color: #7fb59a; margin-bottom: 0.5rem;
+    }
+    .pos-axis .axis-mid { display: flex; justify-content: center; }
+    .pos-row {
+      display: grid; grid-template-columns: 3.5rem 1fr 4.5rem;
+      gap: 0.5rem; align-items: center; margin-bottom: 0.45rem;
+    }
+    .pos-label { font-weight: 700; color: var(--cream); font-size: 0.9rem; }
+    .pos-track { display: flex; height: 1.7rem; position: relative; }
+    .pos-track::before {
+      content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px;
+      width: 2px; background: #a8c5b8; transform: translateX(-1px);
+    }
+    .pos-neg, .pos-pos { flex: 0 0 50%; display: flex; align-items: center; }
+    .pos-neg { justify-content: flex-end; }
+    .pos-pos { justify-content: flex-start; }
+    .pos-bar { height: 1.7rem; border-radius: 4px; }
+    .pos-bar.neg { background: #c0594a; }
+    .pos-bar.pos { background: var(--gold); }
+    .pos-val { font-variant-numeric: tabular-nums; font-size: 0.88rem; color: #a8c5b8; font-weight: 600; }
+
+    .realize { margin: 1rem 0; max-width: 520px; }
+    .realize-row {
+      display: grid; grid-template-columns: 8rem 1fr;
+      gap: 0.75rem; align-items: center; margin-bottom: 0.55rem;
+    }
+    .realize-label { font-size: 0.88rem; color: #a8c5b8; }
+    .realize-track {
+      background: rgba(0,0,0,0.3); border: 1px solid var(--border);
+      border-radius: 6px; height: 1.7rem; overflow: hidden;
+    }
+    .realize-bar {
+      height: 100%; display: flex; align-items: center;
+      padding: 0 0.55rem; font-size: 0.82rem; font-weight: 700; border-radius: 6px;
+    }
+    .realize-bar.ip { background: var(--gold); color: #1a1a1a; justify-content: flex-end; }
+    .realize-bar.oop { background: #d98324; color: #fff; justify-content: flex-end; }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 1.9rem;
+        height: 2.6rem;
+        font-size: 0.75rem;
+      }
+      .card .suit { font-size: 0.85rem; }
+      h1 { font-size: 1.55rem; }
+      .subtitle { font-size: 0.98rem; }
+      .toc { padding: 0.85rem 1rem; }
+      .toc ul { grid-template-columns: 1fr; gap: 0.45rem; }
+      .table-wrap { margin-bottom: 1.15rem; }
+      .table-wrap table { font-size: 0.78rem; }
+      .table-wrap th,
+      .table-wrap td { padding: 0.48rem 0.55rem; }
+      .table-wrap.compact table { font-size: 0.76rem; }
+      .legend { gap: 0.35rem 0.7rem; font-size: 0.72rem; }
+      .legend { display: none; }
+      .flop-block {
+        background: rgba(0,0,0,0.18);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.9rem 0.95rem;
+        margin-bottom: 1rem;
+      }
+      .flop-take { margin-left: 0; width: 100%; }
+      .bar { display: none; }
+      .flop-mobile-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 0.7rem;
+      }
+      .outs-comp { grid-template-columns: 1fr; }
+      .blocker-card { padding: 0.95rem 1rem; }
+      .pos-axis { display: none; }
+      .pos-row {
+        grid-template-columns: 1fr auto;
+        gap: 0.3rem 0.5rem;
+        margin-bottom: 0.8rem;
+      }
+      .pos-track { grid-column: 1 / -1; }
+      .realize-row { grid-template-columns: 1fr; gap: 0.3rem; }
+      .realize-track { height: 1.55rem; }
+      .calc { padding: 1rem; }
+      .calc-row { gap: 0.8rem; }
+      .calc-group { flex: 1 1 100%; }
+      .calc-results { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="../../index.html" class="back-link">← Back to Research</a>
+      <a href="poker-tournament-icm.html" style="color: var(--gold); font-size: 0.85rem; text-decoration: none; padding: 0.35rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; background: rgba(0,0,0,0.2);">See also: Tournament ICM Strategy →</a>
+    </div>
+
+    <div class="tag-line">kimi-claw / poker math</div>
+    <h1>Texas Hold'em Quick Reference</h1>
+    <p class="subtitle">Fast poker math: starting hands, by-river draw odds, blockers, and a quick equity calculator.</p>
+
+    <nav class="toc">
+      <ul>
+        <li><a href="#outs-quick">Outs Quick Table</a></li>
+        <li><a href="#flop-hits">Flop Hit Probabilities</a></li>
+        <li><a href="#preflop-raise">Preflop Raise — Hitting A or K with AK</a></li>
+        <li><a href="#preflop-allin">Preflop All-In Matchups</a></li>
+        <li><a href="#draw-odds">Draw Odds &amp; Outs</a></li>
+        <li><a href="#combined-draws">Combined Draws</a></li>
+        <li><a href="#improving-made">Improving Made Hands</a></li>
+        <li><a href="#backdoor">Backdoor Draws</a></li>
+        <li><a href="#pot-odds">Pot Odds on a Call</a></li>
+        <li><a href="#flop-defense">Flop Defense</a></li>
+        <li><a href="#blockers">Blockers</a></li>
+        <li><a href="#baby-flush">Baby Flush Vulnerability</a></li>
+        <li><a href="#position-ev">Position &amp; Expected Value</a></li>
+        <li><a href="#calculator">Equity Calculator</a></li>
+        <li><a href="#chinese-vocab">Chinese Poker Vocabulary</a></li>
+        <li><a href="#starting-hands">Starting Hand Probabilities</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="outs-quick">Outs Quick Table</h2>
+    <p>Simple flop-to-river reference. No decimals, just outs and your chance to get there by the river.</p>
+
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Outs</th><th>By River</th><th>Comments</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="num">4%</td><td></td></tr>
+          <tr><td class="num">2</td><td class="num">8%</td><td>Pair to trips / set</td></tr>
+          <tr><td class="num">3</td><td class="num">12%</td><td></td></tr>
+          <tr><td class="num">4</td><td class="num">16%</td><td>Gutshot straight draw</td></tr>
+          <tr><td class="num">5</td><td class="num">20%</td><td></td></tr>
+          <tr><td class="num">6</td><td class="num">24%</td><td>Two overcards to pair</td></tr>
+          <tr><td class="num">7</td><td class="num">28%</td><td></td></tr>
+          <tr><td class="num">8</td><td class="num">31%</td><td>Open-ended straight draw</td></tr>
+          <tr><td class="num">9</td><td class="num">35%</td><td>Flush draw</td></tr>
+          <tr><td class="num">10</td><td class="num">38%</td><td></td></tr>
+          <tr><td class="num">11</td><td class="num">41%</td><td>Pair + flush draw</td></tr>
+          <tr><td class="num">12</td><td class="num">45%</td><td>Flush draw + gutshot</td></tr>
+          <tr><td class="num">13</td><td class="num">48%</td><td>Pair + open-ended straight draw</td></tr>
+          <tr><td class="num">14</td><td class="num">51%</td><td></td></tr>
+          <tr><td class="num">15</td><td class="num">54%</td><td>Flush draw + open-ended straight draw</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Mental shortcut: from the flop, outs × 4 gives a fast estimate. This table shows the cleaner rounded numbers.</p>
+
+    <h2 id="flop-hits">Flop Hit Probabilities (Unpaired Hand)</h2>
+    <p>Chances of improving an unpaired starting hand on the flop. "Top pair" means a flop card of your highest rank — the hand you actually want to play. Note that "any pair" (32%) lumps together top, middle, and bottom pair; the more useful stat is how often you flop something you can bet for value.</p>
+
+    <div class="example">
+      <span class="example-label">Example:</span>
+      <span class="hand" aria-label="Ace King"><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span><span class="card black"><span class="rank">K</span><span class="suit">♠</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="King seven three"><span class="card black"><span class="rank">K</span><span class="suit">♣</span></span><span class="card red"><span class="rank">7</span><span class="suit">♦</span></span><span class="card black"><span class="rank">3</span><span class="suit">♠</span></span></span>
+      <span>= top pair.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Flop result</th><th>Outs</th><th>Probability</th><th>Odds Against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hit trips<br>(3 of a kind)</td><td class="num">—</td><td class="num">1%</td><td class="num">76 to 1</td></tr>
+          <tr><td>Flopped flush with two suited cards</td><td class="num">—</td><td class="num">1%</td><td class="num">124 to 1</td></tr>
+          <tr><td>Hit two pair</td><td class="num">—</td><td class="num">2%</td><td class="num">48 to 1</td></tr>
+          <tr><td>Gutshot straight draw</td><td class="num">4</td><td class="num">9%</td><td class="num">10 to 1</td></tr>
+          <tr><td>Open-ended straight draw</td><td class="num">8</td><td class="num">10%</td><td class="num">9 to 1</td></tr>
+          <tr><td>Flopped flush draw with two suited cards</td><td class="num">9</td><td class="num">11%</td><td class="num">8 to 1</td></tr>
+          <tr><td>Hit a set with a pocket pair</td><td class="num">2</td><td class="num">12%</td><td class="num">7 to 1</td></tr>
+          <tr><td>Hit top pair<br>(unpaired hand, e.g. AK → flop has an A)</td><td class="num">3</td><td class="num">17%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Hit at least one pair<br>(any pair)</td><td class="num">—</td><td class="num">32%</td><td class="num">2 to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Aces with a Small Kicker (A2–A9)</h3>
+    <p>With a baby Ace like <strong>A4</strong>, <strong>A6</strong>, or <strong>A8</strong>, hitting your kicker does <strong>not</strong> give you top pair. To make top pair you need an Ace on the flop; the kicker only matters when paired. This makes the "hit a pair" stat misleading for these hands — what matters is whether the pair is the Ace.</p>
+
+    <div class="example">
+      <span class="example-label">Example:</span>
+      <span class="hand" aria-label="Ace six"><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span><span class="card black"><span class="rank">6</span><span class="suit">♠</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="Six three two"><span class="card black"><span class="rank">6</span><span class="suit">♣</span></span><span class="card red"><span class="rank">3</span><span class="suit">♦</span></span><span class="card black"><span class="rank">2</span><span class="suit">♠</span></span></span>
+      <span>= middle pair, not top pair. Kicker is useless.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Result</th><th>Outs</th><th>Probability</th><th>Odds Against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hit two pair (Ace + kicker)</td><td class="num">—</td><td class="num">2%</td><td class="num">48 to 1</td></tr>
+          <tr><td>Hit a wheel draw (A2–A5 only, need 2-3-4)</td><td class="num">3</td><td class="num">8%</td><td class="num">12 to 1</td></tr>
+          <tr><td>Hit trips (three Aces)</td><td class="num">2</td><td class="num">12%</td><td class="num">7 to 1</td></tr>
+          <tr><td>Hit trips (three kickers)</td><td class="num">2</td><td class="num">12%</td><td class="num">7 to 1</td></tr>
+          <tr><td>Hit an Ace (top pair, weak kicker)</td><td class="num">3</td><td class="num">17%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Hit the kicker (middle or bottom pair)</td><td class="num">3</td><td class="num">17%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Hit either Ace or kicker (any pair)</td><td class="num">6</td><td class="num">32%</td><td class="num">2 to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Key takeaway: with a baby Ace, you flop <strong>top pair only 17% of the time</strong>, and when you do, your kicker is dominated by every other Ace. You also flop a kicker pair 17% of the time — that pair is at best middle pair. Real equity of a baby Ace on a random flop is much weaker than the "32% any pair" headline number suggests.</p>
+
+    <h2 id="preflop-raise">Preflop Raise — Hitting A or K with AK</h2>
+    <p>You raise with <strong>A-K</strong>. There are 6 cards left in the deck that help you (3 Aces + 3 Kings) out of 50 unseen. How often do you hit at least one?</p>
+
+    <div class="example">
+      <span class="example-label">Your hand:</span>
+      <span class="hand" aria-label="Ace King"><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span><span class="card black"><span class="rank">K</span><span class="suit">♠</span></span></span>
+      <span>= 6 outs (3 Aces + 3 Kings remain in the deck).</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Street</th><th>Outs</th><th>Hit on this card</th><th>Cumulative by this street</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Flop<br>(3 cards)</td><td class="num">6</td><td class="num">32%</td><td class="num">38%</td></tr>
+          <tr><td>Turn<br>(if missed flop)</td><td class="num">6</td><td class="num">13%</td><td class="num">45%</td></tr>
+          <tr><td>River<br>(if missed flop+turn)</td><td class="num">6</td><td class="num">13%</td><td class="num">50%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Reading the table: you have a <strong>38% chance</strong> to hit A or K on the flop. If you miss, the turn gives you a <strong>13% chance</strong> (6 outs out of 47 unseen). If you miss again, the river gives another <strong>13% chance</strong> (6 out of 46). Across all 5 community cards, you hit A or K about <strong>50% of the time</strong> — nearly a coin flip.</p>
+
+    <h2 id="preflop-allin">Preflop All-In Matchups</h2>
+    <p>Heads-up equity when both players are all-in preflop. Numbers are win percentages (tie excluded). Use these as a baseline for shoving, calling shoves, and evaluating coolers.</p>
+
+    <div class="example">
+      <span class="example-label">Example coin-flip:</span>
+      <span class="hand" aria-label="Ace King offsuit"><span class="card black"><span class="rank">A</span><span class="suit">♣</span></span><span class="card red"><span class="rank">K</span><span class="suit">♦</span></span></span>
+      <span>vs</span>
+      <span class="hand" aria-label="Pocket Tens"><span class="card red"><span class="rank">T</span><span class="suit">♥</span></span><span class="card black"><span class="rank">T</span><span class="suit">♠</span></span></span>
+      <span>= AK 43% / TT 57%. Not a true flip — the pair is always a small favorite.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Matchup</th><th>Type</th><th>Favorites wins</th><th>Underdog wins</th><th>Takeaway</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>KK vs 86</td><td>Overpair vs trash</td><td class="num">KK 88%</td><td class="num">86 12%</td><td>Pair of kings vs two undercards — near lock</td></tr>
+          <tr><td>KK vs JJ</td><td>Overpair vs underpair</td><td class="num">KK 81%</td><td class="num">JJ 19%</td><td>Classic cooler — JJ wins 1 in 5</td></tr>
+          <tr><td>AK vs AJ</td><td>Domination<br>(shared ace)</td><td class="num">AK 74%</td><td class="num">AJ 26%</td><td>AJ is crushed — kicker dominated</td></tr>
+          <tr><td>AK vs 86</td><td>Two overcards vs trash</td><td class="num">AK 69%</td><td class="num">86 31%</td><td>Offsuit undercards are dead money</td></tr>
+          <tr><td>AK vs QJs</td><td>Two overcards vs suited connectors</td><td class="num">AK 61%</td><td class="num">QJs 39%</td><td>AK dominates, but suited connectors have play</td></tr>
+          <tr><td>AK vs T9s</td><td>Two overcards vs suited connector</td><td class="num">AK 60%</td><td class="num">T9s 40%</td><td>Live suited connector, but well behind</td></tr>
+          <tr><td>AK vs TT</td><td>Overcards vs pair</td><td class="num">TT 57%</td><td class="num">AK 43%</td><td>"Coin flip" that isn't — pair has the edge</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">All matchups assume offsuit AK (AKo). Suited AK (AKs) adds about 2-3% equity in every overcard matchup. Pair vs pair is consistently ~80/20. Domination (same high card, worse kicker) is the most expensive spot — the dominated hand wins only about 1 in 4.</p>
+
+    <h2 id="draw-odds">Draw Odds & Outs</h2>
+    <p>After the flop, use outs × 4 for a quick estimate. Exact <strong>by-river</strong> values below.</p>
+
+    <div class="example">
+      <span class="example-label">Flush draw:</span>
+      <span class="hand" aria-label="Ace hearts King hearts"><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span><span class="card red"><span class="rank">K</span><span class="suit">♥</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="Seven hearts three hearts two spades"><span class="card red"><span class="rank">7</span><span class="suit">♥</span></span><span class="card red"><span class="rank">3</span><span class="suit">♥</span></span><span class="card black"><span class="rank">2</span><span class="suit">♠</span></span></span>
+      <span>= 9 outs to the flush.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Draw</th><th>Outs</th><th>By River (%)</th><th>Odds Against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pair to trips / set</td><td class="num">2</td><td class="num">8%</td><td class="num">12 to 1</td></tr>
+          <tr><td>Gutshot straight draw</td><td class="num">4</td><td class="num">16%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Overcards to pair</td><td class="num">6</td><td class="num">24%</td><td class="num">3 to 1</td></tr>
+          <tr><td>Open-ended straight draw</td><td class="num">8</td><td class="num">31%</td><td class="num">2 to 1</td></tr>
+          <tr><td>Flush draw</td><td class="num">9</td><td class="num">35%</td><td class="num">2 to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="combined-draws">Combined Draws</h2>
+    <p>When you have multiple ways to improve, add the outs but avoid double-counting.</p>
+
+    <div class="example">
+      <span class="example-label">Pair + flush draw:</span>
+      <span class="hand" aria-label="Ace hearts seven hearts"><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span><span class="card red"><span class="rank">7</span><span class="suit">♥</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="Ace spades nine hearts three hearts"><span class="card black"><span class="rank">A</span><span class="suit">♠</span></span><span class="card red"><span class="rank">9</span><span class="suit">♥</span></span><span class="card red"><span class="rank">3</span><span class="suit">♥</span></span></span>
+      <span>= pair + 9 flush outs + 2 trip outs = 11 outs.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Scenario</th><th>Outs</th><th>By River (%)</th><th>Odds Against</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pair + open-ended straight draw</td><td class="num">10</td><td class="num">38%</td><td class="num">1.6 to 1</td><td>2 trips + 8 straight</td></tr>
+          <tr><td>Pair + flush draw</td><td class="num">11</td><td class="num">42%</td><td class="num">1.4 to 1</td><td>2 trips + 9 flush</td></tr>
+          <tr><td>Flush draw + gutshot</td><td class="num">12</td><td class="num">45%</td><td class="num">1.2 to 1</td><td>9 flush + 4 straight</td></tr>
+          <tr><td>Two overcards + flush draw</td><td class="num">13</td><td class="num">47%</td><td class="num">1.1 to 1</td><td>6 pair + 9 flush<br>(minus 2 overlap)</td></tr>
+          <tr><td>Pair + flush draw + gutshot</td><td class="num">14</td><td class="num">51%</td><td class="num">1.0 to 1</td><td>2 trips + 9 flush + 4 straight<br>(minus overlap)</td></tr>
+          <tr><td>Flush draw + open-ended straight draw</td><td class="num">15</td><td class="num">54%</td><td class="num">1 to 1</td><td>9 flush + 8 straight, minus shared outs</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="improving-made">Improving Made Hands</h2>
+    <p>From a strong made hand on the flop to an even stronger hand by the river.</p>
+
+    <div class="example">
+      <span class="example-label">Set to boat/quads:</span>
+      <span class="hand" aria-label="Pocket eights"><span class="card black"><span class="rank">8</span><span class="suit">♣</span></span><span class="card red"><span class="rank">8</span><span class="suit">♦</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="Eight hearts King spades two clubs"><span class="card red"><span class="rank">8</span><span class="suit">♥</span></span><span class="card black"><span class="rank">K</span><span class="suit">♠</span></span><span class="card black"><span class="rank">2</span><span class="suit">♣</span></span></span>
+      <span>= 7 outs to full house / quads.</span>
+    </div>
+
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Made hand → Improved hand</th><th>Outs</th><th>By River (%)</th><th>Odds Against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Two pair → full house</td><td class="num">4</td><td class="num">16%</td><td class="num">5 to 1</td></tr>
+          <tr><td>Top pair → two pair or trips</td><td class="num">5</td><td class="num">20%</td><td class="num">4 to 1</td></tr>
+          <tr><td>Set → full house or quads</td><td class="num">7</td><td class="num">28%</td><td class="num">3 to 1</td></tr>
+          <tr><td>Trips → full house or quads</td><td class="num">7</td><td class="num">28%</td><td class="num">3 to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="backdoor">Backdoor Draws</h2>
+    <p>Runner-runner probabilities. These are weak draws but worth knowing when combined with other equity.</p>
+
+    <div class="example">
+      <span class="example-label">Backdoor flush:</span>
+      <span class="hand" aria-label="Ace hearts nine hearts"><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span><span class="card red"><span class="rank">9</span><span class="suit">♥</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="King hearts seven spades three clubs"><span class="card red"><span class="rank">K</span><span class="suit">♥</span></span><span class="card black"><span class="rank">7</span><span class="suit">♠</span></span><span class="card black"><span class="rank">3</span><span class="suit">♣</span></span></span>
+      <span>= two hearts in hand + one on board; need turn + river both hearts.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Backdoor draw</th><th>Probability by River</th><th>Odds Against</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Runner-runner straight<br>(three connected cards, 2 gaps)</td><td class="num">2%</td><td class="num">67 to 1</td><td>e.g., 5-7-9 needs 6+8</td></tr>
+          <tr><td>Runner-runner straight<br>(three to a straight)</td><td class="num">3%</td><td class="num">33 to 1</td><td>e.g., 5-6-7 needs 4+8 or 8+9</td></tr>
+          <tr><td>Runner-runner flush<br>(one card to a flush on flop)</td><td class="num">4%</td><td class="num">23 to 1</td><td>Need turn + river both same suit</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="pot-odds">Pot Odds on a Call</h2>
+    <p>You call a preflop raise, the flop comes, and the bettor makes a continuation bet. Before you decide, know exactly what price you are getting and what equity your hand needs. The chart below shows your pot odds and the required minimum equity for common bet sizes.</p>
+
+    <div class="example">
+      <span class="example-label">Example:</span>
+      <span>Flop pot is 100. Villain bets 50 (½ pot). You must call 50. Pot odds are (100 + 50) : 50 = 3 to 1, so you need at least 25% equity to break even on a call.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Bet Size</th><th>Pot Odds on a Call</th><th>Required Equity</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>¼ pot</td><td class="num">5 to 1</td><td class="num">17%</td></tr>
+          <tr><td>⅓ pot</td><td class="num">4 to 1</td><td class="num">20%</td></tr>
+          <tr><td>½ pot</td><td class="num">3 to 1</td><td class="num">25%</td></tr>
+          <tr><td>⅔ pot</td><td class="num">2.5 to 1</td><td class="num">29%</td></tr>
+          <tr><td>¾ pot</td><td class="num">2.33 to 1</td><td class="num">30%</td></tr>
+          <tr><td>1× pot</td><td class="num">2 to 1</td><td class="num">33%</td></tr>
+          <tr><td>1.5× pot</td><td class="num">1.67 to 1</td><td class="num">38%</td></tr>
+          <tr><td>2× pot</td><td class="num">1.5 to 1</td><td class="num">40%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Required equity = call amount ÷ (final pot after your call). If your hand's chance to improve by the river equals or exceeds that number, calling is mathematically profitable (ignoring future betting).</p>
+
+    <h3>Common Defender Hands vs. Bet Sizes</h3>
+    <p>The table pairs typical made-hand and drawing situations with the bet sizes where a call is roughly breakeven by the river.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Your Hand</th><th>Outs</th><th>Draw to</th><th>By-River Equity</th><th>Can call up to</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pair on the flop</td><td class="num">2</td><td>Trips / set</td><td class="num">8%</td><td>Only if implied odds are huge</td></tr>
+          <tr><td>Pocket pair</td><td class="num">2</td><td>Set by river</td><td class="num">8%</td><td>Only if implied odds are huge</td></tr>
+          <tr><td>Bottom pair</td><td class="num">5</td><td>Two pair or trips</td><td class="num">20%</td><td>⅓ pot</td></tr>
+          <tr><td>Open-ended straight draw</td><td class="num">8</td><td>Straight</td><td class="num">31%</td><td>~¾ pot</td></tr>
+          <tr><td>Flush draw (two suited cards in hand)</td><td class="num">9</td><td>Flush</td><td class="num">35%</td><td>Just over 1× pot</td></tr>
+          <tr><td>Pair + flush draw</td><td class="num">11</td><td>Trips or flush</td><td class="num">42%</td><td>~1.3× pot</td></tr>
+          <tr><td>Flush draw + overcard</td><td class="num">12</td><td>Flush or pair</td><td class="num">45%</td><td>~1.5× pot</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">These are raw flop-to-river equities. If you are facing a turn barrel after calling flop, you are paying twice — tighten the calling range. Conversely, if villain rarely bets turns, you may call a flop bet slightly wider because you see both cards cheaply.</p>
+
+    <h2 id="flop-defense">Flop Defense — What Does the Raiser Have?</h2>
+    <p>You called preflop and face a continuation bet. Before you react, map the raiser's range. The chart below shows the distribution of a standard <strong>~20% 6-max opening range</strong> across four flop textures — the texture drives almost everything.</p>
+
+    <div class="example">
+      <span class="example-label">Defender's view:</span>
+      <span class="hand" aria-label="King Queen"><span class="card black"><span class="rank">K</span><span class="suit">♠</span></span><span class="card red"><span class="rank">Q</span><span class="suit">♥</span></span></span>
+      <span>flop</span>
+      <span class="hand" aria-label="King eight four"><span class="card black"><span class="rank">K</span><span class="suit">♣</span></span><span class="card red"><span class="rank">8</span><span class="suit">♦</span></span><span class="card black"><span class="rank">4</span><span class="suit">♠</span></span></span>
+      <span>= you have top pair. Now: what can the raiser hold?</span>
+    </div>
+
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--c-overpair)"></i>Overpair (AA–KK)</span>
+      <span><i class="swatch" style="background:var(--c-toppair)"></i>Top pair / trips of top card</span>
+      <span><i class="swatch" style="background:var(--c-midpair)"></i>Mid / bottom pair</span>
+      <span><i class="swatch" style="background:var(--c-monster)"></i>Two pair / set / full house</span>
+      <span><i class="swatch" style="background:var(--c-nuts)"></i>Made straight / flush</span>
+      <span><i class="swatch" style="background:var(--c-flushdraw)"></i>Flush draw</span>
+      <span><i class="swatch" style="background:var(--c-straightdraw)"></i>Straight draw</span>
+      <span><i class="swatch" style="background:var(--c-combo)"></i>Pair + draw</span>
+      <span><i class="swatch" style="background:var(--c-air)"></i>Air (A-high / whiffed)</span>
+    </div>
+
+    <div class="flop-block">
+      <div class="flop-head">
+        <span class="hand" aria-label="King eight four dry">
+          <span class="card black"><span class="rank">K</span><span class="suit">♣</span></span>
+          <span class="card red"><span class="rank">8</span><span class="suit">♦</span></span>
+          <span class="card black"><span class="rank">4</span><span class="suit">♠</span></span>
+        </span>
+        <span class="flop-name">Dry rainbow — K-8-4</span>
+        <span class="flop-take">Raiser is mostly air & one-pair. Your middle pair is often good.</span>
+      </div>
+      <div class="bar">
+        <div class="seg dark" style="width:4%;background:var(--c-overpair)"></div>
+        <div class="seg" style="width:22%;background:var(--c-toppair)">22</div>
+        <div class="seg" style="width:4%;background:var(--c-midpair)"></div>
+        <div class="seg dark" style="width:3%;background:var(--c-monster)"></div>
+        <div class="seg dark" style="width:67%;background:var(--c-air)">67% air</div>
+      </div>
+      <div class="flop-mobile-stats">
+        <span>Air 67%</span>
+        <span>Top pair+ 29%</span>
+        <span>Monster 3%</span>
+      </div>
+    </div>
+
+    <div class="flop-block">
+      <div class="flop-head">
+        <span class="hand" aria-label="Jack ten nine wet">
+          <span class="card red"><span class="rank">J</span><span class="suit">♥</span></span>
+          <span class="card red"><span class="rank">T</span><span class="suit">♥</span></span>
+          <span class="card black"><span class="rank">9</span><span class="suit">♣</span></span>
+        </span>
+        <span class="flop-name">Wet connected — J-T-9 (two-tone)</span>
+        <span class="flop-take">Raiser has draws/two-pair/straights ~55%. Tighten calls; raise with monsters.</span>
+      </div>
+      <div class="bar">
+        <div class="seg dark" style="width:5%;background:var(--c-overpair)"></div>
+        <div class="seg" style="width:13%;background:var(--c-toppair)">13</div>
+        <div class="seg" style="width:9%;background:var(--c-midpair)">9</div>
+        <div class="seg dark" style="width:9%;background:var(--c-monster)">9</div>
+        <div class="seg dark" style="width:5%;background:var(--c-nuts)"></div>
+        <div class="seg dark" style="width:11%;background:var(--c-flushdraw)">11</div>
+        <div class="seg" style="width:14%;background:var(--c-straightdraw)">14</div>
+        <div class="seg dark" style="width:7%;background:var(--c-combo)">7</div>
+        <div class="seg dark" style="width:27%;background:var(--c-air)">27% air</div>
+      </div>
+      <div class="flop-mobile-stats">
+        <span>Air 27%</span>
+        <span>Draws 32%</span>
+        <span>Two pair+ / straight 14%</span>
+      </div>
+    </div>
+
+    <div class="flop-block">
+      <div class="flop-head">
+        <span class="hand" aria-label="Seven four two monotone">
+          <span class="card red"><span class="rank">7</span><span class="suit">♥</span></span>
+          <span class="card red"><span class="rank">4</span><span class="suit">♥</span></span>
+          <span class="card red"><span class="rank">2</span><span class="suit">♥</span></span>
+        </span>
+        <span class="flop-name">Monotone — 7-4-2 (all hearts)</span>
+        <span class="flop-take">Raiser has a flush or flush draw ~58%. Don't fold one pair lightly, but fear the made flush.</span>
+      </div>
+      <div class="bar">
+        <div class="seg dark" style="width:5%;background:var(--c-overpair)"></div>
+        <div class="seg" style="width:2%;background:var(--c-toppair)"></div>
+        <div class="seg" style="width:2%;background:var(--c-midpair)"></div>
+        <div class="seg dark" style="width:2%;background:var(--c-monster)"></div>
+        <div class="seg dark" style="width:20%;background:var(--c-nuts)">20</div>
+        <div class="seg dark" style="width:38%;background:var(--c-flushdraw)">38</div>
+        <div class="seg" style="width:1%;background:var(--c-straightdraw)"></div>
+        <div class="seg dark" style="width:4%;background:var(--c-combo)"></div>
+        <div class="seg dark" style="width:26%;background:var(--c-air)">26% air</div>
+      </div>
+      <div class="flop-mobile-stats">
+        <span>Made flush 20%</span>
+        <span>Flush draw 38%</span>
+        <span>Air 26%</span>
+      </div>
+    </div>
+
+    <div class="flop-block">
+      <div class="flop-head">
+        <span class="hand" aria-label="Queen queen five paired">
+          <span class="card red"><span class="rank">Q</span><span class="suit">♦</span></span>
+          <span class="card black"><span class="rank">Q</span><span class="suit">♣</span></span>
+          <span class="card black"><span class="rank">5</span><span class="suit">♠</span></span>
+        </span>
+        <span class="flop-name">Paired — Q-Q-5 (rainbow)</span>
+        <span class="flop-take">Raiser has trips ~10%, air ~81%. Pocket pairs below Q are bluff-catchers; fold to big heat.</span>
+      </div>
+      <div class="bar">
+        <div class="seg dark" style="width:5%;background:var(--c-overpair)"></div>
+        <div class="seg" style="width:10%;background:var(--c-toppair)">10</div>
+        <div class="seg" style="width:2%;background:var(--c-midpair)"></div>
+        <div class="seg dark" style="width:1%;background:var(--c-monster)"></div>
+        <div class="seg dark" style="width:81%;background:var(--c-air)">81% air</div>
+      </div>
+      <div class="flop-mobile-stats">
+        <span>Air 81%</span>
+        <span>Trips 10%</span>
+        <span>Overpair 5%</span>
+      </div>
+    </div>
+
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Holding (raiser)</th><th>Dry K-8-4</th><th>Wet J-T-9</th><th>Mono 7-4-2</th><th>Paired Q-Q-5</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Made straight / flush</td><td class="num">—</td><td class="num">5%</td><td class="num">20%</td><td class="num">—</td></tr>
+          <tr><td>Overpair (AA–KK)</td><td class="num">4%</td><td class="num">5%</td><td class="num">5%</td><td class="num">5%</td></tr>
+          <tr><td>Pair + draw</td><td class="num">—</td><td class="num">7%</td><td class="num">4%</td><td class="num">—</td></tr>
+          <tr><td>Two pair / set / full house</td><td class="num">3%</td><td class="num">9%</td><td class="num">2%</td><td class="num">1%</td></tr>
+          <tr><td>Mid / bottom pair</td><td class="num">4%</td><td class="num">9%</td><td class="num">2%</td><td class="num">2%</td></tr>
+          <tr><td>Flush draw</td><td class="num">—</td><td class="num">11%</td><td class="num">38%</td><td class="num">—</td></tr>
+          <tr><td>Top pair / trips of top card</td><td class="num">22%</td><td class="num">13%</td><td class="num">2%</td><td class="num">10%</td></tr>
+          <tr><td>Straight draw</td><td class="num">—</td><td class="num">14%</td><td class="num">1%</td><td class="num">1%</td></tr>
+          <tr><td>Air (A-high / whiffed)</td><td class="num">67%</td><td class="num">27%</td><td class="num">26%</td><td class="num">81%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Distributions are approximate, derived from a standard ~20% 6-max opening range. Exact figures shift with range definition and card-removal effects; "—" means the category is not available on that texture. The raiser's range hits harder than the caller's on most flops — this is the <em>range advantage</em> that funds the c-bet.</p>
+
+    <h2 id="blockers">Blockers — How Your Cards Remove Their Outs</h2>
+    <p>A <strong>blocker</strong> is a card in your hand that removes one of your opponent's winning cards. For this section, think about blockers the same way the rest of this page handles draws: <strong>how many outs does villain have from the flop, with turn + river still to come?</strong> The key formula is:</p>
+    <p><strong>Hit by river = 1 - ((47 - outs) / 47) * ((46 - outs) / 46)</strong></p>
+    <p>If your card removes one out, you simply recalculate with one fewer out.</p>
+
+    <h3>Flush blocker: you hold one diamond on a two-diamond flop</h3>
+    <div class="example">
+      <span class="example-label">Scenario:</span>
+      <span>Board</span>
+      <span class="hand" aria-label="Ace seven two two-tone"><span class="card red"><span class="rank">A</span><span class="suit">♦</span></span><span class="card red"><span class="rank">7</span><span class="suit">♦</span></span><span class="card black"><span class="rank">2</span><span class="suit">♠</span></span></span>
+      <span>You hold</span>
+      <span class="hand" aria-label="King diamond queen club"><span class="card red"><span class="rank">K</span><span class="suit">♦</span></span><span class="card black"><span class="rank">Q</span><span class="suit">♣</span></span></span>
+      <span>= your diamond removes one flush out.</span>
+    </div>
+    <p>Assume villain already has the flush draw. On a two-diamond flop, a normal flush draw has 9 outs. If you hold one diamond, villain now has only 8 outs. With two cards to come, that is the comparison that matters.</p>
+
+    <div class="blocker-card">
+      <h3>Villain has a flush draw on the flop</h3>
+      <div class="outs-comp">
+        <div class="outs-box">
+          <div class="label">No diamond blocker</div>
+          <div class="big">35%</div>
+          <div class="small">9 outs by river</div>
+        </div>
+        <div class="outs-box">
+          <div class="label">1 diamond blocker</div>
+          <div class="big">31%</div>
+          <div class="small">8 outs by river</div>
+        </div>
+      </div>
+      <div class="blocker-arrow"><span>35% &rarr; 31% by river</span></div>
+      <p class="note">Exact values: 34.97% with 9 outs, 31.45% with 8 outs. One diamond blocker cuts the flush-completion chance by 3.52 percentage points, or about 10% relative.</p>
+    </div>
+
+    <h3>Straight blocker: you hold a Jack on a 9-8-X board</h3>
+    <div class="example">
+      <span class="example-label">Scenario:</span>
+      <span>Board</span>
+      <span class="hand" aria-label="Nine eight two"><span class="card black"><span class="rank">9</span><span class="suit">♠</span></span><span class="card black"><span class="rank">8</span><span class="suit">♣</span></span><span class="card red"><span class="rank">2</span><span class="suit">♦</span></span></span>
+      <span>You hold</span>
+      <span class="hand" aria-label="Jack diamond four club"><span class="card red"><span class="rank">J</span><span class="suit">♦</span></span><span class="card black"><span class="rank">4</span><span class="suit">♣</span></span></span>
+      <span>= your Jack removes one straight out.</span>
+    </div>
+    <p>Imagine villain has <strong>T-7</strong> for an open-ended straight draw. Normally they can hit any 6 or any Jack: 8 outs total. Because you hold one Jack, only 3 Jacks remain, so villain drops to 7 outs.</p>
+
+    <div class="blocker-card">
+      <h3>Villain has an open-ended straight draw</h3>
+      <div class="outs-comp">
+        <div class="outs-box">
+          <div class="label">No Jack blocker</div>
+          <div class="big">31%</div>
+          <div class="small">8 outs by river</div>
+        </div>
+        <div class="outs-box">
+          <div class="label">You hold a Jack</div>
+          <div class="big">28%</div>
+          <div class="small">7 outs by river</div>
+        </div>
+      </div>
+      <div class="blocker-arrow"><span>31% &rarr; 28% by river</span></div>
+      <p class="note">Exact values: 31.45% with 8 outs, 27.83% with 7 outs. One straight blocker cuts the OESD completion chance by 3.62 percentage points.</p>
+    </div>
+
+    <h3>Two middle blockers: you hold 7-9 on a T-J-6 board</h3>
+    <div class="example">
+      <span class="example-label">Scenario:</span>
+      <span>Board</span>
+      <span class="hand" aria-label="Ten jack six"><span class="card black"><span class="rank">T</span><span class="suit">♠</span></span><span class="card black"><span class="rank">J</span><span class="suit">♣</span></span><span class="card red"><span class="rank">6</span><span class="suit">♦</span></span></span>
+      <span>You hold</span>
+      <span class="hand" aria-label="Seven diamond nine heart"><span class="card red"><span class="rank">7</span><span class="suit">♦</span></span><span class="card red"><span class="rank">9</span><span class="suit">♥</span></span></span>
+      <span>= you interfere with both sides of the run.</span>
+    </div>
+    <p>Here the clean way to use blockers is again to look at specific draws and remove outs. Your 9 hurts draws that need a 9. Your 7 hurts draws that need a 7. Different opponent hands run into different blockers.</p>
+
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Villain draw</th><th>Normal</th><th>Your blocker effect</th><th>With blocker</th><th>Change</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>7-8 on T-J-6</td><td class="num">16% (4 outs)</td><td class="num">Your 9 removes the only rank they need</td><td class="num">13% (3 outs)</td><td class="num">−4.0 pts</td></tr>
+          <tr><td>K-Q on T-J-6</td><td class="num">31% (8 outs)</td><td class="num">Your 9 removes one out</td><td class="num">28% (7 outs)</td><td class="num">−3.6 pts</td></tr>
+          <tr><td>8-Q on T-J-6</td><td class="num">31% (8 outs)</td><td class="num">Your 9 removes one out</td><td class="num">28% (7 outs)</td><td class="num">−3.6 pts</td></tr>
+          <tr><td>8-9 on T-J-6</td><td class="num">31% (8 outs)</td><td class="num">Your 7 removes one out</td><td class="num">28% (7 outs)</td><td class="num">−3.6 pts</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Reference points: 8 outs = 31.45% by river, 7 outs = 27.83%, 4 outs = 16.47%, 3 outs = 12.49%. The lesson is not that 7-9 "blocks everything"; it is that connected cards often remove one live out from the most natural straight draws on the board.</p>
+
+    <h3>Blocker math at a glance</h3>
+    <div class="table-wrap compact">
+      <table>
+        <thead>
+          <tr><th>Spot</th><th>Villain draw</th><th>Without blocker</th><th>With blocker</th><th>Change by river</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>T♠J♣6♦, you hold 79</td><td class="num">Gutshot</td><td class="num">4 outs = 16%</td><td class="num">3 outs = 12%</td><td class="num">−4.0 pts</td></tr>
+          <tr><td>9♠8♣2♦, you hold JX</td><td class="num">Open-ender</td><td class="num">8 outs = 31%</td><td class="num">7 outs = 28%</td><td class="num">−3.6 pts</td></tr>
+          <tr><td>T♠J♣6♦, you hold 79</td><td class="num">Open-ender</td><td class="num">8 outs = 31%</td><td class="num">7 outs = 28%</td><td class="num">−3.6 pts</td></tr>
+          <tr><td>A♦7♦2♠, you hold 1 diamond</td><td class="num">Flush draw</td><td class="num">9 outs = 35%</td><td class="num">8 outs = 31%</td><td class="num">−3.5 pts</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Best mental shortcut: on the flop, a blocker usually means <em>one fewer out with two cards to come</em>. For common draws, that trims about 3.5 to 4 percentage points off villain's chance to get there by the river.</p>
+
+    <h2 id="baby-flush">Baby Flush Vulnerability</h2>
+    <div class="example">
+      <span class="example-label">Spot:</span>
+      <span>You</span>
+      <span class="hand" aria-label="Nine spade eight spade"><span class="card black"><span class="rank">9</span><span class="suit">♠</span></span><span class="card black"><span class="rank">8</span><span class="suit">♠</span></span></span>
+      <span>Board</span>
+      <span class="hand" aria-label="Six spade four spade two spade"><span class="card black"><span class="rank">6</span><span class="suit">♠</span></span><span class="card black"><span class="rank">4</span><span class="suit">♠</span></span><span class="card black"><span class="rank">2</span><span class="suit">♠</span></span></span>
+      <span>= you have a 9-high flush, and villain has one higher spade.</span>
+    </div>
+    <p>Assume villain already has a higher spade. Then the only question is: <strong>how often does another spade come by the river?</strong></p>
+
+    <div class="blocker-card">
+      <h3>Short answer</h3>
+      <div class="outs-comp">
+        <div class="outs-box">
+          <div class="label">Killing spade by river</div>
+          <div class="big">32%</div>
+          <div class="small">8 spades left from flop to river</div>
+        </div>
+        <div class="outs-box">
+          <div class="label">Safe runout</div>
+          <div class="big">68%</div>
+          <div class="small">no extra spade arrives</div>
+        </div>
+      </div>
+      <p class="note">Simple version: once you see the flop and assume villain has a higher spade, there is about a <strong>32% chance</strong> another spade comes by the river and beats your baby flush.</p>
+    </div>
+
+    <h2 id="position-ev">Position & Expected Value</h2>
+    <p>Position is worth real money. Acting last means more information, better pot control, cheaper bluffs, and thinner value bets. Two ways to see the cost of being out of position:</p>
+
+    <h3>Win rate by position (6-max, bb/100)</h3>
+    <p>Large-database mid-stakes NLHE results. The button prints money; the blinds bleed. Win rates shown when the hand is played, in big blinds per 100 hands.</p>
+
+    <div class="pos-chart">
+      <div class="pos-axis"><span></span><div class="axis-mid">loses &larr; 0 · break-even &rarr; wins (bb/100)</div><span></span></div>
+      <div class="pos-row">
+        <span class="pos-label">SB</span>
+        <div class="pos-track">
+          <div class="pos-neg"><div class="pos-bar neg" style="width:70%"></div></div>
+          <div class="pos-pos"></div>
+        </div>
+        <span class="pos-val">−28</span>
+      </div>
+      <div class="pos-row">
+        <span class="pos-label">BB</span>
+        <div class="pos-track">
+          <div class="pos-neg"><div class="pos-bar neg" style="width:30%"></div></div>
+          <div class="pos-pos"></div>
+        </div>
+        <span class="pos-val">−12</span>
+      </div>
+      <div class="pos-row">
+        <span class="pos-label">UTG</span>
+        <div class="pos-track">
+          <div class="pos-neg"><div class="pos-bar neg" style="width:5%"></div></div>
+          <div class="pos-pos"></div>
+        </div>
+        <span class="pos-val">−2</span>
+      </div>
+      <div class="pos-row">
+        <span class="pos-label">HJ</span>
+        <div class="pos-track">
+          <div class="pos-neg"></div>
+          <div class="pos-pos"><div class="pos-bar pos" style="width:18%"></div></div>
+        </div>
+        <span class="pos-val">+7</span>
+      </div>
+      <div class="pos-row">
+        <span class="pos-label">CO</span>
+        <div class="pos-track">
+          <div class="pos-neg"></div>
+          <div class="pos-pos"><div class="pos-bar pos" style="width:45%"></div></div>
+        </div>
+        <span class="pos-val">+18</span>
+      </div>
+      <div class="pos-row">
+        <span class="pos-label">BTN</span>
+        <div class="pos-track">
+          <div class="pos-neg"></div>
+          <div class="pos-pos"><div class="pos-bar pos" style="width:88%"></div></div>
+        </div>
+        <span class="pos-val">+35</span>
+      </div>
+    </div>
+    <p class="note">Bar length is proportional to bb/100 on a 0–40 scale. From the worst seat (SB) to the best (BTN) is a swing of roughly 63 bb/100 — that gap is the value of position.</p>
+
+    <h3>Equity realization — the "position tax"</h3>
+    <p>Raw preflop equity isn't fully captured. In position you <em>over-realize</em> (pot control, free cards, efficient value/bluffs); out of position you <em>under-realize</em> (tough decisions, capped lines). Typical realization factors:</p>
+
+    <div class="realize">
+      <div class="realize-row">
+        <span class="realize-label">In position</span>
+        <div class="realize-track"><div class="realize-bar ip" style="width:91.7%">110%</div></div>
+      </div>
+      <div class="realize-row">
+        <span class="realize-label">Out of position</span>
+        <div class="realize-track"><div class="realize-bar oop" style="width:62.5%">75%</div></div>
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="example-label">Worked example:</span>
+      <span>A hand with 50% raw equity is worth ≈ <strong style="color:var(--gold)">55%</strong> in position, but only ≈ <strong style="color:#d98324">37%</strong> out of position. That ~18% gap is the position tax — pure EV surrendered to acting first.</span>
+    </div>
+    <p class="note">Win-rate figures are large-sample mid-stakes NLHE database averages; realization factors are from modern solver study. Both vary with stack depth, opponent tendencies, and stack-to-pot ratio.</p>
+
+    <h2 id="calculator">Equity Calculator</h2>
+    <p>Enter your outs and the street to see approximate win probability and pot odds break-even.</p>
+
+    <div class="calc">
+      <div class="calc-row">
+        <div class="calc-group">
+          <label for="outs">Outs</label>
+          <input type="number" id="outs" min="0" max="25" value="9">
+        </div>
+        <div class="calc-group">
+          <label for="street">Street</label>
+          <select id="street">
+            <option value="turn">Flop → Turn</option>
+            <option value="river">Turn → River</option>
+            <option value="both" selected>Flop → River</option>
+          </select>
+        </div>
+        <div class="calc-group">
+          <label for="pot">Pot Size ($)</label>
+          <input type="text" inputmode="numeric" pattern="[0-9]*" id="pot" value="100">
+        </div>
+        <div class="calc-group">
+          <label for="bet">Bet to Call ($)</label>
+          <input type="text" inputmode="numeric" pattern="[0-9]*" id="bet" value="50">
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-result"><div class="value" id="pct">35%</div><div class="label">Win Probability</div></div>
+        <div class="calc-result"><div class="value" id="odds">2 to 1</div><div class="label">Odds Against</div></div>
+        <div class="calc-result"><div class="value" id="calc-pot-odds">3 to 1</div><div class="label">Pot Odds</div></div>
+        <div class="calc-result"><div class="value" id="break-even">22%</div><div class="label">Break-even Equity</div></div>
+        <div class="calc-result"><div class="value" id="decision">Call</div><div class="label">Suggestion</div></div>
+      </div>
+    </div>
+
+    <p class="note">Pot odds = (pot + bet) to bet. Break-even equity = bet / (pot + 2×bet). Call if your equity > break-even.</p>
+
+    <!-- ── CHINESE POKER VOCABULARY ──────────────────────────── -->
+    <h2 id="chinese-vocab">Chinese Poker Vocabulary</h2>
+    <p>Playing with Chinese-speaking opponents? Here's the vocabulary to tell them what you had, ask what they had, or talk strategy at the table.</p>
+
+    <h3>Hand Rankings & Types</h3>
+    <div class="table-wrap compact" style="max-width: 420px;">
+      <table>
+        <colgroup><col style="width: 240px;"><col></colgroup>
+        <thead>
+          <tr><th>English</th><th>Pinyin</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Four of a Kind (Quads)</td><td>sìtiáo</td></tr>
+          <tr><td>Full House</td><td>húlu</td></tr>
+          <tr><td>Flush</td><td>tónghuā</td></tr>
+          <tr><td>Straight</td><td>shùnzi</td></tr>
+          <tr><td>Three of a Kind</td><td>sāntiáo</td></tr>
+          <tr><td>Two Pair</td><td>liǎngduì</td></tr>
+          <tr><td>Top Pair</td><td>dǐngduì</td></tr>
+          <tr><td>Middle Pair</td><td>zhōngduì</td></tr>
+          <tr><td>Bottom Pair</td><td>dǐduì</td></tr>
+          <tr><td>One Pair</td><td>yīduì</td></tr>
+          <tr><td>High Card</td><td>gāopái</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Suits</h3>
+    <div class="table-wrap compact" style="max-width: 420px;">
+      <table>
+        <colgroup><col style="width: 240px;"><col></colgroup>
+        <thead>
+          <tr><th>English</th><th>Pinyin</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Spades ♠</td><td>hēitáo</td></tr>
+          <tr><td>Hearts ♥</td><td>hóngtáo</td></tr>
+          <tr><td>Diamonds ♦</td><td>fāngkuài</td></tr>
+          <tr><td>Clubs ♣</td><td>méihuā</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <h2 id="starting-hands">Starting Hand Probabilities</h2>
+    <p>Probability of being dealt specific hands before the flop. Total starting hand combos = 1,326.</p>
+
+    <div class="example">
+      <span class="example-label">Example strong hands:</span>
+      <span class="hand" aria-label="Pocket Aces"><span class="card black"><span class="rank">A</span><span class="suit">♠</span></span><span class="card red"><span class="rank">A</span><span class="suit">♥</span></span></span>
+      <span class="hand" aria-label="Ace-King suited"><span class="card red"><span class="rank">A</span><span class="suit">♦</span></span><span class="card red"><span class="rank">K</span><span class="suit">♦</span></span></span>
+      <span class="hand" aria-label="Pocket Eights"><span class="card black"><span class="rank">8</span><span class="suit">♣</span></span><span class="card red"><span class="rank">8</span><span class="suit">♥</span></span></span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hand</th><th>Combos</th><th>Probability</th><th>Odds Against</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AK suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>AQ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>AJ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>KQ suited</td><td class="num">4</td><td class="num">&lt;1%</td><td class="num">330 to 1</td></tr>
+          <tr><td>Any specific pair (AA, 88, etc.)</td><td class="num">6</td><td class="num">&lt;1%</td><td class="num">220 to 1</td></tr>
+          <tr><td>AA or KK</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
+          <tr><td>AK offsuit</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
+          <tr><td>AQ offsuit</td><td class="num">12</td><td class="num">1%</td><td class="num">110 to 1</td></tr>
+          <tr><td>AK any (suited + offsuit)</td><td class="num">16</td><td class="num">1%</td><td class="num">82 to 1</td></tr>
+          <tr><td>AA, KK, or QQ</td><td class="num">18</td><td class="num">1%</td><td class="num">73 to 1</td></tr>
+          <tr><td>Any pocket pair 88+ (88, 99, TT, JJ, QQ, KK, AA)</td><td class="num">42</td><td class="num">3%</td><td class="num">31 to 1</td></tr>
+          <tr><td>Any suited connectors 54s–QKs</td><td class="num">40</td><td class="num">3%</td><td class="num">32 to 1</td></tr>
+          <tr><td>Any two suited cards</td><td class="num">312</td><td class="num">24%</td><td class="num">3 to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <footer>
+      <p>Quick reference for live Texas Hold'em play. Probabilities are rounded; exact values may differ slightly due to card removal.</p>
+    </footer>
+  </div>
+
+  <script>
+    const outsInput = document.getElementById('outs');
+    const streetSelect = document.getElementById('street');
+    const potInput = document.getElementById('pot');
+    const betInput = document.getElementById('bet');
+
+    const pctEl = document.getElementById('pct');
+    const oddsEl = document.getElementById('odds');
+    const potOddsEl = document.getElementById('calc-pot-odds');
+    const breakEvenEl = document.getElementById('break-even');
+    const decisionEl = document.getElementById('decision');
+
+    function formatOdds(probability) {
+      if (probability >= 1) return '0 to 1';
+      const against = (1 - probability) / probability;
+      return Math.round(against) + ' to 1';
+    }
+
+    function calc() {
+      const outs = Math.max(0, Math.min(25, parseInt(outsInput.value || 0, 10)));
+      const street = streetSelect.value;
+      const pot = Math.max(0, parseFloat(potInput.value || 0));
+      const bet = Math.max(0, parseFloat(betInput.value || 0));
+
+      let probability;
+      if (street === 'turn') {
+        probability = outs / 47;
+      } else if (street === 'river') {
+        probability = outs / 46;
+      } else {
+        probability = 1 - ((47 - outs) / 47) * ((46 - outs) / 46);
+      }
+
+      const pct = probability * 100;
+
+      pctEl.textContent = Math.round(pct) + '%';
+      oddsEl.textContent = formatOdds(probability);
+
+      const potOdds = bet === 0 ? '∞' : Math.round((pot + bet) / bet) + ' to 1';
+      potOddsEl.textContent = potOdds;
+
+      const breakEven = pot + 2 * bet === 0 ? 0 : (bet / (pot + 2 * bet)) * 100;
+      breakEvenEl.textContent = Math.round(breakEven) + '%';
+
+      if (bet === 0) {
+        decisionEl.textContent = 'Check';
+      } else if (pct > breakEven + 5) {
+        decisionEl.textContent = 'Call / Raise';
+      } else if (pct >= breakEven) {
+        decisionEl.textContent = 'Call';
+      } else {
+        decisionEl.textContent = 'Fold';
+      }
+    }
+
+    [outsInput, streetSelect, potInput, betInput].forEach(el => el.addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>

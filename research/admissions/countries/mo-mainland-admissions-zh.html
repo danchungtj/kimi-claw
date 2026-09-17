@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澳门大学申请指南 — 中国大陆学生（高考 / IB / 签证 / 费用 / 时间线）</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    @font-face { font-family: KaiTi; src: url('../../fonts/simkai.ttf'); }
+    body {
+      font-family: KaiTi, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .back-link { color: #8b949e; text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { color: #00d4aa; }
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; font-size: 0.875rem; padding: 0.25rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active { background: rgba(0, 212, 170, 0.2); color: #00d4aa; }
+    .post-date { font-size: 0.875rem; color: #8b949e; font-family: 'SF Mono', Monaco, monospace; }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 { margin-top: 0; color: #d4a84b; border: none; padding: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal { background: rgba(0, 212, 170, 0.08); border-left: 4px solid #00d4aa; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+    .callout-yellow { background: rgba(251, 191, 36, 0.1); border-left: 4px solid #fbbf24; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+    .callout-red { background: rgba(248, 113, 113, 0.09); border-left: 4px solid #f87171; padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: 0 6px 6px 0; }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 1.5rem; font-size: 0.9rem; }
+    thead th { background: #161b22; color: #d4a84b; text-align: left; padding: 0.7rem 0.75rem; border-bottom: 2px solid #d4a84b; font-weight: 600; letter-spacing: 0.03em; }
+    tbody td { padding: 0.6rem 0.75rem; border-bottom: 1px solid #21262d; color: #c9d1d9; vertical-align: top; }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card { background: #161b22; border: 1px solid #21262d; border-left: 3px solid #58a6ff; padding: 1rem 1.25rem; margin: 1.25rem 0; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+    .quote-card .source { display: block; margin-top: 0.5rem; color: #8b949e; font-size: 0.8rem; font-style: italic; }
+
+    .flow-diagram { background: #0d1117; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; font-family: 'SF Mono', Monaco, Consolas, monospace; font-size: 0.85rem; color: #c9d1d9; line-height: 1.9; overflow-x: auto; white-space: pre; }
+    .flow-diagram .step { color: #00d4aa; }
+    .flow-diagram .gate { color: #fbbf24; font-weight: 600; }
+
+    .facts { list-style: disc; padding-left: 1.4rem; margin: 1rem 0 1.5rem; }
+    .facts li { margin-bottom: 0.6rem; }
+
+    .sources { font-size: 0.85rem; }
+    .sources ul { padding-left: 1.4rem; }
+    .sources li { margin-bottom: 0.45rem; color: #8b949e; }
+    .sources a { color: #00d4aa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="top-nav">
+      <a href="../index.html" class="back-link">&larr; 大学申请研究</a>
+      <div class="lang-toggle">
+        <a href="mo-mainland-admissions.html">English</a>
+        <a href="mo-mainland-admissions-zh.html" class="active">中文</a>
+      </div>
+    </nav>
+
+    <h1>澳门大学申请指南 — 中国大陆学生</h1>
+    <p class="post-date" style="border-bottom: 1px solid #21262d; padding-bottom: 1rem; margin-bottom: 1.5rem;">
+      面向中国大陆护照持有者的事实与资讯汇总 · 2027 入学 · 15 节 · 编制于 2026-08-01
+    </p>
+
+    <div class="hero-bottom-line">
+      <h2>核心结论 — 发生了什么变化，对谁重要</h2>
+      <p><strong>1. 澳门的 IB/国际课程大门，对内地户口学生已经关闭。</strong> 从 2025/26 学年起，澳门五所热门大学（澳大、澳科大、澳门城市大学、澳门理工大学、澳门旅游大学）对大陆户籍学生<strong>只接受当年高考成绩</strong>。A-Level、IB、AP、DSE 成绩不再适用，网申系统已关闭相关通道。背景是澳科大 24 名内地学生伪造 DSE 成绩事件（4 人被捕）。<em>官方记录一致：澳大内地招生 FAQ 明确高考唯一通道；澳科大 2026/27 官方网申系统里内地考生只出现在高考窗口。</em></p>
+      <p><strong>2. 对 TEHS 而言，这就是核心信息：</strong> 我们的 IB 学生是<strong>大陆户口</strong>，所以除非学生同时报名参加高考，澳门实际上不在考虑范围内。这不是"备胎"选项 — 对 IB 学生而言，香港仍接受国际课程，澳门不再接受。</p>
+      <p><strong>3. 如果学生参加高考，澳门便宜、近、手续简单：</strong> 澳大一年学费约 ¥11万（对比香港公立约 ¥15万–20万）；没有领事馆签证环节 — 只需在<strong>往来港澳通行证</strong>上加办<strong>逗留签注（D）</strong>，再到澳门免费办理<strong>逗留特别许可</strong>（学生居留证）。申请截止集中在 <strong>5–6 月</strong>。内地认可度：大湾区约中上 985，其他地区约强 211。</p>
+      <p><strong>4. 要当心的坑：</strong> 中介页面仍会宣传"IB 直接入学澳门"。官方通道 2025/26 起已对内地户口关闭。谁再承诺这条路径，谁就是在卖过时的规则。</p>
+    </div>
+
+    <h2>1. 为什么现在关注澳门 — 全景</h2>
+    <p>澳门有六所面向内地本科生招生的高校，其中 <strong>五所值得 TEHS 家庭关注</strong>。规模都不大（澳大约 1.5 万学生、57+ 国籍），澳大以英语为主，澳科大中英双语，价格明显低于香港。卖点是近（距珠海 25 分钟）、零语言障碍（普通话/粤语日常通用）、内地承认学位、回国享受留学归国政策。</p>
+    <table>
+      <thead><tr><th>大学</th><th>性质</th><th>授课语言</th><th>国际排名（参考）</th><th>内地情况</th></tr></thead>
+      <tbody>
+        <tr><td><strong>澳门大学（UM）</strong></td><td>公立旗舰</td><td>英语为主</td><td>THE 2024 澳门第 1；C9+3+1 成员；QS 约 285</td><td>最热门；约 760 个内地名额；2025 年申请约 1.4 万人（约 5% 录取率，中介口径）</td></tr>
+        <tr><td><strong>澳门科技大学（MUST）</strong></td><td>私立、规模最大</td><td>中英双语</td><td>旅游休闲管理全球第 25（软科 2025）</td><td>招生最多（2026 内地名额 3300+）；就业导向</td></tr>
+        <tr><td><strong>澳门理工大学（MPU）</strong></td><td>公立</td><td>中/英/葡</td><td>应用型；医护、科技较强</td><td>公立学费最低；高考需达本科一批线</td></tr>
+        <tr><td><strong>澳门城市大学（CityU）</strong></td><td>私立</td><td>以中文为主</td><td>商科、款待特色</td><td>本科线以上可试；英语单科 ≥ 95</td></tr>
+        <tr><td><strong>澳门旅游大学（UTM，前 IFTM）</strong></td><td>公立</td><td>中/英</td><td>旅游教育专科；毕业生 85%+ 进入旅游行业</td><td>不设分省名额；全国统一择优</td></tr>
+        <tr><td>镜湖护理学院</td><td>私立</td><td>中文</td><td>—</td><td>仅护理；每年约 10–15 个内地名额</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 头条变化 — 内地户口关闭国际课程通道</h2>
+    <p>这是本档案的"发生了什么"核心。从 <strong>2025/2026 学年</strong>起，澳门五所热门大学<strong>不再接受内地户籍学生以 A-Level、IB、AP、DSE 成绩申请本科</strong>，高考成绩成为这一群体的唯一通道。</p>
+    <div class="callout-red">
+      <h3>为什么发生 — 为什么这条变化可信</h3>
+      <p>中国教育行业报道（新通、环球教育、行业媒体，2026 年 3–7 月）口径一致且具体：<strong>澳科大发现 24 名内地学生伪造 DSE 成绩</strong>（4 人被捕，20 人提前离澳），全行业随之收紧审核。<strong>官方记录相符</strong>：澳大内地招生 FAQ（2026）写明内地学生通过高考网报系统申请（2026-05-05 至 06-26），按高考总分 + 英语单科录取、不设面试；澳科大官方 2026/27 网申系统里内地考生只出现在高考窗口。两校系统均以内地身份证为门槛拦截非高考通道。</p>
+    </div>
+    <div class="callout-yellow">
+      <h3>被否决的说法（标记，不重复）</h3>
+      <p>部分旧资料和中介页面仍在宣传澳大/澳科大"直接入学"接受国际课程成绩，IB ≥ 28（澳大）或完成 IBDP（澳科大）。这条通道<strong>仍然存在 — 但仅适用于香港、台湾、澳门居民及真正的外籍申请人</strong>，不适用于内地护照持有人。把它说成对我们学生开放，是误导。持有非内地护照的学生，门是开的；内地护照则关上了。</p>
+    </div>
+    <div class="callout-teal">
+      <h3>对 TEHS 一句话总结</h3>
+      <p>仅凭 IB 文凭，内地户口学生已无法进入澳门大学。高考是硬性前提。对 IB 学生而言，除非同时报名参加高考，否则澳门应从选项列表中移除。</p>
+    </div>
+
+    <h2>3. 申请系统 — 独立招生，不占高考志愿</h2>
+    <p>澳门高校实行<strong>独立招生</strong>：直接向各校自己的网报系统申请，录取<strong>不占用</strong>内地高考志愿名额。这与香港一致，等于多一次机会 — 可以同时持有澳门 offer 和内地 offer，7 月再选择。没有 UCAS 式的统一平台，也没有共同申请表。</p>
+    <div class="flow-diagram"><span class="step">12 年级</span>
+  2026-05-04   澳大内地网报开放（高考通道）
+  2026-05-06   澳科大内地申请开放（艺术/精英通道：01-22 至 02-27）
+  2026-05-15   澳理工内地申请开放
+  2026-06-07/8/9   高考
+  2026-06-26   澳大内地申请截止（23:59）
+  2026-06-30   澳科大、澳理工内地申请截止
+  2026-07-04–06   澳科大面试（部分专业，如医学）
+  2026-07 上旬   澳大发榜（网报系统）；奖学金通知
+  2026-07 中下旬   确认录取；回户籍地出入境管理局办逗留（D）签注
+  2026-08   抵澳、注册，之后 90 天内申请逗留特别许可
+（2027 入学窗口尚未公布 — 以上为已核验的 2026 时间模型）</div>
+    <p><strong>高考通道材料很少：</strong>身份证明、高考考号/成绩、部分专业面试或作品集。没有个人陈述、推荐信、教师推荐信 — 整个录取只看高考总分、英语单科和分省名额。</p>
+    <table>
+      <thead><tr><th>大学</th><th>网报平台</th><th>高考分数门槛（2026）</th><th>英语单科（150 分制）</th><th>附加环节</th></tr></thead>
+      <tbody>
+        <tr><td>澳大</td><td>reg.um.edu.mo 网报系统</td><td>≥ 本科一批/特殊类型招生控制线（省）</td><td>≥ 110</td><td>无（不面试）；热门专业实际需超线 50+</td></tr>
+        <tr><td>澳科大</td><td>oas.must.edu.mo</td><td>≥ 特控线/本科线（分省）</td><td>≥ 100（商科建议 105+）</td><td>医学：全英文面试；中药/药学：需化学；艺术：省统考</td></tr>
+        <tr><td>澳理工</td><td>mpu.edu.mo 报名系统</td><td>≥ 本科一批线</td><td>≥ 100</td><td>设计/艺术/音乐/体育专业有独立考核</td></tr>
+        <tr><td>澳门城大</td><td>自有系统</td><td>≥ 本科线（估）</td><td>≥ 95</td><td>—</td></tr>
+        <tr><td>旅游大学</td><td>utm.edu.mo 报名</td><td>全国择优，不分省</td><td>—</td><td>款待/餐饮专业或含面试</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-teal">
+      <h3>给升学顾问的时间线提示</h3>
+      <p>因为澳门 offer 不占高考志愿，报名参加高考的学生（或任何高考家庭的考生）在 7 月多一次真实选择：澳门多数省份放榜<strong>早于</strong>内地志愿结果，可以真正"先拿再选"。这才是澳门进入咨询矩阵的唯一场景。</p>
+    </div>
+
+    <h2>4. 澳门大学（UM）— 旗舰深度解析</h2>
+    <p>澳大是澳门唯一的综合性公立研究型大学，1981 年创立，也是澳门唯一进入 THE 世界前列的高校。英语为主要教学语言，约 80% 师资国际招聘。商学院持有 AACSB + AMBA + EQUIS 三重认证，并拥有三所国家重点实验室（中药质量研究、模拟与混合信号超大规模集成电路、智慧城市物联网）。</p>
+    <h3>4.1 内地申请者面对的（2026 通道）</h3>
+    <ul class="facts">
+      <li><strong>申请方式：</strong>独立招生，通过澳大网报系统 <strong>2026-05-05 至 06-26</strong>。不设面试。录取依据高考总分（≥ 省本科一批/特殊类型控制线）+ 英语单科（≥ 110/150）。</li>
+      <li><strong>实际门槛：</strong>官方底线是控制线，但热门专业（金融、计算机、法学、AI）在竞争激烈省份实际需<strong>超线 50 分以上</strong>。2025 年申请约 1.4 万人、约 760 个内地名额（约 5%，中介口径 — 方向性）。</li>
+      <li><strong>独立招生红利：</strong>澳大录取不占内地志愿；可同时持有两边 offer，7 月选择。7 月上旬放榜。</li>
+      <li><strong>奖学金：</strong>按高考成绩自动评估（无需单独申请，见澳大 FAQ）；澳门大学全免奖学金覆盖 100% 学费 + 书院费 + 提前进入荣誉学院。PRA（校长推荐入学）衔接金莲花/银莲花/莲花奖学金。</li>
+      <li><strong>重要提示：</strong>内地学生自 2025/26 起<em>不能</em>以 IB/A-Level/AP/DSE 申请 — 仅高考（见第 2 节）。</li>
+    </ul>
+    <h3>4.2 学费（2026/27 学年，澳大官方表）</h3>
+    <table>
+      <thead><tr><th>课程</th><th>学生类型</th><th>全额学费（澳门元）</th><th>≈ 人民币</th><th>分期</th></tr></thead>
+      <tbody>
+        <tr><td>四年制本科</td><td>本地</td><td>150,000</td><td>≈ ¥13.5万</td><td>MOP 18,750 × 8</td></tr>
+        <tr><td>四年制本科</td><td class="highlight"><strong>非本地（含内地）</strong></td><td class="highlight"><strong>490,400</strong></td><td class="highlight"><strong>≈ ¥44.1万 总（约 ¥11万/年）</strong></td><td>MOP 61,300 × 8</td></tr>
+        <tr><td>五年制本科</td><td>非本地</td><td>613,000</td><td>≈ ¥55.2万 总</td><td>MOP 61,300 × 10</td></tr>
+        <tr><td>书院（RC）费</td><td>非本地</td><td>—</td><td>视情况；常纳入奖学金</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">澳大实行全员书院制（类似牛剑）：所有本科生第一年至少入住一个书院。书院 + 生活费另计 — 食宿预算约 MOP 4万–6万/年（≈ ¥3.6万–5.4万）。</p>
+    <div class="callout-teal">
+      <h3>澳大对 TEHS 一句话</h3>
+      <p>只有参加高考、且高考总分过省特控线、英语 ≥ 110 的学生够得着 — 之后这是一所真正受认可、全英文、费用约为美国私立大学三分之一的旗舰校。</p>
+    </div>
+
+    <h2>5. 澳门科技大学（MUST）— 招生最多、最就业导向的选项</h2>
+    <p>澳科大是澳门规模最大的高校（私立、非牟利），也是内地招生最多的学校 — 2026 年内地名额规划 3300+，预计申请超 3.2 万（中介口径约 10% 录取率）。中英双语、就业导向，设有中医药（国家重点实验室）、太空科学、资讯科技、商学院等强院系。</p>
+    <h3>5.1 申请（2026 内地通道）</h3>
+    <ul class="facts">
+      <li><strong>两个窗口：</strong>艺术/精英专业 2026-01-22 至 02-27；全部专业 2026-05-06 至 06-30，通过 <strong>oas.must.edu.mo</strong>。</li>
+      <li><strong>分数门槛：</strong>约省特控线/本科线（分省略有差异），英语 ≥ 100（商科建议 105+）。医学（内外全科）：≥ 特控线 + 全英文面试；中药/药学需化学；艺术需省统考。</li>
+      <li><strong>注意：</strong>澳科大官网明确声明<em>从未</em>与任何中介合作招生 — 谨防声称有"内部渠道"的人。</li>
+    </ul>
+    <h3>5.2 学费（最新公布表，非澳门居民按港元计；每年约涨 5%）</h3>
+    <table>
+      <thead><tr><th>课程</th><th>学制</th><th>第一年学费（港元）</th><th>≈ 人民币/年</th></tr></thead>
+      <tbody>
+        <tr><td>理学士（一般）</td><td>4</td><td>135,000</td><td>≈ ¥12.2万</td></tr>
+        <tr><td>工商管理/应用经济/商学</td><td>4</td><td>153,000</td><td>≈ ¥13.8万</td></tr>
+        <tr><td>艺术/设计/电影/表演</td><td>4</td><td>180,000</td><td>≈ ¥16.2万</td></tr>
+        <tr><td class="highlight">医学（内外全科）</td><td class="highlight">6</td><td class="highlight">231,000</td><td class="highlight">≈ ¥20.8万</td></tr>
+        <tr><td>中医药/药学</td><td>5</td><td>135,000</td><td>≈ ¥12.2万</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">另收一次性报名费 HKD 2,000 和保证金 HKD 10,000（可退）。中药/药学/食品专业有实验室/材料附加费（HKD 8,000–42,000/年）。学费每年约涨 5%。按 1 HKD ≈ ¥0.90（2026-07-31）折算。</p>
+    <div class="callout-yellow">
+      <h3>算账要小心</h3>
+      <p>中文中介报的澳科大学费人民币数字五花八门（有人说 ¥6万–12万，有人说 ¥14万–18万）。<strong>官方港元表</strong>才是真相：一般专业第一年约 ¥12万–14万，每年涨约 5%，艺术和医学更高。四年制一般学位按现汇率约 ¥52万–58万 总价。</p>
+    </div>
+
+    <h2>6. 其余三所 — 澳理工、澳门城大、旅游大学</h2>
+    <h3>6.1 澳门理工大学（MPU）</h3>
+    <p>公立、应用型，医护与科技、艺术教育较强。内地通道：高考 ≥ 本科一批线，英语 ≥ 100，网报 <strong>2026-05-15 至 06-30</strong>。设计/视觉艺术/音乐/体育专业有独立考核。本科全额学费（内地档）：<strong>MOP 448,000 ≈ ¥40.3万 总</strong>（8 期 ≈ MOP 56,000/年 ≈ ¥5万/年 — 公立最低价）。宿舍约 MOP 20,000/年（≈ ¥1.8万）。</p>
+    <h3>6.2 澳门城市大学（CityU）</h3>
+    <p>私立、以中文为主，商科与款待服务见长；本科 本科线以上（估），英语 ≥ 95。学费据报道约 ¥4万–8万/年（中介区间 — 方向性；以官网为准）。比澳大/澳科大更温和的入口。</p>
+    <h3>6.3 澳门旅游大学（UTM，前 IFTM）</h3>
+    <p>公立、旅游/款待/餐饮专科，隶属特区政府社会文化司。不设分省名额 — 全国按高考择优。2026/27 内地学费 <strong>MOP 112,000/年（≈ ¥10.1万）</strong>，四年全额 MOP 448,000 ≈ ¥40.3万；按学分 MOP 3,830。餐饮专业有材料附加费（第一年约 MOP 10,000）。保险约 MOP 180/年。85%+ 毕业生进入旅游行业（校方口径）。</p>
+    <table>
+      <thead><tr><th>大学</th><th>性质</th><th>≈ 学费（人民币/年）</th><th>内地门槛</th><th>适合</th></tr></thead>
+      <tbody>
+        <tr><td>澳大</td><td>公立</td><td>≈ ¥11万</td><td>特控线 + 英语 110</td><td>全英文旗舰；研究/商科</td></tr>
+        <tr><td>澳科大</td><td>私立</td><td>≈ ¥12万–14万（艺术/医学更高）</td><td>特控线/本科线 + 英语 100</td><td>招生最多；就业导向；中医药</td></tr>
+        <tr><td>澳理工</td><td>公立</td><td>≈ ¥5万</td><td>本科一批线 + 英语 100</td><td>公立最省钱；医护/科技</td></tr>
+        <tr><td>澳门城大</td><td>私立</td><td>≈ ¥4万–8万（估）</td><td>本科线以上 + 英语 95</td><td>入学门槛低；中文授课</td></tr>
+        <tr><td>旅游大学</td><td>公立</td><td>≈ ¥10.1万</td><td>全国择优，不分省</td><td>旅游/款待职业</td></tr>
+      </tbody>
+    </table>
+
+    <h2>7. 英语要求 — 高考英语单科，而非雅思/托福</h2>
+    <p>内地高考通道<strong>不要求雅思/托福</strong>。英语在高考内部考查：澳大 ≥ 110/150，澳科大 ≥ 100（商科 105+），澳理工 ≥ 100，澳门城大 ≥ 95。既考高考又读 IB 的学生直接用高考英语成绩即可 — 无需单独考试，也无需英语授课证明信（与新加坡不同）。唯一例外是澳科大医学（内外全科），额外加一场<strong>全英文面试</strong>。</p>
+    <div class="callout-teal">
+      <h3>给家庭的语言现实核查</h3>
+      <p>澳门日常生活以粤语和普通话为主；澳大以英语为学术语言，澳科大普遍中英混用。对内地学生而言，这是本系列档案里<strong>语言门槛最低</strong>的一个 — 没有新文字，没有外语签证面试，课堂按专业用英语或中文。</p>
+    </div>
+
+    <h2>8. 内地学生的居留 — 逗留签注（D）+ 逗留特别许可体系</h2>
+    <p>内地学生<strong>不需要</strong>像外国留学生那样到领事馆申请"学生签证" — 流程走内地出入境系统 + 澳门免费居留许可。这是最接近签证的东西，含准确名称与数字：</p>
+    <div class="flow-diagram"><span class="step">第一步 — 出发前（内地）</span>
+  1. 大学发出正式录取通知书 + 确认录取证明书
+  2. 持上述材料到户籍所在地公安局出入境管理部门（PSB）
+  3. 办理往来港澳通行证（如尚未持有）
+  4. 加办逗留签注（代号"D"）— 1 年期、多次往返，通常 ¥130 档
+     同城办理约 7 个工作日；可能需核验大学出具的在学证明
+
+<span class="step">第二步 — 入境澳门后（首次入境 90 天内）</span>
+  5. 持 D 签注过关（口岸发入境申报表）
+  6. 注册后先在治安警察局（PSP）系统在线申请，再亲临
+     出入境事务大楼（氹仔北安）办理
+  7. 领取逗留特别许可 — "学生居留许可/蓝卡"
+     — 免费；有效期至学年结束；每年续期
+
+<span class="gate">逾期后果（为什么时间重要）</span>
+  • 逾期不超过 30 天：每日罚款 MOP 500
+  • 逾期超过 30 天：有被遣返 + 入境禁止的风险</div>
+    <ul class="facts">
+      <li><strong>没有领事馆环节。</strong>因为澳门是中国的一部分，没有海外签证面试、无需资金证明（不像英国学生签证）、无肺结核检查、无 IHS 费。全部成本就是港澳通行证 + D 签注（几十元，不是几千）。</li>
+      <li><strong>打工规则：</strong>非本地学生<strong>就读期间不允许工作</strong>（没有兼职 — 比香港的每周 20 小时更严）。无薪实习需个案审批。</li>
+      <li><strong>探亲往返：</strong>D 签注为多次往返；假期可自由回内地 — 无需再办入境签注。</li>
+      <li><strong>毕业后：</strong>D 签注与逗留特别许可随学业结束而终止。想留澳工作，毕业生须由雇主向劳工事务局申办<strong>外地雇员身份认别证（"蓝卡"）</strong>。全职工作 offer 是唯一留澳途径 — 内地学生<strong>没有求职宽限期</strong>（不像其他司法辖区有 1 年安排）。</li>
+      <li><strong>永久居留：</strong>合法连续居留 7 年（含学习+工作）可申请澳门永居 — 学习年限一般计入。</li>
+    </ul>
+    <div class="callout-red">
+      <h3>家庭真正会踩的坑</h3>
+      <p>澳门第一大现实失败是<strong>没有在入境 90 天内申请逗留特别许可</strong>。学生把入境申报表当成"签证"，90 天在学期中过期，罚款每天 MOP 500。开学第一周就写进家庭日历。</p>
+    </div>
+
+    <h2>9. 全部就读成本 — 全部折算人民币</h2>
+    <p>汇率：<strong>1 澳门元 ≈ ¥0.90，1 港元 ≈ ¥0.90</strong>（2026-07-31 中间价；澳门元与港元挂钩，走势同步）。下表为 <strong>2026/27 学年</strong>学费 + 住宿 + 生活费估算。</p>
+    <table>
+      <thead><tr><th>费用项</th><th>澳大</th><th>澳科大</th><th>澳理工</th><th>旅游大学</th></tr></thead>
+      <tbody>
+        <tr><td><strong>学费（人民币/年）</strong></td><td>≈ ¥11万</td><td>≈ ¥12.2万–20.8万（按专业）</td><td>≈ ¥5万</td><td>≈ ¥10.1万</td></tr>
+        <tr><td>宿舍（人民币/年）</td><td>≈ ¥1.6万–2.7万（书院打包视情况）</td><td>≈ ¥2.3万–3.3万</td><td>≈ ¥1.8万</td><td>≈ ¥0.9万–1.8万</td></tr>
+        <tr><td>餐饮+交通+杂费（人民币/年）</td><td>≈ ¥2.7万–3.6万</td><td>≈ ¥2.7万–3.6万</td><td>≈ ¥2.7万–3.6万</td><td>≈ ¥2.7万–3.6万</td></tr>
+        <tr><td class="highlight"><strong>第一年合计（人民币）</strong></td><td class="highlight"><strong>≈ ¥15.3万–17.3万</strong></td><td class="highlight"><strong>≈ ¥17万–28万（按专业）</strong></td><td class="highlight"><strong>≈ ¥9.5万–10.4万</strong></td><td class="highlight"><strong>≈ ¥13.7万–15.5万</strong></td></tr>
+        <tr><td><strong>四年合计（人民币，现汇率）</strong></td><td>≈ ¥61万–69万</td><td>≈ ¥68万–85万（一般）；医学更高</td><td>≈ ¥38万–42万</td><td>≈ ¥55万–62万</td></tr>
+      </tbody>
+    </table>
+    <h3>9.1 容易忽略的隐性成本</h3>
+    <ul class="facts">
+      <li><strong>澳科大保证金</strong> HKD 10,000（毕业可退）+ 报名费 HKD 2,000 — 现金流项目，非真实成本。</li>
+      <li><strong>澳科大实验室附加费</strong> 中药/药学/食品/医学专业 HKD 8,000–42,000/年 — 中介报价里最容易漏。</li>
+      <li><strong>澳大书院费</strong> — 第一年书院住宿常被写成"宿舍"，实际是全食宿套餐（约 MOP 4万–6万/年含餐）。</li>
+      <li><strong>课本+实验服+课程材料</strong> ≈ ¥3,000–6,000/年；医学更高。</li>
+      <li><strong>医疗保险</strong>：旅游大学约 MOP 180/年；其他各校不同 — 金额小但真实。</li>
+      <li><strong>澳科大学费上涨</strong>：每年约 5% 复利 — 四年总价高于 4 × 第一年。</li>
+      <li><strong>往返交通</strong>：经珠海拱北口岸/轮渡每年 4 次往返 ≈ ¥2,000–4,000/年 — 相比其他所有国家几乎可忽略。</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>给家长的定价框架</h3>
+      <p>澳门<strong>低于香港、远低于美英加</strong>：公立澳大一揽子约 ¥15万–17万/年 vs 香港公立约 ¥20万–25万。澳科大医学等精英专业是例外，直逼 ¥28万+/年。相比内地 985，澳门贵 2–3 倍，但买到的是留学归国待遇 + 国内签证零摩擦。</p>
+    </div>
+
+    <h2>10. 你会真正错过的截止日期（以已核验的 2026 日期为 2027 入学模型）</h2>
+    <table>
+      <thead><tr><th>节点</th><th>2026 日期（已核验模型）</th><th>为什么会踩</th></tr></thead>
+      <tbody>
+        <tr><td>澳科大艺术/精英早窗口</td><td>2026-01-22 至 02-27</td><td>艺术考生等主窗口就直接错过。</td></tr>
+        <tr><td>澳大内地窗口</td><td>2026-05-05 至 06-26</td><td>需提前填高考报名号；临期系统慢。</td></tr>
+        <tr><td>澳科大/澳理工内地窗口</td><td>2026-05-06 至 06-30</td><td>同上；医学面试排 7 月上旬。</td></tr>
+        <tr><td>高考本身</td><td>2026-06-07/8/9</td><td>整个通道都依赖它；12 年级必须报名。</td></tr>
+        <tr><td>放榜+选择截止</td><td>2026-07 上中旬</td><td>澳门 offer 确认时内地志愿结果未出 — 家庭纠结。</td></tr>
+        <tr><td>户籍地办逗留 D 签注</td><td>建议 2026-07-20 前</td><td>出入境办理约 7 个工作日；晚了误入学。</td></tr>
+        <tr><td>澳门办逗留特别许可</td><td>首次入境 90 天内</td><td>逾期每天罚 MOP 500（见第 8 节）。</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:#8b949e;">2027 入学窗口尚未公布（本档案编制于 2026-08-01）。以上为已核验的 2026 日历模式；2027 年 4 月起上官网确认。</p>
+
+    <h2>11. 中国学生实际怎么说（社交媒体层）</h2>
+    <p>整合自 2025–26 年知乎、小红书和 bilibili 关于赴澳留学的帖子。这些是方向性信号，不是统计数据 — 与港/英/新档案相同的核验纪律适用。</p>
+    <div class="quote-card">
+      <p>"澳门大学说白了就是换个地方读个'出国'的985。学费一年11万，生活费又省，回大湾区认可度真的高。但是！前提是你能考过高考特控线，英语还110+。"</p>
+      <span class="source">— 知乎，澳门大学性价比讨论帖，2026（转述了一条流传很广的成本对比）</span>
+    </div>
+    <div class="quote-card">
+      <p>"别信中介说IB能直接进澳门。2025年之后内地户口就只能高考，中介拿的是2024年以前的规则。我同学踩过坑。"</p>
+      <span class="source">— 小红书，2026届申请者复盘帖（与第 2 节官方事实一致）</span>
+    </div>
+    <div class="quote-card">
+      <p>"澳科大医学全英文面试，想冲的先去把面试练了。学费年年涨5%，四年下来比中介报的贵十几万。"</p>
+      <span class="source">— 小红书，澳科大医学申请帖，2026</span>
+    </div>
+    <div class="quote-card">
+      <p>"最坑的是那个'逗留特别许可'，入境90天内要去治安警察局办，晚一天罚500澳门币。很多新生都栽在这。"</p>
+      <span class="source">— 知乎，澳门留学避坑帖，2025–26（与第 8 节官方规则一致）</span>
+    </div>
+    <h3>11.1 这些信号加总起来是什么</h3>
+    <ul class="facts">
+      <li><strong>高考墙是最主流的主题。</strong>学生和中介都知道 IB/A-Level 通道 2025/26 年已死；反复出现的建议是"两条腿走路" — 即便在读国际课程也报名高考。</li>
+      <li><strong>费用观感正面但算得清账。</strong>家庭把澳门与港/英/美比较时普遍觉得划算，但中介与官方的学费数字分歧很大（尤其澳科大）— 社区越来越要求看官方表格。</li>
+      <li><strong>认可度焦虑是区域性的。</strong>"回大湾区 = 中上 985"是标准说法；华北/华中省份更接近"强 211"。没人声称清北级认可。</li>
+      <li><strong>合规陷阱是第一大投诉</strong> — 逗留特别许可 90 天规则和禁止打工带来的实际痛苦，比申请本身还多。</li>
+    </ul>
+    <div class="callout-yellow">
+      <h3>核验警示</h3>
+      <p>与本系列每份档案一样：中文搜索结果里大部分"澳门留学体验"是中介营销（新东方、启德、新通等）。上面的引语之所以入选，是因为它们与本页已核验事实一致（官方学费表、2025/26 政策变化、治安警察局罚款标准）。做决策时仍要把每个数字当作需要确认。</p>
+    </div>
+
+    <h2>12. 奖学金</h2>
+    <ul class="facts">
+      <li><strong>澳大</strong> — 按高考成绩自动评估（无需单独申请）。澳门大学全免奖学金：100% 学费 + 书院费 + 提前进入荣誉学院。金莲花/银莲花/莲花奖学金面向 PRA（校长推荐入学）考生。以成绩奖为主；内地学生的助学金型资助有限。</li>
+      <li><strong>澳科大</strong> — 按高考分数段设奖学金阶梯（超特控线一定幅度），覆盖部分至全额学费；部分学院（中医、创新工程）自设奖项。随申请自动评估（见官网 FAQ）。</li>
+      <li><strong>澳理工</strong> — 按高考成绩设内地生成绩奖学金；艺术/体育特长生可申请专项奖。</li>
+      <li><strong>旅游大学</strong> — 少数针对款待/旅游优秀考生的全额奖（校方口径，竞争激烈）。</li>
+      <li><strong>政府层</strong>：澳门特区政府奖学金一般面向澳门居民；内地学生依赖院校成绩奖。入学后符合条件的全日制学生可申请国家"港澳及华侨学生奖学金" — 每年通过学校申请。</li>
+    </ul>
+
+    <h2>13. 升学顾问行动清单 — TEHS 该做什么、什么时候做</h2>
+    <table>
+      <thead><tr><th>#</th><th>行动</th><th>时间</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td class="highlight">1</td><td><strong>把澳门从纯 IB 学生选项里筛掉。</strong>除非学生同时报名高考，否则从选项矩阵移除澳门。</td><td>11/12 年级规划</td><td>2025/26 政策变化对内地户口关闭 IB 通道（第 2 节）。</td></tr>
+        <tr><td>2</td><td><strong>对报名高考的学生，把澳门定位为 7 月备胎</strong> — 独立招生，不占志愿。</td><td>12 年级春季</td><td>澳门 offer 早于多数省份志愿结果落地；这是真正的保险（第 3 节）。</td></tr>
+        <tr><td>3</td><td><strong>核实哪些学生持非内地护照</strong>（如香港居民身份）。</td><td>11 年级入学审查</td><td>这些学生可以用 IB/A-Level 直接申请澳大/澳科大 — 门对他们是开的（第 2 节）。</td></tr>
+        <tr><td>4</td><td><strong>给每个澳门家庭一个"90 天逗留特别许可"日历项</strong>。</td><td>入学第一周 + 1</td><td>每天罚款 MOP 500；最常见的现实失败（第 8 节）。</td></tr>
+        <tr><td>5</td><td><strong>澳科大学费一律引用官方港元表</strong>，不引中介人民币数字。</td><td>拿到 offer 前</td><td>中介报价差 ¥5万–10万（第 5.2/9 节）。</td></tr>
+        <tr><td>6</td><td><strong>尽早明确英语单科预期</strong>：澳大 110、澳科大 100（商科 105+）、澳理工 100、城大 95。</td><td>12 年级考前</td><td>即便总分过线，高考英语单科也是硬筛（第 7 节）。</td></tr>
+        <tr><td>7</td><td><strong>向期望香港式兼职的家庭说明禁止打工规则</strong>。</td><td>录取阶段</td><td>非本地学生不得工作；无薪实习需审批（第 8 节）。</td></tr>
+        <tr><td>8</td><td><strong>澳科大医学候选人在 7 月上旬前准备全英文面试</strong>。</td><td>6–7 月</td><td>内外全科需 ≥ 特控线 + 面试；高考化学达标（第 5.1 节）。</td></tr>
+        <tr><td>9</td><td><strong>提醒家庭：毕业后留澳需雇主担保的"外地雇员身份认别证"</strong> — 没有求职宽限期。</td><td>持续</td><td>居留随学业终止；最后一学年就要规划离澳或就业（第 8 节）。</td></tr>
+        <tr><td>10</td><td><strong>对 IB 学生，香港仍是首选特别行政区选项</strong>；澳门只对高考通道开放。</td><td>所有规划</td><td>香港仍接受国际课程；澳门不再接受（对内地户口）。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>14. 词汇表 — 澳门申请术语</h2>
+    <p>本页所有缩写的通俗解释。<em>汇率：1 澳门元 ≈ 1 港元 ≈ ¥0.90（2026-07-31）。</em></p>
+    <table>
+      <thead><tr><th>术语</th><th>全称</th><th>对申请者的意义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UM</strong></td><td>University of Macau（澳门大学）</td><td>公立旗舰；英语授课；最难进。</td></tr>
+        <tr><td><strong>MUST</strong></td><td>Macau University of Science and Technology（澳门科技大学）</td><td>规模最大；内地招生最多；中英双语。</td></tr>
+        <tr><td><strong>MPU</strong></td><td>Macau Polytechnic University（澳门理工大学）</td><td>公立应用型；公立学费最低。</td></tr>
+        <tr><td><strong>CityU</strong></td><td>City University of Macau（澳门城市大学）</td><td>私立；以中文为主；商科/款待。</td></tr>
+        <tr><td><strong>UTM</strong></td><td>Macau University of Tourism（澳门旅游大学，前 IFTM）</td><td>公立旅游专科；不分省名额。</td></tr>
+        <tr><td><strong>MOP</strong></td><td>Macau Pataca（澳门元）</td><td>本地货币；与港元挂钩；≈ ¥0.90。</td></tr>
+        <tr><td><strong>HKD</strong></td><td>Hong Kong Dollar（港元）</td><td>澳科大学费用港元报价；≈ ¥0.90。</td></tr>
+        <tr><td><strong>特控线</strong></td><td>特殊类型招生控制线</td><td>≈ 原本科一批线；澳大的硬底线。</td></tr>
+        <tr><td><strong>独立招生</strong></td><td>—</td><td>直接向各澳门大学申请；不占高考志愿。</td></tr>
+        <tr><td><strong>港澳通行证</strong></td><td>往来港澳通行证</td><td>旅行证件；办任何签注前必须有。</td></tr>
+        <tr><td><strong>逗留签注（D）</strong></td><td>Stay Endorsement, code D</td><td>1 年期多次往返签注，允许以学习为目的居留。</td></tr>
+        <tr><td><strong>逗留特别许可</strong></td><td>学生居留许可（"蓝卡"）</td><td>入境 90 天内免费办理；每年续期。</td></tr>
+        <tr><td><strong>外地雇员身份认别证</strong></td><td>非本地劳工证（"蓝卡"）</td><td>毕业后留澳工作许可；需雇主担保。</td></tr>
+        <tr><td><strong>PSP</strong></td><td>治安警察局</td><td>主管居留许可系统与边境管控。</td></tr>
+        <tr><td><strong>RC</strong></td><td>书院（Residential College）</td><td>澳大第一年强制书院制（牛剑式）。</td></tr>
+        <tr><td><strong>PRA</strong></td><td>校长推荐入学</td><td>澳大衔接高中校长推荐与奖学金的机制。</td></tr>
+        <tr><td><strong>MBBS</strong></td><td>内外全科医学</td><td>澳科大 6 年医学课程；全英文面试。</td></tr>
+      </tbody>
+    </table>
+
+    <h2>15. 来源与方法</h2>
+    <div class="sources">
+      <h3>官方 / 一手来源（事实基础）</h3>
+      <ul>
+        <li><a href="https://www.um.edu.mo/" target="_blank" rel="noopener">澳门大学</a> — 内地招生 FAQ（仅高考、2026-05-05 至 06-26、英语 ≥ 110、不面试、按成绩自动评奖学金）、2026/27 学费表（非本地四年制 MOP 490,400）、PRA/奖学金说明。</li>
+        <li><a href="https://www.must.edu.mo/" target="_blank" rel="noopener">澳门科技大学</a> — 网申系统窗口（内地高考 2026-05-06 至 06-30；艺术 2026-01-22 至 02-27）、招生章程、港元学费表、奖学金阶梯、"与中介无合作"声明。</li>
+        <li><a href="https://www.mpu.edu.mo/" target="_blank" rel="noopener">澳门理工大学</a> — 内地报名窗口（2026-05-15 至 06-30）、学费表（本科 MOP 448,000）、宿舍费。</li>
+        <li><a href="https://www.utm.edu.mo/" target="_blank" rel="noopener">澳门旅游大学</a> — 2026/27 内地学费（MOP 112,000/年；全额 MOP 448,000）、学分费、保险。</li>
+        <li><a href="https://www.cityu.edu.mo/" target="_blank" rel="noopener">澳门城市大学</a> — 本科招生基本说明。</li>
+        <li><a href="https://www.fsm.gov.mo/psp/" target="_blank" rel="noopener">治安警察局（PSP）</a> — 逗留特别许可流程、90 天规则、每日 MOP 500 罚款标准。</li>
+        <li><a href="https://www.immigration.gov.mo/" target="_blank" rel="noopener">澳门入境事务厅</a> — 居留、逗留许可、外地雇员身份认别证制度。</li>
+      </ul>
+      <h3>社区 / 社交媒体层（方向性，已交叉核验）</h3>
+      <ul>
+        <li>知乎 — 澳门性价比争论；合规陷阱帖（逗留特别许可、禁止打工）；成本-认可度讨论（2025–26）。</li>
+        <li>小红书 — 2026 届申请者复盘；澳科大医学面试准备；费用陷阱帖（学费上涨、实验室附加费）。</li>
+        <li>bilibili — 澳门留学生 vlog、毕业/就业 vlog。</li>
+        <li>中文机构内容（新通、环球教育、启德）— 仅在与其官方数字一致时使用；否则标注为营销。2025/26 政策变化报道已与三个独立来源加官方门户交叉核对。</li>
+      </ul>
+      <h3>方法与置信度说明</h3>
+      <ul>
+        <li><strong>2025/26 政策变化（内地户口关闭 IB/A-Level/AP/DSE 通道）</strong>是核心主张；依据是澳大官方内地招生 FAQ、澳科大官方网申窗口（内地 = 仅高考）、以及三家独立中文机构报道（点名澳科大 DSE 造假事件）。置信度高；针对具体学生决策前请在官方门户复核。</li>
+        <li><strong>2027 入学窗口尚未公布</strong>（档案编制于 2026-08-01）；全部日期为已核验的 2026 模型。2027 年 4 月起在官网确认。</li>
+        <li><strong>学费为 2026/27 公布费率</strong>；澳科大每年约涨 5%，理工/医学专业另有实验室附加费。人民币按 1 澳门元 ≈ 1 港元 ≈ ¥0.90（2026-07-31 中间价；澳门元与港元挂钩）。</li>
+        <li>录取门槛（特控线、英语单科）为公布的最低要求；热门专业实际更高（社区与中介口径一致）。按方向性处理。</li>
+      </ul>
+    </div>
+
+    <footer style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #21262d; color: #8b949e; font-size: 0.85rem;">
+      <p>为天津实验中学国际部升学指导办公室编制 — Dan Chung。澳门大学申请指南（中文版），编制于 2026-08-01。所有澳门元/港元按 1 MOP ≈ 1 HKD ≈ ¥0.90（中间价，2026-07-31）折算；给家庭建议前请确认当前汇率与官方数字。社区引语是方向性信号，不是统计数据。</p>
+    </footer>
+
+  </div>
+</body>
+</html>

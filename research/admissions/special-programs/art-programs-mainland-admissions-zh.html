@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动画与插画 — 中国大陆 IB 学生升学选择（日本 / 香港 / 新加坡 / 英国 / 美国）— 丹·郑</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    @font-face { font-family: KaiTi; src: url('../../fonts/simkai.ttf'); }
+    body {
+      background: #0d1117;
+      color: #c9d1d9;
+      font-family: KaiTi, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 18px;
+      line-height: 1.9;
+      margin: 0;
+      padding: 0;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #21262d;
+      font-size: 0.9rem;
+    }
+    .back-link { color: #00d4aa; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+    .lang-toggle { display: flex; gap: 0.5rem; align-items: center; }
+    .lang-toggle a { color: #8b949e; text-decoration: none; padding: 0.2rem 0.5rem; border-radius: 4px; }
+    .lang-toggle a.active { color: #00d4aa; background: rgba(0, 212, 170, 0.12); font-weight: 600; }
+
+    .hero-bottom-line {
+      background: linear-gradient(135deg, #1a1404 0%, #241d0a 55%, #0d1117 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #d4a84b;
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin: 1.75rem 0 2.25rem;
+    }
+    .hero-bottom-line h2 {
+      color: #d4a84b;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 0 0 0.75rem;
+    }
+    .hero-bottom-line p { margin: 0 0 0.9rem; color: #e6edf3; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    .callout-teal, .callout-yellow, .callout-red {
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal { background: rgba(0, 212, 170, 0.07); border-left: 4px solid #00d4aa; }
+    .callout-yellow { background: rgba(212, 168, 75, 0.08); border-left: 4px solid #d4a84b; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-teal h3, .callout-yellow h3, .callout-red h3 { margin-top: 0; color: inherit; }
+    .callout-red h3 { color: #f87171; }
+    .callout-yellow h3 { color: #d4a84b; }
+    .callout-teal h3 { color: #00d4aa; }
+
+    h2.sec { margin-top: 2.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid #21262d; color: #e6edf3; letter-spacing: 0.03em; }
+    h2.sec .num { color: #d4a84b; margin-right: 0.4rem; }
+    h3.sub { color: #f0d080; margin-top: 2rem; }
+
+    .school-block {
+      background: #11161d;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.4rem 0;
+    }
+    .school-block h4 { margin: 0 0 0.6rem; color: #e6edf3; font-size: 1.05rem; }
+    .school-block h4 .jp { color: #8b949e; font-weight: 400; font-size: 0.9rem; }
+    .school-block ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    .school-block li { margin-bottom: 0.4rem; }
+    .school-block .tag-row { margin-bottom: 0.5rem; }
+    .school-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.55rem;
+      border-radius: 20px;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      margin-right: 0.4rem;
+    }
+    .school-tag.gold { border-color: #d4a84b; color: #f0d080; }
+    .school-tag.good { border-color: #00d4aa; color: #00d4aa; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:hover td { background: rgba(212, 168, 75, 0.04); }
+    tbody td.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody td.highlight { color: #f0d080; font-weight: 600; }
+    tbody td.bad { color: #f87171; font-weight: 600; }
+    tbody td.good { color: #00d4aa; font-weight: 600; }
+
+    .quote-card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+    }
+    .quote-card .source {
+      display: block;
+      margin-top: 0.5rem;
+      color: #8b949e;
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+    .mini-timeline { clear: both; }
+    .directional {
+      font-size: 0.78rem;
+      color: #8b949e;
+      background: #11161d;
+      border: 1px dashed #30363d;
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+    }
+    .glossary dt { color: #f0d080; font-weight: 600; margin-top: 0.7rem; }
+    .glossary dd { margin: 0.15rem 0 0; }
+    sup { color: #d4a84b; font-size: 0.72rem; }
+    .src-list { font-size: 0.85rem; }
+    .src-list li { margin-bottom: 0.45rem; color: #8b949e; }
+    .src-list a { color: #58a6ff; }
+
+    .io-row { margin: 1.1rem 0 1.5rem; }
+    .io-row h4 { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: #8b949e; margin: 0 0 0.5rem; }
+    .io {
+      display: inline-block;
+      background: rgba(88, 166, 255, 0.08);
+      border: 1px solid rgba(88, 166, 255, 0.35);
+      color: #58a6ff;
+      border-radius: 4px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.8rem;
+      text-decoration: none;
+      margin: 0.15rem 0.35rem 0.15rem 0;
+      white-space: nowrap;
+    }
+    .io:hover { background: rgba(88, 166, 255, 0.18); }
+    .io.pf { border-color: rgba(212, 168, 75, 0.5); color: #f0d080; background: rgba(212, 168, 75, 0.08); }
+    .io.pf:hover { background: rgba(212, 168, 75, 0.16); }
+
+    .campus-block {
+      background: rgba(88, 166, 255, 0.05);
+      border: 1px dashed #3a6aa6;
+      border-radius: 8px;
+      padding: 1rem 1.3rem;
+      margin: 1.2rem 0 1.6rem;
+    }
+    .campus-block h4 { color: #58a6ff; margin: 0 0 0.5rem; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
+    .campus-block ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    .campus-block li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+    .campus-block strong { color: #e6edf3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="top-nav">
+      <a href="../index.html" class="back-link">← 全部文档</a>
+      <div class="lang-toggle">
+        <a href="art-programs-mainland-admissions.html">English</a>
+        <a href="art-programs-mainland-admissions-zh.html" class="active">中文</a>
+      </div>
+    </div>
+
+    <header>
+      <div class="tag-line">research / admissions / special programs</div>
+      <h1>动画与插画 — 中国大陆 IB 学生升学选择</h1>
+      <p class="subtitle">日本、香港、新加坡、英国、美国的黄金梯队院校 — 申请要求、雅思、作品集要求、人民币学费、以及中国学生现在的真实声音。面向天津实验中学国际部（TEHS）IB 文凭学生（中国护照，不参加高考）。<strong>46 条来源，已核实。</strong></p>
+    </header>
+
+    <div class="hero-bottom-line">
+      <h2>核心结论</h2>
+      <p><strong>艺术院校录取是"作品集优先"，不是"分数优先"。</strong>一个 IB 27–36 分的学生，在工科永远够不着的学校，艺术院校却可能录取 — 但作品集就是全部，而且<em>每个地区评判标准完全不同</em>。日本考现场绘画（実技試験），英国考研究与过程，美国考广度与写生，香港/新加坡考设计思维。</p>
+      <p><strong>先记住三条硬事实：</strong>（1）日本黄金梯队艺术院校全部<strong>日语授课</strong> — JLPT N2 或 EJU 日语 200+ 是底线，考试在日本进行，只在四月入学；光有 IB 分数在日本什么都打不开。（2）<strong>CalArts 没有插画专业</strong>，东京艺术大学<strong>本科没有动画</strong> — "名校"和"对口的王牌专业"并不总是一回事。（3）对大陆申请人来说，真正的瓶颈是<strong>作品集中介市场</strong>（作品集中介），15–30 万人民币是常见花费，质量参差不齐 — 要围绕它做规划，而不是绕过它。</p>
+      <p><strong>2027 年 TEHS IB 学生的实际推荐排序：</strong>按赛道最强匹配 — 日本京都精华（漫画/动画）、香港理工 + 城大（设计/创意媒体）为亚洲首选；英国 UAL LCC/Camberwell + 金斯顿 + 爱丁堡；美国 Ringling、CalArts（仅动画）、SVA、SCAD；新加坡 NTU ADM 和 LASALLE/NAFA。</p>
+    </div>
+
+    <h2 class="sec"><span class="num">0.</span>一图看懂 — 五条路线，一页讲清</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>路线</th>
+          <th>语言门槛</th>
+          <th>关键截止日（2027 入学）</th>
+          <th>作品集</th>
+          <th>首年学费（人民币）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="highlight">🇯🇵 日本</td>
+          <td>JLPT N2（东艺大实际需 N1）；考试用日语</td>
+          <td>11–2 月申请；12–2 月在日本考试；4 月入学</td>
+          <td>実技試験（现场绘画/实操）+ 小论文 + 面试</td>
+          <td>日币 0.8–2.3M ≈ <strong>¥4–10万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇭🇰 香港</td>
+          <td>雅思 6.5</td>
+          <td>非联招（Non-JUPAS）约 1 月前递交</td>
+          <td>8–20 件作品 PDF（城大 ≤10 页 A4；理工 20–30 页 A3 ≤20MB）</td>
+          <td>HK$190,000 ≈ <strong>¥16.5万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇸🇬 新加坡</td>
+          <td>雅思 6.0–6.5</td>
+          <td>NTU ADM 约 2027 年 3 月中；LASALLE/NAFA 滚动</td>
+          <td>15–20 页 PDF + 视频作品 + 自我介绍视频</td>
+          <td>S$30–37K ≈ <strong>¥16–19.5万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇬🇧 英国</td>
+          <td>雅思 6.0（单项 5.5）实践类；理论类 6.5</td>
+          <td>UCAS 1 月 31 日（爱丁堡作品集窗口 12 月 1 日–1 月 27 日）</td>
+          <td>数字递交（PebblePad）；时长 ≤5 分钟的作品</td>
+          <td>£20,700–30,890 ≈ <strong>¥19–28万</strong></td>
+        </tr>
+        <tr>
+          <td class="highlight">🇺🇸 美国</td>
+          <td>雅思 6.5（RISD 7.0）</td>
+          <td>EA 11 月 1–15 日；RD 1 月 15–20 日</td>
+          <td>Common App + SlideRoom；12–20 件作品（CalArts 直投，20 页）</td>
+          <td>US$43K–80K ≈ <strong>¥29–54万</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="directional">汇率锚点：新华社中间价，2026 年 8 月 3 日 — US$1=¥6.79 · HK$1=¥0.87 · S$1=¥5.28 · £1=¥9.12 · 日币¥100=¥4.29。<sup>[25]</sup> 仅学费，不含生活费。美国最贵是因为艺术院校学费基本就是"标价即实付"。</p>
+
+    <h2 class="sec" id="japan"><span class="num">1.</span>🇯🇵 日本 — 优先询问的选项，和必须认清的现实</h2>
+
+    <div class="callout-red">
+      <h3>日本的现实检查（先读这一段）</h3>
+      <p>日本四所黄金梯队艺术院校 — 东京艺术大学、多摩美术大学、武藏野美术大学、京都精华大学 — 全部<strong>日语授课</strong>。其中任何一所都没有英语授课的漫画/动画/插画学士项目。<sup>[5][6][7]</sup> 录取走<strong>外国人留学生選抜</strong>：在日本进行的现场<strong>実技試験</strong>（绘画/实操考试），加上小论文和面试，大多用日语进行。</p>
+      <p>对 TEHS IB 学生来说的实际后果：<strong>日语是门槛，不是你的 IB 分数。</strong>按计划在入学前一年的 12 月前拿到 JLPT N2（或按学校要求 EJU 日语 200+），如果没有的话还要先读 1–2 年语言学校过渡。IB 文凭本身被认可为学历资格，但它不是决定性因素。</p>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 漫画与动画</span><span class="school-tag">私立 · 京都</span></div>
+      <h4>京都精华大学 <span class="jp">京都精華大学</span></h4>
+      <ul>
+        <li>日本第一所设立<strong>漫画学部</strong>的大学：故事漫画、新一代漫画、<strong>角色设计</strong>、<strong>动画学科</strong> — 对动画/插画申请者来说是最对口的日本目标。<sup>[3][4]</sup></li>
+        <li>设计学部设有<strong>插画学科（イラスト学科）</strong>，含插画专业和动态插画专业。<sup>[4]</sup></li>
+        <li>学费：日币 1,579,000/年 ≈ <strong>¥67,700</strong>；首年合计（含入学金 ¥200,000）≈ 日币 1,779,000 ≈ <strong>¥76,300</strong>；考试费 ¥35,000。<sup>[1][2]</sup></li>
+        <li>2027 年考试节奏（官方公布）：动画第一轮考试 2026 年 11 月 21–22 日（报名 11 月 1–9 日）；漫画第一轮考试 2027 年 2 月 4 日（报名 1 月 6–14 日）。<sup>[3]</sup> 留学生选拔同样在 11–2 月窗口。</li>
+        <li>作品集：故事漫画 12–24 页成品；动画 — 角色表、分镜、2–3 分钟动画 demo（2D）或 3D 静帧；插画学科 — 15–20 件跨媒介作品。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 设计与先锋艺术</span><span class="school-tag">私立 · 东京（八王子 / 蒲田）</span></div>
+      <h4>多摩美术大学 <span class="jp">多摩美術大学</span></h4>
+      <ul>
+        <li>东京私立院校中综合艺术/设计口碑最强；以实验性、当代性著称。<sup>[5]</sup></li>
+        <li>留学生选拔：JLPT N2 最低要求；小论文 + 实技考试（素描/色彩，按学科）+ 面试。</li>
+        <li>学费 ≈ 日币 1.25M/年 ≈ <strong>¥54,000</strong>（官方英文页面）。</li>
+        <li>定位：偏综合设计与媒体学部，没有专门的插画轨道；想进"多摩"的学生更适合准备宽泛的设计作品集。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 基本功与逻辑</span><span class="school-tag">私立 · 东京（武藏野）</span></div>
+      <h4>武藏野美术大学 <span class="jp">武蔵野美術大学</span></h4>
+      <ul>
+        <li>口碑：严谨、重过程的造型基础训练；<strong>素描考试是分水岭</strong>。<sup>[6]</sup></li>
+        <li>留学生选拔：JLPT N2 或 EJU 日语 200+；实技考试（设计科系素描权重高）；作品集在实技前递交（面试时不展示）。</li>
+        <li>首年合计 ≈ 日币 2.3M ≈ <strong>¥98,000</strong>（2025–26 年度官方费用表）。</li>
+        <li>设计/视觉传达方向 — 最接近插画申请者；名额少，考试竞争极其激烈。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag">国立大学</span><span class="school-tag bad">本科无动画</span></div>
+      <h4>东京艺术大学 <span class="jp">東京藝術大学</span></h4>
+      <ul>
+        <li>日本国立艺术大学 — 学费最低（约 日币 535,800/年 ≈ <strong>¥23,000</strong>），也最难进。<sup>[7]</sup></li>
+        <li><strong>关键：动画只在大学院电影·新媒体研究科（研究生阶段）开设。</strong>本科是绘画、雕塑、设计等 — 对以动画为首个学位的学生来说，这不是目标。<sup>[7]</sup></li>
+        <li>现实上需要 N1 级日语 + 多年竞技级実技训练；除非学生已经是认真的日语艺术家，否则当作长线冲刺即可。</li>
+      </ul>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>中国学生实际走的路：语言学校 + 校内考</h3>
+      <p>标准路径是<strong>语言学校（1–2 年）→ 校内考 → 4 月入学</strong>。时间线：约 12 月前 JLPT N2，11–2 月校内考，2–3 月出结果，4 月开学。中介套餐（SFK/新东方系、ACG、SIA、AF 等）打包语言学校、考试培训和作品集 — 预算 ¥10–30万+，视学校和実技培训时长而定。这是日本申请最大的规划变量；学生在社交媒体上怎么评价这些套餐，见第 7 节。<sup>[26][27]</sup></p>
+    </div>
+
+    <h3 class="sub">按学校的作品集风格 — 考官到底想要什么</h3>
+    <table>
+      <thead>
+        <tr><th>学校</th><th>加分项</th><th>减分项</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="highlight">京都精华</td><td>产业级漫画/动画手艺；故事感；角色功底</td><td>纯艺术抽象、没有商业叙事</td></tr>
+        <tr><td class="highlight">多摩</td><td>概念、实验性、当代参考</td><td>安全、学院派写实</td></tr>
+        <tr><td class="highlight">武藏野</td><td>造型基础（素描）、逻辑、可见的过程</td><td>风格大于内容；过程页不完整</td></tr>
+        <tr><td class="highlight">东艺大</td><td>传统技法 + 社会/政治参与</td><td>任何像动漫/漫画风格的东西</td></tr>
+      </tbody>
+    </table>
+    <p class="directional">风格指引综合自日本考学辅导内容（中文机构转述 + 官方入试要项）。每年 6–7 月会重新发布入试要项 — 申请前务必核对当年的版本。<sup>[5][6][7]</sup></p>
+
+    <div class="io-row">
+      <h4>官方关键页面 — 日本</h4>
+      <a class="io pf" href="https://www.kyoto-seika.ac.jp/admissions/admission-Procedure.html" target="_blank">京都精华 — 入試要項 / 入学手续</a>
+      <a class="io pf" href="https://www.tamabi.ac.jp/english/" target="_blank">多摩 — 留学生入学（英文）</a>
+      <a class="io pf" href="https://www.musabi.ac.jp/english/" target="_blank">武藏野 — 留学生入学（英文）</a>
+      <a class="io pf" href="https://www.geidai.ac.jp/english/" target="_blank">东艺大 — 入学（英文）</a>
+      <a class="io" href="https://www.jlpt.jp/" target="_blank">JLPT — 官方考试信息（N2 门槛）</a>
+      <a class="io" href="https://www.jasso.go.jp/en/eju/" target="_blank">EJU（JASSO）— 官方考试信息</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>亚洲 / 中国足迹 — 日本</h4>
+      <ul>
+        <li><strong>这四所黄金梯队学校在日本以外没有任何校区。</strong>入学考试（実技試験）是实体的、必须在日本进行 — 常规留学生选拔没有海外考点。</li>
+        <li>唯一的"中国足迹"是<strong>作品集中介生态</strong>（SFK/新东方系、ACG、SIA、AF 等）：在中国城市开设的私人辅导工作室，负责作品集、素描/実技培训和语言学校申请。它们是私人公司 — 不是大学校区，也不带任何官方身份。<sup>[26]</sup></li>
+        <li>一个冷门例外：京都精华通过中介办的"漫画校园"活动和海外说明会 — 那是招生宣传，不是教学点。</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="hongkong"><span class="num">2.</span>🇭🇰 香港 — 最近的正规选项，但动画专业很薄</h2>
+
+    <p class="directional">香港在黄金梯队层面<strong>没有专门的插画学士项目</strong>。创意方向的目标是城大创意媒体学院（创意媒体/动画）和理大设计学院（设计大类，数字媒体方向）。两者都是英语授课，作品集 + 面试，雅思 6.5。<sup>[12][13]</sup></p>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 创意媒体与动画</span><span class="school-tag">教资会资助 · 共 76 个名额</span></div>
+      <h4>香港城市大学 创意媒体学院（SCM）</h4>
+      <ul>
+        <li>三个项目 — <strong>文学士创意媒体</strong>（26 个教资会名额）、理学士创意媒体（20）、新媒介理学士（30）— 班级规模故意做小。<sup>[12]</sup></li>
+        <li>作品集：文学士 8–12 件作品；理学士 ≥6 件计算/生成类作品（Processing/Unity/Python/Arduino）；上传为一份 PDF，≤8MB、≤10 页 A4、≤5 个超链接。<sup>[12]</sup></li>
+        <li>非联招申请者雅思 6.5；8 月入学约 1 月前递交。<sup>[12]</sup></li>
+        <li>学费：HK$190,000/年 ≈ <strong>¥164,500</strong>。</li>
+        <li>有动画内容（动画概论、人体写生、角色设计选修），但学院的 DNA 是媒体艺术/理论 + 计算，不是工作室动画流水线。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 设计</span><span class="school-tag">教资会资助 · 292 个设计名额</span></div>
+      <h4>香港理工大学 设计学院</h4>
+      <ul>
+        <li>香港最大的设计招生规模（292 个教资会名额），走<strong>设计学（荣誉）文学士组合课程</strong>：大一通识后分专业 — 最接近动画的是<strong>数字媒体</strong>。<sup>[13]</sup></li>
+        <li>作品集（2026–27 官方）：<strong>20–30 页 A3、≤20MB PDF</strong>，展示 5–10 个最佳项目（其中一个含开发过程）；3–5 幅<strong>直接观察写生</strong>；AI 生成内容必须标注。<sup>[13][36]</sup></li>
+        <li>雅思 6.5；非联招 IB ≈ 32+；学费 ≈ HK$190,000/年 ≈ <strong>¥164,500</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>官方关键页面 — 香港</h4>
+      <a class="io pf" href="https://admission.scm.cityu.edu.hk/ApplicantInstruction/UGApplicantAttentionPage.pdf" target="_blank">城大 SCM — 作品集递交说明（PDF，≤8MB / ≤10 页 A4 / ≤5 链接）</a>
+      <a class="io pf" href="https://www.sd.polyu.edu.hk/admission/Non-JUPASLocalYear1_2026-27.pdf" target="_blank">理大设计学院 — 非联招 2026–27 信息页（20–30 页 A3）</a>
+      <a class="io" href="https://www.cityu.edu.hk/admo/admissions/international-admissions" target="_blank">城大 — 国际生入学</a>
+      <a class="io" href="https://www.polyu.edu.hk/sd/study/admissions/faq-ba-scheme/" target="_blank">理大设计 — 作品集 FAQ</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>亚洲 / 中国足迹 — 香港</h4>
+      <ul>
+        <li><strong>目前没有任何外国艺术学校在香港运营教学校区。</strong>唯一有过的是<strong>SCAD 香港</strong>（北九龙裁判法院大楼，2010–2020），在全球重组后于<strong>2020 年 6 月 1 日</strong>永久关闭；受影响学生可转往 Savannah/亚特兰大或 SCAD 在线课程（详见第 5 节）。<sup>[28][29]</sup></li>
+        <li>城大和理大是<strong>本地公立大学</strong>，不是外国分校 — 也是香港仅有的对大陆非联招申请人开放的创意项目。</li>
+        <li>纯招生性质：<strong>UAL 香港官方代表</strong>（Chamberlain，arts.ac.uk 上列出）做升学咨询和面试，不授课。<sup>[30]</sup></li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="singapore"><span class="num">3.</span>🇸🇬 新加坡 — 作品集优先的替代选项</h2>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 新加坡的动画</span><span class="school-tag">公立 · 南洋理工</span></div>
+      <h4>南洋理工大学 艺术、设计与媒体学院（ADM）</h4>
+      <ul>
+        <li>设计艺术与媒体艺术学士（动画、电影、摄影、游戏方向）。新加坡最强的大学级动画项目。<sup>[8]</sup></li>
+        <li>作品集：15–20 页 PDF（2D/3D 作品）+ 视频类作品（每件 ≤4 分钟、≤3 件）+ <strong>自我介绍视频</strong> + ADM 创意作业 + 观察写生。不接受 AI 辅助作品。<sup>[8]</sup></li>
+        <li>自 2026 年入学起，ADM 改为招收<strong>单一"艺术、设计与媒体"学士</strong>，下设四个专精方向：<strong>动画与游戏美术</strong>、电影艺术、传播设计、跨学科设计。<sup>[38]</sup></li>
+        <li><strong>截止：约 2027 年 3 月中</strong>（NTU 国际生本科窗口 11 月–3 月中）。雅思 6.5 / 托福 90。<sup>[8][39]</sup></li>
+        <li>学费：S$36,750/年 ≈ <strong>¥194,000</strong>；生活费 ≈ S$14,000/年。可申请教育部学费补贴（MOE Tuition Grant，带服务期）— 毕业后在新加坡工作的义务需要家庭决策（第 7 节讨论这个"绑约"争论）。<sup>[8]</sup></li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 艺术大学</span><span class="school-tag">LASALLE + 南艺 → 新加坡艺术大学</span></div>
+      <h4>新加坡艺术大学（UAS）— LASALLE 与南艺（NAFA）</h4>
+      <ul>
+        <li>自 2024 年 8 月起，LASALLE 与 NAFA 联合组成<strong>UAS，新加坡第一所艺术大学</strong>，颁发 UAS 学位。<sup>[9][10][11]</sup></li>
+        <li><strong>LASALLE</strong> 荣誉文学士：10 张作品图片；雅思 6.0 / 托福 80 / PTE 50 / 多邻国 105；含动画、插画、设计方向。<sup>[9]</sup></li>
+        <li><strong>南艺（NAFA）</strong>：<strong>数字插画与叙事</strong>文凭（10–15 件作品或入学测试 + 100 字意向陈述，禁用 AI）以及荣誉文学士通道，与 UAL / 皇家音乐学院有合作。<sup>[10]</sup></li>
+        <li>许多 UAS 项目适用教育部学费补贴 — 仔细读服务期条款。</li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>官方关键页面 — 新加坡</h4>
+      <a class="io pf" href="https://www.ntu.edu.sg/adm/programmes/undergraduate-admissions/application-procedures" target="_blank">NTU ADM — 申请流程（作品集 + 自我介绍视频 + 创意项目）</a>
+      <a class="io pf" href="https://www.ntu.edu.sg/docs/librariesprovider114/adm-information-pdf/undergraduates/adm-admission-requirements/adm-admission-requirements-2026.pdf" target="_blank">NTU ADM — 2026 入学要求（官方 PDF）</a>
+      <a class="io pf" href="https://www.lasalle.edu.sg/study/admissions/ba-hons-admissions/" target="_blank">LASALLE — 荣誉文学士入学与作品集</a>
+      <a class="io" href="https://www.nafa.edu.sg/" target="_blank">南艺（NAFA）— 入学</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>亚洲 / 中国足迹 — 新加坡</h4>
+      <ul>
+        <li><strong>新加坡院校（NTU、LASALLE、南艺）在中国大陆没有校区。</strong>唯一与中国相关的进入新加坡体系的路径是<strong>莱佛士教育（Raffles Education）</strong>：这家总部在新加坡的集团（新加坡莱佛士高等教育学院）自 1994 年起还运营<strong>上海莱佛士设计学院</strong>（挂靠东华大学），采用 2+1 模式：上海读 2 年，最后一年到新加坡校区，拿英国考文垂大学学士学位。<sup>[33]</sup></li>
+        <li>另外，<strong>SIVA 上海视觉艺术学院</strong>开设 1+3 国际预科（明确面向新加坡和澳大利亚合作方），另有 2+2 通往英/新/澳 — 一条主流中国院校路径，终点可以是新加坡大学。<sup>[32]</sup></li>
+        <li>这两条都不是 NTU/LASALLE/南艺本身 — 都只是"傍品牌"，报名前务必核实学位认可度和教育部留服认证状态。</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="uk"><span class="num">4.</span>🇬🇧 英国 — UAL、金斯顿、爱丁堡、伯恩茅斯</h2>
+
+    <div class="callout-teal">
+      <h3>英国"两道语言杠"（沿用英国档案的结论）</h3>
+      <p>每一份英国申请都要过两道门槛：<strong>大学自己的英语杠</strong>和<strong>UKVI 学生签证的 SELT 杠</strong>。对实践类艺术课程，大学杠几乎总是<strong>雅思总分 6.0、单项 5.5</strong>（UAL、金斯顿、伯恩茅斯）；爱丁堡是 6.5/5.5。签证杠是另一场独立的"用于 UKVI 的雅思"考试，B2 级（每项 5.5）。<sup>[14][15]</sup> 作品集在 UCAS 递交之后线上提交，面试 15–20 分钟线上进行。</p>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — UAL · 动画</span><span class="school-tag">LCC · UCAS W617 · 3 年</span></div>
+      <h4>UAL 伦敦传媒学院（动画文学士）</h4>
+      <ul>
+        <li>两条方向（角色/实验）；Toon Boom 卓越中心 + Nuke 认证；《卫报》英国动画前十。<sup>[14]</sup></li>
+        <li>雅思 6.0（单项 5.5）。作品集走 PebblePad 数字递交；时长作品 ≤5 分钟 + 情境陈述；线上面试 15–20 分钟。<sup>[14]</sup></li>
+        <li>学费 £30,890/年 ≈ <strong>¥281,700</strong>。UCAS 截止 1 月 31 日。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — UAL · 插画</span><span class="school-tag">Camberwell · UCAS W222 · 3 年</span></div>
+      <h4>UAL 坎伯韦尔艺术学院（插画文学士）</h4>
+      <ul>
+        <li>UAL 的插画主阵地学院；作品集从想法探索、研究、技能广度、视觉/语言沟通四个维度评估。<sup>[15]</sup></li>
+        <li>雅思 6.0（单项 5.5）；IB 文凭最低 24 分。<sup>[15]</sup> <strong>规划提醒：</strong>UAL 正在多所学院上调 2026–27 门槛 — Camberwell 室内与空间设计、Chelsea 纯艺课程页已改为 <strong>112 UCAS 积分（≈ IB 28）</strong>，虽然插画文学士仍显示 IB 24；申请前一定要查当年课程页确认 IB 杠。<sup>[43][44]</sup></li>
+        <li>学费 £30,890/年 ≈ <strong>¥281,700</strong>。注意：CSM 是 UAL 的品牌名片，但就插画而言，Camberwell 才是专业主场。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 全英首个"插画+动画"学位</span><span class="school-tag">UCAS 120–136 · 3 年</span></div>
+      <h4>金斯顿大学（插画动画文学士）</h4>
+      <ul>
+        <li>英国首个插画动画复合学位；毕业生进入 Cartoon Network、Netflix、Nickelodeon、Google。<sup>[16]</sup></li>
+        <li>雅思 6.0（单项 5.5）；UCAS 120–136 积分；偏好有艺术设计预科文凭（Foundation Diploma）。<sup>[16]</sup></li>
+        <li>学费 £21,400/年 ≈ <strong>¥195,200</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 4 年作品集文化</span><span class="school-tag">ECA · W615 / W220 · 4 年</span></div>
+      <h4>爱丁堡艺术学院（动画文学士 / 插画文学士）</h4>
+      <ul>
+        <li>苏格兰 4 年制学位；UCAS 申请后单独递交数字作品集。<strong>2027 入学作品集窗口：2026 年 12 月 1 日 – 2027 年 1 月 27 日</strong>；一份 PDF，≤20 页、≤50MB。<sup>[17]</sup></li>
+        <li>评分权重（动画）：绘画/观察 25%、叙事 20%、动画技能 15%、创意 20%、过程 15%、呈现 5%。Aardman Academy 合作方。<sup>[17]</sup></li>
+        <li><strong>学术杠（官方）：IB 34 分，高级别 655</strong>（标准级别英语 5 分）；雅思 6.5（单项 5.5）。爱丁堡<strong>不接受雅思单项重考（One Skill Retake）</strong> — 必须考完整的四项。<sup>[41][42]</sup></li>
+        <li>学费 ≈ £36,800/年（2026–27 公布价，比原先 ≈ £28,950 上涨）≈ <strong>¥336,000</strong>；4 年合计 ≈ <strong>¥134万</strong>。<sup>[42]</sup></li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 计算机动画</span><span class="school-tag">NCCA · W616 · 3 年 + 1 月入学</span></div>
+      <h4>伯恩茅斯大学 — 国家计算机动画中心（计算机动画与视觉特效文学士）</h4>
+      <ul>
+        <li>动画专业排名 <strong>英国第 1</strong>（Animation Career Review 2024）、全球前四；30 年历史；BFX 电影节主办方。<sup>[18]</sup></li>
+        <li>雅思 6.0（单项 5.5）；同一申请周期内国际生可选<strong>1 月入学</strong>。<sup>[18]</sup></li>
+        <li>人体写生 + 数学才是真正的先修；需要兴趣领域陈述 + 作品集。<sup>[18]</sup></li>
+        <li>学费 ≈ £20,700/年 ≈ <strong>¥188,800</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>官方关键页面 — 英国</h4>
+      <a class="io pf" href="https://www.arts.ac.uk/subjects/animation-interactive-film-and-sound/undergraduate/ba-hons-animation-lcc" target="_blank">UAL LCC — 动画文学士（作品集要求）</a>
+      <a class="io pf" href="https://www.arts.ac.uk/subjects/illustration/undergraduate/ba-hons-illustration-camberwell" target="_blank">UAL Camberwell — 插画文学士</a>
+      <a class="io pf" href="https://www.kingston.ac.uk/undergraduate-course/illustration-animation/" target="_blank">金斯顿 — 插画动画文学士</a>
+      <a class="io pf" href="https://study.ed.ac.uk/programmes/undergraduate/495-animation" target="_blank">爱丁堡 — 动画文学士（学费、作品集、入学要求）</a>
+      <a class="io pf" href="https://www.bournemouth.ac.uk/study/courses/ba-hons-computer-animation-visual-effects" target="_blank">伯恩茅斯 NCCA — 计算机动画与 VFX 文学士</a>
+      <a class="io" href="https://www.arts.ac.uk/study-at-ual/international/your-country/east-asia" target="_blank">UAL — 中国官方代表（东亚）</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>亚洲 / 中国足迹 — 英国</h4>
+      <ul>
+        <li><strong>UAL 在中国任何城市都没有教学校区。</strong>其官方中国存在是一张列在 arts.ac.uk 上的<strong>授权招生代表</strong>网络：<strong>上海</strong>（UAL 官方招生办公室，ualsh.com — 位于天钥桥路，提供免费作品集指导并举办 UAL 线下面试），另有<strong>北京、成都、广州、香港</strong>的代表处。这些是咨询/面试点 — 没有课程、没有 UAL 教师、不颁发学位。<sup>[30][31]</sup></li>
+        <li>最接近"上海就有 UAL 式教育"的是<strong>SIVA 上海视觉艺术学院</strong>（前复旦背景，2013 年起的独立民办艺术院校）：其国际项目开设<strong>通往英国合作方的 2+2 通道</strong>（UAL 在列名合作方中），依托 Pearson BTEC 艺术设计 4 级预科，另有 1+3 通往新加坡/澳大利亚的预科。QS 2025 将 SIVA 的艺术设计排在全球 201–260。<sup>[32]</sup></li>
+        <li><strong>金斯顿、爱丁堡、伯恩茅斯在中国没有校区或分校。</strong>只通过常规中介/代表市场招生；作品集和面试都是线上进行。</li>
+        <li>警惕平行市场："UAL 1+3 / 2+2"的中介广告经常把 SIVA 式的合作通道和 UAL 学位混为一谈 — UAL 的学历只对在伦敦学习颁发。<sup>[27]</sup></li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="us"><span class="num">5.</span>🇺🇸 美国 — CalArts、RISD、SVA、Pratt、SCAD、Ringling</h2>
+
+    <p class="directional">美国艺术申请走 <strong>Common App + SlideRoom</strong>（CalArts 例外 — 用自家申请系统）。两轮决策：EA/ED 约 11 月 1–15 日，RD 约 1 月 15–20 日。多数学校雅思 6.5 — <strong>RISD 要求 7.0</strong>。F-1 签证；艺术院校学费基本是标价即实付（US$43K–80K/年）。<sup>[19][20][21][22][23][24]</sup></p>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 动画（行业输送管道）</span><span class="school-tag bad">无插画专业</span></div>
+      <h4>CalArts — 角色动画艺术学士（BFA）</h4>
+      <ul>
+        <li>行业金标准（皮克斯/迪士尼招聘管道）；每年约 50 个名额；多次被 Animation Career Review 评为美国动画第一。<sup>[19]</sup></li>
+        <li><strong>CalArts 不开插画或漫画专业</strong> — 只有纯艺 + 实验艺术 + 角色动画。如果你的学生走插画方向，CalArts 不是目标。<sup>[19]</sup></li>
+        <li>作品集：约 20 页，通过 CalArts <strong>自家申请系统</strong>递交（不用 SlideRoom）；近 3 年作品；速写本 + 人体写生；30–90 秒自我介绍视频；500–1000 字艺术家陈述。"别交成品的卡通" — 他们要的是绘画能力。<sup>[19]</sup></li>
+        <li>秋季入学截止约 1 月 5 日；雅思 6.5 / 托福 80 / 多邻国 115。<sup>[19]</sup></li>
+        <li>学费 ≈ US$58,740/年 ≈ <strong>¥399,000</strong>；加生活费 ≈ US$82K ≈ <strong>¥557,000</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 插画</span><span class="school-tag">RISD · 插画 BFA</span></div>
+      <h4>RISD — 插画艺术学士（BFA）</h4>
+      <ul>
+        <li>美国顶级插画院校；作品集 12–20 件走 SlideRoom（建议含直接观察写生）。<sup>[20]</sup></li>
+        <li><strong>雅思 7.0 / 托福 93 / 多邻国 120</strong>（官方；中文中介写 6.5 是错的）。<sup>[20]</sup></li>
+        <li>截止：ED 11 月 1 日，RD 1 月 20 日。Common App $60 + SlideRoom $10；SAT/ACT 可选。<sup>[20]</sup></li>
+        <li>学费 ≈ US$61,000/年 ≈ <strong>¥414,000</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 纽约 · 插画 + 动画</span><span class="school-tag">SVA · 滚动录取</span></div>
+      <h4>视觉艺术学院（SVA）— 插画 BFA 与动画 BFA</h4>
+      <ul>
+        <li>纽约；插画和动画都有 BFA；滚动录取，附<strong>12 月 1 日的不具约束力 EA</strong>；奖学金截止 2 月 1 日。<sup>[21]</sup></li>
+        <li>作品集 15–20 张图（大一插画：须含近期观察写生）；意向陈述约 500 字；禁用 AI 文本工具。<sup>[21]</sup></li>
+        <li>雅思 6.5 / 托福 80 / PTE 53 / 多邻国 115；申请费 $50。<sup>[21]</sup></li>
+        <li>学费 ≈ US$43,400（插画）≈ <strong>¥295,000</strong>；动画方向 ≈ US$52,800 ≈ <strong>¥358,000</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 布鲁克林 · 传播设计</span><span class="school-tag">Pratt · EA 11 月 15 日 · RD 1 月 15 日</span></div>
+      <h4>普瑞特艺术学院 — 插画 BFA（传播设计）、2D/3D 动画</h4>
+      <ul>
+        <li>布鲁克林；插画设在传播设计系；另有 2D 动画、3D 动画、数字艺术 BFA。<sup>[22]</sup></li>
+        <li>作品集走 SlideRoom（近 18 个月作品）+ 250–500 字论文；AI 规则严格（禁止 AI 渲染图、禁止 AI 文本）。<sup>[22]</sup></li>
+        <li>雅思 6.5（布鲁克林校区；托福 79–80）；截止 EA 11 月 15 日、RD 1 月 15 日，之后还有滚动轮。<sup>[22]</sup></li>
+        <li>学费 ≈ US$62,200/年 ≈ <strong>¥422,000</strong>；录取率 ≈ 73%。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 动画 + 插画，滚动</span><span class="school-tag">SCAD · 无固定截止</span></div>
+      <h4>SCAD — 动画与插画 BFA</h4>
+      <ul>
+        <li>美国最大的独立艺术设计学院；Savannah + 亚特兰大；四个季度滚动录取（1/3/6/9 月开学）— 提前 ≥6 个月申请，至少提前 30 天。<sup>[23]</sup></li>
+        <li><strong>雅思 6.5，且阅读和写作单项也要 6.5</strong>（不常见的小分规则）。<sup>[23]</sup></li>
+        <li>作品集录取非必需，但申请奖学金强烈建议；申请费 $100。<sup>[23]</sup></li>
+        <li>学费 ≈ US$42,975/年 ≈ <strong>¥292,000</strong> — 美国黄金梯队里最便宜。</li>
+      </ul>
+    </div>
+
+    <div class="school-block">
+      <div class="tag-row"><span class="school-tag gold">黄金梯队 — 计算机动画</span><span class="school-tag">Ringling · EA 11 月 1 日 · RD 1 月 15 日</span></div>
+      <h4>林林艺术设计学院 — 计算机动画 BFA</h4>
+      <ul>
+        <li>连续多年被 Animation Career Review（2024/2026）评为 <strong>美国计算机动画第一</strong>；毕业设计短片直接当求职 demo 用；每年 100+ 家招聘方（Netflix、迪士尼、梦工厂、暴雪）。<sup>[24]</sup></li>
+        <li>计算机动画截止：<strong>EA 11 月 1 日</strong>（1 月 15 日前交押金解锁 $4,000 EA 奖学金）、<strong>RD 1 月 15 日</strong>。其他专业滚动；2 月 15 日总统奖学金截止。<sup>[24]</sup></li>
+        <li>多数专业需要作品集；Common App + $70 申请费；不要求 SAT。<sup>[24]</sup></li>
+        <li>2026–27 首年总费用：学费 $55,760 + 杂费 $5,710 + 食宿 $18,510 = <strong>$79,980 ≈ ¥543,000</strong>（另加约 $2,200 耗材和 $2,180 保险）。<sup>[24]</sup></li>
+      </ul>
+    </div>
+
+    <div class="io-row">
+      <h4>官方关键页面 — 美国</h4>
+      <a class="io pf" href="https://calarts.edu/apply/undergraduate-admissions" target="_blank">CalArts — 本科申请与作品集</a>
+      <a class="io pf" href="https://www.risd.edu/admissions/apply/portfolio" target="_blank">RISD — 作品集要求</a>
+      <a class="io pf" href="https://sva.edu/admissions/international-students" target="_blank">SVA — 国际生入学要求</a>
+      <a class="io pf" href="https://www.pratt.edu/admissions/undergraduate-application-requirements/" target="_blank">Pratt — 申请与作品集</a>
+      <a class="io pf" href="https://www.scad.edu/admissions/portfolio-requirements" target="_blank">SCAD — 作品集与奖学金要求</a>
+      <a class="io pf" href="https://www.ringling.edu/admissions/" target="_blank">Ringling — 入学与作品集要求</a>
+      <a class="io" href="https://www.scad.edu/hktransition" target="_blank">SCAD — 香港校区关闭官方通知</a>
+    </div>
+
+    <div class="campus-block">
+      <h4>亚洲 / 中国足迹 — 美国</h4>
+      <ul>
+        <li><strong>SCAD 曾是唯一在亚洲有校区的美国艺术院校 — 而且它已经关闭。</strong>SCAD 香港（北九龙裁判法院大楼）运营 2010–2020，在全球重组中于 <strong>2020 年 6 月 1 日</strong>永久关闭；香港政府于 2020 年 3 月收到正式通知。受影响学生可转 Savannah/亚特兰大或 SCAD 在线课程。现有校区：Savannah、亚特兰大、法国 Lacoste + 全在线 <strong>SCADnow</strong>（今天从中国大陆读 SCAD 的唯一途径）。<sup>[28][29]</sup></li>
+        <li><strong>本页其他美国学校（CalArts、RISD、SVA、Pratt、Ringling）在亚洲没有任何校区或分支。</strong>CalArts 完全没有海外存在；其余只在中国设招生办公室/代理，做咨询和面试。</li>
+        <li>给大陆学生的远程选项：<strong>SCADnow 在线</strong>（可拿 BFA、英语授课）和美国暑期大学预科项目（SVA/RISD/Pratt 在纽约办 7 月班）— 后者不算校区，但这是决定 F-1 签证之前最常见的"从中国触达学校"的方式。</li>
+      </ul>
+    </div>
+
+    <h2 class="sec" id="ielts"><span class="num">6.</span>英语要求 — 雅思矩阵</h2>
+    <p>日本之外的每个黄金梯队目标都是英语授课。下表是官方最低分；把小分规则当作硬性要求（多数艺术院校卡的是单项最低分，不只是总分）。<sup>[8][9][12][14][15][16][17][18][19][20][21][22][23]</sup></p>
+    <table>
+      <thead>
+        <tr><th>学校</th><th>雅思总分</th><th>小分规则</th><th>备注</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>城大 SCM</td><td class="good">6.5</td><td>—</td><td>非联招；官方页面确认</td></tr>
+        <tr><td>理大设计</td><td class="good">6.5</td><td>—</td><td>理大非联招标准杠</td></tr>
+        <tr><td>NTU ADM</td><td class="good">6.5</td><td>—</td><td>托福 90 等值</td></tr>
+        <tr><td>LASALLE</td><td class="good">6.0</td><td>—</td><td>托福 80 / PTE 50 / 多邻国 105</td></tr>
+        <tr><td>南艺（NAFA）</td><td class="good">6.0</td><td>—</td><td>文凭 + 荣誉文学士通道</td></tr>
+        <tr><td>UAL（LCC / Camberwell）</td><td class="good">6.0</td><td class="highlight">单项 5.5</td><td>实践类；理论类课程 6.5</td></tr>
+        <tr><td>金斯顿</td><td class="good">6.0</td><td class="highlight">单项 5.5</td><td>—</td></tr>
+        <tr><td>爱丁堡</td><td class="highlight">6.5</td><td class="highlight">单项 5.5</td><td>ECA 杠；<strong>不接受单项重考</strong></td></tr>
+        <tr><td>伯恩茅斯 NCCA</td><td class="good">6.0</td><td class="highlight">单项 5.5</td><td>—</td></tr>
+        <tr><td>CalArts</td><td class="good">6.5</td><td>—</td><td>托福 80 / 多邻国 115</td></tr>
+        <tr><td>RISD</td><td class="bad">7.0</td><td>—</td><td><strong>本页最高杠</strong>；托福 93 / 多邻国 120</td></tr>
+        <tr><td>SVA</td><td class="good">6.5</td><td>—</td><td>托福 80 / PTE 53 / 多邻国 115</td></tr>
+        <tr><td>Pratt</td><td class="good">6.5</td><td>—</td><td>布鲁克林校区；托福 79–80</td></tr>
+        <tr><td>SCAD</td><td class="highlight">6.5</td><td class="highlight">阅读和写作均 6.5</td><td>不常见的小分规则 — 提前规划</td></tr>
+        <tr><td>Ringling</td><td class="good">6.5</td><td>—</td><td>接受托福/多邻国</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>升学顾问谈雅思时间</h3>
+      <p>除了日本，每个目标都要求在申请年<strong>最晚 12 月</strong>拿到雅思成绩（美国 RD 和英国 UCAS 都在 1 月落地；作品集窗口 12 月 1 日开放）。8 月底/9 月就要报名 — 11 月和 12 月的考位会满。IB 英语 B 高级别能满足多数学校的面试预期，但<strong>这些学校没有一所会因为 IB 英语 B 而免考雅思</strong> — 考试仍然必须考。RISD（7.0）和 SCAD（阅读写作 6.5）是两个 6.0 学生会被提前筛掉的例子，所以选校名单要围绕真实分数来定。</p>
+    </div>
+
+    <h2 class="sec" id="portfolio"><span class="num">7.</span>作品集打法 — 每个地区规则不同</h2>
+    <table>
+      <thead>
+        <tr><th>地区</th><th>形式</th><th>招生官实际评分看什么</th><th>绝对规则</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="highlight">🇯🇵 日本</td><td>现场実技試験 + 提交作品</td><td>造型基础（素描）、手艺、学校风格</td><td>人必须在日本考试；日语面试；N2 底线</td></tr>
+        <tr><td class="highlight">🇭🇰 香港</td><td>PDF（城大 ≤8MB/10 页 A4；理大 20–30 页 A3 ≤20MB）</td><td>观察写生、过程、数字手艺</td><td>AI 作品必须标注；必须含观察写生</td></tr>
+        <tr><td class="highlight">🇸🇬 新加坡</td><td>PDF + 视频作品 + 自我介绍视频</td><td>叙事、原创性、技术广度</td><td>禁用 AI 辅助作品；读 ADM 创意作业题目</td></tr>
+        <tr><td class="highlight">🇬🇧 英国</td><td>数字递交（PebblePad / PDF），时长作品 ≤5 分钟</td><td>研究、想法探索、过程、视觉沟通</td><td>≤20 页；情境陈述；面试计入评分</td></tr>
+        <tr><td class="highlight">🇺🇸 美国</td><td>SlideRoom 12–20 件（CalArts 直投，约 20 页）</td><td>广度、观察写生、个性</td><td>禁用 AI；近作（≤3 年）；CalArts 要陈述 + 视频</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>放之四海而皆准的一条建议：现在就开始观察写生</h3>
+      <p>每个地区的评分表 — 日本的素描、理大和 RISD 的直接观察写生、伯恩茅斯和 Ringling 的人体写生、爱丁堡的绘画/观察权重 — 都回到同一件事：<strong>对着真实物体画画，画在纸上，每周都画。</strong>最强的作品集都是从入学前 12–18 个月开始的。今天开始每天速写 30 分钟的学生，比 12 月才开始的学生领先一个身位。</p>
+    </div>
+
+    <h2 class="sec" id="socialmedia"><span class="num">8.</span>中国学生在说什么 — 社交媒体层</h2>
+    <p class="directional">方向性、社区来源的内容（小红书/知乎/bilibili，2025–26），经转述并带核实警示。中介和网红的话会标注、不会洗白。第 11 节的官方来源永远压过这一节。<sup>[26][27]</sup></p>
+
+    <div class="quote-card">
+      "作品集机构水很深。15万的套餐，最后带你的是兼职老师；老师不换你根本看不出来。伦艺和RISD的招生官一眼就能看出模板化的作品集。"
+      <span class="source">转述自 2026 年小红书艺术院校申请者共识 — 作品集中介质量问题是被重复最多的主题</span>
+    </div>
+
+    <h3 class="sub">中介市场（最大的花钱项，也是最大的风险）</h3>
+    <ul>
+      <li><strong>价格带（2026 上海行情，宣传页 + 申请者反馈）：</strong>单项目 ¥2–6万；英美全套 ¥6.8–15.8万；"顶配"（RISD/RCA 级）套餐 ¥15.8–20.8万；日本套餐（语言学校 + 考试培训 + 作品集）¥10–30万+；VIP 档（SFK/斯芬克式）据说 ¥18–25万+。<sup>[26]</sup></li>
+      <li><strong>被反复提及的机构：</strong>SFK（斯芬克，新东方系）、ACG（上市机构）、SIA、SKD（主日韩）、AF（新航道）、RoSSo、汉艺、所样 — 每家都有铁粉和黑粉；没有一家是普遍信任的。<sup>[26][27]</sup></li>
+      <li><strong>被一致报告的坑：</strong>宣传的"名师"中途换成兼职助理；模板化/流水线作品集被招生官一眼拒掉；隐藏收费；"保录"承诺名不副实；项目中途换老师。<sup>[26][27]</sup></li>
+    </ul>
+
+    <h3 class="sub">分区讨论</h3>
+    <ul>
+      <li><strong>🇯🇵 日本：</strong>主流路径是语言学校（1–2 年）再校内考；学生强调 N2 只是起点 — 面试和実技才决定成败；很多人报总准备周期 2 年以上；京都精华被当作现实的漫画/动画目标，而"梦校"东艺大被普遍认为对起步晚的申请者遥不可及。<sup>[26]</sup></li>
+      <li><strong>🇭🇰 香港：</strong>夸的是近和英语环境；抱怨集中在 SCM 班太小、动画课表比英美薄；理大作品集的工作量（观察写生 + AI 标注）经常让人意外。<sup>[26]</sup></li>
+      <li><strong>🇸🇬 新加坡：</strong>NTU ADM 的命题式作品集被形容为"最难的部分"；MOE 学费补贴的服务期（毕业后在新加坡工作）两极分化 — 有人说是个坑，有人说这是快速拿永居的通道。<sup>[26][27]</sup></li>
+      <li><strong>🇬🇧 英国：</strong>UAL 是中国艺术申请者搜索量第一的品牌；常见抱怨：伦敦生活费贵、预科阶段大课教学、毕业生签证的就业现实。金斯顿和伯恩茅斯越来越被当作性价比之选讨论。<sup>[26][27]</sup></li>
+      <li><strong>🇺🇸 美国：</strong>CalArts 在动画学生中被近乎神话化（中介对它的报价也是市场顶格）；RISD 的 7.0 雅思是常见的"突然暴击"；SCAD 的滚动录取和奖学金文化获得想要确定性的家庭的积极评价。<sup>[26][27]</sup></li>
+    </ul>
+
+    <h2 class="sec" id="costs"><span class="num">9.</span>费用 — 完整的人民币视角</h2>
+    <table>
+      <thead>
+        <tr><th>学校</th><th>首年学费</th><th>≈ 人民币/年</th><th>典型 4 年合计（学费）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>京都精华（漫画/设计）</td><td>日币 1,779,000</td><td>¥76,000</td><td>≈ ¥30万</td></tr>
+        <tr><td>东艺大（国立）</td><td>日币 535,800</td><td>¥23,000</td><td>≈ ¥9万</td></tr>
+        <tr><td>多摩</td><td>≈ 日币 1.25M</td><td>≈ ¥54,000</td><td>≈ ¥22万</td></tr>
+        <tr><td>武藏野</td><td>≈ 日币 2.3M</td><td>≈ ¥98,000</td><td>≈ ¥39万</td></tr>
+        <tr><td>城大 SCM</td><td>HK$190,000</td><td>¥164,500</td><td>≈ ¥66万</td></tr>
+        <tr><td>理大设计</td><td>≈ HK$190,000</td><td>≈ ¥164,500</td><td>≈ ¥66万</td></tr>
+        <tr><td>NTU ADM</td><td>S$36,750</td><td>¥194,000</td><td>≈ ¥78万</td></tr>
+        <tr><td>LASALLE / 南艺</td><td>S$30–36K</td><td>≈ ¥158–190,000</td><td>≈ ¥63–76万</td></tr>
+        <tr><td>UAL（LCC / Camberwell）</td><td>£30,890</td><td>¥281,700</td><td>≈ ¥85万</td></tr>
+        <tr><td>金斯顿</td><td>£21,400</td><td>¥195,200</td><td>≈ ¥59万</td></tr>
+        <tr><td>爱丁堡</td><td>≈ £36,800</td><td>≈ ¥336,000</td><td>≈ ¥134万（4 年）</td></tr>
+        <tr><td>伯恩茅斯 NCCA</td><td>≈ £20,700</td><td>≈ ¥188,800</td><td>≈ ¥57万</td></tr>
+        <tr><td>SVA（插画 / 动画）</td><td>US$43,400 / 52,800</td><td>¥295,000 / 358,000</td><td>≈ ¥118–143万</td></tr>
+        <tr><td>SCAD</td><td>US$42,975</td><td>¥292,000</td><td>≈ ¥117万</td></tr>
+        <tr><td>CalArts</td><td>US$58,740</td><td>¥399,000</td><td>≈ ¥160万</td></tr>
+        <tr><td>RISD</td><td>≈ US$61,000</td><td>≈ ¥414,000</td><td>≈ ¥166万</td></tr>
+        <tr><td>Pratt</td><td>≈ US$62,200</td><td>≈ ¥422,000</td><td>≈ ¥169万</td></tr>
+        <tr><td>Ringling</td><td>US$79,980（首年全包）</td><td>¥543,000</td><td>≈ ¥217万+</td></tr>
+      </tbody>
+    </table>
+    <p class="directional">汇率锚点：新华社中间价，2026 年 8 月 3 日 — US$1=¥6.79 · HK$1=¥0.87 · S$1=¥5.28 · £1=¥9.12 · 日币¥100=¥4.29。<sup>[25]</sup> 仅学费。Ringling 的金额含食宿和杂费，因为它公布的是首年全包价；其他美国学校的生活费另加约 ¥10–15万/年。</p>
+
+    <div class="callout-red">
+      <h3>真正的"惊吓线"</h3>
+      <p>美国黄金梯队，四年本科光是学费就要 <strong>¥120万–220万</strong> — 还不算生活费、耗材（美国艺术院校预期约 US$2,000+/年）、保险和中介费。一份美国申请名单首先是家庭财务决策。可比的亚洲名单（日本 ¥9–40万 总计；香港 ¥66万；新加坡 ¥63–78万）才是这一页存在的"预算叙事"。</p>
+    </div>
+
+    <h2 class="sec" id="checklist"><span class="num">10.</span>升学顾问清单 — 如果 TEHS 学生认真考虑艺术院校</h2>
+    <ul>
+      <li><strong>先定赛道：</strong>动画还是插画？然后地区短名单自动浮现（例如 动画 → 京都精华、Ringling、CalArts、伯恩茅斯、NTU ADM；插画 → Camberwell、金斯顿、RISD、SVA、SCAD、京都精华的插画学科）。<sup>[19]</sup></li>
+      <li><strong>现在就约雅思</strong>（8–9 月）拿 12 月成绩；目标 6.5+ 且单项 6.0，名单里有 RISD 就冲 7.0。<sup>[20]</sup></li>
+      <li><strong>仅日本轨道：</strong>确认 JLPT N2（或该校的 EJU 线）真的排上了 — 语言学校 1 月或 4 月入学；错过窗口等于浪费一年。</li>
+      <li><strong>把中介问题摊开谈：</strong>和家庭一起预算作品集花费（¥6–25万），面试 ≥2 家机构，坚持见真正授课的老师 — "名师"偷换是最常被报告的翻车模式。<sup>[26]</sup></li>
+      <li><strong>日历锚点：</strong>美国 EA 约 11 月 1 日；英国 UCAS 1 月 31 日 + 爱丁堡作品集 12 月 1 日–1 月 27 日；NTU ADM 约 2027 年 3 月中；京都精华动画第一轮 2026 年 11 月 21–22 日（报名 11 月 1–9 日）；城大/理大非联招约 1 月。<sup>[3][8][14][17][22][24]</sup></li>
+      <li><strong>不要走 AI 捷径：</strong>每所严肃的学校现在都标了 AI 规则；NTU/Pratt/南艺/SVA 明确限制 AI 作品。把 AI 当作申请风险，不是加分项。<sup>[8][10][21][22]</sup></li>
+    </ul>
+
+    <h2 class="sec" id="glossary"><span class="num">术语表</span></h2>
+    <dl class="glossary">
+      <dt>実技試験（jitsugi shiken）</dt><dd>日本艺术大学使用的现场实操/绘画考试；日本选拔的核心。</dd>
+      <dt>素描（sobyō）</dt><dd>写生/观察造型基础能力；武藏野和东艺大考试的核心。</dd>
+      <dt>小論文（shōronbun）</dt><dd>多数日本艺术院校入学考试要求的日语短文。</dd>
+      <dt>校内考（kōnaikō）</dt><dd>在日本进行的校内入学考试，通常 11–2 月，对应 4 月入学。</dd>
+      <dt>言語学校 / 语言学校</dt><dd>日本语言学校 — 中国申请者标准的 1–2 年过渡。</dd>
+      <dt>外国人留学生選抜</dt><dd>日本大学使用的留学生特别选拔。</dd>
+      <dt>作品集（zuòpǐnjí）</dt><dd>Portfolio。在中国市场这个词和做它的中介行业（作品集中介）绑定在一起。</dd>
+      <dt>保录（bǎolù）</dt><dd>"保证录取" — 中介营销话术；被广泛报告不可靠。</dd>
+      <dt>SlideRoom / PebblePad</dt><dd>美国（SlideRoom）和 UAL（PebblePad）招生使用的数字作品集平台。</dd>
+      <dt>MOE Tuition Grant / 服务期</dt><dd>新加坡的学费补贴，条件是毕业后在新加坡工作（通常 3 年）。</dd>
+    </dl>
+
+    <h2 class="sec" id="sources"><span class="num">11.</span>来源 — 共 46 条</h2>
+    <ol class="src-list">
+      <li id="s1">京都精华大学 — 学费与杂费（官方）：<a href="https://www.kyoto-seika.ac.jp/about/tuition-and-fee/">kyoto-seika.ac.jp/about/tuition-and-fee/</a></li>
+      <li id="s2">京都精华大学 — 入学手续（官方）：<a href="https://www.kyoto-seika.ac.jp/admissions/admission-Procedure.html">kyoto-seika.ac.jp/admissions/admission-Procedure.html</a></li>
+      <li id="s3">京都精华大学漫画学部 — 2027 考试日程（Benesse manabi）：<a href="https://manabi.benesse.ne.jp/daigaku/school/3596/nyushi/manga/">manabi.benesse.ne.jp（漫画学部入试）</a></li>
+      <li id="s4">京都精华大学漫画学部 — 费用（JASSO up-j）：<a href="https://up-j.shigaku.go.jp/department/category06/00000000504601007.html">up-j.shigaku.go.jp（漫画学部）</a></li>
+      <li id="s5">多摩美术大学 — 官方英文页面：<a href="https://www.tamabi.ac.jp/english/">tamabi.ac.jp/english/</a></li>
+      <li id="s6">武藏野美术大学 — 官方：<a href="https://www.musabi.ac.jp/english/">musabi.ac.jp/english/</a></li>
+      <li id="s7">东京艺术大学 — 官方：<a href="https://www.geidai.ac.jp/english/">geidai.ac.jp/english/</a></li>
+      <li id="s8">南洋理工大学 艺术、设计与媒体学院（ADM）— 作品集、截止日、费用：<a href="https://adm.ntu.edu.sg/">adm.ntu.edu.sg</a></li>
+      <li id="s9">LASALLE 艺术学院 — <a href="https://www.lasalle.edu.sg/">lasalle.edu.sg</a></li>
+      <li id="s10">南艺（NAFA）— <a href="https://www.nafa.edu.sg/">nafa.edu.sg</a></li>
+      <li id="s11">新加坡艺术大学 — <a href="https://uas.edu.sg/">uas.edu.sg</a></li>
+      <li id="s12">城大创意媒体学院 — 作品集指引、名额：<a href="https://www.scm.cityu.edu.hk/">scm.cityu.edu.hk</a></li>
+      <li id="s13">理大设计学院 — 组合课程与作品集要求：<a href="https://www.sd.polyu.edu.hk/">sd.polyu.edu.hk</a></li>
+      <li id="s14">UAL — LCC 动画文学士（课程页）：<a href="https://www.arts.ac.uk/subjects/animation-interactive-film-and-sound/undergraduate/ba-hons-animation-lcc">arts.ac.uk — LCC 动画文学士</a></li>
+      <li id="s15">UAL — Camberwell 插画文学士（课程页）：<a href="https://www.arts.ac.uk/subjects/illustration/undergraduate/ba-hons-illustration-camberwell">arts.ac.uk — Camberwell 插画文学士</a></li>
+      <li id="s16">金斯顿大学 — 插画动画荣誉文学士：<a href="https://www.kingston.ac.uk/undergraduate-course/illustration-animation/">kingston.ac.uk — 插画动画</a></li>
+      <li id="s17">爱丁堡艺术学院 — 动画文学士 / 插画文学士：<a href="https://www.eca.ed.ac.uk/">eca.ed.ac.uk</a></li>
+      <li id="s18">伯恩茅斯大学 NCCA — 计算机动画与 VFX 文学士：<a href="https://www.bournemouth.ac.uk/study/courses/ba-hons-computer-animation-visual-effects">bournemouth.ac.uk — 计算机动画与 VFX 文学士</a></li>
+      <li id="s19">CalArts — 作品集要求、专业：<a href="https://calarts.edu/">calarts.edu</a></li>
+      <li id="s20">RISD — 英语要求（雅思 7.0）、截止日：<a href="https://www.risd.edu/">risd.edu</a></li>
+      <li id="s21">视觉艺术学院（SVA）— 国际生要求：<a href="https://sva.edu/">sva.edu</a></li>
+      <li id="s22">普瑞特艺术学院 — 截止日与要求（布鲁克林）：<a href="https://www.pratt.edu/">pratt.edu</a></li>
+      <li id="s23">SCAD — 英语要求（6.5 / 阅读写作 6.5）：<a href="https://www.scad.edu/">scad.edu</a></li>
+      <li id="s24">林林艺术设计学院 — 学费表与国际生信息：<a href="https://www.ringling.edu/admissions/financial-aid-and-tuition/tuition/">ringling.edu — 学费</a></li>
+      <li id="s25">汇率 — 新华社中间价，2026 年 8 月 3 日</li>
+      <li id="s26">小红书 — 艺术院校申请社区帖子，2025–26（方向性）：<a href="https://www.xiaohongshu.com/">xiaohongshu.com</a></li>
+      <li id="s27">知乎 — 艺术院校申请讨论，2025–26（方向性）：<a href="https://www.zhihu.com/">zhihu.com</a></li>
+      <li id="s28">SCAD — 香港校区关闭官方公告：<a href="https://www.scad.edu/hktransition">scad.edu/hktransition</a></li>
+      <li id="s29">香港政府（发展局）关于 SCAD 关闭的通知，2020 年 3 月（经 Dimsum Daily）：<a href="https://www.dimsumdaily.hk/savannah-college-of-art-and-design-scad-to-close-down-from-1st-june/">dimsumdaily.hk — SCAD 关闭报道</a></li>
+      <li id="s30">UAL — 中国/东亚官方代表（arts.ac.uk）：<a href="https://www.arts.ac.uk/study-at-ual/international/your-country/east-asia">arts.ac.uk — 东亚</a></li>
+      <li id="s31">UAL 上海代表处（上海凯瑟琳艺术设计咨询有限公司）：<a href="https://www.ualsh.com/aboutus.shtml">ualsh.com — 关于我们</a></li>
+      <li id="s32">SIVA 上海视觉艺术学院 — 国际本科 1+3 / 2+2 通道 + BTEC 4 级预科（官方 2026 简章）：<a href="https://info.siva.edu.cn/2026/0420/c896a31595/page.htm">info.siva.edu.cn — 国际艺术本科</a></li>
+      <li id="s33">莱佛士设计学院中国（上海/广州）— 2+1 与 3+0 项目、英国考文垂学位：<a href="https://raffles.onyxcina.com/shanghai/">raffles.onyxcina.com — 莱佛士上海</a></li>
+      <li id="s34">城大 SCM — 作品集递交说明（官方 PDF，≤8MB / ≤10 页 A4 / ≤5 个超链接）：<a href="https://admission.scm.cityu.edu.hk/ApplicantInstruction/UGApplicantAttentionPage.pdf">admission.scm.cityu.edu.hk — 本科作品集 PDF</a></li>
+      <li id="s35">城大 — 国际生入学（作品集经 SCM 在线系统）：<a href="https://www.cityu.edu.hk/admo/admissions/international-admissions">cityu.edu.hk — 国际生入学</a></li>
+      <li id="s36">理大设计学院 — 非联招大一 2026–27 入学信息页（20–30 页 A3 ≤20MB）：<a href="https://www.sd.polyu.edu.hk/admission/Non-JUPASLocalYear1_2026-27.pdf">sd.polyu.edu.hk — 非联招 PDF</a></li>
+      <li id="s37">理大设计学院 — 设计学（荣誉）文学士组合课程 FAQ：<a href="https://www.polyu.edu.hk/sd/study/admissions/faq-ba-scheme/">polyu.edu.hk/sd — FAQ</a></li>
+      <li id="s38">NTU ADM — 本科申请流程（作品集 + 自我介绍视频 + 创意项目 + 观察写生）：<a href="https://www.ntu.edu.sg/adm/programmes/undergraduate-admissions/application-procedures">ntu.edu.sg — ADM 申请流程</a></li>
+      <li id="s39">NTU ADM — 2026 入学要求（官方 PDF）：<a href="https://www.ntu.edu.sg/docs/librariesprovider114/adm-information-pdf/undergraduates/adm-admission-requirements/adm-admission-requirements-2026.pdf">ntu.edu.sg — ADM 要求 PDF</a></li>
+      <li id="s40">LASALLE — 荣誉文学士入学与作品集指引：<a href="https://www.lasalle.edu.sg/study/admissions/ba-hons-admissions/">lasalle.edu.sg — 荣誉文学士入学</a></li>
+      <li id="s41">爱丁堡大学 — 动画文学士课程页：<a href="https://study.ed.ac.uk/programmes/undergraduate/495-animation">study.ed.ac.uk — 动画文学士</a></li>
+      <li id="s42">爱丁堡大学 — 动画文学士入学要求（IB 34/高级 655，不接受雅思单项重考）：<a href="https://study.ed.ac.uk/programmes/undergraduate/495-animation/entry-requirements">study.ed.ac.uk — 入学要求</a></li>
+      <li id="s43">UAL — Camberwell 室内与空间设计文学士（112 UCAS 积分，2026–27）：<a href="https://www.arts.ac.uk/subjects/architecture-spatial-and-interior-design/undergraduate/ba-hons-interior-and-spatial-design-camberwell">arts.ac.uk — Camberwell 室内与空间设计</a></li>
+      <li id="s44">UAL — Chelsea 纯艺文学士（112 UCAS 积分，2026–27）：<a href="https://www.arts.ac.uk/subjects/fine-art/undergraduate/ba-hons-fine-art-chelsea">arts.ac.uk — Chelsea 纯艺</a></li>
+      <li id="s45">JLPT — 日本语能力测试官方信息（日本艺术院校 N2 底线）：<a href="https://www.jlpt.jp/">jlpt.jp</a></li>
+      <li id="s46">EJU / JASSO — 日本留学考试官方信息：<a href="https://www.jasso.go.jp/en/eju/">jasso.go.jp — EJU</a></li>
+    </ol>
+
+    <footer>
+      <p><a href="../index.html">← 返回升学文档索引</a></p>
+    </footer>
+  </div>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Summary — Zoe University Options (Sep 2026)</title>
+<style>
+  body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+  .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; }
+  .back-link { color:#00d4aa; text-decoration:none; }
+  .back-link:hover { text-decoration:underline; }
+
+  h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+  .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+
+  h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+  h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+    border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+    padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+  }
+  .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+  .hero p { margin:0 0 0.6rem; }
+  .hero p:last-child { margin-bottom:0; }
+  .hero strong { color:#f0d080; }
+
+  /* Student profile grid */
+  .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+  .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+  .info-item .label { color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+  .info-item .value { color:#e6edf3; font-size:0.95rem; }
+  @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+  /* Option cards */
+  .option-card {
+    background:#161b22; border:1px solid #21262d; border-radius:8px;
+    padding:1.25rem 1.5rem; margin:1rem 0;
+  }
+  .option-card.not-recommended { border-left:4px solid #f87171; }
+  .option-card.recommended { border-left:4px solid #00d4aa; }
+  .option-card .tag {
+    display:inline-block; padding:0.15rem 0.6rem; border-radius:4px;
+    font-size:0.72rem; letter-spacing:0.04em; margin-bottom:0.6rem;
+  }
+  .option-card .tag.no { background:rgba(248,113,113,0.1); color:#f87171; }
+  .option-card .tag.yes { background:rgba(0,212,170,0.1); color:#00d4aa; }
+  .option-card h3 { margin-top:0; }
+  .option-card .verdict { font-weight:600; margin-top:0.5rem; }
+  .option-card .verdict.no { color:#f87171; }
+  .option-card .verdict.yes { color:#00d4aa; }
+
+  /* Quote blocks */
+  blockquote {
+    background:#0d1117; border-left:3px solid #58a6ff; margin:0.75rem 0;
+    padding:0.6rem 1rem; border-radius:0 4px 4px 0; font-style:italic; color:#b0c4de;
+    font-size:0.92rem;
+  }
+  blockquote .speaker { font-style:normal; font-weight:600; color:#d4a84b; font-size:0.8rem; display:block; margin-bottom:0.25rem; }
+
+  .callout-red {
+    background:rgba(248,113,113,0.08); border-left:4px solid #f87171;
+    border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0;
+  }
+  .callout-teal {
+    background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa;
+    border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0;
+  }
+  .callout-yellow {
+    background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24;
+    border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0;
+  }
+
+  ul { margin:0.5rem 0 1rem 1.5rem; }
+  li { margin-bottom:0.4rem; }
+  strong { color:#e6edf3; }
+  em { color:#8b949e; }
+  table { border-collapse:collapse; width:100%; margin:1rem 0; font-size:0.9rem; }
+  th, td { border:1px solid #21262d; padding:0.6rem 0.85rem; text-align:left; }
+  th { background:#161b22; color:#d4a84b; }
+  td { color:#c9d1d9; }
+
+  .footer { margin-top:3rem; padding-top:1.5rem; border-top:1px solid #21262d; color:#8b949e; font-size:0.85rem; }
+
+  /* Email-ready text box */
+  .email-box {
+    background:#161b22; border:1px solid #21262d; border-radius:8px;
+    padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace;
+    font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap;
+  }
+  .email-box p { margin:0 0 0.75rem; font-family:Consolas,'Courier New',monospace; }
+  .email-box ul { margin:0.25rem 0 0.75rem 1.5rem; }
+  .email-box li { margin-bottom:0.25rem; font-family:Consolas,'Courier New',monospace; }
+  .email-box strong { color:#e6edf3; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../index.html" class="back-link">&larr; Admissions Research</a>
+  </div>
+
+  <h1>Meeting Summary &mdash; Zoe's University Options</h1>
+  <p class="subtitle">September 2026 &middot; Counselor-Student Meeting &middot; Source: <a href="zoe_meeting.txt" style="color:#58a6ff;">zoe_meeting.txt</a></p>
+
+  <!-- Student Profile -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item">
+      <div class="label">Predicted IB Score</div>
+      <div class="value">~28 points</div>
+    </div>
+    <div class="info-item">
+      <div class="label">IELTS</div>
+      <div class="value">~6.0 (foundation-eligible; direct entry needs 6.5)</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Languages</div>
+      <div class="value">Chinese (native), English, Japanese (hobby)</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Intended Major</div>
+      <div class="value">International Relations; International Business (counselor advises)</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Preferences Raised</div>
+      <div class="value">France (learn French), Ireland, Japan</div>
+    </div>
+    <div class="info-item">
+      <div class="label">Zoe's Interest</div>
+      <div class="value">Japan (already learning Japanese)</div>
+    </div>
+  </div>
+
+  <div class="callout-yellow">
+    <strong>Key constraint:</strong> With a predicted IB score of ~28, Zoe should not expect admission to a top-tier university through direct entry. The Australia foundation pathway is the most reliable route to a top-50 world university. If Zoe pursues International Relations specifically, Japan is the strongest destination.
+  </div>
+
+  <!-- Options NOT Recommended -->
+  <h2>Options Not Recommended</h2>
+
+  <div class="option-card not-recommended">
+    <span class="tag no">NOT RECOMMENDED</span>
+    <h3>1. France (to learn French)</h3>
+    <p><strong>Reasoning:</strong> Few French universities offer degree programs taught in English, making it extremely difficult to study a major while learning the language. More fundamentally, French is not a strategically useful language for China's future trade relationships.</p>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "If you wanted to just learn a new language, you would go there, work at a store and live there. You would learn language much faster. China does not do a lot of trade with France &mdash; so why would you learn French?"
+    </blockquote>
+
+    <p><strong>Specific problems:</strong></p>
+    <ul>
+      <li>Very few universities teach majors in English &mdash; "That's really difficult."</li>
+      <li>Learning a language is faster through immersion (living and working) than through university study.</li>
+      <li>China-France trade volume is low &mdash; French has limited career utility for a Chinese student.</li>
+    </ul>
+    <p class="verdict no">Verdict: French is the wrong language to invest in for Zoe's career.</p>
+  </div>
+
+  <div class="option-card not-recommended">
+    <span class="tag no">NOT RECOMMENDED</span>
+    <h3>2. Ireland</h3>
+    <p><strong>Reasoning:</strong> With a predicted IB of ~28, there is no foundation pathway to top Irish universities comparable to the Australian option. Ireland also does not offer the language-learning or career advantages that would justify choosing it over Australia or Japan.</p>
+    <p class="verdict no">Verdict: No clear pathway or strategic advantage.</p>
+  </div>
+
+  <div class="option-card not-recommended">
+    <span class="tag no">NOT RECOMMENDED</span>
+    <h3>3. International Relations as a major (without strategic language planning)</h3>
+    <p><strong>Reasoning:</strong> IR requires fluency in multiple languages. Zoe currently speaks Chinese and English, and is casually learning Japanese. Without a deliberate plan to add a strategically useful third language, IR is a weaker choice than International Business.</p>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "If I were you, I would do International Business. However, International Relations in general needs you to speak more than one language."
+    </blockquote>
+
+    <p class="verdict no">Verdict: Only pursue IR if paired with a strategic language (Japanese, Spanish, Korean, or Malaysian &mdash; not French).</p>
+  </div>
+
+  <!-- Options Recommended -->
+  <h2>Options Recommended</h2>
+
+  <div class="option-card recommended">
+    <span class="tag yes">RECOMMENDED &mdash; PRIMARY</span>
+    <h3>1. Australia &mdash; University of Sydney or University of Queensland (Foundation Pathway)</h3>
+    <p><strong>Why this is the best option:</strong> Both universities are ranked in the world's top 50. Their foundation programs accept IELTS 6.0 (which Zoe can achieve), require one year of study, and then guarantee entry into the main university. This is the most reliable path to a top-50 university given a predicted IB score of 28.</p>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "With a 6, you can enter the foundation program, study for one year, and then enter the University of Sydney. The University of Sydney is ranked in the top 50 in the whole world."
+    </blockquote>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "Australia has a foundation program at two universities that are ranked in the top 50 in the world &mdash; University of Queensland and University of Sydney. If you attended the foundation programs of those two schools, you can go to a top 50 university."
+    </blockquote>
+
+    <p><strong>Key advantages:</strong></p>
+    <ul>
+      <li>Accepts IELTS 6.0 (Zoe's current level) vs. 6.5 for direct entry.</li>
+      <li>1-year foundation → guaranteed progression to a top-50 world university.</li>
+      <li>Bypasses the problem of a low predicted IB score (28).</li>
+      <li>Both universities likely offer International Relations and International Business programs.</li>
+    </ul>
+    <p class="verdict yes">Verdict: The safest and most reliable path to a prestigious university degree.</p>
+  </div>
+
+  <div class="option-card recommended">
+    <span class="tag yes">RECOMMENDED &mdash; IF PURSUING IR</span>
+    <h3>2. Japan (for International Relations specifically)</h3>
+    <p><strong>Why Japan:</strong> Japan is internationally recognized for teaching International Relations well. Japanese universities offer IR programs taught in English. Zoe is already learning Japanese. Geopolitically, as US influence in Japan potentially wanes, China-Japan business ties will likely grow &mdash; making Japanese language skills highly valuable.</p>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "Learning International Relations in Japan is a very good major to study there &mdash; this is a subject that they teach very well. You can go to a Japanese university and learn this major in English."
+    </blockquote>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "In the future, once America leaves Japan, Japan might become a friend, and we might do a lot of business with Japan. If that's true, then you, as a person, will be very useful to businesses."
+    </blockquote>
+
+    <p><strong>Key advantages:</strong></p>
+    <ul>
+      <li>IR is a subject Japan teaches exceptionally well.</li>
+      <li>English-medium programs available (no Japanese fluency required to start).</li>
+      <li>Zoe is already learning Japanese and has a genuine interest in the country.</li>
+      <li>Strategic geopolitical projection: Japan-China relations will likely strengthen, increasing demand for bilingual IR graduates.</li>
+    </ul>
+
+    <div class="callout-red">
+      <strong>Caveat:</strong> Japanese universities are not as globally ranked as Australian ones. However, Zoe's predicted score of 28 means she shouldn't expect a top-ranked university anywhere regardless &mdash; so subject-matter fit and language value matter more than rankings.
+    </div>
+
+    <p class="verdict yes">Verdict: Best destination if Zoe commits to International Relations and a third language.</p>
+  </div>
+
+  <div class="option-card recommended">
+    <span class="tag yes">RECOMMENDED</span>
+    <h3>3. International Business over International Relations</h3>
+    <p><strong>Why IB over IR:</strong> International Business is more practical, has broader career applications, and does not require fluency in multiple languages. If Zoe wants to work in international settings, business skills plus her existing bilingual Chinese-English ability are already a strong combination.</p>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "If I were you, I would do International Business."
+    </blockquote>
+
+    <p class="verdict yes">Verdict: More practical and less dependent on acquiring a third language.</p>
+  </div>
+
+  <div class="option-card recommended">
+    <span class="tag yes">RECOMMENDED</span>
+    <h3>4. Strategic Language Selection (Spanish, Japanese, Korean, or Malaysian)</h3>
+    <p><strong>Why these languages:</strong> Language choice should be driven by China's trade relationships and geopolitical trajectory, not by family preference or prestige.</p>
+
+    <blockquote>
+      <span class="speaker">Counselor:</span>
+      "If I were you, I would learn Spanish, Japanese, Korean, or Malaysian."
+    </blockquote>
+
+    <table>
+      <tr><th>Language</th><th>Strategic Rationale</th></tr>
+      <tr><td>Spanish</td><td>Covers Latin America &mdash; a growing trade partner for China</td></tr>
+      <tr><td>Japanese</td><td>Future China-Japan business ties as geopolitical landscape shifts</td></tr>
+      <tr><td>Korean</td><td>China-Korea trade and cultural exchange</td></tr>
+      <tr><td>Malaysian</td><td>ASEAN trade corridor, Belt and Road relevance</td></tr>
+      <tr><td style="color:#f87171;">French</td><td style="color:#f87171;">Low China-France trade volume; limited career utility</td></tr>
+    </table>
+
+    <p class="verdict yes">Verdict: Choose languages that align with where China's economy is heading.</p>
+  </div>
+
+  <!-- Summary -->
+  <h2>Bottom Line</h2>
+
+  <div class="hero">
+    <h2>Recommended Path</h2>
+    <p><strong>Plan A:</strong> Australia foundation program (University of Sydney or University of Queensland) &rarr; International Business. This is the most reliable route to a top-50 world university with Zoe's current academic profile.</p>
+    <p><strong>Plan B:</strong> Japan (English-medium IR program) &rarr; International Relations with Japanese as a third language. Best if Zoe is passionate about IR and geopolitics.</p>
+    <p><strong>Language strategy:</strong> If a third language is needed, choose Spanish, Japanese, Korean, or Malaysian &mdash; not French.</p>
+    <p><strong>Not recommended:</strong> France (limited English-medium programs, low trade relevance), Ireland (no clear advantage), and IR without a strategic language plan.</p>
+  </div>
+
+  <div class="callout-teal">
+    <strong>Next steps:</strong> Zoe needs to decide between International Business (broader career) and International Relations (requires language commitment). France/French is not strategically aligned with Zoe's career prospects. Japan is a strong option if Zoe pursues IR, because Zoe already has interest in the language and Japan teaches IR well.
+  </div>
+
+  <!-- Meeting Dynamics -->
+  <h2>Meeting Notes &mdash; Key Dynamics</h2>
+  <ul>
+    <li><strong>Zoe's genuine interest is Japan:</strong> She is already learning Japanese for fun and expressed a real desire to study there.</li>
+    <li><strong>Family preferences raised:</strong> France (for French) and Ireland were discussed as options. University rankings were valued over strategic fit.</li>
+    <li><strong>Counselor's framing:</strong> With a predicted 28, direct entry to a top university is unlikely anywhere &mdash; the Australian foundation pathway is the backdoor to prestige. If prestige isn't the priority, Japan offers the best subject-matter fit for IR.</li>
+    <li><strong>Zoe needs to take ownership:</strong> When asked about language strategy, Zoe deferred: "I just follow my family." The counselor pushed back: "You should think about this."</li>
+  </ul>
+
+  <!-- Five-School Strategy from Family -->
+  <h2>Five-School Application Strategy (Family Proposal)</h2>
+  <p style="color:#8b949e;font-size:0.9rem;">Zoe's family proposed a 5-school, 4-tier strategy. Below is each program researched against Zoe's profile (IB ~28, IELTS ~6.0).</p>
+
+  <!-- Tier 1: Stretch -->
+  <h3 style="color:#f87171;">Stretch Tier (2 schools)</h3>
+
+  <div class="option-card not-recommended">
+    <span class="tag no">STRETCH &mdash; DIFFICULT</span>
+    <h3>1. Trinity College Dublin (Ireland) &mdash; BA Business, Economics and Social Studies (BESS)</h3>
+    <table>
+      <tr><th style="width:35%;">Item</th><th>Details</th></tr>
+      <tr><td><strong>Country</strong></td><td>Ireland (Dublin)</td></tr>
+      <tr><td><strong>Program</strong></td><td>BA (Hons) BESS &mdash; common Year 1 (Business, Economics, Political Science, Sociology); major in Political Science (IR direction) from Year 2</td></tr>
+      <tr><td><strong>Duration</strong></td><td>4 years</td></tr>
+      <tr><td><strong>IB Requirement</strong></td><td>30&ndash;40 points (including bonus points). 3 subjects at grade 5 HL, 3 at grade 4 SL, including English, Mathematics, and a language. BESS specifically requires HL Grade 5 / SL Grade 7 in Mathematics.</td></tr>
+      <tr><td><strong>IELTS Requirement</strong></td><td>6.5 overall (no band below 6.0) &mdash; Band B Standard Entry</td></tr>
+      <tr><td><strong>CAO Points (2025)</strong></td><td>565 &mdash; very competitive</td></tr>
+      <tr><td><strong>Application</strong></td><td>CAO (EU) or direct (non-EU). CAO deadline: Feb 1.</td></tr>
+      <tr><td><strong>Fees (non-EU)</strong></td><td>~&euro;22,000&ndash;27,000/year</td></tr>
+      <tr><td><strong>Source</strong></td><td><a href="https://www.tcd.ie/study/apply/admission-requirements/undergraduate/" style="color:#58a6ff;">tcd.ie admission requirements</a> &middot; <a href="https://www.tcd.ie/study/assets/PDF/AdmissionGuideUGNonEUFinal.pdf" style="color:#58a6ff;">Non-EU Admission Guide PDF</a></td></tr>
+    </table>
+    <p><strong>Fit assessment:</strong> Zoe's predicted IB of ~28 is below the minimum 30. Her IELTS of ~6.0 is below the required 6.5. The BESS math requirement (HL 5 / SL 7) may also be a barrier. <span style="color:#f87171;">This is a significant stretch &mdash; unlikely without raising both IB and IELTS scores.</span></p>
+  </div>
+
+  <div class="option-card not-recommended">
+    <span class="tag no">STRETCH &mdash; DIFFICULT</span>
+    <h3>2. Paris 1 Panth&eacute;on-Sorbonne (France) &mdash; Licence Economics, International Track</h3>
+    <table>
+      <tr><th style="width:35%;">Item</th><th>Details</th></tr>
+      <tr><td><strong>Country</strong></td><td>France (Paris)</td></tr>
+      <tr><td><strong>Program</strong></td><td>Licence (Bachelor) in Economics &mdash; International Track, taught entirely in English</td></tr>
+      <tr><td><strong>Duration</strong></td><td>3 years</td></tr>
+      <tr><td><strong>Language</strong></td><td>English B2 required (IELTS ~5.5&ndash;6.0). French A1 minimal (basic). FLE courses available for non-francophones.</td></tr>
+      <tr><td><strong>IB Recognition</strong></td><td>IB Diploma accepted as equivalent to French Bac. Apply via Parcoursup (EU) or &Eacute;tudes en France (non-EU).</td></tr>
+      <tr><td><strong>Places / Competition</strong></td><td>250 places, 5,870 confirmed wishes (2026). Access rate: ~28%. Very competitive.</td></tr>
+      <tr><td><strong>Fees</strong></td><td>&euro;178/year (public university)</td></tr>
+      <tr><td><strong>Application Deadline</strong></td><td>Parcoursup: Jan&ndash;Mar 2027 (varies by year)</td></tr>
+      <tr><td><strong>Source</strong></td><td><a href="https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=47418&typeBac=0&originePc=0" style="color:#58a6ff;">Parcoursup fiche (Economics International Track)</a></td></tr>
+    </table>
+    <p><strong>Fit assessment:</strong> English B2 is achievable with Zoe's ~6.0 IELTS. However, the program is highly competitive (28% access rate, 5,870 applicants for 250 places). The IB score of 28 may not be competitive enough. Also, application through Parcoursup/&Eacute;tudes en France is complex for non-French applicants. <span style="color:#f87171;">Stretch &mdash; English requirement is met, but academic competitiveness is a concern.</span></p>
+  </div>
+
+  <!-- Tier 2: Main target -->
+  <h3 style="color:#d4a84b;">Main Target Tier (1 school, core application)</h3>
+
+  <div class="option-card recommended">
+    <span class="tag yes">MAIN TARGET &mdash; GOOD FIT</span>
+    <h3>3. University of Galway (Ireland) &mdash; BA Joint-Honours (Political Science + History)</h3>
+    <table>
+      <tr><th style="width:35%;">Item</th><th>Details</th></tr>
+      <tr><td><strong>Country</strong></td><td>Ireland (Galway)</td></tr>
+      <tr><td><strong>Program</strong></td><td>BA (Joint-Honours) &mdash; study 3 subjects in Year 1, continue 2 to degree level. Can combine Political Science (IR direction) + History. Also possible to add Economics, Sociology, or a language.</td></tr>
+      <tr><td><strong>Duration</strong></td><td>3 years (BA) or 4 years (BA International with study abroad year)</td></tr>
+      <tr><td><strong>CAO Code</strong></td><td>GY101</td></tr>
+      <tr><td><strong>CAO Points (2024)</strong></td><td>300 &mdash; one of the lowest entry thresholds among Irish universities</td></tr>
+      <tr><td><strong>IB Requirement</strong></td><td>Minimum: 3 HL at grade 5, 3 SL at grade 4. Overall IB ~30+ recommended but Galway is less competitive than TCD. IB 28 may be considered with strong subjects.</td></tr>
+      <tr><td><strong>IELTS Requirement</strong></td><td>6.5 overall (no band below 5.5) &mdash; standard University of Galway requirement</td></tr>
+      <tr><td><strong>Application</strong></td><td>CAO (EU) or direct (non-EU). CAO deadline: Feb 1. Non-EU: rolling, apply by Feb 1 / Jul 1.</td></tr>
+      <tr><td><strong>Fees (non-EU)</strong></td><td>~&euro;15,640&ndash;20,000/year (Arts)</td></tr>
+      <tr><td><strong>Source</strong></td><td><a href="https://www.universityofgalway.ie/courses/undergraduate-courses/arts.html" style="color:#58a6ff;">University of Galway BA Joint-Honours</a> &middot; <a href="https://college-council.com/cs/blog/univerzita-galway-pruvodce-pro-mezinarodni-studenty" style="color:#58a6ff;">Galway guide (IELTS 6.5)</a></td></tr>
+    </table>
+    <p><strong>Fit assessment:</strong> CAO points of 300 make this the most accessible Irish option. The IB of ~28 is close to the threshold &mdash; may need to reach 30 for competitive entry. IELTS 6.5 is 0.5 above Zoe's current level but achievable with preparation. <span style="color:#00d4aa;">This is the most realistic option among the 5 schools for Zoe's profile.</span> The program also offers a 4-year BA International with study abroad, which aligns with language-learning goals.</p>
+  </div>
+
+  <!-- Tier 3: Safety -->
+  <h3 style="color:#00d4aa;">Safety Tier (1 school, backup)</h3>
+
+  <div class="option-card recommended">
+    <span class="tag yes">SAFETY &mdash; ACHIEVABLE</span>
+    <h3>4. Aix-Marseille University (France) &mdash; Licence IPEM (International Programme in Economics and Management)</h3>
+    <table>
+      <tr><th style="width:35%;">Item</th><th>Details</th></tr>
+      <tr><td><strong>Country</strong></td><td>France (Aix-en-Provence)</td></tr>
+      <tr><td><strong>Program</strong></td><td>Licence (Bachelor) in Economics &amp; Management &mdash; IPEM track, taught entirely in English. Mandatory semester abroad in Year 3.</td></tr>
+      <tr><td><strong>Duration</strong></td><td>3 years</td></tr>
+      <tr><td><strong>Language</strong></td><td>English B2 required. French B2 also listed as required for enrollment.</td></tr>
+      <tr><td><strong>Places / Competition</strong></td><td>35 places, 2,143 confirmed wishes (2026). Access rate: ~20%. Competitive despite "non-selective" label.</td></tr>
+      <tr><td><strong>IB Recognition</strong></td><td>IB Diploma accepted. Apply via Parcoursup (EU) or &Eacute;tudes en France (non-EU).</td></tr>
+      <tr><td><strong>Fees</strong></td><td>&euro;178/year (public university)</td></tr>
+      <tr><td><strong>Application Deadline</strong></td><td>Parcoursup: Jan&ndash;Mar 2027</td></tr>
+      <tr><td><strong>Source</strong></td><td><a href="https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=42863" style="color:#58a6ff;">Parcoursup fiche (IPEM)</a> &middot; <a href="https://feg.univ-amu.fr/en/l1-economics-management-double-degree-international-partnership-university-tubingen" style="color:#58a6ff;">AMU Faculty of Economics (English)</a></td></tr>
+    </table>
+    <p><strong>Fit assessment:</strong> English B2 is achievable with Zoe's ~6.0 IELTS. However, <span style="color:#f87171;">French B2 is also required</span> &mdash; Zoe does not speak French. This is a significant barrier. The program is also competitive (35 places, 2,143 applicants). <span style="color:#fbbf24;">Achievable on English, but blocked by the French B2 requirement unless Zoe can demonstrate French proficiency or the requirement is waived for the English-medium track.</span> Needs direct inquiry to the admissions office.</p>
+  </div>
+
+  <!-- Tier 4: Alternative -->
+  <h3 style="color:#bc8cff;">Alternative Path (1 school, not main line)</h3>
+
+  <div class="option-card recommended">
+    <span class="tag yes">ALTERNATIVE &mdash; LOW BARRIER</span>
+    <h3>5. IMI Switzerland &mdash; BA (Hons) International Hospitality Business Management with Internship</h3>
+    <table>
+      <tr><th style="width:35%;">Item</th><th>Details</th></tr>
+      <tr><td><strong>Country</strong></td><td>Switzerland (Lucerne)</td></tr>
+      <tr><td><strong>Program</strong></td><td>BA (Hons) International Hospitality Business Management with Internship &mdash; UK-validated degree (Manchester Metropolitan University). 12 months paid internship included.</td></tr>
+      <tr><td><strong>Duration</strong></td><td>3 years (includes 12 months paid internship)</td></tr>
+      <tr><td><strong>Entry Requirements</strong></td><td>18+ years old. Level 3 qualification: IB Diploma / High School Diploma / GCE A Levels or equivalent. No specific IB point minimum stated.</td></tr>
+      <tr><td><strong>IELTS Requirement</strong></td><td>5.0 overall (some sources say 5.5). Very low barrier.</td></tr>
+      <tr><td><strong>Intakes</strong></td><td>February, May, August, November (multiple intakes per year)</td></tr>
+      <tr><td><strong>Application</strong></td><td>Direct to IMI. Rolling admissions. Requires application form, passport, transcripts, English proof, motivation letter, and interview.</td></tr>
+      <tr><td><strong>Degree Award</strong></td><td>Dual degree: IMI + Manchester Metropolitan University (UK)</td></tr>
+      <tr><td><strong>Source</strong></td><td><a href="https://imi-luzern.com/undergraduate-programmes/ba-hons-international-hospitality-business-management/" style="color:#58a6ff;">IMI programme page</a> &middot; <a href="https://imi-luzern.com/undergraduate-programmes/" style="color:#58a6ff;">IMI undergraduate overview</a></td></tr>
+    </table>
+    <p><strong>Fit assessment:</strong> <span style="color:#00d4aa;">Zoe easily meets all requirements</span> &mdash; IB 28 is accepted, IELTS 6.0 exceeds the 5.0 minimum. This is a genuine safety school. However, it's a completely different career path (hospitality management, not international relations or business). <span style="color:#fbbf24;">Only pursue if Zoe is open to a hospitality career &mdash; it does not align with IR or International Business goals.</span></p>
+  </div>
+
+  <!-- Summary Table -->
+  <h2>Five-School Fit Summary</h2>
+  <table>
+    <tr><th>School</th><th>Country</th><th>IB 28?</th><th>IELTS 6.0?</th><th>Verdict</th></tr>
+    <tr><td>TCD BESS</td><td>Ireland</td><td style="color:#f87171;">No (needs 30+)</td><td style="color:#f87171;">No (needs 6.5)</td><td style="color:#f87171;">Stretch &mdash; unlikely</td></tr>
+    <tr><td>Paris 1 Intl Track</td><td>France</td><td style="color:#fbbf24;">Borderline (competitive)</td><td style="color:#00d4aa;">Yes (B2)</td><td style="color:#fbbf24;">Stretch &mdash; possible</td></tr>
+    <tr><td>Galway BA Joint-Honours</td><td>Ireland</td><td style="color:#fbbf24;">Close (300 pts)</td><td style="color:#fbbf24;">No (needs 6.5, achievable)</td><td style="color:#00d4aa;">Best fit &mdash; main target</td></tr>
+    <tr><td>AMU IPEM</td><td>France</td><td style="color:#fbbf24;">Borderline</td><td style="color:#f87171;">French B2 also needed</td><td style="color:#fbbf24;">Blocked by French requirement</td></tr>
+    <tr><td>IMI Hospitality</td><td>Switzerland</td><td style="color:#00d4aa;">Yes (no minimum)</td><td style="color:#00d4aa;">Yes (needs 5.0)</td><td style="color:#00d4aa;">Safety &mdash; but wrong career path</td></tr>
+  </table>
+
+  <div class="callout-yellow">
+    <strong>Counselor assessment:</strong> Of the 5 schools proposed, <strong>Galway (BA Joint-Honours) is the only realistic main target</strong> that aligns with Zoe's IR interest and is close to her academic profile. TCD and Paris 1 are stretches that would require Zoe to raise her IB score. AMU IPEM is blocked by the French B2 requirement. IMI is a true safety school but leads to a hospitality career, not IR. The family's 5-tier strategy is well-structured &mdash; but the stretch and safety tiers need honest recalibration against Zoe's actual scores.
+  </div>
+
+  <!-- Email-Ready Summary -->
+  <h2>Email-Ready Summary</h2>
+  <p style="color:#8b949e;font-size:0.9rem;">Copy and paste the text below into an email. Plain text only.</p>
+
+  <div class="email-box">Zoe — University Options Summary (September 2026)
+
+Based on our meeting, here's a summary of the options we discussed and my recommendations.
+
+CURRENT PROFILE:
+- Predicted IB: ~28 points
+- IELTS: ~6.0 (direct entry requires 6.5; foundation programs accept 6.0)
+- Languages: Chinese (native), English, Japanese (casual study)
+- Interested in: International Relations and/or International Business
+
+KEY CONSTRAINT:
+With a predicted IB score of 28, direct entry to a top-tier university is unlikely. The Australia foundation pathway is the most reliable route to a top-50 world university.
+
+OPTIONS NOT RECOMMENDED:
+
+1. France (to learn French)
+- Very few French universities offer degree programs in English
+- China-France trade volume is low, so French has limited career utility
+- If the goal is just to learn a language, immersion (living and working there) is faster than university study
+
+2. Ireland
+- No foundation pathway comparable to Australia's
+- No clear language-learning or career advantage over Australia or Japan
+
+3. International Relations without a strategic language plan
+- IR requires fluency in multiple languages
+- Without a deliberate plan to add a strategic third language, International Business is the stronger choice
+
+RECOMMENDED OPTIONS:
+
+1. Australia — University of Sydney or University of Queensland (Foundation Pathway) [PRIMARY]
+- Both are ranked in the world's top 50
+- Foundation program accepts IELTS 6.0, takes one year, then guarantees entry
+- This is the most reliable path to a top-50 university with a predicted IB of 28
+- Both universities likely offer International Relations and International Business
+
+2. Japan (for International Relations specifically)
+- Japan is recognized for teaching IR exceptionally well
+- English-medium programs are available
+- Zoe is already learning Japanese and has genuine interest
+- Geopolitically, China-Japan business ties will likely grow, making Japanese language skills valuable
+- Japanese universities aren't as globally ranked as Australian ones, but with a predicted 28, rankings are less relevant than subject fit
+
+3. International Business over International Relations
+- More practical, broader career applications
+- Does not require fluency in multiple languages
+- Bilingual Chinese-English is already a strong combination for business
+
+4. Strategic Language Selection
+- Spanish (Latin America trade), Japanese (China-Japan future ties), Korean, or Malaysian — not French
+- Language choice should align with where China's economy is heading
+
+BOTTOM LINE:
+- Plan A: Australia foundation (USyd or UQ) → International Business. Safest route to a prestigious degree.
+- Plan B: Japan (English-medium IR program) → International Relations with Japanese. Best if Zoe is passionate about IR.
+- If a third language is needed: choose Spanish, Japanese, Korean, or Malaysian.
+
+NEXT STEPS:
+Zoe needs to decide between International Business (broader career) and International Relations (requires language commitment). Zoe's genuine interest is Japan — she is already learning Japanese and wants to study there. That interest should be weighed seriously when making the final decision.</div>
+
+  <h3 style="color:#d4a84b;margin-top:2rem;">中文版</h3>
+  <div class="email-box">Zoe — 大学选择总结（2026年9月）
+
+根据我们面谈的内容，以下是讨论过的选项及我的建议的总结。
+
+目前情况：
+- 预估IB分数：约28分
+- 雅思：约6.0分（直录要求6.5；预科课程接受6.0）
+- 语言：中文（母语）、英语、日语（业余学习）
+- 意向专业：国际关系和/或国际商务
+
+关键限制：
+预估IB分数为28分，直接申请顶尖大学希望不大。澳大利亚预科路径是进入世界前50大学最可靠的途径。
+
+不推荐的选项：
+
+1. 法国（为了学法语）
+- 法国大学很少提供英文授课的学位项目
+- 中法贸易额较低，法语的职业价值有限
+- 如果只是想学语言， immersion（在当地生活和工作）比大学学习更快
+
+2. 爱尔兰
+- 没有类似澳大利亚的预科升读途径
+- 相比澳大利亚或日本，没有明显的语言学习或职业优势
+
+3. 国际关系（没有战略性的语言规划）
+- 国际关系要求精通多种语言
+- 如果没有明确的第三语言规划，国际商务是更好的选择
+
+推荐的选项：
+
+1. 澳大利亚 — 悉尼大学或昆士兰大学（预科路径）【首选】
+- 两所大学均位列世界前50
+- 预科接受雅思6.0，学习一年后保证升入正课
+- 以预估IB 28分的条件，这是进入前50大学最可靠的路径
+- 两所大学可能都提供国际关系和国际商务专业
+
+2. 日本（专攻国际关系）
+- 日本在国际关系教学方面享有盛誉
+- 有英文授课项目可选
+- Zoe已在学习日语并有真正的兴趣
+- 从地缘政治角度看，中日商业联系可能加强，日语能力将很有价值
+- 日本大学全球排名不如澳大利亚大学，但以28分的预估成绩，排名不如专业契合度重要
+
+3. 国际商务优于国际关系
+- 更实用，职业应用更广
+- 不需要精通多种语言
+- 中英双语能力已经是商务领域的强组合
+
+4. 战略性语言选择
+- 西班牙语（拉美贸易）、日语（中日未来关系）、韩语或马来语 — 而非法语
+- 语言选择应与中国的经济走向一致
+
+总结：
+- 方案A：澳大利亚预科（悉尼大学或昆士兰大学）→ 国际商务。最稳妥的名校学位路径。
+- 方案B：日本（英文授课的国际关系项目）→ 国际关系+日语。如果Zoe对国际关系有热情，这是最佳选择。
+- 如需第三语言：选西班牙语、日语、韩语或马来语。
+
+下一步：
+Zoe需要在国际商务（职业面更广）和国际关系（需要语言投入）之间做决定。Zoe真正感兴趣的是日本 — 她已在学习日语并希望去那里留学。这个兴趣在做最终决定时应该被认真考虑。</div>
+
+  <div class="footer">
+    <p>Source: <a href="zoe_meeting.txt" style="color:#58a6ff;">zoe_meeting.txt</a> (bilingual EN/ZH meeting transcript)</p>
+    <p>Page created: September 15, 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
