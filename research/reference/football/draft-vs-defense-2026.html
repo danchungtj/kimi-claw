@@ -110,7 +110,7 @@
   Drag NFL teams into position slots to see their full schedule with opponent defense ranks.
   Rank 1 = toughest defense (fewest fantasy points allowed) = hard matchup. Rank 32 = easiest = green light.
   QB/RB/WR/TE ranks from DraftEdge (DK FPA). DEF ranks from Athlon Sports (DT column, inverted).
-  <span class="updated-badge" id="data-updated">Defense data: Sep 12, 2026</span>
+  <span class="updated-badge" id="data-updated">Defense data: Sep 17, 2026</span>
 </p>
 
 <!-- LEGEND -->
@@ -289,14 +289,32 @@ const slotsConfig = [
 const slotState = {};
 slotsConfig.forEach(s => { slotState[s.id] = {team:null, pos:s.pos}; });
 
+// localStorage persistence
+const STORAGE_KEY = 'dvd_slots_2026';
+function saveSlots() {
+  const data = {};
+  slotsConfig.forEach(s => { data[s.id] = slotState[s.id]; });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+function loadSlots() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    slotsConfig.forEach(s => { if (data[s.id]) slotState[s.id] = data[s.id]; });
+  } catch(e) {}
+}
+
 // ===================================================================
 // DRAG AND DROP
 // ===================================================================
 let draggedTeam = null;
 
 function init() {
+  loadSlots();
   renderSlots();
   renderTeamPool();
+  renderMatrix();
 }
 
 function renderSlots() {
@@ -385,6 +403,7 @@ function handleDrop(slotId) {
   if (!draggedTeam) return;
   slotState[slotId].team = draggedTeam;
   draggedTeam = null;
+  saveSlots();
   renderSlots();
   renderMatrix();
 }
@@ -392,21 +411,22 @@ function handleDrop(slotId) {
 function handleSlotClick(slotId) {
   const state = slotState[slotId];
   if (!state.team) return;
-  // Check if clicking the pos-selector area
-  // Just clear the team
   state.team = null;
+  saveSlots();
   renderSlots();
   renderMatrix();
 }
 
 function setFlexPos(slotId, pos) {
   slotState[slotId].pos = pos;
+  saveSlots();
   renderSlots();
   renderMatrix();
 }
 
 function clearAllSlots() {
   slotsConfig.forEach(s => { slotState[s.id].team = null; });
+  saveSlots();
   renderSlots();
   renderMatrix();
 }
