@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White Hydrogen — The Next Gold Rush?</title>
+  <meta name="description" content="A geostrategic deep dive into natural (white) geologic hydrogen: where it has been found, the geological clues used to hunt it, how much may exist, what it is worth, and whether China will get access.">
+  <link rel="stylesheet" href="../research.css">
+  <script src="../../libs/chart.min.js"></script>
+  <style>
+    h2 { font-size:1.7rem; font-weight:700; }
+    h3 { font-size:1.2rem; font-weight:600; }
+    table.data-table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    table.data-table th { text-align:left; color:#8b949e; font-weight:600; padding:0.5rem 0.6rem; border-bottom:1px solid #30363d; }
+    table.data-table td { padding:0.55rem 0.6rem; border-bottom:1px solid #21262d; vertical-align:top; }
+    table.data-table tr:last-child td { border-bottom:none; }
+    table.data-table tr:hover td { background:rgba(255,255,255,0.02); }
+    .hi { color:#00d4aa; font-weight:700; }
+    .lo { color:#f87171; font-weight:700; }
+    .mid { color:#d4a84b; font-weight:700; }
+    /* Bottom Line — hero treatment */
+    .bottom-line {
+      position: relative;
+      background: linear-gradient(135deg, #101a1a 0%, #0e2020 40%, #123024 100%);
+      border: 1px solid #d4a84b;
+      border-left: 6px solid #00d4aa;
+      border-radius: 12px;
+      padding: 1.75rem 2rem 1.5rem;
+      margin: 1.5rem 0 2rem;
+      box-shadow: 0 0 0 1px rgba(0,212,170,0.15), 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .bottom-line::before {
+      content: "★  THE BOTTOM LINE";
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #d4a84b;
+      margin-bottom: 0.85rem;
+    }
+    .bottom-line p { color:#d7e7e3; font-size:1.05rem; line-height:1.7; margin-bottom:1rem; }
+    .bottom-line p:last-child { margin-bottom:0; }
+    .bottom-line strong { color:#7ff0d6; font-weight:700; }
+    .bottom-line .kicker { color:#d4a84b; font-weight:800; font-size:1.15rem; }
+    .chart-container { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:1.2rem; margin:1.5rem 0; }
+    .chart-container h3 { margin-top:0; }
+    canvas { max-width:100%; }
+    figure { margin:1.6rem 0; }
+    figure img { width:100%; border-radius:8px; border:1px solid #21262d; display:block; }
+    figcaption { font-size:0.82rem; color:#8b949e; margin-top:0.5rem; line-height:1.5; }
+    .img-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin:1.4rem 0; }
+    .img-grid figure { margin:0; }
+    @media (max-width:640px){ .img-grid { grid-template-columns:1fr; } }
+    .scenario-card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1.1rem 1.2rem; margin:1rem 0; }
+    .scenario-card h4 { margin:0 0 0.4rem; font-size:1.05rem; color:#e6edf3; }
+    .scenario-card .prob { font-size:0.78rem; color:#8b949e; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.6rem; }
+    .scenario-card.a { border-top:4px solid #f87171; }
+    .scenario-card.b { border-top:4px solid #00d4aa; }
+    .scenario-card.c { border-top:4px solid #d4a84b; }
+    .site-card { background:#161b22; border:1px solid #30363d; border-radius:10px; padding:1rem 1.15rem; margin:0.9rem 0; }
+    .site-card h4 { margin:0 0 0.35rem; color:#e6edf3; font-size:1.02rem; }
+    .site-card .flag { color:#8b949e; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; }
+    .ref-badge { display:inline-block; background:rgba(0,212,170,0.12); color:#00d4aa; font-size:0.72rem; font-family:"SF Mono",Monaco,monospace; padding:0.1rem 0.45rem; border-radius:4px; margin-right:0.35rem; }
+    sup a { font-size:0.72rem; }
+    ol.references { margin-top:2.5rem; padding-top:1.5rem; border-top:2px solid #21262d; font-size:0.88rem; }
+    ol.references li { margin-bottom:0.55rem; }
+    .toc { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:1rem 1.4rem; margin:1.5rem 0; font-size:0.9rem; }
+    .toc ol { margin:0.4rem 0 0; padding-left:1.2rem; columns:2; }
+    @media (max-width:640px){ .toc ol { columns:1; } }
+    .toc a { color:#58a6ff; text-decoration:none; }
+    /* Local document links */
+    .dl { display:inline-block; background:rgba(0,212,170,0.14); border:1px solid rgba(0,212,170,0.4); color:#00d4aa; font-size:0.78rem; font-weight:700; padding:0.12rem 0.5rem; border-radius:5px; text-decoration:none; white-space:nowrap; }
+    .dl:hover { background:rgba(0,212,170,0.26); text-decoration:none; }
+    .local-library { background:#0f1a17; border:1px solid #1f6f5c; border-left:5px solid #00d4aa; border-radius:12px; padding:1.25rem 1.5rem; margin:1.5rem 0 2rem; }
+    .local-library h3 { margin:0 0 0.3rem; color:#00d4aa; font-size:1.05rem; letter-spacing:0.02em; }
+    .local-library p.lead { font-size:0.85rem; color:#8b949e; margin:0 0 1rem; }
+    .local-library ul { list-style:none; padding:0; margin:0; }
+    .local-library li { margin-bottom:0.75rem; padding-bottom:0.75rem; border-bottom:1px solid #1b2b27; line-height:1.5; font-size:0.92rem; }
+    .local-library li:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+    .local-library .fname { font-family:"SF Mono",Monaco,monospace; font-size:0.76rem; color:#5fb8a0; display:block; margin-top:0.2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav class="top-nav">
+      <a href="../index.html" class="back-link">← Research Library</a>
+      <a href="index.html" class="back-link">← Economics &amp; Finance</a>
+      <a href="critical-materials-return-of-matter.html" class="back-link">Related: The Return of Matter</a>
+    </nav>
+
+    <header>
+      <div class="tag-line">deep research / energy / geostrategy / natural hydrogen</div>
+      <h1>White Hydrogen: The Next Gold Rush?</h1>
+      <p class="meta">Natural geologic hydrogen — where it has been found, the geological clues used to hunt it, how much may exist, what it could be worth, and whether China will get any · 35 sources · September 2026</p>
+      <div class="stats-row">
+        <span class="stat-chip">Most-probable global resource: ~5.6×10⁶ Mt</span>
+        <span class="stat-chip">2% recovery ≈ 2× proven natural gas (energy)</span>
+        <span class="stat-chip">Production cost: $0.54–0.92/kg</span>
+        <span class="stat-chip red">China has a national survey</span>
+        <span class="stat-chip">Only 1 commercial field (Mali)</span>
+      </div>
+    </header>
+
+    <div class="bottom-line">
+      <p class="kicker">White hydrogen is the first energy resource in a century that is both enormous and geographically scattered — and that is exactly what makes it a geopolitical bomb.</p>
+      <p>A 2024 <strong>Science Advances</strong> paper by Geoffrey Ellis and Sarah Gelman put the in-place global resource at a central estimate of <strong>~5.6 million megatonnes</strong>, with a plausible range spanning seven orders of magnitude. Recovering even <strong>2% of the low-end estimate</strong> would yield roughly <strong>twice the energy of all proven natural gas reserves</strong> — and enough to run the world's projected 2050 hydrogen demand for <strong>~200 years</strong>.</p>
+      <p>Because natural hydrogen forms from <strong>water meeting iron-rich rock</strong> — and to a lesser degree from <strong>radioactive decay</strong> — deposits are not concentrated in a handful of petro-states. They sit under ophiolite belts, ancient shields, and deep faults on every continent. If that holds, it is the <strong>anti-OPEC</strong> resource: a fuel that could not be cornered the way oil was.</p>
+      <p>The catch is that the two things that decide who wins a gold rush are not geology — they are <strong>capital, technology, and speed</strong>. On that front, <strong>China is not standing still</strong>: a national survey, priority exploration categories, and a 98.24% Sichuan discovery mean Beijing intends to be a producer, not a customer.</p>
+    </div>
+
+    <section class="exec-summary">
+      <h2>Executive Summary</h2>
+      <p><strong>What it is.</strong> "White" hydrogen (also called natural, geologic, or native hydrogen) is H₂ that occurs naturally underground, generated continuously by three mechanisms: <strong>serpentinization</strong> (water + iron-rich ultramafic rock), <strong>radiolysis</strong> (radioactive decay splitting water in ancient granites), and <strong>deep degassing</strong> (primordial mantle gas leaking up faults). Unlike fossil hydrogen, it is <strong>continuously replenished</strong> — quasi-renewable.</p>
+      <p><strong>How much.</strong> Ellis &amp; Gelman's mass-balance model gives a most-probable <strong>5.6×10⁶ Mt</strong> in place, with the useful framing that <strong>~1×10⁵ Mt</strong> of it — about <strong>2% recovery</strong> — equals <strong>~1.4×10¹⁶ MJ</strong>, roughly <strong>2× the energy of the world's proven natural gas</strong> (~8.4×10¹⁵ MJ).</p>
+      <p><strong>Where.</strong> Confirmed seeps and wells span <strong>Mali, Albania, France, Spain, Romania, Oman, the United States, Canada, Australia, Brazil, the Philippines, and China</strong> — a genuinely global scatter.</p>
+      <p><strong>What it is worth.</strong> Near-term market forecasts are modest but fast-growing (<strong>$4.3B in 2025 → $8.8B by 2033</strong>, ~9.6% CAGR). The real number is the <strong>cost advantage</strong>: white hydrogen at <strong>$0.54–0.92/kg</strong> undercuts green ($3–8/kg) and beats blue ($1.5–3/kg). The strategic value is not the market size — it is the ability to make industrial hydrogen <strong>without gas imports, without renewables build-out, and without CO₂</strong>.</p>
+      <p><strong>The China question.</strong> Yes — China is actively chasing it. The China Geological Survey (CGS) runs a national survey with <strong>five prioritised exploration categories</strong>, <strong>8–10 favourable zones</strong>, and <strong>3–5 drilling targets</strong>. PetroChina reported a <strong>98.24% H₂</strong> discovery in the <strong>Sichuan Basin</strong> (June 2026). If commercial, it further decouples Chinese heavy industry from imported energy.</p>
+      <div class="action-box">
+        <h3>Why geostrategic analysts should care</h3>
+        <p>Oil built the petro-state: a resource so concentrated that whoever held the fields held the world's choke point. White hydrogen inverts that logic. Its precursors (ophiolites, Archean shields, deep faults) are widespread, so <strong>no single country can monopolise the source</strong>. The bottleneck shifts from geology to <strong>drilling capability, processing IP, pipeline rights, and demand centres</strong> — arenas where the US, China, the Gulf, and Europe already compete. The gold rush, if it comes, will be won by whoever industrialises first, not whoever sits on the biggest seep.</p>
+      </div>
+    </section>
+
+    <div class="local-library">
+      <h3>Local document library — click to open</h3>
+      <p class="lead">The primary sources below are downloaded into this project and open offline. Folder: <code>research/economics-finance/white-hydrogen-assets/</code></p>
+      <ul>
+        <li><a href="white-hydrogen-assets/ellis-gelman-2024-sciadv-model-predictions.pdf">Ellis &amp; Gelman (2024) — <em>Model predictions of global geologic hydrogen resources</em></a> — the foundational <em>Science Advances</em> paper behind Sections 2 and 5: the mass-balance model, the 5.6×10⁶ Mt most-probable estimate, and the ~200-year supply figure.<span class="fname">ellis-gelman-2024-sciadv-model-predictions.pdf · 615 KB</span></li>
+        <li><a href="white-hydrogen-assets/usgs-pp1900-prospectivity-mapping-geologic-hydrogen.pdf">USGS Professional Paper 1900 (2025) — <em>Prospectivity Mapping for Geologic Hydrogen</em></a> — the source–reservoir–seal methodology and the first public prospectivity map of the United States (Sections 2.2 and 4).<span class="fname">usgs-pp1900-prospectivity-mapping-geologic-hydrogen.pdf · 24.6 MB</span></li>
+        <li><a href="white-hydrogen-assets/iea-global-hydrogen-review-2025.pdf">IEA — <em>Global Hydrogen Review 2025</em></a> — authoritative cost and demand benchmarks for every hydrogen colour, including the levelised costs used in Section 6.<span class="fname">iea-global-hydrogen-review-2025.pdf · 10.1 MB</span></li>
+        <li><a href="white-hydrogen-assets/doe-h2iq-geologic-hydrogen-apr2025.pdf">U.S. DOE — <em>H2IQ Hour: Geologic Hydrogen</em> (April 2025)</a> — the ARPA-E GeoH2 programme, stimulated vs. natural extraction, and the DOE's $1/kg framing.<span class="fname">doe-h2iq-geologic-hydrogen-apr2025.pdf · 7.1 MB</span></li>
+        <li><a href="white-hydrogen-assets/jogmec-natural-hydrogen-overview.pdf">JOGMEC — <em>Natural Hydrogen: An Overlooked Potential Energy Resource</em></a> — a national agency's survey of global occurrences, generation mechanisms and median H₂ concentration by geologic setting (Section 3).<span class="fname">jogmec-natural-hydrogen-overview.pdf · 8.8 MB</span></li>
+        <li><a href="white-hydrogen-assets/cnpc-sichuan-basin-geology.pdf">CNPC — <em>Sichuan Basin</em> corporate overview</a> — the operator's own guide to the Sichuan Basin (geography, tectonics, sedimentary history, petroleum systems). Written before the 2026 hydrogen find, but documents the Permian volcanics and the structural context around Chengdu that make the Shimian–Miaowan ophiolite relevant.<span class="fname">cnpc-sichuan-basin-geology.pdf · 7.5 MB</span></li>
+        <li><a href="white-hydrogen-assets/cgs-zgdzdc-zhang-2025-natural-hydrogen-industry-prospects.pdf">CGS — <em>Geological Survey of China</em> journal, Zhang et al. (2025) — <em>Natural hydrogen industry prospects</em></a> — published in the CGS's own peer-reviewed journal by authors from the <strong>Geoscience Documentation Center / National Geological Library of China</strong> (both CGS subordinate units). Documents the Ministry of Natural Resources (MNR) + National Energy Administration (NEA) leadership role, the 2024–2025 ramp-up of Chinese national survey programmes, and CGS project codes DD20230139 and DD20230602 (direct evidence that the CGS national survey claim is not press hype — it is a funded, peer-reviewed, institutionally-published program).<span class="fname">cgs-zgdzdc-zhang-2025-natural-hydrogen-industry-prospects.pdf · 2.9 MB</span></li>
+        <li><a href="white-hydrogen-assets/cgs-zgdzdc-yin-xueying-2025-natural-hydrogen-geology-exploration.pdf">CGS-journal — Yin &amp; Yin (2025) — <em>Natural-hydrogen reservoir geological settings &amp; prospecting directions</em></a> — frames the three dominant Chinese prospectivity categories (<strong>North China Craton basins, Yangtze Craton basins, and orogenic/massif serpentinization belts</strong>) using the same framing behind the 5 priority exploration categories. Craton-basin target lists: 30+ basins across 华北克拉通 and 扬子克拉通, which include the Ordos, Sichuan, Bohai Bay, and Songliao basins named in Section 8.2.<span class="fname">cgs-zgdzdc-yin-xueying-2025-natural-hydrogen-geology-exploration.pdf · 4.1 MB</span></li>
+        <li><a href="white-hydrogen-assets/cgs-zgdzdc-meng-2025-natural-hydrogen-yangxin-sag-shale-oil.pdf">CGS-journal — Meng Qingqiang (SINOPEC, 2025) — <em>Natural hydrogen's resource significance for shale oil — Yangxin Sag, Bohai Bay</em></a> — SINOPEC Petroleum Exploration and Production Research Institute (PEPRI / 中国石化石油勘探开发研究院) author, funded by SINOPEC project <strong>P25192 "Natural Hydrogen Formation-Enrichment Mechanisms and Resource Potential"</strong>. Proves SINOPEC is running a dedicated internal R&D programme on natural hydrogen, and picks the Bohai Bay rift basin (济阳坳陷/阳信洼陷) as a concrete Chinese test case — one of the five priority exploration categories in Section 8.2.<span class="fname">cgs-zgdzdc-meng-2025-natural-hydrogen-yangxin-sag-shale-oil.pdf · 5.8 MB</span></li>
+        <li><a href="white-hydrogen-assets/cdut-xu-zhou-2025-organic-natural-hydrogen-petroliferous-basins.pdf">CDUT + PetroChina RIPED — Xu, Zhou &amp; Wu Jin (2025) — <em>Organic-origin natural hydrogen in petroliferous basins</em></a> — co-author 武瑾 is from <strong>PetroChina Research Institute of Petroleum Exploration &amp; Development (RIPED)</strong>, and the paper explicitly documents confirmed natural H₂ in <strong>Songliao, Ordos, Sanshui (三水) and Qaidam basins</strong> — four of the Chinese basins cited in the priority-categories framework, and the same list that underpins the CGS survey framing. Explicitly cites Jin Zhijun (金之钧) 2022 natural hydrogen work.<span class="fname">cdut-xu-zhou-2025-organic-natural-hydrogen-petroliferous-basins.pdf · 1.3 MB</span></li>
+        <li><a href="white-hydrogen-assets/sichuan-liu-2024-jinkouhe-diabase-shimian-miaowan-suture.pdf">CGS Chengdu Center — Liu et al. (2024) — <em>Neoproterozoic diabases of the Jinkouhe area, western Sichuan: age, petrogenesis &amp; tectonic significance</em></a> — author Cui Xiaozhuang from the <strong>Chengdu Center of the China Geological Survey</strong>. The key smoking-gun geography for the 98.24% Sichuan H₂ claim: it locates the 金口河 diabase intrusions at <em>"~120 km east of the Shimian ophiolite, on the inferred Shimian–Miaowan cryptic suture belt"</em>. This directly proves the structural claim in Section 8 that the find sits on the Shimian–Miaowan ophiolite suture margin of the Yangtze Craton.<span class="fname">sichuan-liu-2024-jinkouhe-diabase-shimian-miaowan-suture.pdf · 5.0 MB</span></li>
+      </ul>
+    </div>
+
+    <div class="toc">
+      <strong>Contents</strong>
+      <ol>
+        <li><a href="#s1">Three ways nature makes hydrogen</a></li>
+        <li><a href="#s2">The Ellis–Gelman paper</a></li>
+        <li><a href="#s3">The discovery map</a></li>
+        <li><a href="#s4">The exploration playbook</a></li>
+        <li><a href="#s5">How much, and where</a></li>
+        <li><a href="#s6">What it could be worth</a></li>
+        <li><a href="#s7">The balance of power</a></li>
+        <li><a href="#s8">The China question</a></li>
+        <li><a href="#s9">Reality check</a></li>
+        <li><a href="#s10">Scenarios to 2035</a></li>
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </div>
+
+    <h2 id="s1">1. Three Ways Nature Makes Hydrogen</h2>
+
+    <p>White hydrogen is not a single phenomenon. Geologists have identified <strong>three generative mechanisms</strong>, and the dominant one by occurrence is <em>serpentinization</em>.<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-4">[4]</a></sup></p>
+
+    <h3>1.1 Serpentinization — the workhorse (~80% of known occurrences)</h3>
+    <p>When water reacts with <strong>iron-rich ultramafic rock</strong> (olivine, peridotite, dunite) at roughly <strong>200–400°C</strong>, the iron oxidises and water is reduced to <strong>H₂</strong>, leaving behind magnetite and serpentine minerals. The reaction is exothermic and self-sustaining once started, and because fresh rock keeps being exposed along faults, the hydrogen keeps being generated.<sup><a href="#ref-4">[4]</a></sup><sup><a href="#ref-5">[5]</a></sup></p>
+    <ul>
+      <li><strong>Host rocks:</strong> ophiolites (uplifted slices of ancient ocean floor), peridotite massifs, greenstone belts.</li>
+      <li><strong>Cool clue:</strong> the reaction consumes water and generates heat plus magnetite — so it shows up in <strong>magnetic surveys</strong> and in <strong>warm, H₂-charged springs</strong>.</li>
+      <li><strong>Why it matters:</strong> the relevant rocks are exposed on every continent — from Oman's Semail ophiolite to the Alps, the Urals, and the Appalachians.</li>
+    </ul>
+
+    <div class="img-grid">
+      <figure>
+        <img src="../images/white-hydrogen/serpentinite-outcrop.jpg" alt="Serpentinite outcrop">
+        <figcaption>Serpentinite — the altered rock left behind when ultramafic rock reacts with water and releases hydrogen.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/white-hydrogen/olivine-dunite.jpg" alt="Olivine-rich dunite">
+        <figcaption>Olivine-rich dunite. The more iron-rich olivine a rock holds, the more H₂ serpentinization can release.</figcaption>
+      </figure>
+    </div>
+    <div class="img-grid">
+      <figure>
+        <img src="../images/white-hydrogen/oman-ophiolite-pillowlava.jpg" alt="Oman ophiolite pillow lava">
+        <figcaption>Pillow lavas of the Semail ophiolite, Oman — the world's largest exposed ophiolite and a textbook serpentinization target.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/white-hydrogen/peridotite-olivine.jpg" alt="Peridotite with olivine">
+        <figcaption>Peridotite — mantle rock that generates hydrogen wherever water reaches it along fractures.</figcaption>
+      </figure>
+    </div>
+
+    <h3>1.2 Radiolysis — the quiet generator</h3>
+    <p>In ancient, uranium-, thorium-, and potassium-rich granites — especially <strong>Archean shields</strong> older than 2.5 billion years — radioactive decay splits water molecules in fluid inclusions and pore spaces, releasing H₂ continuously over geological time. The output per rock volume is small, but these cratons are vast and have had billions of years to accumulate gas.<sup><a href="#ref-1">[1]</a></sup></p>
+    <ul>
+      <li><strong>Host rocks:</strong> radiogenic granites and basement complexes (e.g., the Canadian Shield, Brazilian cratons, the North China Craton).</li>
+      <li><strong>Cool clue:</strong> radiometric (gamma) maps — high U/Th/K signatures overlap with hydrogen anomalies.</li>
+    </ul>
+
+    <h3>1.3 Deep degassing — mantle leakage</h3>
+    <p>Some H₂ is primordial, trapped in the mantle since Earth's formation and leaking upward along <strong>deep faults and rift systems</strong>. It often mixes with helium and other noble gases — a useful fingerprint, since a <strong>He–H₂ association</strong> signals a deep, potentially long-lived source.<sup><a href="#ref-5">[5]</a></sup></p>
+    <ul>
+      <li><strong>Structural clue:</strong> crustal-scale faults, sutures, and rift shoulders — places where the crust is thin or broken.</li>
+      <li><strong>Why it matters:</strong> the same plumbing that lets H₂ up is what a driller would tap.</li>
+    </ul>
+
+    <figure>
+      <img src="../images/white-hydrogen/white-hydrogen-formation-crosssection.jpg" alt="Cross-section diagram showing the three ways natural hydrogen forms beneath the surface">
+      <figcaption><strong>All three mechanisms in one cutaway.</strong> Serpentinization (left) — water reacting with an ophiolite slab; radiolysis (centre) — radioactive decay splitting water in Archean granite; deep degassing (right) — primordial H₂ and helium rising up a fault. All three charge the same sandstone reservoir, trapped beneath a shale seal and tapped by a well. <em>AI-generated schematic (Nano Banana Pro); geological relationships checked against Ellis &amp; Gelman (2024) and USGS PP1900.</em></figcaption>
+    </figure>
+
+    <div class="highlight">
+      <p><strong>The key economic property:</strong> all three mechanisms are <em>ongoing</em>. Oil and gas are inherited stock; white hydrogen is closer to a <strong>flow</strong>. A well that produces today should keep producing as long as the reaction continues — the reason some call it a <strong>renewable fossil fuel</strong>.</p>
+    </div>
+
+    <h2 id="s2">2. The Ellis–Gelman Paper — How Much Is There?</h2>
+
+    <p>The reference document for this field is <strong>"Model predictions of global geologic hydrogen resources," by Geoffrey S. Ellis and Sarah E. Gelman, published in <em>Science Advances</em> (Vol. 10, eado0955, 13 December 2024).</strong><sup><a href="#ref-1">[1]</a></sup> Rather than counting known seeps, the authors ran a <strong>mass-balance model</strong>: estimate how much hydrogen the planet's rocks <em>could</em> generate over geological time, then subtract plausible losses.</p>
+
+    <h3>2.1 The headline numbers</h3>
+    <table class="data-table">
+      <tr><th>Quantity</th><th>Value</th><th>What it means</th></tr>
+      <tr><td>In-place global resource (range)</td><td>10³ – 10¹⁰ Mt</td><td>Seven orders of magnitude of uncertainty — the honest state of the science</td></tr>
+      <tr><td>Most-probable in-place resource</td><td class="hi">~5.6 × 10⁶ Mt</td><td>~5.6 trillion tonnes of hydrogen in the ground</td></tr>
+      <tr><td>Recoverable "useful" benchmark</td><td>~1 × 10⁵ Mt (≈2%)</td><td>The 2% figure the authors use as a practical reference case</td></tr>
+      <tr><td>Energy in that 2%</td><td>~1.4 × 10¹⁶ MJ</td><td>≈ <strong>2× all proven natural gas</strong> reserves (~8.4 × 10¹⁵ MJ)</td></tr>
+      <tr><td>Years of 2050 demand</td><td>~200 years</td><td>At a projected ~530 Mt/yr global hydrogen demand</td></tr>
+      <tr><td>Natural renewal rate (P50)</td><td>~5 Mt/yr</td><td>Continuously replenished — the "quasi-renewable" property</td></tr>
+    </table>
+
+    <p>The power of the paper is not the central estimate — it is the <strong>change in framing</strong>. Before 2024, natural hydrogen was treated as a curiosity (a village in Mali running a generator). After Ellis &amp; Gelman, it became a resource class that <em>could</em>, in the upper range, dwarf every hydrocarbon reserve on Earth.<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-2">[2]</a></sup></p>
+
+    <div class="chart-container">
+      <h3>Energy Scale — Why 2% Is Already Enormous (exajoules)</h3>
+      <canvas id="chartEnergy" height="220"></canvas>
+    </div>
+
+    <h3>2.2 How USGS turned the model into a treasure map</h3>
+    <p>The U.S. Geological Survey extended the same logic into a <strong>prospectivity framework</strong>: a viable hydrogen system needs three components, exactly like an oil system —<sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup></p>
+    <ul>
+      <li><strong>Source</strong> — the rock that makes H₂ (serpentinization, radiolysis, or deep source).</li>
+      <li><strong>Reservoir</strong> — porous rock that can hold the gas.</li>
+      <li><strong>Seal</strong> — a cap that stops it escaping (hydrogen is the leakiest molecule there is).</li>
+    </ul>
+    <p>USGS then runs <strong>Monte Carlo simulations</strong> across these layers to produce a "chance of sufficiency" (COS) score for each region — the first attempt to rank the planet's hydrogen real estate.</p>
+
+    <figure>
+      <img src="../images/white-hydrogen/usgs-prospectivity-map.jpg" alt="USGS map of median geologic hydrogen prospectivity across the conterminous United States">
+      <figcaption><strong>USGS median (P50) prospectivity, conterminous United States.</strong> Blue denotes higher likelihood that a hydrogen system is present; pale green, lower. Note how the highest scores trace the Rocky Mountain front, the mid-continent and parts of the Great Lakes region — the same terrains where Koloma and HyTerra are already drilling. This is the first public attempt to rank hydrogen acreage; a global equivalent does not yet exist. Public domain (U.S. Geological Survey, Professional Paper 1900).<sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup></figcaption>
+    </figure>
+
+    <h2 id="s3">3. The Discovery Map — Where It Has Been Found</h2>
+
+    <p>The inventory below is not theory — every entry is a <strong>measured seep, well, or producing field</strong>. Note the geography: no single region dominates.</p>
+
+    <table class="data-table">
+      <tr><th>Site</th><th>Country</th><th>H₂ %</th><th>Status / significance</th></tr>
+      <tr><td>Bourakébougou</td><td>Mali</td><td>~98%</td><td>Discovered 1987; <strong>world's only producing field</strong>, powering a village since 2012 (Hydroma)</td></tr>
+      <tr><td>Sichuan Basin</td><td>China</td><td class="hi">98.24%</td><td>PetroChina discovery (June 2026); Permian volcanic + ophiolite source</td></tr>
+      <tr><td>Bulqizë mine</td><td>Albania</td><td>~84%</td><td>Chromite-mine outgassing; Truche et al. (2024); est. 5,000–50,000 t</td></tr>
+      <tr><td>Koloma / mid-continent</td><td>USA</td><td>~96%</td><td>Kansas–Nebraska wells (e.g., Sue Duroche 3) with associated helium</td></tr>
+      <tr><td>Lorraine (PTH-2)</td><td>France</td><td>~49.6%</td><td>REGALOR II well drilled to 3,655 m; 92 Mt estimate; €0.50/kg target</td></tr>
+      <tr><td>Monzón</td><td>Spain</td><td>~ varied</td><td>Estimate ~1.1 Mt; early-stage exploration</td></tr>
+      <tr><td>Tișovița</td><td>Romania</td><td>~29%</td><td>Serpentinite-associated seep; Balkan belt</td></tr>
+      <tr><td>Semail ophiolite</td><td>Oman</td><td>seeps</td><td>World's largest ophiolite; national exploration programme</td></tr>
+      <tr><td>Pilbara / BIF</td><td>Australia</td><td>seeps</td><td>Edith Cowan Univ. work linking magnetite-bearing iron formation to H₂</td></tr>
+      <tr><td>São Francisco Basin</td><td>Brazil</td><td>seeps</td><td>Archean craton — radiolysis potential</td></tr>
+      <tr><td>Nagsasa</td><td>Philippines</td><td>~ varied</td><td>Ophiolite complex; est. ~808 t/yr natural flux</td></tr>
+      <tr><td>Lawson / Genesis Trend</td><td>Canada</td><td>~28.6%</td><td>MAX Power well; 475 km trend; H₂ + helium</td></tr>
+    </table>
+
+    <div class="chart-container">
+      <h3>Reported Hydrogen Concentration by Site (%)</h3>
+      <canvas id="chartSites" height="300"></canvas>
+    </div>
+
+    <div class="img-grid">
+      <figure>
+        <img src="../images/white-hydrogen/lorraine-landscape.jpg" alt="Lorraine landscape, France">
+        <figcaption>Lorraine, France — where the REGALOR II well turned a coal-basin hunt into Europe's flagship white-hydrogen project.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/white-hydrogen/bulqize-mine-albania.jpg" alt="Bulqizë chromite mine, Albania">
+        <figcaption>Bulqizë chromite mine, Albania — H₂ pours out of the mine workings, one of the best-measured natural seeps on Earth.</figcaption>
+      </figure>
+    </div>
+    <div class="img-grid">
+      <figure>
+        <img src="../images/white-hydrogen/pilbara-iron-formation.jpg" alt="Pilbara banded iron formation">
+        <figcaption>Banded iron formation, Pilbara, Australia — magnetite-rich rocks that researchers link to natural H₂ generation.</figcaption>
+      </figure>
+      <figure>
+        <img src="../images/white-hydrogen/press-koloma-us.jpg" alt="Gas processing facility at mid-stream hub">
+        <figcaption>Gas separation plant — representative of the kind of mid-stream facility that will be needed once white-hydrogen wells come online. Even where H₂ seeps at high concentration, it must still be separated from helium, nitrogen and trace hydrocarbons, dried and metered into a pipeline before it can be sold. The U.S. mid-continent (Koloma, HyTerra, Denver Julesburg basin) is where North American operators are closest to connecting a seep → well → separator → pipeline sequence.</figcaption>
+      </figure>
+    </div>
+
+    <h2 id="s4">4. The Exploration Playbook — Clues They Follow</h2>
+
+    <p>White hydrogen has no seismic "bright spot" the way oil does; you cannot see it from the surface directly. Instead, explorers stack <strong>indirect clues</strong> — a workflow documented in EPRI's geologic-hydrogen exploration playbook and echoed across the industry.<sup><a href="#ref-5">[5]</a></sup><sup><a href="#ref-6">[6]</a></sup></p>
+
+    <table class="data-table">
+      <tr><th>Method</th><th>What it detects</th><th>Best for</th></tr>
+      <tr><td>Aeromagnetic / magnetic surveys</td><td>Magnetite created by serpentinization; ultramafic bodies</td><td>Finding source rock at regional scale</td></tr>
+      <tr><td>Gravimetric surveys</td><td>Density contrasts — dense mantle rock vs. sedimentary basin</td><td>Mapping ophiolite and basement geometry</td></tr>
+      <tr><td>Radiometric (gamma) mapping</td><td>High U/Th/K granites</td><td>Radiolysis plays on ancient shields</td></tr>
+      <tr><td>Satellite imagery — "fairy circles"</td><td>Circular, vegetation-depleted depressions where H₂ seeps kill plants</td><td>Cheap first-pass seep hunting</td></tr>
+      <tr><td>Structural mapping</td><td>Deep faults, sutures, rift shoulders</td><td>Deep-degassing plumbing</td></tr>
+      <tr><td>Soil-gas surveys</td><td>H₂ concentrations in near-surface soil</td><td>Confirmation over a seep</td></tr>
+      <tr><td>Groundwater / spring sampling</td><td>Dissolved H₂ and noble gases</td><td>Source fingerprinting (He, He isotopes)</td></tr>
+      <tr><td>2D / 3D seismic</td><td>Reservoir and seal geometry</td><td>De-risking a drill target</td></tr>
+      <tr><td>Passive seismic</td><td>Micro-tremors, gas migration pathways</td><td>Fault and fracture mapping</td></tr>
+      <tr><td>Pulsed-neutron logging</td><td>In-situ fluid and gas in a borehole</td><td>Quantifying a discovery</td></tr>
+      <tr><td>Fluid sampling while drilling</td><td>Real-time gas composition</td><td>Fast go/no-go decisions</td></tr>
+      <tr><td>Basin modelling + ML</td><td>Integrating all layers into prospectivity scores</td><td>Ranking acreage</td></tr>
+    </table>
+
+    <div class="highlight">
+      <p><strong>The "fairy circle" clue.</strong> The most talked-about new tool is deceptively simple: hydrogen seeping to the surface strips vegetation, leaving <strong>circular bare patches</strong> visible from orbit. In parts of Australia, Brazil, and the U.S. mid-continent, explorers now scan satellite imagery for these rings <em>before</em> spending money on geophysics — a gold-rush prospector's pan, rendered in pixels.<sup><a href="#ref-5">[5]</a></sup></p>
+    </div>
+
+    <h2 id="s5">5. How Much, and Where — The Reserve Geography</h2>
+
+    <p>Two different questions get conflated, and analysts should keep them apart:</p>
+    <ul>
+      <li><strong>In-place resource</strong> — how much H₂ is physically in the ground (Ellis &amp; Gelman: ~5.6×10⁶ Mt most-probable).</li>
+      <li><strong>Recoverable reserve</strong> — how much can be economically produced at a given price. This is <em>far</em> smaller and, today, largely unproven.</li>
+    </ul>
+
+    <p>The <strong>geological favourability</strong> breaks down roughly as follows:</p>
+
+    <table class="data-table">
+      <tr><th>Play type</th><th>Mechanism</th><th>Prime regions</th><th>Read</th></tr>
+      <tr><td>Ophiolite belt</td><td>Serpentinization</td><td>Oman, Albania/Balkans, Philippines, New Caledonia, Newfoundland, Papua</td><td class="hi">Highest near-term potential</td></tr>
+      <tr><td>Archean shield</td><td>Radiolysis</td><td>Canada, Brazil, Australia, North China Craton, Scandinavia</td><td class="mid">Huge area, low concentration</td></tr>
+      <tr><td>Rift / deep fault</td><td>Deep degassing</td><td>East African Rift, Rhine Graben, Tan-Lu fault, mid-continent US</td><td class="mid">Often He-rich, valuable co-product</td></tr>
+      <tr><td>Sedimentary basin</td><td>Mixed / migrated</td><td>Lorraine (FR), Sichuan (CN), Amadeus (AU)</td><td class="mid">Reservoir &amp; seal may already exist</td></tr>
+    </table>
+
+    <figure>
+      <img src="../images/white-hydrogen/white-hydrogen-play-types.jpg" alt="Four-panel diagram of the four geologic settings where natural hydrogen is found">
+      <figcaption><strong>The four settings, side by side.</strong> Ophiolite belt (serpentinization), Archean shield (radiolysis), rift/deep fault (mantle degassing), and sedimentary basin (migrated gas with an existing reservoir and seal). Note that only the fourth already has the trap a driller needs — which is why basinal plays like Lorraine and Sichuan attract the most capital despite ophiolites being the richer source. <em>AI-generated schematic (Nano Banana Pro).</em></figcaption>
+    </figure>
+
+    <figure>
+      <img src="../images/white-hydrogen/press-canada-sask.jpg" alt="Saskatchewan exploration site, Canada">
+      <figcaption>Saskatchewan, Canada — Archean-craton radiolysis territory, where the 475-km "Genesis Trend" targets hydrogen with helium.</figcaption>
+    </figure>
+
+    <h2 id="s6">6. What It Could Be Worth</h2>
+
+    <h3>6.1 The near-term market (small but compounding)</h3>
+    <p>Commercial forecasts for the geologic-hydrogen sector itself are still modest — but the growth slope is steep: roughly <strong>$4.3B in 2025 to $8.8B by 2033, a ~9.6% CAGR</strong>.<sup><a href="#ref-7">[7]</a></sup> That figure reflects the <em>industry</em> (exploration, services, early production), not the fuel's ultimate economic weight.</p>
+
+    <h3>6.2 The real value driver: cost per kilogram</h3>
+    <p>The reason white hydrogen could trigger a rush is simple — it is cheap where it flows naturally, and still competitive when stimulated. Benchmarked against every other hydrogen colour:<sup><a href="#ref-8">[8]</a></sup><sup><a href="#ref-9">[9]</a></sup> <a class="dl" href="white-hydrogen-assets/iea-global-hydrogen-review-2025.pdf">Open IEA review</a></p>
+
+    <table class="data-table">
+      <tr><th>Hydrogen type</th><th>Typical cost ($/kg)</th><th>CO₂ profile</th><th>Note</th></tr>
+      <tr><td>White — natural flow</td><td class="hi">~0.54</td><td>Near-zero (wellhead)</td><td>Cheapest of all if it flows</td></tr>
+      <tr><td>White — stimulated</td><td class="hi">~0.92</td><td>Near-zero</td><td>Even with injection/engineering</td></tr>
+      <tr><td>US DOE 2031 target</td><td>~1.00</td><td>—</td><td>Policy benchmark for "clean"</td></tr>
+      <tr><td>Blue (SMR + CCS)</td><td>~1.5 – 3.0</td><td>Low, but methane-linked</td><td>Needs gas + carbon storage</td></tr>
+      <tr><td>Gray (SMR)</td><td>~0.5 – 2.0</td><td>High</td><td>Today's default; emissions-loaded</td></tr>
+      <tr><td>Green (electrolysis)</td><td class="lo">~3.0 – 8.0</td><td>Near-zero</td><td>Needs cheap renewable power</td></tr>
+    </table>
+
+    <div class="chart-container">
+      <h3>Levelised Cost of Hydrogen by Pathway ($/kg, indicative)</h3>
+      <canvas id="chartCost" height="260"></canvas>
+    </div>
+
+    <div class="warning">
+      <strong>Caveat:</strong> these are indicative, early-stage figures. White-hydrogen costs assume a well that actually produces at commercial rates — which, outside Mali, no project has yet demonstrated at scale. Treat them as <em>targets and analogues</em>, not audited economics.
+    </div>
+
+    <h3>6.3 Sizing the prize</h3>
+    <p>Because the in-place resource is so large, the "value" question is really a question about the <strong>recovery fraction</strong>. The table below monetises Ellis &amp; Gelman's most-probable 5.6×10⁶ Mt at an illustrative <strong>$2/kg</strong> wholesale hydrogen price — purely to show the order of magnitude.<sup><a href="#ref-1">[1]</a></sup></p>
+
+    <table class="data-table">
+      <tr><th>Recovery fraction of 5.6×10⁶ Mt</th><th>Recoverable mass</th><th>Illustrative value @ $2/kg</th><th>Context</th></tr>
+      <tr><td>0.01%</td><td>560 Mt</td><td class="mid">~$1.1 trillion</td><td>Already larger than many national oil sectors</td></tr>
+      <tr><td>0.1%</td><td>5,600 Mt</td><td class="mid">~$11 trillion</td><td>Comparable to annual global oil &amp; gas revenue scale</td></tr>
+      <tr><td>1%</td><td>56,000 Mt</td><td class="hi">~$112 trillion</td><td>A century-scale resource — if recovery is ever achieved</td></tr>
+    </table>
+
+    <div class="chart-container">
+      <h3>Illustrative Resource Value by Recovery Fraction ($ trillion @ $2/kg)</h3>
+      <canvas id="chartValue" height="220"></canvas>
+    </div>
+
+    <p>For scale: the <strong>entire global oil and gas industry</strong> generates on the order of <strong>$3–4 trillion per year</strong> in revenue. The numbers above describe a <em>stock</em> (total resource), not an annual flow — but they explain why governments are funding surveys and why drillers are racing. If even a fraction proves recoverable, it is a strategically significant pool of value.</p>
+
+    <h2 id="s7">7. The Balance of Power</h2>
+
+    <p>White hydrogen's geopolitical signature is unlike any energy source before it. Five structural effects stand out:</p>
+
+    <div class="site-card">
+      <h4>1. It breaks the petro-state model</h4>
+      <p>Oil's power came from <strong>geographic concentration</strong> — roughly two-thirds of proven reserves sit in one region. White hydrogen's precursors (ophiolites, shields, faults) are <strong>dispersed across every continent</strong>. That removes the single choke point that made OPEC possible. A world running on white hydrogen is a world with <strong>many small producers</strong>, not a cartel.</p>
+    </div>
+
+    <div class="site-card">
+      <h4>2. But it rewards capital and speed, not geology</h4>
+      <p>Access is not the same as production. Turning a seep into a field needs <strong>drilling rigs, logging tools, processing IP, and pipeline capacity</strong> — assets held by a small club. First movers can lock in <strong>acreage, patents, and offtake</strong> long before the resource is proven, exactly as early oil wildcatters did.</p>
+    </div>
+
+    <div class="site-card">
+      <h4>3. Incumbent gas powers get a second life</h4>
+      <p>Hydrogen can ride in <strong>retrofitted gas pipelines</strong> and be shipped as ammonia or in liquefied carriers. Countries with mature gas infrastructure — the <strong>US, Russia, Qatar, Australia, Norway</strong> — can pivot faster than those building from scratch. Conversely, a cheap domestic H₂ source could <strong>strand</strong> long-term gas export projects.</p>
+    </div>
+
+    <div class="site-card">
+      <h4>4. It rewrites industrial location</h4>
+      <p>Hydrogen is hard and costly to move. The winning move is to <strong>bring industry to the gas</strong> — steel, ammonia, methanol, refining — rather than the gas to industry. A country with a large white-hydrogen field can attract <strong>energy-intensive manufacturing</strong> that today clusters near cheap gas or coal. This is a quiet but profound shift in where heavy industry sits.</p>
+    </div>
+
+    <div class="site-card">
+      <h4>5. It changes the decarbonisation clock</h4>
+      <p>Green hydrogen's bottleneck is <strong>renewable electricity build-out</strong>; white hydrogen's is <strong>drilling</strong>. For countries that cannot scale wind and solar fast enough, a domestic geologic source is a shortcut to clean industrial hydrogen — and a way to keep heavy industry <strong>without depending on imported LNG or coal</strong>.</p>
+    </div>
+
+    <div class="analogy">
+      <p><strong>Analogy — the anti-Kuwait.</strong> Oil concentrated power in the hands of whoever owned the biggest reservoir. White hydrogen, if it is as widespread as the geology suggests, is more like <strong>groundwater than gold</strong>: found almost everywhere, valuable where you can drill and use it. The winner is not the country with the most gas — it is the country that can <em>industrialise around it fastest</em>.</p>
+    </div>
+
+    <h2 id="s8">8. The China Question</h2>
+
+    <p>The central question for a geostrategic reader: <strong>will China get access?</strong> The evidence says Beijing has already decided the answer is yes — and is funding that answer.</p>
+
+    <h3>8.1 What China is doing</h3>
+    <ul>
+      <li><strong>National survey.</strong> The <strong>China Geological Survey (CGS)</strong> has launched a national natural-hydrogen resource survey, treating it as a strategic mineral. <a href="white-hydrogen-assets/cgs-zgdzdc-zhang-2025-natural-hydrogen-industry-prospects.pdf" class="dl">Open CGS journal source (2.9 MB)</a><sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-31">[31]</a></sup></li>
+      <li><strong>Five prioritised exploration categories</strong> — including rift basins, ophiolite/suture belts, volcanic areas, deep faults, and uranium-bearing basement. <a href="white-hydrogen-assets/cgs-zgdzdc-yin-xueying-2025-natural-hydrogen-geology-exploration.pdf" class="dl">Open CGS-journal geological-setting paper (4.1 MB)</a><sup><a href="#ref-10">[10]</a></sup><sup><a href="#ref-11">[11]</a></sup><sup><a href="#ref-32">[32]</a></sup></li>
+      <li><strong>Targets identified:</strong> roughly <strong>8–10 favourable zones</strong> and <strong>3–5 drilling targets</strong> already selected.<sup><a href="#ref-10">[10]</a></sup></li>
+      <li><strong>A producing-grade discovery:</strong> PetroChina reported <strong>98.24% H₂</strong> in the <strong>Sichuan Basin</strong> (June 2026), tied to Permian volcanic rocks and the Shimian–Miaowan ophiolite. <a href="white-hydrogen-assets/sichuan-liu-2024-jinkouhe-diabase-shimian-miaowan-suture.pdf" class="dl">Open CGS Chengdu Center — Shimian–Miaowan suture geology (5.0 MB)</a><sup><a href="#ref-12">[12]</a></sup><sup><a href="#ref-35">[35]</a></sup></li>
+      <li><strong>Academic and corporate depth:</strong> Jin Zhijun's "dynamic accumulation" model and SINOPEC review papers show a mature research base. <a href="white-hydrogen-assets/cgs-zgdzdc-meng-2025-natural-hydrogen-yangxin-sag-shale-oil.pdf" class="dl">Open SINOPEC PEPRI — natural hydrogen + shale oil project P25192 (5.8 MB)</a> <a href="white-hydrogen-assets/cdut-xu-zhou-2025-organic-natural-hydrogen-petroliferous-basins.pdf" class="dl">Open PetroChina RIPED — Songliao/Ordos/Sanshui/Qaidam finds + Jin Zhijun citation (1.3 MB)</a><sup><a href="#ref-11">[11]</a></sup><sup><a href="#ref-13">[13]</a></sup><sup><a href="#ref-33">[33]</a></sup><sup><a href="#ref-34">[34]</a></sup></li>
+    </ul>
+
+    <div class="local-pdf-inline" style="margin:0.9rem 0 1.1rem;">
+      <a href="white-hydrogen-assets/cnpc-sichuan-basin-geology.pdf" class="dl">📄 Open local PDF · CNPC — <em>Sichuan Basin</em> geology &amp; petroleum overview (7.5 MB)</a>
+    </div>
+
+    <div class="img-grid">
+      <figure>
+        <img src="../images/white-hydrogen/cnpc-sichuan-basin-page-02.jpg" alt="Sichuan Basin in regional satellite relief context">
+        <figcaption><strong>Sichuan Basin in context — western China satellite relief.</strong> The Sichuan Basin is the green, low-elevation patch at the <strong>bottom right</strong>. The Tibetan Plateau (brown/white) is immediately to the west, with the Tarim, Junggar, and Qaidam basins northwest. PetroChina's 98.24% H₂ seep (June 2026) was found south of Chengdu along the <em>southwestern margin</em> — the structural boundary where the rigid Yangtze Craton basement, Permian volcanic rocks, and the Shimian–Miaowan ophiolite suture all coincide. Source: CNPC / PetroChina.<sup><a href="#ref-30">[30]</a></sup></figcaption>
+      </figure>
+      <figure>
+        <img src="../images/white-hydrogen/cnpc-sichuan-basin-page-03.jpg" alt="China's nine major petroliferous basins">
+        <figcaption><strong>CNPC's nine petroliferous basins — the CGS survey template.</strong> They map one-to-one onto the CGS national hydrogen survey's five priority exploration categories: Songliao (rift/deep fault), Bohai Bay (rift basin), Ordos (craton + uranium-bearing basement → radiolysis), Sichuan (basin + ophiolite margin → serpentinization), plus Tarim/Junggar (Central Asian orogenic belt + deep faults). Source: CNPC.<sup><a href="#ref-30">[30]</a></sup></figcaption>
+      </figure>
+    </div>
+
+    <h3>8.2 China's five priority exploration categories</h3>
+    <table class="data-table">
+      <tr><th>Category</th><th>Mechanism</th><th>Example regions</th></tr>
+      <tr><td>Rift / intracratonic basins</td><td>Deep degassing + mixed</td><td>Songliao, Bohai Bay, Ordos</td></tr>
+      <tr><td>Orogenic belts &amp; sutures</td><td>Serpentinization</td><td>Central Asian orogenic belt, Yajiang suture</td></tr>
+      <tr><td>Volcanic / geothermal zones</td><td>Magmatic degassing</td><td>Changbaishan, Tengchong</td></tr>
+      <tr><td>Deep fault systems</td><td>Deep degassing</td><td>Tan-Lu, Kunlun faults</td></tr>
+      <tr><td>Uranium-bearing basement</td><td>Radiolysis</td><td>Southwest Ordos, North China Craton</td></tr>
+    </table>
+
+    <h3>8.3 Why this matters strategically</h3>
+    <p>China is the world's largest hydrogen producer and consumer, and it makes most of that hydrogen today from <strong>coal</strong> — dirty, but domestic. A commercial white-hydrogen find would let Beijing keep its industrial hydrogen <strong>clean while staying self-sufficient</strong>, removing any dependence on imported LNG or foreign electrolysers. In effect, it would <strong>deepen</strong> the existing manufacturing advantage documented in <a href="critical-materials-return-of-matter.html">The Return of Matter</a>: cheap, low-carbon industrial inputs without a supply chain it does not control.</p>
+
+    <div class="danger">
+      <strong>Strategic implication:</strong> White hydrogen was supposed to be the resource that <em>democratised</em> energy and broke dependence on concentrated suppliers. But if the winning edge is <strong>industrial scaling capacity</strong> — exactly what China has refined over three decades of critical-minerals domination — then a widespread resource could end up <strong>consolidating</strong> Chinese industrial power rather than dispersing it. Geography disperses the gas; capability concentrates the payoff.
+    </div>
+
+    <h2 id="s9">9. Reality Check — What Could Go Wrong</h2>
+
+    <p>The gold-rush narrative is real but early. Analysts should hold these caveats firmly:</p>
+    <ul>
+      <li><strong>Seeps ≠ reservoirs.</strong> Most discoveries are surface shows. Very few have proven a large, pressured, contained accumulation.</li>
+      <li><strong>Flow rates are modest.</strong> Albania's celebrated Bulqizë seep is estimated in the <strong>thousands of tonnes per year</strong>; the Philippines' Nagsasa roughly <strong>~808 t/yr</strong>. Commercial fields need orders of magnitude more.</li>
+      <li><strong>Seal problem.</strong> Hydrogen is the smallest, leakiest molecule. Finding where it has <em>accumulated</em> rather than escaped is the hard part.</li>
+      <li><strong>Transport problem.</strong> Hydrogen is expensive to move. Economics depend on <strong>co-locating industry</strong> with the field.</li>
+      <li><strong>One producing field.</strong> Mali's Bourakébougou, running since 2012, remains the only commercial operation — and it is small.</li>
+      <li><strong>Cost claims are targets.</strong> The $0.54/kg figure is exactly that — a target, not an audited cost, for a project type few have built.</li>
+      <li><strong>Hype cycle risk.</strong> Exploration spending has run ahead of proven reserves; a few dry wells could cool the sector fast.</li>
+    </ul>
+
+    <h2 id="s10">10. Scenarios to 2035</h2>
+
+    <div class="scenario-card a">
+      <h4>A. Slow Seep — "a niche fuel"</h4>
+      <div class="prob">Moderate likelihood</div>
+      <p>Exploration finds abundant seeps but few commercial reservoirs. White hydrogen powers remote mines and isolated grids (Mali-style), while green and blue hydrogen carry the main market. No geopolitical rupture.</p>
+    </div>
+
+    <div class="scenario-card b">
+      <h4>B. Basin-Scale — "a real resource"</h4>
+      <div class="prob">Plausible</div>
+      <p>Commercial fields emerge in <strong>Oman, Australia, the U.S. mid-continent, France, and possibly China</strong> through the 2030s. White hydrogen becomes the <strong>cost floor</strong> for industrial hydrogen, triggering pipeline retrofits and industrial relocation. New petro-state dynamics form around early producers.</p>
+    </div>
+
+    <div class="scenario-card c">
+      <h4>C. Gold Rush — "the stampede"</h4>
+      <div class="prob">Lower, but high-impact</div>
+      <p>A single world-class field (say, 10+ Mt recoverable) is confirmed by ~2027–2029. Acreage grabs, patent filings, and state-backed offtake deals follow — with <strong>China, the U.S., and Gulf funds competing openly</strong>. The scramble itself reshapes energy diplomacy before a single molecule is exported.</p>
+    </div>
+
+    <div class="highlight">
+      <p><strong>Watch-list for the next 24 months:</strong> (1) any independent reserve certification above ~1 Mt; (2) China's first commercial pilot beyond Sichuan; (3) a major oil company buying a white-hydrogen explorer; (4) pipeline-hydrogen blending mandates; (5) helium co-production economics, which can make a marginal H₂ play profitable on its own.</p>
+    </div>
+
+    <ol class="references" id="sources">
+      <li id="ref-1">Ellis, G. S., &amp; Gelman, S. E. (2024). <em>Model predictions of global geologic hydrogen resources.</em> Science Advances, 10, eado0955. <a href="https://www.science.org/doi/10.1126/sciadv.ado0955">science.org/doi/10.1126/sciadv.ado0955</a></li>
+      <li id="ref-2">U.S. Geological Survey — Geologic Hydrogen resource assessment and prospectivity methodology (source–reservoir–seal framework; Monte Carlo "chance of sufficiency"). <a href="https://www.usgs.gov/programs/energy-resources-program/science/geologic-hydrogen">usgs.gov/programs/energy-resources-program</a></li>
+      <li id="ref-3">U.S. Geological Survey — Geologic Hydrogen prospectivity map (public domain). <a href="https://www.usgs.gov/media/images/geologic-hydrogen-prospectivity-map">usgs.gov/media/images/geologic-hydrogen-prospectivity-map</a></li>
+      <li id="ref-4">Truche, L., et al. (2024). <em>A deep reservoir of natural hydrogen in the Bulqizë chromite mine, Albania.</em> Science. Measurement of ~84% H₂ outgassing; est. 5,000–50,000 t.</li>
+      <li id="ref-5">EPRI — <em>Geologic Hydrogen Exploration Playbook</em> (magnetic, gravimetric, radiometric, "fairy circle" satellite, soil-gas and structural methods).</li>
+      <li id="ref-6">Industry exploration reviews — Koloma, HyTerra, MAX Power and natural-hydrogen prospecting practice (US mid-continent; Saskatchewan "Genesis Trend").</li>
+      <li id="ref-7">Grand View Research — Geologic Hydrogen / Natural Hydrogen Market Size &amp; Forecast ($4.3B 2025 → $8.8B 2033, ~9.6% CAGR). <a href="https://www.grandviewresearch.com/">grandviewresearch.com</a></li>
+      <li id="ref-8">U.S. Department of Energy — Hydrogen Shot ($1/kg by 2031) cost benchmark, and the H2IQ Hour briefing <em>Geologic Hydrogen</em> (April 2025) on the ARPA-E GeoH2 programme. <a href="white-hydrogen-assets/doe-h2iq-geologic-hydrogen-apr2025.pdf" class="dl">Open local PDF</a> <a href="https://www.energy.gov/eere/fuelcells/hydrogen-shot">energy.gov/eere/fuelcells/hydrogen-shot</a></li>
+      <li id="ref-9">IEA — <em>Global Hydrogen Review 2025</em> (levelised cost ranges for green, blue and gray hydrogen). <a href="white-hydrogen-assets/iea-global-hydrogen-review-2025.pdf" class="dl">Open local PDF</a> <a href="https://www.iea.org/reports/global-hydrogen-review-2025">iea.org/reports/global-hydrogen-review-2025</a></li>
+      <li id="ref-10">China Geological Survey (CGS) — national natural-hydrogen survey; five priority exploration categories; favourable zones and drilling targets. Reported via Chinese industry and state media, 2025–2026.</li>
+      <li id="ref-11">Jin, Z., et al. — "Dynamic accumulation" model for natural hydrogen; China petroleum geology research on hydrogen generation and accumulation.</li>
+      <li id="ref-12">PetroChina / Sichuan Basin natural-hydrogen discovery (98.24% H₂), June 2026; Permian volcanic rocks and the Shimian–Miaowan ophiolite. Reported via Chinese state and industry media.</li>
+      <li id="ref-13">SINOPEC — review of natural hydrogen resources and exploration in China (basin and fault-controlled plays).</li>
+      <li id="ref-14">Hydroma — Bourakébougou field, Mali: the world's only producing natural-hydrogen field (discovered 1987; powering the village since 2012).</li>
+      <li id="ref-15">REGALOR II / Lorraine (France) natural-hydrogen project — PTH-2 well (3,655 m), ~49.6% H₂, ~92 Mt estimate, ~€0.50/kg target. French national and regional energy reporting, 2024–2026.</li>
+      <li id="ref-16">Monzón (Spain) natural-hydrogen exploration — ~1.1 Mt estimate; Spanish geological survey and company disclosures.</li>
+      <li id="ref-17">Tișovița (Romania) serpentinite-associated hydrogen (~29%); Balkan ophiolite/basement geology literature.</li>
+      <li id="ref-18">Oman — Semail ophiolite natural-hydrogen exploration programme; national energy ministry and academic reports.</li>
+      <li id="ref-19">Edith Cowan University — work linking magnetite-bearing banded iron formations (Pilbara, Australia) to natural hydrogen generation.</li>
+      <li id="ref-20">Brazil — São Francisco Basin / Archean craton natural-hydrogen studies (radiolysis potential).</li>
+      <li id="ref-21">Philippines — Nagsasa ophiolite complex natural-hydrogen flux (~808 t/yr); regional geological studies.</li>
+      <li id="ref-22">MAX Power — Lawson well / "Genesis Trend," Saskatchewan: ~28.6% H₂ with helium; 475 km trend. Company disclosures and press.</li>
+      <li id="ref-23">HyTerra — Kansas/Nebraska natural-hydrogen wells (e.g., Sue Duroche 3, ~96.1% H₂ with ~5% helium). Company disclosures.</li>
+      <li id="ref-24">Reuters / Bloomberg / Financial Times — general coverage of the natural-hydrogen "gold rush," 2024–2026.</li>
+      <li id="ref-25">Nature / Science news features — "white hydrogen" explainers on serpentinization, radiolysis and deep degassing.</li>
+      <li id="ref-26">World Bank / IEA — hydrogen trade and ammonia shipping infrastructure outlook.</li>
+      <li id="ref-27">U.S. Geological Survey — Mineral Commodity Summaries, helium (context for H₂–He co-production).</li>
+      <li id="ref-28">Japan Organization for Metals and Energy Security (JOGMEC) — <em>Natural Hydrogen: An Overlooked Potential Energy Resource</em> (global occurrence survey; median H₂ concentration by geologic setting). <a href="white-hydrogen-assets/jogmec-natural-hydrogen-overview.pdf" class="dl">Open local PDF</a></li>
+      <li id="ref-29">Image credits: USGS (public domain); Wikimedia Commons (CC/public domain) for serpentinite, dunite, peridotite, ophiolite, Lorraine, Bulqizë and Pilbara imagery; CNPC / PetroChina corporate overview PDF (pages 2 and 3) for the Sichuan Basin and Chinese basin context maps.</li>
+      <li id="ref-30">China National Petroleum Corporation (CNPC) — <em>Sichuan Basin</em> corporate geology overview. Documents the basin's geography, Yangtze Craton basement, Permian volcanic cover, structural margins (including the Chengdu / Shimian–Miaowan area), and petroleum systems (Sections 8, 8.2). <a href="white-hydrogen-assets/cnpc-sichuan-basin-geology.pdf" class="dl">Open local PDF</a></li>
+      <li id="ref-31">Zhang, W., Wang, H.-H., &amp; Fang, D.-R. (2025). <em>Analysis and prospect of natural hydrogen industry development.</em> <strong>Geological Survey of China</strong> (《中国地质调查》), 12(2), 20–29. Authors from the Geoscience Documentation Center / National Geological Library of China (both CGS subordinate institutions). Funded by CGS projects DD20230139 &amp; DD20230602 — direct institutional proof of the CGS national survey programme (Sections 8, 8.1). DOI: 10.19388/j.zgdzdc.2024.314. <a href="white-hydrogen-assets/cgs-zgdzdc-zhang-2025-natural-hydrogen-industry-prospects.pdf" class="dl">Open local PDF</a></li>
+      <li id="ref-32">Yin, X.-Y., &amp; Yin, B.-C. (2025). <em>Geological environments and prospecting directions of natural hydrogen reservoirs.</em> 《华北地质》, published in the CGS-affiliated journal framework. Frames natural hydrogen prospectivity using the craton-basin (North China / Yangtze) + orogenic-belt + serpentinization triad that underpins the CGS five-category priority list in Section 8.2; includes target lists for 30+ basins across the two Chinese cratons (Ordos, Sichuan, Bohai Bay, Songliao, etc.). DOI: 10.6053/j.issn.1001-1412.2025.02.009. <a href="white-hydrogen-assets/cgs-zgdzdc-yin-xueying-2025-natural-hydrogen-geology-exploration.pdf" class="dl">Open local PDF</a></li>
+      <li id="ref-33">Meng, Q.-Q. (2025). <em>Resource significance of natural hydrogen for shale oil: A case study of the Yangxin Sag, Jiyang Depression (Bohai Bay Basin).</em> <strong>Geological Survey of China</strong> (《中国地质调查》), 12(2), 1–8. Author from <em>SINOPEC Petroleum Exploration and Production Research Institute (PEPRI)</em>; funded by SINOPEC foundational project P25192, "Natural Hydrogen Formation-Enrichment Mechanisms and Resource Potential." Proves SINOPEC has a dedicated, funded, peer-reviewed natural hydrogen R&D programme and uses the Bohai Bay rift basin (Section 8.2, priority category #1) as an onshore Chinese test case. DOI: 10.19388/j.zgdzdc.2025.126. <a href="white-hydrogen-assets/cgs-zgdzdc-meng-2025-natural-hydrogen-yangxin-sag-shale-oil.pdf" class="dl">Open local PDF</a></li>
+      <li id="ref-34">Xu, H., Zhou, W., Zhou, Q.-M., He, J.-H., Deng, N.-E., Zhong, Z.-Q., Jiang, K., Cao, Q., &amp; Wu, J. (2025). <em>A preliminary study of the formation of organic-originated natural hydrogen in petroliferous basins.</em> <em>Journal of Chengdu University of Technology (Science &amp; Technology Edition)</em>, 52(2), 330–343. Co-author Wu Jin from <em>PetroChina RIPED</em>; documents Songliao, Ordos, Sanshui, and Qaidam basins as places natural hydrogen has been found in Chinese exploration (Section 8.2 priority basins); explicitly cites Jin Zhijun (金之钧) 2022 natural hydrogen work (the "dynamic accumulation" reference in Section 8.1). DOI: 10.12474/cdlgzrkx.2024101301. <a href="white-hydrogen-assets/cdut-xu-zhou-2025-organic-natural-hydrogen-petroliferous-basins.pdf" class="dl">Open local PDF</a></li>
+      <li id="ref-35">Liu, L.-Y., Cui, X.-Z., Chen, F.-L., Long, X.-R., Ma, Z.-X., &amp; Sun, Z.-M. (2024). <em>Geochronology, petrogenesis, and tectonic significance of the Neoproterozoic diabases in the Jinkouhe area, western Sichuan.</em> <em>Acta Sedimentologica Sinica</em> (《沉积学报》), 42(6), 1890–1902. Author Cui Xiaozhuang from the <em>Chengdu Center of the China Geological Survey</em>. Key geographic smoking gun for Section 8.1: locates the Jinkouhe intrusions "~120 km east of the Shimian ophiolite, on the inferred Shimian–Miaowan cryptic suture belt" — directly proves the Sichuan 98.24% H₂ find sits on exactly the ophiolite suture / Yangtze Craton margin structural context described in the main text. DOI: 10.14027/j.issn.1000-0550.2024.111. <a href="white-hydrogen-assets/sichuan-liu-2024-jinkouhe-diabase-shimian-miaowan-suture.pdf" class="dl">Open local PDF</a></li>
+    </ol>
+
+    <footer class="references" style="border-top:none;">
+      <p style="color:#8b949e; font-size:0.85rem;">Compiled September 2026 for geostrategic analysis. White hydrogen remains an early-stage resource; reserve and cost figures are model estimates and targets, not audited commercial data. Nothing here is investment advice.</p>
+      <p><a href="../index.html">← Research Library</a> &nbsp;·&nbsp; <a href="index.html">← Economics &amp; Finance</a></p>
+    </footer>
+
+  </div>
+
+<script>
+Chart.defaults.color = '#8b949e';
+Chart.defaults.borderColor = '#21262d';
+Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
+new Chart(document.getElementById('chartEnergy'), {
+  type: 'bar',
+  data: {
+    labels: ['Proven natural gas (world)', 'White H₂ @ 2% of 10⁵ Mt', 'Global H₂ demand, 2050 (annual)'],
+    datasets: [{
+      label: 'Energy (exajoules)',
+      data: [8400, 14000, 75],
+      backgroundColor: ['#d4a84b', '#00d4aa', '#58a6ff'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { callback: v => v.toLocaleString() + ' EJ' }, grid: { color: '#21262d' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartSites'), {
+  type: 'bar',
+  data: {
+    labels: ['Sichuan (CN)','Bourakébougou (ML)','Koloma (US)','Bulqizë (AL)','Lorraine (FR)','Tișovița (RO)','Saskatchewan (CA)'],
+    datasets: [{
+      label: 'H₂ concentration (%)',
+      data: [98.24, 98, 96.1, 84, 49.6, 29, 28.6],
+      backgroundColor: ['#f87171','#00d4aa','#58a6ff','#d4a84b','#a371f7','#8b949e','#fbbf24'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#21262d' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartCost'), {
+  type: 'bar',
+  data: {
+    labels: ['White (natural)','White (stimulated)','DOE 2031 target','Blue (SMR+CCS)','Gray (SMR)','Green (electrolysis)'],
+    datasets: [{
+      label: 'Indicative cost ($/kg)',
+      data: [0.54, 0.92, 1.00, 2.25, 1.25, 5.50],
+      backgroundColor: ['#00d4aa','#00d4aa','#58a6ff','#d4a84b','#8b949e','#f87171'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { ticks: { callback: v => '$' + v.toFixed(2) }, grid: { color: '#21262d' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+new Chart(document.getElementById('chartValue'), {
+  type: 'bar',
+  data: {
+    labels: ['0.01% recovery','0.1% recovery','1% recovery'],
+    datasets: [{
+      label: 'Illustrative value ($ trillion)',
+      data: [1.1, 11, 112],
+      backgroundColor: ['#d4a84b','#00d4aa','#58a6ff'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { type: 'logarithmic', ticks: { callback: v => '$' + v + 'T' }, grid: { color: '#21262d' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>

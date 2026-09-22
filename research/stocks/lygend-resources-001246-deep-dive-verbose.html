@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lygend Resources (001246.SZ) — IPO Deep Dive (Verbose)</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-block;
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+    .back-link:hover { color: #00d4aa; }
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active {
+      background: rgba(0, 212, 170, 0.2);
+      color: #00d4aa;
+    }
+    .verbose-link {
+      font-size: 0.8rem;
+      color: #8b949e;
+      text-decoration: none;
+      border: 1px solid #30363d;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    .verbose-link:hover { color: #d4a84b; border-color: #d4a84b; }
+    .post-date {
+      font-size: 0.875rem;
+      color: #8b949e;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    h1 {
+      margin-top: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #e6edf3;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e6edf3;
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 0.5rem;
+    }
+    h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    p { margin-bottom: 1.5rem; }
+    a { color: #58a6ff; }
+    .meta {
+      color: #8b949e;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+    .exec-summary {
+      background: #161b22;
+      border: 1px solid #00d4aa;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .exec-summary h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      color: #00d4aa;
+      border: none;
+      padding: 0;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0 0.3rem;
+    }
+    .stat-chip {
+      background: rgba(0, 212, 170, 0.1);
+      color: #00d4aa;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    .stat-chip.red {
+      background: rgba(248, 81, 73, 0.1);
+      color: #f85149;
+    }
+    .stat-chip.yellow {
+      background: rgba(210, 153, 34, 0.1);
+      color: #d29a22;
+    }
+    .stat-chip.purple {
+      background: rgba(168, 85, 247, 0.1);
+      color: #a855f7;
+    }
+    .highlight {
+      background: rgba(88, 166, 255, 0.1);
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .warning {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid #fbbf24;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .danger {
+      background: rgba(248, 81, 73, 0.1);
+      border-left: 3px solid #f85149;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .success {
+      background: rgba(35, 197, 94, 0.1);
+      border-left: 3px solid #23c55e;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 100%);
+      border: 2px solid #d4a84b;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+    .hero-box h2 {
+      color: #d4a84b;
+      border: none;
+      padding: 0;
+      margin: 0 0 1rem;
+      font-size: 1.4rem;
+    }
+    .hero-box p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #21262d;
+    }
+    th {
+      background: #161b22;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    tr:hover { background: rgba(88, 166, 255, 0.05); }
+    ul, ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+    li { margin-bottom: 0.5rem; }
+    .references {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 2px solid #21262d;
+    }
+    .references li {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+    .price-banner {
+      background: linear-gradient(135deg, #161b22 0%, #1f2937 100%);
+      border: 1px solid #00d4aa;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .price-banner .label {
+      font-size: 0.875rem;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .price-banner .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin: 0.5rem 0;
+    }
+    .price-banner .sub {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #58a6ff;
+    }
+    .price-banner .entry {
+      font-size: 0.875rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .decision-box {
+      background: #161b22;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .decision-box h3 {
+      margin-top: 0;
+      color: #a855f7;
+    }
+    .quote {
+      background: #161b22;
+      border-left: 3px solid #a855f7;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+    }
+    .quote-author {
+      color: #a855f7;
+      font-style: normal;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    .flow-diagram {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.9rem;
+      line-height: 2;
+      overflow-x: auto;
+    }
+    .flow-diagram .arrow { color: #d4a84b; }
+    .flow-diagram .label-flow { color: #00d4aa; font-weight: bold; }
+    .flow-diagram .note { color: #8b949e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="back-link">&larr; Stocks Index</a>
+      <div class="lang-toggle">
+        <a href="lygend-resources-001246-deep-dive-verbose.html" class="active">English</a>
+        <a href="lygend-resources-001246-deep-dive-zh.html">中文</a>
+      </div>
+      <a href="lygend-resources-001246-deep-dive.html" class="verbose-link">&#9889; Condensed version</a>
+      <span class="post-date">Sep 2026 &middot; IPO Deep Dive (Verbose)</span>
+    </div>
+
+    <h1>Lygend Resources (001246.SZ)</h1>
+    <div class="meta">Shenzhen Main Board &middot; Nickel Industry Chain &middot; A+H Dual Listing &middot; IPO Business Deep Dive</div>
+
+    <div class="price-banner">
+      <div class="label">Your IPO Allocation</div>
+      <div class="price">500 shares @ ¥21.23</div>
+      <div class="sub">Total cost: ¥10,615</div>
+      <div class="entry">Issue P/E: 12.98x &middot; Industry P/E: 26.08x &middot; Sponsor: CICC &middot; Sep 22 payment due (T+2)</div>
+    </div>
+
+    <div class="exec-summary">
+      <h2>Your Position at a Glance</h2>
+      <p>You won the lottery for <strong>500 shares at ¥21.23/share</strong> (total ¥10,615). The A-share listing date has not yet been announced — payment is due <strong>today, September 22</strong>. This is a Shenzhen Main Board IPO for a company already listed in Hong Kong (02245.HK) since December 2022.</p>
+      <div class="stats-row">
+        <span class="stat-chip">Allocation: 500 shares</span>
+        <span class="stat-chip">Cost: ¥21.23/share</span>
+        <span class="stat-chip">Total investment: ¥10,615</span>
+        <span class="stat-chip">Issue P/E: 12.98x</span>
+        <span class="stat-chip purple">HK P/E: ~5.5x</span>
+        <span class="stat-chip yellow">Industry P/E: 26.08x</span>
+      </div>
+    </div>
+
+    <div class="hero-box">
+      <h2>&#9733; THE BOTTOM LINE</h2>
+      <p>Lygend Resources is <strong>China's largest nickel ore trader</strong> and a <strong>top-2 global HPAL producer</strong>, with 400,000 tonnes of annual nickel capacity on Indonesia's Obi Island. Revenue tripled from ¥21.3B (2023) to ¥40.3B (2025); H1 2026 net profit surged 92% YoY. The company is profitable, growing, and strategically positioned in the nickel-for-EV-battery supply chain.</p>
+      <p style="margin-top:1rem;">However, the A-share IPO price of ¥21.23 implies a <strong>P/E of 12.98x</strong> — roughly <strong>2.4x the Hong Kong listing's 5.5x P/E</strong>. You are paying a significant A-H premium for the same company. The IPO is reasonably priced vs the A-share industry average (26.08x), but the question is whether A-share market enthusiasm will push it higher on debut, or whether the HK discount and structural nickel-market surplus will cap the upside.</p>
+    </div>
+
+    <!-- ============ VALUATION & DECISION (SECTIONS 1-6) ============ -->
+
+    <h2>1. A+H Valuation Comparison</h2>
+
+    <p>This is the most important section for your investment decision. Lygend is already listed in Hong Kong. The A-share IPO gives you the same company at a different price.</p>
+
+    <div class="exec-summary">
+      <h2>The A-H Premium</h2>
+      <table style="margin:0;">
+        <tr>
+          <th>Metric</th>
+          <th>A-Share (001246.SZ)</th>
+          <th>H-Share (02245.HK)</th>
+          <th>A Premium</th>
+        </tr>
+        <tr>
+          <td>Price</td>
+          <td>¥21.23 (IPO)</td>
+          <td>HK$17.13 (~¥15.6)</td>
+          <td class="stat-chip yellow">+36%</td>
+        </tr>
+        <tr>
+          <td>P/E (TTM, 2025 earnings)</td>
+          <td>12.98x (issue)</td>
+          <td>~5.5x</td>
+          <td class="stat-chip red">+136%</td>
+        </tr>
+        <tr>
+          <td>P/B</td>
+          <td>~2.9x</td>
+          <td>~1.64x</td>
+          <td class="stat-chip yellow">+77%</td>
+        </tr>
+        <tr>
+          <td>Market cap</td>
+          <td>~¥36.7B (post-IPO)</td>
+          <td>~¥24.3B (HK$26.7B)</td>
+          <td class="stat-chip yellow">+51%</td>
+        </tr>
+        <tr>
+          <td>Dividend yield</td>
+          <td>~2.8% (est.)</td>
+          <td>~4.1%</td>
+          <td class="stat-chip red">Lower</td>
+        </tr>
+        <tr>
+          <td>Industry P/E</td>
+          <td colspan="2">26.08x (non-ferrous smelting)</td>
+          <td>&mdash;</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="highlight">
+      <strong>What this means:</strong> You are buying the <em>exact same company</em> at a <strong>136% P/E premium</strong> over the Hong Kong price. The A-share P/E of 12.98x is half the industry average of 26.08x — so it looks "cheap" in the A-share context. But the HK market is pricing this company at 5.5x P/E, which suggests either (a) the HK market is deeply undervaluing Lygend, or (b) the A-share IPO price is generous.
+    </div>
+
+    <p><strong>Why the premium exists:</strong></p>
+    <ul>
+      <li>A-share investors have limited access to HK-listed stocks (capital controls)</li>
+      <li>A-share market has higher liquidity and retail participation</li>
+      <li>The "nickel concept" and "EV battery supply chain" narrative trades at a premium in China</li>
+      <li>HK small/mid-cap resources stocks trade at structural discounts</li>
+      <li>The HK stock's crash history (HK$15.80 &rarr; HK$3.95) has left institutional scars</li>
+    </ul>
+
+    <h3>HK Analyst Sentiment</h3>
+    <p>Two analysts cover the HK-listed stock, both rating it "Buy" or "Strong Buy" with a consensus 12-month target price of <strong>HK$27.56</strong> (vs current HK$17.13). If achieved, that would be +61% upside from the HK price — but still below the A-share IPO price on a P/E basis.</p>
+
+    <h2>2. The A+H Arbitrage Question &mdash; Can You Profit From Two Prices?</h2>
+
+    <p>This is the most important structural question for your investment. The same company trades on two exchanges at two different prices. Can you exploit that gap? The short answer is <strong>no</strong> &mdash; but understanding <em>why</em> tells you everything about the upside and downside of your A-share allocation.</p>
+
+    <h3>Why Two Prices Exist for the Same Company</h3>
+
+    <p>A Chinese company can list on both a mainland exchange (Shanghai or Shenzhen, in RMB) and the Hong Kong exchange (in HKD). These are called <strong>A-shares</strong> and <strong>H-shares</strong> respectively. Despite representing the exact same underlying business &mdash; same dividends, same voting rights, same governance &mdash; the two share classes trade at different prices. This is not a temporary glitch; it has persisted for over 20 years.</p>
+
+    <div class="flow-diagram">
+      <span class="label-flow">THE STRUCTURAL SPLIT</span>
+      <br><br><strong>A-shares (mainland)</strong> &nbsp; CSDC clearing &middot; RMB &middot; ~80% retail investors &middot; capital controls prevent money leaving
+      <br><strong>H-shares (Hong Kong)</strong> &nbsp; CCASS clearing &middot; HKD &middot; institution-dominated &middot; open to global capital
+      <br><br><span class="arrow">&harr;</span> <span class="note">No conversion mechanism. You cannot swap an A-share for an H-share or vice versa. The two share classes are legally separate instruments in separate clearing systems.</span>
+      <br><br><span class="note">Stock Connect (opened 2014) allows cross-border trading, but mainland retail need ¥500K minimum balance &mdash; excluding ~90% of retail accounts. And even through Stock Connect, you buy at the local price; you don't arbitrage the gap.</span>
+    </div>
+
+    <div class="danger">
+      <strong>There is no arbitrage.</strong> True arbitrage requires buying the cheap one, shorting the expensive one, and waiting for convergence. But A-shares and H-shares cannot be interconverted &mdash; they sit in separate, non-fungible clearing systems. You cannot deliver an H-share to close an A-share short, or vice versa. The price gap can persist indefinitely because no mechanism forces it to close. As one investor put it: "The gap has refused to close for twenty years, through crashes, reforms, and a pandemic."
+    </div>
+
+    <h3>The Hang Seng AH Premium Index &mdash; Where Lygend Stands</h3>
+
+    <p>The <a href="https://www.hsi.com.hk/eng/indexes/all-indexes/ahpremium" target="_blank">Hang Seng Stock Connect China AH Premium Index (HSAHP)</a> tracks the weighted average premium of A-shares over H-shares for ~150 dual-listed Chinese companies. A reading of 120 means A-shares average 20% more expensive than H-shares.</p>
+
+    <table>
+      <tr>
+        <th>Period</th>
+        <th>HSAHP Level</th>
+        <th>Meaning</th>
+      </tr>
+      <tr><td>Peak (Feb 2024)</td><td>157.89</td><td>A-shares averaged 58% premium over H</td></tr>
+      <tr><td>End of 2025</td><td>123.46</td><td>23.5% premium</td></tr>
+      <tr><td>April 2026</td><td>117.44</td><td>17.4% premium (5-year low)</td></tr>
+      <tr><td>August 2026</td><td>~122</td><td>~22% premium</td></tr>
+      <tr><td><strong>Lygend (Sep 2026)</strong></td><td><strong>N/A (just listed)</strong></td><td><strong>47% price premium / 141% P/E premium</strong></td></tr>
+    </table>
+
+    <div class="warning">
+      <strong>Lygend's premium is 2&times; the market average.</strong> At the IPO price of ¥21.23 vs the HK equivalent of ~¥14.42, Lygend's A-share trades at a <strong>47% premium</strong> to its H-share. The overall A-H market average is ~20-22%. Lygend is more than double the average premium &mdash; meaning the A-share is more richly priced relative to HK than most dual-listed companies.
+    </div>
+
+    <p>As of August 2026, <strong>128 of 155 dual-listed pairs</strong> had H-shares trading more than 20% below A-shares. Only a handful have H-shares trading <em>above</em> A-shares (mostly tech names like CATL, where the HK listing is actually more expensive). Lygend falls squarely in the typical pattern &mdash; A-share premium &mdash; but at the higher end.</p>
+
+    <h3>The Premium Is Compressing &mdash; But Slowly</h3>
+
+    <p>The HSAHP has fallen from ~158 (Feb 2024) to ~120 (mid 2026) &mdash; a significant compression driven by three forces:</p>
+    <ul>
+      <li><strong>Southbound capital:</strong> Mainland money flowing into Hong Kong through Stock Connect hit HK$121B/day in 2025 (2.5&times; 2024's volume), bidding up H-share prices</li>
+      <li><strong>AI rotation:</strong> In 2026, mainland investors began rotating towards onshore A-share AI/semiconductor plays, slightly reversing the flow</li>
+      <li><strong>H-share re-rating:</strong> Global investors are paying closer attention to Chinese assets post-DeepSeek, narrowing the "China discount" on H-shares</li>
+    </ul>
+
+    <p>But even at 120, the average dual-listed company still has a 20% gap. And the compression has stalled in 2026, oscillating between 117-124.</p>
+
+    <h3>Three Scenarios for Your A-Share Investment</h3>
+
+    <p>The key question: what is the A-share price likely to do after listing, given the HK anchor? Here are three scenarios based on different valuation frameworks:</p>
+
+    <div class="decision-box">
+      <h3>Scenario A: A-Share Converges to HK Valuation (Bear Case)</h3>
+      <p>If the A-share price converges toward the HK P/E of ~5.5x on 2025 earnings (¥1.84 EPS):</p>
+      <p style="font-size:1.2rem;color:#f85149;font-weight:700;">Target: ~¥10.1/share (down 52% from ¥21.23)</p>
+      <p>This is the worst case. It would require the A-share market to completely lose enthusiasm and price Lygend like the HK market does. While unlikely on day one (IPO demand + limited float), it represents the fundamental risk: <strong>you are paying 2.4&times; the HK valuation for the same cash flows.</strong></p>
+    </div>
+
+    <div class="decision-box">
+      <h3>Scenario B: A-Share Trades at Industry-Comparable P/E (Bull Case)</h3>
+      <p>A-share nickel/battery-material peers trade much higher:</p>
+      <table style="margin:0.5rem 0;">
+        <tr><th>A-Share Peer</th><th>P/E (TTM)</th></tr>
+        <tr><td>Huayou Cobalt (603799.SH)</td><td>~24-28x</td></tr>
+        <tr><td>CNGR Advanced Material (300919.SZ)</td><td>~18x</td></tr>
+        <tr><td>GEM Co. (002340.SZ)</td><td>~12x</td></tr>
+        <tr><td><strong>Industry average (SZSE)</strong></td><td><strong>26.08x</strong></td></tr>
+      </table>
+      <p>If the market values Lygend at even the <em>low end</em> of A-share peers (12-15x) on 2026E earnings (estimated ¥3.6B net profit parent, or ~¥2.08 EPS post-dilution):</p>
+      <p style="font-size:1.2rem;color:#23c55e;font-weight:700;">Target: ¥25-31/share (up 18-46% from ¥21.23)</p>
+      <p>At the industry average of 26x: ¥54/share (+154%). This is theoretical &mdash; Lygend is a commodity producer, not a high-growth tech name. But it shows the A-share market has <em>room</em> to re-rate if sentiment is strong.</p>
+    </div>
+
+    <div class="decision-box">
+      <h3>Scenario C: Modest A-Premium Persists (Base Case)</h3>
+      <p>The HSAHP average is ~20%. If Lygend's A-share settles at a 20-30% premium to the HK price (rather than the current 47%):</p>
+      <p style="font-size:1.2rem;color:#fbbf24;font-weight:700;">Target: ¥17-19/share (down 10-20% from ¥21.23)</p>
+      <p>This assumes partial convergence &mdash; the A-share premium narrows from 47% to a more typical 20-30%, but does not fully close. The HK price may also rise (analyst target HK$27.56 = +61%), which would pull the A-share up even as the premium compresses.</p>
+    </div>
+
+    <h3>The "Non-Controlling Interest" Trap</h3>
+
+    <div class="warning">
+      <strong>&#9888; Critical detail most investors miss:</strong> Lygend's two most profitable subsidiaries are <strong>not wholly owned</strong>.
+      <ul style="margin-top:0.75rem;">
+        <li><strong>HPL (HPAL wet process):</strong> Lygend holds only <strong>29.54%</strong>. 2025 net profit: ¥2.14B. Of that, only ¥631M belongs to Lygend's parent shareholders.</li>
+        <li><strong>ONC (RKEF fire process):</strong> Lygend holds <strong>60%</strong>. 2025 net profit: ¥2.15B. Of that, ¥1.29B belongs to parent.</li>
+        <li><strong>Combined subsidiary profit:</strong> ¥4.29B. Amount belonging to parent: <strong>¥1.92B</strong> &mdash; less than half.</li>
+      </ul>
+      <p style="margin-top:0.5rem;">This is why consolidated net profit was ¥4.75B but <strong>attributable to parent shareholders was only ¥2.86B</strong>. The remaining ¥1.89B is non-controlling interest. When you calculate P/E, you must use the parent-attributable figure &mdash; the market cap buys you only the parent's share of profits, not the full consolidated amount.</p>
+    </div>
+
+    <h3>The Upside Case: Why the A-Share Could Outperform the HK</h3>
+
+    <p>Despite the premium, there are structural reasons the A-share might trade higher than a simple "HK + premium" calculation suggests:</p>
+
+    <ul>
+      <li><strong>A-share scarcity:</strong> Lygend is the <em>only</em> listed pure-play nickel industry chain company on A-shares. Huayou Cobalt and GEM are battery-material companies with nickel exposure; Lygend is a nickel company with battery-material exposure. Different positioning.</li>
+      <li><strong>Nickel-as-EV-narrative:</strong> A-share retail investors love clean energy supply chain stories. Nickel is "the metal that connects Indonesia to CATL's batteries" &mdash; a compelling narrative for domestic investors who can't easily buy Indonesian or HK-listed alternatives.</li>
+      <li><strong>Shenzhen Main Board first-day dynamics:</strong> Main board IPOs have a <strong>44% daily price limit</strong> on debut (vs. no limit on STAR Market). If demand exceeds supply, the stock hits the ceiling and stays there &mdash; creating a "limit-up" cascade that can run for several days.</li>
+      <li><strong>HK stock may be structurally undervalued:</strong> The HK stock's 5.5x P/E reflects HK small/mid-cap illiquidity (daily turnover ~HK$30M), the "technical divorce" governance concern, and general HK resource-stock apathy. None of these factors affect the A-share. If the HK stock is genuinely mispriced low, then the A-share "premium" is smaller than it appears.</li>
+      <li><strong>H1 2026 earnings momentum:</strong> Net profit surged 92% YoY in H1 2026. If the stock lists in early October and H1 results are fresh in investors' minds, the growth narrative could drive a higher multiple than the IPO P/E of 12.98x.</li>
+    </ul>
+
+    <h3>The Realistic Verdict</h3>
+
+    <div class="highlight">
+      <strong>For your 500-share allocation (¥10,615):</strong> The A-share IPO is priced at a 47% premium to HK and a 141% premium on P/E. This is rich but not unprecedented &mdash; many "H-back-to-A" IPOs debut at significant premiums and still pop on the first day because A-share demand for scarce sector names is strong. The 44% daily limit means your maximum first-day gain is ~¥4,700.
+
+      <p style="margin-top:0.75rem;">The medium-term risk is convergence: if the A-share premium compresses from 47% to the market average of ~20%, the A-share price falls even if the HK stock is flat. The medium-term upside is if the HK stock rises (analyst target: +61%) and the A-share follows with a maintained premium &mdash; in that scenario, both legs make money.</p>
+
+      <p style="margin-top:0.75rem;"><strong>The safest strategy for a small allocation:</strong> Pay the ¥10,615 today. If the stock hits the 44% limit on debut, sell and take the ~¥4,700 profit. If it doesn't pop, hold and monitor the HK price &mdash; if HK starts rising (toward the analyst target), the A-share has a natural floor. If HK continues falling (as it has, -22% YTD), the A-share premium becomes a liability and you should exit.</p>
+    </div>
+
+    <h2>3. IPO Proceeds &mdash; Where the Money Goes</h2>
+
+    <table>
+      <tr>
+        <th>Project</th>
+        <th>Investment</th>
+        <th>Location</th>
+        <th>Timeline</th>
+        <th>Purpose</th>
+      </tr>
+      <tr>
+        <td><strong>Wet slag recycling demonstration project</strong><br>(湿法渣资源化示范项目)</td>
+        <td>¥2.062B</td>
+        <td>Obi Island, Indonesia</td>
+        <td>Q1 2028 completion</td>
+        <td>Recycle HPAL tailings to extract residual nickel &amp; cobalt. Improves resource efficiency &amp; ESG profile.</td>
+      </tr>
+      <tr>
+        <td><strong>MHP refining production project</strong><br>(MHP精炼生产项目)</td>
+        <td>¥1.985B</td>
+        <td>Obi Island, Indonesia</td>
+        <td>Q1 2028 completion</td>
+        <td>Refine MHP into higher-value nickel sulfate/cobalt sulfate for direct battery use. Moves Lygend further downstream.</td>
+      </tr>
+      <tr>
+        <td><strong>Total (net of fees)</strong></td>
+        <td>~¥3.404B</td>
+        <td colspan="3">Actual raised: ¥3.67B (below planned ¥4.047B)</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Strategic logic:</strong> Both projects move Lygend <em>downstream</em> &mdash; from selling intermediate MHP to producing battery-grade nickel sulfate and recycling waste. This is exactly the direction Indonesia's policy is pushing (more value-added processing onshore). If executed, these projects should improve margins and reduce environmental liabilities by 2028.
+    </div>
+
+    <h2>4. Decision Framework</h2>
+
+    <div class="decision-box">
+      <h3>Case FOR Holding / Adding</h3>
+      <ul>
+        <li><strong>Reasonable IPO valuation:</strong> 12.98x P/E is half the industry average (26.08x)</li>
+        <li><strong>Surging profits:</strong> H1 2026 net profit already exceeds all of FY2024 (+91.9% YoY)</li>
+        <li><strong>Full capacity ramp:</strong> RKEF Phase II just reached full production (Aug 2026) — first full quarter of 400k t capacity ahead</li>
+        <li><strong>Strategic positioning:</strong> #1 global nickel trader, #2 HPAL producer — a pure-play on the nickel-for-battery thesis</li>
+        <li><strong>Downstream expansion:</strong> IPO proceeds fund MHP-to-sulfate refining — higher margin, closer to battery OEMs</li>
+        <li><strong>Indonesia quota discipline:</strong> The 30% RKAB cut supports nickel prices and margins</li>
+        <li><strong>CATL partnership:</strong> Direct link to the world's largest battery maker</li>
+        <li><strong>A-share scarcity:</strong> Only listed pure-play nickel chain company on A-shares</li>
+      </ul>
+    </div>
+
+    <div class="decision-box">
+      <h3>Case FOR Caution / Selling on Debut</h3>
+      <ul>
+        <li><strong>A-H premium:</strong> Paying 2.4x the HK P/E for the same company — 136% premium is steep even by A-H standards</li>
+        <li><strong>HK stock down 22.55% YTD:</strong> The market that knows this company best is selling, not buying</li>
+        <li><strong>Class 2 surplus:</strong> Lygend produces NPI and MHP — the segment of the nickel market that is in structural surplus</li>
+        <li><strong>Nickel near cycle lows:</strong> LME nickel at ~$16,500-17,000/t, below the 75th percentile cash cost (~$17,870/t). Many producers are near breakeven.</li>
+        <li><strong>"Technical divorce" governance risk:</strong> Chairman transferred 8% to ex-wife for ¥0.00001/share — regulatory and control-risk red flag</li>
+        <li><strong>High debt load:</strong> ¥18.6B interest-bearing debt, quick ratio 0.82</li>
+        <li><strong>92% of profit from one island:</strong> Obi Island concentration risk is extreme</li>
+        <li><strong>A-share IPO pop may not materialize:</strong> Unlike STAR Market IPOs, Shenzhen Main Board IPOs have a 44% first-day limit and often less speculative frenzy</li>
+        <li><strong>Small allocation:</strong> 500 shares at ¥21.23 = ¥10,615 total. Even a 100% pop is only ~¥10K profit. The position is too small to be a portfolio-defining bet either way.</li>
+      </ul>
+    </div>
+
+    <h2>5. Three Questions to Answer</h2>
+
+    <ol>
+      <li>
+        <strong>The A-share IPO is priced at 12.98x P/E — exactly 2.36x the HK listing's 5.5x. What justifies paying 2.4x more for the same company?</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">If your answer is "A-share market sentiment," that's a trading rationale, not an investment thesis. If the A-share price converges toward the HK valuation over time (as many A-H premiums do), you lose money.</p>
+      </li>
+      <li>
+        <strong>Lygend produces Class 2 nickel (NPI + MHP) — the segment in structural surplus. Indonesia's NPI output grew to 899,000t in Jan-Jul 2026 alone. Is there a credible path to sustained price recovery in Lygend's product mix?</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">The counter-argument: Lygend's HPAL MHP feeds battery-grade sulfate, which is closer to Class 1 scarcity. And Lygend claims the lowest cash cost among HPAL producers globally. But the surplus narrative is real.</p>
+      </li>
+      <li>
+        <strong>With 92% of gross profit from Obi Island, how do you assess the Indonesia policy risk? The RKAB quota system could tighten further — or be relaxed — with a single government decree.</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">Indonesia has already demonstrated willingness to use nickel as a geopolitical tool. The 2020 export ban, the 2026 quota cut, and the planned 2027 exchange all show Jakarta's intent to control the market. Lygend is a guest on Indonesia's resource — not the host.</p>
+      </li>
+    </ol>
+
+    <h2>6. The Bottom Line</h2>
+
+    <div class="success">
+      <strong>The Company:</strong> Real business, real growth, real strategic position. Lygend is the world's #1 nickel trader and #2 HPAL producer, with surging profits (H1 2026 +92% YoY), a newly completed full-capacity ramp (400,000 t/year), and blue-chip customers like CATL. The IPO proceeds fund sensible downstream expansion.
+    </div>
+
+    <div class="warning">
+      <strong>The Valuation Question:</strong> The IPO P/E of 12.98x looks reasonable against the A-share industry average of 26.08x — that's a 50% discount. But the <em>same company</em> trades at 5.5x in Hong Kong. You are paying a 136% premium for the A-share wrapper. Historically, A-H premiums mean-revert: either the A-share falls, the H-share rises, or both. The direction is not guaranteed.
+    </div>
+
+    <div class="highlight">
+      <strong>For Your 500-Share Allocation (¥10,615 total):</strong> This is a small position. Pay the ¥10,615 today — it's already committed. The real question is whether to hold or sell on the first trading day. Shenzhen Main Board IPOs have a 44% daily limit on debut (vs no limit on STAR Market). If the stock pops to the limit (~¥30.6), that's a ~¥4,700 profit on a ¥10,615 investment — a clean 44% in one day. Given the A-H premium and the HK stock's weakness, taking that profit would be rational. If it doesn't pop, the fundamentals support holding: profits are surging, capacity is ramping, and the industry P/E provides a cushion. But monitor the HK stock (02245.HK) — if it continues to decline, the A-share premium becomes harder to justify.
+    </div>
+
+    <p style="font-size:1.1rem;margin-top:2rem;"><strong>Your decision: Pay ¥10,615 and flip on debut for a potential 44% one-day gain, or hold for the nickel-for-EV thesis through 2027?</strong></p>
+
+    <!-- ============ BUSINESS DEEP DIVE (SECTIONS 7-14) ============ -->
+
+    <h2>7. What Does the Company Do?</h2>
+
+    <p>Lygend Resources (宁波力勤资源科技股份有限公司) is a <strong>full-nickel-industry-chain company</strong> headquartered in Ningbo, Zhejiang. Founded in 2009 as a nickel ore trader, the company has expanded downstream into smelting and production, becoming one of the few companies globally with both trading and production capabilities across the entire nickel value chain.</p>
+
+    <h3>The Nickel Industry Chain — Simplified</h3>
+    <div class="flow-diagram">
+      <span class="note">UPSTREAM</span> &nbsp; Laterite nickel ore mining (Philippines, Indonesia)
+      <br><span class="arrow">&darr;</span>
+      <br><span class="label-flow">TRADING</span> &nbsp; Lygend buys ore from miners &rarr; sells to smelters (low margin, high volume)
+      <br><span class="arrow">&darr;</span>
+      <br><span class="label-flow">PRODUCTION — two paths:</span>
+      <br>&nbsp;&nbsp;<strong>Fire (RKEF):</strong> ore &rarr; Rotary Kiln &rarr; Electric Furnace &rarr; <span class="note">ferronickel / NPI &rarr; stainless steel</span>
+      <br>&nbsp;&nbsp;<strong>Wet (HPAL):</strong> ore &rarr; High-Pressure Acid Leach &rarr; <span class="note">MHP (nickel-cobalt compound) &rarr; battery-grade nickel sulfate &rarr; EV batteries</span>
+      <br><span class="arrow">&darr;</span>
+      <br><span class="note">DOWNSTREAM</span> &nbsp; Stainless steel mills (Tsingshan, Baosteel) &amp; EV battery makers (CATL, GEM, Ronbay)
+    </div>
+
+    <div class="highlight">
+      <strong>Key insight:</strong> Trading generates most of the <em>revenue</em> but production generates ~92% of the <em>gross profit</em>. The trading business is a low-margin logistics operation (buying ore from the Philippines/Indonesia and selling it to Chinese smelters). The real money is in the Indonesian smelting operations.
+    </div>
+
+    <h3>Two Business Segments</h3>
+    <table>
+      <tr>
+        <th>Segment</th>
+        <th>What It Does</th>
+        <th>Margin Profile</th>
+        <th>Revenue Share</th>
+        <th>Gross Profit Share</th>
+      </tr>
+      <tr>
+        <td><strong>Nickel Product Trading</strong></td>
+        <td>Buy laterite ore from Philippines/Indonesia &rarr; sell to Chinese smelters. Also trades ferronickel.</td>
+        <td>Low single-digit %</td>
+        <td>Majority of revenue</td>
+        <td>~8%</td>
+      </tr>
+      <tr>
+        <td><strong>Nickel Product Production</strong></td>
+        <td>Smelt ore into ferronickel (RKEF) and MHP (HPAL) at Obi Island, Indonesia &amp; Suqian, Jiangsu</td>
+        <td>20-30% gross margin</td>
+        <td>Minority of revenue</td>
+        <td>~92%</td>
+      </tr>
+    </table>
+
+    <h2>8. Production Assets — The Obi Island Empire</h2>
+
+    <p>Lygend's production base is <strong>Obi Island (奥比岛), Indonesia</strong> — a remote island in North Maluku province where Lygend and its Indonesian partner have built a 138 km&sup2; industrial park with a total designed capacity of <strong>400,000 metal tonnes of nickel per year</strong>.</p>
+
+    <h3>Obi Island, Indonesia — All Projects</h3>
+    <table>
+      <tr>
+        <th>Project</th>
+        <th>Process</th>
+        <th>Capacity (metal tonnes Ni)</th>
+        <th>Status</th>
+        <th>Lygend Role</th>
+      </tr>
+      <tr>
+        <td><strong>HPAL Project</strong></td>
+        <td>Hydrometallurgy (wet)</td>
+        <td>120,000 t Ni-Co compounds<br>(incl. 14,250 t cobalt)</td>
+        <td>Operating</td>
+        <td>Controlled</td>
+      </tr>
+      <tr>
+        <td><strong>RKEF Phase II (KPS)</strong></td>
+        <td>Pyrometallurgy (fire)</td>
+        <td>185,000 t ferronickel</td>
+        <td>Full capacity Aug 2026</td>
+        <td>Controlled</td>
+      </tr>
+      <tr>
+        <td><strong>RKEF Phase I (HJF)</strong></td>
+        <td>Pyrometallurgy (fire)</td>
+        <td>95,000 t ferronickel</td>
+        <td>Operating</td>
+        <td>Equity stake</td>
+      </tr>
+      <tr>
+        <td colspan="2"><strong>Obi Island Total</strong></td>
+        <td><strong>~400,000 t Ni/year</strong></td>
+        <td>All lines operational</td>
+        <td>&mdash;</td>
+      </tr>
+    </table>
+
+    <h3>Suqian, Jiangsu — Huiran Industrial</h3>
+    <table>
+      <tr>
+        <th>Project</th>
+        <th>Process</th>
+        <th>Capacity</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td><strong>Jiangsu Facilities</strong></td>
+        <td>RKEF (3 lines)</td>
+        <td>18,000 t ferronickel/year</td>
+        <td>Operating</td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      <strong>August 2026 milestone:</strong> All RKEF Phase II (KPS) production lines officially reached designed capacity on August 1, 2026. This means <strong>all Obi Island lines are now at full capacity</strong> — 400,000 metal tonnes of nickel annually. This is the first full-quarter of total production, which should drive H2 2026 and FY2027 earnings higher.
+    </div>
+
+    <h2>9. Market Position — Where Lygend Ranks</h2>
+
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Lygend's Position</th>
+        <th>Source</th>
+      </tr>
+      <tr>
+        <td>Nickel product trading volume</td>
+        <td><strong>#1 globally</strong> (10.4% of global demand, 2024)</td>
+        <td>CIC Report</td>
+      </tr>
+      <tr>
+        <td>China nickel ore supply market share</td>
+        <td><strong>#1 in China</strong> (35.8% share, 2024)</td>
+        <td>CIC Report</td>
+      </tr>
+      <tr>
+        <td>HPAL capacity globally</td>
+        <td><strong>#2 globally</strong> (19.7% market share)</td>
+        <td>CIC Report</td>
+      </tr>
+      <tr>
+        <td>HPAL capacity in Indonesia</td>
+        <td><strong>#2 in Indonesia</strong> (25.1% market share)</td>
+        <td>CIC Report</td>
+      </tr>
+      <tr>
+        <td>Total controlled nickel capacity</td>
+        <td>~400,000 t/year (Obi Island alone)</td>
+        <td>Company reports</td>
+      </tr>
+    </table>
+
+    <h3>Competitive Landscape</h3>
+    <table>
+      <tr>
+        <th>Company</th>
+        <th>Key Assets</th>
+        <th>Nickel Output (est.)</th>
+        <th>Relationship to Lygend</th>
+      </tr>
+      <tr>
+        <td><strong>Tsingshan Holding Group</strong><br>(private, China/Indonesia)</td>
+        <td>IMIP (Morowali), Weda Bay, IWIP</td>
+        <td>600,000+ t NPI</td>
+        <td>Customer &amp; competitor. Dominant player. #1 globally in Indonesian processing.</td>
+      </tr>
+      <tr>
+        <td><strong>Harita Nickel / PT Trimegah Bangun Persada</strong><br>(IDX: NCKL)</td>
+        <td>Also on Obi Island — same island as Lygend</td>
+        <td>Significant HPAL</td>
+        <td>Limited partner / neighbor. Pioneered HPAL in Indonesia. Co-located on Obi Island.</td>
+      </tr>
+      <tr>
+        <td><strong>Vale Indonesia</strong><br>(IDX: INCO)</td>
+        <td>Sorowako, South Sulawesi (hydropower)</td>
+        <td>~70,000 t Ni matte</td>
+        <td>Competitor. Lowest carbon intensity. State-owned (MIND ID 34%).</td>
+      </tr>
+      <tr>
+        <td><strong>Nornickel</strong><br>(MCX: GMKN, Russia)</td>
+        <td>Taimyr &amp; Kola (sulphide ore)</td>
+        <td>~193,000 t Class 1</td>
+        <td>Different league (Class 1 sulphide). Sanctions-affected.</td>
+      </tr>
+      <tr>
+        <td><strong>Huayou Cobalt</strong><br>(603799.SH)</td>
+        <td>Indonesia HPAL projects</td>
+        <td>Growing</td>
+        <td>Competitor in battery-grade nickel. Also invested in Indonesian HPAL.</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <strong>Lygend is not the biggest nickel producer</strong> — that title belongs to Tsingshan, which is enormous and private. But Lygend is the biggest <em>trader</em>, the #2 HPAL operator, and notably the <strong>only listed pure-play nickel industry chain company</strong> accessible to both A-share and H-share investors. Tsingshan is private; Vale Indonesia is listed in Jakarta; Nornickel is Russian.
+    </div>
+
+    <h2>10. Key Customers</h2>
+
+    <table>
+      <tr>
+        <th>Customer</th>
+        <th>Role</th>
+        <th>Significance</th>
+      </tr>
+      <tr>
+        <td><strong>CATL (宁德时代)</strong></td>
+        <td>EV battery giant — JV partner via CBL</td>
+        <td>World's largest battery maker. Direct downstream demand for MHP/nickel sulfate.</td>
+      </tr>
+      <tr>
+        <td><strong>GEM Co. (格林美, 002340.SZ)</strong></td>
+        <td>Battery materials recycler &amp; precursor producer</td>
+        <td>Major nickel-cobalt consumer for ternary cathodes.</td>
+      </tr>
+      <tr>
+        <td><strong>Ronbay Technology (容百科技)</strong></td>
+        <td>Ternary cathode material producer</td>
+        <td>Direct consumer of nickel sulfate for NCM cathodes.</td>
+      </tr>
+      <tr>
+        <td><strong>Tsingshan Holdings</strong></td>
+        <td>Stainless steel giant</td>
+        <td>Both customer (buys ore/ferronickel) and competitor (has own smelting).</td>
+      </tr>
+      <tr>
+        <td><strong>POSCO Group</strong></td>
+        <td>Korean steel &amp; battery materials</td>
+        <td>International customer for nickel products.</td>
+      </tr>
+      <tr>
+        <td><strong>Baosteel Desheng</strong></td>
+        <td>Stainless steel producer</td>
+        <td>Major Chinese stainless steel maker — buys ferronickel.</td>
+      </tr>
+    </table>
+
+    <h2>11. Financial Deep Dive</h2>
+
+    <h3>Income Statement (3-year trend + H1 2026)</h3>
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>FY2023</th>
+        <th>FY2024</th>
+        <th>FY2025</th>
+        <th>H1 2026</th>
+        <th>Trend</th>
+      </tr>
+      <tr>
+        <td>Revenue (¥B)</td>
+        <td>21.29</td>
+        <td>29.85</td>
+        <td>40.26</td>
+        <td>25.36</td>
+        <td class="stat-chip">Surging</td>
+      </tr>
+      <tr>
+        <td>Revenue growth YoY</td>
+        <td>&mdash;</td>
+        <td>+40.2%</td>
+        <td>+34.9%</td>
+        <td>+39.8%</td>
+        <td class="stat-chip">Sustained</td>
+      </tr>
+      <tr>
+        <td>Net profit, parent (¥B)</td>
+        <td>1.05</td>
+        <td>1.84</td>
+        <td>2.83</td>
+        <td>2.74</td>
+        <td class="stat-chip">Surging</td>
+      </tr>
+      <tr>
+        <td>Net profit growth YoY</td>
+        <td>&mdash;</td>
+        <td>+75.2%</td>
+        <td>+53.5%</td>
+        <td>+91.9%</td>
+        <td class="stat-chip">Accelerating</td>
+      </tr>
+      <tr>
+        <td>Gross margin</td>
+        <td>16.1%</td>
+        <td>~17%</td>
+        <td>19.2%</td>
+        <td>25.4%</td>
+        <td class="stat-chip">Expanding</td>
+      </tr>
+      <tr>
+        <td>EPS (¥, pre-dilution)</td>
+        <td>0.68</td>
+        <td>1.18</td>
+        <td>1.84</td>
+        <td>1.76</td>
+        <td class="stat-chip">Growing</td>
+      </tr>
+    </table>
+
+    <div class="success">
+      <strong>Bull case — the numbers are genuinely strong:</strong> Revenue nearly doubled in two years. Net profit more than doubled. H1 2026 alone (¥2.74B) already exceeded all of FY2024 (¥1.84B). Gross margin expanded from 16.1% to 25.4% as higher-margin production ramped up. The RKEF Phase II reaching full capacity in August 2026 means H2 2026 should be even stronger.
+    </div>
+
+    <h3>Balance Sheet Highlights (end of 2025)</h3>
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Value</th>
+        <th>Assessment</th>
+      </tr>
+      <tr>
+        <td>Cash &amp; equivalents</td>
+        <td>¥9.84B</td>
+        <td class="stat-chip">Healthy</td>
+      </tr>
+      <tr>
+        <td>Total interest-bearing debt</td>
+        <td>¥18.6B (short ¥6.65B + long ¥11.96B)</td>
+        <td class="stat-chip yellow">High</td>
+      </tr>
+      <tr>
+        <td>Net debt</td>
+        <td>~¥8.8B</td>
+        <td class="stat-chip yellow">Moderate</td>
+      </tr>
+      <tr>
+        <td>Asset-liability ratio</td>
+        <td>56.65%</td>
+        <td class="stat-chip yellow">Elevated</td>
+      </tr>
+      <tr>
+        <td>Current ratio</td>
+        <td>1.14</td>
+        <td class="stat-chip yellow">Tight</td>
+      </tr>
+      <tr>
+        <td>Quick ratio</td>
+        <td>0.82</td>
+        <td class="stat-chip red">Low</td>
+      </tr>
+      <tr>
+        <td>Total assets</td>
+        <td>¥48.26B</td>
+        <td>&mdash;</td>
+      </tr>
+      <tr>
+        <td>Net assets (parent)</td>
+        <td>¥12.73B</td>
+        <td>&mdash;</td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      <strong>The paradox:</strong> The company has ¥9.84B in cash but is raising ¥3.67B in the IPO. Why? Because it also carries ¥18.6B in debt and has ongoing capital expenditure needs for the Obi Island expansion (wet slag recycling + MHP refining projects costing ~¥4B). The cash is largely committed to trade financing (letters of credit for ore purchases) and debt service. The IPO provides equity funding for growth projects without further levering up.
+    </div>
+
+    <h3>Dividend History</h3>
+    <table>
+      <tr>
+        <th>Year</th>
+        <th>Dividend (¥)</th>
+        <th>Payout Ratio</th>
+      </tr>
+      <tr><td>2023</td><td>¥466.8M</td><td>44.4%</td></tr>
+      <tr><td>2024</td><td>¥311.2M</td><td>16.9%</td></tr>
+      <tr><td>2025</td><td>¥934.0M (proposed)</td><td>32.6%</td></tr>
+      <tr><td><strong>3-year total</strong></td><td><strong>¥1.71B</strong></td><td>&mdash;</td></tr>
+    </table>
+    <p>The HK-listed stock currently yields ~4.1% (HK$0.69/share at HK$17.13). The A-share dividend yield at ¥21.23 would be lower (~2.8%) due to the higher price, assuming the same per-share dividend.</p>
+
+    <h2>12. The Nickel Market in 2026 — Macro Context</h2>
+
+    <p>To understand Lygend's business, you need to understand three things about nickel in 2026:</p>
+
+    <h3>1. Indonesia controls the market</h3>
+    <p>Indonesia accounts for <strong>~60-67% of global mined nickel output</strong> in 2026 (up from ~50% in 2023). The country has aggressively pushed downstream processing — banning raw ore exports since 2020 and forcing all smelting onshore. Lygend's entire production base is on Indonesian soil.</p>
+
+    <h3>2. The quota shock</h3>
+    <p>In February 2026, Indonesia slashed its annual nickel ore mining quota (RKAB) from 379 million tonnes to 260-270 million tonnes — a <strong>30% cut</strong>. This was aimed at lifting prices. The world's largest nickel mine, Weda Bay (Tsingshan/Eramet), had its quota cut 71% from 42M to 12M tonnes and was put into care and maintenance by May 2026.</p>
+
+    <div class="danger">
+      <strong>The quota is a double-edged sword for Lygend:</strong> On one hand, reduced supply supports nickel prices and Lygend's margins. On the other, if the quota restricts Lygend's own ore supply from Indonesia, it could constrain production. Lygend mitigates this by importing ore from the Philippines — Indonesia imported 11.4M tonnes of Philippine ore in Jan-Jul 2026 (up 67% YoY).
+    </div>
+
+    <h3>3. The two-tier market: Class 1 vs Class 2</h3>
+    <table>
+      <tr>
+        <th>Category</th>
+        <th>What It Is</th>
+        <th>Market State</th>
+        <th>Lygend's Exposure</th>
+      </tr>
+      <tr>
+        <td><strong>Class 1</strong></td>
+        <td>High-purity Ni (≥99.8%), LME-deliverable. Used in batteries &amp; superalloys.</td>
+        <td>Scarcity. Structural supply constraints.</td>
+        <td>Indirect (MHP &rarr; nickel sulfate pathway)</td>
+      </tr>
+      <tr>
+        <td><strong>Class 2</strong></td>
+        <td>NPI, ferronickel, MHP. Used in stainless steel &amp; battery precursors.</td>
+        <td>Surplus. Indonesian NPI flooding the market.</td>
+        <td>Direct — this is what Lygend produces</td>
+      </tr>
+    </table>
+
+    <h3>LME Nickel Price (2026)</h3>
+    <table>
+      <tr>
+        <th>Period</th>
+        <th>Price (US$/tonne)</th>
+        <th>Driver</th>
+      </tr>
+      <tr><td>Peak (May 2026)</td><td>$20,000+</td><td>Quota shock + Iran crisis (sulfur supply)</td></tr>
+      <tr><td>August 2026</td><td>~$16,855</td><td>Philippine ore offsetting quota; high LME stocks (268kt)</td></tr>
+      <tr><td>September 2026</td><td>~$16,500-17,000</td><td>Stable but below cost for many producers</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>What this means for Lygend:</strong> The company's HPAL operation produces MHP (a Class 2 product, but one that feeds into battery-grade nickel sulfate). Its RKEF operation produces ferronickel (Class 2, for stainless steel). Lygend operates in the surplus segment — but its position as the <strong>lowest-cost HPAL operator globally</strong> (per the original HK prospectus, citing CIC) means it can remain profitable even at current prices. The C1 cash cost of the 75th-percentile nickel producer is ~$17,870/tonne — many competitors are near breakeven at current LME prices, but Lygend's cost structure is below this.
+    </div>
+
+    <h2>13. Indonesia's Resource Nationalism &mdash; The Policy Winter and What It Means for Lygend</h2>
+
+    <p>Since President Prabowo Subianto took office in October 2024, Indonesia has executed the most aggressive resource-nationalism shift in its modern history. The message from Jakarta is clear: <strong>Chinese capital built the infrastructure, but Indonesia owns the resource &mdash; and now wants the profits to stay home.</strong> This is not a temporary regulatory hiccup. It is a structural reset of the terms under which all foreign nickel operators in Indonesia do business.</p>
+
+    <div class="hero-box">
+      <h2>&#9733; THE POLICY WINTER</h2>
+      <p>Four regulatory levers have been pulled simultaneously. Together they form a coordinated squeeze on foreign nickel producers. Chinese companies control an estimated <strong>75% of Indonesia's nickel refining capacity</strong> and have invested over <strong>$30 billion</strong> &mdash; making them the primary target. Lygend's entire production base is on Indonesian soil. Every one of these policies hits directly.</p>
+    </div>
+
+    <h3>The Four Levers</h3>
+
+    <h4>Lever 1: Mining Quota Slaughter (RKAB)</h4>
+    <table>
+      <tr>
+        <th>Year</th>
+        <th>Total Nickel Ore Quota</th>
+        <th>Change</th>
+      </tr>
+      <tr><td>2025 (approved)</td><td>375-379 million tonnes</td><td>Baseline</td></tr>
+      <tr><td>2026 (approved)</td><td>250-270 million tonnes</td><td class="stat-chip red">&minus;30%</td></tr>
+    </table>
+    <p>The approval cycle was also shortened from 3 years to <strong>1 year</strong> &mdash; destroying long-term planning certainty. The quota for the Weda Bay mine (Tsingshan/Eramet, the world's largest nickel mine) was slashed from 42M to 12M tonnes (<strong>&minus;71%</strong>), putting it into care and maintenance by May 2026. <strong>Lygend's Obi Island operations were not hit as hard as Weda Bay</strong> &mdash; the company reports its Indonesian partner (Harita Group) retained sufficient quota to supply existing operations &mdash; but the tighter market for third-party ore has driven up costs.</p>
+
+    <h4>Lever 2: Benchmark Price Reset (HPM Formula)</h4>
+    <table>
+      <tr>
+        <th>Change</th>
+        <th>Before</th>
+        <th>After (Apr 15, 2026)</th>
+        <th>Impact</th>
+      </tr>
+      <tr>
+        <td>Correction factor for 1.6% ore</td>
+        <td>17%</td>
+        <td>30%</td>
+        <td class="stat-chip red">+76%</td>
+      </tr>
+      <tr>
+        <td>By-product pricing</td>
+        <td>Nickel only</td>
+        <td>Nickel + cobalt + iron + chromium</td>
+        <td class="stat-chip red">New cost layer</td>
+      </tr>
+      <tr>
+        <td>Low-grade ore benchmark price</td>
+        <td>~$17/wet tonne</td>
+        <td>~$40/wet tonne</td>
+        <td class="stat-chip red">+132%</td>
+      </tr>
+    </table>
+    <p>For Lygend specifically, the company's <strong>A-share IPO prospectus filing</strong> (June 2026 response to Shenzhen Stock Exchange inquiry) disclosed the direct cost impact: <strong>May 2026 wet-process ore purchase price was up 50.47% vs 2025 average; fire-process ore was up 97.82% &mdash; nearly doubled.</strong> The Chinese embassy in Jakarta warned the policies could raise battery-grade nickel production costs by "nearly 200%."</p>
+
+    <h4>Lever 3: Foreign Exchange Retention</h4>
+    <table>
+      <tr>
+        <th>Rule</th>
+        <th>Requirement</th>
+        <th>Impact on Lygend</th>
+      </tr>
+      <tr>
+        <td>General regime (Jan 2026)</td>
+        <td>100% of export proceeds must be deposited in Indonesian state-owned banks for 12 months; only 50% convertible to rupiah</td>
+        <td class="stat-chip red">Severe liquidity trap</td>
+      </tr>
+      <tr>
+        <td>Relaxed regime (Sep 2026)</td>
+        <td>Qualifying miners (with &ge;10% foreign shareholder from US/China/HK/Australia/Canada) may retain 30% for 3 months minimum</td>
+        <td class="stat-chip yellow">Partial relief &mdash; Lygend likely qualifies</td>
+      </tr>
+    </table>
+    <p>This is the "keep capital and profits in-country" policy the user asked about. Indonesia is physically trapping foreign exchange inside its banking system. For Lygend, which sells nickel products to Chinese customers and needs to repatriate revenue to service its ¥18.6B debt and pay dividends, this creates a genuine cash-flow bottleneck. The September 2026 relaxation helps but does not eliminate the constraint.</p>
+
+    <h4>Lever 4: State Export Monopoly (DSI / Danantara)</h4>
+    <p>On May 20, 2026, President Prabowo signed <strong>Government Regulation PP No.24/2026</strong>, designating <strong>PT Danantara Sumberdaya Indonesia (DSI)</strong> &mdash; a new state-owned entity under the sovereign wealth fund &mdash; as the <strong>sole export intermediary</strong> for coal, palm oil, and ferro alloys. No producer in these categories may sell directly to a foreign buyer anymore. Every transaction must pass through DSI.</p>
+    <table>
+      <tr>
+        <th>Phase</th>
+        <th>Period</th>
+        <th>What Happens</th>
+      </tr>
+      <tr>
+        <td>Transition</td>
+        <td>Jun 1 &ndash; Dec 31, 2026</td>
+        <td>Existing exporters may continue, but must report all transactions to DSI electronically. DSI monitors for under-invoicing and transfer pricing.</td>
+      </tr>
+      <tr>
+        <td>Full implementation</td>
+        <td>Jan 1, 2027 onward</td>
+        <td>DSI becomes the sole exporter: contract negotiation, pricing, settlement, customs, and forex collection all go through DSI.</td>
+      </tr>
+    </table>
+    <div class="warning">
+      <strong>The NPI grey zone:</strong> The regulation explicitly covers "ferro alloys" &mdash; which technically includes nickel pig iron (NPI) and ferronickel. However, Indonesia's Ministry of Energy stated that <strong>NPI is "temporarily not included" in the first batch of DSI-controlled commodities</strong>. This is a critical ambiguity. Lygend's RKEF output (ferronickel/NPI) could fall under DSI control in a future expansion. Its HPAL output (MHP, a chemical compound, not a ferro alloy) is likely outside the current scope. But this is policy, not law &mdash; it can change with a decree.
+    </div>
+
+    <h3>The Factory Dismantling &mdash; What Actually Happened</h3>
+
+    <div class="danger">
+      <strong>The event that crystallized the crisis:</strong> In June 2026, a Chinese company operating an HPAL nickel-cobalt production line in Sulawesi <strong>physically dismantled its entire plant in 21 days</strong> &mdash; high-pressure acid leach reactors disassembled and rust-proofed, precision equipment numbered and crated, control system panels tagged and archived, process manuals backed up in triplicate. Two ocean freighters that had originally delivered the equipment were loaded for the return voyage. The company <strong>paid &yen;110 million in freight</strong> rather than sell the equipment locally for &yen;80 million. Not a single screw was left behind.
+    </div>
+
+    <p>This was not Lygend. But it was a signal to the entire industry. As one Xueqiu commentator wrote: "This is the first time in the history of Chinese overseas investment that a company chose physical evacuation over compromise negotiation in the face of resource nationalism." The company calculated that the core value &mdash; the equipment and the engineering knowledge &mdash; was worth more than the concrete it sat on. Indonesia's gamble that foreign companies were trapped by sunk costs was proven wrong.</p>
+
+    <div class="warning">
+      <strong>Other casualties:</strong> Huayou Cobalt was forced to suspend <strong>50% of its Huafei nickel-cobalt project capacity</strong> starting May 2026 because costs exceeded viability. Jiangsu Delong Nickel (once among the world's largest stainless steel suppliers) entered bankruptcy restructuring in China, severing the liquidity lifeline to its Indonesian flagship, PT Gunbuster Nickel Industry (GNI), which entered court-supervised debt restructuring (PKPU) in June 2026. Several Chinese-invested smelters (PT Virtu Dragon Nickel Industry and others) reportedly began halting operations. Indonesia's Perhapi (mining professionals association) warned of potential <strong>100,000 layoffs</strong> across the mining sector from quota cuts alone.
+    </div>
+
+    <h3>The Chinese Chamber of Commerce Protest</h3>
+
+    <p>In May 2026, the <strong>China Chamber of Commerce in Indonesia (CCCI)</strong> &mdash; whose board includes Tsingshan, Huayou Cobalt, and Brunp Recycling (a CATL subsidiary) &mdash; sent an unprecedented joint letter to President Prabowo warning that "excessively stringent regulation, over-enforcement, and even corruption and extortion" had "severely disrupted normal business operations" and "directly undermined long-term investment confidence." The letter explicitly warned of <strong>capital flight</strong>.</p>
+
+    <p>Indonesia's Finance Minister Purbaya Yudhi Sadewa's response was blunt: <em>"It's fine with the minerals, they're ours. If others want to move, they can just look for minerals somewhere else."</em> The Chinese embassy in Jakarta separately warned that the policy shifts could affect <strong>$50 billion in existing and planned investment</strong> and up to <strong>400,000 jobs</strong>.</p>
+
+    <h3>How This Directly Affects Lygend</h3>
+
+    <table>
+      <tr>
+        <th>Policy</th>
+        <th>Direct Impact on Lygend</th>
+        <th>Severity</th>
+      </tr>
+      <tr>
+        <td><strong>RKAB quota cut (&minus;30%)</strong></td>
+        <td>Lygend's Indonesian partner (Harita) retained sufficient quota for existing operations, but third-party ore purchases became more expensive and harder to source. Lygend mitigates by importing Philippine ore (Indonesia imported 11.4M tonnes of Philippine ore in Jan-Jul 2026, up 67% YoY).</td>
+        <td class="stat-chip yellow">Moderate</td>
+      </tr>
+      <tr>
+        <td><strong>HPM price formula reset</strong></td>
+        <td><strong>Fire-process ore purchase cost nearly doubled (+97.82% vs 2025 average)</strong>; wet-process up +50.47%. This is the direct, quantified hit. Lygend's IPO filing disclosed this.</td>
+        <td class="stat-chip red">High</td>
+      </tr>
+      <tr>
+        <td><strong>FX retention (100% / 50% rule)</strong></td>
+        <td>Lygend's export revenue (selling MHP and ferronickel to Chinese buyers) gets trapped in Indonesian banks for 12 months. The September 2026 relaxation (30% for 3 months) likely applies since Lygend has &ge;10% foreign (Chinese) shareholders, but this still constrains working capital significantly.</td>
+        <td class="stat-chip red">High</td>
+      </tr>
+      <tr>
+        <td><strong>DSI export monopoly</strong></td>
+        <td>Ferronickel (RKEF output) is technically a "ferro alloy" and could fall under DSI control from Jan 2027. MHP (HPAL output) is a chemical compound, likely outside scope. If DSI controls ferronickel exports, Lygend loses direct commercial relationship with its stainless-steel customers.</td>
+        <td class="stat-chip yellow">Elevated (uncertain)</td>
+      </tr>
+      <tr>
+        <td><strong>Royalty increases</strong></td>
+        <td>Indonesia raised tiered royalty rates (Gov Regs 18/19 of 2025). May 2026: royalty increase temporarily suspended under Chinese pressure, but remains "planned."</td>
+        <td class="stat-chip yellow">Pending</td>
+      </tr>
+      <tr>
+        <td><strong>Forestry enforcement</strong></td>
+        <td>A special task force imposed a record $180M fine on a Chinese-invested company for lacking forest-use permits. Lygend uses forest areas under its Indonesian partner's permits &mdash; a potential vulnerability if enforcement intensifies.</td>
+        <td class="stat-chip yellow">Indirect</td>
+      </tr>
+    </table>
+
+    <div class="danger">
+      <strong>The cost-pass-through test &mdash; can Lygend survive?</strong>
+      <p style="margin-top:0.75rem;">Lygend's IPO filing includes a stress test: if 2025 nickel ore purchase prices rose 60%, 80%, and 100%, the main business gross margin would change by <strong>+2.02 pp, &minus;0.37 pp, and &minus;2.76 pp</strong> respectively. This suggests that even at near-doubled ore costs (the actual May 2026 increase), the margin impact is manageable &mdash; <em>if</em> Lygend can pass costs through to customers. The company claims it can adjust pricing to downstream buyers and optimize recovery rates. But this was a hypothetical calculation; the real test comes in H2 2026 and FY2027 financials.</p>
+    </div>
+
+    <h3>Lygend's Structural Advantages in the Policy Winter</h3>
+
+    <p>Despite the severity of the policy shift, Lygend is better positioned than most Chinese operators in Indonesia:</p>
+
+    <ul>
+      <li><strong>20-year supply agreement:</strong> Lygend has a <strong>20-year long-term ore supply agreement</strong> with its Indonesian partner (Harita Group), whose TBP mine holds 199 million wet tonnes of nickel ore reserves. In 2025, 74.95% of Lygend's ore came from this partner. This insulates Lygend from the open-market quota scramble that is devastating smaller operators.</li>
+      <li><strong>Equity-bonded partnership:</strong> Lygend and Harita are bound through joint venture equity at the project level (HPL 54.9%, ONC 60%, KPS 65%). This is not a pure vendor relationship &mdash; Harita profits directly from Lygend's success. Indonesia's 51% local ownership requirement (if enforced) may actually be <em>satisfied</em> by Harita's existing stake.</li>
+      <li><strong>HPAL output is not (yet) a DSI commodity:</strong> MHP is a chemical compound, not a ferro alloy. If DSI's export monopoly expands to NPI/ferronickel but not MHP, Lygend's higher-margin HPAL business remains commercially independent.</li>
+      <li><strong>Lowest-cost HPAL operator:</strong> Per CIC (cited in the HK prospectus), Lygend runs the lowest-cash-cost HPAL project globally. When policies raise costs industry-wide, the lowest-cost producer is the last to lose money. Competitors like Huayou Cobalt suspended 50% of capacity; Lygend has not.</li>
+      <li><strong>Philippine sourcing flexibility:</strong> Unlike operators solely dependent on Indonesian ore, Lygend has an established trading business that buys ore from the Philippines and resells it &mdash; giving it logistics and relationships to partially substitute Indonesian supply.</li>
+      <li><strong>Chinese government backing:</strong> The Obi Island project is listed in Zhejiang Province's Belt and Road achievement list and has received the China National Nonferrous Metals Industry Association's "Overseas Standards Demonstration Project" award. China's embassy in Jakarta is actively advocating on behalf of Chinese nickel investors.</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>The paradox for your investment:</strong> Indonesia's policy squeeze is simultaneously the <em>biggest risk</em> to Lygend's business and the <em>biggest catalyst</em> for its stock price. The quota cuts and HPM reset have pushed LME nickel from ~$15,000/t (late 2025) to ~$17,000/t (mid 2026) &mdash; a 13% price recovery that directly benefits Lygend's revenue. Indonesia is engineering a supply shortage to lift prices, and Lygend &mdash; as a low-cost producer with locked-in ore supply &mdash; is positioned to capture the upside while minimizing the cost shock. The question is whether the cost increases (ore up ~50-98%) outpace the price increases (nickel up ~13%). On the IPO filing's own stress test, the answer is: barely, but yes.
+    </div>
+
+    <h3>The Endgame &mdash; Three Scenarios for Indonesia-Lygend Relations</h3>
+
+    <div class="decision-box">
+      <h3>Scenario 1: Indonesia Backs Off (De-escalation)</h3>
+      <p>Under Chinese diplomatic pressure and visible capital flight threats, Indonesia suspends or softens the policies. The May 2026 royalty suspension was already a concessions signal. Q1 2026 Chinese investment in Indonesia was still up 22% YoY &mdash; the relationship is too deep to rupture. If policies ease, Lygend's cost pressures diminish and the nickel price floor may also drop.</p>
+      <p style="color:#23c55e;font-weight:700;">Outcome for Lygend: Margin recovery, but lower nickel price support.</p>
+    </div>
+
+    <div class="decision-box">
+      <h3>Scenario 2: Managed Squeeze (Status Quo)</h3>
+      <p>Indonesia maintains the current policy configuration: quotas tight, HPM formula revised, FX retention enforced, DSI transition underway. Chinese companies adapt through localization (transferring more equity to Indonesian partners, hiring local management, accepting lower margins). Lygend's 20-year supply agreement and Harita partnership provide a buffer.</p>
+      <p style="color:#fbbf24;font-weight:700;">Outcome for Lygend: Margins compress but remain positive. The company's low-cost position relative to competitors means it survives while weaker operators exit. Consolidation benefits the strong.</p>
+    </div>
+
+    <div class="decision-box">
+      <h3>Scenario 3: Full Escalation (Policy Winter Deepens)</h3>
+      <p>Indonesia enforces the 51% local ownership requirement across all foreign smelters, expands DSI to cover all nickel products including MHP, and raises royalties further. More Chinese companies follow the Sulawesi example and physically dismantle operations. The Chinese embassy's $50B/400,000-jobs warning materializes.</p>
+      <p style="color:#f85149;font-weight:700;">Outcome for Lygend: Forced to dilute controlling stakes in HPL/ONC/KPS to 49% or below. Non-controlling interest (already 40%+) increases further. Parent-attributable profit shrinks. However, Lygend's deep Harita partnership and existing JV structure may make this transition <em>less</em> disruptive than for wholly-owned operators like Tsingshan. Lygend may emerge as a "compliant" survivor while less-partnered Chinese firms are forced out.</p>
+    </div>
+
+    <h2>14. Key Risks</h2>
+
+    <div class="danger">
+      <strong>&#9888; Risk 1 &mdash; Geographic concentration (Obi Island)</strong>
+      <p>Approximately <strong>92% of gross profit</strong> comes from one island in Indonesia. Any disruption &mdash; political instability, natural disaster, labor dispute, or regulatory change &mdash; at Obi Island would be catastrophic for the company's earnings.</p>
+    </div>
+
+    <div class="danger">
+      <strong>&#9888; Risk 2 &mdash; Indonesia policy risk (RKAB quota system)</strong>
+      <p>Indonesia's annual RKAB mining quota system is the single biggest variable for Lygend. The 2026 quota was cut 30%. Indonesia has also signaled it may launch its own nickel exchange in 2027, which could shift price discovery away from the LME. Any future ban on ore exports (already in place) or restrictions on foreign ownership could affect Lygend's operations.</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; Risk 3 &mdash; The "technical divorce" controversy</strong>
+      <p>Chairman <strong>Cai Jianyong (蔡建勇)</strong> transferred ~8% of company shares to his then-wife <strong>Xie Wen (谢雯)</strong> in August and November 2024, just before the A-share IPO application. The transfer price was <strong>symbolic &mdash; approximately ¥0.00001/share</strong> (total ~¥1,247 for shares worth billions). Xie Wen is listed in the prospectus as his "former wife." Market observers have called this a "technical divorce" (技术性离婚) designed to reduce the lockup period on those shares (controller shares: 36 months; non-controller 5%+ shareholder: 12 months). Regulators may still scrutinize this.</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; Risk 4 &mdash; High debt and tight liquidity</strong>
+      <p>¥18.6B in interest-bearing debt against ¥9.84B cash. Current ratio of 1.14 and quick ratio of 0.82 are below comfort levels. The company needs the IPO proceeds partly to manage its balance sheet, not just for growth.</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; Risk 5 &mdash; Sulfur dependency</strong>
+      <p>HPAL processing requires sulfuric acid. Indonesia imports ~80% of its sulfur from the Middle East. Sulfur prices spiked above $1,100/tonne in June 2026 (Iran crisis/Strait of Hormuz). Sulfur cost directly impacts HPAL operating costs. The C1 cash cost of the 75th-percentile producer is ~$17,870/tonne &mdash; close to current LME nickel prices.</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; Risk 6 &mdash; Nickel price cyclicality</strong>
+      <p>Nickel is a commodity. Despite Indonesia's quota discipline, the market has been in surplus for four consecutive years (2022-2025). INSG forecasts a 32,000-tonne deficit for 2026 &mdash; but this is only 0.9% of annual usage and could flip back to surplus if Indonesia raises quotas. Nornickel revised its 2026 surplus forecast from 240kt to just 20kt, showing how sensitive the balance is to policy assumptions.</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; Risk 7 &mdash; HK stock price history</strong>
+      <p>The HK-listed shares (02245.HK) IPO'd at HK$15.80 in December 2022, crashed to HK$3.95 by August 2024 (a 75% loss), then rebounded to a peak of HK$30.13 in 2026 before retreating. The stock is <strong>down 22.55% YTD in 2026</strong>. This volatility reflects both nickel price swings and market concerns about the company's governance and debt.</p>
+    </div>
+
+    <h2>References</h2>
+    <ol class="references">
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1201/10524498/sehk22090901638.pdf" target="_blank">Lygend Resources &amp; Technology Co., Ltd. (2022). <em>HK IPO Prospectus</em>. Hong Kong Stock Exchange (02245.HK).</a></li>
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701275.pdf" target="_blank">Lygend Resources (2026). <em>Interim Results Announcement for the Six Months Ended 30 June 2026</em>. HKEX.</a></li>
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400296.pdf" target="_blank">Lygend Resources (2026). <em>2026 Interim Report (Management Discussion &amp; Analysis)</em>. HKEX.</a></li>
+      <li><a href="https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20260430/12138422-0.PDF" target="_blank">Lygend Resources (2026). <em>2025 Annual Report</em>. HKEX (02245).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8wWymDjG6Br" target="_blank">力勤资源(001246)新股申购详细资料. 凤凰网财经 (2026-09-18).</a></li>
+      <li><a href="https://www.eastfi.com/stock/xg/2026/0917/48523.html" target="_blank">力勤资源001246新股申购指南. 东方财经网 (2026-09-17).</a></li>
+      <li><a href="https://finance.eastmoney.com/a/202609213880327336.html" target="_blank">力勤资源中签号出炉，明日缴款. 东方财富网/每日经济新闻 (2026-09-21).</a></li>
+      <li><a href="https://gmteight.com/content/detail/432834" target="_blank">LYGEND RESOURCE (001246.SZ) opens for subscription. GMT Eight (2026-09-18).</a></li>
+      <li><a href="https://www.webull.com/news/15548892506874880" target="_blank">Liqin Resources (001246.SZ) plans to publicly issue 172.89 million A-shares. Webull/Zhitong Finance (2026-09-09).</a></li>
+      <li><a href="https://finance.sina.com.cn/roll/2026-07-09/doc-inihfihx8583520.shtml" target="_blank">宁波"镍王"IPO过会: 港股上市三年后回A再募40亿元. 华夏时报/新浪财经 (2026-07-09).</a></li>
+      <li><a href="http://basic.10jqka.com.cn/176/HK2245/" target="_blank">力勤资源(HK2245)公司概要及财务指标. 同花顺金融服务网.</a></li>
+      <li><a href="https://www.morningstar.com/stocks/xhkg/02245/quote" target="_blank">Lygend Resources &amp; Technology Co Ltd Class H — Quote &amp; Key Statistics. Morningstar.</a></li>
+      <li><a href="https://www.futunn.com/stock/02245-HK/forecast" target="_blank">力勤资源(02245)分析师评级和目标价. 富途牛牛.</a></li>
+      <li><a href="https://www.cruxinvestor.com/posts/indonesias-quotas-might-backfire-nickel-below-17-000-and-smelters-idle" target="_blank">Indonesia's Quotas Might Backfire: Nickel Below $17,000 and Smelters Idle. Crux Investor (2026-09-03).</a></li>
+      <li><a href="https://www.cruxinvestor.com/posts/nickels-32-000-tonne-deficit-faces-a-reversal-risk-in-2027" target="_blank">Nickel's 32,000-Tonne Deficit Faces a Reversal Risk in 2027. Crux Investor (2026-08-25).</a></li>
+      <li><a href="https://rzzro.com/news-insights/nickel-analysis-may-2026.html" target="_blank">Nickel's two-tier market: why the surplus narrative misses the real supply risk. RZZ Research (2026-05-25).</a></li>
+      <li><a href="https://www.apni.or.id/apni-report/inventori-nikel-global-agustus-2026" target="_blank">Inventori Nikel Global. APNI Report (2026-08-18).</a></li>
+      <li><a href="https://www.apni.or.id/apni-report/agustus-2026" target="_blank">APNI Report Agustus 2026 — Indonesia Nickel Industry. APNI (2026-08-10).</a></li>
+      <li><a href="https://critical-minerals-news.com/top-10-nickel-mining-companies-2026/" target="_blank">Top 10 Nickel Mining Companies in 2026. Critical Minerals News (2026-03-21).</a></li>
+      <li><a href="https://critical-minerals-news.com/top-10-indonesia-nickel-companies/" target="_blank">Indonesia Nickel Companies: Top 10 in 2026. Critical Minerals News (2026-07-31).</a></li>
+      <li><a href="https://wdatahk.aastocks.com/en/stocks/news/aafn-con/NOW.1536807/latest-news/AAFN" target="_blank">LYGEND RESOURCE (02245.HK) Phase II of RKEF Project Fully Reaches Production Capacity. AASTOCKS (2026-08-05).</a></li>
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043001152.pdf" target="_blank">Lygend Resources (2026). <em>Circular: Proposed A-Share IPO and Listing on SZSE Main Board</em>. HKEX.</a></li>
+      <li><a href="http://www.cninfo.com.cn/eipo/index.html?investorCode=I00281" target="_blank">力勤资源(001246) IPO信息查询专区. 巨潮资讯网.</a></li>
+      <li><a href="https://www.lygend.com/tc/about" target="_blank">Lygend Resources — Company Profile &amp; History. lygend.com.</a></li>
+      <li><a href="https://www.hsi.com.hk/eng/indexes/all-indexes/ahpremium" target="_blank">Hang Seng Stock Connect China AH Premium Index (HSAHP). Hang Seng Indexes Company.</a></li>
+      <li><a href="https://www.cnstock.com/commonDetail/783902" target="_blank">港股新观察：从"打折价融资"到"全球化定价". 上海证券报 (2026-09-01).</a></li>
+      <li><a href="https://chinainvestors.xyz/blog/2026-06-09-ah-premium-puzzle-ubs-h-share-discount-arbitrage/" target="_blank">The A-H Premium Puzzle. China Investors Club (2026-06-09).</a></li>
+      <li><a href="https://www.cohonglane.com/p/one-bank-two-prices" target="_blank">One Bank, Two Prices: Why I Buy the Cheaper One. Cohong Lane (2026-08-09).</a></li>
+      <li><a href="https://caifuhao.eastmoney.com/news/20260917133928660966900" target="_blank">力勤资源A股打新，到底能不能赚钱? 东方财富网 (2026-09-17).</a></li>
+      <li><a href="https://caifuhao.eastmoney.com/news/20260910144537417982210" target="_blank">深市主板首单「H回A」力勤资源. 东方财富网 (2026-09-10).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8wYeAJFxsXB" target="_blank">力勤资源回A申购: 5倍PE、24%ROE. 凤凰网财经 (2026-09-19).</a></li>
+      <li><a href="http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12607866&stockid=001246" target="_blank">力勤资源: 投资风险特别公告. 新浪财经 (2026-09-17).</a></li>
+      <li><a href="https://xueqiu.com/1785441490/398703696" target="_blank">印尼资源民族主义抬头. 雪球 (2026-07-06).</a></li>
+      <li><a href="https://finance.sina.com.cn/wm/2026-07-17/doc-iniiefhk7254759.shtml" target="_blank">自付1.1亿元运费拆回全套产线. 反做空一线/新浪财经 (2026-07-17).</a></li>
+      <li><a href="https://news.metal.com/api-guide/newscontent/103948538" target="_blank">SMM Analysis: Indonesia PP No.24/2026 — DSI Takes Control. SMM (2026-06-10).</a></li>
+      <li><a href="https://www.channelnewsasia.com/asia/indonesia-china-business-chamber-letter-prabowo" target="_blank">Indonesia's finance minister defends policies after Chinese firms' complaint. CNA (2026-05-15).</a></li>
+      <li><a href="https://www.itiger.com/news/1156306484" target="_blank">Indonesian Nickel Policies Trigger Rare Collective Protest. Tiger Brokers (2026-05-14).</a></li>
+      <li><a href="https://nickelcorridor.com/insights/wa-2026-07-07/" target="_blank">Policy Winter — Chinese Mining Enterprises in Indonesia's Nickel Sector. Wing Analysis (2026-07-05).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8tjwq73da3R" target="_blank">力勤资源印尼奥比岛40万吨镍产能全面投产. 凤凰网财经 (2026-06-06).</a></li>
+      <li><a href="https://data.eastmoney.com/notices/detail/A25316/AN202606251823843630.html" target="_blank">力勤资源: 发行人及中介机构关于第二轮审核问询函的回复. 东方财富网/深交所 (2026-06-25).</a></li>
+      <li><a href="https://www.gudongtech.com/depth/5674472606450957" target="_blank">力勤资源回复深交所审核问询函. 古东管家/同壁财经 (2026-06-04).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8uaverFlmqs" target="_blank">首发审1过1: 力勤资源91.23%毛利来自海外. 凤凰网财经 (2026-07-08).</a></li>
+      <li><a href="https://www.eccpit.com/news/Y21zcG86MjQ5Nzk" target="_blank">印尼矿产收紧政策对中资企业的影响分析. 中国贸促会/贸企通 (2026-08-03).</a></li>
+      <li><a href="https://www.dehenglaw.com/CN/newscontent/0008/037217/2.aspx" target="_blank">印尼战略资源出口限制新政及中资企业应对策略分析. 德恒律师事务所 (2026-07-24).</a></li>
+      <li><a href="https://furtherasia.com/indonesia-mining-forex-rules-shift-for-foreign-investors/" target="_blank">Indonesia mining forex rules shift for foreign investors. Further Asia (2026-09-17).</a></li>
+      <li><a href="https://rsis.edu.sg/wp-content/uploads/2026/08/CO26182.pdf" target="_blank">The New Politics of Nickel: Chinese Investment in Indonesia. RSIS Commentary, NTU (2026-08-21).</a></li>
+      <li><a href="https://news.ifeng.com/c/8vqyyqH2DBZ" target="_blank">一面释放合作信号，一面收紧资源缰绳. 凤凰网财经 (2026-08-24).</a></li>
+      <li><a href="https://nanyang.xmu.edu.cn/info/1047/38301.htm" target="_blank">谁在炮制"中资撤离印尼"的故事. 厦门大学南洋研究院/星洲日报 (2026-07-27).</a></li>
+      <li><a href="https://dwiantocapital.com/insights/indonesia-downstream-policy/" target="_blank">Indonesia's Downstream Policy and What It Means for Foreign Capital. Dwianto Capital Advisory (2026-06-23).</a></li>
+    </ol>
+
+  </div>
+</body>
+</html>

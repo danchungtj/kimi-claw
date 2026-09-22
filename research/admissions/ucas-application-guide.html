@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UCAS Application Guide for TEHS Students (2027 Entry)</title>
+  <link rel="stylesheet" href="../research.css">
+  <style>
+    /* Hero "Bottom Line" — gold/amber treatment per kimi-claw convention */
+    .hero-bottom-line {
+      background: linear-gradient(135deg, rgba(212, 168, 75, 0.12), rgba(212, 168, 75, 0.04));
+      border-left: 5px solid #d4a84b;
+      border-right: 1px solid rgba(212, 168, 75, 0.25);
+      padding: 1.75rem 1.75rem 1.5rem;
+      border-radius: 0 10px 10px 0;
+      margin: 2rem 0 2.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .hero-bottom-line h2 {
+      margin-top: 0;
+      color: #d4a84b;
+      border: none;
+      padding: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+    .hero-bottom-line p { color: #e6edf3; margin-bottom: 1rem; }
+    .hero-bottom-line p:last-child { margin-bottom: 0; }
+    .hero-bottom-line strong { color: #f0d080; }
+
+    /* Teal callout (key action / insight) */
+    .callout-teal {
+      background: rgba(0, 212, 170, 0.08);
+      border-left: 4px solid #00d4aa;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-teal h3 { margin-top: 0; color: #00d4aa; }
+
+    /* Yellow warning callout */
+    .callout-yellow {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 4px solid #fbbf24;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-yellow h3 { margin-top: 0; color: #fbbf24; }
+
+    /* Red risk callout */
+    .callout-red {
+      background: rgba(248, 113, 113, 0.09);
+      border-left: 4px solid #f87171;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .callout-red h3 { margin-top: 0; color: #f87171; }
+
+    /* Data tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #161b22;
+      color: #d4a84b;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-bottom: 2px solid #d4a84b;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid #21262d;
+      color: #c9d1d9;
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+    tbody tr:hover { background: rgba(0, 212, 170, 0.05); }
+
+    /* Inline link styling */
+    a { color: #00d4aa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* PS question cards */
+    .ps-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-left: 4px solid #d4a84b;
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .ps-card h4 { margin-top: 0; color: #d4a84b; font-size: 1.05rem; }
+    .ps-card .q-label { display: inline-block; background: rgba(212,168,75,0.15); color: #f0d080; font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 4px; margin-bottom: 0.5rem; letter-spacing: 0.05em; }
+
+    /* Steps list */
+    .steps { counter-reset: step; list-style: none; padding-left: 0; }
+    .steps > li { counter-increment: step; position: relative; padding-left: 2.5rem; margin-bottom: 1rem; }
+    .steps > li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 0;
+      width: 1.75rem; height: 1.75rem;
+      background: rgba(0, 212, 170, 0.15);
+      color: #00d4aa;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem;
+    }
+
+    /* Source list */
+    .sources { font-size: 0.85rem; color: #8b949e; }
+    .sources li { margin-bottom: 0.4rem; }
+    .sources a { color: #6cb6ff; }
+
+    /* TL;DR badge */
+    .tldr {
+      display: inline-block; background: rgba(0,212,170,0.15); color: #00d4aa;
+      font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem;
+      border-radius: 4px; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="index.html" class="back-link">&larr; Admissions</a>
+
+    <header>
+      <div class="tag-line">research / admissions / ucas</div>
+      <h1>UCAS: The Complete Application Guide for TEHS Students</h1>
+      <p class="meta">How a Chinese mainland passport holder from Tianjin Experimental High School applies to UK universities through UCAS — the 2026–27 cycle reforms, the new personal statement, Oxbridge deadlines, IELTS submission, and Clearing · 20 sources · September 2026</p>
+    </header>
+
+    <!-- ── HERO BOTTOM LINE ── -->
+    <div class="hero-bottom-line">
+      <h2>&#9733; THE BOTTOM LINE</h2>
+      <p>UCAS is the single portal for all UK undergraduate applications. As a TEHS IB student you submit your application <strong>independently</strong> (TEHS is not a UCAS registered centre), but your counsellor <strong>Daniel Chung</strong> will help you through every step — writing the reference, providing predicted grades, and guiding you on course choices and your personal statement. You write one personal statement that goes to all five choices. Since <strong>2026 entry</strong> the personal statement has been <strong>completely restructured</strong>: instead of one free-form 4,000-character essay, you now answer <strong>three structured questions</strong> (each with a 350-character minimum, 4,000 total). For 2027 entry, the equal-consideration deadline is <strong>13 January 2027</strong> — and a "default reject" mechanism means you must reply to offers on time or lose them automatically.</p>
+      <p><strong>Oxford, Cambridge, and medicine/dentistry/veterinary</strong> have an earlier deadline of <strong>15 October 2026</strong> (18:00 UK time) — only <strong>weeks away</strong> as of September 2026 — and you can only apply to <strong>one</strong> of Oxford or Cambridge, not both. TEHS's IB results (published 6 July 2027) come out <strong>before</strong> UK A-level results day (~13 August 2027), giving you a head start in Clearing if you need it.</p>
+    </div>
+
+    <!-- ── 1. WHAT IS UCAS ── -->
+    <h2 id="what-is-ucas">1. What is UCAS?</h2>
+    <p><a href="https://www.ucas.com/" target="_blank">UCAS</a> (Universities and Colleges Admissions Service) is the centralised application system for almost all undergraduate courses at UK universities. Instead of applying to each university separately, you submit one application through the <a href="https://www.ucas.com/applying" target="_blank">UCAS Hub</a> with up to <strong>five course choices</strong>. All five universities see the same personal statement, the same reference, and the same predicted grades — they do not know which other universities you applied to.</p>
+
+    <div class="callout-teal">
+      <h3>Key facts at a glance</h3>
+      <ul>
+        <li><strong>Max choices:</strong> 5 courses (but max 4 for medicine/dentistry/veterinary — the 5th must be something else)</li>
+        <li><strong>Application fee:</strong> £28.50 for up to 5 choices (2027 cycle)</li>
+        <li><strong>One personal statement</strong> shared across all choices</li>
+        <li><strong>One academic reference</strong> from your counsellor (uploaded via UCAS email link)</li>
+        <li><strong>Predicted grades</strong> provided by your counsellor</li>
+        <li><strong>TEHS IB code:</strong> 001788 — TEHS is an IB World School but <strong>not</strong> a UCAS registered centre; you apply as an individual applicant with counsellor support</li>
+      </ul>
+    </div>
+
+    <!-- ── 2. WHAT'S NEW SINCE 2024 ── -->
+    <h2 id="whats-new">2. What's new: UCAS reforms since 2024</h2>
+    <p>If you have looked at older UCAS guides (pre-2026 entry), several things have changed. The reforms below took effect starting with 2026 entry and are now the standard for your 2027-entry application:</p>
+
+    <table>
+      <thead>
+        <tr><th>Reform</th><th>Old system (pre-2026 entry)</th><th>Current system (2026 entry onwards)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Personal statement</strong></td>
+          <td>One free-form essay, up to 4,000 characters, 47 lines. No structure guidance.</td>
+          <td><strong>Three structured questions</strong>, each with a 350-character minimum. Total remains 4,000 characters. Admissions staff review all three answers as one.</td>
+        </tr>
+        <tr>
+          <td><strong>Equal-consideration deadline</strong></td>
+          <td>29 January (2025 entry)</td>
+          <td>Moved ~2 weeks earlier. For 2027 entry: <strong>13 January 2027</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Default reject (RBD)</strong></td>
+          <td>No automatic mechanism — universities could sit on applications indefinitely.</td>
+          <td><strong>Reject By Default (RBD)</strong>: if a university does not decide by a set date, the application is automatically rejected.</td>
+        </tr>
+        <tr>
+          <td><strong>Default decline (DBD)</strong></td>
+          <td>Applicants could leave offers unanswered without explicit consequence.</td>
+          <td><strong>Decline By Default (DBD)</strong>: if you do not reply to offers by the deadline, the offer is automatically declined.</td>
+        </tr>
+        <tr>
+          <td><strong>Document upload</strong></td>
+          <td>No upload feature — all documents sent separately by email/post.</td>
+          <td><strong>Document upload</strong> in the UCAS application: upload transcripts, IELTS certificates, passport, and visa docs directly. Was Clearing-only for 2026 entry; <strong>available to ALL applicants for 2027 entry</strong> — a significant improvement for international students.</td>
+        </tr>
+        <tr>
+          <td><strong>Clearing Plus</strong></td>
+          <td>Manual search only.</td>
+          <td>Algorithm <strong>matches you to up to 50 courses</strong> based on your application profile. Included in your application fee.</td>
+        </tr>
+        <tr>
+          <td><strong>AI guidance</strong></td>
+          <td>No formal position.</td>
+          <td>UCAS publishes <a href="https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/guide-using-ai-and-chatgpt-your-personal-statement" target="_blank">official AI/ChatGPT guidance</a> — use for brainstorming, not for generating your statement.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>Why the personal statement changed</h3>
+      <p>UCAS research found that the old free-form essay advantaged students who had more support and guidance in crafting a narrative. The three structured questions (<a href="https://www.ucas.com/about-us/news-and-insights/reforming-admissions" target="_blank">source</a>) are designed to "ensure students from all backgrounds better understand the key information universities and colleges want to know." The content expectations are the same — only the format is different. Your answers are still reviewed as a single personal statement.</p>
+    </div>
+
+    <!-- ── 3. NEW PERSONAL STATEMENT ── -->
+    <h2 id="personal-statement">3. The new personal statement: three questions</h2>
+    <p>Source: <a href="https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement-for-2026-entry-onwards" target="_blank">UCAS — How to write your personal statement: 2026 entry onwards</a></p>
+
+    <p>Starting with 2026 entry, the personal statement is split into three questions. Each has a <strong>minimum of 350 characters</strong>; the combined total across all three is <strong>4,000 characters (including spaces)</strong>. You can distribute the 4,000 characters freely — one question might be 2,000 characters and another 800 — as long as each meets the 350 minimum. There is no line limit anymore; only the character counter matters.</p>
+
+    <div class="ps-card">
+      <span class="q-label">Question 1</span>
+      <h4>Why do you want to study this course or subject?</h4>
+      <p>Showcase your <strong>passion and knowledge</strong> of your chosen subject and why it is a good fit for your future ambitions. Talk about:</p>
+      <ul>
+        <li><strong>Motivations:</strong> a role model, a moment, a subject you love and want to pursue</li>
+        <li><strong>Subject knowledge:</strong> a particular area you have researched, a book, an expert, a podcast — evidence of <em>super-curricular</em> activity (outside the classroom)</li>
+        <li><strong>Future plans:</strong> how this course launches your career, or if unsure, what matters to you and how the knowledge helps</li>
+      </ul>
+      <p><em>More examples:</em> personal life experiences, a news article, a YouTube video, a podcast, <a href="https://www.ucas.com/advisers/help-and-training/springpod" target="_blank">subject tasters (Springpod)</a>, understanding the qualities needed to succeed.</p>
+    </div>
+
+    <div class="ps-card">
+      <span class="q-label">Question 2</span>
+      <h4>How have your qualifications and studies helped you to prepare for this course or subject?</h4>
+      <p>Show the <strong>relevant or transferable skills</strong> from your formal education. Focus on what is most recent and relevant:</p>
+      <ul>
+        <li><strong>How your studies relate to the course:</strong> IB subjects, specific modules, even a short online university course</li>
+        <li><strong>Transferable skills:</strong> subjects that built core skills (e.g. Math AA HL for analytical rigour; EE for research writing)</li>
+        <li><strong>Educational achievements:</strong> do not list grades (universities see them elsewhere) — focus on competitions, ambassador roles, the <strong>Extended Essay (EE)</strong>, or <strong>TOK</strong> accomplishments</li>
+      </ul>
+    </div>
+
+    <div class="ps-card">
+      <span class="q-label">Question 3</span>
+      <h4>What else have you done to prepare outside of education, and why are these experiences useful?</h4>
+      <p>This is the <strong>personal/contextual</strong> section. Include anything that demonstrates suitability:</p>
+      <ul>
+        <li><strong>Work experience, employment, or volunteering</strong> — reflect on skills gained</li>
+        <li><strong>Personal life experiences</strong> — challenges overcome, caring responsibilities, resilience</li>
+        <li><strong>Hobbies and extracurriculars:</strong> CAS activities, sports, community work, summer schools</li>
+        <li><strong>Achievements outside school:</strong> club captaincy, musical accomplishments, competitions</li>
+      </ul>
+      <p><em>More examples:</em> Young Enterprise, shadowing, MOOCs, trips to museums/galleries, TED talks, documentaries.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>Practical tips for TEHS students</h3>
+      <ul>
+        <li><strong>Draft outside the UCAS form</strong> (e.g. in a Word doc), then paste in — all formatting is stripped when you paste into UCAS.</li>
+        <li><strong>There is no "right" place</strong> for information — if evidence fits in Q2 or Q3, do not panic. Admissions staff read all three as one statement.</li>
+        <li><strong>Do not repeat</strong> information across questions — use every character wisely.</li>
+        <li><strong>Proofread inside the UCAS form</strong> after pasting — the condensed layout can introduce errors.</li>
+        <li><strong>For TEHS:</strong> Your <strong>EE</strong> is perfect material for Q2 (academic achievement). Your <strong>CAS</strong> log feeds Q3. Your <strong>IB subject choices</strong> (e.g. Math AA HL, Economics HL, Chemistry HL) connect to Q2 transferable skills.</li>
+        <li><strong>For Oxbridge applicants:</strong> your PS should be <strong>final now</strong> — the 15 October deadline is weeks away. For January-deadline applicants: aim for a first draft by <strong>October</strong>, final by <strong>November</strong>. Your counsellor needs time to review.</li>
+      </ul>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>Do's and don'ts (from UCAS)</h3>
+      <p><strong>Do:</strong> talk about why you are a good candidate; be enthusiastic; make it relevant; outline ideas clearly; produce several drafts; ask people you trust for feedback.</p>
+      <p><strong>Don't:</strong> be modest; exaggerate; use quotes or clichés; leave it to the last minute; copy and paste; post it on social media; share with friends/family (except for feedback).</p>
+      <p>&#128221; Download the official <a href="https://www.ucas.com/media/149606/download" target="_blank">Personal statement checklist (PDF, 119 KB)</a>. Subject-specific guides are at <a href="https://www.ucas.com/applying/applying-university/writing-your-personal-statement/2026-personal-statement-guides" target="_blank">UCAS 2026 personal statement guides</a>. Adviser/teacher toolkit: <a href="https://www.ucas.com/advisers/help-and-training/toolkits/personal-statement-toolkit" target="_blank">Personal statement toolkit</a>.</p>
+    </div>
+
+    <!-- ── 4. TIMELINE & DEADLINES ── -->
+    <h2 id="deadlines">4. Application timeline &amp; deadlines</h2>
+    <p>Source: <a href="https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications" target="_blank">UCAS dates and deadlines</a> · <a href="https://www.ucas.com/sites/default/files/adviser-guide-2026.pdf" target="_blank">UCAS Adviser Guide 2026 (PDF)</a> · <a href="http://mtoutiao.xdf.cn/goabroad/202609/15375861.html" target="_blank">新东方 27Fall UCAS guide (Chinese)</a></p>
+
+    <p>These are the key dates for the <strong>2027-entry cycle</strong> (applications submitted September 2026 – January 2027 for September 2027 university start). The <strong>18:00 UK time</strong> cutoff is strict — an application at 18:01 is treated as late. UK time is UTC+0 in winter (GMT) and UTC+1 in summer (BST). For TEHS in Tianjin (UTC+8), that is <strong>02:00 the next day Beijing time</strong> in winter, or <strong>03:00</strong> in summer.</p>
+
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Event</th><th>What it means</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>May 2026</strong></td><td>UCAS Hub registration opens</td><td>You can create your account and start filling in the form. TEHS students register as <strong>individual applicants</strong> (not linked to a centre). Your counsellor will guide you on the process.</td></tr>
+        <tr><td><strong>1 Sep 2026</strong></td><td>Completed applications can be submitted <span style="color:#00d4aa;">&#9758; you are here</span></td><td>The submit button activated on 1 September. You submit directly to UCAS yourself — your counsellor helps you prepare but does not submit for you. The Oxbridge deadline is only <strong>6 weeks away</strong>.</td></tr>
+        <tr><td><strong>15 Oct 2026, 18:00 UK</strong></td><td><span style="color:#f87171;">Oxford, Cambridge, medicine, dentistry, veterinary</span> deadline</td><td>Equal-consideration deadline. Missing it means Oxbridge/medical schools will not consider you. You can still add other choices with a later deadline (up to 5 total).</td></tr>
+        <tr><td><strong>13 Jan 2027, 18:00 UK</strong></td><td>Equal-consideration deadline for most courses</td><td>Applications received by this date are guaranteed equal consideration. After this, universities may still consider you but are not obliged to. <span style="color:#fbbf24;">This is ~2 weeks earlier than the old 29 January deadline.</span></td></tr>
+        <tr><td><strong>25 Feb 2027</strong></td><td>Extra opens</td><td>If you have used all 5 choices and hold no offers (or declined all), you can add one more choice at a time through Extra.</td></tr>
+        <tr><td><strong>30 Jun 2027, 18:00 UK</strong></td><td>Late application cut-off</td><td>Applications received after this date go automatically into <a href="#clearing">Clearing</a>.</td></tr>
+        <tr><td><strong>5 Jul 2027</strong></td><td>Clearing opens</td><td>UCAS Clearing vacancies go live. <strong>IB results day is 6 July</strong> — TEHS students can act immediately.</td></tr>
+        <tr><td><strong>6 Jul 2027</strong></td><td>IB results published</td><td>Your IB Diploma results are released. If you meet your conditional offer, your place is confirmed. If not, you enter Clearing with your results in hand — ahead of UK A-level students.</td></tr>
+        <tr><td><strong>~13 Aug 2027</strong></td><td>UK A-level results day</td><td>Clearing reaches peak volume. Universities make final decisions on conditional offers.</td></tr>
+        <tr><td><strong>23 Sep 2027, 18:00 UK</strong></td><td>Final date for 2027 entry applications</td><td>Last day to submit a new application for 2027 entry.</td></tr>
+        <tr><td><strong>~19–20 Oct 2027</strong></td><td>Last day to add a Clearing choice</td><td>Final deadline to add a Clearing choice in UCAS Hub. Universities have until ~31 Oct to confirm.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-yellow">
+      <h3>The Oxbridge clock is ticking now</h3>
+      <p>As of 20 September 2026, the <strong>15 October 2026</strong> Oxbridge/medicine deadline is only <strong>25 days away</strong>. If you are applying to Oxford, Cambridge, or medicine/dentistry/veterinary, your personal statement must be finalised, your reference coordinated, and your application submitted <strong>now</strong>. TEHS's internal deadline is likely in <strong>late September</strong> — check with Head Counselor Daniel Chung immediately.</p>
+    </div>
+
+    <!-- ── 5. OXFORD & CAMBRIDGE ── -->
+    <h2 id="oxbridge">5. Oxford &amp; Cambridge: the early track</h2>
+    <p>Sources: <a href="https://www.ox.ac.uk/admissions/undergraduate/applying" target="_blank">Oxford — How to apply</a> · <a href="https://www.undergraduate.study.cam.ac.uk/applying" target="_blank">Cambridge — Applying</a> · <a href="special-programs/oxbridge-admissions.html">TEHS Oxbridge research page</a></p>
+
+    <p>Applying to Oxford or Cambridge is fundamentally different from a regular UCAS application. Here is how:</p>
+
+    <table>
+      <thead>
+        <tr><th>Aspect</th><th>Regular UCAS application</th><th>Oxford / Cambridge</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>UCAS deadline</strong></td><td>13 January 2027 (18:00 UK)</td><td><strong>15 October 2026</strong> (18:00 UK) — 3 months earlier</td></tr>
+        <tr><td><strong>Can apply to both?</strong></td><td>Yes — up to 5 choices, any university</td><td><strong>No.</strong> You can only apply to <em>one</em> of Oxford or Cambridge in the same cycle. This is the "one-uni rule."</td></tr>
+        <tr><td><strong>College choice</strong></td><td>Not applicable (most universities are not collegiate)</td><td>You either pick a specific college, or make an <strong>open application</strong> (allocated to a college with fewer direct applicants). Pooling systems redistribute strong candidates from oversubscribed colleges.</td></tr>
+        <tr><td><strong>Admissions tests</strong></td><td>Usually none (some courses require TMUA/ESAT)</td><td>Almost always required. Medicine: <strong>UCAT</strong> (BMAT is discontinued). Sciences/Maths: <strong>ESAT</strong> or <strong>TMUA</strong>. Humanities: <strong>TARA</strong> or subject-specific tests. See <a href="special-programs/oxbridge-admissions.html">our Oxbridge page</a> for details.</td></tr>
+        <tr><td><strong>Interviews</strong></td><td>Mostly optional or by invitation</td><td><strong>Mandatory.</strong> Academic interviews are the core of the Oxbridge admissions decision. Typically in December.</td></tr>
+        <tr><td><strong>Medicine limit</strong></td><td>Up to 4 medicine choices + 1 other</td><td>Same rule applies: max 4 medicine/dentistry/veterinary choices across all 5. Use the 5th for a backup like Biomedical Sciences.</td></tr>
+        <tr><td><strong>Written work</strong></td><td>Rarely required at UCAS stage</td><td>Some courses require <strong>submitted written work</strong> (essays) in addition to the UCAS form, sent directly to the college.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout-red">
+      <h3>If you miss the 15 October deadline</h3>
+      <p>Your application moves into the standard pool. <strong>Oxford and Cambridge do not consider late applications</strong> — there is no extension, no appeal, and no exceptions for technical issues. Most sixth forms set an <strong>internal deadline in late September</strong> to allow time for the reference. Check with <strong>Head Counselor Daniel Chung</strong> (dan.chung@tehsib.com) for TEHS's internal Oxbridge deadline.</p>
+    </div>
+
+    <div class="callout-teal">
+      <h3>TEHS-specific Oxbridge notes</h3>
+      <ul>
+        <li>TEHS offers <strong>Math AA HL/SL</strong> (not Math AI) — this is what Oxford and Cambridge maths/sciences programmes expect.</li>
+        <li><strong>No Geography, History, or Philosophy</strong> at TEHS — limits some Oxbridge humanities combinations. Check course requirements early.</li>
+        <li>Only <strong>Chinese A1</strong> as Language A — acceptable for bilingual diploma, but some Oxford humanities prefer essay-based A1.</li>
+        <li>Mean IB score at TEHS is <strong>29.6</strong>; Oxford/Cambridge typically require <strong>38–42</strong>. Only ~2% of TEHS students score 40+. Be realistic.</li>
+        <li>TEHS already has an <a href="special-programs/oxbridge-admissions.html">Oxbridge research page</a> with test dates (ESAT/TMUA), IB offer ranges, and the 20 July booking trap.</li>
+      </ul>
+    </div>
+
+    <!-- ── 6. TEHS WORKFLOW ── -->
+    <h2 id="tehs-workflow">6. TEHS-specific application workflow</h2>
+    <p>TEHS is an IB World School (code 001788) but is <strong>not a UCAS registered centre</strong>. This means you register and submit your UCAS application <strong>as an individual applicant</strong> — not through a school portal. However, your TEHS counsellor <strong>Daniel Chung</strong> (dan.chung@tehsib.com) will help you at every step: advising on course choices, providing predicted grades, writing the academic reference, and reviewing your personal statement. Here is the step-by-step process:</p>
+
+    <ol class="steps">
+      <li><strong>Register on UCAS Hub</strong> (May–June of your final year). Go to <a href="https://www.ucas.com/" target="_blank">ucas.com</a> → Sign in → Undergraduate. Enter your personal details exactly as they appear on your passport. Since TEHS is <strong>not a UCAS registered centre</strong>, you register as an <strong>individual applicant</strong> — do not search for a school buzzword. Your counsellor will walk you through the form fields.</li>
+      <li><strong>Choose your courses</strong> (up to 5). Search the <a href="https://www.ucas.com/search" target="_blank">UCAS search tool</a> by course name, university, or UCAS code. Double-check that the course name in UCAS matches the university's website — courses change frequently. Pay attention to <strong>entry requirements for IB students</strong>: most UK universities list "IB Diploma: 34–36 points with 6,6,5 at HL" or similar. TEHS counsellor Lisa Zhang can help you check IB-to-A-level equivalencies.</li>
+      <li><strong>Fill in education details.</strong> Enter TEHS as your school, your IB subjects (e.g. Chinese A1 Literature HL, English B HL, Economics HL, Biology SL, Math AA HL, Visual Arts SL), and your <strong>predicted grades</strong> — these are set by your teachers. Official transcripts use <strong>blue seal = predicted, red seal = final</strong>.</li>
+      <li><strong>Write your personal statement</strong> (the <a href="#personal-statement">three new questions</a>). Draft in a separate document, get feedback from counsellor Daniel Chung, and paste into the UCAS form. For Oxbridge (15 Oct deadline) your PS should be <strong>final now</strong>; for the 13 January deadline, aim for a first draft by October and final by November.</li>
+      <li><strong>Reference.</strong> Your counsellor <strong>Daniel Chung</strong> (dan.chung@tehsib.com) writes the academic reference — you do not see it. Because you are applying as an individual, you enter Daniel Chung's details as your referee in the UCAS form; UCAS then emails him a link to upload the reference and predicted grades directly. Give your teachers a "brag sheet" of your achievements in advance so the reference is strong and specific.</li>
+      <li><strong>Pay the fee</strong> (£28.50 for up to 5 choices, 2027 cycle). You pay online by card when you submit. TEHS may subsidise or cover this — check with the counselling office.</li>
+      <li><strong>Submit.</strong> You submit the application yourself in UCAS Hub. Before it goes to UCAS, your referee (Daniel Chung) receives an email link to upload the reference and predicted grades — <strong>your application will not be sent to universities until the reference is complete</strong>, so make sure your counsellor has everything he needs well before the deadline.</li>
+      <li><strong>Track decisions.</strong> Log into <a href="https://www.ucas.com/applying" target="_blank">UCAS Hub</a> to see university decisions. You will receive one of: <em>unconditional offer</em>, <em>conditional offer</em> (depends on your IB results), <em>unsuccessful</em>, or <em>invite to interview</em>. You must reply by deadlines (see <a href="#rbd-dbd">RBD/DBD below</a>).</li>
+      <li><strong>Reply to offers.</strong> Once all decisions are in, you choose a <strong>firm</strong> (first choice) and an <strong>insurance</strong> (backup, usually with lower requirements). Decline the rest. If your IB results meet the firm's conditions, you are in. If not, your insurance may accept you. If neither, you enter <a href="#clearing">Clearing</a>.</li>
+    </ol>
+
+    <div class="callout-red">
+      <h3 id="rbd-dbd">The new RBD / DBD deadlines — do not lose your offer</h3>
+      <p>Since 2026 entry, UCAS has had two automatic mechanisms in place:</p>
+      <ul>
+        <li><strong>Reject By Default (RBD):</strong> If a university does not make a decision by a set date, your application to that university is automatically rejected. You will be notified.</li>
+        <li><strong>Decline By Default (DBD):</strong> If you receive offers but do not reply by the deadline, your offers are <strong>automatically declined</strong>. DBD dates depend on when your last decision was made — typically you have 14 days from your last decision, or longer if all decisions arrive before a certain date. <strong>Check UCAS Hub regularly and set calendar reminders.</strong></li>
+      </ul>
+    </div>
+
+    <div class="callout-yellow">
+      <h3>TEHS no-agents policy</h3>
+      <p>TEHS's school profile is explicit: <strong>"students/parents not allowed to use educational agents for university applications."</strong> Even though you submit your UCAS form yourself, all preparation goes through the TEHS counselling office — Daniel Chung and Lisa Zhang. Do not engage outside agents. UCAS takes application fraud seriously, and misrepresentation can result in your application being withdrawn.</p>
+    </div>
+
+    <!-- ── 7. IELTS & DOCUMENTS ── -->
+    <h2 id="ielts-documents">7. IELTS scores &amp; document submission</h2>
+
+    <h3>7.1 Sending IELTS scores to UK universities</h3>
+    <p>Source: <a href="https://takeielts.britishcouncil.org/results/share-ielts-score" target="_blank">British Council — Sharing your IELTS test report</a> · <a href="https://www.ucas.com/applying/applying-to-university/uploading-documents-to-your-application" target="_blank">UCAS — Uploading documents to your application</a></p>
+
+    <p>At TEHS, <strong>60% of graduates use IELTS</strong> and 40% use TOEFL for their UK applications. As a Chinese mainland passport holder, you will need to prove English proficiency. Most UK universities require <strong>IELTS Academic</strong> (usually overall 6.5–7.5, with minimum component scores). Here is how to send your scores:</p>
+
+    <table>
+      <thead>
+        <tr><th>Method</th><th>How it works</th><th>Cost</th><th>Speed</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Electronic TRF (eTRF)</strong> <em>— recommended</em></td>
+          <td>Log into the <a href="https://ieltsregistration.britishcouncil.org/ttp" target="_blank">British Council Test Taker Portal</a> → Your results &amp; tests → See Full result → Add new organisations → select the country and university → Save. The university verifies via the IELTS TRF Verification Service.</td>
+          <td>Free (up to 10 copies)</td>
+          <td>Instant to 1–3 business days</td>
+        </tr>
+        <tr>
+          <td><strong>Paper TRF (by post)</strong></td>
+          <td>Request an Additional Test Report Form (ATRF) from your test centre. Provide the university's exact mailing address. Some institutions require an original hard copy.</td>
+          <td>Free for first 5; fee per additional copy</td>
+          <td>7–10 working days (international post)</td>
+        </tr>
+        <tr>
+          <td><strong>UCAS document upload</strong> <em>— new for 2027 entry</em></td>
+          <td>Upload your IELTS certificate (PDF/photo) directly into the <a href="https://www.ucas.com/applying/applying-to-university/uploading-documents-to-your-application" target="_blank">Education → English Language</a> section of your UCAS application. <strong>Available to all applicants for 2027 entry</strong> (was Clearing-only in 2026).</td>
+          <td>Free</td>
+          <td>Immediate (uploaded with application)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>IELTS Pro tips for TEHS students</h3>
+      <ul>
+        <li><strong>Nominate universities during IELTS registration</strong> — you can select up to 5 recipients at no cost. Do this before test day if you already know your UCAS choices.</li>
+        <li><strong>IELTS is valid for 2 years</strong> from the test date. Plan your test so the score is valid when universities make decisions (spring of your final year).</li>
+        <li><strong>Do not send scanned personal copies</strong> — universities require official centre-issued TRFs for verification. They will not accept photocopies.</li>
+        <li><strong>Some universities accept the IB English B HL score</strong> (if you scored 5+) in lieu of IELTS. Check each university's English language requirements page — this could save you the test fee.</li>
+        <li>TEHS has its own <a href="language-tests/ielts-test-guide.html">IELTS test guide</a> with test centres, dates, and fees for the Tianjin/Beijing area.</li>
+      </ul>
+    </div>
+
+    <h3>7.2 Transcripts and other documents</h3>
+    <p>TEHS official transcripts are on special letterhead with silver ink, stored in the school safe, and mailed via <strong>DHL directly from the counselling office</strong>. Blue seal = predicted grades; red seal = final grades. You do not handle these yourself.</p>
+
+    <p>For the UCAS document upload (available to all 2027-entry applicants), you can upload:</p>
+    <ul>
+      <li><strong>Education section:</strong> official qualification certificates, translated certificates, transcripts (high school), English language certificates (IELTS, TOEFL, PTE, LanguageCert)</li>
+      <li><strong>Nationality section:</strong> passport, visa documents (international students only). <strong>Passports must be uploaded as clear photos, not scans</strong> (security requirement).</li>
+      <li><strong>Personal details:</strong> name-change documentation if applicable</li>
+    </ul>
+
+    <div class="callout-yellow">
+      <h3>Important: documents cannot be edited after submission</h3>
+      <p>Once your application is submitted to UCAS, <strong>you cannot add or amend uploaded documents</strong>. UCAS and your school cannot view your documents (only filenames). Review everything before submitting. If a university needs more information, they will contact you directly.</p>
+    </div>
+
+    <!-- ── 8. CLEARING ── -->
+    <h2 id="clearing">8. Clearing: the second chance</h2>
+    <p>Sources: <a href="https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing/clearing-guide-for-international-students" target="_blank">UCAS — Clearing guide for international students</a> · <a href="https://www.ucas.com/advisers/help-and-training/toolkits/confirmation-and-clearing-adviser-toolkit/confirmation-and-clearing-the-essentials" target="_blank">UCAS — Confirmation and Clearing essentials</a> · <a href="https://www.ucas.com/media/227126/download" target="_blank">Confirmation and Clearing 2026 complete guide (PDF, 18 MB)</a></p>
+
+    <p>Clearing is UCAS's system for matching applicants to courses that still have places after the main cycle. It runs from <strong>5 July to ~20 October</strong>. You are eligible if any of these apply:</p>
+    <ul>
+      <li>You applied after 30 June (your application goes directly into Clearing)</li>
+      <li>You did not receive any offers</li>
+      <li>You declined all your offers</li>
+      <li>You did not meet the conditions of your firm or insurance choice</li>
+      <li>You changed your mind and want a different course (use "Decline my place" — but secure a new place first; it is not reversible)</li>
+    </ul>
+
+    <div class="callout-teal">
+      <h3>The IB advantage for TEHS students</h3>
+      <p>IB results are published on <strong>6 July 2027</strong> — <strong>before</strong> UK A-level results day (~13 August 2027). This means if you miss your conditional offer, you enter Clearing <strong>with your final grades already in hand</strong>, while most UK applicants are still waiting. You can phone universities, research vacancies, and even hold informal verbal offers before the Clearing rush peaks on A-level results day. However, <strong>universities will not formally confirm Clearing choices during the results embargo</strong> (~1 week before A-level results day). Use the head start for research and phone calls, not for finalising.</p>
+    </div>
+
+    <h3>Clearing step-by-step</h3>
+    <ol class="steps">
+      <li><strong>Check your UCAS Hub status</strong> — it should show "You are in Clearing" with your Clearing number. If you want to leave your firm choice, use the "Decline my place" button (only after securing a new place).</li>
+      <li><strong>Search Clearing vacancies</strong> at <a href="https://digital.ucas.com/search" target="_blank">UCAS search</a> — filter by subject, region, and entry requirements. Use <strong>Clearing Plus</strong> ("My matches" button in UCAS Hub) to see algorithm-matched courses (up to 50 suggestions).</li>
+      <li><strong>Phone the university directly.</strong> Clearing places are confirmed by phone, not online. Have ready: your UCAS Personal ID, Clearing number, final IB grades (or predicted), IELTS score, the exact course code, and a 30-second answer to "Why this course?"</li>
+      <li><strong>Get verbal permission.</strong> If the university wants you, they will say "Add us as your Clearing choice." You can hold multiple informal verbal offers but only <strong>one Clearing choice in UCAS Hub at a time</strong>.</li>
+      <li><strong>Add the choice in UCAS Hub</strong> within the deadline they give you (usually 24–48 hours). The university then confirms formally.</li>
+      <li><strong>Visa and CAS.</strong> Once you accept a Clearing offer, the university issues a <strong>CAS (Confirmation of Acceptance for Studies)</strong>. Apply for your UK Student visa immediately — processing takes ~3 weeks. Use the Priority service (£500) or Super Priority (£1,000) in August–September peak season. See <a href="counselor-reference/student-visas.html">our visa guide</a>.</li>
+    </ol>
+
+    <div class="callout-yellow">
+      <h3>Clearing for international students — what's different</h3>
+      <ul>
+        <li><strong>Extra documents:</strong> passport, IELTS/English certificate, financial evidence (bank statements), and visa info — on top of your academic results</li>
+        <li><strong>Tighter timeline:</strong> after firming a place, the university must issue a CAS and you must get a Student visa (~3 weeks). Do not treat the October Clearing deadline as realistic — aim to secure a place by <strong>late August</strong> at the latest if you need a visa</li>
+        <li><strong>Earlier results:</strong> IB results (6 July) give you a head start before UK A-level results (14 August)</li>
+        <li><strong>Document upload:</strong> for 2026, Clearing direct applicants can upload documents (passport, transcripts, IELTS) directly into UCAS — a major improvement for international students</li>
+      </ul>
+      <p>UCAS also has a <strong>Clearing guide in Mandarin</strong> — look for the "Read our Clearing guide in Mandarin" link on the <a href="https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing/clearing-guide-for-international-students" target="_blank">international Clearing page</a>. Watch the <a href="https://www.youtube.com/watch?v=-NLNSqfiHh4" target="_blank">UCAS YouTube video: Clearing for international students</a>.</p>
+    </div>
+
+    <div class="callout-red">
+      <h3>Do not accept the first offer blindly</h3>
+      <p>Clearing creates urgency, but a place is only valuable if it is the right place. Check the course modules, university location, tuition fees, accommodation, and whether the university can complete its international CAS process in time for your visa. <strong>Ask before accepting.</strong></p>
+    </div>
+
+    <!-- ── 9. CHINESE RESOURCES ── -->
+    <h2 id="chinese-resources">9. Chinese-language resources (中文资源)</h2>
+    <p>For students and parents who prefer to read in Chinese, the following resources cover UCAS in Mandarin:</p>
+
+    <table>
+      <thead>
+        <tr><th>Resource</th><th>Language</th><th>Covers</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing/clearing-guide-for-international-students" target="_blank">UCAS Clearing 国际学生指南（中文版）</a></td>
+          <td>Mandarin</td>
+          <td>Official UCAS Clearing guide translated to Chinese — covers the full Clearing process for international students</td>
+        </tr>
+        <tr>
+          <td><a href="https://qiantum.xdf.cn/news/hangzhou_8052139.shtml" target="_blank">新东方前途出国 — UCAS 2026申请全攻略</a></td>
+          <td>Mandarin</td>
+          <td>Comprehensive Chinese-language walkthrough of the 2026 UCAS cycle: the three PS reform questions, earlier deadlines, RBD/DBD mechanisms, timeline, Extra and Clearing</td>
+        </tr>
+        <tr>
+          <td><a href="http://mtoutiao.xdf.cn/goabroad/202609/15375861.html" target="_blank">新东方网 — 27Fall英国本科UCAS已开启申请递交</a></td>
+          <td>Mandarin</td>
+          <td>2027-entry UCAS cycle guide in Chinese — key dates (15 Oct 2026, 13 Jan 2027), new document upload feature, application data showing 38,000 mainland Chinese applicants (+12% YoY)</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.ucas.com/sites/default/files/adviser-guide-2026.pdf" target="_blank">UCAS Adviser Guide 2026 (PDF)</a></td>
+          <td>English (official)</td>
+          <td>The operational guide for UCAS registered centres — useful reference for TEHS counsellors even though TEHS is not a registered centre. Covers references, the embargo, and Clearing</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout-teal">
+      <h3>Key UCAS terminology in Chinese (术语对照)</h3>
+      <ul>
+        <li><strong>UCAS Hub</strong> — UCAS申请系统/中心</li>
+        <li><strong>Personal Statement (PS)</strong> — 个人陈述</li>
+        <li><strong>Predicted grades</strong> — 预估成绩</li>
+        <li><strong>Reference</strong> — 推荐信</li>
+        <li><strong>Conditional offer</strong> — 有条件录取</li>
+        <li><strong>Unconditional offer</strong> — 无条件录取</li>
+        <li><strong>Firm choice</strong> — 第一志愿（确认志愿）</li>
+        <li><strong>Insurance choice</strong> — 保底志愿</li>
+        <li><strong>Extra</strong> — 补申阶段</li>
+        <li><strong>Clearing</strong> — 补录</li>
+        <li><strong>Equal consideration</strong> — 平等考虑</li>
+        <li><strong>CAS</strong> — 录取确认函（用于签证）</li>
+        <li><strong>RBD (Reject By Default)</strong> — 默认拒录</li>
+        <li><strong>DBD (Decline By Default)</strong> — 默认放弃</li>
+      </ul>
+    </div>
+
+    <!-- ── 10. SOURCES ── -->
+    <h2 id="sources">10. Sources &amp; further reading</h2>
+    <ol class="sources">
+      <li><a href="https://www.ucas.com/" target="_blank">UCAS — Home</a></li>
+      <li><a href="https://www.ucas.com/applying" target="_blank">UCAS — Applying to university</a></li>
+      <li><a href="https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement-for-2026-entry-onwards" target="_blank">UCAS — How to write your personal statement: 2026 entry onwards</a></li>
+      <li><a href="https://www.ucas.com/advisers/help-and-training/toolkits/personal-statement-toolkit" target="_blank">UCAS — Personal statement toolkit (adviser)</a></li>
+      <li><a href="https://www.ucas.com/about-us/news-and-insights/reforming-admissions" target="_blank">UCAS — Reforming admissions (background on PS reform)</a></li>
+      <li><a href="https://www.ucas.com/applying/applying-to-university/dates-and-deadlines-for-uni-applications" target="_blank">UCAS — Dates and deadlines</a></li>
+      <li><a href="https://www.ucas.com/sites/default/files/adviser-guide-2026.pdf" target="_blank">UCAS — Adviser Guide 2026 (PDF)</a></li>
+      <li><a href="https://www.ucas.com/applying/applying-to-university/uploading-documents-to-your-application" target="_blank">UCAS — Uploading documents to your application</a></li>
+      <li><a href="https://www.ucas.com/applying/after-you-apply/clearing-and-results-day/what-is-clearing/clearing-guide-for-international-students" target="_blank">UCAS — Clearing guide for international students</a></li>
+      <li><a href="https://www.ucas.com/advisers/help-and-training/toolkits/confirmation-and-clearing-adviser-toolkit/confirmation-and-clearing-the-essentials" target="_blank">UCAS — Confirmation and Clearing: the essentials</a></li>
+      <li><a href="https://www.ucas.com/media/227126/download" target="_blank">UCAS — Confirmation and Clearing 2026 complete guide (PDF, 18 MB)</a></li>
+      <li><a href="https://www.ucas.com/media/149606/download" target="_blank">UCAS — Personal statement checklist (PDF, 119 KB)</a></li>
+      <li><a href="https://www.ucas.com/applying/applying-university/writing-your-personal-statement/2026-personal-statement-guides" target="_blank">UCAS — 2026 personal statement guides (subject-specific)</a></li>
+      <li><a href="https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/guide-using-ai-and-chatgpt-your-personal-statement" target="_blank">UCAS — AI and ChatGPT guidance for personal statements</a></li>
+      <li><a href="https://www.ucas.com/advisers/help-and-training/springpod" target="_blank">UCAS — Springpod subject tasters (virtual work experience)</a></li>
+      <li><a href="https://www.ucas.com/search" target="_blank">UCAS — Course search tool</a> · <a href="https://digital.ucas.com/search" target="_blank">Clearing search</a></li>
+      <li><a href="https://www.ucas.com/event/465636" target="_blank">UCAS — 15 October Oxbridge/medicine key date (annual; 2026-entry example)</a></li>
+      <li><a href="https://www.ox.ac.uk/admissions/undergraduate/applying" target="_blank">University of Oxford — How to apply</a></li>
+      <li><a href="https://www.undergraduate.study.cam.ac.uk/applying" target="_blank">University of Cambridge — Applying</a></li>
+      <li><a href="https://takeielts.britishcouncil.org/results/share-ielts-score" target="_blank">British Council — Sharing your IELTS test report</a></li>
+      <li><a href="https://ieltsregistration.britishcouncil.org/ttp" target="_blank">British Council — IELTS Test Taker Portal</a></li>
+      <li><a href="https://www.youtube.com/watch?v=-NLNSqfiHh4" target="_blank">UCAS YouTube — Clearing for international students</a></li>
+      <li><a href="https://qiantum.xdf.cn/news/hangzhou_8052139.shtml" target="_blank">新东方前途出国 — UCAS 2026申请全攻略（中文）</a></li>
+      <li><a href="http://mtoutiao.xdf.cn/goabroad/202609/15375861.html" target="_blank">新东方网 — 27Fall英国本科UCAS申请指南（中文）</a></li>
+      <li><a href="tehs-school-profile.md">TEHS School Profile (internal reference)</a> — IB code 001788, counsellor contacts, transcript/security procedures</li>
+    </ol>
+
+    <hr style="margin: 2.5rem 0 1rem; border: none; border-top: 1px solid #30363d;">
+    <p style="font-size: 0.8rem; color: #6e7681;">This guide is maintained for TEHS students. For personal application advice, contact Head Counselor <strong>Daniel Chung</strong> (dan.chung@tehsib.com) or IB DP Coordinator <strong>Lu Gan</strong> (lgan@tehsib.com). See also: <a href="countries/uk-mainland-admissions.html">UK mainland admissions</a>, <a href="special-programs/oxbridge-admissions.html">Oxbridge admissions</a>, <a href="language-tests/ielts-test-guide.html">IELTS test guide</a>, <a href="counselor-reference/documents-and-transcripts.html">transcripts &amp; docs</a>, <a href="counselor-reference/student-visas.html">student visas</a>.</p>
+
+  </div>
+</body>
+</html>
