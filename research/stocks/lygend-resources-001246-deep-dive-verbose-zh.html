@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>力勤资源 (001246.SZ) — IPO深度分析（详细版）</title>
+  <style>
+    @font-face {
+      font-family: 'SimKai';
+      src: url('../../fonts/simkai.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'SimKai', 'KaiTi', 'STKaiti', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-block;
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+    .back-link:hover { color: #00d4aa; }
+    .lang-toggle {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .lang-toggle a {
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.875rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+    }
+    .lang-toggle a:hover { color: #00d4aa; }
+    .lang-toggle a.active {
+      background: rgba(0, 212, 170, 0.2);
+      color: #00d4aa;
+    }
+    .verbose-link {
+      font-size: 0.8rem;
+      color: #8b949e;
+      text-decoration: none;
+      border: 1px solid #30363d;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+    .verbose-link:hover { color: #d4a84b; border-color: #d4a84b; }
+    .post-date {
+      font-size: 0.875rem;
+      color: #8b949e;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    h1 {
+      margin-top: 0.5rem;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #e6edf3;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #e6edf3;
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 0.5rem;
+    }
+    h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    p { margin-bottom: 1.5rem; }
+    a { color: #58a6ff; }
+    .meta {
+      color: #8b949e;
+      font-size: 0.875rem;
+      margin-bottom: 2rem;
+    }
+    .exec-summary {
+      background: #161b22;
+      border: 1px solid #00d4aa;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .exec-summary h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      color: #00d4aa;
+      border: none;
+      padding: 0;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0 0.3rem;
+    }
+    .stat-chip {
+      background: rgba(0, 212, 170, 0.1);
+      color: #00d4aa;
+      padding: 0.3rem 0.75rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+    .stat-chip.red {
+      background: rgba(248, 81, 73, 0.1);
+      color: #f85149;
+    }
+    .stat-chip.yellow {
+      background: rgba(210, 153, 34, 0.1);
+      color: #d29a22;
+    }
+    .stat-chip.purple {
+      background: rgba(168, 85, 247, 0.1);
+      color: #a855f7;
+    }
+    .highlight {
+      background: rgba(88, 166, 255, 0.1);
+      border-left: 3px solid #58a6ff;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .warning {
+      background: rgba(251, 191, 36, 0.1);
+      border-left: 3px solid #fbbf24;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .danger {
+      background: rgba(248, 81, 73, 0.1);
+      border-left: 3px solid #f85149;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .success {
+      background: rgba(35, 197, 94, 0.1);
+      border-left: 3px solid #23c55e;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 100%);
+      border: 2px solid #d4a84b;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 2rem 0;
+    }
+    .hero-box h2 {
+      color: #d4a84b;
+      border: none;
+      padding: 0;
+      margin: 0 0 1rem;
+      font-size: 1.4rem;
+    }
+    .hero-box p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #21262d;
+    }
+    th {
+      background: #161b22;
+      font-weight: 600;
+      color: #e6edf3;
+    }
+    tr:hover { background: rgba(88, 166, 255, 0.05); }
+    ul, ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+    }
+    li { margin-bottom: 0.5rem; }
+    .references {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 2px solid #21262d;
+    }
+    .references li {
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: #8b949e;
+    }
+    .price-banner {
+      background: linear-gradient(135deg, #161b22 0%, #1f2937 100%);
+      border: 1px solid #00d4aa;
+      border-radius: 12px;
+      padding: 2rem;
+      margin: 1.5rem 0;
+      text-align: center;
+    }
+    .price-banner .label {
+      font-size: 0.875rem;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .price-banner .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #00d4aa;
+      margin: 0.5rem 0;
+    }
+    .price-banner .sub {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #58a6ff;
+    }
+    .price-banner .entry {
+      font-size: 0.875rem;
+      color: #8b949e;
+      margin-top: 0.5rem;
+    }
+    .decision-box {
+      background: #161b22;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .decision-box h3 {
+      margin-top: 0;
+      color: #a855f7;
+    }
+    .quote {
+      background: #161b22;
+      border-left: 3px solid #a855f7;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 6px 6px 0;
+      font-style: italic;
+    }
+    .quote-author {
+      color: #a855f7;
+      font-style: normal;
+      margin-top: 0.5rem;
+      display: block;
+    }
+    .flow-diagram {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.9rem;
+      line-height: 2;
+      overflow-x: auto;
+    }
+    .flow-diagram .arrow { color: #d4a84b; }
+    .flow-diagram .label-flow { color: #00d4aa; font-weight: bold; }
+    .flow-diagram .note { color: #8b949e; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html" class="back-link">&larr; 股票索引</a>
+      <div class="lang-toggle">
+        <a href="lygend-resources-001246-deep-dive-verbose.html">English</a>
+        <a href="lygend-resources-001246-deep-dive-verbose-zh.html" class="active">中文</a>
+      </div>
+      <a href="lygend-resources-001246-deep-dive-zh.html" class="verbose-link">&#9889; 中文精简版</a>
+      <a href="lygend-resources-001246-deep-dive.html" class="verbose-link">&#9889; English 精简版</a>
+      <span class="post-date">2026年9月 &middot; IPO深度分析（详细版）</span>
+    </div>
+
+    <h1>力勤资源 (001246.SZ)</h1>
+    <div class="meta">深交所主板 &middot; 镍产业链 &middot; A+H双上市 &middot; IPO业务深度分析</div>
+
+    <div class="price-banner">
+      <div class="label">您的IPO中签</div>
+      <div class="price">500股 @ &yen;21.23</div>
+      <div class="sub">总投入：&yen;10,615</div>
+      <div class="entry">发行市盈率：12.98倍 &middot; 行业市盈率：26.08倍 &middot; 保荐人：中金公司 &middot; 9月22日缴款（T+2）</div>
+    </div>
+
+    <div class="exec-summary">
+      <h2>持仓一览</h2>
+      <p>您中签了<strong>500股，&yen;21.23/股</strong>（合计&yen;10,615）。A股上市日期尚未公布——<strong>今日（9月22日）</strong>为缴款截止日。此次为深交所主板IPO，而该公司自2022年12月起已在香港上市（02245.HK）。</p>
+      <div class="stats-row">
+        <span class="stat-chip">中签：500股</span>
+        <span class="stat-chip">成本：&yen;21.23/股</span>
+        <span class="stat-chip">总投入：&yen;10,615</span>
+        <span class="stat-chip">发行市盈率：12.98倍</span>
+        <span class="stat-chip purple">港股市盈率：约5.5倍</span>
+        <span class="stat-chip yellow">行业市盈率：26.08倍</span>
+      </div>
+    </div>
+
+    <div class="hero-box">
+      <h2>&#9733; 核心结论</h2>
+      <p>力勤资源是<strong>中国最大的镍矿贸易商</strong>，也是<strong>全球第二大HPAL生产商</strong>，在印尼奥比岛拥有年产40万吨金属镍的产能。营收从2023年的213亿元增长至2025年的403亿元（近乎两倍）；2026年上半年净利润同比激增92%。公司盈利、增长且战略性地卡位于"镍——动力电池"供应链之中。</p>
+      <p style="margin-top:1rem;">然而，A股&yen;21.23的发行价对应<strong>12.98倍市盈率</strong>，约为<strong>港股5.5倍市盈率的2.4倍</strong>。您为同一家公司支付了显著的A-H溢价。相对于A股行业平均（26.08倍），此次IPO定价尚属合理，但问题在于：是A股市场热情会在上市首日将其推高，还是港股折价与镍市结构性过剩会封死上行空间？</p>
+    </div>
+
+    <!-- ============ 估值与决策（第1-6节） ============ -->
+
+    <h2>1. A+H估值对比</h2>
+
+    <p>这是您做投资决策最重要的一节。力勤已在香港上市，A股IPO只是让您以不同的价格买入同一家公司。</p>
+
+    <div class="exec-summary">
+      <h2>A股溢价</h2>
+      <table style="margin:0;">
+        <tr>
+          <th>指标</th>
+          <th>A股 (001246.SZ)</th>
+          <th>H股 (02245.HK)</th>
+          <th>A股溢价</th>
+        </tr>
+        <tr>
+          <td>股价</td>
+          <td>&yen;21.23（发行价）</td>
+          <td>HK$17.13（约&yen;15.6）</td>
+          <td class="stat-chip yellow">+36%</td>
+        </tr>
+        <tr>
+          <td>市盈率（TTM，2025年盈利）</td>
+          <td>12.98倍（发行）</td>
+          <td>约5.5倍</td>
+          <td class="stat-chip red">+136%</td>
+        </tr>
+        <tr>
+          <td>市净率</td>
+          <td>约2.9倍</td>
+          <td>约1.64倍</td>
+          <td class="stat-chip yellow">+77%</td>
+        </tr>
+        <tr>
+          <td>总市值</td>
+          <td>约&yen;367亿（上市后）</td>
+          <td>约&yen;243亿（HK$267亿）</td>
+          <td class="stat-chip yellow">+51%</td>
+        </tr>
+        <tr>
+          <td>股息率</td>
+          <td>约2.8%（估算）</td>
+          <td>约4.1%</td>
+          <td class="stat-chip red">更低</td>
+        </tr>
+        <tr>
+          <td>行业市盈率</td>
+          <td colspan="2">26.08倍（有色金属冶炼）</td>
+          <td>&mdash;</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="highlight">
+      <strong>这意味着什么：</strong>您正在以<strong>136%的市盈率溢价</strong>（相对港股）买入<em>完全相同的一家公司</em>。A股12.98倍的市盈率只有行业平均26.08倍的一半——所以在A股语境下它看起来"便宜"。但港股市场只给这家公司5.5倍市盈率，这暗示着要么（a）港股严重低估了力勤，要么（b）A股发行价定得偏高。
+    </div>
+
+    <p><strong>溢价存在的原因：</strong></p>
+    <ul>
+      <li>A股投资者进入港股受限（资本管制）</li>
+      <li>A股市场流动性更好，散户参与度更高</li>
+      <li>"镍概念"与"动力电池供应链"叙事在中国享有估值溢价</li>
+      <li>香港中小市值资源股存在结构性折价</li>
+      <li>港股股价的崩盘史（HK$15.80 &rarr; HK$3.95）给机构留下了心理阴影</li>
+    </ul>
+
+    <h3>港股分析师观点</h3>
+    <p>共有两位分析师覆盖这家港股公司，均给予"买入"或"强烈买入"评级，12个月一致目标价为<strong>HK$27.56</strong>（当前为HK$17.13）。若达成，较港股现价有+61%的上行空间——但按市盈率口径衡量，仍低于A股发行价。</p>
+
+    <h2>2. A+H套利问题 &mdash; 两个价格能赚钱吗？</h2>
+
+    <p>这是您这笔投资最重要的结构性问题。同一家公司在两个交易所以两个不同价格交易，您能利用这个价差吗？简短回答是<strong>不能</strong>——但理解<em>为什么不能</em>，就足以告诉您这笔A股中签的上行与下行空间全貌。</p>
+
+    <h3>为什么同一家公司会有两个价格</h3>
+
+    <p>一家中国公司可以同时在中国内地交易所（上海或深圳，以人民币计价）和香港交易所（以港币计价）上市，分别称为<strong>A股</strong>和<strong>H股</strong>。尽管两者代表的是完全相同的底层生意——同样的分红、同样的投票权、同样的公司治理——这两类股票的交易价格却不同。这不是暂时性的故障，这种状态已经持续了二十多年。</p>
+
+    <div class="flow-diagram">
+      <span class="label-flow">结构性割裂</span>
+      <br><br><strong>A股（内地）</strong> &nbsp; 中登公司结算 &middot; 人民币 &middot; 约80%为散户 &middot; 资本管制导致资金无法出境
+      <br><strong>H股（香港）</strong> &nbsp; 香港结算（CCASS） &middot; 港币 &middot; 机构主导 &middot; 对全球资本开放
+      <br><br><span class="arrow">&harr;</span> <span class="note">不存在转换机制。A股无法换成H股，H股也无法换成A股。两类股票在法律上是分属不同结算体系的独立证券。</span>
+      <br><br><span class="note">沪深港通（2014年开通）允许跨境交易，但内地散户需满足50万元人民币的最低资产门槛——这排除了约90%的散户账户。而且即使通过互联互通，您也是按当地价格买入，并不能套取价差。</span>
+    </div>
+
+    <div class="danger">
+      <strong>套利并不存在。</strong>真正的套利需要买入便宜的一方、做空昂贵的一方，然后等待价格收敛。但A股与H股无法互相转换——它们分处于互不兼容的独立结算体系之中。您不能交付H股来了结A股空头，反之亦然。由于没有任何机制强制价差收敛，这个价差可以无限期存在。正如一位投资者所说："二十年来，这个价差拒绝收敛，穿越了股灾、改革和一场大流行病。"
+    </div>
+
+    <h3>恒生沪深港通AH股溢价指数 &mdash; 力勤所处位置</h3>
+
+    <p><a href="https://www.hsi.com.hk/eng/indexes/all-indexes/ahpremium" target="_blank">恒生沪深港通AH股溢价指数（HSAHP）</a>追踪约150家A+H两地上市公司的A股相对H股的加权平均溢价。指数读数120意味着A股平均比H股贵20%。</p>
+
+    <table>
+      <tr>
+        <th>时点</th>
+        <th>HSAHP点位</th>
+        <th>含义</th>
+      </tr>
+      <tr><td>峰值（2024年2月）</td><td>157.89</td><td>A股平均较H股溢价58%</td></tr>
+      <tr><td>2025年末</td><td>123.46</td><td>溢价23.5%</td></tr>
+      <tr><td>2026年4月</td><td>117.44</td><td>溢价17.4%（五年低位）</td></tr>
+      <tr><td>2026年8月</td><td>约122</td><td>溢价约22%</td></tr>
+      <tr><td><strong>力勤（2026年9月）</strong></td><td><strong>不适用（刚上市）</strong></td><td><strong>股价溢价47% / 市盈率溢价141%</strong></td></tr>
+    </table>
+
+    <div class="warning">
+      <strong>力勤的溢价是市场平均水平的2倍。</strong>以发行价&yen;21.23对港股价折算值约&yen;14.42计算，力勤A股相对H股溢价<strong>47%</strong>。而A-H市场整体平均溢价约为20-22%。力勤的溢价超过平均水平的两倍——这意味着相较多数两地上市公司，其A股相对港股的定价更贵。
+    </div>
+
+    <p>截至2026年8月，<strong>155对两地上市股票中有128对</strong>的H股较A股折价逾20%。仅有极少数H股股价<em>高于</em>A股（多为科技股，如宁德时代，其港股反而更贵）。力勤完全落在典型模式之中——A股溢价，且处于溢价区间的高端。</p>
+
+    <h3>溢价正在收敛 &mdash; 但速度缓慢</h3>
+
+    <p>HSAHP已从约158点（2024年2月）降至约120点（2026年中），这一显著收敛由三股力量驱动：</p>
+    <ul>
+      <li><strong>南向资金：</strong>内地资金通过互联互通流入香港，2025年达到日均1210亿港元（为2024年成交量的2.5倍），推高了H股价格</li>
+      <li><strong>AI轮动：</strong>2026年内地投资者开始转向境内A股AI/半导体标的，略微逆转了资金流向</li>
+      <li><strong>H股价值重估：</strong>DeepSeek之后，全球投资者对中资资产的关注度提升，收窄了H股身上的"中国折价"</li>
+    </ul>
+
+    <p>但即便降到120点，两地上市公司的平均价差仍有20%。而且这轮收敛在2026年已陷入停滞，指数在117-124之间震荡。</p>
+
+    <h3>您这笔A股投资的三种情景</h3>
+
+    <p>关键问题在于：有了港股这个锚，A股上市后股价大致会怎么走？以下基于不同估值框架给出三种情景：</p>
+
+    <div class="decision-box">
+      <h3>情景A：A股向港股估值收敛（熊市情形）</h3>
+      <p>若A股股价向港股约5.5倍市盈率（对应2025年盈利，每股收益&yen;1.84）收敛：</p>
+      <p style="font-size:1.2rem;color:#f85149;font-weight:700;">目标价：约&yen;10.1/股（较&yen;21.23下跌52%）</p>
+      <p>这是最坏情形。它需要A股市场彻底失去热情，并像港股市场那样给力勤定价。虽然首日不太可能出现（IPO需求 + 流通盘有限），但它代表了根本性风险：<strong>您为同样的现金流支付了2.4倍于港股的估值。</strong></p>
+    </div>
+
+    <div class="decision-box">
+      <h3>情景B：A股按可比行业市盈率交易（牛市情形）</h3>
+      <p>A股镍/电池材料同业公司的估值要高得多：</p>
+      <table style="margin:0.5rem 0;">
+        <tr><th>A股同业</th><th>市盈率（TTM）</th></tr>
+        <tr><td>华友钴业 (603799.SH)</td><td>约24-28倍</td></tr>
+        <tr><td>中伟股份 (300919.SZ)</td><td>约18倍</td></tr>
+        <tr><td>格林美 (002340.SZ)</td><td>约12倍</td></tr>
+        <tr><td><strong>行业平均（深交所）</strong></td><td><strong>26.08倍</strong></td></tr>
+      </table>
+      <p>若市场以A股同业的<em>低端</em>（12-15倍）估值力勤，对应2026年预期盈利（归母净利润预计&yen;36亿，摊薄后每股收益约&yen;2.08）：</p>
+      <p style="font-size:1.2rem;color:#23c55e;font-weight:700;">目标价：&yen;25-31/股（较&yen;21.23上涨18-46%）</p>
+      <p>按行业平均26倍计算：&yen;54/股（+154%）。这仅是理论值——力勤是大宗商品生产商，而非高成长科技股。但它说明若情绪走强，A股市场<em>仍有</em>重估空间。</p>
+    </div>
+
+    <div class="decision-box">
+      <h3>情景C：温和A股溢价延续（基准情形）</h3>
+      <p>HSAHP平均水平约为20%。若力勤A股较港股价格回落至20-30%的溢价（而非当前的47%）：</p>
+      <p style="font-size:1.2rem;color:#fbbf24;font-weight:700;">目标价：&yen;17-19/股（较&yen;21.23下跌10-20%）</p>
+      <p>这假设部分收敛——A股溢价从47%收窄至更典型的20-30%，但不完全消失。港股价格也可能上涨（分析师目标价HK$27.56，+61%），这会在溢价压缩的同时把A股往上拉。</p>
+    </div>
+
+    <h3>"少数股东权益"陷阱</h3>
+
+    <div class="warning">
+      <strong>&#9888; 大多数投资者会忽略的关键细节：</strong>力勤最赚钱的两家子公司并非<strong>全资持有</strong>。
+      <ul style="margin-top:0.75rem;">
+        <li><strong>HPL（HPAL湿法）：</strong>力勤仅持股<strong>29.54%</strong>。2025年净利润：&yen;21.4亿。其中仅&yen;6.31亿归属力勤母公司股东。</li>
+        <li><strong>ONC（RKEF火法）：</strong>力勤持股<strong>60%</strong>。2025年净利润：&yen;21.5亿。其中&yen;12.9亿归属母公司。</li>
+        <li><strong>子公司利润合计：</strong>&yen;42.9亿。归属母公司金额：<strong>&yen;19.2亿</strong>——不足一半。</li>
+      </ul>
+      <p style="margin-top:0.5rem;">这就是为什么合并净利润为&yen;47.5亿，而<strong>归母净利润仅&yen;28.6亿</strong>。剩余的&yen;18.9亿是少数股东权益。计算市盈率时，必须使用归母口径——您买入市值只买到母公司所占的那部分利润，而非全部合并利润。</p>
+    </div>
+
+    <h3>看涨理由：为什么A股可能跑赢港股</h3>
+
+    <p>尽管存在溢价，仍有一些结构性理由支撑A股走出比"港股+溢价"简单计算更高的价格：</p>
+
+    <ul>
+      <li><strong>A股稀缺性：</strong>力勤是A股<em>唯一</em>上市的纯正镍产业链公司。华友钴业和格林美是带镍业务敞口的电池材料公司；而力勤是带电池材料敞口的镍公司。定位不同。</li>
+      <li><strong>"镍=电动车"叙事：</strong>A股散户偏爱清洁能源供应链故事。镍是"连接印尼与宁德时代电池的那款金属"——对于那些无法便捷买入印尼或港股标的的国内投资者而言，这是一个有吸引力的叙事。</li>
+      <li><strong>深交所主板首日机制：</strong>主板IPO上市首日设有<strong>44%的涨跌幅限制</strong>（科创板则无限制）。若需求超过供给，股价会封在涨停板并维持不动——形成可以延续数日的"涨停级联"。</li>
+      <li><strong>港股可能被结构性低估：</strong>港股5.5倍市盈率反映的是香港中小市值股票的流动性不足（日均成交约3000万港元）、"技术性离婚"的治理隐忧，以及香港市场对资源股的普遍冷淡。这些因素都不影响A股。如果港股确实定价过低，那么A股的"溢价"就没有看起来那么高。</li>
+      <li><strong>2026年上半年盈利动能：</strong>2026年上半年净利润同比激增92%。若股票在10月初上市，而上半年业绩在投资者脑中还热乎，这个增长叙事可能推动估值高于12.98倍的发行市盈率。</li>
+    </ul>
+
+    <h3>现实判断</h3>
+
+    <div class="highlight">
+      <strong>就您这500股（&yen;10,615）而言：</strong>A股IPO定价较港股溢价47%，市盈率溢价141%。这个水平偏高，但并非前所未有——许多"H回A"IPO都以显著溢价上市，且首日仍然上涨，因为A股市场对稀缺板块标的的需求强劲。44%的涨跌幅限制意味着您首日的最大收益约为&yen;4,700。
+
+      <p style="margin-top:0.75rem;">中期风险在于收敛：若A股溢价从47%压缩至市场平均的约20%，即使港股持平，A股股价也会下跌。中期上行机会在于：若港股上涨（分析师目标价+61%），且A股在维持溢价的情况下跟随——在这种情景下，两个市场都能赚钱。</p>
+
+      <p style="margin-top:0.75rem;"><strong>对小额中签而言最稳妥的策略：</strong>今天缴款&yen;10,615。若股票上市首日触及44%涨停，卖出并锁定约&yen;4,700的利润。若没有涨停，则继续持有并跟踪港股价格——若港股开始上涨（朝分析师目标价方向），A股就有了自然的底部支撑。若港股继续下跌（如其所是的那样，年初至今-22%），A股溢价就变成了负担，您应当退出。</p>
+    </div>
+
+    <h2>3. 募集资金用途 &mdash; 钱去哪了</h2>
+
+    <table>
+      <tr>
+        <th>项目</th>
+        <th>投资额</th>
+        <th>地点</th>
+        <th>时间线</th>
+        <th>用途</th>
+      </tr>
+      <tr>
+        <td><strong>湿法渣资源化示范项目</strong></td>
+        <td>&yen;20.62亿</td>
+        <td>印尼奥比岛</td>
+        <td>2028年Q1完工</td>
+        <td>回收HPAL尾渣，提取残余镍与钴。提升资源利用效率与ESG表现。</td>
+      </tr>
+      <tr>
+        <td><strong>MHP精炼生产项目</strong></td>
+        <td>&yen;19.85亿</td>
+        <td>印尼奥比岛</td>
+        <td>2028年Q1完工</td>
+        <td>将MHP精炼为更高附加值的硫酸镍/硫酸钴，直接供电池使用。推动力勤进一步向下游延伸。</td>
+      </tr>
+      <tr>
+        <td><strong>合计（扣除费用后）</strong></td>
+        <td>约&yen;34.04亿</td>
+        <td colspan="3">实际募集：&yen;36.7亿（低于计划的&yen;40.47亿）</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <strong>战略逻辑：</strong>两个项目都把力勤往<em>下游</em>推——从销售中间品MHP，转向生产电池级硫酸镍并回收废料。这恰好是印尼政策正在引导的方向（在岸做更多增值加工）。若执行到位，这些项目到2028年应能改善利润率并降低环境负债。
+    </div>
+
+    <h2>4. 决策框架</h2>
+
+    <div class="decision-box">
+      <h3>支持持有 / 加仓的理由</h3>
+      <ul>
+        <li><strong>IPO估值合理：</strong>12.98倍市盈率仅为行业平均（26.08倍）的一半</li>
+        <li><strong>利润激增：</strong>2026年上半年净利润已超过2024全年（同比+91.9%）</li>
+        <li><strong>产能全面爬坡：</strong>RKEF二期刚于2026年8月达产——首个40万吨满产完整季度即将到来</li>
+        <li><strong>战略定位：</strong>全球第一大镍贸易商、第二大HPAL生产商——"镍用于电池"逻辑的纯正标的</li>
+        <li><strong>下游扩张：</strong>募集资金投向MHP制硫酸镍精炼——毛利更高，更贴近电池厂商</li>
+        <li><strong>印尼配额纪律：</strong>RKAB削减30%支撑了镍价与利润率</li>
+        <li><strong>宁德时代合作：</strong>与全球最大电池厂商直接绑定</li>
+        <li><strong>A股稀缺性：</strong>A股唯一上市的纯正镍产业链公司</li>
+      </ul>
+    </div>
+
+    <div class="decision-box">
+      <h3>支持谨慎 / 首日卖出的理由</h3>
+      <ul>
+        <li><strong>A-H溢价：</strong>为同一家公司支付2.4倍于港股的市盈率——即便按A-H标准，136%的溢价也算高的</li>
+        <li><strong>港股年初至今下跌22.55%：</strong>最了解这家公司的市场在卖出，而不是买入</li>
+        <li><strong>二类镍过剩：</strong>力勤生产的NPI与MHP，恰好属于镍市场中结构性过剩的那一块</li>
+        <li><strong>镍价接近周期低位：</strong>LME镍价约$16,500-17,000/吨，低于现金成本75分位线（约$17,870/吨）。许多生产商已接近盈亏平衡点。</li>
+        <li><strong>"技术性离婚"治理风险：</strong>董事长以&yen;0.00001/股的价格向前妻转让8%股权——监管与控制权层面的危险信号</li>
+        <li><strong>债务负担重：</strong>&yen;186亿有息负债，速动比率0.82</li>
+        <li><strong>92%的利润来自一座岛：</strong>奥比岛集中度风险极高</li>
+        <li><strong>A股IPO涨幅可能落空：</strong>与科创板不同，深交所主板IPO首日有44%的涨跌幅限制，投机狂热往往较弱</li>
+        <li><strong>中签规模小：</strong>500股 &times; &yen;21.23 = &yen;10,615。即便翻倍，利润也仅约&yen;1万。这个仓位无论从哪个方向看，都太小，不足以成为决定性的押注。</li>
+      </ul>
+    </div>
+
+    <h2>5. 需要回答的三个问题</h2>
+
+    <ol>
+      <li>
+        <strong>A股IPO定价12.98倍市盈率，恰好是港股5.5倍的2.36倍。有什么理由值得为同一家公司多付2.4倍？</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">如果您的答案是"A股市场情绪"，那是交易理由，不是投资逻辑。若A股股价随时间向港股估值收敛（正如许多A-H溢价所发生的那样），您会亏钱。</p>
+      </li>
+      <li>
+        <strong>力勤生产的是二类镍（NPI + MHP）——处于结构性过剩的那一块。仅2026年1-7月，印尼NPI产量就增长到899,000吨。力勤的产品结构是否有可信的、可持续的价格回升路径？</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">反方观点是：力勤的HPAL产出的MHP用于生产电池级硫酸镍，更接近一类镍的稀缺属性。而力勤自称拥有全球HPAL生产商中最低的现金成本。但过剩叙事是真实存在的。</p>
+      </li>
+      <li>
+        <strong>92%的毛利来自奥比岛，您如何评估印尼政策风险？RKAB配额体系可能因一纸政府法令而进一步收紧——也可能放松。</strong>
+        <p style="margin-left:1.5rem;color:#8b949e;">印尼已经展示了将镍用作地缘政治工具的意愿。2020年的出口禁令、2026年的配额削减，以及计划中的2027年交易所，都体现了雅加达控制市场的意图。力勤是印尼资源上的客人，而非主人。</p>
+      </li>
+    </ol>
+
+    <h2>6. 最终结论</h2>
+
+    <div class="success">
+      <strong>公司本身：</strong>真实的生意、真实的增长、真实的战略位置。力勤是全球第一大镍贸易商和第二大HPAL生产商，利润激增（2026年上半年同比+92%）、刚完成满产爬坡（40万吨/年），并拥有宁德时代这样的蓝筹客户。募集资金投向的是合理的下游扩张。
+    </div>
+
+    <div class="warning">
+      <strong>估值问题：</strong>12.98倍的发行市盈率，相对A股行业平均26.08倍看似合理——有50%的折扣。但<em>同一家公司</em>在香港只按5.5倍交易。您为"A股这层壳"支付了136%的溢价。历史上A-H溢价会均值回归：要么A股下跌，要么H股上涨，要么两者同时发生。方向并不确定。
+    </div>
+
+    <div class="highlight">
+      <strong>就您这500股（合计&yen;10,615）而言：</strong>这是一个小仓位。今天缴款&yen;10,615——钱已经承诺了。真正的问题是：在首个交易日是持有还是卖出。深交所主板IPO上市首日有44%的涨跌幅限制（科创板无此限制）。若股价涨停（约&yen;30.6），则&yen;10,615的投资可获约&yen;4,700利润——一天干净的44%。考虑到A-H溢价和港股的疲弱，锁定这笔利润是理性的。若没有涨停，基本面支持持有：利润在激增、产能在爬坡、行业市盈率提供了缓冲。但请盯紧港股（02245.HK）——若其继续下跌，A股溢价将更难自圆其说。</p>
+    </div>
+
+    <p style="font-size:1.1rem;margin-top:2rem;"><strong>您的决定：缴款&yen;10,615并在上市首日卖出以博取44%的单日收益，还是持有至2027年为"镍——电动车"逻辑下注？</strong></p>
+
+    <!-- ============ 业务深度分析（第7-14节） ============ -->
+
+    <h2>7. 公司是做什么的？</h2>
+
+    <p>力勤资源（宁波力勤资源科技股份有限公司）总部位于浙江宁波，是一家<strong>镍全产业链公司</strong>。公司于2009年以镍矿贸易商起家，此后向下游冶炼与生产延伸，成为全球少数几家同时具备覆盖整个镍价值链的贸易与生产能力的公司之一。</p>
+
+    <h3>镍产业链 &mdash; 简化版</h3>
+    <div class="flow-diagram">
+      <span class="note">上游</span> &nbsp; 红土镍矿开采（菲律宾、印尼）
+      <br><span class="arrow">&darr;</span>
+      <br><span class="label-flow">贸易</span> &nbsp; 力勤从矿方买矿 &rarr; 卖给冶炼厂（低毛利、高周转）
+      <br><span class="arrow">&darr;</span>
+      <br><span class="label-flow">生产 &mdash; 两条路径：</span>
+      <br>&nbsp;&nbsp;<strong>火法（RKEF）：</strong> 矿石 &rarr; 回转窑 &rarr; 电炉 &rarr; <span class="note">镍铁 / NPI &rarr; 不锈钢</span>
+      <br>&nbsp;&nbsp;<strong>湿法（HPAL）：</strong> 矿石 &rarr; 高压酸浸 &rarr; <span class="note">MHP（镍钴中间品） &rarr; 电池级硫酸镍 &rarr; 动力电池</span>
+      <br><span class="arrow">&darr;</span>
+      <br><span class="note">下游</span> &nbsp; 不锈钢厂（青山、宝钢）与动力电池厂（宁德时代、格林美、容百）
+    </div>
+
+    <div class="highlight">
+      <strong>关键洞察：</strong>贸易业务贡献了大部分<em>营收</em>，但生产业务贡献了约92%的<em>毛利</em>。贸易业务是低毛利的物流型生意（从菲律宾/印尼买矿再卖给中国冶炼厂）。真正赚钱的是印尼的冶炼业务。
+    </div>
+
+    <h3>两大业务分部</h3>
+    <table>
+      <tr>
+        <th>分部</th>
+        <th>业务内容</th>
+        <th>利润率特征</th>
+        <th>营收占比</th>
+        <th>毛利占比</th>
+      </tr>
+      <tr>
+        <td><strong>镍产品贸易</strong></td>
+        <td>从菲律宾/印尼采购红土矿 &rarr; 销售给中国冶炼厂。同时贸易镍铁。</td>
+        <td>低个位数百分比</td>
+        <td>营收主要来源</td>
+        <td>约8%</td>
+      </tr>
+      <tr>
+        <td><strong>镍产品生产</strong></td>
+        <td>在印尼奥比岛及江苏宿迁将矿石冶炼为镍铁（RKEF）与MHP（HPAL）</td>
+        <td>20-30%毛利率</td>
+        <td>营收占比较低</td>
+        <td>约92%</td>
+      </tr>
+    </table>
+
+    <h2>8. 生产资产 &mdash; 奥比岛帝国</h2>
+
+    <p>力勤的生产基地位于<strong>印尼奥比岛（Obi Island）</strong>——北马鲁古省的一座偏远岛屿，力勤与其印尼合作方在此建设了占地138平方公里的工业园，设计总产能为<strong>年产40万金属吨镍</strong>。</p>
+
+    <h3>印尼奥比岛 &mdash; 全部项目</h3>
+    <table>
+      <tr>
+        <th>项目</th>
+        <th>工艺</th>
+        <th>产能（金属吨镍）</th>
+        <th>状态</th>
+        <th>力勤角色</th>
+      </tr>
+      <tr>
+        <td><strong>HPAL项目</strong></td>
+        <td>湿法冶金</td>
+        <td>12万吨镍钴中间品<br>（含14,250吨钴）</td>
+        <td>运营中</td>
+        <td>控股</td>
+      </tr>
+      <tr>
+        <td><strong>RKEF二期（KPS）</strong></td>
+        <td>火法冶金</td>
+        <td>18.5万吨镍铁</td>
+        <td>2026年8月达产</td>
+        <td>控股</td>
+      </tr>
+      <tr>
+        <td><strong>RKEF一期（HJF）</strong></td>
+        <td>火法冶金</td>
+        <td>9.5万吨镍铁</td>
+        <td>运营中</td>
+        <td>参股</td>
+      </tr>
+      <tr>
+        <td colspan="2"><strong>奥比岛合计</strong></td>
+        <td><strong>约40万吨镍/年</strong></td>
+        <td>全部产线已投产</td>
+        <td>&mdash;</td>
+      </tr>
+    </table>
+
+    <h3>江苏宿迁 &mdash; 惠然实业</h3>
+    <table>
+      <tr>
+        <th>项目</th>
+        <th>工艺</th>
+        <th>产能</th>
+        <th>状态</th>
+      </tr>
+      <tr>
+        <td><strong>江苏基地</strong></td>
+        <td>RKEF（3条线）</td>
+        <td>1.8万吨镍铁/年</td>
+        <td>运营中</td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      <strong>2026年8月里程碑：</strong>RKEF二期（KPS）全部产线于2026年8月1日正式达到设计产能。这意味着<strong>奥比岛所有产线现已满产</strong>——年产40万金属吨镍。这是首个满产的完整季度，将推动2026年下半财年及2027财年盈利上行。
+    </div>
+
+    <h2>9. 市场地位 &mdash; 力勤的排名</h2>
+
+    <table>
+      <tr>
+        <th>指标</th>
+        <th>力勤的地位</th>
+        <th>来源</th>
+      </tr>
+      <tr>
+        <td>镍产品贸易量</td>
+        <td><strong>全球第一</strong>（占全球需求10.4%，2024年）</td>
+        <td>CIC报告</td>
+      </tr>
+      <tr>
+        <td>中国镍矿供应市场份额</td>
+        <td><strong>中国第一</strong>（35.8%份额，2024年）</td>
+        <td>CIC报告</td>
+      </tr>
+      <tr>
+        <td>全球HPAL产能</td>
+        <td><strong>全球第二</strong>（19.7%市场份额）</td>
+        <td>CIC报告</td>
+      </tr>
+      <tr>
+        <td>印尼HPAL产能</td>
+        <td><strong>印尼第二</strong>（25.1%市场份额）</td>
+        <td>CIC报告</td>
+      </tr>
+      <tr>
+        <td>控股镍总产能</td>
+        <td>约40万吨/年（仅奥比岛）</td>
+        <td>公司报告</td>
+      </tr>
+    </table>
+
+    <h3>竞争格局</h3>
+    <table>
+      <tr>
+        <th>公司</th>
+        <th>核心资产</th>
+        <th>镍产量（估算）</th>
+        <th>与力勤的关系</th>
+      </tr>
+      <tr>
+        <td><strong>青山控股集团</strong><br>（非上市，中国/印尼）</td>
+        <td>IMIP（莫罗瓦利）、Weda Bay、IWIP</td>
+        <td>60万吨以上NPI</td>
+        <td>既是客户也是竞争对手。主导者，印尼加工环节全球第一。</td>
+      </tr>
+      <tr>
+        <td><strong>Harita Nickel / PT Trimegah Bangun Persada</strong><br>（IDX: NCKL）</td>
+        <td>同样位于奥比岛——与力勤同岛</td>
+        <td>HPAL产能显著</td>
+        <td>有限合作方 / 邻居。印尼HPAL的开创者。与力勤同处奥比岛。</td>
+      </tr>
+      <tr>
+        <td><strong>Vale Indonesia</strong><br>（IDX: INCO）</td>
+        <td>南苏拉威西Sorowako（水电）</td>
+        <td>约7万吨镍锍</td>
+        <td>竞争对手。碳强度最低。国有控股（MIND ID持股34%）。</td>
+      </tr>
+      <tr>
+        <td><strong>Nornickel</strong><br>（MCX: GMKN，俄罗斯）</td>
+        <td>泰米尔与科拉（硫化矿）</td>
+        <td>约19.3万吨一级镍</td>
+        <td>不同量级（一级硫化镍）。受制裁影响。</td>
+      </tr>
+      <tr>
+        <td><strong>华友钴业</strong><br>（603799.SH）</td>
+        <td>印尼HPAL项目</td>
+        <td>增长中</td>
+        <td>电池级镍领域的竞争对手。同样投资了印尼HPAL。</td>
+      </tr>
+    </table>
+
+    <div class="highlight">
+      <strong>力勤并不是最大的镍生产商</strong>——那个头衔属于庞大且非上市的青山。但力勤是最大的<em>贸易商</em>、第二大HPAL运营商，而且值得注意的是，它是A股和港股投资者都能触达的<strong>唯一上市纯正镍产业链公司</strong>。青山未上市；Vale Indonesia在雅加达上市；Nornickel是俄罗斯公司。
+    </div>
+
+    <h2>10. 主要客户</h2>
+
+    <table>
+      <tr>
+        <th>客户</th>
+        <th>角色</th>
+        <th>重要性</th>
+      </tr>
+      <tr>
+        <td><strong>宁德时代</strong></td>
+        <td>动力电池巨头 &mdash; 通过CBL成立的合资伙伴</td>
+        <td>全球最大电池厂商。对MHP/硫酸镍有直接下游需求。</td>
+      </tr>
+      <tr>
+        <td><strong>格林美 (002340.SZ)</strong></td>
+        <td>电池材料回收与前驱体生产商</td>
+        <td>三元正极所需的镍钴主要消耗方。</td>
+      </tr>
+      <tr>
+        <td><strong>容百科技</strong></td>
+        <td>三元正极材料生产商</td>
+        <td>NCM正极用硫酸镍的直接消耗方。</td>
+      </tr>
+      <tr>
+        <td><strong>青山控股</strong></td>
+        <td>不锈钢巨头</td>
+        <td>既是客户（采购矿石/镍铁）又是竞争对手（自有冶炼产能）。</td>
+      </tr>
+      <tr>
+        <td><strong>POSCO集团</strong></td>
+        <td>韩国钢铁与电池材料企业</td>
+        <td>镍产品的国际客户。</td>
+      </tr>
+      <tr>
+        <td><strong>宝钢德盛</strong></td>
+        <td>不锈钢生产商</td>
+        <td>中国主要不锈钢厂 &mdash; 采购镍铁。</td>
+      </tr>
+    </table>
+
+    <h2>11. 财务深度分析</h2>
+
+    <h3>利润表（三年趋势 + 2026年上半年）</h3>
+    <table>
+      <tr>
+        <th>指标</th>
+        <th>2023财年</th>
+        <th>2024财年</th>
+        <th>2025财年</th>
+        <th>2026上半年</th>
+        <th>趋势</th>
+      </tr>
+      <tr>
+        <td>营收（亿元人民币）</td>
+        <td>212.9</td>
+        <td>298.5</td>
+        <td>402.6</td>
+        <td>253.6</td>
+        <td class="stat-chip">激增</td>
+      </tr>
+      <tr>
+        <td>营收同比增速</td>
+        <td>&mdash;</td>
+        <td>+40.2%</td>
+        <td>+34.9%</td>
+        <td>+39.8%</td>
+        <td class="stat-chip">持续</td>
+      </tr>
+      <tr>
+        <td>归母净利润（亿元）</td>
+        <td>10.5</td>
+        <td>18.4</td>
+        <td>28.3</td>
+        <td>27.4</td>
+        <td class="stat-chip">激增</td>
+      </tr>
+      <tr>
+        <td>净利润同比增速</td>
+        <td>&mdash;</td>
+        <td>+75.2%</td>
+        <td>+53.5%</td>
+        <td>+91.9%</td>
+        <td class="stat-chip">加速</td>
+      </tr>
+      <tr>
+        <td>毛利率</td>
+        <td>16.1%</td>
+        <td>约17%</td>
+        <td>19.2%</td>
+        <td>25.4%</td>
+        <td class="stat-chip">扩张</td>
+      </tr>
+      <tr>
+        <td>每股收益（元，摊薄前）</td>
+        <td>0.68</td>
+        <td>1.18</td>
+        <td>1.84</td>
+        <td>1.76</td>
+        <td class="stat-chip">增长</td>
+      </tr>
+    </table>
+
+    <div class="success">
+      <strong>多头逻辑 &mdash; 数据确实扎实：</strong>营收两年内近乎翻倍，净利润翻倍以上。仅2026年上半年（&yen;27.4亿）就已超过2024全年（&yen;18.4亿）。随着高毛利生产业务爬坡，毛利率从16.1%扩张至25.4%。RKEF二期于2026年8月达产，意味着2026年下半年应更为强劲。
+    </div>
+
+    <h3>资产负债表要点（2025年末）</h3>
+    <table>
+      <tr>
+        <th>指标</th>
+        <th>数值</th>
+        <th>评价</th>
+      </tr>
+      <tr>
+        <td>现金及等价物</td>
+        <td>&yen;98.4亿</td>
+        <td class="stat-chip">健康</td>
+      </tr>
+      <tr>
+        <td>有息负债总额</td>
+        <td>&yen;186亿（短期&yen;66.5亿 + 长期&yen;119.6亿）</td>
+        <td class="stat-chip yellow">偏高</td>
+      </tr>
+      <tr>
+        <td>净负债</td>
+        <td>约&yen;88亿</td>
+        <td class="stat-chip yellow">中等</td>
+      </tr>
+      <tr>
+        <td>资产负债率</td>
+        <td>56.65%</td>
+        <td class="stat-chip yellow">偏高</td>
+      </tr>
+      <tr>
+        <td>流动比率</td>
+        <td>1.14</td>
+        <td class="stat-chip yellow">偏紧</td>
+      </tr>
+      <tr>
+        <td>速动比率</td>
+        <td>0.82</td>
+        <td class="stat-chip red">偏低</td>
+      </tr>
+      <tr>
+        <td>总资产</td>
+        <td>&yen;482.6亿</td>
+        <td>&mdash;</td>
+      </tr>
+      <tr>
+        <td>归母净资产</td>
+        <td>&yen;127.3亿</td>
+        <td>&mdash;</td>
+      </tr>
+    </table>
+
+    <div class="warning">
+      <strong>这个悖论：</strong>公司账上有&yen;98.4亿现金，却还要通过IPO募集&yen;36.7亿。为什么？因为它同时背负&yen;186亿债务，且奥比岛扩产有持续的资本开支需求（湿法渣资源化 + MHP精炼项目，合计约&yen;40亿）。这些现金大部分已被贸易融资（采购矿石的信用证）和偿债占用。此次IPO为增长项目提供了股权资金，而无需进一步加杠杆。
+    </div>
+
+    <h3>分红历史</h3>
+    <table>
+      <tr>
+        <th>年份</th>
+        <th>分红</th>
+        <th>分红率</th>
+      </tr>
+      <tr><td>2023</td><td>&yen;4.668亿</td><td>44.4%</td></tr>
+      <tr><td>2024</td><td>&yen;3.112亿</td><td>16.9%</td></tr>
+      <tr><td>2025</td><td>&yen;9.340亿（拟派）</td><td>32.6%</td></tr>
+      <tr><td><strong>三年合计</strong></td><td><strong>&yen;17.1亿</strong></td><td>&mdash;</td></tr>
+    </table>
+    <p>港股当前股息率约4.1%（每股HK$0.69，股价HK$17.13）。假设每股分红相同，A股在&yen;21.23价格下股息率会更低（约2.8%）。</p>
+
+    <h2>12. 2026年镍市场 &mdash; 宏观背景</h2>
+
+    <p>要理解力勤的生意，你需要搞清楚2026年镍市场的三件事：</p>
+
+    <h3>1. 印尼掌控着这个市场</h3>
+    <p>2026年印尼占<strong>全球镍矿产量约60-67%</strong>（2023年约为50%）。该国大力推动下游加工——自2020年起禁止原矿出口，强制所有冶炼环节在岸完成。力勤的全部生产基地都在印尼国土之上。</p>
+
+    <h3>2. 配额冲击</h3>
+    <p>2026年2月，印尼将镍矿年度开采配额（RKAB）从3.79亿吨削减至2.6-2.7亿吨——<strong>削减30%</strong>。此举意在提振价格。全球最大镍矿Weda Bay（青山/Eramet）的配额被削减71%，从4,200万吨降至1,200万吨，并于2026年5月进入维护性停产。</p>
+
+    <div class="danger">
+      <strong>配额对力勤而言是把双刃剑：</strong>一方面，供应减少支撑了镍价和力勤的利润率。另一方面，若配额限制了力勤自身从印尼获取的矿石供应，则可能制约其产量。力勤通过从菲律宾进口矿石来对冲——2026年1-7月印尼进口了1,140万吨菲律宾矿石（同比增长67%）。
+    </div>
+
+    <h3>3. 双层市场：一类镍 vs 二类镍</h3>
+    <table>
+      <tr>
+        <th>类别</th>
+        <th>是什么</th>
+        <th>市场状态</th>
+        <th>力勤的敞口</th>
+      </tr>
+      <tr>
+        <td><strong>一类镍</strong></td>
+        <td>高纯度镍（&ge;99.8%），可交付LME。用于电池与高温合金。</td>
+        <td>稀缺。存在结构性供应约束。</td>
+        <td>间接（MHP &rarr; 硫酸镍路径）</td>
+      </tr>
+      <tr>
+        <td><strong>二类镍</strong></td>
+        <td>NPI、镍铁、MHP。用于不锈钢与电池前驱体。</td>
+        <td>过剩。印尼NPI充斥市场。</td>
+        <td>直接 &mdash; 这正是力勤所生产的</td>
+      </tr>
+    </table>
+
+    <h3>LME镍价（2026年）</h3>
+    <table>
+      <tr>
+        <th>时点</th>
+        <th>价格（美元/吨）</th>
+        <th>驱动因素</th>
+      </tr>
+      <tr><td>峰值（2026年5月）</td><td>$20,000以上</td><td>配额冲击 + 伊朗危机（硫磺供应）</td></tr>
+      <tr><td>2026年8月</td><td>约$16,855</td><td>菲律宾矿石对冲配额；LME库存高企（26.8万吨）</td></tr>
+      <tr><td>2026年9月</td><td>约$16,500-17,000</td><td>企稳但低于许多生产商的成本线</td></tr>
+    </table>
+
+    <div class="highlight">
+      <strong>这对力勤意味着什么：</strong>公司的HPAL产线生产MHP（属二类镍产品，但可进一步加工为电池级硫酸镍）。其RKEF产线生产镍铁（二类镍，用于不锈钢）。力勤身处过剩环节——但作为<strong>全球成本最低的HPAL运营商</strong>（据港股招股书引用CIC数据），即便在当前价格下也能保持盈利。镍生产商现金成本的75分位线约为$17,870/吨——许多竞争对手在当前LME价格下已接近盈亏平衡，而力勤的成本结构低于这一水平。
+    </div>
+
+    <h2>13. 印尼资源民族主义 &mdash; 政策寒冬及其对力勤的影响</h2>
+
+    <p>自2024年10月Prabowo Subianto总统就任以来，印尼推行了现代史上最激进的资源民族主义转向。雅加达传递的信息十分明确：<strong>中国资本建起了基础设施，但印尼拥有资源——现在要让利润留在本国。</strong>这不是一次临时性的监管波动，而是对所有在印尼经营的外资镍企商业条款的一次结构性重置。</p>
+
+    <div class="hero-box">
+      <h2>&#9733; 政策寒冬</h2>
+      <p>四根监管杠杆被同时拉动，共同形成对外资镍生产商的协同挤压。中资企业控制着印尼<strong>约75%的镍精炼产能</strong>，累计投资超过<strong>300亿美元</strong>——这使它们成为主要目标。力勤的全部生产基地都在印尼国土之上，这其中的每一项政策都会直接命中。</p>
+    </div>
+
+    <h3>四根杠杆</h3>
+
+    <h4>杠杆一：开采配额大砍（RKAB）</h4>
+    <table>
+      <tr>
+        <th>年份</th>
+        <th>镍矿配额总量</th>
+        <th>变化</th>
+      </tr>
+      <tr><td>2025（批准）</td><td>3.75-3.79亿吨</td><td>基准</td></tr>
+      <tr><td>2026（批准）</td><td>2.5-2.7亿吨</td><td class="stat-chip red">&minus;30%</td></tr>
+    </table>
+    <p>审批周期也从3年缩短至<strong>1年</strong>——摧毁了长期规划的确定性。Weda Bay矿（青山/Eramet，全球最大镍矿）的配额从4,200万吨被砍至1,200万吨（<strong>&minus;71%</strong>），于2026年5月进入维护性停产。<strong>力勤的奥比岛业务受冲击没有Weda Bay那么严重</strong>——公司称其印尼合作方（Harita集团）保留了足够配额可供应现有运营——但第三方矿石市场收紧推高了成本。</p>
+
+    <h4>杠杆二：基准价重置（HPM公式）</h4>
+    <table>
+      <tr>
+        <th>调整项</th>
+        <th>调整前</th>
+        <th>调整后（2026年4月15日）</th>
+        <th>影响</th>
+      </tr>
+      <tr>
+        <td>1.6%品位矿石修正系数</td>
+        <td>17%</td>
+        <td>30%</td>
+        <td class="stat-chip red">+76%</td>
+      </tr>
+      <tr>
+        <td>副产品计价</td>
+        <td>仅镍</td>
+        <td>镍 + 钴 + 铁 + 铬</td>
+        <td class="stat-chip red">新增成本层</td>
+      </tr>
+      <tr>
+        <td>低品位矿石基准价</td>
+        <td>约$17/湿吨</td>
+        <td>约$40/湿吨</td>
+        <td class="stat-chip red">+132%</td>
+      </tr>
+    </table>
+    <p>对力勤而言，公司的<strong>A股IPO招股书申报材料</strong>（2026年6月对深交所问询的回复）披露了直接的成本影响：<strong>2026年5月湿法工艺矿石采购价较2025年均价上涨50.47%；火法工艺矿石上涨97.82%&mdash;&mdash;近乎翻倍。</strong>中国驻雅加达大使馆警告称，这些政策可能使电池级镍的生产成本上升"近200%"。</p>
+
+    <h4>杠杆三：外汇留存</h4>
+    <table>
+      <tr>
+        <th>规则</th>
+        <th>要求</th>
+        <th>对力勤的影响</th>
+      </tr>
+      <tr>
+        <td>一般制度（2026年1月）</td>
+        <td>100%出口收入必须存入印尼国有银行12个月；仅50%可兑换为印尼盾</td>
+        <td class="stat-chip red">严重的流动性陷阱</td>
+      </tr>
+      <tr>
+        <td>放宽制度（2026年9月）</td>
+        <td>符合条件的矿企（拥有来自美国/中国/香港/澳大利亚/加拿大&ge;10%的外资股东）可留存30%，最短3个月</td>
+        <td class="stat-chip yellow">部分缓解 &mdash; 力勤很可能符合资格</td>
+      </tr>
+    </table>
+    <p>这正是所谓"把资本和利润留在本国"的政策。印尼正把外汇实实在在地锁在自己的银行体系之内。对力勤而言，它向中国客户销售镍产品，需要将收入汇回以偿付其186亿元人民币的债务并支付股息，这构成了真实的现金流瓶颈。2026年9月的放宽有所帮助，但并未消除这一约束。</p>
+
+    <h4>杠杆四：国家出口垄断（DSI / Danantara）</h4>
+    <p>2026年5月20日，Prabowo总统签署<strong>《2026年第24号政府条例》（PP No.24/2026）</strong>，指定<strong>PT Danantara Sumberdaya Indonesia（DSI）</strong>——一家新设的、隶属主权财富基金的国有实体——作为煤炭、棕榈油和铁合金的<strong>唯一出口中介</strong>。这些品类中任何生产商都不得再直接向境外买方销售，每笔交易都必须经由DSI。</p>
+    <table>
+      <tr>
+        <th>阶段</th>
+        <th>时间</th>
+        <th>会发生什么</th>
+      </tr>
+      <tr>
+        <td>过渡期</td>
+        <td>2026年6月1日 &ndash; 12月31日</td>
+        <td>现有出口商可继续经营，但必须向DSI电子化报送全部交易。DSI监控低报发票与转让定价。</td>
+      </tr>
+      <tr>
+        <td>全面实施</td>
+        <td>2027年1月1日起</td>
+        <td>DSI成为唯一出口商：合同谈判、定价、结算、报关与外汇收取全部经过DSI。</td>
+      </tr>
+    </table>
+    <div class="warning">
+      <strong>NPI灰色地带：</strong>该条例明确覆盖"铁合金"——技术上包含镍铁（NPI）与镍铁合金。不过，印尼能源部表示<strong>NPI"暂不列入"DSI管控的的第一批商品</strong>。这是一个关键的模糊点。力勤的RKEF产品（镍铁/NPI）可能在未来扩围时落入DSI管控。其HPAL产品（MHP为化工中间品，非铁合金）很可能在当前范围之外。但这是政策而非法律——一纸法令即可改变。
+    </div>
+
+    <h3>工厂拆除 &mdash; 究竟发生了什么</h3>
+
+    <div class="danger">
+      <strong>让危机具象化的事件：</strong>2026年6月，一家在苏拉威西运营HPAL镍钴生产线的中国公司，<strong>用21天时间把整座工厂物理拆除</strong>——高压酸浸反应釜被拆解并做防锈处理，精密设备编号装箱，控制系统面板贴标签归档，工艺手册一式三份备份。当初运送设备来的两艘远洋货轮被装载上返程货物。该公司<strong>支付了1.1亿元人民币运费</strong>，而不是把设备在当地以8,000万元卖掉。一颗螺丝都没留下。
+    </div>
+
+    <p>这不是力勤。但它给整个行业发出了一个信号。正如一位雪球评论者所写："这是中国海外投资史上第一次，有公司在资源民族主义面前选择物理撤离，而非妥协谈判。"该公司的判断是：核心价值——设备与工程知识——比它们所坐落的那片混凝土更值钱。印尼所谓"外资企业被沉没成本锁住"的赌注被证明是错的。</p>
+
+    <div class="warning">
+      <strong>其他受害者：</strong>华友钴业因成本超过可承受水平，被迫自2026年5月起<strong>暂停其华飞镍钴项目50%的产能</strong>。江苏德龙镍业（曾是全球最大的不锈钢供应商之一）在中国进入破产重整，切断了对其印尼旗舰企业PT Gunbuster Nickel Industry（GNI）的流动性生命线，GNI于2026年6月进入法院监督下的债务重组（PKPU）。数家中资冶炼厂（PT Virtu Dragon Nickel Industry等）据报已开始停产。印尼矿业专业人士协会（Perhapi）警告称，仅配额削减一项就可能导致采矿业<strong>10万人失业</strong>。
+    </div>
+
+    <h3>中国商会的抗议</h3>
+
+    <p>2026年5月，<strong>印尼中国商会总会（CCCI）</strong>——其理事会成员包括青山、华友钴业和邦普循环（宁德时代子公司）——向Prabowo总统发出一封前所未有的联名信，警告称"过度严厉的监管、执法过度，甚至腐败与敲诈勒索"已经"严重扰乱正常商业经营"，并"直接削弱了长期投资信心"。信中明确警告<strong>资本外逃</strong>的风险。</p>
+
+    <p>印尼财政部长Purbaya Yudhi Sadewa的回应十分直白：<em>"矿产在我们手里，没关系。别人想走，就去找别的矿呗。"</em>中国驻雅加达大使馆另发警告称，政策转向可能影响<strong>500亿美元的存量及计划投资</strong>以及多达<strong>40万个就业岗位</strong>。</p>
+
+    <h3>这如何直接影响力勤</h3>
+
+    <table>
+      <tr>
+        <th>政策</th>
+        <th>对力勤的直接影响</th>
+      <th>严重程度</th>
+      </tr>
+      <tr>
+        <td><strong>RKAB配额削减（&minus;30%）</strong></td>
+        <td>力勤的印尼合作方（Harita）保留了足够配额供应现有运营，但第三方矿石采购变得更贵、更难获取。力勤通过进口菲律宾矿石来缓解（2026年1-7月印尼进口1,140万吨菲律宾矿石，同比增长67%）。</td>
+        <td class="stat-chip yellow">中等</td>
+      </tr>
+      <tr>
+        <td><strong>HPM定价公式重置</strong></td>
+        <td><strong>火法工艺矿石采购成本近乎翻倍（较2025年均价+97.82%）</strong>；湿法工艺上涨+50.47%。这是直接的、可量化的冲击。力勤在IPO申报材料中已披露。</td>
+        <td class="stat-chip red">高</td>
+      </tr>
+      <tr>
+        <td><strong>外汇留存（100% / 50%规则）</strong></td>
+        <td>力勤的出口收入（向中国买方销售MHP和镍铁）被锁在印尼银行12个月。2026年9月的放宽（30%留存3个月）很可能适用，因为力勤有&ge;10%的外资（中资）股东，但这依然显著制约营运资金。</td>
+        <td class="stat-chip red">高</td>
+      </tr>
+      <tr>
+        <td><strong>DSI出口垄断</strong></td>
+        <td>镍铁（RKEF产品）技术上是"铁合金"，可能自2027年1月起落入DSI管控。MHP（HPAL产品）是化工中间品，很可能在范围之外。若DSI管控镍铁出口，力勤将失去与其不锈钢客户的直接商业关系。</td>
+        <td class="stat-chip yellow">偏高（不确定）</td>
+      </tr>
+      <tr>
+        <td><strong>特许权使用费上调</strong></td>
+        <td>印尼提高了阶梯式特许权使用费费率（2025年第18/19号政府条例）。2026年5月：在中方压力下暂停上调，但仍是"计划中"。</td>
+        <td class="stat-chip yellow">待定</td>
+      </tr>
+      <tr>
+        <td><strong>林业执法</strong></td>
+        <td>一支特别工作组对一家缺乏林地使用许可的中资企业开出了1.8亿美元的创纪录罚单。力勤在其印尼合作方的许可下使用林区——若执法力度加大，这是一个潜在薄弱点。</td>
+        <td class="stat-chip yellow">间接</td>
+      </tr>
+    </table>
+
+    <div class="danger">
+      <strong>成本传导测试 &mdash; 力勤能活下来吗？</strong>
+      <p style="margin-top:0.75rem;">力勤的IPO申报材料包含一项压力测试：若2025年镍矿采购价分别上涨60%、80%和100%，主营业务毛利率将分别变动<strong>+2.02个百分点、&minus;0.37个百分点和&minus;2.76个百分点</strong>。这表明，即便在矿石成本近乎翻倍的情况下（即2026年5月的实际涨幅），对毛利率的影响也是可控的——<em>前提是</em>力勤能把成本传导给客户。公司称其可以向下游买家调整定价并优化回收率。但这只是假设性测算，真正的考验要到2026年下半年和2027财年的财务报表。</p>
+    </div>
+
+    <h3>力勤在政策寒冬中的结构性优势</h3>
+
+    <p>尽管政策转向上手很重，但力勤在印尼中资企业中的处境要好于大多数：</p>
+
+    <ul>
+      <li><strong>20年供应协议：</strong>力勤与其印尼合作方（Harita集团）签有<strong>为期20年的长期矿石供应协议</strong>，其TBP矿持有1.99亿湿吨镍矿储量。2025年，力勤74.95%的矿石来自该合作方。这使力勤免受正在摧毁中小运营商的公开市场配额争夺战冲击。</li>
+      <li><strong>股权绑定的合作关系：</strong>力勤与Harita在项目层面通过合资股权深度绑定（HPL 54.9%、ONC 60%、KPS 65%）。这不是单纯的买卖关系——Harita直接从力勤的成功中获利。印尼51%本地持股要求（若强制执行）甚至可能已经<em>被</em>Harita的现有股比所满足。</li>
+      <li><strong>HPAL产品（目前）不属于DSI商品：</strong>MHP是化工中间品，不是铁合金。若DSI的出口垄断扩展至NPI/镍铁但不涵盖MHP，力勤毛利更高的HPAL业务将保持商业独立性。</li>
+      <li><strong>成本最低的HPAL运营商：</strong>据CIC（港股招股书引用），力勤运营着全球现金成本最低的HPAL项目。当政策推高全行业成本时，成本最低的生产商是最后一个亏钱的。华友钴业等竞争对手暂停了50%产能；力勤没有。</li>
+      <li><strong>菲律宾采购灵活性：</strong>与仅依赖印尼矿石的运营商不同，力勤拥有成熟的贸易业务，从菲律宾采购矿石并转售——这使其具备部分替代印尼供应的物流能力与人脉。</li>
+      <li><strong>中国政府背书：</strong>奥比岛项目被列入浙江省"一带一路"成果清单，并获得中国有色金属工业协会"海外标准示范项目"奖项。中国驻雅加达大使馆正积极为中资镍企发声。</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>对您这笔投资的悖论：</strong>印尼的政策挤压，既是力勤业务的<em>最大风险</em>，也是其股价的<em>最大催化剂</em>。配额削减和HPM重置已将LME镍价从约$15,000/吨（2025年末）推至约$17,000/吨（2026年中）——13%的价格回升直接利好力勤的营收。印尼正在人为制造供应短缺以抬升价格，而力勤——作为一个锁定矿石供应的低成本生产商——有望在最小化成本冲击的同时攫取上行收益。问题在于，成本涨幅（矿石上涨约50-98%）是否会超过价格涨幅（镍价上涨约13%）。按IPO申报材料自身的压力测试，答案是：勉强能，但确实能。
+    </div>
+
+    <h3>终局 &mdash; 印尼与力勤关系的三种情景</h3>
+
+    <div class="decision-box">
+      <h3>情景1：印尼退让（降级）</h3>
+      <p>在中国的外交压力和可见的资本外逃威胁下，印尼暂停或软化相关政策。2026年5月特许权使用费暂停上调已经是一个让步信号。2026年一季度中资对印尼投资仍同比增长22%——这段关系太深，无法撕裂。若政策放松，力勤的成本压力将减轻，但镍价的支撑位也可能下移。</p>
+      <p style="color:#23c55e;font-weight:700;">对力勤的结果：利润率修复，但镍价支撑走弱。</p>
+    </div>
+
+    <div class="decision-box">
+      <h3>情景2：有管理的挤压（维持现状）</h3>
+      <p>印尼维持当前政策组合：配额偏紧、HPM公式已修订、外汇留存强制执行、DSI过渡进行中。中资企业通过本地化来适应（向印尼合作方转让更多股权、聘用本地管理层、接受更低的利润率）。力勤的20年供应协议与Harita合作关系提供了缓冲。</p>
+      <p style="color:#fbbf24;font-weight:700;">对力勤的结果：利润率压缩但仍为正。公司相对竞争对手的低成本地位意味着它能活下来，而更弱的运营商会退出。行业整合利好强者。</p>
+    </div>
+
+    <div class="decision-box">
+      <h3>情景3：全面升级（政策寒冬加深）</h3>
+      <p>印尼对所有外资冶炼厂强制执行51%本地持股要求，将DSI扩展至涵盖包括MHP在内的所有镍产品，并进一步提高特许权使用费。更多中资企业将效仿苏拉威西案例，物理拆除其运营设施。中国大使馆500亿美元/40万就业岗位的警告成真。</p>
+      <p style="color:#f85149;font-weight:700;">对力勤的结果：被迫将HPL/ONC/KPS的控股比例稀释至49%或以下。少数股东权益（已超过40%）进一步上升。归母净利润缩水。不过，力勤与Harita的深度合作及现有合资架构，可能使这一过渡比青山等全资运营商的<em>冲击更小</em>。力勤可能成为"合规"的幸存者，而合作方关系较弱的中资企业则被迫出局。</p>
+    </div>
+
+    <h2>14. 主要风险</h2>
+
+    <div class="danger">
+      <strong>&#9888; 风险1 &mdash; 地域集中度（奥比岛）</strong>
+      <p>约<strong>92%的毛利</strong>来自印尼的一座岛屿。奥比岛发生的任何扰动——政治动荡、自然灾害、劳资纠纷或监管变化——都会对公司盈利造成灾难性打击。</p>
+    </div>
+
+    <div class="danger">
+      <strong>&#9888; 风险2 &mdash; 印尼政策风险（RKAB配额体系）</strong>
+      <p>印尼的年度RKAB开采配额体系是力勤面对的最大单一变量。2026年配额被削减了30%。印尼还表示可能在2027年推出自己的镍交易所，这可能将价格发现从LME转移出去。未来任何矿石出口禁令（已在实施）或外资持股限制都可能影响力勤的运营。</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; 风险3 &mdash; "技术性离婚"争议</strong>
+      <p>董事长<strong>蔡建勇</strong>于2024年8月和11月，在A股IPO申报前夕，向当时配偶<strong>谢雯</strong>转让了约8%的公司股份。转让价格为<strong>象征性的每股约&yen;0.00001</strong>（价值数十亿的股份总计约&yen;1,247）。招股书中将谢雯列为"前妻"。市场观察人士称这是一次"技术性离婚"（technical divorce），旨在缩短该部分股份的锁定期（实际控制人股份：36个月；非实际控制人持股5%以上股东：12个月）。监管机构仍可能对此进行审查。</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; 风险4 &mdash; 高债务与流动性偏紧</strong>
+      <p>&yen;186亿有息负债对应&yen;98.4亿现金。流动比率1.14、速动比率0.82均低于舒适水平。公司需要IPO募集资金，部分原因是为了管理其资产负债表，而不仅仅是为了增长。</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; 风险5 &mdash; 硫磺依赖</strong>
+      <p>HPAL工艺需要硫酸。印尼约80%的硫磺从中东进口。硫磺价格在2026年6月一度飙升至$1,100/吨以上（伊朗危机/霍尔木兹海峡）。硫磺成本直接影响HPAL的运营成本。生产商现金成本75分位线约为$17,870/吨——已接近当前LME镍价。</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; 风险6 &mdash; 镍价周期性</strong>
+      <p>镍是大宗商品。尽管印尼实施配额纪律，但市场已连续四年过剩（2022-2025年）。INSG预测2026年将出现32,000吨赤字——但这仅占年用量的0.9%，若印尼提高配额，可能重新转为过剩。Nornickel将其2026年过剩预测从24万吨下调至仅2万吨，显示出供需平衡对政策假设的敏感度之高。</p>
+    </div>
+
+    <div class="warning">
+      <strong>&#9888; 风险7 &mdash; 港股股价历史</strong>
+      <p>港股（02245.HK）于2022年12月以HK$15.80上市，到2024年8月暴跌至HK$3.95（亏损75%），随后在2026年反弹至HK$30.13的峰值后回落。该股<strong>2026年年初至今下跌22.55%</strong>。这种波动既反映了镍价波动，也反映了市场对公司治理与债务的担忧。</p>
+    </div>
+
+
+    <h2>References</h2>
+    <ol class="references">
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1201/10524498/sehk22090901638.pdf" target="_blank">Lygend Resources &amp; Technology Co., Ltd. (2022). <em>HK IPO Prospectus</em>. Hong Kong Stock Exchange (02245.HK).</a></li>
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701275.pdf" target="_blank">Lygend Resources (2026). <em>Interim Results Announcement for the Six Months Ended 30 June 2026</em>. HKEX.</a></li>
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0914/2026091400296.pdf" target="_blank">Lygend Resources (2026). <em>2026 Interim Report (Management Discussion &amp; Analysis)</em>. HKEX.</a></li>
+      <li><a href="https://newsfile.futunn.com/public/NN-PersistNoticeAttachment/7781/20260430/12138422-0.PDF" target="_blank">Lygend Resources (2026). <em>2025 Annual Report</em>. HKEX (02245).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8wWymDjG6Br" target="_blank">力勤资源(001246)新股申购详细资料. 凤凰网财经 (2026-09-18).</a></li>
+      <li><a href="https://www.eastfi.com/stock/xg/2026/0917/48523.html" target="_blank">力勤资源001246新股申购指南. 东方财经网 (2026-09-17).</a></li>
+      <li><a href="https://finance.eastmoney.com/a/202609213880327336.html" target="_blank">力勤资源中签号出炉，明日缴款. 东方财富网/每日经济新闻 (2026-09-21).</a></li>
+      <li><a href="https://gmteight.com/content/detail/432834" target="_blank">LYGEND RESOURCE (001246.SZ) opens for subscription. GMT Eight (2026-09-18).</a></li>
+      <li><a href="https://www.webull.com/news/15548892506874880" target="_blank">Liqin Resources (001246.SZ) plans to publicly issue 172.89 million A-shares. Webull/Zhitong Finance (2026-09-09).</a></li>
+      <li><a href="https://finance.sina.com.cn/roll/2026-07-09/doc-inihfihx8583520.shtml" target="_blank">宁波"镍王"IPO过会: 港股上市三年后回A再募40亿元. 华夏时报/新浪财经 (2026-07-09).</a></li>
+      <li><a href="http://basic.10jqka.com.cn/176/HK2245/" target="_blank">力勤资源(HK2245)公司概要及财务指标. 同花顺金融服务网.</a></li>
+      <li><a href="https://www.morningstar.com/stocks/xhkg/02245/quote" target="_blank">Lygend Resources &amp; Technology Co Ltd Class H — Quote &amp; Key Statistics. Morningstar.</a></li>
+      <li><a href="https://www.futunn.com/stock/02245-HK/forecast" target="_blank">力勤资源(02245)分析师评级和目标价. 富途牛牛.</a></li>
+      <li><a href="https://www.cruxinvestor.com/posts/indonesias-quotas-might-backfire-nickel-below-17-000-and-smelters-idle" target="_blank">Indonesia's Quotas Might Backfire: Nickel Below $17,000 and Smelters Idle. Crux Investor (2026-09-03).</a></li>
+      <li><a href="https://www.cruxinvestor.com/posts/nickels-32-000-tonne-deficit-faces-a-reversal-risk-in-2027" target="_blank">Nickel's 32,000-Tonne Deficit Faces a Reversal Risk in 2027. Crux Investor (2026-08-25).</a></li>
+      <li><a href="https://rzzro.com/news-insights/nickel-analysis-may-2026.html" target="_blank">Nickel's two-tier market: why the surplus narrative misses the real supply risk. RZZ Research (2026-05-25).</a></li>
+      <li><a href="https://www.apni.or.id/apni-report/inventori-nikel-global-agustus-2026" target="_blank">Inventori Nikel Global. APNI Report (2026-08-18).</a></li>
+      <li><a href="https://www.apni.or.id/apni-report/agustus-2026" target="_blank">APNI Report Agustus 2026 — Indonesia Nickel Industry. APNI (2026-08-10).</a></li>
+      <li><a href="https://critical-minerals-news.com/top-10-nickel-mining-companies-2026/" target="_blank">Top 10 Nickel Mining Companies in 2026. Critical Minerals News (2026-03-21).</a></li>
+      <li><a href="https://critical-minerals-news.com/top-10-indonesia-nickel-companies/" target="_blank">Indonesia Nickel Companies: Top 10 in 2026. Critical Minerals News (2026-07-31).</a></li>
+      <li><a href="https://wdatahk.aastocks.com/en/stocks/news/aafn-con/NOW.1536807/latest-news/AAFN" target="_blank">LYGEND RESOURCE (02245.HK) Phase II of RKEF Project Fully Reaches Production Capacity. AASTOCKS (2026-08-05).</a></li>
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0430/2026043001152.pdf" target="_blank">Lygend Resources (2026). <em>Circular: Proposed A-Share IPO and Listing on SZSE Main Board</em>. HKEX.</a></li>
+      <li><a href="http://www.cninfo.com.cn/eipo/index.html?investorCode=I00281" target="_blank">力勤资源(001246) IPO信息查询专区. 巨潮资讯网.</a></li>
+      <li><a href="https://www.lygend.com/tc/about" target="_blank">Lygend Resources — Company Profile &amp; History. lygend.com.</a></li>
+      <li><a href="https://www.hsi.com.hk/eng/indexes/all-indexes/ahpremium" target="_blank">Hang Seng Stock Connect China AH Premium Index (HSAHP). Hang Seng Indexes Company.</a></li>
+      <li><a href="https://www.cnstock.com/commonDetail/783902" target="_blank">港股新观察：从"打折价融资"到"全球化定价". 上海证券报 (2026-09-01).</a></li>
+      <li><a href="https://chinainvestors.xyz/blog/2026-06-09-ah-premium-puzzle-ubs-h-share-discount-arbitrage/" target="_blank">The A-H Premium Puzzle. China Investors Club (2026-06-09).</a></li>
+      <li><a href="https://www.cohonglane.com/p/one-bank-two-prices" target="_blank">One Bank, Two Prices: Why I Buy the Cheaper One. Cohong Lane (2026-08-09).</a></li>
+      <li><a href="https://caifuhao.eastmoney.com/news/20260917133928660966900" target="_blank">力勤资源A股打新，到底能不能赚钱? 东方财富网 (2026-09-17).</a></li>
+      <li><a href="https://caifuhao.eastmoney.com/news/20260910144537417982210" target="_blank">深市主板首单「H回A」力勤资源. 东方财富网 (2026-09-10).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8wYeAJFxsXB" target="_blank">力勤资源回A申购: 5倍PE、24%ROE. 凤凰网财经 (2026-09-19).</a></li>
+      <li><a href="http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12607866&stockid=001246" target="_blank">力勤资源: 投资风险特别公告. 新浪财经 (2026-09-17).</a></li>
+      <li><a href="https://xueqiu.com/1785441490/398703696" target="_blank">印尼资源民族主义抬头. 雪球 (2026-07-06).</a></li>
+      <li><a href="https://finance.sina.com.cn/wm/2026-07-17/doc-iniiefhk7254759.shtml" target="_blank">自付1.1亿元运费拆回全套产线. 反做空一线/新浪财经 (2026-07-17).</a></li>
+      <li><a href="https://news.metal.com/api-guide/newscontent/103948538" target="_blank">SMM Analysis: Indonesia PP No.24/2026 — DSI Takes Control. SMM (2026-06-10).</a></li>
+      <li><a href="https://www.channelnewsasia.com/asia/indonesia-china-business-chamber-letter-prabowo" target="_blank">Indonesia's finance minister defends policies after Chinese firms' complaint. CNA (2026-05-15).</a></li>
+      <li><a href="https://www.itiger.com/news/1156306484" target="_blank">Indonesian Nickel Policies Trigger Rare Collective Protest. Tiger Brokers (2026-05-14).</a></li>
+      <li><a href="https://nickelcorridor.com/insights/wa-2026-07-07/" target="_blank">Policy Winter — Chinese Mining Enterprises in Indonesia's Nickel Sector. Wing Analysis (2026-07-05).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8tjwq73da3R" target="_blank">力勤资源印尼奥比岛40万吨镍产能全面投产. 凤凰网财经 (2026-06-06).</a></li>
+      <li><a href="https://data.eastmoney.com/notices/detail/A25316/AN202606251823843630.html" target="_blank">力勤资源: 发行人及中介机构关于第二轮审核问询函的回复. 东方财富网/深交所 (2026-06-25).</a></li>
+      <li><a href="https://www.gudongtech.com/depth/5674472606450957" target="_blank">力勤资源回复深交所审核问询函. 古东管家/同壁财经 (2026-06-04).</a></li>
+      <li><a href="https://finance.ifeng.com/c/8uaverFlmqs" target="_blank">首发审1过1: 力勤资源91.23%毛利来自海外. 凤凰网财经 (2026-07-08).</a></li>
+      <li><a href="https://www.eccpit.com/news/Y21zcG86MjQ5Nzk" target="_blank">印尼矿产收紧政策对中资企业的影响分析. 中国贸促会/贸企通 (2026-08-03).</a></li>
+      <li><a href="https://www.dehenglaw.com/CN/newscontent/0008/037217/2.aspx" target="_blank">印尼战略资源出口限制新政及中资企业应对策略分析. 德恒律师事务所 (2026-07-24).</a></li>
+      <li><a href="https://furtherasia.com/indonesia-mining-forex-rules-shift-for-foreign-investors/" target="_blank">Indonesia mining forex rules shift for foreign investors. Further Asia (2026-09-17).</a></li>
+      <li><a href="https://rsis.edu.sg/wp-content/uploads/2026/08/CO26182.pdf" target="_blank">The New Politics of Nickel: Chinese Investment in Indonesia. RSIS Commentary, NTU (2026-08-21).</a></li>
+      <li><a href="https://news.ifeng.com/c/8vqyyqH2DBZ" target="_blank">一面释放合作信号，一面收紧资源缰绳. 凤凰网财经 (2026-08-24).</a></li>
+      <li><a href="https://nanyang.xmu.edu.cn/info/1047/38301.htm" target="_blank">谁在炮制"中资撤离印尼"的故事. 厦门大学南洋研究院/星洲日报 (2026-07-27).</a></li>
+      <li><a href="https://dwiantocapital.com/insights/indonesia-downstream-policy/" target="_blank">Indonesia's Downstream Policy and What It Means for Foreign Capital. Dwianto Capital Advisory (2026-06-23).</a></li>
+    </ol>
+
+  </div>
+</body>
+</html>
