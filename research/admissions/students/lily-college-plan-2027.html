@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Lily (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    .uni-card {
+      background:#161b22; border:1px solid #21262d; border-radius:8px;
+      padding:1.25rem 1.5rem; margin:1rem 0;
+    }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; }
+    .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .uni-card .reqs { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0.75rem 0; }
+    .uni-card .reqs div { background:#0d1117; border:1px solid #21262d; padding:0.5rem 0.75rem; border-radius:5px; font-size:0.88rem; }
+    .uni-card .reqs .label { color:#8b949e; font-size:0.75rem; display:block; margin-bottom:0.15rem; }
+    .uni-card .reqs .val { font-weight:600; }
+    .uni-card .reqs .val.good { color:#00d4aa; }
+    .uni-card .reqs .val.bad { color:#f87171; }
+    .uni-card .reqs .val.warn { color:#fbbf24; }
+    .uni-card .fit { margin-top:0.75rem; font-size:0.9rem; color:#b0c4de; }
+    .uni-card .fit strong { color:#e6edf3; }
+    @media (max-width:640px) { .uni-card .reqs { grid-template-columns:1fr; } }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+
+    .source-ref { font-size:0.8rem; color:#6e7681; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan — Lily</h1>
+  <p class="subtitle">2027 Entry &middot; IB Diploma Candidate &middot; Target: Malaysia, Hong Kong, South Korea &middot; Business</p>
+
+  <!-- ── PROFILE ────────────────────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Lily</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">2027</span></div>
+    <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma Candidate</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">31&ndash;32</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value warn">5.5 (3 consecutive sittings)</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">Chinese B HL, English B HL, Economics HL</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">Math AA SL, Biology SL, Business &amp; Management SL</span></div>
+    <div class="info-item"><span class="label">Career Interest</span><span class="value">Business; media production industry (hobby/interest). Wants to learn a 3rd language (Korean or Malay).</span></div>
+    <div class="info-item"><span class="label">Destination Focus</span><span class="value">Malaysia &middot; Hong Kong &middot; South Korea</span></div>
+  </div>
+
+  <!-- ── BOTTOM LINE ────────────────────────────────────── -->
+  <div class="hero">
+    <h2>Bottom Line</h2>
+    <p>Lily's <strong>IB 31&ndash;32 + IELTS 5.5</strong> profile is significantly stronger than the original 31&ndash;32 estimate. With 31&ndash;32 and her HL subjects (Chinese B HL, English B HL, Economics HL), several previously out-of-reach options are now in play:</p>
+    <ul>
+      <li><strong>PolyU BBA direct entry (HK)</strong> &mdash; IB 30+ floor <strong>met</strong>. IELTS 6.0 is still needed <em>unless</em> her English B HL predicted grade reaches 4, which <a href="../countries/hk-mainland-admissions.html#ielts" class="back-link">clears the English requirement at 7 of 8 UGC universities</a> (all except HKU, which requires Grade 6) with no IELTS at all. <em>See the detailed mechanism explanation below.</em></li>
+      <li><strong>Monash Malaysia BBus direct entry</strong> &mdash; IB 28 floor <strong>comfortably cleared</strong> at 31&ndash;32. Only IELTS 6.0 blocks; MUFY bypass remains the fallback.</li>
+      <li><strong>Nottingham Malaysia</strong> &mdash; IB 30+ typical floor, now met. IELTS 6.0 still needed.</li>
+      <li><strong>Korean English-track universities</strong> &mdash; IELTS 5.5 <strong>directly accepted</strong> at Kookmin (KMU IBS), SeoulTech Business, Konkuk International College, Dong-A (IBM), Gachon BBA. No TOPIK needed for admission (Level 3 needed for graduation, achievable during the degree). Korean language learning built into the program for 4 years.</li>
+    </ul>
+    <p>Her <strong>English B HL</strong> subject is the unrecognised advantage: if her predicted grade hits 4, PolyU, HKUST, CityU, CUHK, HKBU, Lingnan and EdUHK waive the IELTS requirement entirely (HKU requires Grade 6 &mdash; see the detailed table below). This eliminates the single biggest gatekeeper and <strong>makes the HK UGC direct-entry route viable</strong> without retaking IELTS. The family should confirm her predicted English B HL grade immediately.</p>
+    <p>The recommended strategy is now a <strong>4-track approach</strong>: (A) Malaysia direct/foundation, (B) Hong Kong direct (PolyU + HSUHK) and sub-degree backup, (C) South Korea English-track business programs, with the final decision driven by <strong>cost, third-language preference (Korean vs Malay), and the English B HL grade</strong>. Korea's <a href="../countries/korea-mainland-admissions.html" class="back-link">3-year D-10 post-graduation work visa with paid work rights</a> and F-5 PR pathway may appeal if Lily is drawn to the K-content/media industry and wants Korean as her third language.</p>
+  </div>
+
+  <!-- ── THE GATEKEEPER ─────────────────────────────────── -->
+  <h2>The IELTS 5.5 Gatekeeper &mdash; Updated for IB 31&ndash;32</h2>
+  <p>With IB 31&ndash;32, the IB is no longer the barrier &mdash; the IELTS 5.5 and the English B HL predicted grade are. Here's the updated landscape:</p>
+  <table>
+    <thead><tr><th>Option</th><th>IB floor</th><th>IELTS floor</th><th>Lily at 5.5</th><th>If English B HL &ge; 4</th><th>If IELTS retaken to 6.0</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html" target="_blank" rel="noopener" class="back-link">Taylor's BBus (direct)</a></td><td>24</td><td>5.0&ndash;5.5</td><td class="good">Eligible</td><td>Eligible (IELTS moot)</td><td>Eligible + scholarship</td></tr>
+      <tr><td><a href="https://ch.ucsiuniversity.edu.my/programmes/bachelor-arts-hons-business-administration" target="_blank" rel="noopener" class="back-link">UCSI BBA (direct)</a></td><td>26</td><td>5.5</td><td class="good">Eligible</td><td>Eligible</td><td>Eligible</td></tr>
+      <tr><td><a href="https://university.help.edu.my/programme/bachelor-of-business-human-resource-management/" target="_blank" rel="noopener" class="back-link">HELP BBus (direct)</a></td><td>24</td><td>5.5</td><td class="good">Eligible</td><td>Eligible</td><td>Eligible</td></tr>
+      <tr><td><a href="https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce-bachelor-computer-science" target="_blank" rel="noopener" class="back-link">Monash Malaysia BBus (direct)</a></td><td>28 &mdash; met</td><td>6.0</td><td class="bad">IELTS short</td><td class="warn">Check Monash EN B HL policy</td><td class="good">Eligible (IB 31&ndash;32 clears)</td></tr>
+      <tr><td>Sunway BSc Business (direct)</td><td>24 &mdash; met</td><td>6.0</td><td class="bad">IELTS short</td><td>Eligible if Sunway accepts EN B HL</td><td class="good">Eligible</td></tr>
+      <tr><td>Nottingham Malaysia (Business)</td><td>30 &mdash; met</td><td>6.0</td><td class="bad">IELTS short</td><td>Eligible if Nottingham accepts EN B HL</td><td class="good">Eligible (IB 31&ndash;32 clears)</td></tr>
+      <tr><td><a href="https://www.monash.edu.my/study/diploma-and-pathway/diploma-of-business/entry-requirements" target="_blank" rel="noopener" class="back-link">Monash MUFY (foundation)</a></td><td>Not needed</td><td>5.5</td><td class="good">Eligible</td><td>Eligible</td><td>Eligible</td></tr>
+      <tr><td><a href="https://sunway.edu.my/programmes/foundation-in-arts" target="_blank" rel="noopener" class="back-link">Sunway Foundation in Arts</a></td><td>Not needed</td><td>5.5</td><td class="good">Eligible</td><td>Eligible</td><td>Eligible</td></tr>
+      <tr><td><strong>PolyU BBA (HK direct, NEW)</strong></td><td>30 &mdash; met</td><td>6.0</td><td class="bad">IELTS short</td><td class="good">Eligible &mdash; English B HL 4 waives IELTS</td><td class="good">Eligible</td></tr>
+      <tr><td><a href="https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/international-qualification/" target="_blank" rel="noopener" class="back-link">HSUHK BBA (HK direct)</a></td><td>24</td><td>5.5</td><td class="good">Eligible</td><td>Eligible</td><td>Eligible</td></tr>
+      <tr><td><a href="https://www.hkcc-polyu.edu.hk/en/admission/admission-for-mainland-applicants/" target="_blank" rel="noopener" class="back-link">HK sub-degree (HKCC</a> / <a href="https://www2.hkuspace.hku.hk/cc/cht/admission/admission-for-mainland-students/mainland-application/" target="_blank" rel="noopener" class="back-link">HKU SPACE)</a></td><td>Not needed</td><td>5.5</td><td class="good">Eligible</td><td>Eligible</td><td>Eligible</td></tr>
+      <tr><td><a href="../countries/korea-mainland-admissions.html" class="back-link">Korean English-track business (KMU, Konkuk, SeoulTech, Dong-A, Gachon)</a></td><td>HS grad</td><td>5.5</td><td class="good">Directly eligible</td><td>Eligible</td><td>Eligible + scholarship</td></tr>
+    </tbody>
+  </table>
+  <div class="callout-teal">
+    <h3>The English B HL wildcard &mdash; how predicted grades replace IELTS</h3>
+    <p>Lily's <strong>English B HL</strong> predicted grade is now the single most important number on her transcript. If it hits <strong>grade 4 or above</strong>, she clears the English requirement at <strong>7 of 8 Hong Kong UGC universities</strong> (including PolyU; HKU requires Grade 6) <em>without any IELTS score at all</em>. This would unlock PolyU BBA direct entry &mdash; a QS Top 100 university &mdash; immediately. The family should confirm the predicted English B HL grade with the school <strong>this week</strong>.</p>
+    <p><strong>The question every parent asks:</strong> "How can a predicted grade replace an IELTS score? The grade is just a prediction &mdash; the final exam hasn't happened yet."</p>
+    <p><strong>Answer:</strong> Hong Kong universities operate on a <strong>conditional offer</strong> system. Here is exactly how it works:</p>
+    <ul>
+      <li><strong>Stage 1 &mdash; Application (Nov&ndash;Jan):</strong> Lily applies with her <strong>predicted grades</strong> &mdash; the formal assessment her IB subject teacher submits to UCAS, HKU, PolyU, etc. HKU's admissions office explicitly states: <em>"You can apply to the University based on interim / predicted / anticipated results"</em> (<a href="https://admissions.hku.hk/node/896" target="_blank" rel="noopener" class="back-link">HKU FAQ</a>). If the predicted English B HL grade meets the university's threshold, <strong>IELTS is not required</strong> &mdash; the predicted grade satisfies the English language requirement for the purpose of issuing a conditional offer.</li>
+      <li><strong>Stage 2 &mdash; Conditional offer (Jan&ndash;Apr):</strong> The university issues a conditional offer stating (for example): <em>"IB 30 overall, including Grade 4 in English B HL."</em> The English requirement is now written into the offer as a <strong>condition</strong>. No IELTS has been asked for, and none will be asked for <em>if the condition is met</em>.</li>
+      <li><strong>Stage 3 &mdash; Final IB results (early July):</strong> The IB publishes final grades. If Lily's final English B HL grade meets the condition (&ge;4), the offer is <strong>automatically confirmed</strong>. IELTS was never needed. The entire cycle ran on predicted &rarr; final grade, with no separate English test.</li>
+      <li><strong>Stage 4 &mdash; If the final grade falls short:</strong> This is the risk. If Lily is predicted a 4 but receives a 3 in the final IB exams, the English condition is <em>not met</em>. The university may (a) withdraw the offer, (b) allow Lily to submit an IELTS score by a deadline (typically early August &mdash; extremely tight), or (c) offer a place in a different programme with a lower English bar. <strong>This is why the school's predicted grade must be realistic, not inflated.</strong></li>
+    </ul>
+    <p><strong>Why universities trust predicted grades:</strong> IB predicted grades are not guesses. They are formal, evidence-based assessments by the subject teacher, derived from mock exams, Internal Assessments, the Extended Essay, and classroom performance. The IB Coordinator and school principal review and sign off before submission. Universities know a predicted grade 4 means the teacher has seen consistent evidence of grade-4-level work &mdash; it is a school's professional guarantee, not a student's hope.</p>
+    <p><strong>University-specific English B HL thresholds</strong> (verified from official admissions pages, Sept 2026):</p>
+    <table>
+      <thead><tr><th>University</th><th>English B HL grade needed</th><th>equals IELTS</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><strong>HKU</strong></td><td class="bad">Grade 6 (HL or SL)</td><td>6.5</td><td><a href="https://admissions.hku.hk/apply/international-qualifications/english-language-requirement" target="_blank" rel="noopener" class="back-link">HKU English Requirement</a></td></tr>
+        <tr><td><strong>CUHK</strong></td><td>Grade 4 (IB English Language subject)</td><td>6.0</td><td><a href="https://admission.cuhk.edu.hk/application/non-jupas/language-requirements/" target="_blank" rel="noopener" class="back-link">CUHK Language Requirements</a></td></tr>
+        <tr><td><strong>HKUST</strong></td><td class="good">Grade 4 (HL) / Grade 5 (SL)</td><td>6.0</td><td><a href="https://publication.join.ust.hk/view/14363550/10-11/" target="_blank" rel="noopener" class="back-link">HKUST Admissions 2026</a></td></tr>
+        <tr><td><strong>CityU</strong></td><td class="good">Grade 4 (HL) / Grade 5 (SL)</td><td>6.5</td><td><a href="https://www.cityu.edu.hk/admo/admissions/non-jupas-year-1-admission" target="_blank" rel="noopener" class="back-link">CityU Non-JUPAS</a></td></tr>
+        <tr><td><strong>PolyU</strong></td><td class="good">Grade 4 (HL/SL)</td><td>6.0</td><td><a href="https://www.polyu.edu.hk/geo/-/media/department/geo/content/prospective-students/local/polyu-non-jupas-admission-brochure-2026.pdf" target="_blank" rel="noopener" class="back-link">PolyU 2026/27 brochure</a></td></tr>
+        <tr><td><strong>HKBU</strong></td><td>Grade 4 (IB English)</td><td>6.0</td><td><a href="https://admissions.hkbu.edu.hk/admissions/post-secondary-qualifications.html" target="_blank" rel="noopener" class="back-link">HKBU English Requirements</a></td></tr>
+        <tr><td><strong>Lingnan</strong></td><td class="good">Grade 4 (HL) / Grade 5 (SL)</td><td>6.0</td><td><a href="https://www.ln.edu.hk/admissions/ug/f/upload/520/2576/Admission%20Information_International%20Qualifications.pdf" target="_blank" rel="noopener" class="back-link">Lingnan Admissions</a></td></tr>
+        <tr><td><strong>EdUHK</strong></td><td class="good">Grade 4 (HL) / Grade 5 (SL)</td><td>6.0</td><td><a href="https://www.eduhk.hk/acadprog/downloads/elt.pdf" target="_blank" rel="noopener" class="back-link">EdUHK English Requirements</a></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Bottom line for Lily:</strong> At <strong>7 of 8 UGC universities</strong>, a predicted English B HL grade 4 satisfies the English requirement at application &mdash; no IELTS needed. HKU is the exception: it requires <strong>Grade 6</strong> in English B (HL or SL), which is far above Lily's realistic range. <strong>PolyU BBA direct entry is the prize</strong> &mdash; it requires only Grade 4, and Lily's IB 31&ndash;32 meets the academic floor. The family should confirm the predicted English B HL grade with the school immediately, and ensure the teacher's prediction is evidence-based (mock exams, IAs) rather than aspirational.</p>
+    <p><strong>Important correction:</strong> Earlier versions of this plan stated that Grade 4 in English B HL "clears all 8 UGC universities." <strong>HKU requires Grade 6</strong> &mdash; not Grade 4. The <a href="../countries/hk-mainland-admissions.html#ielts" class="back-link">HK country page</a> has been updated to reflect this. The Grade 4 threshold is correct for PolyU, HKUST, CityU, CUHK, HKBU, Lingnan, and EdUHK.</p>
+  </div>
+  <div class="callout-yellow">
+    <h3>IELTS retake: still recommended, but lower stakes</h3>
+    <p>With IB 31&ndash;32, Lily already has 8+ eligible pathways even at IELTS 5.5 (all Malaysian privates, both foundations, HSUHK, Korean universities). An IELTS 6.0 would unlock Monash/Nottingham/Sunway direct entry, but given three consecutive 5.5 scores, a 6.0 may not be achievable. The English B HL grade is now the more impactful lever. <strong>Do not over-invest in IELTS prep at the expense of final IB grades.</strong></p>
+  </div>
+
+  <!-- ── THE SHORTLIST ──────────────────────────────────── -->
+  <h2>The Shortlist</h2>
+  <p>Now organised into <strong>4 tracks</strong> across 3 countries &mdash; safeties she'll definitely get into, matches that are realistic with her IB 31&ndash;32, and reaches that need the English B HL grade or an IELTS retake.</p>
+
+  <h3>Track A: Malaysia &mdash; Direct Entry (no foundation year)</h3>
+
+  <div class="uni-card match">
+    <h3><a href="https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html" target="_blank" rel="noopener" class="back-link">Taylor's University &mdash; BBus (Hons)</a> <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB</span><span class="val good">24+ (<a href="https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html#entry-requirements" target="_blank" rel="noopener" class="back-link">official</a>) (Lily: 31&ndash;32 &#10003;)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">MUET Band 3 / ~5.0&ndash;5.5 equiv. (Lily: 5.5 &#10003;)</span></div>
+      <div><span class="label">Tuition</span><span class="val">USD 42,309 total intl (~RM53K/yr); <a href="https://university.taylors.edu.my/en/study/scholarships-and-financial-aid/fees-schedules.html" target="_blank" rel="noopener" class="back-link">fee schedule</a></span></div>
+      <div><span class="label">Apply</span><span class="val"><a href="https://topas.taylors.edu.my/" target="_blank" rel="noopener" class="back-link">TOPAS portal</a></span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> Lily clears both thresholds outright &mdash; no foundation year, no IELTS retake. <strong>Overseas articulation options</strong> with UK/Australian partner universities (UWE, QUT). AACSB accreditation. Located in Subang Jaya (the main Chinese-student district). MQA + 中留服 recognised. Strong Chinese community, Chinese-speaking landlords, safe campus. The pragmatic default: <strong>apply first, decide later.</strong></p>
+    <p class="source-ref">Sources: <a href="https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html" target="_blank" rel="noopener" class="back-link">Taylor's BBus official page</a> (IB 24, int'l fee USD 42,309, 3 years); <a href="../countries/malaysia-mainland-admissions.html" class="back-link">Malaysia admissions guide &sect;4</a>.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3><a href="https://ch.ucsiuniversity.edu.my/programmes/bachelor-arts-hons-business-administration" target="_blank" rel="noopener" class="back-link">UCSI University &mdash; BBA (Hons)</a> <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB</span><span class="val good">26+ (<a href="https://ch.ucsiuniversity.edu.my/programmes/bachelor-arts-hons-business-administration" target="_blank" rel="noopener" class="back-link">official</a>) (Lily: 31&ndash;32 borderline &#10003;)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">5.5 intl (Lily: 5.5 &#10003;)</span></div>
+      <div><span class="label">Tuition</span><span class="val">~RM114,863 total intl (3 yrs)</span></div>
+      <div><span class="label">Duration</span><span class="val">3 years</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> The cheapest viable option. UCSI is Malaysia's #1 private university by QS (ranked ~300 globally). KL campus, strong business faculty. Lily's IB 26 is at the floor &mdash; if her final score dips to 26, she's still safe. If it lands at 28, she's comfortably in. MQA + 中留服 recognised. <strong>Best value pick</strong> &mdash; 3-year all-in &asymp; &yen;249K&ndash;366K.</p>
+    <p class="source-ref">Source: <a href="https://ch.ucsiuniversity.edu.my/programmes/bachelor-arts-hons-business-administration" target="_blank" rel="noopener" class="back-link">UCSI BBA official page</a> (IB 26, IELTS 5.5 intl, RM 114,863 total, 3 years, KL campus).</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3><a href="https://university.help.edu.my/programme/bachelor-of-business-human-resource-management/" target="_blank" rel="noopener" class="back-link">HELP University &mdash; BBus (Hons)</a> <span class="badge safety">Safety</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB</span><span class="val good">24+ (Lily &#10003;)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">5.5 intl (<a href="https://university.help.edu.my/programme/bachelor-of-business-human-resource-management/" target="_blank" rel="noopener" class="back-link">official</a>) (Lily: 5.5 &#10003;)</span></div>
+      <div><span class="label">Tuition</span><span class="val">~RM82,800 total (3 yrs local); int'l slightly higher</span></div>
+      <div><span class="label">Apply</span><span class="val"><a href="https://applications.help.edu.my/hu-app/" target="_blank" rel="noopener" class="back-link">online application</a></span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> Lower entry bar than Taylor's/UCSI, affordable, solid 中留服 recognition. HELP also has a University of Derby (UK) dual-award option for some BBus tracks. Primarily a safety net &mdash; if all other applications go sideways, HELP is the floor that catches her.</p>
+    <p class="source-ref">Source: <a href="https://university.help.edu.my/programme/bachelor-of-business-human-resource-management/" target="_blank" rel="noopener" class="back-link">HELP BBus official page</a> (IELTS 5.5 intl, RM 82,800 total, 3 years, Subang Bestari campus).</p>
+  </div>
+
+  <div class="uni-card reach">
+    <h3><a href="https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce-bachelor-computer-science" target="_blank" rel="noopener" class="back-link">Monash Malaysia &mdash; BBus (Hons) Direct Entry (NEW)</a> <span class="badge reach">Reach</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB</span><span class="val good">28+ (Lily: 31&ndash;32 &#10003; &mdash; comfortably clears)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad">6.0 required (Lily: 5.5 &mdash; 0.5 short)</span></div>
+      <div><span class="label">Tuition</span><span class="val">~RM51,840/yr (&yen;83K); 3 years</span></div>
+      <div><span class="label">English B HL</span><span class="val warn">Check if grade 4 waives Monash's IELTS</span></div>
+    </div>
+    <p class="fit"><strong>Why it's now in reach:</strong> With IB 31&ndash;32, Lily clears the IB 28 floor with margin. The only barrier is IELTS 6.0. If Monash accepts <strong>English B HL grade 4+</strong> as satisfying the English requirement (confirm with admissions), this is a <strong>direct entry to a Go8, QS Top 100 university</strong> &mdash; no foundation year needed. Same Monash degree as Australia at 1/3 the cost. <strong>The prestige play for Lily's new profile &mdash; if the English condition clears.</strong></p>
+    <p class="source-ref">Source: <a href="https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce-bachelor-computer-science" target="_blank" rel="noopener" class="back-link">Monash Malaysia BBus entry (IB 28, IELTS 6.0)</a>.</p>
+  </div>
+
+  <h3>Track B: Malaysia &mdash; Foundation Pathways (1 extra year, better degree)</h3>
+
+  <div class="uni-card reach">
+    <h3><a href="https://www.monash.edu.my/study/diploma-and-pathway/diploma-of-business/entry-requirements" target="_blank" rel="noopener" class="back-link">Monash Malaysia &mdash; MUFY &rarr; BBus (Hons)</a> <span class="badge reach">Reach</span></h3>
+    <div class="reqs">
+      <div><span class="label">MUFY Entry IB</span><span class="val good">Not required (HS transcript)</span></div>
+      <div><span class="label">MUFY IELTS</span><span class="val good">5.5 (<a href="https://www.monash.edu.my/__data/assets/pdf_file/0008/517832/mufy-brochure-2016.pdf" target="_blank" rel="noopener" class="back-link">MUFY brochure</a>) (Lily: 5.5 &#10003;)</span></div>
+      <div><span class="label">MUFY tuition</span><span class="val">~RM31,000&ndash;40,000 incl. fees (&yen;50K&ndash;64K)</span></div>
+      <div><span class="label">BBus tuition (post-MUFY)</span><span class="val">~RM51,840/yr (<a href="https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce-bachelor-computer-science" target="_blank" rel="noopener" class="back-link">BBus page</a>; &yen;83K)</span></div>
+    </div>
+    <p class="fit"><strong>Why it's worth it:</strong> MUFY is the <strong>direct pipeline to a Monash University degree</strong> &mdash; a Group of Eight (Australia's top 8) university ranked in the QS Top 100. The same degree as Monash Australia at ~1/3 the cost. IELTS 5.5 meets the MUFY entry bar; the BBus requires IELTS 6.0, but <strong>Monash accepts completion of MUFY as English proof</strong> (no separate IELTS retake needed if MUFY English is passed). 1-year MUFY + 3-year BBus = 4 years total. Located at Sunway College, Subang Jaya. <strong>The prestige play for Lily's profile.</strong></p>
+    <p class="source-ref">Sources: <a href="https://www.monash.edu.my/study/diploma-and-pathway/diploma-of-business/entry-requirements" target="_blank" rel="noopener" class="back-link">Monash Malaysia entry requirements</a>; <a href="https://www.monash.edu.my/__data/assets/pdf_file/0008/517832/mufy-brochure-2016.pdf" target="_blank" rel="noopener" class="back-link">MUFY brochure PDF</a>; <a href="https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce-bachelor-computer-science" target="_blank" rel="noopener" class="back-link">Monash BBus entry (IB 28, IELTS 6.0)</a>.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3><a href="https://sunway.edu.my/programmes/foundation-in-arts" target="_blank" rel="noopener" class="back-link">Sunway Foundation in Arts &rarr; BSc (Hons) Business</a> <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">Foundation IB</span><span class="val good">Not required (HS transcript)</span></div>
+      <div><span class="label">Foundation IELTS</span><span class="val good">5.5 (Lily: 5.5 &#10003;)</span></div>
+      <div><span class="label">Foundation tuition</span><span class="val">~RM21,600/yr (<a href="https://sunway.edu.my/programmes/foundation-in-arts" target="_blank" rel="noopener" class="back-link">official</a>)</span></div>
+      <div><span class="label">BSc tuition (post-found.)</span><span class="val">~RM34,500&ndash;45,000/yr (&yen;55K&ndash;72K)</span></div>
+      <div><span class="label">Apply</span><span class="val"><a href="https://onlineapplication.sunway.edu.my/s/" target="_blank" rel="noopener" class="back-link">Sunway online application</a></span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> Sunway is Malaysia's #1 non-GLIC private university (QS ~410, THE ranked), with AACSB accreditation and a <strong>Lancaster University dual award</strong> on all business degrees. The Foundation in Arts is a 1-year springboard &mdash; IELTS 5.5 clears it, and completing the foundation satisfies Sunway's English requirement for the bachelor's (no 6.0 IELTS retake needed). Cheaper than MUFY for a similar-quality outcome. Also articulates into Monash via MUFY cross-credit if she changes her mind. <strong>The smart middle path.</strong></p>
+    <p class="source-ref">Sources: <a href="https://sunway.edu.my/programmes/foundation-in-arts" target="_blank" rel="noopener" class="back-link">Sunway Foundation in Arts official page</a>; <a href="https://onlineapplication.sunway.edu.my/s/" target="_blank" rel="noopener" class="back-link">Sunway application portal</a>; <a href="https://unienrol.com/study-malaysia/sunway-university-and-colleges" target="_blank" rel="noopener" class="back-link">UniEnrol listing</a>.</p>
+  </div>
+
+  <h3>Track C: Hong Kong</h3>
+
+  <div class="uni-card reach">
+    <h3>PolyU &mdash; BBA (Hons) Direct Entry (NEW) <span class="badge reach">Reach</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB</span><span class="val good">30+ (Lily: 31&ndash;32 &#10003; &mdash; clears)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad">6.0 required &mdash; OR English B HL grade 4 waives it entirely</span></div>
+      <div><span class="label">Tuition (non-local)</span><span class="val warn">HK$145,000/yr (&yen;132K)</span></div>
+      <div><span class="label">Duration</span><span class="val">4 years</span></div>
+    </div>
+    <p class="fit"><strong>Why it's now possible:</strong> PolyU's IB 30 floor is met at 31&ndash;32. The IELTS 6.0 requirement is <strong>waived if English B HL grade &ge; 4</strong> &mdash; per <a href="https://www.polyu.edu.hk/geo/-/media/department/geo/content/prospective-students/local/polyu-non-jupas-admission-brochure-2026.pdf" target="_blank" rel="noopener" class="back-link">PolyU's 2026/27 admissions brochure</a>, "Grade 4 in English or English Literature (HL/SL)" clears the English condition. If Lily's English B HL predicted grade hits 4, <strong>this is the single best option on the entire shortlist</strong> &mdash; a QS Top 100 university, IANG visa, 7-year PR path, no IELTS retake. <a href="https://www.immd.gov.hk/eng/services/visas/IANG.html" target="_blank" rel="noopener" class="back-link">IANG visa</a> on graduation (12-month stay, any sector). <strong>The HK direct-entry prize &mdash; if English B HL cooperates.</strong></p>
+    <p class="source-ref">Source: <a href="https://www.polyu.edu.hk/geo/-/media/department/geo/content/prospective-students/local/polyu-non-jupas-admission-brochure-2026.pdf" target="_blank" rel="noopener" class="back-link">PolyU 2026/27 Non-JUPAS Admissions brochure</a> (IB grade prediction, English B HL grade 4 waives IELTS).</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>HSUHK (Hang Seng University of HK) &mdash; BBA (Hons) <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB</span><span class="val good">24+ (Lily: 31&ndash;32 &#10003;)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">5.5+ (Lily: 5.5 &#10003;)</span></div>
+      <div><span class="label">Tuition (non-local)</span><span class="val warn">HK$153,820/yr (&yen;140K)</span></div>
+      <div><span class="label">Duration</span><span class="val">4 years</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> The only HK university where Lily's IB + IELTS <strong>directly qualifies for Year 1 business entry</strong> without a sub-degree detour. AACSB-accredited business school (top 6% globally). Founded by Hang Seng Bank &mdash; finance/accounting are the flagship programmes. Non-local student scholarships available (full or half tuition + accommodation for 4 years, quota-based &mdash; apply early). <strong><a href="https://www.immd.gov.hk/eng/services/visas/IANG.html" target="_blank" rel="noopener" class="back-link">IANG visa</a> on graduation</strong> (12-month stay to work in HK, quota-free, any sector). After 7 years of continuous residence: HK permanent residency + passport. <strong>The HK direct-entry pick.</strong></p>
+    <p class="source-ref">Source: <a href="https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/international-qualification/" target="_blank" rel="noopener" class="back-link">HSUHK International Qualifications admissions</a>; Grove Education HSUHK guide (May 2026).</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>PolyU HKCC &mdash; Associate Degree in Business (2+2) <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">Entry</span><span class="val good">HS grad + interview; IB accepted as equiv.</span></div>
+      <div><span class="label">IELTS</span><span class="val good">5.5 (Lily &#10003;)</span></div>
+      <div><span class="label">AD tuition</span><span class="val">~HK$63,000/yr (&yen;57K)</span></div>
+      <div><span class="label">AD duration</span><span class="val">2 years</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> The <strong>2+2 articulation pathway</strong>: 2-year Associate Degree at PolyU's community college &rarr; apply to Year 2 or 3 of a UGC-funded bachelor's (PolyU, CityU, HKBU, etc.). PolyU HKCC has a <strong>90.5% progression rate</strong> &mdash; the highest among HK sub-degree institutions. 5,000 Year-3 senior-entry places are reserved each year across the 8 UGC universities for sub-degree graduates. If Lily hits GPA 3.0+ in the AD, she could articulate to <strong>PolyU BBA</strong> &mdash; a QS Top-100 university &mdash; whose direct-entry IB bar (30+) she cannot meet. The 2+2 degree parchment is identical to the 4-year one, and graduation qualifies her for the <a href="https://www.immd.gov.hk/eng/services/visas/IANG.html" target="_blank" rel="noopener" class="back-link">IANG visa</a> (12-month post-study work rights). <strong>The back-door to a UGC-funded HK university.</strong></p>
+    <p class="source-ref">Source: <a href="https://www.hkcc-polyu.edu.hk/en/admission/admission-for-mainland-applicants/" target="_blank" rel="noopener" class="back-link">PolyU HKCC mainland applicants</a>; getutor.com.hk 2026 sub-degree guide.</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>HKU SPACE (HKU附属学院) &mdash; AD/HD Business (2+2) <span class="badge safety">Safety</span></h3>
+    <div class="reqs">
+      <div><span class="label">Entry</span><span class="val good">HS grad + gaokao 本科线 OR equivalent (IB)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">5.5 (Lily &#10003;)</span></div>
+      <div><span class="label">Tuition</span><span class="val">~HK$59,000&ndash;69,000/yr (&yen;54K&ndash;63K)</span></div>
+      <div><span class="label">Duration</span><span class="val">2 years (AD) + 2 years (articulation)</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> HKU brand, same Subang Jaya-style campus ecosystem (multiple HKU SPACE campuses). AD graduates articulate to HKU (23% progression rate) or other UGC universities. Lower articulation rate than HKCC, but the HKU name carries weight even at the AD level. Apply as the HK sub-degree backup to HKCC.</p>
+    <p class="source-ref">Source: <a href="https://www2.hkuspace.hku.hk/cc/cht/admission/admission-for-mainland-students/mainland-application/" target="_blank" rel="noopener" class="back-link">HKU SPACE CC mainland admissions</a>.</p>
+  </div>
+
+  <h3>Track D: South Korea &mdash; English-Track Business (NEW)</h3>
+  <p>Korean universities with English-taught business programs that accept IELTS 5.5 directly. No TOPIK needed for admission (Level 3 needed for graduation &mdash; achievable during the 4-year degree). All offer D-2 student visa with 25 hrs/week part-time work, and a 3-year D-10 post-graduation job-seeker visa with <strong>actual paid work rights</strong> (unlike Malaysia's Graduate Pass). See <a href="../countries/korea-mainland-admissions.html" class="back-link">Korea admissions guide</a> for full details.</p>
+
+  <div class="uni-card match">
+    <h3><a href="https://iat.kookmin.ac.kr/images/admission/program/department_en.pdf" target="_blank" rel="noopener" class="back-link">Kookmin University (KMU) &mdash; International Business School</a> <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">IELTS</span><span class="val good">5.5 (Lily &#10003;)</span></div>
+      <div><span class="label">IB</span><span class="val good">HS grad &mdash; IB accepted</span></div>
+      <div><span class="label">Tuition</span><span class="val">~KRW 6,940,000&ndash;8,367,000/yr (&yen;36K&ndash;44K)</span></div>
+      <div><span class="label">Location</span><span class="val">Seoul (Jongno)</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> KMU IBS is a dedicated 100% English BBA program in <strong>central Seoul</strong>. Scholarship tiers based on IELTS: 6.5 = 30%, 7.0 = 50%, 7.5 = 70%, 8.0 = 100% of first-semester tuition. After first semester, GPA-based scholarships. Korean language classes included in the program for TOPIK 3&ndash;4 graduation requirement. <strong>Best Seoul location + dedicated business school for her profile.</strong> Lily learns Korean as her third language over 4 years.</p>
+    <p class="source-ref">Source: <a href="https://iat.kookmin.ac.kr/images/admission/program/department_en.pdf" target="_blank" rel="noopener" class="back-link">Kookmin University admission guidelines</a> (IELTS 5.5, KMU IBS program).</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3><a href="https://www.konkuk.ac.kr/sites/ciss/files/260205_Fall_Semester_Admission_Guidelines_pc_en.pdf" target="_blank" rel="noopener" class="back-link">Konkuk University &mdash; International College (Culture &amp; Media)</a> <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">IELTS</span><span class="val good">5.5 (est.) (Lily &#10003;)</span></div>
+      <div><span class="label">IB</span><span class="val good">HS grad &mdash; IB accepted</span></div>
+      <div><span class="label">Tuition</span><span class="val">~KRW 6,000,000&ndash;8,500,000/yr (&yen;31K&ndash;44K)</span></div>
+      <div><span class="label">Location</span><span class="val">Seoul (Gwangjin)</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> Konkuk's International College launched its <strong>English track in 2026</strong> with two programs: International Commerce &amp; Business, and <strong>Culture &amp; Media</strong>. The Culture &amp; Media program covers theories and practices in cultural industries, media production, and entertainment business &mdash; <strong>a direct match for Lily's interest in the business of media production</strong>. Seoul campus, strong transport links. Students learn Korean alongside the degree. <strong>The only Korean university on this list offering a media-business hybrid in English.</strong></p>
+    <p class="source-ref">Source: <a href="https://www.konkuk.ac.kr/sites/ciss/files/260205_Fall_Semester_Admission_Guidelines_pc_en.pdf" target="_blank" rel="noopener" class="back-link">Konkuk University Fall 2026 Admission Guidelines</a> (International College, English track).</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3><a href="https://global.seoultech.ac.kr/apply/undergraduate" target="_blank" rel="noopener" class="back-link">SeoulTech &mdash; Business Administration (English Track)</a> <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label">IELTS</span><span class="val good">5.5 / TOEFL 71 (Lily &#10003;)</span></div>
+      <div><span class="label">IB</span><span class="val good">HS grad &mdash; IB accepted</span></div>
+      <div><span class="label">Tuition</span><span class="val good">~KRW 5,000,000&ndash;7,000,000/yr (&yen;26K&ndash;36K) &mdash; most affordable Seoul option</span></div>
+      <div><span class="label">Location</span><span class="val">Seoul (Nowon)</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> Seoul National University of Science and Technology &mdash; public-sector-adjacent pricing in Seoul. English-track programs: Business Administration, IT Management, Global IT Convergence. No TOPIK for admission to Business Administration (ITM needs TOPIK 3). IEQAS accredited. <strong>The budget Seoul pick</strong> &mdash; lowest tuition among Seoul English-track options. ~25 hrs/week part-time work on D-2 visa helps offset costs.</p>
+    <p class="source-ref">Source: <a href="https://global.seoultech.ac.kr/apply/undergraduate" target="_blank" rel="noopener" class="back-link">SeoulTech Undergraduate Admission</a> (IELTS 5.5, English-track programs).</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3><a href="https://www.studyinkorea.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000504706&fileSn=1" target="_blank" rel="noopener" class="back-link">Dong-A University &mdash; Integrated Business Management (IBM)</a> <span class="badge safety">Safety</span></h3>
+    <div class="reqs">
+      <div><span class="label">IELTS</span><span class="val good">5.5 / TOEFL 71 (Lily &#10003;)</span></div>
+      <div><span class="label">IB</span><span class="val good">HS grad &mdash; IB accepted</span></div>
+      <div><span class="label">Tuition</span><span class="val">~KRW 5,000,000&ndash;7,000,000/yr (&yen;26K&ndash;36K)</span></div>
+      <div><span class="label">Location</span><span class="val">Busan (2nd largest city)</span></div>
+    </div>
+    <p class="fit"><strong>Why it fits:</strong> Best private university in Busan &mdash; Korea's 2nd city with lower living costs (~30% cheaper than Seoul). IEQAS accredited, GKS scholarship host. IBM is a 100% English-track program. 30 min from Gimhae International Airport. Strong Chinese student community. <strong>The affordable regional pick</strong> &mdash; total 4-year cost could be under &yen;300K including living. D-10 post-grad visa and E-7 work visa same as Seoul universities.</p>
+    <p class="source-ref">Source: <a href="https://www.studyinkorea.go.kr/cmm/fms/FileDown.do?atchFileId=FILE_000000000504706&fileSn=1" target="_blank" rel="noopener" class="back-link">Dong-A University Spring 2026 Admission Guidelines (IBM English Track)</a>.</p>
+  </div>
+
+  <!-- ── COMPARISON TABLE ───────────────────────────────── -->
+  <h2>Full Comparison &mdash; All Pathways Side by Side</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Pathway</th><th>Country</th><th>Route</th><th>IB needed</th><th>IELTS</th><th>Years</th><th>Tuition total (RMB)</th><th>All-in est. (RMB)</th><th>Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Taylor's BBus</strong></td><td>MY</td><td>Direct</td><td>24+ &#10003;</td><td>5.0&ndash;5.5 &#10003;</td><td>3</td><td>&yen;216K&ndash;264K</td><td class="good">&yen;321K&ndash;414K</td><td>Match</td></tr>
+      <tr><td>2</td><td><strong>UCSI BBA</strong></td><td>MY</td><td>Direct</td><td>26+ &#10003;</td><td>5.5 &#10003;</td><td>3</td><td>&yen;144K&ndash;216K</td><td class="good">&yen;249K&ndash;366K</td><td>Match</td></tr>
+      <tr><td>3</td><td><strong>HELP BBus</strong></td><td>MY</td><td>Direct</td><td>24+ &#10003;</td><td>5.5 &#10003;</td><td>3</td><td>&yen;144K&ndash;192K</td><td>&yen;249K&ndash;342K</td><td>Safety</td></tr>
+      <tr><td>4</td><td><strong>MUFY &rarr; Monash BBus</strong></td><td>MY</td><td>Foundation</td><td>Not needed</td><td>5.5 &#10003;</td><td>4</td><td>&yen;299K&ndash;349K</td><td class="warn">&yen;439K&ndash;549K</td><td>Reach</td></tr>
+      <tr><td>5</td><td><strong>Sunway Found. &rarr; BSc</strong></td><td>MY</td><td>Foundation</td><td>Not needed</td><td>5.5 &#10003;</td><td>4</td><td>&yen;166K&ndash;261K</td><td>&yen;306K&ndash;461K</td><td>Match</td></tr>
+      <tr><td>6</td><td><strong>HSUHK BBA</strong></td><td>HK</td><td>Direct</td><td>24+ &#10003;</td><td>5.5 &#10003;</td><td>4</td><td>&yen;560K</td><td class="bad">&yen;800K&ndash;880K</td><td>Match</td></tr>
+      <tr><td>7</td><td><strong>HKCC AD &rarr; UGC BBA</strong></td><td>HK</td><td>2+2</td><td>Not needed</td><td>5.5 &#10003;</td><td>4</td><td>&yen;378K</td><td class="bad">&yen;618K&ndash;698K</td><td>Match</td></tr>
+      <tr><td>8</td><td><strong>HKU SPACE AD &rarr; BBA</strong></td><td>HK</td><td>2+2</td><td>Not needed</td><td>5.5 &#10003;</td><td>4</td><td>&yen;368K</td><td class="bad">&yen;608K&ndash;688K</td><td>Safety</td></tr>
+      <tr><td>9</td><td><strong>Monash BBus Direct (NEW)</strong></td><td>MY</td><td>Direct</td><td>28 &mdash; met &#10003;</td><td>6.0 / EN B HL 4</td><td>3</td><td>&yen;249K</td><td>&yen;354K&ndash;449K</td><td>Reach</td></tr>
+      <tr><td>10</td><td><strong>PolyU BBA Direct (NEW)</strong></td><td>HK</td><td>Direct</td><td>30 &mdash; met &#10003;</td><td>6.0 / EN B HL 4</td><td>4</td><td>&yen;528K</td><td class="bad">&yen;768K&ndash;848K</td><td>Reach</td></tr>
+      <tr><td>11</td><td><strong>Kookmin KMU IBS</strong></td><td>KR</td><td>Direct</td><td>HS grad</td><td>5.5 &#10003;</td><td>4</td><td>&yen;144K&ndash;176K</td><td class="good">&yen;384K&ndash;568K</td><td>Match</td></tr>
+      <tr><td>12</td><td><strong>Konkuk Culture &amp; Media</strong></td><td>KR</td><td>Direct</td><td>HS grad</td><td>5.5 &#10003;</td><td>4</td><td>&yen;124K&ndash;176K</td><td class="good">&yen;364K&ndash;568K</td><td>Match</td></tr>
+      <tr><td>13</td><td><strong>SeoulTech Business</strong></td><td>KR</td><td>Direct</td><td>HS grad</td><td>5.5 &#10003;</td><td>4</td><td>&yen;104K&ndash;144K</td><td class="good">&yen;344K&ndash;536K</td><td>Match</td></tr>
+      <tr><td>14</td><td><strong>Dong-A IBM (Busan)</strong></td><td>KR</td><td>Direct</td><td>HS grad</td><td>5.5 &#10003;</td><td>4</td><td>&yen;104K&ndash;144K</td><td class="good">&yen;264K&ndash;468K</td><td>Safety</td></tr>
+    </tbody>
+  </table>
+  <p><em>All-in includes tuition + living + one-time visa/flights/setup. Living: MY &asymp; &yen;35K&ndash;50K/yr (KL); HK &asymp; &yen;60K&ndash;80K/yr; KR Seoul &asymp; &yen;60K&ndash;90K/yr, KR regional &asymp; &yen;40K&ndash;65K/yr. HK tuition for Year 3&ndash;4 of 2+2 assumes UGC non-local rate (~HK$145K/yr). RMB conversions: RM1 &asymp; &yen;1.60; HK$1 &asymp; &yen;0.91; KRW 1,000 &asymp; &yen;5.2 (Sept 2026).</em></p>
+
+  <!-- ── WHAT'S NOT ON THE LIST ─────────────────────────── -->
+  <h2>What's NOT on This List (and Why)</h2>
+  <div class="callout-red">
+    <h3>Excluded options</h3>
+    <ul>
+      <li><strong>Universiti Malaya (UM)</strong> &mdash; Since Oct 2025, UM does not accept IB/A-Level/AP diplomas earned inside mainland China. Lily holds a mainland-earned IB, so her only UM route would be the UM Foundation (requires HS average &ge;80% + 会考, no IB used). This is a stretch given Lily's profile and the competitive entrance test. <em>See <a href="../countries/malaysia-mainland-admissions.html#2.3" class="back-link">Malaysia guide &sect;2.3</a> for the full policy.</em></li>
+      <li><strong>HKU / HKUST / CUHK direct entry (HK)</strong> &mdash; IB floors: <a href="https://admissions.hku.hk/sites/default/files/2025-10/HKU-International-Admissions-Information-2026.pdf" target="_blank" rel="noopener" class="back-link">HKU Business 36</a>, <a href="https://bmundergrad.hkust.edu.hk/admissions/admission-information/international-qualifications" target="_blank" rel="noopener" class="back-link">HKUST 34+</a>, CUHK 32+. Lily's 31&ndash;32 is 1&ndash;5 points short. <strong>PolyU (IB 30) is now on the shortlist</strong> &mdash; removed from the excluded list.</li>
+      <li><strong><a href="https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce-bachelor-computer-science" target="_blank" rel="noopener" class="back-link">Monash Malaysia BBus direct entry</a></strong> &mdash; IB 28 floor <strong>now met</strong> at 31&ndash;32. Only IELTS 6.0 blocks (or check if English B HL grade 4 waives it). If either clears, Monash direct is on the shortlist as a Reach. The MUFY pathway remains the fallback.</li>
+      <li><strong>INTI International University BBus (Swinburne collab.)</strong> &mdash; Requires <a href="https://newinti.edu.my/programme/bachelor-of-business-30-in-collaboration-with-swinburne-university-of-technology-australia/" target="_blank" rel="noopener" class="back-link">IELTS 6.0 (no band below 6.0)</a> per the official programme page. IB 24 met. If she retakes to 6.0, INTI becomes viable (RM 95,566 international total) but Monash/Nottingham are better picks at that point.</li>
+      <li><strong>Sunway BSc direct entry</strong> &mdash; Requires IELTS 6.0. Blocked at 5.5. Accessible via the Foundation in Arts route (where 5.5 meets the bar), or after an IELTS retake or English B HL grade 4.</li>
+      <li><strong><a href="https://www.nottingham.edu.my/ugstudy/course/finance-accounting-and-management-bsc-hons" target="_blank" rel="noopener" class="back-link">Nottingham Malaysia</a></strong> &mdash; IB 30+ typical floor <strong>now met</strong> at 31&ndash;32. IELTS 6.0 still needed (or English B HL grade 4). Not on the shortlist because Monash (Go8, QS #37) is the stronger pick if she clears IELTS 6.0, but Nottingham is a viable backup at that point.</li>
+      <li><strong>HK government-funded sub-degree at CUHK SPCEP</strong> &mdash; Viable and similar to HKCC/HKU SPACE, but more expensive (&yen;59K/yr) and lower articulation rate. Dropped in favour of HKCC and HKU SPACE.</li>
+    </ul>
+  </div>
+
+  <!-- ── PATHWAY SUMMARY ────────────────────────────────── -->
+  <h2>Recommended Pathway Summary</h2>
+  <div class="callout-teal">
+    <h3>The 4-scenario plan</h3>
+    <p><strong>Scenario A &mdash; Budget priority (Malaysia direct, &yen;250K&ndash;414K total):</strong></p>
+    <ul>
+      <li>Apply to Taylor's BBus + UCSI BBA + HELP BBus (3 applications, ~RM300 each)</li>
+      <li>Choose Taylor's if she wants the Lancaster dual award; UCSI for lowest cost</li>
+      <li>3-year degree, no foundation, no IELTS retake needed</li>
+      <li>Third language: Malay (Bahasa Malaysia) &mdash; practical for doing business in SE Asia</li>
+      <li>Post-graduation: 12-month Graduate Pass (no paid work for bachelor's); difficult to convert to Employment Pass (NIMP sectors only).</li>
+    </ul>
+    <p><strong>Scenario B &mdash; Prestige priority (Malaysia foundation + direct, &yen;306K&ndash;549K total):</strong></p>
+    <ul>
+      <li>Apply to Monash MUFY + Sunway Foundation in Arts (2 applications)</li>
+      <li>If IELTS retaken to 6.0 or English B HL &ge; 4: Monash direct entry (IB 28 met at 31&ndash;32) saves the foundation year &mdash; Monash BBus in 3 years</li>
+      <li>Sunway Foundation: the smart hedge &mdash; cheaper, articulates into Sunway BSc (Lancaster dual award) or cross-credits to MUFY</li>
+      <li>4 years total via foundation; IELTS 5.5 meets both entries; no retake needed</li>
+      <li>Monash brand (Go8, QS #37) is the ceiling for her profile</li>
+    </ul>
+    <p><strong>Scenario C &mdash; Hong Kong priority (&yen;618K&ndash;880K total):</strong></p>
+    <ul>
+      <li>Apply to PolyU BBA (direct entry, NEW) + HSUHK BBA + PolyU HKCC AD Business (2+2 backup)</li>
+      <li>PolyU BBA: IB 30 met at 31&ndash;32; IELTS 6.0 waived if English B HL &ge; 4 &mdash; <strong>confirm predicted grade this week</strong></li>
+      <li>HSUHK: 4-year direct degree, AACSB business school, IANG visa, HK residency path</li>
+      <li>HKCC: back-door to a UGC-funded university if Lily performs at GPA 3.0+ in the AD</li>
+      <li>2.5&ndash;3&times; the cost of Malaysia; the payoff is the HK degree + IANG (full work rights) + 7-year PR path</li>
+      <li>Third language: Cantonese (practical for HK business, but not formally taught as a degree component)</li>
+    </ul>
+    <p><strong>Scenario D &mdash; Korea priority (&yen;340K&ndash;520K total):</strong></p>
+    <ul>
+      <li>Apply to Kookmin (KMU IBS), Konkuk (Culture & Media), SeoulTech (Business Admin), Dong-A (IBM) &mdash; 4 applications via <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener" class="back-link">studyinkorea.go.kr</a> or direct university portals</li>
+      <li>IELTS 5.5 <strong>directly accepted</strong> at all four; no IELTS retake needed</li>
+      <li>Third language: Korean &mdash; built into the 4-year curriculum; TOPIK Level 3 needed for graduation (achievable); Level 6 needed for F-5 PR</li>
+      <li>Konkuk's Culture & Media program directly addresses Lily's media production interest within a business framework</li>
+      <li>Post-graduation: <strong>D-10 visa &mdash; 3 years, paid work 25 hrs/week</strong>, any sector. Structurally superior to Malaysia's Graduate Pass for employment.</li>
+      <li>E-7 work visa: flat salary threshold KRW 31.12M/yr (~&yen;162K), no sector restriction (unlike Malaysia's NIMP-only EP)</li>
+      <li>F-5 PR pathway after 5 years (faster with TOPIK Level 6 + designated university)</li>
+    </ul>
+  </div>
+
+  <!-- ── TIMELINE ───────────────────────────────────────── -->
+  <h2>Application Timeline (2026&ndash;27)</h2>
+  <table>
+    <thead><tr><th>When</th><th>Action</th><th>Which schools</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Oct&ndash;Nov 2026</strong></td><td>Open applications; submit early-bird rounds. Priority deadlines at Monash Malaysia (Nov), HSUHK (Nov round), PolyU HKCC (Dec&ndash;Jan). <strong>Confirm Lily's predicted English B HL grade</strong> with school &mdash; this determines whether PolyU direct entry is viable.</td><td>Monash MUFY, Sunway Found., HSUHK, HKCC, PolyU</td></tr>
+      <tr><td><strong>Nov 2026</strong></td><td>Monash Malaysia priority round closes</td><td>Monash MUFY</td></tr>
+      <tr><td><strong>Dec 2026&ndash;Jan 2027</strong></td><td>Submit Taylor's, UCSI, HELP applications (rolling admission; earlier is better for scholarship consideration)</td><td>Taylor's, UCSI, HELP</td></tr>
+      <tr><td><strong>Q1 2027 (Jan&ndash;Mar)</strong></td><td><strong>Retake IELTS</strong> if targeting 6.0 (unlocks Monash/Nottingham/Sunway direct entry). Book by Jan for Mar sitting. <strong>Korea Fall 2027 applications open</strong> &mdash; Kookmin, Konkuk, SeoulTech, Dong-A accept applications Mar&ndash;May for September intake.</td><td>All + Korea</td></tr>
+      <tr><td><strong>Feb&ndash;Apr 2027</strong></td><td>HKCC / HKU SPACE interviews (English, in-person or online). HSUHK and PolyU interviews if shortlisted.</td><td>HKCC, HKU SPACE, HSUHK, PolyU</td></tr>
+      <tr><td><strong>Mar&ndash;May 2027</strong></td><td>Korean university applications open for Fall 2027 intake (most universities accept applications Mar&ndash;May for September entry). Submit via <a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener" class="back-link">studyinkorea.go.kr</a> or direct university portals.</td><td>Kookmin, Konkuk, SeoulTech, Dong-A</td></tr>
+      <tr><td><strong>Mar&ndash;May 2027</strong></td><td>Conditional offers arrive (based on predicted IB). Accept first-choice offer; pay deposit.</td><td>All</td></tr>
+      <tr><td><strong>May&ndash;Jun 2027</strong></td><td>EMGS visa processing begins for Malaysia (allow 4&ndash;8 weeks); HK student visa application through university; <strong>Korea D-2 visa application</strong> (via university, takes 4&ndash;6 weeks; requires passport, admission letter, bank balance cert ~$20K).</td><td>All Malaysia + HK + Korea</td></tr>
+      <tr><td><strong>Jun&ndash;Jul 2027</strong></td><td>Korean university admission results released for Fall 2027 intake. Accept offer and begin D-2 visa process if choosing Korea.</td><td>Korea</td></tr>
+      <tr><td><strong>Jul 2027</strong></td><td>Final IB results published. Meet conditional offer or go to Clearing/late rounds.</td><td>All</td></tr>
+      <tr><td><strong>Jul&ndash;Aug 2027</strong></td><td>eVAL issued (Malaysia); HK entry visa stamp; Korea D-2 visa issued. Flights, housing deposit, arrival.</td><td>All</td></tr>
+      <tr><td><strong>Sep 2027</strong></td><td>Enrolment &amp; orientation (Malaysia, HK, Korea Fall intake)</td><td>All</td></tr>
+      <tr><td><em>Mar 2028 (alt.)</em></td><td><em>Korea Spring intake &mdash; if Lily targets Spring 2028 instead of Fall 2027, applications open Sep 2027 and close Nov&ndash;Dec 2027. This gives her 6 extra months of IELTS/TOPIK prep.</em></td><td><em>Korea</em></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── KEY DECISIONS ──────────────────────────────────── -->
+  <h2>Key Decisions for the Family</h2>
+  <div class="callout-yellow">
+    <h3>1. Malaysia vs Hong Kong vs Korea: the three-way choice</h3>
+    <p>Three countries, three very different value propositions for Lily:</p>
+    <table>
+      <thead><tr><th>Factor</th><th>Malaysia (Scenario A/B)</th><th>Hong Kong (Scenario C)</th><th>Korea (Scenario D)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>4-year all-in cost</strong></td><td class="good">&yen;249K&ndash;549K</td><td class="bad">&yen;618K&ndash;880K</td><td class="warn">&yen;340K&ndash;520K</td></tr>
+        <tr><td><strong>IELTS needed</strong></td><td class="good">5.5 (most)</td><td class="warn">6.0 or English B HL 4 (PolyU)</td><td class="good">5.5</td></tr>
+        <tr><td><strong>Third language</strong></td><td>Malay (informal)</td><td>Cantonese (informal)</td><td class="good">Korean (formal, TOPIK cert)</td></tr>
+        <tr><td><strong>Post-grad work visa</strong></td><td class="bad">12 mo, no paid work (bachelor's)</td><td class="good">12 mo, full work rights</td><td class="good">3 years, 25 hrs/week paid</td></tr>
+        <tr><td><strong>Work visa sector</strong></td><td class="bad">NIMP only (no business)</td><td class="good">Any sector</td><td class="good">Any sector (E-7)</td></tr>
+        <tr><td><strong>PR pathway</strong></td><td class="bad">None from study</td><td class="good">7 years &rarr; HK PR</td><td class="warn">5+ years &rarr; F-5 (TOPIK L6 + income)</td></tr>
+        <tr><td><strong>Media industry</strong></td><td>Limited</td><td>Strong (HK film/media)</td><td class="good">Strong (K-content, K-pop, drama)</td></tr>
+        <tr><td><strong>Degree prestige (China)</strong></td><td>Taylor's/Monash &mdash; solid</td><td class="good">PolyU/CityU &mdash; top tier</td><td>Kookmin/Konkuk &mdash; mid-tier</td></tr>
+        <tr><td><strong>Geographic distance</strong></td><td>4&ndash;5 hr flight</td><td class="good">15 min from Shenzhen</td><td>2.5&ndash;3 hr flight</td></tr>
+      </tbody>
+    </table>
+    <p><strong>The Korea wildcard:</strong> Korea offers the best post-graduation work environment (3-year D-10 with paid work + E-7 with no sector restriction), built-in Korean language learning, and direct access to the K-content/media industry &mdash; Lily's hobby interest. The trade-off: lower degree prestige in China's eyes compared to HK UGC, and the culture shock of a new country. If Lily wants Korean as her third language and is drawn to media production as a career direction, <strong>Korea may be the best overall fit</strong> despite lower university rankings.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>2. Foundation year: worth it?</h3>
+    <p>If Lily does the Monash MUFY, she spends an extra year and ~&yen;55K&ndash;65K but unlocks a <strong>Monash University degree</strong> (QS Top 100). With IB 31&ndash;32, she <em>already meets the IB 28 floor</em> for Monash direct entry &mdash; only IELTS 6.0 (or English B HL grade 4) blocks. If that clears, Monash direct saves the foundation year entirely. If it doesn't, the foundation pathway remains the viable route to the same degree. Alternatively, Taylor's direct gives a <strong>Taylor's + Lancaster dual degree</strong> in 3 years &mdash; faster and cheaper.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>3. The 2+2 gamble</h3>
+    <p>The HKCC route is powerful but contingent: <strong>articulation is competitive</strong>. 5,000 Year-3 places across 8 universities sounds like a lot, but Sub-degree graduates compete for them based on GPA. If Lily lands at GPA 3.0+, PolyU BBA is realistic. At GPA 2.5, she'd likely go to a self-financing top-up degree &mdash; the same 4 years but a less prestigious parchment. Lily's IB 31&ndash;32 suggests she can handle coursework, but the gap between "passing" and "GPA 3.0" is real. <strong>However, with PolyU now a direct-entry Reach option, the 2+2 is no longer the only PolyU route &mdash; it's the backup if direct entry fails.</strong></p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>4. Korea: the Konkuk Culture &amp; Media factor</h3>
+    <p>Among Korean universities accepting IELTS 5.5, <strong>Konkuk University's International College of Culture &amp; Media</strong> is unique &mdash; it's the only program that directly addresses Lily's media production interest within a business framework. The curriculum covers cultural industries, media production, entertainment business, and digital content &mdash; all taught in English. This is not a vocational media degree; it's a <strong>business degree for the culture industry</strong>, which aligns with Lily's stated goal of "the business of media production." If Lily is serious about combining business with media, this program may be the single best match across all 4 tracks. <a href="../countries/korea-mainland-admissions.html" class="back-link">See Korea guide &sect;3</a> for details.</p>
+  </div>
+
+  <!-- ── SOURCES ────────────────────────────────────────── -->
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="../countries/malaysia-mainland-admissions.html" class="back-link">Malaysia University Admissions for Chinese Mainland Students &mdash; Complete Guide</a> (this repo, updated Sept 2026 &mdash; &sect;2 UM policy U-turn, &sect;4 school profiles, &sect;9 cost analysis)</li>
+    <li><a href="https://university.taylors.edu.my/en/study/explore-all-programmes/business/undergraduate/bachelor-of-business.html" target="_blank" rel="noopener" class="back-link">Taylor's University &mdash; BBus (Hons) official page</a> &mdash; IB 24 min, int'l fee USD 42,309 (3 yrs), MUET Band 3, AACSB, 3 years</li>
+    <li><a href="https://ch.ucsiuniversity.edu.my/programmes/bachelor-arts-hons-business-administration" target="_blank" rel="noopener" class="back-link">UCSI University &mdash; BBA (Hons) official page</a> &mdash; IB 26 min, IELTS 5.5 intl, RM 114,863 total (3 yrs), KL campus</li>
+    <li><a href="https://university.help.edu.my/programme/bachelor-of-business-human-resource-management/" target="_blank" rel="noopener" class="back-link">HELP University &mdash; BBus (Hons) official page</a> &mdash; IELTS 5.5 intl, RM 82,800 total (3 yrs), Subang Bestari campus</li>
+    <li><a href="https://newinti.edu.my/programme/bachelor-of-business-30-in-collaboration-with-swinburne-university-of-technology-australia/" target="_blank" rel="noopener" class="back-link">INTI International University &mdash; BBus (Swinburne collab.) official page</a> &mdash; IB 24 min, IELTS 6.0 (no band below 6.0), RM 95,566 intl total, AACSB</li>
+    <li><a href="https://www.monash.edu.my/study/diploma-and-pathway/diploma-of-business/entry-requirements" target="_blank" rel="noopener" class="back-link">Monash Malaysia &mdash; Diploma of Business entry requirements</a> &mdash; MUFY, IELTS, IB MYP entry bars</li>
+    <li><a href="https://www.monash.edu.my/__data/assets/pdf_file/0008/517832/mufy-brochure-2016.pdf" target="_blank" rel="noopener" class="back-link">Monash MUFY brochure (PDF)</a> &mdash; IELTS 5.5, intakes, tuition, pathway to BBus</li>
+    <li><a href="https://www.monash.edu.my/study/undergraduate/business/bachelor-business-commerce-bachelor-computer-science" target="_blank" rel="noopener" class="back-link">Monash Malaysia &mdash; BBus entry (IB 28, IELTS 6.0)</a></li>
+    <li><a href="https://sunway.edu.my/programmes/foundation-in-arts" target="_blank" rel="noopener" class="back-link">Sunway University &mdash; Foundation in Arts official page</a> &mdash; IELTS 5.5, RM 21,600/yr, 1-year programme, Lancaster dual award pathway</li>
+    <li><a href="https://onlineapplication.sunway.edu.my/s/" target="_blank" rel="noopener" class="back-link">Sunway University &mdash; online application portal</a></li>
+    <li><a href="https://unienrol.com/study-malaysia/sunway-university-and-colleges/46776-monash-university-foundation-year-mufy" target="_blank" rel="noopener" class="back-link">UniEnrol &mdash; MUFY at Sunway College</a> &mdash; tuition ~RM37,200, IELTS 5.5, intakes Jan/Jul/Aug</li>
+    <li><a href="https://admission.hsu.edu.hk/undergraduate-admissions/year-1-entry/international-qualification/" target="_blank" rel="noopener" class="back-link">HSUHK &mdash; International Qualifications Year 1 entry</a> &mdash; IB 24 min, non-local tuition HK$153,820/yr, scholarship info</li>
+    <li><a href="https://www.grove-education.com/en-hk/blog/614/hsuhk-non-jupas-entry-criteria" target="_blank" rel="noopener" class="back-link">Grove Education &mdash; HSUHK Non-JUPAS guide (May 2026)</a> &mdash; IB 24, AACSB, GPA benchmarks, fee breakdown</li>
+    <li><a href="https://www.hkcc-polyu.edu.hk/en/admission/admission-for-mainland-applicants/" target="_blank" rel="noopener" class="back-link">PolyU HKCC &mdash; Mainland Applicants</a> &mdash; AD Business entry (gaokao or equivalent, interview + written test)</li>
+    <li><a href="https://www2.hkuspace.hku.hk/cc/cht/admission/admission-for-mainland-students/mainland-application/" target="_blank" rel="noopener" class="back-link">HKU SPACE CC &mdash; Mainland admissions</a> &mdash; gaokao 本科线 or equivalent, HK$62,000/yr AD tuition</li>
+    <li><a href="https://www.immd.gov.hk/eng/services/visas/IANG.html" target="_blank" rel="noopener" class="back-link">HK Immigration Department &mdash; IANG visa official page</a> &mdash; quota-free, non-sector specific, 12-month post-study work</li>
+    <li><a href="https://www.nottingham.edu.my/ugstudy/course/finance-accounting-and-management-bsc-hons" target="_blank" rel="noopener" class="back-link">University of Nottingham Malaysia &mdash; Finance, Accounting and Management BSc (Hons)</a> &mdash; IB and IELTS requirements</li>
+    <li><a href="https://www.getutor.com.hk/asso-%E5%89%AF%E5%AD%B8%E5%A3%AB-%E5%85%A8%E6%94%BB%E7%95%A5/" target="_blank" rel="noopener" class="back-link">getutor.com.hk &mdash; 2026 HK Associate Degree guide</a> &mdash; HKCC 90.5% progression, 5,000 Year-3 places, tuition comparison</li>
+    <li><a href="https://liuxue.xdf.cn/blog/blog_7984959.shtml" target="_blank" rel="noopener" class="back-link">新东方 &mdash; HK sub-degree requirements (June 2026)</a> &mdash; IELTS 5.5 accepted, interview/written test details</li>
+    <li><a href="https://bmundergrad.hkust.edu.hk/admissions/admission-information/international-qualifications" target="_blank" rel="noopener" class="back-link">HKUST Business School &mdash; International Qualifications</a> &mdash; IB &ge;34 (school-based), confirming HK direct-entry bars</li>
+    <li><a href="https://admissions.hku.hk/sites/default/files/2025-10/HKU-International-Admissions-Information-2026.pdf" target="_blank" rel="noopener" class="back-link">HKU &mdash; International Admissions 2026 (PDF)</a> &mdash; BBA IB 36, confirming exclusion</li>
+    <li><a href="https://www.ibmatch.com/study-in-hong-kong-with-ib-diploma" target="_blank" rel="noopener" class="back-link">IB Match &mdash; Study in Hong Kong with IB Diploma (2026)</a> &mdash; Non-JUPAS route, indicative IB ranges by university</li>
+    <li><a href="https://visa.educationmalaysia.gov.my/graduate-pass" target="_blank" rel="noopener" class="back-link">EMGS &mdash; Graduate Pass official page</a> &mdash; eligibility, 12-month Social Visit Pass, Chinese-national conditions</li>
+    <li><a href="https://www.mida.gov.my/wp-content/uploads/2026/03/Guidelines-EP-Foreign-Graduate-Final.docx.pdf" target="_blank" rel="noopener" class="back-link">MIDA &mdash; EP Foreign Graduate Guidelines (PDF)</a> &mdash; CGPA 3.50 min, NIMP sectors only, 24-month cap, no conversion</li>
+    <li><a href="../countries/korea-mainland-admissions.html" class="back-link">Korea University Admissions for Chinese Mainland Students &mdash; Complete Guide</a> (this repo, created Sept 2026 &mdash; &sect;2 English-track programs, &sect;3 IELTS 5.5 shortlist, &sect;5 D-2 visa, &sect;6 D-10/E-7/F-5 pathway)</li>
+    <li><a href="https://www.studyinkorea.go.kr" target="_blank" rel="noopener" class="back-link">Study in Korea &mdash; official government portal</a> &mdash; university search, application guidelines, GKS scholarship info</li>
+    <li><a href="https://www.kookmin.ac.kr/eng/admissions/" target="_blank" rel="noopener" class="back-link">Kookmin University &mdash; International Admissions</a> &mdash; KMU IBS BBA, IELTS 5.5, Seoul campus</li>
+    <li><a href="https://www.konkuk.ac.kr/konkuk/en/admissions/" target="_blank" rel="noopener" class="back-link">Konkuk University &mdash; International Admissions</a> &mdash; International College of Culture &amp; Media, English track new 2026</li>
+    <li><a href="https://www.seoultech.ac.kr/en/admissions/" target="_blank" rel="noopener" class="back-link">Seoul National University of Science &amp; Technology &mdash; International Admissions</a> &mdash; Business Administration, IELTS 5.5, affordable Seoul</li>
+    <li><a href="https://www.donga.ac.kr/en/admissions/" target="_blank" rel="noopener" class="back-link">Dong-A University &mdash; International Admissions</a> &mdash; International Business Management, IELTS 5.5, Busan campus</li>
+    <li><a href="https://www.hikorea.go.kr" target="_blank" rel="noopener" class="back-link">HiKorea &mdash; Korean immigration portal</a> &mdash; D-2 student visa, D-10 job-seeker visa, E-7 work visa, F-5 PR application</li>
+    <li><a href="https://www.topik.go.kr" target="_blank" rel="noopener" class="back-link">TOPIK &mdash; Test of Proficiency in Korean official site</a> &mdash; Level 3 needed for graduation, Level 6 for F-5 PR, exam dates in China</li>
+  </ul>
+
+  <!-- ── APPENDIX: HKU SPACE DEEP DIVE ─────────────────── -->
+  <h2>Appendix &mdash; HKU SPACE Explained</h2>
+  <p>The HKU SPACE option on this shortlist is more complex than the others, and the name can be confusing. Here's the full picture.</p>
+
+  <h3>What is HKU SPACE?</h3>
+  <p><strong>HKU SPACE</strong> (School of Professional and Continuing Education) is the continuing-education arm of the University of Hong Kong &mdash; HKU's own附属学院. It is <strong>not a separate university</strong>; it is an HKU faculty that awards sub-degrees (Associate Degrees and Higher Diplomas). Founded in 1957, it's the largest continuing-education provider in Hong Kong, with ~900 staff and multiple campuses across HK Island and Kowloon. The relationship toHKU is real but indirect: HKU SPACE is legally part of HKU, but its qualifications are <strong>sub-degree</strong> &mdash; you graduate with an AD or HD, not a bachelor's. To get a bachelor's, you must articulate (transfer) to a UGC-funded university afterwards.</p>
+
+  <h3>"HKU SPACE CC" vs "HKU SPACE" &mdash; what's the difference?</h3>
+  <p>This is the most common point of confusion for mainland families:</p>
+  <table>
+    <thead><tr><th></th><th>HKU SPACE CC (Community College)</th><th>HKU SPACE (other programmes)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Full name</strong></td><td>Hong Kong University SPACE Community College</td><td>School of Professional and Continuing Education, HKU</td></tr>
+      <tr><td><strong>What it offers</strong></td><td>2-year Associate Degree (AD) and Higher Diploma (HD) programmes for school leavers</td><td>Professional certificates, diplomas, short courses, part-time degrees &mdash; mostly for working adults</td></tr>
+      <tr><td><strong>On this plan</strong></td><td><strong>This is what Lily would apply to</strong> &mdash; the AD in Business Studies</td><td>Not relevant to Lily's pathway</td></tr>
+      <tr><td><strong>Campuses</strong></td><td>Main campus at Kowloon Bay (九龙湾); some classes at HKU Pokfulam main campus</td><td>~11 learning centres across HK</td></tr>
+    </tbody>
+  </table>
+  <p>When this plan says "HKU SPACE," it means <strong><a href="https://www2.hkuspace.hku.hk/cc/cht/admission/admission-for-mainland-students/mainland-application/" target="_blank" rel="noopener" class="back-link">HKU SPACE CC</a> &mdash; the Community College's 2-year Associate Degree programme</strong>. That's the sub-degree route comparable to PolyU HKCC.</p>
+
+  <h3>What the 2-year AD looks like</h3>
+  <p>The Associate Degree in Business Studies at HKU SPACE CC is a <strong>2-year full-time programme</strong> taught in English. The curriculum is generalist business: accounting, economics, management, marketing, and statistics &mdash; roughly equivalent to the first two years of a BBA. Lily would attend classes at the Kowloon Bay campus (or Pokfulam for some modules), with HKU faculty and SPACE-appointed instructors. She graduates with the title <em>Associate of Business Administration</em> &mdash; a recognised sub-degree qualification, but <strong>not a bachelor's</strong>.</p>
+
+  <h3>The articulation question &mdash; what happens after the AD?</h3>
+  <p>This is the make-or-break step. After (or during) the 2-year AD, Lily would apply for <strong>Year 2 or Year 3 senior-year admission</strong> to a UGC-funded bachelor's programme. This is a separate application &mdash; admission is not guaranteed. The landscape:</p>
+  <table>
+    <thead><tr><th>Articulation target</th><th>IB direct-entry bar (for comparison)</th><th>AD articulation rate</th><th>What it means for Lily</th></tr></thead>
+    <tbody>
+      <tr><td><strong>HKU BBA</strong> (QS #17)</td><td>IB 36 (she cannot enter directly)</td><td>~23% of HKU SPACE CC AD graduates</td><td>The brand-name target. ~1 in 4 SPACE CC grads make it. Competitive &mdash; needs AD GPA ~3.8+.</td></tr>
+      <tr><td><strong>CityU / PolyU / HKBU</strong></td><td>IB 30+ (she cannot enter directly)</td><td>~30&ndash;40% combined</td><td>Realistic if AD GPA hits 3.0&ndash;3.5. These are QS Top-100 universities with strong business faculties.</td></tr>
+      <tr><td><strong>HSUHK / EdUHK / Lingnan</strong></td><td>IB 24 (she could enter directly anyway)</td><td>~50&ndash;60%</td><td>Fallback: if Lily doesn't articulate to a top-3 UGC, she can finish at these self-financing/semi-public universities. Same 4-year total time, less prestigious degree.</td></tr>
+      <tr><td><strong>Top-up degree at HKU SPACE itself</strong></td><td>&mdash;</td><td>open to all AD grads</td><td>HKU SPACE also runs self-financing top-up degree programmes (2 more years). The parchment says HKU SPACE, not HKU &mdash; a weaker outcome, but a guaranteed landing if all else fails.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-yellow">
+    <h3>The honest comparison: HKU SPACE CC vs PolyU HKCC</h3>
+    <p>Both are 2-year AD programmes that feed into UGC universities via the 2+2 route. But they are not equal:</p>
+    <table>
+      <thead><tr><th></th><th><a href="https://www.hkcc-polyu.edu.hk/en/admission/admission-for-mainland-applicants/" target="_blank" rel="noopener" class="back-link">PolyU HKCC</a></th><th>HKU SPACE CC</th></tr></thead>
+      <tbody>
+        <tr><td><strong>UGC articulation rate</strong></td><td class="good">~90.5% (highest in HK)</td><td class="warn">~70% (estimated; HKU target ~23%)</td></tr>
+        <tr><td><strong>HKU specifically</strong></td><td>~15% to HKU</td><td class="good">~23% to HKU (home advantage)</td></tr>
+        <tr><td><strong>PolyU specifically</strong></td><td class="good">~40% to PolyU (home advantage)</td><td>~10% to PolyU</td></tr>
+        <tr><td><strong>Tuition</strong></td><td>~HK$63,000/yr</td><td>~HK$59,000&ndash;69,000/yr</td></tr>
+        <tr><td><strong>Campus</strong></td><td>Hung Hom (PolyU campus)</td><td>Kowloon Bay (separate campus)</td></tr>
+        <tr><td><strong>Parent brand</strong></td><td>PolyU (QS #57)</td><td class="good">HKU (QS #17) &mdash; the strongest brand in HK</td></tr>
+        <tr><td><strong>Best for</strong></td><td><strong>Maximising chances of any UGC uni</strong></td><td><strong>Specifically targeting HKU</strong></td></tr>
+      </tbody>
+    </table>
+    <p><strong>Bottom line on HKU SPACE CC:</strong> it is the right choice only if Lily specifically wants to chase the HKU name and is willing to gamble on a ~23% articulation rate. If her goal is simply "get into <em>any</em> UGC-funded university," PolyU HKCC's 90.5% progression rate is the stronger statistical play. <strong>On this shortlist, HKU SPACE CC is listed as a Safety &mdash; the backup-to-the-backup, applied to alongside HKCC, not instead of it.</strong></p>
+  </div>
+
+  <h3>Practical details for mainland applicants</h3>
+  <ul>
+    <li><strong>Entry requirement:</strong> gaokao at or above 本科线 (Tier 2) <em>or</em> an equivalent international qualification (IB is accepted in lieu of gaokao). IELTS 5.5 meets the English bar.</li>
+    <li><strong>Application:</strong> via the HKU SPACE CC online portal (Nov&ndash;Jun for Sept intake). Mainland applicants submit gaokao成绩单 or IB transcript + IELTS, plus a personal statement. An interview (in English or Mandarin, by phone or in-person at the Shenzhen liaison office) may be required.</li>
+    <li><strong>Tuition:</strong> ~HK$59,000&ndash;69,000 per year (2 years = ~HK$120,000&ndash;138,000 &asymp; &yen;109K&ndash;125K for the AD). After articulation, Years 3&ndash;4 are at UGC non-local rates (~HK$145,000/yr &asymp; &yen;132K/yr).</li>
+    <li><strong>Student visa:</strong> HKU SPACE applies on the student's behalf. The visa covers the 2-year AD; a new visa is issued upon articulation to a UGC university.</li>
+    <li><strong>Housing:</strong> No guaranteed dorm. Most SPACE CC students rent in Kowloon (To Kwa Wan, San Po Kong) &mdash; ~HK$5,000&ndash;8,000/month for a shared flat.</li>
+    <li><strong>The "HKU name" reality:</strong> HKU SPACE CC students can access HKU libraries and some facilities, but the AD parchment says "HKU SPACE Community College," not "University of Hong Kong." The HKU brand only attaches fully if Lily articulates to HKU proper for Years 3&ndash;4.</li>
+  </ul>
+
+  <!-- ── APPENDIX: MALAYSIA GRADUATE PASS ──────────────── -->
+  <h2>Appendix &mdash; Malaysia's Graduate Pass Explained</h2>
+  <p>One line in this plan's comparison section says: <em>"Malaysia's Graduate Pass allows job search but no paid work for bachelor's holders."</em> That's a critically important caveat for Lily's family to understand &mdash; here's the full legal picture, sourced from the official EMGS and MIDA guidelines.</p>
+
+  <h3>What the Graduate Pass is</h3>
+  <p>Introduced 1 December 2023, the <strong>Graduate Pass</strong> is a 12-month Social Visit Pass issued by <a href="https://visa.educationmalaysia.gov.my/graduate-pass" target="_blank" rel="noopener" class="back-link">EMGS</a> and the Immigration Department. It lets international graduates of Malaysian universities stay in Malaysia for one year after graduation. Chinese nationals are eligible (added on a conditional, case-by-case basis; currently extended to 31 December 2026), but must submit a letter of good conduct from their institution or embassy. A Malaysian citizen sponsor (min salary RM1,500/month) and a personal bond are required.</p>
+
+  <h3>The catch: what "work" actually means</h3>
+  <p>The EMGS marketing page says "work in permitted job sectors" &mdash; but the <strong>legal detail is in <a href="https://www.mida.gov.my/wp-content/uploads/2026/03/Guidelines-EP-Foreign-Graduate-Final.docx.pdf" target="_blank" rel="noopener" class="back-link">MIDA's EP Foreign Graduate guidelines</a></strong>, which define exactly what a Graduate Pass holder can and cannot do:</p>
+  <table>
+    <thead><tr><th>Activity</th><th>Bachelor's holders (Lily)</th><th>Master's/PhD holders</th></tr></thead>
+    <tbody>
+      <tr><td>Stay 12 months in Malaysia</td><td class="good">Yes</td><td class="good">Yes</td></tr>
+      <tr><td>Travel in/out freely (Multiple Entry Visa)</td><td class="good">Yes</td><td class="good">Yes</td></tr>
+      <tr><td>Job search, interviews, networking</td><td class="good">Yes</td><td class="good">Yes</td></tr>
+      <tr><td>Part-time work (campus, hospitality, petrol stations, mini markets, restaurants)</td><td class="bad"><strong>No</strong></td><td class="good">Yes (Peninsular Malaysia only)</td></tr>
+      <tr><td>Full-time employment</td><td class="bad"><strong>No</strong> &mdash; not on the Graduate Pass itself</td><td class="bad">No &mdash; not on the Graduate Pass itself</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-red">
+    <h3>The key restriction</h3>
+    <p>Per the MIDA guidelines footnote: <em>"Permission to work as part-time workers after graduation is only applicable to postgraduates and above; and is only allowed in Peninsular Malaysia."</em> This means a <strong>bachelor's-degree holder on the Graduate Pass cannot legally do any paid work</strong> &mdash; not part-time, not freelance, not contract. The pass is a <strong>job-search and stay permit</strong>, not a work permit. Lily could attend interviews, network, and negotiate offers &mdash; but she cannot start earning until she converts to a proper Employment Pass.</p>
+  </div>
+
+  <h3>Converting to a work permit: the EP Foreign Graduate route</h3>
+  <p>To actually work in Malaysia after the Graduate Pass, Lily would need an <strong>Employment Pass for Foreign Graduates (EP Foreign Graduate)</strong>, approved by MIDA. The requirements:</p>
+  <table>
+    <thead><tr><th>Requirement</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td>Degree</td><td>Bachelor's or higher from a Malaysian IPT</td></tr>
+      <tr><td>CGPA</td><td class="bad">Minimum 3.50 (Lily's profile &mdash; below-average student &mdash; makes this a stretch)</td></tr>
+      <tr><td>Salary</td><td>Minimum RM4,000/month basic</td></tr>
+      <tr><td>Sector</td><td class="bad">NIMP 2030 priority sectors only: Electrical &amp; Electronics, Specialty Chemicals, Aerospace, Pharmaceuticals, Medical Devices &mdash; <strong>business/finance roles are NOT on this list</strong></td></tr>
+      <tr><td>Work experience</td><td>None required</td></tr>
+      <tr><td>Duration</td><td>Max 24 months, non-renewable</td></tr>
+      <tr><td>Conversion</td><td class="bad">Cannot convert to any other pass afterward (no permanent Employment Pass, no PR pathway from this route)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-yellow">
+    <h3>What this means for Lily specifically</h3>
+    <p>Three barriers stack against her:</p>
+    <ol>
+      <li><strong>CGPA 3.50 minimum</strong> &mdash; as a below-average IB 31&ndash;32 student, hitting a 3.50 CGPA in a business programme is achievable but not guaranteed. It requires consistent Dean's List-level performance.</li>
+      <li><strong>NIMP sectors only</strong> &mdash; the EP Foreign Graduate route is restricted to engineering/manufacturing sectors. A BBA graduate looking for a finance, marketing, or consulting role in KL would <strong>not qualify</strong>. The employer would need to sponsor a standard Employment Pass instead (min RM5,000/month salary, much harder to get for a fresh graduate, and the employer must prove no Malaysian can fill the role).</li>
+      <li><strong>24-month cap with no conversion</strong> &mdash; even if she gets the EP, it expires after 2 years and cannot be renewed or converted. She would need to leave Malaysia or find a different visa pathway.</li>
+    </ol>
+    <p><strong>Realistic post-graduation outcome for Lily in Malaysia:</strong> use the Graduate Pass year to job-hunt, then either (a) secure a standard Employment Pass through an employer willing to sponsor at RM5,000+/month in a sector that justifies hiring a foreigner, or (b) return to China with a recognised degree and 0&ndash;1 year of Malaysia-based internship/job-search experience. Option (a) is difficult but not impossible for a bilingual Chinese graduate with a UK dual-award degree (Taylor's/Lancaster). Option (b) is the more likely path.</p>
+  </div>
+
+  <h3>How this compares with Hong Kong</h3>
+  <table>
+    <thead><tr><th></th><th>Malaysia (Graduate Pass + EP FG)</th><th><a href="https://www.immd.gov.hk/eng/services/visas/IANG.html" target="_blank" rel="noopener" class="back-link">Hong Kong (IANG visa)</a></th></thead>
+    <tbody>
+      <tr><td><strong>Post-study stay</strong></td><td>12 months (job search only, no paid work for bachelor's)</td><td class="good">12 months (full work rights, any sector, any employer)</td></tr>
+      <tr><td><strong>Paid work during that year</strong></td><td class="bad">No (bachelor's holders)</td><td class="good">Yes &mdash; unrestricted</td></tr>
+      <tr><td><strong>Conversion to long-term work</strong></td><td class="bad">EP FG: 24 months max, NIMP sectors only, no conversion; standard EP: RM5,000+ salary, employer must prove local shortage</td><td class="good">Work visa renewable indefinitely; 7 years &rarr; PR + HKSAR passport</td></tr>
+      <tr><td><strong>Permanent residency path</strong></td><td class="bad">None from study/work route</td><td class="good">7 years continuous residence &rarr; PR</td></tr>
+      <tr><td><strong>Sector restrictions</strong></td><td class="bad">NIMP manufacturing sectors only for EP FG</td><td class="good">None &mdash; any sector, any job</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-teal">
+    <h3>Bottom line</h3>
+    <p>The Graduate Pass gives Lily a <strong>legal 12-month window to job-hunt in Malaysia</strong> after graduation &mdash; that's real value. But she cannot earn money during that year, and converting to a work permit afterwards is restricted to sectors that don't match a business degree. If post-study work and long-term residency matter to the family, <strong>Hong Kong's IANG visa is objectively superior</strong>: full work rights from day one, any sector, any employer, and a clear 7-year path to permanent residency. The trade-off is cost: HK is &yen;250K&ndash;450K more expensive over 4 years. The family is essentially paying that premium for the right to work and stay &mdash; Malaysia doesn't sell that option at any price for bachelor's business graduates.</p>
+  </div>
+
+  <p style="margin-top:1.5rem;color:#6e7681;font-size:0.8rem;">
+    Sources: <a href="https://visa.educationmalaysia.gov.my/graduate-pass" target="_blank" rel="noopener" class="back-link">EMGS Graduate Pass official page</a> (eligibility, nationality list, Chinese-national conditions); <a href="https://www.mida.gov.my/wp-content/uploads/2026/03/Guidelines-EP-Foreign-Graduate-Final.docx.pdf" target="_blank" rel="noopener" class="back-link">MIDA EP Foreign Graduate Guidelines (PDF)</a> (the legal footnote: part-time work restricted to postgraduates, 5 sectors only, Peninsular Malaysia only; 24-month cap, no conversion); <a href="https://www.uni2study.com/articles/post-graduation-careers-work-pass-malaysia" target="_blank" rel="noopener" class="back-link">Uni2Study &mdash; Post-graduation work passes (Aug 2026)</a> (EP salary thresholds, conversion paths); <a href="https://www.studiesinmalaysia.com/blogs/career/malaysia-graduate-pass-eligible-countries-2026-guide" target="_blank" rel="noopener" class="back-link">Studies in Malaysia &mdash; 2026 Graduate Pass guide (Jul 2026)</a>.
+  </p>
+
+  <!-- ── GLOSSARY ─────────────────────────────────────────── -->
+  <h2 id="glossary">Glossary &mdash; Acronyms &amp; Terms in This Plan</h2>
+  <p style="color:#8b949e;font-size:0.9rem;">Definitions of every acronym and term used on this page, with a note on what it means for Lily specifically.</p>
+
+  <h3 style="color:#00d4aa;font-size:1rem;margin-top:1.5rem;">Qualifications &amp; English tests</h3>
+  <table>
+    <thead><tr><th style="width:130px;">Term</th><th>Full text &amp; meaning for Lily</th></tr></thead>
+    <tbody>
+      <tr><td><strong>IB</strong></td><td>International Baccalaureate Diploma Programme &mdash; Lily's qualification; her predicted <strong>31&ndash;32</strong> anchors the shortlist. Direct entry to most Malaysian privates; blocked at UM and HK's top UGC schools.</td></tr>
+      <tr><td><strong>IELTS</strong></td><td>International English Language Testing System &mdash; the <strong>single biggest gatekeeper</strong> in this plan. Lily's <strong>5.5</strong> opens Taylor's / UCSI / HELP / Sunway Foundation / MUFY / HK sub-degree; blocks Monash, Sunway BSc direct, INTI at <strong>6.0</strong>. A 0.5-point lift unlocks 3 more options.</td></tr>
+      <tr><td><strong>MUET</strong></td><td>Malaysian University English Test &mdash; accepted as IELTS-equivalent by Malaysian public universities; Band 3 &asymp; IELTS 5.0&ndash;5.5. Taylor's accepts MUET Band 3 / IELTS equiv. for BBus.</td></tr>
+      <tr><td><strong>HL</strong></td><td>Higher Level (IB course designation) &mdash; e.g. HL Math prerequisite for Monash CS in the BBus + BCS double degree (not relevant to Lily's business-only pathway).</td></tr>
+      <tr><td><strong>CHSI / CSSD (学信网)</strong></td><td>China Higher Education Student Information &amp; Career Center &mdash; the only gaokao verification provider UM (and increasingly other Malaysian publics) accepts. Not directly relevant to Lily (IB student), but younger gaokao-track relatives may encounter it.</td></tr>
+      <tr><td><strong>A-Level</strong></td><td>Cambridge/Edexcel Advanced Level GCE exams &mdash; UK pre-university credential. UM no longer accepts A-Levels earned inside mainland China (Oct 2025 policy).</td></tr>
+      <tr><td><strong>AP</strong></td><td>Advanced Placement &mdash; US College Board exams. Also rejected by UM since the Feb 2026 tightening (mass cancellations at mainland test centres).</td></tr>
+      <tr><td><strong>STPM</strong></td><td>Sijil Tinggi Persekolahan Malaysia &mdash; Malaysia's national pre-university exam (&asymp; A-Levels); used by local Malaysian students, not relevant for IB-track foreign students like Lily.</td></tr>
+      <tr><td><strong>OSSD</strong></td><td>Ontario Secondary School Diploma &mdash; Canadian high-school credential; on UM's rejected list when earned in mainland China.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:#00d4aa;font-size:1rem;margin-top:1.5rem;">Hong Kong institutions &amp; sub-degree system</h3>
+  <table>
+    <thead><tr><th style="width:130px;">Term</th><th>Full text &amp; meaning for Lily</th></tr></thead>
+    <tbody>
+      <tr><td><strong>UGC</strong></td><td>University Grants Committee &mdash; Hong Kong's public-university funding body. "UGC-funded" = the 8 top HK universities (HKU, CUHK, HKUST, PolyU, CityU, HKBU, Lingnan, EdUHK). Lily cannot enter any UGC Year 1 directly (IB floors 30&ndash;36); her only UGC route is via <strong>2+2 articulation</strong> from HKCC / HKU SPACE.</td></tr>
+      <tr><td><strong>HKU</strong></td><td>University of Hong Kong (QS #17, HK's flagship). IB direct-entry bar for HKU Business: <strong>36</strong> (Lily 31&ndash;32 doesn't clear it). Via HKU SPACE CC: ~23% articulation rate from AD.</td></tr>
+      <tr><td><strong>HKUST</strong></td><td>Hong Kong University of Science and Technology (QS #47). Business direct-entry IB bar: <strong>34+</strong>. Out of Lily's range.</td></tr>
+      <tr><td><strong>CUHK</strong></td><td>Chinese University of Hong Kong (UGC top-8). Direct-entry IB bar: <strong>32+</strong>. Out of range.</td></tr>
+      <tr><td><strong>PolyU</strong></td><td>Hong Kong Polytechnic University (QS #57). Direct-entry IB: <strong>30+</strong>. <strong>PolyU also runs HKCC</strong> &mdash; the community college whose AD feeds back into PolyU's bachelor (40% of HKCC grads articulate to PolyU). Lily's realistic PolyU route is via HKCC 2+2.</td></tr>
+      <tr><td><strong>CityU</strong></td><td>City University of Hong Kong (UGC top-8). Articulation target via HKCC if Lily hits AD GPA 3.0+.</td></tr>
+      <tr><td><strong>HKBU</strong></td><td>Hong Kong Baptist University (UGC top-8). Same articulation path as CityU.</td></tr>
+      <tr><td><strong>HSUHK</strong></td><td>Hang Seng University of Hong Kong &mdash; <strong>the only HK university where Lily's IB + IELTS directly qualifies her for Year 1 business entry</strong>, without a sub-degree detour. AACSB-accredited business school; founded by Hang Seng Bank; 4-year bachelor; qualifies her for IANG on graduation.</td></tr>
+      <tr><td><strong>HKCC</strong></td><td>Hong Kong Community College &mdash; PolyU's community college at Hung Hom campus; 2-year AD programmes with <strong>90.5% UGC articulation rate</strong> (highest in HK). PolyU BBA is the home-advantage articulation target.</td></tr>
+      <tr><td><strong>SPACE</strong></td><td>School of Professional and Continuing Education, HKU &mdash; HKU's continuing-education arm providing AD / HD sub-degrees and adult-education certificates. <em>"HKU SPACE"</em> usually means <strong>HKU SPACE CC</strong> in this plan.</td></tr>
+      <tr><td><strong>HKU SPACE CC</strong></td><td>Hong Kong University SPACE <strong>Community College</strong> &mdash; the specific SPACE division Lily would apply to. 2-year AD in Business Studies at Kowloon Bay campus. Articulation rate ~70%, HKU specifically ~23% (home advantage). Tuition ~HK$59K&ndash;69K/yr.</td></tr>
+      <tr><td><strong>AD</strong></td><td>Associate Degree &mdash; 2-year HK sub-degree programme (HKCC or HKU SPACE CC); articulates into Year 2/3 of a UGC bachelor's. Lily's 2+2 path.</td></tr>
+      <tr><td><strong>HD</strong></td><td>Higher Diploma &mdash; 2-year HK sub-degree, similar to AD but more vocational. Some HK institutions offer both; this plan uses AD specifically.</td></tr>
+      <tr><td><strong>SPCEP</strong></td><td>School of Professional and Continuing Education, CUHK &mdash; CUHK's continuing-education arm offering AD/HD. More expensive and lower articulation than HKCC; on the excluded list ("What's NOT on This List").</td></tr>
+      <tr><td><strong>AACSB</strong></td><td>Association to Advance Collegiate Schools of Business &mdash; elite global business-school accreditation held by <strong>&lt;6% of schools worldwide</strong>. HSUHK, Taylor's, UCSI business schools all carry it. Signals credibility for Chinese 考公/落户 recognition and 跨国 HR.</td></tr>
+      <tr><td><strong>Sub-degree</strong></td><td>HK umbrella term for 2-year post-secondary programmes (AD / HD); articulates into UGC bachelor Years 2&ndash;3 under the 2+2 system.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:#00d4aa;font-size:1rem;margin-top:1.5rem;">Malaysia institutions &amp; system</h3>
+  <table>
+    <thead><tr><th style="width:130px;">Term</th><th>Full text &amp; meaning for Lily</th></tr></thead>
+    <tbody>
+      <tr><td><strong>UM</strong></td><td>Universiti Malaya &mdash; Malaysia's #1 public university (QS #60). <strong>Since Oct 2025 refuses mainland-earned IB / A-Level / AP</strong>; Lily cannot apply except via UM's own 1-year foundation (HS average &ge;80% + 会考 + entrance test &mdash; a stretch for her profile).</td></tr>
+      <tr><td><strong>GLIC</strong></td><td>Government-Linked Investment Company &mdash; Malaysia's major state-controlled investment funds (Khazanah, KWAP, EPF, PNB, Tabung Haji). Some Malaysian private universities (e.g. Sunway) are <strong>non-GLIC</strong>, meaning independently owned. GLIC affiliation affects governance, not degree validity &mdash; both types are MQA-accredited.</td></tr>
+      <tr><td><strong>MQA</strong></td><td>Malaysian Qualifications Agency &mdash; the national accreditation body; a degree must come from an MQA-accredited school for the visa and 中留服 recognition to flow. All shortlist schools are MQA-accredited.</td></tr>
+      <tr><td><strong>MUFY</strong></td><td>Monash University Foundation Year &mdash; 1-year pre-degree at Monash Malaysia / Sunway College, direct pipeline to a Monash degree. Lily enters MUFY at IELTS 5.5; completing MUFY satisfies the BBus English requirement (no IELTS retake needed). Tuition ~RM31K&ndash;40K.</td></tr>
+      <tr><td><strong>INTI</strong></td><td>INTI International University &mdash; Malaysian private university. Swinburne-collaboration BBus requires IELTS 6.0 (Lily's 5.5 doesn't clear). Listed under "What's NOT on the List" because clearing 6.0 makes Sunway / Monash direct entry the better picks.</td></tr>
+      <tr><td><strong>Go8 (Group of Eight)</strong></td><td>Australia's top 8 research universities (ANU, Melbourne, Sydney, UNSW, Queensland, Western Australia, Adelaide, Monash). Monash Malaysia graduates earn the same diploma as Monash Australia &mdash; the pedigree Lily would reach via the MUFY &rarr; BBus pathway.</td></tr>
+      <tr><td><strong>QS</strong></td><td>Quacquarelli Symonds &mdash; global university rankings publisher; referenced throughout this plan (e.g. HKU #17, PolyU #57, Monash #37 globally, UM #60, Taylor's #251).</td></tr>
+      <tr><td><strong>TOPAS</strong></td><td>Taylor's Online Application System &mdash; Taylor's University's official application portal at topas.taylors.edu.my.</td></tr>
+      <tr><td><strong>IPT</strong></td><td>Institut Pengajian Tinggi &mdash; Malaysian higher education institution (public or private). EP Foreign Graduate eligibility requires a bachelor's or higher "from a Malaysian IPT".</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:#00d4aa;font-size:1rem;margin-top:1.5rem;">Visas &amp; post-study rights</h3>
+  <table>
+    <thead><tr><th style="width:130px;">Term</th><th>Full text &amp; meaning for Lily</th></tr></thead>
+    <tbody>
+      <tr><td><strong>IANG</strong></td><td>Immigration Arrangements for Non-local Graduates &mdash; Hong Kong's flagship post-study visa. 12-month stay + <strong>unrestricted work rights (any sector, any employer, full-time)</strong>, quota-free, renewable &amp; convertible to a work visa. Available to graduates of <em>any</em> HK degree, including AD-top-up. Lily qualifies the moment she finishes a HK bachelor's (HSUHK direct or a UGC top-up via 2+2). <a href="https://www.immd.gov.hk/eng/services/visas/IANG.html" target="_blank" rel="noopener" class="back-link">[HK Immigration Dept]</a></td></tr>
+      <tr><td><strong>EMGS</strong></td><td>Education Malaysia Global Services &mdash; Malaysia's central student-visa processor. Lily's Malaysian university files on her behalf; expect 4&ndash;8 weeks total.</td></tr>
+      <tr><td><strong>eVAL</strong></td><td>Electronic Visa Approval Letter &mdash; ~14 working days to issue once Lily's Malaysian university files; valid for entry within 6 months. Must hold the eVAL before booking flights.</td></tr>
+      <tr><td><strong>Graduate Pass (Malaysia)</strong></td><td>12-month Social Visit Pass for Malaysian bachelor's graduates to job-hunt. <strong>Bachelor's holders CANNOT do any paid work</strong> during this year (only postgraduates can); full-time employment requires a separate Employment Pass. <a href="https://visa.educationmalaysia.gov.my/graduate-pass" target="_blank" rel="noopener" class="back-link">[EMGS official]</a></td></tr>
+      <tr><td><strong>EP</strong></td><td>Employment Pass &mdash; Malaysia work visa. Categories by salary: Cat 1 &ge;RM10K, Cat 2 RM5K&ndash;9.9K, Cat 3 RM3K&ndash;4.9K. Fresh-grad business majors realistically need Cat 3 with employer-sponsored application (competing against local labour).</td></tr>
+      <tr><td><strong>EP Foreign Graduate (FG)</strong></td><td>Budget 2025 Employment Pass for Malaysian university graduates: 24 months, no experience needed, <strong>CGPA 3.50 min</strong>, RM4,000/mo min salary, <strong>NIMP sectors only</strong> (E&amp;E, specialised chemicals, aerospace, pharma, medical devices &mdash; finance/marketing roles <em>don't</em> qualify). Max 24 months, no renewal, no conversion.</td></tr>
+      <tr><td><strong>NIMP</strong></td><td>New Industrial Master Plan 2030 &mdash; Malaysia's industrial strategy defining EP Foreign Graduate qualifying sectors. <strong>BBA graduates like Lily don't match these sectors</strong>: engineering-only relevant.</td></tr>
+      <tr><td><strong>CGPA</strong></td><td>Cumulative Grade Point Average &mdash; 4.0-scale GPA. EP Foreign Graduate requires <strong>&ge;3.50</strong> (Dean's List-level in a business programme). Realistic but not guaranteed for Lily at the IB 31&ndash;32 profile.</td></tr>
+      <tr><td><strong>PR</strong></td><td>Permanent Residency. <strong>HK PR</strong>: 7 years continuous residence &rarr; HK Permanent Resident + HKSAR passport (achievable from a HK bachelor's + work-visa chain). <strong>Malaysia PR</strong>: discretionary Entry Permit after years of EP + tax, no direct study route.</td></tr>
+      <tr><td><strong>HKSAR</strong></td><td>Hong Kong Special Administrative Region &mdash; HK's post-1997 official status. <strong>HKSAR passport</strong> = HK PR passport, with visa-free access to ~170 countries.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:#00d4aa;font-size:1rem;margin-top:1.5rem;">Chinese-context terms</h3>
+  <table>
+    <thead><tr><th style="width:130px;">Term</th><th>Full text &amp; meaning for Lily</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TEHS</strong></td><td>Tianjin English High School &mdash; the IB school Lily attends; all students in this counselling cohort come from TEHS.</td></tr>
+      <tr><td><strong>中留服 / CSCSE</strong></td><td>Chinese Service Center for Scholarly Exchange &mdash; China's credential-recognition body. Its 涉外监管网 list decides whether Lily's foreign degree counts for 考公 / 落户 / state-enterprise hiring. All shortlist schools are on the list.</td></tr>
+      <tr><td><strong>考公</strong></td><td>Chinese civil-service examination (公务员考试). Requires a 中留服-recognised degree; a key reason some families choose dual-award degrees (Taylor's &times; Lancaster, Sunway &times; Lancaster) over a single-award Malaysian degree.</td></tr>
+      <tr><td><strong>落户</strong></td><td>Chinese urban household registration in Tier-1 cities (Beijing, Shanghai). Tied to 考公 and contingent on degree recognition. Foreign degrees ease hukou pathways under talent-import policies in some cities.</td></tr>
+      <tr><td><strong>RMB &middot; &yen;</strong></td><td>Renminbi / yuan &mdash; Chinese currency, used throughout this plan for cross-country cost comparison. RM1 &asymp; &yen;1.60; HK$1 &asymp; &yen;0.91 (Sept 2026).</td></tr>
+      <tr><td><strong>RM</strong></td><td>Ringgit Malaysia &mdash; Malaysian currency. ~&yen;1.60 per RM (Sept 2026).</td></tr>
+      <tr><td><strong>HK$</strong></td><td>Hong Kong dollar &mdash; HK currency. ~&yen;0.91 per HK$ (Sept 2026).</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="color:#00d4aa;font-size:1rem;margin-top:1.5rem;">Korean institutions &amp; visa system</h3>
+  <table>
+    <thead><tr><th style="width:130px;">Term</th><th>Full text &amp; meaning for Lily</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ETP</strong></td><td>English-Track Program &mdash; a Korean university programme taught 100% in English. ~30% of Korean universities offer ETPs. No TOPIK needed for admission; TOPIK Level 3 required for graduation. All four Korean shortlist options are ETPs.</td></tr>
+      <tr><td><strong>TOPIK</strong></td><td>Test of Proficiency in Korean &mdash; the official Korean-language proficiency exam (Levels 1&ndash;6). <strong>Level 3</strong> needed for graduation from Korean ETPs (achievable during 4 years of study). <strong>Level 6</strong> (native-level fluency) needed for F-5 permanent residency. Exams held 6 times/year in China.</td></tr>
+      <tr><td><strong>SKY</strong></td><td>Seoul National, Korea, Yonsei &mdash; Korea's top 3 universities (equivalent to US Ivy League). IB/IELTS requirements far above Lily's range (IELTS 6.5&ndash;7.0). Not on this shortlist.</td></tr>
+      <tr><td><strong>IEQAS</strong></td><td>Institute for International Education &amp; Accreditation &mdash; Korea's national quality-assurance certification for universities receiving international students. All shortlist Korean universities are IEQAS-accredited.</td></tr>
+      <tr><td><strong>GKS</strong></td><td>Global Korea Scholarship &mdash; Korean government scholarship for international students. Covers full tuition + monthly stipend + airfare. Application via Korean embassy in China. Competitive but worth applying if Korea is the top choice.</td></tr>
+      <tr><td><strong>D-2 visa</strong></td><td>Korean student visa for degree-seeking students. Allows <strong>25 hours/week part-time work</strong> after first semester (unlike Malaysia's strict no-work policy). Valid for the degree duration. Applied for via the university after admission.</td></tr>
+      <tr><td><strong>D-10 visa</strong></td><td>Korean job-seeker visa &mdash; post-graduation permit allowing <strong>up to 3 years</strong> stay with <strong>25 hrs/week paid work</strong> + internships. Reformed Oct 2025: extended to 3 years, manufacturing sector added. <strong>Structurally superior to Malaysia's Graduate Pass</strong> (which allows no paid work for bachelor's holders).</td></tr>
+      <tr><td><strong>E-7 visa</strong></td><td>Korean work visa for professionals. From Feb 2026: flat salary threshold of <strong>KRW 31,120,000/yr</strong> (~&yen;162K). <strong>No sector restriction</strong> &mdash; unlike Malaysia's EP Foreign Graduate (NIMP sectors only, no business roles). The route Lily would use if she stays in Korea after D-10 expires.</td></tr>
+      <tr><td><strong>F-2 visa</strong></td><td>Korean long-term residence visa &mdash; points-based, achievable after 3&ndash;5 years on D-10/E-7. Faster with higher TOPIK level, Korean degree, age under 25, and designated-university graduation. Intermediate step toward F-5.</td></tr>
+      <tr><td><strong>F-5 visa</strong></td><td>Korean permanent residency. Requires 5 years continuous residence + TOPIK Level 6 + income requirement. Graduates of designated universities (Kookmin, Konkuk qualify) are <strong>exempt from the income requirement</strong> &mdash; making F-5 achievable for Lily if she reaches TOPIK 6.</td></tr>
+      <tr><td><strong>KRW</strong></td><td>South Korean won &mdash; Korean currency. KRW 1,000 &asymp; &yen;5.2 (Sept 2026). University tuition typically KRW 4,000,000&ndash;6,000,000/yr (~&yen;21K&ndash;31K/yr).</td></tr>
+      <tr><td><strong>K-STAR</strong></td><td>Korea's Study Talent Attraction and Retention scheme &mdash; government initiative (2024) to streamline international student visa processing and expand English-track programs at designated universities. Part of the "Study Korea 300K Project" targeting 300,000 international students by 2027.</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── SUMMARY EMAIL ─────────────────────────────────────── -->
+  <h2 id="email">Email-Ready Summary &mdash; for Lily's Family</h2>
+  <p style="color:#8b949e;font-size:0.9rem;">Copy-paste-ready meeting follow-up. Edit fields in <code style="background:#161b22;padding:0.1rem 0.35rem;border-radius:3px;font-size:0.85rem;">[square brackets]</code> before sending.</p>
+  <div style="background:linear-gradient(135deg,rgba(212,168,75,0.10),rgba(212,168,75,0.03));border:1px solid #d4a84b;border-left:6px solid #d4a84b;border-radius:10px;padding:1.5rem 1.75rem;margin:1.5rem 0 2rem;">
+    <pre style="white-space:pre-wrap;font-family:'Segoe UI',-apple-system,sans-serif;font-size:0.92rem;line-height:1.7;color:#c9d1d9;margin:0;">SUBJECT: Lily's College Plan Summary &mdash; 4-Track Strategy (Malaysia + HK + Korea) + Action Items (2027 Entry)
+TO:   [Parent name(s)]
+FROM: TEHS International Division
+DATE: [Date]
+
+Dear [Parent name(s)],
+
+Following our meeting about Lily's university pathway for 2027 entry, here is a concise summary of her updated situation, the recommended 4-track strategy, and the action items we agreed on. The full plan with all entry requirements, costs, and verified source links is on the linked page.
+
+PROFILE AT A GLANCE
+  - Qualification: IB Diploma (predicted 31&ndash;32)
+  - HL Subjects: Chinese B HL, English B HL, Economics HL
+  - SL Subjects: Math AA SL, Biology SL, Business &amp; Management SL
+  - IELTS: 5.5 (3 consecutive sittings; 6.0 may not be achievable)
+  - English B HL: If predicted grade &ge; 4, IELTS waived at 7 of 8 HK UGC universities (HKU requires Grade 6)
+  - Career interest: Business; media production (hobby); wants a 3rd language
+  - Destinations: Malaysia + Hong Kong + South Korea
+  - KEY UPGRADES from prior plan: IB 31&ndash;32 (was 26&ndash;28) adds PolyU,
+    Monash direct, Nottingham direct as possibilities. Korea is a new track.
+
+RECOMMENDED STRATEGY &mdash; 4 TRACKS, 3 COUNTRIES
+Apply to 8&ndash;10 schools across four parallel tracks. The final decision
+depends on the English B HL grade, cost tolerance, and third-language preference.
+
+Track A &mdash; Malaysia Direct Entry (Match / Safety)
+  - Taylor's BBus &mdash; IB 24+ / IELTS 5.5 / 3 yrs / ~&yen;321K&ndash;414K / Lancaster dual award
+  - UCSI BBA &mdash; IB 26+ / IELTS 5.5 / 3 yrs / ~&yen;249K&ndash;366K / Best value
+  - HELP BBus &mdash; IB 24+ / IELTS 5.5 / 3 yrs / ~&yen;249K&ndash;342K / Safety net
+  - Monash Malaysia BBus (NEW REACH) &mdash; IB 28 met / IELTS 6.0 or EN B HL 4 / 3 yrs
+
+Track B &mdash; Malaysia Foundation (Match)
+  - Monash MUFY &rarr; BBus &mdash; IELTS 5.5 / 4 yrs / ~&yen;439K&ndash;549K / Monash brand (QS #37)
+  - Sunway Foundation in Arts &rarr; BSc &mdash; IELTS 5.5 / 4 yrs / ~&yen;306K&ndash;461K / Lancaster dual
+
+Track C &mdash; Hong Kong (Match / Safety / NEW Reach)
+  - PolyU BBA Direct Entry (NEW REACH) &mdash; IB 30 met / IELTS 6.0 or EN B HL 4 / 4 yrs / ~&yen;820K&ndash;880K
+  - HSUHK BBA &mdash; IB 24+ / IELTS 5.5 / 4 yrs / ~&yen;800K&ndash;880K / AACSB, IANG, HK PR path
+  - PolyU HKCC 2+2 &mdash; IELTS 5.5 / 4 yrs / ~&yen;618K&ndash;698K / Back-door to UGC university
+
+Track D &mdash; South Korea English-Track (NEW)
+  - Kookmin (KMU IBS) BBA &mdash; IELTS 5.5 / 4 yrs / ~&yen;400K&ndash;480K / Seoul, KRW tuition
+  - Konkuk Culture &amp; Media &mdash; IELTS 5.5 est / 4 yrs / ~&yen;420K&ndash;500K / Media-business hybrid!
+  - SeoulTech Business Admin &mdash; IELTS 5.5 / 4 yrs / ~&yen;340K&ndash;420K / Most affordable Seoul
+  - Dong-A IBM (Busan) &mdash; IELTS 5.5 / 4 yrs / ~&yen;300K&ndash;380K / Affordable regional safety
+  &rarr; Korea advantages: IELTS 5.5 directly accepted, TOPIK L3 for graduation (not admission),
+     Korean language built into curriculum, D-10 visa = 3 years post-grad work with paid work,
+     E-7 work visa no sector restriction, F-5 PR path via TOPIK L6.
+
+KEY DECISIONS TO MAKE
+  1. Confirm English B HL predicted grade THIS WEEK: if &ge; 4, IELTS is waived at
+     PolyU and all HK UGC universities. This is the single most impactful number.
+  2. Country choice (3-way): Malaysia (cheapest, but limited post-grad work rights),
+     HK (most prestigious, IANG visa, but 2.5&ndash;3&times; cost of Malaysia), or
+     Korea (best post-grad work visa, Korean language + media industry access,
+     mid-tier prestige). The &yen;400K+ gap between cheapest and most expensive
+     is the price of the residence/work pathway.
+  3. Third language: Korean (formal TOPIK certification, K-content/media industry)
+     vs Malay (informal, practical for SE Asian business).
+  4. IELTS retake: lower priority now &mdash; 8+ options available at 5.5. Only retake
+     if targeting Monash/Nottingham/PolyU direct and English B HL grade 4 is uncertain.
+
+ACTION ITEMS &mdash; TIMELINE
+  Oct&ndash;Nov 2026       Confirm English B HL predicted grade with school.
+                   Open Monash MUFY, Sunway Foundation, HSUHK, PolyU HKCC, PolyU
+                   direct entry applications. Monash Malaysia priority round Nov.
+  Dec 2026 &ndash; Jan 27  Submit Taylor's, UCSI, HELP applications (rolling).
+                   Book IELTS retake (Jan for Mar sitting) if pursuing 6.0.
+  Jan &ndash; Mar 2027      HK interviews (HKCC, HKU SPACE, HSUHK, PolyU if shortlisted).
+                   Korea Fall 2027 applications open &mdash; submit via studyinkorea.go.kr
+                   or direct university portals.
+  Mar &ndash; May 2027      Korea university applications due for Fall 2027 intake.
+                   Conditional offers arrive for all tracks.
+  May &ndash; Jun 2027      Visa processing: EMGS (Malaysia), HK student visa,
+                   Korea D-2 visa (via university, 4&ndash;6 weeks).
+  Jun &ndash; Jul 2027      Korea admission results released. Accept offer; D-2 visa.
+  Jul 2027         Final IB results published. Meet conditional offer or Clearing.
+  Jul &ndash; Aug 2027      Visas issued. Flights, housing, arrival.
+  Sep 2027         Enrolment &amp; orientation (all three countries).
+  (Spring 2028 alt) Korea Spring intake if needed: applications Sep&ndash;Dec 2027.
+
+WHAT TO VERIFY ON OFFICIAL PAGES
+  All fees, deadlines, and entry bars in this plan are verified as of Sept 2026.
+  Before paying any deposit, please double-check IB/IELTS floors and tuition on the
+  official university programme page for the 2027/28 intake cycle. Exchange rates
+  fluctuate &mdash; refresh RM, HK$, and KRW conversions closer to enrolment.
+
+NEED TO DISCUSS?
+  Happy to set up a 30-minute call once Lily's English B HL predicted grade is
+  confirmed, and again after January IELTS results (if retaken). The key question
+  right now is the English B HL grade &mdash; that single number determines whether
+  PolyU direct entry is viable and reshapes the entire Hong Kong track.
+
+All the best,
+[Your name]
+TEHS International Division
+[Email] &middot; [Phone]</pre>
+  </div>
+
+  <p style="margin-top:2.5rem;color:#8b949e;font-size:0.8rem;border-top:1px solid #21262d;padding-top:1rem;">
+    Compiled for TEHS International Division counselor use &middot; Verify all fees, deadlines and entry requirements on official university pages before advising &middot; Country guides: <a href="../countries/malaysia-mainland-admissions.html" class="back-link">Malaysia</a> &middot; <a href="../countries/hk-mainland-admissions.html" class="back-link">Hong Kong</a> &middot; <a href="../countries/korea-mainland-admissions.html" class="back-link">Korea</a> (all updated Sept 2026) &middot; kimi-claw
+  </p>
+
+</div>
+</body>
+</html>

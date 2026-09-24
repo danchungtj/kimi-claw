@@ -8,6 +8,11 @@ Thumbs.db
 # Downloaded files (too large / not source)
 listener-K5/
 
+# Kindle work pipeline - device backups & personal/work content (never commit)
+kindle-work/backup/
+kindle-work/staging/
+kindle-work/library/
+
 # IDE
 .vscode/
 .idea/
