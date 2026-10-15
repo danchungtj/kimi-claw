@@ -148,7 +148,7 @@ Create `research/admissions/students/{student-name}-college-plan-{year}.html`
   <!-- 9. Action Plan -->
   <!-- 10. Application Logistics (per destination) -->
   <!-- 11. Sources (optional) -->
-  <!-- 12. Email-Ready Summary -->
+  <!-- 12. Summary -->
 
 </div>
 </body>
@@ -236,8 +236,8 @@ Include a clear statement of the predicted vs final grades mechanism:
 - **Final grades preferred:** Australia, New Zealand — rolling admission; can apply with predicted for conditional offers, but many offers are confirmed after final results
 - **Final grades required:** Singapore (NUS/NTU/SMU) — admission decisions based on actual IB results; Switzerland/Germany — final diploma required
 
-#### Email-Ready Summary
-Plain text in `email-box`. Format:
+#### Summary
+Plain text in a dark box (`#161b22` bg, NOT gold hero). **No email formatting** — no subject line, no "Dear [parent]", no sign-off, no counselor contact. Just a succinct quick-reference: tracks, key decisions, timeline, verification note.
 ```
 College Plan — {Name} ({Year} Entry)
 
@@ -277,7 +277,7 @@ Run the 11-point checklist from SKILL.md:
 7. [ ] IELTS / language requirements listed for each program with student's current status
 8. [ ] Student background included in profile and psych assessment (where available)
 9. [ ] Logistics complete — deadlines, costs, visa, documents, timeline per destination
-10. [ ] Email-Ready Summary — plain text, copy-paste ready, includes IELTS status and costs
+10. [ ] Summary — plain text in dark box, no email formatting, no salutations. Succinct: tracks, decisions, timeline
 11. [ ] Index updated — student card added to `students-index.html`
 
 ### HTML Validation Commands
@@ -311,3 +311,26 @@ Update `project_memory.md` with:
 - Student name, file, IB score, targets, key notes added to the student plans table
 
 Update the day's `topics.md` with a summary of what was done.
+
+## Step 11: Cross-Page CSS Consistency Check
+
+When fixing any CSS bug on one student plan page, **check ALL student plan pages** for the same issue:
+
+```bash
+# Check for missing display:block on info-item labels
+grep -L "display:block" */students/*.html
+# Check for info-item label/value definitions
+grep -n "info-item .label" */students/*.html
+```
+
+Known recurring bugs:
+- **`.info-item .label` and `.value` missing `display:block`** — causes label and value to render inline ("Duration4 years"). Fix: add `display:block` to both selectors on every student plan page.
+
+## Step 12: Cross-Page Factual Consistency
+
+When correcting a factual error on one page (e.g., HKU English B HL Grade 6):
+
+1. **Find all references** — grep across student plans AND country pages for the old incorrect value
+2. **Fix all pages** — update every page that references the error
+3. **Add cross-references** — if a student plan references a country page, add "The [country] page has been updated" with a back-link
+4. **Verify consistency** — grep to confirm no page still has the old value

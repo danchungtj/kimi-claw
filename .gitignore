@@ -8,10 +8,8 @@ Thumbs.db
 # Downloaded files (too large / not source)
 listener-K5/
 
-# Kindle work pipeline - device backups & personal/work content (never commit)
-kindle-work/backup/
-kindle-work/staging/
-kindle-work/library/
+# Kindle work pipeline - device backups, firmware packages & personal content (never commit)
+kindle-work/
 
 # IDE
 .vscode/
@@ -41,6 +39,10 @@ philosophers/frankist-sabbateanism/
 
 # Quiz data — local only
 quiz/
+
+# UCAS essay workshop — local only (working essay drafts, not for public/git)
+# Located at research/admissions/essays/
+research/admissions/essays/
 
 # Local tool config & scratch
 .obsidian/

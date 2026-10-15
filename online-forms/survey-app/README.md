@@ -25,7 +25,7 @@ Anonymous survey for students to give feedback on the AI Coding class. Hosted on
 ## Run locally
 
 ```powershell
-cd "e:\AI CODING\= DAN PROJECTS\kimi-claw\online-forms\survey-app"
+cd "g:\AI CODING\= DAN PROJECTS\kimi-claw\online-forms\survey-app"
 npx wrangler pages dev ./public
 ```
 

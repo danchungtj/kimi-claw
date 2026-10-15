@@ -125,15 +125,15 @@ Per destination (one `<h3>` per country/region). Each subsection covers:
 ### 11. Sources (optional)
 For research-heavy pages. Formal source citations with clickable links to official university pages, admission handbooks, and government immigration sites.
 
-### 12. Email-Ready Summary
-Monospace text box (`email-box` class, `white-space:pre-wrap`). Plain-text summary formatted for copy-paste into an email to parents. Contains:
-- Student name and target
-- University list with tier
-- Key dates
-- IELTS requirement and current status
-- Estimated costs
-- Next steps
-- Counselor contact line
+### 12. Summary
+Plain-text summary in a dark box (`#161b22` background, `#21262d` border, NOT the gold hero). Monospace font, `white-space:pre-wrap`. **No email formatting** — no subject line, no "Dear [parent]", no sign-off, no counselor contact line. Just succinct content:
+- Student name, entry year, and strategy headline
+- Track-by-track program list with key stats (IB, IELTS, cost, duration)
+- Key decisions (2-4 bullets)
+- Timeline (month-by-month bullets)
+- One-line verification note
+
+**User preference:** The summary should be a standalone quick-reference, NOT a letter to anyone. Remove all salutations and sign-offs.
 
 ## CSS Design System
 
@@ -208,6 +208,13 @@ table a { color: #58a6ff; }
 }
 ```
 
+#### Info Grid Items — CRITICAL
+```css
+.info-item .label { display:block; color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+.info-item .value { display:block; color:#e6edf3; font-size:0.95rem; }
+```
+**`display:block` is mandatory on both `.label` and `.value`.** Without it, the label and value render inline and text runs together (e.g., "Duration4 years" instead of stacking). This bug was found across 6 student plan pages — always include it.
+
 ## Classification System
 
 | Tier | Color | Meaning | Card Class |
@@ -231,7 +238,7 @@ table a { color: #58a6ff; }
 7. **IELTS / language requirements listed** — for each program, show the IELTS minimum (overall + band), any accepted alternatives (IB English B HL, TOEFL, Duolingo), and whether the student's current score meets the requirement.
 8. **Student background included** — where available, include extracurriculars, work experience, awards, portfolio items, and any relevant personal context in the profile and psych assessment sections.
 9. **Logistics complete** — deadlines, costs (tuition + fees + deposits + visa), documents checklist, month-by-month timeline for each destination.
-10. **Email-Ready Summary** — plain text, can be copy-pasted into an email without formatting loss. Includes IELTS status, estimated costs, and next steps.
+10. **Summary** — plain text in a dark box (NOT gold hero). No email formatting, no salutations, no sign-offs. Just succinct content: tracks, key decisions, timeline. `display:block` on `.info-item .label` and `.value` verified.
 11. **Index updated** — student card added to `students-index.html` in the appropriate year section.
 
 ## Output Convention
@@ -240,6 +247,42 @@ table a { color: #58a6ff; }
 **CSS link:** `<link rel="stylesheet" href="../../research.css">`
 **Back link:** `<a href="../students-index.html" class="back-link">&larr; Student Plans</a>`
 **All page-specific styles:** inline in `<style>` tag within `<head>`
+
+## Lessons Learned & User Preferences
+
+### Summary Section — Plain Text, Not Email
+- The bottom summary section should be **plain text in a dark box** (`#161b22` bg), NOT an email-formatted letter.
+- Remove: subject lines, "Dear [parent]", sign-offs, counselor contact lines, "NEED TO DISCUSS?" sections.
+- Keep: profile headline, track-by-track list, key decisions, timeline, verification note.
+- The summary is a **standalone quick-reference**, not directed at anyone.
+
+### CSS Bug — info-item label/value display:block
+- `.info-item .label` and `.info-item .value` MUST have `display:block`.
+- Without it, label and value render inline: "Duration4 years" instead of stacking on separate lines.
+- This bug was found across 6 student plan pages. When fixing CSS bugs on one page, **check ALL student plan pages** for the same issue.
+
+### HKU English B HL — Grade 6 Exception
+- HKU requires **Grade 6** in IB English Language B (HL/SL) — NOT Grade 4.
+- All other 7 HK UGC universities accept Grade 4 (HL): CUHK, HKUST, CityU, PolyU, HKBU, Lingnan, EdUHK.
+- HKU also requires Grade 5 (not 4) for English Language A (HL/SL).
+- Always state "7 of 8 UGC universities" — never "all 8" — when discussing English B HL as IELTS waiver.
+- Source: `https://admissions.hku.hk/apply/international-qualifications/english-language-requirement`
+
+### English B HL Predicted Grade — IELTS Waiver Mechanism
+- Students apply with **predicted grades** (Nov-Jan).
+- Universities issue **conditional offers** with English B HL grade as condition (Jan-Apr).
+- Final IB results (July) confirm or deny the condition.
+- If final grade falls short: offer may be withdrawn, or student must rapidly take IELTS by early August.
+- Predicted grades are formal, evidence-based assessments (mock exams, IAs, EE, classroom performance) — not guesses.
+
+### Adding Backup Plans to Existing Pages
+- When adding a backup plan section (e.g., Plan D) to an existing student page, first **research whether the target university offers the desired major**.
+- If the university doesn't offer the major (e.g., PolyU has no education faculty), identify the closest alternative (e.g., Applied Biology) and outline a two-step pathway (BSc → PGDE/MEd).
+- Clearly distinguish between professional qualifications (PGDE = Registered Teacher status) and academic degrees (MEd = no automatic teacher status).
+
+### Cross-Page Consistency
+- When correcting a factual error (e.g., HKU Grade 6), **fix it across ALL pages** that reference it — student plans AND country pages.
+- Add cross-references between pages (e.g., "The HK country page has been updated to reflect this" with a back-link).
 
 ## Destination-Specific Logistics Reference
 
@@ -306,5 +349,5 @@ table a { color: #58a6ff; }
 | Alina | esat-china-guide-alina-2027 | UK (Cambridge) | ESAT guide, checklist format, China-specific dates |
 | Aerylin | jp-sgu-admissions-aerylin-2027 | JP | SGU programs, Japan-specific application periods |
 | Ma Shenpei | ch-de-admissions-mashenpei-2027 | CH + DE | Blocker analysis, pathway alternatives, bilingual |
-| Wageningen | wageningen-university | NL | 3+2 pathway, RMB cost breakdown, infographic |
+| Vic | vic-college-plan-2027 | NL + HK + CA | 3+2 pathway, HK &amp; Canada applications, foundation/pathway programs, infographic |
 | Zoe | zoe-meeting-summary | Multi | Meeting format, option cards, quote blocks |

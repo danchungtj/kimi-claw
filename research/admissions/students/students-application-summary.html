@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Application Summary — A4</title>
+  <style>
+    @page { size: A4; margin: 10mm; }
+
+    :root {
+      --ink: #1a1a1a;
+      --muted: #666;
+      --line: #d0d0d0;
+      --soft: #f4f4f4;
+      --accent: #0a6b5e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: #e9e9e9;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 18px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .sheet {
+      background: #fff;
+      max-width: 190mm;
+      margin: 0 auto;
+      padding: 14px 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    header h1 { font-size: 17px; margin: 0; letter-spacing: 0.02em; }
+    header .meta { font-size: 10px; color: var(--muted); text-align: right; }
+
+    .group-head {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 14px 0 7px 0;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 8px 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .card-head .name {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .card-head .yr {
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 1px 6px;
+      border-radius: 9px;
+    }
+
+    .flags { display: flex; gap: 4px; margin-bottom: 5px; }
+    .flags svg {
+      width: 24px; height: 16px;
+      border-radius: 2px;
+      border: 1px solid rgba(0,0,0,0.25);
+      display: block;
+    }
+
+    .major {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 5px 0;
+    }
+
+    .unis { margin: 0; }
+    .unis .row {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 3px;
+      align-items: flex-start;
+    }
+    .unis .cty {
+      flex: 0 0 auto;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #fff;
+      background: #444;
+      padding: 1px 4px;
+      border-radius: 2px;
+      min-width: 20px;
+      text-align: center;
+      margin-top: 1px;
+    }
+    .unis .list { font-size: 10.5px; line-height: 1.32; }
+
+    .foot {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed var(--line);
+      font-size: 9.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .print-bar {
+      max-width: 190mm;
+      margin: 0 auto 12px auto;
+      text-align: right;
+    }
+    .print-bar button {
+      font-size: 12px;
+      padding: 6px 14px;
+      border: 1px solid var(--ink);
+      background: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .print-bar button:hover { background: var(--ink); color: #fff; }
+
+    .legend {
+      max-width: 190mm;
+      margin: 10px auto 0 auto;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; font-size: 11px; }
+      .sheet { box-shadow: none; max-width: none; padding: 0; }
+      .print-bar { display: none; }
+      .legend { color: #444; }
+      .card { border-color: #bbb; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <button onclick="window.print()">Print / Save as PDF (A4)</button>
+  </div>
+
+  <div class="sheet">
+    <header>
+      <h1>Student Application Summary</h1>
+      <div class="meta">TEHS Admissions &middot; 2027 &amp; 2028 Entry<br>Snapshot &middot; Sep 2026</div>
+    </header>
+
+    <!-- Flag convention: one flag per APPLICATION DESTINATION, not nationality.
+         Hong Kong applications -> HKSAR regional flag (red field, white Bauhinia): used throughout.
+         Mainland-China partner programmes -> PRC flag (red field, yellow stars). Reserved template:
+         <svg viewBox="0 0 60 40"><defs><path id="cn-star" d="M0 -5 L1.18 -1.62 L4.76 -1.55 L1.9 0.62 L2.94 4.05 L0 2 L-2.94 4.05 L-1.9 0.62 L-4.76 -1.55 L-1.18 -1.62 Z"/></defs><rect width="60" height="40" fill="#DE2910"/><g fill="#FFDE00"><use href="#cn-star" transform="translate(10 10)"/><use href="#cn-star" transform="translate(17.5 6) scale(.35)"/><use href="#cn-star" transform="translate(20.5 9.8) scale(.35)"/><use href="#cn-star" transform="translate(20.5 13.8) scale(.35)"/><use href="#cn-star" transform="translate(17.5 17.4) scale(.35)"/></g></svg>
+    -->
+    <div class="group-head">2027 Entry</div>
+    <div class="grid">
+
+      <!-- ALINA -->
+      <div class="card">
+        <div class="card-head"><span class="name">Alina</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="6"/></svg>
+        </div>
+        <p class="major">Biological Sciences / Natural Sciences</p>
+        <div class="unis">
+          <div class="row"><span class="cty">UK</span><span class="list">Cambridge (NatSci Bio) &middot; Imperial &middot; UCL &middot; Warwick &middot; KCL</span></div>
+        </div>
+        <div class="foot">IB 45 &middot; IELTS 7.0 (needs 7.5)</div>
+      </div>
+
+      <!-- OSCAR -->
+      <div class="card">
+        <div class="card-head"><span class="name">Oscar</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="6"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="20" fill="#EE2536"/><rect y="20" width="60" height="20" fill="#fff"/><path fill="#fff" d="M15 8 a6 6 0 0 0 0 12 a5.2 5.2 0 0 1 0 -12 z"/><g fill="#fff"><circle cx="28.5" cy="6.5" r="1.5"/><circle cx="24.5" cy="9" r="1.5"/><circle cx="26" cy="13" r="1.5"/><circle cx="31" cy="13" r="1.5"/><circle cx="32.5" cy="9" r="1.5"/></g></svg>
+        </div>
+        <p class="major">Mathematics / Financial Maths</p>
+        <div class="unis">
+          <div class="row"><span class="cty">UK</span><span class="list">Oxford &middot; Cambridge &middot; Imperial &middot; UCL &middot; LSE &middot; Warwick &middot; Edinburgh</span></div>
+          <div class="row"><span class="cty">SG</span><span class="list">NUS &middot; NTU &middot; SMU &middot; SUTD</span></div>
+        </div>
+        <div class="foot">IB ~40 &middot; TMUA required</div>
+      </div>
+
+      <!-- WALLY -->
+      <div class="card">
+        <div class="card-head"><span class="name">Wally</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#012169"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="4"/><path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="12"/><path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="6"/></svg>
+        </div>
+        <p class="major">Computer Science / AI / Data Science</p>
+        <div class="unis">
+          <div class="row"><span class="cty">HK</span><span class="list">HKUST &middot; HKU &middot; CUHK &middot; CityU &middot; PolyU</span></div>
+          <div class="row"><span class="cty">UK</span><span class="list">UCL &middot; Warwick &middot; KCL &middot; Manchester &middot; Bristol &middot; Birmingham</span></div>
+        </div>
+        <div class="foot">IB 38&ndash;40 &middot; HL Math AA</div>
+      </div>
+
+      <!-- BENNY -->
+      <div class="card">
+        <div class="card-head"><span class="name">Benny</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+        </div>
+        <p class="major">Business / Finance / FinTech</p>
+        <div class="unis">
+          <div class="row"><span class="cty">HK</span><span class="list">HKU &middot; CUHK &middot; PolyU &middot; CityU &middot; HKBU</span></div>
+        </div>
+        <div class="foot">IB 33 &middot; PolyU Finance target</div>
+      </div>
+
+      <!-- IVY -->
+      <div class="card">
+        <div class="card-head"><span class="name">Ivy</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247D"/><rect width="30" height="20" fill="#00247D"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#CC142B" stroke-width="2"/><path d="M15 0 V20 M0 10 H30" stroke="#fff" stroke-width="6"/><path d="M15 0 V20 M0 10 H30" stroke="#CC142B" stroke-width="3.5"/><circle cx="44" cy="12" r="2.6" fill="#fff"/><circle cx="52" cy="19" r="2.2" fill="#fff"/></svg>
+        </div>
+        <p class="major">Business / Physiotherapy</p>
+        <div class="unis">
+          <div class="row"><span class="cty">HK</span><span class="list">HKU &middot; CUHK &middot; HKUST &middot; CityU &middot; PolyU &middot; HKBU</span></div>
+          <div class="row"><span class="cty">AU</span><span class="list">Monash &middot; Griffith &middot; Curtin &middot; Adelaide &middot; ACU &middot; JCU &middot; La Trobe &middot; WSU &middot; UniSQ</span></div>
+        </div>
+        <div class="foot">IB 36&ndash;37 &middot; PolyU is only HK physio</div>
+      </div>
+
+      <!-- SELENA -->
+      <div class="card">
+        <div class="card-head"><span class="name">Selena</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247D"/><rect width="30" height="20" fill="#00247D"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#CC142B" stroke-width="2"/><path d="M15 0 V20 M0 10 H30" stroke="#fff" stroke-width="6"/><path d="M15 0 V20 M0 10 H30" stroke="#CC142B" stroke-width="3.5"/><circle cx="44" cy="12" r="2.6" fill="#fff"/><circle cx="52" cy="19" r="2.2" fill="#fff"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+        </div>
+        <p class="major">Pharmacy / Biochemistry</p>
+        <div class="unis">
+          <div class="row"><span class="cty">AU</span><span class="list">Melbourne &middot; ANU &middot; Sydney</span></div>
+          <div class="row"><span class="cty">HK</span><span class="list">HKU &middot; CUHK</span></div>
+        </div>
+        <div class="foot">IB 39 &middot; IELTS 7.0 for USYD</div>
+      </div>
+
+      <!-- OLIVIA -->
+      <div class="card">
+        <div class="card-head"><span class="name">Olivia</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><g fill="#CC0001"><rect width="60" height="2.85"/><rect y="5.71" width="60" height="2.85"/><rect y="11.42" width="60" height="2.85"/><rect y="17.14" width="60" height="2.85"/><rect y="22.85" width="60" height="2.85"/><rect y="28.57" width="60" height="2.85"/><rect y="34.28" width="60" height="2.85"/></g><rect width="30" height="20" fill="#010066"/><path fill="#FFCC00" d="M12 10.5 a4 4 0 0 0 0 8 a3.3 3.3 0 0 1 0 -8 z"/><circle cx="20" cy="10" r="2.3" fill="#FFCC00"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247D"/><rect width="30" height="20" fill="#00247D"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#CC142B" stroke-width="2"/><path d="M15 0 V20 M0 10 H30" stroke="#fff" stroke-width="6"/><path d="M15 0 V20 M0 10 H30" stroke="#CC142B" stroke-width="3.5"/><g fill="#CC142B" stroke="#fff" stroke-width="0.8"><circle cx="44" cy="12" r="2.6"/><circle cx="52" cy="19" r="2.2"/><circle cx="44" cy="28" r="2.2"/></g></svg>
+        </div>
+        <p class="major">HR Management / Business</p>
+        <div class="unis">
+          <div class="row"><span class="cty">HK</span><span class="list">HKU &middot; CUHK &middot; CityU &middot; PolyU</span></div>
+          <div class="row"><span class="cty">MY</span><span class="list">University of Malaya</span></div>
+          <div class="row"><span class="cty">NZ</span><span class="list">University of Otago</span></div>
+        </div>
+        <div class="foot">IB 32 &middot; PolyU target</div>
+      </div>
+
+      <!-- VIVIAN -->
+      <div class="card">
+        <div class="card-head"><span class="name">Vivian</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+        </div>
+        <p class="major">Education / English Teaching</p>
+        <div class="unis">
+          <div class="row"><span class="cty">HK</span><span class="list">EdUHK (English / Psychology / Science teaching)</span></div>
+          <div class="row"><span class="cty">HK</span><span class="list">PolyU backup &rarr; PGDE / MEd</span></div>
+        </div>
+        <div class="foot">IB ~36 &middot; Registered Teacher route</div>
+      </div>
+
+      <!-- LILY -->
+      <div class="card">
+        <div class="card-head"><span class="name">Lily</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><g fill="#CC0001"><rect width="60" height="2.85"/><rect y="5.71" width="60" height="2.85"/><rect y="11.42" width="60" height="2.85"/><rect y="17.14" width="60" height="2.85"/><rect y="22.85" width="60" height="2.85"/><rect y="28.57" width="60" height="2.85"/><rect y="34.28" width="60" height="2.85"/></g><rect width="30" height="20" fill="#010066"/><path fill="#FFCC00" d="M12 10.5 a4 4 0 0 0 0 8 a3.3 3.3 0 0 1 0 -8 z"/><circle cx="20" cy="10" r="2.3" fill="#FFCC00"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="10" fill="#cd2e3a"/><path d="M30 10 a10 10 0 0 1 0 20 a5 5 0 0 1 0 -10 a5 5 0 0 0 0 -10" fill="#0047a0"/></svg>
+        </div>
+        <p class="major">Business Administration</p>
+        <div class="unis">
+          <div class="row"><span class="cty">MY</span><span class="list">Taylor's &middot; UCSI &middot; HELP &middot; Monash Malaysia &middot; Sunway</span></div>
+          <div class="row"><span class="cty">HK</span><span class="list">PolyU &middot; HSUHK &middot; HKCC (2+2) &middot; HKU SPACE (2+2)</span></div>
+          <div class="row"><span class="cty">KR</span><span class="list">Kookmin &middot; Konkuk &middot; SeoulTech &middot; Dong-A</span></div>
+        </div>
+        <div class="foot">IB 31&ndash;32 &middot; English B HL wildcard</div>
+      </div>
+
+      <!-- AERYLIN -->
+      <div class="card">
+        <div class="card-head"><span class="name">Aerylin</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="10" fill="#BC002D"/></svg>
+        </div>
+        <p class="major">Global &amp; Transcultural Studies</p>
+        <div class="unis">
+          <div class="row"><span class="cty">JP</span><span class="list">Meiji Gakuin (GTS) &middot; Hosei &middot; Sophia (FLA) &middot; TIU</span></div>
+        </div>
+        <div class="foot">IB 22 &middot; IELTS 5.5 &middot; English-medium SGU</div>
+      </div>
+
+      <!-- VIC -->
+      <div class="card">
+        <div class="card-head"><span class="name">Vic</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#DE2910"/><g transform="translate(30 20)" fill="#fff"><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -3.4 -3.6 -2.8 -8.4 0 -11 C 2.8 -8.4 3.4 -3.6 0 0 Z" transform="rotate(288)"/></g></svg>
+          <svg viewBox="0 0 60 40"><rect width="15" height="40" fill="#D52B1E"/><rect x="45" width="15" height="40" fill="#D52B1E"/><rect x="15" width="30" height="40" fill="#fff"/><path fill="#D52B1E" d="M30 9 l1.6 3.4 3.4-1.2 -1.2 3.4 3.4 1.6 -2.8 2.2 0.7 3.5 -3.7-1.3 -1.4 3.6 -1.4-3.6 -3.7 1.3 0.7-3.5 -2.8-2.2 3.4-1.6 -1.2-3.4 3.4 1.2 z"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="13.3" fill="#AE1C28"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.7" width="60" height="13.3" fill="#21468B"/></svg>
+        </div>
+        <p class="major">Bioengineering / Biosystems / Biological Sciences</p>
+        <div class="unis">
+          <div class="row"><span class="cty">HK</span><span class="list">PolyU &middot; CityU &middot; CUHK &middot; HKUST &middot; HKU</span></div>
+          <div class="row"><span class="cty">CA</span><span class="list">McGill &middot; UBC &middot; Toronto &middot; Waterloo &middot; Calgary &middot; Alberta</span></div>
+          <div class="row"><span class="cty">CA</span><span class="list">Foundation / pathway: UBC Vantage &middot; SFU FIC &middot; ICM &middot; TMUIC</span></div>
+          <div class="row"><span class="cty">NL</span><span class="list">Wageningen (3+2 pathway)</span></div>
+        </div>
+        <div class="foot">IB 30&ndash;32 &middot; IELTS 6.0 (needs 6.5) &middot; livestock/agri-tech background</div>
+      </div>
+
+      <!-- ZOE -->
+      <div class="card">
+        <div class="card-head"><span class="name">Zoe</span><span class="yr">2027</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="20" height="40" fill="#169B62"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#FF883E"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#00247D"/><rect width="30" height="20" fill="#00247D"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0 L30 20 M30 0 L0 20" stroke="#CC142B" stroke-width="2"/><path d="M15 0 V20 M0 10 H30" stroke="#fff" stroke-width="6"/><path d="M15 0 V20 M0 10 H30" stroke="#CC142B" stroke-width="3.5"/><circle cx="44" cy="12" r="2.6" fill="#fff"/><circle cx="52" cy="19" r="2.2" fill="#fff"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="10" fill="#BC002D"/></svg>
+        </div>
+        <p class="major">Intl Business / Intl Relations</p>
+        <div class="unis">
+          <div class="row"><span class="cty">IE</span><span class="list">Trinity College Dublin &middot; University of Galway</span></div>
+          <div class="row"><span class="cty">FR</span><span class="list">Paris 1 Panth&eacute;on-Sorbonne</span></div>
+          <div class="row"><span class="cty">AU</span><span class="list">Sydney &middot; Queensland (Foundation)</span></div>
+          <div class="row"><span class="cty">JP</span><span class="list">IR in English (exploratory)</span></div>
+        </div>
+        <div class="foot">IB ~28 &middot; IELTS ~6.0</div>
+      </div>
+
+    </div>
+
+    <div class="group-head">2028 Entry</div>
+    <div class="grid">
+
+      <!-- ANNIE -->
+      <div class="card">
+        <div class="card-head"><span class="name">Annie</span><span class="yr">2028</span></div>
+        <div class="flags">
+          <svg viewBox="0 0 60 40"><rect width="60" height="40" fill="#D52B1E"/><rect x="26" y="10" width="8" height="20" fill="#fff"/><rect x="20" y="16" width="20" height="8" fill="#fff"/></svg>
+          <svg viewBox="0 0 60 40"><rect width="60" height="13.3" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#DD0000"/><rect y="26.7" width="60" height="13.3" fill="#FFCE00"/></svg>
+        </div>
+        <p class="major">Environmental Engineering</p>
+        <div class="unis">
+          <div class="row"><span class="cty">CH</span><span class="list">ETH Zurich &middot; University of Zurich &middot; University of Basel</span></div>
+          <div class="row"><span class="cty">DE</span><span class="list">TUM Munich &middot; LMU Munich &middot; Heidelberg</span></div>
+        </div>
+        <div class="foot">IB Diploma (final) &middot; German C1 + APS</div>
+      </div>
+
+    </div>
+
+    <div class="legend">
+      <strong>Legend:</strong> Flags and country tags show application destinations, not nationality. Hong Kong uses its regional flag; the China flag is reserved for mainland-China partner programmes. Universities are listed in rough target order (reach &rarr; safety). IB = predicted or target score. Full detail in each student's college plan.
+    </div>
+  </div>
+
+</body>
+</html>

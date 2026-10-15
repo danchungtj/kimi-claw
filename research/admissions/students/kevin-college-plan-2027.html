@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Kevin (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { display:block; color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { display:block; color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    .uni-card {
+      background:#161b22; border:1px solid #21262d; border-radius:8px;
+      padding:1.25rem 1.5rem; margin:1rem 0;
+    }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .uni-card .reqs { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0.75rem 0; }
+    .uni-card .reqs div { background:#0d1117; border:1px solid #21262d; padding:0.5rem 0.75rem; border-radius:5px; font-size:0.88rem; }
+    .uni-card .reqs .label { color:#8b949e; font-size:0.75rem; display:block; margin-bottom:0.15rem; }
+    .uni-card .reqs .val { font-weight:600; }
+    .uni-card .reqs .val.good { color:#00d4aa; }
+    .uni-card .reqs .val.bad { color:#f87171; }
+    .uni-card .reqs .val.warn { color:#fbbf24; }
+    .uni-card .fit { margin-top:0.75rem; font-size:0.9rem; color:#b0c4de; }
+    .uni-card .fit strong { color:#e6edf3; }
+    .uni-card .code-note { display:inline-block; font-family:Consolas,monospace; font-size:0.78rem; color:#8b949e; background:#0d1117; border:1px solid #21262d; padding:0.1rem 0.5rem; border-radius:4px; margin-left:0.4rem; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+    td.region-hk { color:#d4a84b; font-size:0.78rem; font-weight:600; }
+    td.region-us { color:#58a6ff; font-size:0.78rem; font-weight:600; }
+
+    .psych-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+    @media (max-width:640px) { .psych-grid { grid-template-columns:1fr; } }
+    .psych-col { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.1rem 1.3rem; }
+    .psych-col h3 { margin-top:0; }
+    .psych-col.strengths h3 { color:#00d4aa; }
+    .psych-col.conflicts h3 { color:#f87171; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .uni-card h3 a { color:#58a6ff; }
+    .uni-card h3 a:hover { text-decoration:underline; }
+    table a { color:#58a6ff; }
+    table a:hover { text-decoration:underline; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+
+    .chip-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+    @media (max-width:640px) { .chip-grid { grid-template-columns:1fr; } }
+    .chip-card { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.1rem 1.3rem; }
+    .chip-card h3 { margin-top:0; color:#58a6ff; font-size:1rem; }
+  @media print {
+    body { background:#fff !important; color:#000 !important; }
+    h1,h2,h3,h4,p,li,td,th,span,div,a,em,strong { color:#000 !important; }
+    a { text-decoration:underline; }
+    .hero { background:#fff !important; border:2px solid #000 !important; }
+    .callout-teal, .callout-yellow, .callout-red { background:#fff !important; border:1px solid #000 !important; }
+    .uni-card { background:#fff !important; border:1px solid #000 !important; }
+    table { border-collapse:collapse; }
+    th,td { border:1px solid #000 !important; }
+    .badge { border:1px solid #000 !important; color:#000 !important; }
+    .code-note { background:#fff !important; border:1px solid #000 !important; color:#000 !important; }
+    .email-box { background:#fff !important; border:1px solid #000 !important; color:#000 !important; }
+  }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan — Kevin</h1>
+  <p class="subtitle">2027 Entry · IB Diploma Candidate · Target: Hong Kong + United States (Electrical Engineering / Chip Design &amp; Testing)</p>
+
+  <!-- ── PROFILE ────────────────────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Kevin</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">2027</span></div>
+    <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma Candidate</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">35–37</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">Mathematics AA, Physics, Economics</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">Chemistry, English B, Chinese A (Literature)</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value warn">6.5 overall</span></div>
+    <div class="info-item"><span class="label">SAT</span><span class="value warn">~1300 (not submitting to test-optional schools)</span></div>
+    <div class="info-item"><span class="label">Career Direction</span><span class="value">Electrical Engineering &rarr; Chip Design / Chip Testing</span></div>
+    <div class="info-item"><span class="label">Family Industry</span><span class="value">Father — NXP Semiconductors, Tianjin (chip test engineer)</span></div>
+    <div class="info-item"><span class="label">US Experience</span><span class="value">UCLA Summer EE Camp (2025)</span></div>
+    <div class="info-item"><span class="label">Target Destinations</span><span class="value">Hong Kong SAR + United States</span></div>
+  </div>
+
+  <!-- ── NXP / INDUSTRY CONNECTION ─────────────────────── -->
+  <h2>Industry Connection: NXP Tianjin &amp; the Semiconductor Pipeline</h2>
+
+  <div class="callout-teal">
+    <h3>Why This Matters for Kevin's Applications</h3>
+    <p>Kevin's father works at <strong>NXP Semiconductors' Tianjin facility (NXP-ATTJ)</strong> as a chip tester. NXP is the world's largest automotive semiconductor supplier, with $12.27 billion in revenue in 2025. The Tianjin site is NXP's primary automotive chip <strong>test center of excellence</strong> in China. This family connection gives Kevin something most IB students lack: genuine, firsthand exposure to the semiconductor industry from the manufacturing and testing side.</p>
+  </div>
+
+  <h3>What NXP Tianjin Does</h3>
+  <p>The Tianjin facility (designated <strong>ATTJ</strong>, with a newer expansion <strong>ATTJ-B2</strong> opened in 2021) is a consolidated test center with a 100K clean-room rating. ATTJ-B2 sits 2.5 km from the original site and serves as NXP's "Test Center of Excellence" for automotive semiconductors in China. The facility performs two critical operations:</p>
+  <ul>
+    <li><strong>Burn-in testing</strong> &mdash; subjecting chips to elevated temperature and voltage stress to weed out early-life failures (infant mortality) before they reach automotive customers</li>
+    <li><strong>Final test</strong> &mdash; functional and parametric testing of finished chips to verify they meet specifications before shipment</li>
+  </ul>
+
+  <h3>Products Kevin's Father Likely Works On</h3>
+  <p>Based on NXP Tianjin's documented product portfolio, Kevin's father likely performs burn-in and final test operations on these automotive semiconductor product lines:</p>
+  <div class="chip-grid">
+    <div class="chip-card">
+      <h3>MPC5746C — Automotive MCU</h3>
+      <p>32-bit Power Architecture microcontroller for body and powertrain applications. Used in engine management units, transmission control, and body controllers across multiple auto OEMs. This is a high-volume product requiring extensive burn-in and final test throughput.</p>
+    </div>
+    <div class="chip-card">
+      <h3>S32K Series — General-Purpose MCU</h3>
+      <p>ARM Cortex-based microcontrollers for body, gateway, and motor control applications. S32K1xx and S32K3xx families are among NXP's highest-volume automotive chips, designed for CAN/LIN/Ethernet networking in vehicles.</p>
+    </div>
+    <div class="chip-card">
+      <h3>S9S08RN — Entry-Level MCU</h3>
+      <p>8-bit S08 core microcontroller for cost-sensitive automotive applications: window lifters, seat controllers, lighting modules. Lower complexity but very high production volume.</p>
+    </div>
+    <div class="chip-card">
+      <h3>Broader NXP Automotive Portfolio</h3>
+      <p>NXP's automotive line also includes <strong>S32N5/S32N7</strong> vehicle super-integration processors, <strong>Trimension NCJ29D6</strong> UWB chips (used in BMW digital keys), <strong>SAF8444</strong> radar SoCs, and <strong>i.MX</strong> application processors for infotainment systems.</p>
+    </div>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Essay Potential: From Test Floor to Design Lab</h3>
+    <p>Kevin's narrative arc is compelling: growing up watching his father test chips on the NXP Tianjin floor, gaining an intuitive understanding of <em>why chips fail</em>, and now wanting to study EE not to test chips but to <strong>design them</strong>. This is a genuine "from the test floor to the design lab" story. The UCLA summer camp gave him his first taste of the design side. The Arizona connection (father's chip supplier contacts) means he could potentially access internship opportunities at TSMC Arizona or Intel Chandler during university &mdash; the two largest semiconductor fabs in the American Southwest.</p>
+  </div>
+
+  <h3>The Arizona Semiconductor Ecosystem</h3>
+  <p>Kevin's father has contacts with chip suppliers located in Arizona. This is strategically significant because Arizona has become the <strong>"Silicon Desert"</strong> &mdash; the fastest-growing semiconductor manufacturing hub in the United States:</p>
+  <ul>
+    <li><strong>TSMC Arizona</strong>: $265 billion in committed investment. Fab 21 is already producing 4nm chips. Fab 2 has reportedly hit 2nm yield targets. This is the most advanced chip fab on US soil.</li>
+    <li><strong>Intel Chandler</strong>: Intel's Arizona campus has been operating since 1979 and is manufacturing on the 18A process node &mdash; Intel's most advanced technology.</li>
+    <li><strong>70+ semiconductor expansions</strong> in Arizona since 2020, totaling over <strong>$314 billion</strong> in investment.</li>
+    <li>Arizona holds <strong>6.4% of all US semiconductor jobs</strong> despite having only 2.2% of the US population &mdash; a 3x concentration.</li>
+    <li><strong>SEMICON West</strong>, the industry's largest trade show, has permanently relocated from San Francisco to Phoenix.</li>
+  </ul>
+  <p>For Kevin, this means attending an Arizona university (ASU or U of Arizona) would place him at the geographic epicenter of American semiconductor manufacturing &mdash; with direct access to the supply chain his father already knows from the testing side.</p>
+
+  <!-- ── BOTTOM LINE ────────────────────────────────────── -->
+  <h2>Bottom Line</h2>
+  <div class="hero">
+    <h2>Strategic Summary</h2>
+    <p>Kevin is a <strong>solid IB candidate (35-37)</strong> with a <strong>genuine industry connection</strong> (father at NXP Tianjin) and a <strong>clear career direction</strong> (chip design and testing). His HL Math + HL Physics combination is the exact prerequisite for every EE program on this list. His IELTS 6.5 meets the minimum for all schools selected.</p>
+    <p>Kevin's school list is deliberately built around <strong>test-blind and test-optional policies</strong>. UCLA, UC Davis, UC Irvine, and UCSD are test-blind (SAT is not considered at all), while Purdue, ASU, U of Arizona, RIT, Virginia Tech, Texas A&amp;M, UIUC, Boise State, and Oregon State are test-optional (Kevin should <strong>not</strong> submit his ~1300 SAT). This neutralizes the SAT weakness entirely. <strong>Exception:</strong> UT Austin requires SAT/ACT &mdash; Kevin's ~1300 is within the middle 50% range but at the lower end. <strong>Critical:</strong> UCSD requires IELTS 7.0, which Kevin does not meet &mdash; he must retake IELTS or UCSD is not viable.</p>
+    <p><strong>HK path</strong>: 5 schools ranging from reach (HKUST, HKU) through match (CUHK, CityU) to safety (PolyU). CityU's <strong>Microelectronics Engineering</strong> major is the most directly relevant program in Hong Kong for Kevin's chip design interest. HKUST also now offers a <strong>Microelectronics and Integrated Circuits</strong> major within the ECE department.</p>
+    <p><strong>US path</strong>: 14 schools led by UCLA, UIUC, UT Austin, and UCSD (reaches) through solid matches (UC Irvine, Purdue, UC Davis, RIT, Virginia Tech, Texas A&amp;M) to strategic safeties (ASU, U of Arizona, Boise State, Oregon State). RIT's <strong>BS in Microelectronic Engineering</strong> stands out as the most directly relevant US degree. UC Irvine puts Kevin in the heart of Southern California's <strong>fabless chip design corridor</strong>. Boise State puts Kevin next to <strong>Micron's global HQ</strong> (200+ interns/year, on-campus research center). Oregon State provides access to Intel's <strong>Silicon Forest</strong> ecosystem. UT Austin (#9 EE) has Samsung's fully-funded MSSE program and NXP Austin. The Arizona schools put Kevin next to the Silicon Desert semiconductor ecosystem (TSMC, Intel, Amkor, NXP).</p>
+    <p><strong>Best case</strong>: UCLA, UIUC, UT Austin, or HKUST. <strong>Realistic target</strong>: UC Irvine, CUHK, CityU Microelectronics, Purdue, RIT, or UC Davis. <strong>Floor</strong>: ASU, U of Arizona, Boise State, Oregon State, Virginia Tech, or Texas A&amp;M &mdash; all strong EE programs with semiconductor industry access.</p>
+  </div>
+
+  <!-- ── UNIVERSITY APPLICATION LIST ────────────────────── -->
+  <h2>University Application List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>University</th>
+        <th>Program</th>
+        <th>Tier</th>
+        <th>IB Req.</th>
+        <th>IELTS</th>
+        <th>Test Policy</th>
+        <th>Tuition/yr</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="8" class="region-hk">HONG KONG SAR (Non-JUPAS)</td></tr>
+      <tr>
+        <td>1</td>
+        <td><a href="https://join.ust.hk/">HKUST</a></td>
+        <td>BEng Electronic Engineering</td>
+        <td class="bad">Reach</td>
+        <td class="warn">36-40</td>
+        <td class="good">6.0</td>
+        <td>N/A</td>
+        <td>~HK$190K</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><a href="https://admissions.hku.hk/">HKU</a></td>
+        <td>BEng Electrical Engineering</td>
+        <td class="bad">Reach</td>
+        <td class="good">33+</td>
+        <td class="good">6.0</td>
+        <td>N/A</td>
+        <td>~HK$198K</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><a href="https://www.admission.cuhk.edu.hk/">CUHK</a></td>
+        <td>BEng Electronic Engineering</td>
+        <td class="good">Match</td>
+        <td class="good">32-39</td>
+        <td class="good">6.0</td>
+        <td>N/A</td>
+        <td>~HK$178K</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><a href="https://www.cityu.edu.hk/admission/">CityU</a></td>
+        <td>BEng Microelectronics Engineering</td>
+        <td class="good">Match</td>
+        <td class="good">30+</td>
+        <td class="warn">6.5</td>
+        <td>N/A</td>
+        <td>~HK$170K</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><a href="https://www.polyu.edu.hk/study/">PolyU</a></td>
+        <td>BEng Electrical Engineering</td>
+        <td class="warn">Safety</td>
+        <td class="good">32+</td>
+        <td class="good">6.0</td>
+        <td>N/A</td>
+        <td>~HK$160K</td>
+      </tr>
+      <tr><td colspan="8" class="region-us">UNITED STATES</td></tr>
+      <tr>
+        <td>6</td>
+        <td><a href="https://admission.ucla.edu/">UCLA</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="bad">Reach</td>
+        <td class="warn">Comp.</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-blind</td>
+        <td>~$46K tuition</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><a href="https://admissions.purdue.edu/">Purdue University</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="good">Match</td>
+        <td class="warn">Comp.</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-optional</td>
+        <td>~$31K tuition</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><a href="https://admissions.ucdavis.edu/">UC Davis</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="good">Match</td>
+        <td class="warn">Comp.</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-blind</td>
+        <td>~$46K tuition</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><a href="https://admission.asu.edu/">Arizona State University</a></td>
+        <td>BSE Electrical Engineering</td>
+        <td class="good">Match/Safety</td>
+        <td>—</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-optional</td>
+        <td>~$35K tuition</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><a href="https://www.arizona.edu/admissions">University of Arizona</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="warn">Safety</td>
+        <td>—</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-optional</td>
+        <td>~$34K tuition</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><a href="https://www.rit.edu/study/microelectronic-engineering-bs">RIT</a></td>
+        <td>BS Microelectronic Engineering</td>
+        <td class="good">Match</td>
+        <td>—</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-optional</td>
+        <td>~$56K tuition</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td><a href="https://ece.vt.edu/">Virginia Tech</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="good">Match</td>
+        <td>—</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-optional</td>
+        <td>~$36K tuition</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td><a href="https://engineering.tamu.edu/electrical/">Texas A&amp;M</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="good">Match</td>
+        <td>—</td>
+        <td class="good">6.0</td>
+        <td class="good">Test-optional</td>
+        <td>~$44K tuition</td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td><a href="https://ece.illinois.edu/">UIUC</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="bad">Reach</td>
+        <td class="warn">Comp.</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-optional</td>
+        <td>~$36K tuition</td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td><a href="https://engineering.uci.edu/dept/eecs">UC Irvine</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="good">Match</td>
+        <td class="warn">Comp.</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-blind</td>
+        <td>~$43K tuition</td>
+      </tr>
+      <tr>
+        <td>16</td>
+        <td><a href="https://ucsd.edu/">UC San Diego</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="bad">Reach</td>
+        <td class="warn">Comp.</td>
+        <td class="bad">7.0</td>
+        <td class="good">Test-blind</td>
+        <td>~$49K tuition</td>
+      </tr>
+      <tr>
+        <td>17</td>
+        <td><a href="https://www.utexas.edu/">UT Austin</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="bad">Reach</td>
+        <td class="warn">Comp.</td>
+        <td class="warn">6.5</td>
+        <td class="bad">SAT required</td>
+        <td>~$44K tuition</td>
+      </tr>
+      <tr>
+        <td>18</td>
+        <td><a href="https://www.boisestate.edu/">Boise State</a></td>
+        <td>BS Electrical Engineering</td>
+        <td class="warn">Safety</td>
+        <td>&mdash;</td>
+        <td class="good">6.0</td>
+        <td class="good">Test-optional</td>
+        <td>~$25K tuition</td>
+      </tr>
+      <tr>
+        <td>19</td>
+        <td><a href="https://oregonstate.edu/">Oregon State</a></td>
+        <td>BS Electrical &amp; Computer Engineering</td>
+        <td class="warn">Safety</td>
+        <td>&mdash;</td>
+        <td class="warn">6.5</td>
+        <td class="good">Test-optional</td>
+        <td>~$41K tuition</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>HK Program Codes Quick Reference</h3>
+  <table>
+    <thead><tr><th>University</th><th>JUPAS Code</th><th>Programme Code</th><th>Program Title</th></tr></thead>
+    <tbody>
+      <tr><td>HKUST</td><td>JS5250</td><td>&mdash;</td><td>Dept of Electronic &amp; Computer Engineering (declare major in Electronic Engineering or <strong>Microelectronics &amp; IC</strong> after Y1)</td></tr>
+      <tr><td>HKU</td><td>JS6987</td><td>6987</td><td>BEng in Computer Engineering / Electrical Engineering / Electronic Engineering</td></tr>
+      <tr><td>CUHK</td><td>JS4434</td><td>ELEGN</td><td>BEng in Electronic Engineering (founded by Prof. Charles Kao, Nobel Laureate)</td></tr>
+      <tr><td>CityU</td><td>JS1205</td><td>&mdash;</td><td>Electrical Engineering Dept (choose <strong>Microelectronics Engineering</strong> major after Y1)</td></tr>
+      <tr><td>PolyU</td><td>JS3170</td><td>&mdash;</td><td>BEng(Hons) Scheme in Electrical Engineering (EE or Transportation Systems)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── HK PROGRAM DEEP DIVE ───────────────────────────── -->
+  <h2>Hong Kong Program Deep Dive</h2>
+
+  <!-- HKUST -->
+  <div class="uni-card reach">
+    <h3><a href="https://ecest.ust.hk/">HKUST — BEng in Electronic Engineering</a> <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Score</span><span class="val warn">36-40 (competitive range)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0 minimum</span></div>
+      <div><span class="label">HL Requirements</span><span class="val good">Math + Physics required</span></div>
+      <div><span class="label">Application</span><span class="val">Non-JUPAS, Main Round ~Jan 2027</span></div>
+      <div><span class="label">Tuition (non-local)</span><span class="val">~HK$190,000/yr</span></div>
+      <div><span class="label">QS Rank</span><span class="val">#33 (Engineering)</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> HKUST's ECE department is among the strongest in Asia for semiconductor research. From 2025 entry, HKUST adopted a dual-track admission framework &mdash; Kevin can apply directly to the <strong>Department of ECE</strong> (department-based admission) rather than the general School of Engineering. After one semester, students declare a major in either <strong>Electronic Engineering</strong> or <strong>Microelectronics and Integrated Circuits</strong> &mdash; the latter is directly aligned with Kevin's chip design career goal. His HL Math + HL Physics meets the prerequisites. His IB 35-37 sits at the lower edge of the competitive range (36-40), making this a genuine reach, but his industry background (NXP) could differentiate his personal statement. <strong>IELTS 6.5 clears the 6.0 minimum comfortably.</strong></p>
+  </div>
+
+  <!-- HKU -->
+  <div class="uni-card reach">
+    <h3><a href="https://www.eee.hku.hk/">HKU — BEng in Electrical Engineering</a> <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Score</span><span class="val good">33+ (minimum), Grade 6+ in HL Math &amp; Physics</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0 minimum</span></div>
+      <div><span class="label">HL Requirements</span><span class="val warn">Grade 6+ in HL Math and HL Physics</span></div>
+      <div><span class="label">Application</span><span class="val">Non-JUPAS, Main Round ~Dec 2026</span></div>
+      <div><span class="label">Tuition (non-local)</span><span class="val">~HK$198,000/yr</span></div>
+      <div><span class="label">QS Rank</span><span class="val">#11 (Overall)</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> HKU's Electrical Engineering degree offers specializations in microelectronics and VLSI design &mdash; directly aligned with Kevin's chip design interest. The IB minimum of 33 is within Kevin's range (35-37), but the <strong>Grade 6+ requirement in both HL Math and HL Physics</strong> is the real hurdle. Kevin needs strong predicted grades in these subjects. HKU's overall prestige (QS #11) makes it competitive even with a lower stated IB minimum.</p>
+  </div>
+
+  <!-- CUHK -->
+  <div class="uni-card match">
+    <h3><a href="https://www.ee.cuhk.edu.hk/">CUHK — BEng in Electronic Engineering</a> <span class="badge match">MATCH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Score</span><span class="val good">32-39 (Kevin's range fits well)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0 minimum</span></div>
+      <div><span class="label">HL Requirements</span><span class="val good">Math + Physics preferred at HL</span></div>
+      <div><span class="label">Application</span><span class="val">Non-JUMPAS, Main Round ~Jan 2027</span></div>
+      <div><span class="label">Tuition (non-local)</span><span class="val">~HK$178,000/yr</span></div>
+      <div><span class="label">QS Rank</span><span class="val">#36 (Engineering)</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> CUHK's Department of Electronic Engineering has a dedicated <strong>VLSI Design Laboratory</strong> and strong research in integrated circuits, signal processing, and semiconductor devices. Kevin's IB 35-37 sits squarely in the middle of CUHK's range. HL Math + HL Physics at HL is preferred (not strictly required), which Kevin satisfies. <strong>This is Kevin's strongest HK match.</strong></p>
+  </div>
+
+  <!-- CityU -->
+  <div class="uni-card match">
+    <h3><a href="https://www.cityu.edu.hk/eee/">CityU — BEng in Microelectronics Engineering</a> <span class="badge match">MATCH &mdash; BEST FIT</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Score</span><span class="val good">30+ (Kevin clears comfortably)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum (Kevin meets exactly)</span></div>
+      <div><span class="label">HL Requirements</span><span class="val">Math + Physics recommended</span></div>
+      <div><span class="label">Application</span><span class="val">Non-JUPAS, Main Round ~Jan 2027</span></div>
+      <div><span class="label">Tuition (non-local)</span><span class="val">~HK$170,000/yr</span></div>
+      <div><span class="label">Unique?</span><span class="val good">YES &mdash; Only dedicated Microelectronics major in HK</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> CityU is the <strong>only university in Hong Kong</strong> offering a dedicated BEng in Microelectronics Engineering (as distinct from general Electronic Engineering). This program covers IC design, semiconductor fabrication, microfabrication technology, and VLSI testing &mdash; essentially the full chip lifecycle from design through test. This is <strong>the most directly relevant program</strong> to Kevin's career goal of chip design and testing. His father's work at NXP (chip testing) makes this an exceptionally well-aligned choice. The IELTS 6.5 requirement is exactly what Kevin has &mdash; no margin, but he qualifies.</p>
+  </div>
+
+  <!-- PolyU -->
+  <div class="uni-card safety">
+    <h3><a href="https://www.polyu.edu.hk/eee/">PolyU — BEng in Electrical Engineering</a> <span class="badge safety">SAFETY</span><span class="code-note">JS3170 — BEng(Hons) Scheme in EE</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Score</span><span class="val good">32+ (Kevin clears comfortably)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0 minimum</span></div>
+      <div><span class="label">HL Requirements</span><span class="val">Math + Physics recommended</span></div>
+      <div><span class="label">Application</span><span class="val">Non-JUPAS, Main Round ~Feb 2027</span></div>
+      <div><span class="label">Tuition (non-local)</span><span class="val">~HK$160,000/yr (lowest)</span></div>
+      <div><span class="label">QS Rank</span><span class="val">#50 (Engineering)</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> PolyU's Department of Electrical Engineering offers specializations in power electronics, IC design, and electronic systems. While less research-intensive than HKUST or HKU, PolyU has the strongest industry linkage of any HK university &mdash; mandatory internship placements and a practical, applied focus. This makes it a solid safety that still serves Kevin's career goals. <strong>Lowest tuition</strong> among the HK options at ~HK$160K/year.</p>
+  </div>
+
+  <!-- ── US PROGRAM DEEP DIVE ───────────────────────────── -->
+  <h2>US Program Deep Dive</h2>
+
+  <!-- UCLA -->
+  <div class="uni-card reach">
+    <h3><a href="https://www.ee.ucla.edu/">UCLA — BS in Electrical Engineering</a> <span class="badge reach">REACH &mdash; DREAM SCHOOL</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-blind (SAT/ACT not considered)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum (Kevin meets exactly)</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val bad">~10.8% overall (EE more competitive)</span></div>
+      <div><span class="label">Application System</span><span class="val">UC Application</span></div>
+      <div><span class="label">Deadline</span><span class="val warn">Nov 1-30, 2026</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$46,000/yr + ~$20K room/board</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> UCLA's Henry Samueli School of Engineering is a top-15 US EE program. Kevin attended a <strong>summer EE camp at UCLA</strong> &mdash; this is a genuine personal connection that should be central to his application essay. The test-blind policy means his ~1300 SAT is <strong>irrelevant</strong> &mdash; UCLA will never see it. The ~10.8% acceptance rate makes this a clear reach, even with strong academics. But Kevin's UCLA summer camp experience, combined with his NXP industry background, gives him a compelling narrative that most applicants lack. <strong>IELTS 6.5 meets the minimum exactly.</strong></p>
+    <div class="callout-yellow">
+      <h3>UC Application PIQ Strategy</h3>
+      <p>UCLA uses the UC Personal Insight Questions (PIQs) &mdash; 4 essays of 350 words each from 8 prompts. Kevin should use: Prompt 6 (academic subject -- EE/chip design passion sparked by father's NXP work) and Prompt 2 (creative side -- UCLA summer camp experience). The test-blind policy means essays carry more weight than at most universities.</p>
+    </div>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Los Angeles / Southern California</h3>
+      <p>Los Angeles is not a semiconductor <em>fab</em> hub, but it is part of a <strong>chip design corridor</strong> that extends through Irvine and San Diego. Companies within commuting distance of UCLA:</p>
+      <ul>
+        <li><strong>NXP Semiconductors</strong> &mdash; design presence in Southern California (direct match with Kevin's father at NXP Tianjin).</li>
+        <li><strong>Broadcom</strong> &mdash; Irvine (~40 mi), one of the world's largest fabless semiconductor companies. Massive RF, networking, and broadband chip operations.</li>
+        <li><strong>MediaTek</strong> &mdash; Irvine design center. Mobile SoCs and wireless chips.</li>
+        <li><strong>Synopsys</strong> &mdash; Irvine office. EDA tools and IP (chip design software).</li>
+        <li><strong>Toshiba America Electronic Components</strong> &mdash; Irvine. Power semiconductors, MOSFETs, memory.</li>
+        <li><strong>Microsemi (Microchip)</strong> &mdash; Aliso Viejo (~50 mi). Aerospace/defense semiconductors, FPGAs.</li>
+        <li><strong>Northrop Grumman</strong> &mdash; Redondo Beach (~20 mi). Defense electronics, RF/microwave chips.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> The LA area is strong in chip <em>design</em> (fabless) but has no wafer fabs. If Kevin wants fabrication experience, the UCLA summer camp is his entry point, but co-op/internship opportunities would likely be at design houses rather than fabs. For hands-on fab experience, RIT or Purdue are better positioned.</p>
+    </div>
+  </div>
+
+  <!-- Purdue -->
+  <div class="uni-card match">
+    <h3><a href="https://engineering.purdue.edu/ECE">Purdue University — BS in Electrical Engineering</a> <span class="badge match">MATCH</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional (do NOT submit SAT)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">TOEFL</span><span class="val">88 minimum</span></div>
+      <div><span class="label">EE Ranking</span><span class="val good">Top 10 (US News)</span></div>
+      <div><span class="label">Application System</span><span class="val">Common App</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val good">~$31,000/yr (excellent value)</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> Purdue's School of Electrical and Computer Engineering is consistently ranked in the <strong>US top 10 for undergraduate EE</strong>. Purdue is famous for its strength in semiconductor device research, VLSI, and microelectronics &mdash; it has one of the largest university clean-room facilities in the US (Birck Nanotechnology Center). At ~$31K tuition, it offers <strong>exceptional value</strong> for a top-10 program. Kevin's father would recognize the program quality immediately. <strong>Test-optional means Kevin should not submit his SAT</strong> &mdash; Purdue will evaluate on IB grades, essays, and activities. The Common App makes the essay a key differentiator.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; West Lafayette, Indiana</h3>
+      <p>Purdue is building one of the most significant <strong>on-campus semiconductor ecosystems</strong> in the US. Major industry anchors physically located at or adjacent to Purdue:</p>
+      <ul>
+        <li><strong>SK hynix</strong> &mdash; $4 billion advanced packaging (HBM) fab <strong>in Purdue Research Park</strong> (broke ground Aug 2026, ~1,000 employees, cleanroom targeted Oct 2028). SK hynix's first US AI memory production hub. R&amp;D partnership agreement signed with Purdue.</li>
+        <li><strong>SkyWater Technology</strong> &mdash; $1.8 billion semiconductor fabrication facility announced for West Lafayette (trusted foundry for DoD/military chips).</li>
+        <li><strong>MediaTek</strong> &mdash; IC Design Center located <strong>on Purdue's campus</strong>. First semiconductor chip design center in the US Midwest.</li>
+        <li><strong>Birck Nanotechnology Center</strong> &mdash; 33,000 sq ft of specialized cleanrooms and labs, one of the largest academic cleanrooms in the US.</li>
+        <li><strong>Indiana Microelectronics, LLC</strong> &mdash; located in Purdue Research Park. Semiconductor design and testing services.</li>
+        <li><strong>SCALE Program</strong> &mdash; Purdue leads the DoD-sponsored Scalable Asymmetric Lifecycle Engagement coalition (17 universities), the preeminent US semiconductor workforce development program for the defense sector.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> Purdue offers arguably the strongest <em>on-campus</em> semiconductor ecosystem of any school on this list. SK hynix's HBM packaging fab is literally next door, MediaTek's design center is on campus, and the Birck cleanroom gives students hands-on fab experience. If Kevin wants to intern at a chip company without leaving campus, Purdue is unmatched. The $31K tuition only amplifies the value.</p>
+    </div>
+  </div>
+
+  <!-- UC Davis -->
+  <div class="uni-card match">
+    <h3><a href="https://ece.ucdavis.edu/">UC Davis — BS in Electrical Engineering</a> <span class="badge match">MATCH</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-blind (SAT/ACT not considered)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~37-49%</span></div>
+      <div><span class="label">Application System</span><span class="val">UC Application</span></div>
+      <div><span class="label">Deadline</span><span class="val warn">Nov 1-30, 2026</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$46,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> UC Davis offers a solid EE program with strong research in optoelectronics, RF/microwave circuits, and biomedical instrumentation. Like UCLA, it is <strong>test-blind</strong> &mdash; SAT is irrelevant. The ~37-49% acceptance rate makes it significantly more accessible than UCLA while still being a UC campus. Shares the same UC Application system and Nov 1-30 deadline as UCLA. <strong>Apply to both UCLA and UC Davis on the same UC application</strong> &mdash; one application, two schools, one fee per campus.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Greater Sacramento</h3>
+      <p>UC Davis sits in one of California's fastest-growing semiconductor hubs. The Greater Sacramento region (within 20-30 miles of campus) hosts:</p>
+      <ul>
+        <li><strong>Solidigm (SK hynix subsidiary)</strong> &mdash; Global R&amp;D headquarters in Rancho Cordova (~20 mi). 1,900+ employees. NAND flash memory R&amp;D. Largest semiconductor R&amp;D project in Greater Sacramento in a decade. Spun off from Intel's NAND business.</li>
+        <li><strong>Bosch</strong> &mdash; $2 billion silicon carbide (SiC) fab in Roseville (~20 mi). $225M CHIPS Act funding. 300+ employees, expanding. Produces SiC power semiconductors for electric vehicles.</li>
+        <li><strong>Samsung Electronics</strong> &mdash; R&amp;D center in Folsom (~25 mi). Automotive/mobile chips and memory controllers. Established 2024.</li>
+        <li><strong>Intel</strong> &mdash; Long-standing R&amp;D base in Folsom (~25 mi). Chip design and validation.</li>
+        <li><strong>UC Davis CNM2</strong> &mdash; Center for Nano &amp; Micro Manufacturing on campus. Nanometer-scale lithography, deposition, etching, and characterization capabilities available to students.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> Greater Sacramento is a sleeper semiconductor hub &mdash; a Bosch SiC fab, Solidigm's global R&amp;D center, plus Samsung and Intel design centers, all within 30 minutes of campus. Bosn's SiC fab is particularly relevant for power semiconductor testing, which aligns with chip testing skills Kevin could learn from his father at NXP.</p>
+    </div>
+  </div>
+
+  <!-- ASU -->
+  <div class="uni-card match">
+    <h3><a href="https://engineering.asu.edu/">Arizona State University — BSE in Electrical Engineering</a> <span class="badge match">MATCH &mdash; STRATEGIC CHOICE</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional (do NOT submit SAT)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">TOEFL</span><span class="val">79 minimum</span></div>
+      <div><span class="label">EE Ranking</span><span class="val good">#23 undergraduate (US News 2026)</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~88%</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$35,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> ASU's Ira A. Fulton Schools of Engineering is the <strong>largest engineering program in the United States</strong> by enrollment, with EE ranked #23 nationally. The <strong>Arizona connection</strong> is the key strategic advantage: Kevin's father has contacts with chip suppliers in Arizona, and ASU's Tempe campus is at the center of the "Silicon Desert" semiconductor ecosystem. ASU has direct research partnerships with both TSMC Arizona and Intel Chandler. At ~88% acceptance, this is a solid match/safety. <strong>Do not submit SAT</strong> &mdash; test-optional means an uncompetitive score can only hurt. ASU's application is on Common App or direct.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; "Silicon Desert" (Phoenix Metro)</h3>
+      <p>ASU's Tempe campus sits in the <strong>most complete semiconductor ecosystem in the US outside of Silicon Valley</strong>. Arizona is the only US state simultaneously hosting advanced fabs (TSMC + Intel), OSAT (Amkor), materials, equipment, IDM, and fabless design. Major companies within 25 miles of campus:</p>
+      <ul>
+        <li><strong>TSMC</strong> &mdash; $65 billion advanced-node fab complex in Phoenix (~15 mi). 6,000+ jobs. The largest foreign direct investment in US semiconductor manufacturing history. Fab 1 operational, Fab 2 under construction.</li>
+        <li><strong>Intel</strong> &mdash; Chandler campus (~10 mi). Major US R&amp;D and manufacturing site. Expanding with CHIPS Act funding.</li>
+        <li><strong>Amkor</strong> &mdash; $2 billion advanced packaging and test facility in Peoria (~20 mi), plus R&amp;D center in Tempe. Largest US OSAT facility.</li>
+        <li><strong>Microchip Technology</strong> &mdash; Headquarters in Tempe (on ASU's doorstep). MCU, analog, and FPGA chips.</li>
+        <li><strong>onsemi</strong> &mdash; Headquarters in Phoenix (~10 mi). Power semiconductors, SiC, image sensors.</li>
+        <li><strong>NXP Semiconductors</strong> &mdash; design center in Chandler (~10 mi). Automotive and RF chips. <strong>Direct match with Kevin's father at NXP Tianjin.</strong></li>
+        <li><strong>Applied Materials</strong> &mdash; R&amp;D center in Tempe (on campus). Semiconductor manufacturing equipment.</li>
+        <li><strong>ASM International</strong> &mdash; R&amp;D in Phoenix and Scottsdale. $324M new facility, 500 jobs.</li>
+        <li><strong>SUMCO, Air Liquide, Linde, Sunlit Chemical, JX Nippon</strong> &mdash; materials suppliers across the Phoenix metro. The most complete semiconductor materials supply chain in the US.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> ASU is <em>the</em> best-positioned university on this list for semiconductor industry proximity. TSMC, Intel, Amkor, Microchip, onsemi, NXP, and Applied Materials are all within a 25-mile radius. NXP's Chandler design center is a direct link to his father's company. When Kevin's father mentions "supplier contacts in Arizona," this is the ecosystem he's referring to. ASU's own engineering research programs are deeply embedded with these companies.</p>
+    </div>
+  </div>
+
+  <!-- U of Arizona -->
+  <div class="uni-card safety">
+    <h3><a href="https://ece.arizona.edu/">University of Arizona — BS in Electrical Engineering</a> <span class="badge safety">SAFETY</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional (do NOT submit SAT)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum (Engineering)</span></div>
+      <div><span class="label">TOEFL</span><span class="val">79 minimum</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~85%</span></div>
+      <div><span class="label">Application System</span><span class="val">Common App or direct</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$34,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> U of Arizona's ECE department has strong programs in microelectronics, semiconductor device physics, and VLSI design. The Tucson campus is home to the <strong>Center for Semiconductor Manufacturing</strong> and is embedded in the Arizona semiconductor corridor. Like ASU, this places Kevin in the geographic center of US chip manufacturing, close to his father's supplier contacts. At ~85% acceptance, this is a reliable safety. <strong>Do not submit SAT.</strong></p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Tucson, Arizona</h3>
+      <p>Tucson has a smaller but notable semiconductor presence, and is ~100 miles south of the Phoenix "Silicon Desert" cluster:</p>
+      <ul>
+        <li><strong>Texas Instruments</strong> &mdash; chip design center in Tucson. Analog and embedded processing chips.</li>
+        <li><strong>Onto Innovation</strong> &mdash; process control and metrology equipment R&amp;D and manufacturing in Tucson. Inspection and lithography equipment for fabs.</li>
+        <li><strong>Raytheon Missiles &amp; Defense</strong> &mdash; major Tucson employer. Defense electronics, radar systems, RF/microwave semiconductor components.</li>
+        <li><strong>University of Arizona Center for Semiconductor Manufacturing</strong> &mdash; on-campus research center focused on semiconductor packaging, testing, and manufacturing processes.</li>
+        <li><strong>Phoenix metro</strong> &mdash; ~100 miles north. TSMC, Intel, Amkor, NXP, onsemi, and the full Silicon Desert ecosystem are accessible for internships (same state, ~90-min drive).</li>
+      </ul>
+      <p><strong>For Kevin:</strong> Tucson's local semiconductor ecosystem is modest compared to Phoenix, but U of Arizona's Center for Semiconductor Manufacturing provides on-campus fab/testing experience. The proximity to the Phoenix metro (100 mi) means Kevin could access TSMC/Intel/NXP internships while based in Tucson. The father's Arizona supplier contacts likely extend to both Tucson and Phoenix.</p>
+    </div>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Special Program Spotlight: Dedicated Microelectronics Degrees</h3>
+    <p>During research, two US universities were identified as offering <strong>dedicated undergraduate microelectronics/semiconductor degrees</strong> (not just EE with a concentration):</p>
+    <ul>
+      <li><strong>RIT (Rochester Institute of Technology)</strong> &mdash; BS in Microelectronic Engineering. The first program of its kind in the US (launched 40 years ago). RIT is a recognized world leader in semiconductor process and device engineering education, with its own <strong>Semiconductor Nanofabrication Laboratory</strong> (cleanroom). Graduates are hired by <strong>NXP</strong>, Intel, Micron, GlobalFoundries, Texas Instruments, and others. STEM-OPT eligible (3 years US work visa after graduation).</li>
+      <li><strong>ASU</strong> &mdash; BSE in Engineering Science with a concentration in <strong>Microelectronics</strong>. An alternative to the general EE track, focused specifically on microelectronics manufacturing. Available at the largest engineering school in the US, in the heart of Silicon Desert.</li>
+    </ul>
+    <p>These programs are notable because most US universities only offer microelectronics as a <em>track within</em> a general EE degree. RIT and ASU treat it as the primary degree focus &mdash; covering the full chip lifecycle from semiconductor physics through fabrication, testing, and packaging.</p>
+  </div>
+
+  <!-- RIT -->
+  <div class="uni-card match">
+    <h3><a href="https://www.rit.edu/study/microelectronic-engineering-bs">RIT — BS in Microelectronic Engineering</a> <span class="badge match">MATCH &mdash; SPECIAL PROGRAM</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional for international students</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">TOEFL</span><span class="val">79 minimum</span></div>
+      <div><span class="label">Unique?</span><span class="val good">YES &mdash; First dedicated MicroE BS in the US (40+ years)</span></div>
+      <div><span class="label">Co-op Program</span><span class="val good">4 required paid co-op blocks</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$56,000/yr (merit scholarships up to 50%)</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> RIT's BS in Microelectronic Engineering is <strong>the most directly relevant US degree program</strong> for Kevin's career goal. It covers semiconductor materials, fabrication processes, device physics, IC design, and testing &mdash; essentially the complete chip lifecycle from silicon wafer to finished, tested product. RIT has its own <strong>Semiconductor Nanofabrication Laboratory</strong> (a teaching cleanroom), giving students hands-on fab experience that most EE programs cannot offer. The 4 required co-op blocks mean Kevin would graduate with 12+ months of paid industry experience. Graduates are recruited directly by <strong>NXP</strong> (Kevin's father's company), Intel, Micron, GlobalFoundries, and Texas Instruments. STEM-OPT eligible &mdash; Kevin could work in the US for up to 3 years after graduation. The tuition is high (~$56K) but RIT offers merit scholarships up to 50% for international students. <strong>Do not submit SAT.</strong></p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Rochester / Upstate New York</h3>
+      <p>Rochester itself has a niche semiconductor and optics ecosystem, and sits within the broader Upstate NY semiconductor corridor that is seeing massive CHIPS Act investment:</p>
+      <ul>
+        <li><strong>RIT Semiconductor Nanofabrication Lab</strong> &mdash; on-campus teaching cleanroom. Students fabricate working semiconductor devices (MOSFETs, BJTs, solar cells) using industry-standard processes.</li>
+        <li><strong>RIT III-V EPICenter</strong> &mdash; compound semiconductor materials growth facility on campus. Epitaxial services for researchers and companies.</li>
+        <li><strong>Mosaic Microsystems</strong> &mdash; Rochester-based. Glass substrate technology for semiconductor packaging (through-glass vias, interposers for RF and AI applications).</li>
+        <li><strong>JML Optical Industries</strong> &mdash; Rochester. Precision optical components used in semiconductor lithography and inspection equipment.</li>
+        <li><strong>Micron Technology</strong> &mdash; $100 billion megafab in Syracuse (~150 mi). Broke ground Jan 2026. Largest private investment in NY history. 50,000+ jobs expected. <strong>Major co-op/internship opportunity for RIT students.</strong></li>
+        <li><strong>NY GO-SEMI Initiative</strong> &mdash; $124 billion+ in semiconductor investments across Upstate NY since 2022. Goal: 1 in 4 US-made chips manufactured in NY by 2030.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> RIT's on-campus cleanroom is its killer feature &mdash; students get hands-on fab experience that most EE programs cannot offer, and the 4 co-op blocks mean direct industry placements. NXP is a named graduate employer. The Micron megafab 150 miles east will be hiring thousands of engineers during Kevin's college years, and RIT's co-op program can place him there. The high tuition is the main drawback, but merit scholarships can offset it significantly.</p>
+    </div>
+  </div>
+
+  <!-- Virginia Tech -->
+  <div class="uni-card match">
+    <h3><a href="https://ece.vt.edu/">Virginia Tech — BS in Electrical Engineering</a> <span class="badge match">MATCH</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional through Fall 2028</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">TOEFL</span><span class="val">80 minimum</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~55-57%</span></div>
+      <div><span class="label">Application System</span><span class="val">Common App</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$36,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> Virginia Tech's Bradley Department of ECE is ranked in the US top 15-20 for EE. The program has strong VLSI design, semiconductor devices, and computer engineering tracks. Test-optional policy is confirmed through Fall 2028, so Kevin's application will never need SAT scores. At ~55% acceptance, this is a solid match. Blacksburg, Virginia is a classic US college town with a strong engineering culture. <strong>Do not submit SAT.</strong></p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Blacksburg, Virginia</h3>
+      <p>Blacksburg is not a major semiconductor manufacturing hub, but has niche semiconductor materials companies and strong defense electronics:</p>
+      <ul>
+        <li><strong>NBE Technologies</strong> &mdash; headquartered in Blacksburg. Semiconductor bonding materials (nano-silver paste for chip bonding). Applications in power electronics, automotive, and communications. Spun out from Virginia Tech research.</li>
+        <li><strong>Luna Energy</strong> &mdash; Blacksburg. Fiber-optic sensing and energy technology for power systems.</li>
+        <li><strong>Moog</strong> &mdash; Blacksburg facility. Aerospace and defense motion control, electro-mechanical actuators, sensors for defense semiconductors.</li>
+        <li><strong>Virginia Tech Kent Moore Lab</strong> &mdash; on-campus semiconductor device research and characterization facilities.</li>
+        <li><strong>Northern Virginia / DC Metro</strong> &mdash; ~250 miles north. Amazon HQ2, Microsoft, and defense contractors (Northrop Grumman, Lockheed Martin) with growing semiconductor and quantum research programs.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> Virginia Tech offers the weakest local semiconductor ecosystem of the 9 US schools on this list. The trade-off is a strong EE program at a good price with test-optional through Fall 2028. If Kevin's priority is semiconductor industry proximity, ASU, Purdue, or RIT are significantly better positioned. Virginia Tech is best treated as a pure academic match rather than an industry-adjacent choice.</p>
+    </div>
+  </div>
+
+  <!-- Texas A&M -->
+  <div class="uni-card match">
+    <h3><a href="https://engineering.tamu.edu/electrical/">Texas A&amp;M University — BS in Electrical Engineering</a> <span class="badge match">MATCH</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0 minimum (Kevin clears easily)</span></div>
+      <div><span class="label">TOEFL</span><span class="val">80 minimum</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~57% institution-wide (Engineering more selective)</span></div>
+      <div><span class="label">Application System</span><span class="val">Common App or ApplyTexas</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$44,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> Texas A&amp;M's College of Engineering is one of the largest and most respected in the US, with EE ranked in the top 15-20 nationally. The IELTS minimum of 6.0 means Kevin's 6.5 clears the bar with margin to spare. Texas A&amp;M has strong semiconductor and device research programs, and its massive engineering enrollment means extensive course offerings in VLSI, microelectronics, and IC design. The <strong>Aggie alumni network</strong> is one of the most active in the US, particularly in engineering. Application deadline is Dec 1 (later than most Common App schools). <strong>Do not submit SAT.</strong></p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; College Station / Texas Triangle</h3>
+      <p>Texas A&amp;M is rapidly emerging as a major semiconductor research and manufacturing center, with a SpaceX megafab planned 20 miles away and a new $226M semiconductor institute on campus:</p>
+      <ul>
+        <li><strong>SpaceX Terafab</strong> &mdash; $16.8B+ (potentially up to $119B across 4 phases) vertically integrated semiconductor fabrication facility planned in Grimes County, <strong>~20 miles east of campus</strong>. Announced Aug 2026 by Gov. Abbott. 3,000+ jobs in phase 1. Chips for Tesla, AI data centers, and space systems.</li>
+        <li><strong>Texas A&amp;M Semiconductor Institute (TSI)</strong> &mdash; $226 million research facility at the RELLIS Campus (8 mi from main campus). Broke ground April 2026. ~80,000 sq ft with Class 100 and 1000 cleanrooms. 300mm equipment, lithography, metrology, packaging, RF, photonics labs. MOUs with <strong>Samsung, Tokyo Electron, and Cadence</strong>. Construction completion Q1 2028.</li>
+        <li><strong>AggieFab Nanofabrication Facility</strong> &mdash; existing on-campus cleanroom for student and research use.</li>
+        <li><strong>Samsung Austin Semiconductor</strong> &mdash; $40B fab complex in Taylor, TX (~120 mi south). Multi-year partnership with Texas A&amp;M for research and talent pipeline.</li>
+        <li><strong>Texas Instruments</strong> &mdash; Sherman, TX (~200 mi north). Up to $40B in capital investment for 4 fabs. 3,000+ jobs.</li>
+        <li><strong>NXP Semiconductors</strong> &mdash; design center in Austin (~100 mi south). <strong>Direct link to Kevin's father at NXP Tianjin.</strong></li>
+        <li><strong>Infineon, Qorvo, GlobalWafers, Tower Semiconductor, X-Fab</strong> &mdash; all have Texas operations. Texas is the #1 US state for semiconductor exports (14 consecutive years).</li>
+      </ul>
+      <p><strong>For Kevin:</strong> Texas A&amp;M's semiconductor ecosystem is explosive and rapidly developing. The SpaceX Terafab 20 miles away and the $226M TSI cleanroom facility on the RELLIS campus mean Kevin could be among the first graduates of a world-class semiconductor research institute. NXP's Austin design center provides a direct industry link. The Aggie alumni network is exceptionally strong in Texas engineering. The main caveat: many of these facilities are still under construction and will come online during Kevin's college years (2027-2031).</p>
+    </div>
+  </div>
+
+  <!-- UIUC -->
+  <div class="uni-card reach">
+    <h3><a href="https://ece.illinois.edu/">UIUC — BS in Electrical Engineering</a> <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional for Fall 2027</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum (competitive 7.0)</span></div>
+      <div><span class="label">TOEFL</span><span class="val">79 minimum</span></div>
+      <div><span class="label">EE Ranking</span><span class="val good">Top 5 (US News)</span></div>
+      <div><span class="label">Application System</span><span class="val">Common App or direct</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$36,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> UIUC's Grainger College of Engineering is one of the top 5 EE programs in the US, with legendary semiconductor and VLSI research programs. The Holonyak Microelectronics Laboratory is a world-class cleanroom facility. Test-optional for Fall 2027 means Kevin can apply without SAT. However, UIUC's EE is <strong>extremely competitive</strong> for international students &mdash; Kevin's IELTS 6.5 meets the minimum but competitive applicants typically present 7.0+. IB 35-37 is competitive but international admission is holistically selective. <strong>Worth applying as a reach</strong> given the program quality, but Kevin should retake IELTS to 7.0 for a realistic chance.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Urbana-Champaign, Illinois</h3>
+      <p>UIUC combines world-class academic research infrastructure with direct industry partnerships from major semiconductor companies:</p>
+      <ul>
+        <li><strong>Holonyak Micro &amp; Nanotechnology Lab</strong> &mdash; on-campus cleanroom and research facility. Named after Nick Holonyak Jr. (UIUC professor, inventor of the LED). Students fabricate 4-inch wafers in undergraduate courses &mdash; the same lab that launched UIUC alumni into Samsung Austin Semiconductor.</li>
+        <li><strong>Samsung Austin Semiconductor</strong> &mdash; $2M+ multi-year partnership with UIUC. Funds the <strong>Samsung Technology Track Scholarship</strong> and the new undergraduate <strong>minor in Semiconductor Engineering</strong>. Samsung recruiters actively hire UIUC EE graduates. Employed UIUC alum Bernard Ko leads a 500-person etch team at Samsung Austin.</li>
+        <li><strong>ASAP Center (NSF IUCRC)</strong> &mdash; Center for Advanced Semiconductor Chips with Accelerated Performance. Industry members include <strong>IBM, Intel, TSMC, AMD, Sandia National Labs, Seagate, RTX</strong>. Addresses energy and performance challenges in interconnects, photonic integration, and in-memory computing.</li>
+        <li><strong>Coherent / EpiWorks</strong> &mdash; 65,000 sq ft epitaxial fabrication facility in Champaign. Produces InP and GaAs wafers (2-inch to 6-inch). Compound semiconductor materials for RF, optoelectronics, and photonics.</li>
+        <li><strong>Littelfuse</strong> &mdash; power semiconductor company with Illinois operations. Circuit protection, power discretes.</li>
+        <li><strong>Argonne National Laboratory</strong> &mdash; ~130 miles north (near Chicago). Advanced photon source for semiconductor characterization. UIUC researchers have direct access.</li>
+        <li><strong>75+ microelectronics courses</strong> available to undergraduates, spanning the full semiconductor stack from materials to systems.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> UIUC's academic semiconductor infrastructure is world-class &mdash; top-5 EE, the Holonyak cleanroom, Samsung scholarships, and an NSF-funded research center with TSMC/Intel/IBM as members. The new Semiconductor Engineering minor directly aligns with Kevin's career goal. The weakness is location: Urbana-Champaign is not a semiconductor manufacturing hub (Samsung's fab is 200 miles south in Austin, TX). But the industry partnerships bring recruiters to campus, and UIUC alumni are deeply embedded at Samsung Austin Semiconductor.</p>
+    </div>
+  </div>
+
+  <!-- UC Irvine -->
+  <div class="uni-card match">
+    <h3><a href="https://engineering.uci.edu/dept/eecs">UC Irvine &mdash; BS in Electrical Engineering</a> <span class="badge match">MATCH &mdash; SEMICONDUCTOR HUB</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-blind (SAT/ACT not considered)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">TOEFL</span><span class="val">80 minimum</span></div>
+      <div><span class="label">EE Ranking</span><span class="val good">#22 undergraduate (College Factual 2026), #38 graduate (US News)</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~21%</span></div>
+      <div><span class="label">Application System</span><span class="val">UC Application (same app as UCLA + UC Davis)</span></div>
+      <div><span class="label">Deadline</span><span class="val warn">Nov 1-30, 2026</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$43,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> UC Irvine's Henry Samueli School of Engineering (same namesake as UCLA's) has a rapidly growing EE program with strong research in <strong>semiconductor devices, photonics, analog/mixed-signal circuits, and nanotechnology</strong>. The Department of Electrical Engineering and Computer Science (EECS) has 42 full-time faculty, 3 National Academy of Engineering members, and $12.3M in annual research expenditures. Like all UC schools, UC Irvine is <strong>test-blind</strong> &mdash; SAT is irrelevant. The ~21% acceptance rate makes it a solid match, more accessible than UCLA but still selective. Kevin can add UC Irvine to the same UC Application as UCLA and UC Davis &mdash; <strong>one application, three schools</strong>. The strategic advantage is location: Irvine is the <strong>center of Southern California's semiconductor design industry</strong>.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Irvine / Orange County</h3>
+      <p>UC Irvine's campus is surrounded by one of the densest concentrations of <strong>fabless semiconductor and chip design companies</strong> in the United States. Major companies within 10 miles of campus:</p>
+      <ul>
+        <li><strong>Broadcom</strong> &mdash; global headquarters in Irvine (~5 mi). One of the world's largest fabless semiconductor companies. Networking, broadband, RF, and wireless chips. ~15,000+ employees locally.</li>
+        <li><strong>MediaTek</strong> &mdash; design centers in Irvine (~5 mi). Mobile SoCs, wireless connectivity, IoT chips.</li>
+        <li><strong>Toshiba America Electronic Components</strong> &mdash; headquarters in Irvine (~5 mi). Power semiconductors, MOSFETs, IGBTs, memory.</li>
+        <li><strong>Synopsys</strong> &mdash; Irvine office (~5 mi). EDA tools and IP (chip design software used by every fabless company).</li>
+        <li><strong>Skyworks Solutions</strong> &mdash; Irvine design center (~8 mi). RF and analog semiconductors for mobile, IoT, and automotive.</li>
+        <li><strong>Microsemi / Microchip</strong> &mdash; Aliso Viejo (~10 mi). Aerospace/defense semiconductors, FPGAs, SoCs.</li>
+        <li><strong>Edgewater Wireless</strong> &mdash; Irvine. Multi-channel RF chip design.</li>
+        <li><strong>UCI Integrated Nanosystems Research Facility (INRF)</strong> &mdash; on-campus cleanroom. 4-inch wafer processing, lithography, etching, deposition, and characterization available to undergraduates.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> UC Irvine is the <strong>best-positioned US university on this list for chip design internships</strong>. Broadcom, MediaTek, Toshiba, Synopsys, and Skyworks are all within a 10-minute drive of campus. Unlike ASU (which is strong in fabs/manufacturing), Irvine is the epicenter of <em>fabless chip design</em> &mdash; exactly the side of the industry Kevin's father works in at NXP. The on-campus INRF cleanroom gives hands-on fabrication experience. Adding UC Irvine costs nothing extra in application effort (same UC Application), and the test-blind policy means Kevin's SAT is irrelevant. The one trade-off: tuition is ~$43K, and Irvine is an expensive area to live in.</p>
+    </div>
+  </div>
+
+  <!-- ── UC SAN DIEGO ─────────────────────────────────── -->
+  <div class="uni-card reach">
+    <h3><a href="https://ece.ucsd.edu/">UC San Diego &mdash; BS in Electrical Engineering</a> <span class="badge reach">REACH &mdash; IELTS BLOCKER</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-blind (SAT/ACT not considered)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad">7.0 minimum &mdash; Kevin has 6.5</span></div>
+      <div><span class="label">TOEFL</span><span class="val">83 minimum</span></div>
+      <div><span class="label">EE Ranking</span><span class="val good">#16 graduate (US News), ~#20 undergraduate</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val warn">~27%</span></div>
+      <div><span class="label">Application System</span><span class="val">UC Application (same app as UCLA + UC Davis + UC Irvine)</span></div>
+      <div><span class="label">Deadline</span><span class="val warn">Nov 1-30, 2026</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$49,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> UCSD's Jacobs School of Engineering is a top-20 EE powerhouse with strong research in <strong>nanoscale devices, photonics, VLSI design, and wireless communications</strong>. The school shares the UC Application with UCLA, UC Davis, and UC Irvine &mdash; adding UCSD costs no extra essay effort. <strong>CRITICAL ISSUE:</strong> UCSD requires IELTS 7.0, higher than the UC systemwide 6.5 minimum. Kevin's 6.5 does <strong>not</strong> meet this threshold. He must either retake IELTS and score 7.0+ before the Nov 30 deadline, or UCSD is not viable. If Kevin retakes IELTS and achieves 7.0, UCSD becomes a strong reach option with an exceptional semiconductor ecosystem.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; San Diego, California</h3>
+      <p>San Diego is one of the most concentrated semiconductor and wireless chip hubs in the US. Major companies near UCSD campus:</p>
+      <ul>
+        <li><strong>Qualcomm</strong> &mdash; global HQ in San Diego (~5 mi). World's largest mobile chip designer. $26M+ in contributions to UCSD. Qualcomm Institute on campus. SVP leads academic collaboration program.</li>
+        <li><strong>RASIRC</strong> &mdash; Nitride Hub lab at Qualcomm Institute on campus. Semiconductor manufacturing materials.</li>
+        <li><strong>UCSD Nano3 Fabrication Facility</strong> &mdash; on-campus cleanroom. Lithography, etching, deposition, and characterization available to undergraduates.</li>
+        <li><strong>Intel</strong> &mdash; San Diego design center (~15 mi).</li>
+        <li><strong>Infineon</strong> &mdash; San Diego office (~10 mi). Power semiconductors, automotive chips.</li>
+        <li><strong>Skyworks</strong> &mdash; San Diego design center (~10 mi). RF and analog chips.</li>
+        <li><strong>Keysight Technologies</strong> &mdash; San Diego presence (~15 mi). Semiconductor test and measurement equipment.</li>
+        <li><strong>ASML</strong> &mdash; San Diego office (~15 mi). Lithography equipment (the machines that make chips).</li>
+      </ul>
+      <p><strong>For Kevin:</strong> UCSD's semiconductor ecosystem is exceptional &mdash; Qualcomm alone is one of the world's most important chip companies, and the on-campus Nano3 cleanroom gives hands-on fab experience. The Qualcomm Institute partnership means research opportunities are deeply integrated. However, the IELTS 7.0 requirement is a hard blocker. If Kevin retakes IELTS, UCSD should be a top priority. The chip design ecosystem here rivals UC Irvine but with a stronger mobile/wireless focus.</p>
+    </div>
+  </div>
+
+  <!-- ── UT AUSTIN ────────────────────────────────────── -->
+  <div class="uni-card reach">
+    <h3><a href="https://cockrell.utexas.edu/">UT Austin &mdash; BS in Electrical Engineering</a> <span class="badge reach">REACH &mdash; TOP 10 EE</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val bad">SAT/ACT required (no test-optional)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">SAT Middle 50%</span><span class="val">1230-1480 (Kevin's ~1300 is in range)</span></div>
+      <div><span class="label">EE Ranking</span><span class="val good">#9 undergraduate, #8 graduate (US News 2026-27)</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val warn">~27% overall, ~12% for out-of-state/international</span></div>
+      <div><span class="label">Application System</span><span class="val">Common App or ApplyTexas</span></div>
+      <div><span class="label">Deadline</span><span class="val warn">EA Oct 15 / RD Dec 1, 2026</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$44,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> UT Austin's Cockrell School of Engineering is ranked <strong>#9 in the US for undergraduate EE</strong> &mdash; higher than UCLA, Purdue, and UIUC. The program is exceptional in VLSI/circuit design, semiconductor devices, and computer engineering. <strong>KEY DIFFERENCE:</strong> Unlike the other US schools on this list, UT Austin <strong>requires SAT/ACT</strong> for all applicants (including international). Kevin's ~1300 SAT falls within the middle 50% range (1230-1480), so he can apply, but his score is at the lower end. The out-of-state/international admit rate is approximately 12%, making this a genuine reach. <strong>UT Austin uses Common App or ApplyTexas</strong> &mdash; the $90 international application fee applies. Early Action deadline is October 15, one of the earliest on this list.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Austin, Texas</h3>
+      <p>Austin is one of the most rapidly growing semiconductor hubs in the US, with Samsung's massive expansion and a deep chip design community:</p>
+      <ul>
+        <li><strong>Samsung Austin Semiconductor</strong> &mdash; $70K MSSE scholarships (4 students/year), summer internships, 6 co-managed research projects, Samsung researchers serve as PhD advisors. <strong>Master of Semiconductor Science and Engineering (MSSE)</strong> program fully funded by Samsung.</li>
+        <li><strong>Samsung Taylor fab</strong> &mdash; $40B+ next-gen fab (~30 mi from campus, under construction). Largest single foreign investment in Texas history.</li>
+        <li><strong>NXP Austin</strong> &mdash; design center (~10 mi). Direct link to Kevin's father's company.</li>
+        <li><strong>On-campus cleanroom</strong> &mdash; Microelectronics Research Center at UT Austin's Pickle Research Campus.</li>
+        <li><strong>TI (Texas Instruments)</strong> &mdash; strong Austin presence. Analog and embedded processing chips.</li>
+        <li><strong>Silicon Labs</strong> &mdash; Austin HQ (~5 mi). IoT and wireless MCU chips.</li>
+        <li><strong>NBC Universal / Cirrus Logic</strong> &mdash; Austin-based chip companies.</li>
+        <li><strong>Texas #1 in US semiconductor exports</strong> &mdash; 14 consecutive years. Texas Tech Crescent includes 400+ semiconductor companies.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> UT Austin is uniquely positioned because of Samsung's deep partnership &mdash; the MSSE program is fully funded, with internships, co-managed research, and Samsung researchers as advisors. NXP's Austin design center provides a direct industry link to Kevin's father's company. The #9 EE ranking makes this a top-10 program. The SAT requirement is the main obstacle, but Kevin's ~1300 is within range. If Kevin targets UT Austin, he should apply Early Action (Oct 15) and leverage the NXP connection in his essays.</p>
+    </div>
+  </div>
+
+  <!-- ── BOISE STATE ──────────────────────────────────── -->
+  <div class="uni-card safety">
+    <h3><a href="https://www.boisestate.edu/coen-mse/electrical-and-computer-engineering/">Boise State &mdash; BS in Electrical Engineering</a> <span class="badge safety">SAFETY &mdash; MICRON HUB</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional (SAT/ACT not considered)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0 minimum &mdash; Kevin clears comfortably</span></div>
+      <div><span class="label">EE Ranking</span><span class="val">#119 undergraduate engineering (US News 2026)</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~87%</span></div>
+      <div><span class="label">Application System</span><span class="val">Direct application (not Common App)</span></div>
+      <div><span class="label">Deadline</span><span class="val good">Rolling (apply by Mar 1 for Fall 2027)</span></div>
+      <div><span class="label">Application Fee</span><span class="val">$85</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val good">~$25,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> Boise State's College of Engineering is not prestigious by ranking (#119 nationally), but its location in <strong>Boise, Idaho &mdash; the global headquarters of Micron Technology</strong> &mdash; makes it one of the most strategically positioned schools on this list for semiconductor careers. IELTS 6.0 is the lowest threshold of any US school on the list, making Kevin's 6.5 a comfortable margin. Boise State is also the most affordable option at ~$25K tuition. The ~87% acceptance rate makes it a reliable safety. The engineering program is ABET-accredited and climbing rapidly (up 16 spots in 2026 US News rankings). The direct application means it's separate from Common App, but the process is simple. <strong>Key value proposition:</strong> no other school on this list puts Kevin closer to a major semiconductor employer.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Boise, Idaho (Micron Global HQ)</h3>
+      <p>Boise is uniquely important in the global semiconductor supply chain &mdash; Micron Technology's global headquarters and primary R&amp;D campus is in Boise:</p>
+      <ul>
+        <li><strong>Micron Technology</strong> &mdash; global HQ in Boise (~5 mi from campus). $75M workforce investment. <strong>200+ summer interns</strong> annually. Two new DRAM fabs under construction (17,000 new jobs). On-campus <strong>Micron Center for Materials Research</strong>. Memory chips (DRAM and NAND) &mdash; critical for AI, data centers, and mobile.</li>
+        <li><strong>Tokyo Electron</strong> &mdash; UPWARDS partnership, co-funded research with Boise State. Semiconductor manufacturing equipment.</li>
+        <li><strong>UPWARDS for the Future</strong> &mdash; 11-university US-Japan network funded by Micron + Tokyo Electron + NSF. Boise State is a core member.</li>
+        <li><strong>Industry partners via UPWARDS:</strong> Nvidia, TI, Qualcomm, onsemi, Keysight, Tokyo Electron.</li>
+        <li><strong>Idaho National Laboratory</strong> &mdash; ~60 mi. Microelectronics research collaboration.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> Boise State offers the most direct industry pipeline of any school on this list. Micron's global HQ is 5 miles from campus, they take 200+ interns annually, and the on-campus Micron Center for Materials Research means Kevin could work on semiconductor materials research as an undergraduate. The UPWARDS partnership gives access to research projects with Nvidia, TI, Qualcomm, and other major chip companies. At ~$25K tuition, this is also the most affordable option. The trade-off is ranking &mdash; Boise State is #119 in engineering, not prestigious. But for semiconductor employment outcomes, location beats ranking. Kevin should seriously consider this as his safety with the best ROI.</p>
+    </div>
+  </div>
+
+  <!-- ── OREGON STATE ─────────────────────────────────── -->
+  <div class="uni-card safety">
+    <h3><a href="https://eecs.oregonstate.edu/">Oregon State &mdash; BS in Electrical &amp; Computer Engineering</a> <span class="badge safety">SAFETY &mdash; SILICON FOREST</span></h3>
+    <div class="reqs">
+      <div><span class="label">Test Policy</span><span class="val good">Test-optional (SAT/ACT not considered)</span></div>
+      <div><span class="label">IELTS</span><span class="val warn">6.5 minimum</span></div>
+      <div><span class="label">EE Ranking</span><span class="val">#32 graduate engineering (US News), top 50 undergraduate</span></div>
+      <div><span class="label">Acceptance Rate</span><span class="val good">~82%</span></div>
+      <div><span class="label">Application System</span><span class="val">Direct application or Common App</span></div>
+      <div><span class="label">Deadline</span><span class="val good">Rolling (priority Feb 1 for Fall 2027)</span></div>
+      <div><span class="label">Application Fee</span><span class="val">$65</span></div>
+      <div><span class="label">Tuition (int'l)</span><span class="val">~$41,000/yr</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> Oregon State's School of EECS is a solid mid-tier program ranked in the top 50 for undergraduate EE. The <strong>Silicon Forest</strong> (Oregon's semiconductor cluster) is one of the most important chip manufacturing regions in the US, second only to Silicon Valley in total semiconductor employment. IELTS 6.5 meets the minimum, and the test-optional policy neutralizes Kevin's SAT weakness. At ~82% acceptance, this is a reliable safety. Oregon State also offers generous <strong>automatic Regional Awards</strong> for international students (up to $16K/year, no separate application required). The H. Gary Stevens Microtechnology Laboratory provides on-campus cleanroom access.</p>
+    <div class="callout-teal">
+      <h3>Semiconductor Ecosystem &mdash; Corvallis / Silicon Forest, Oregon</h3>
+      <p>Oregon's "Silicon Forest" is one of the densest semiconductor manufacturing clusters in the US, driven by Intel's massive presence:</p>
+      <ul>
+        <li><strong>Intel &mdash; Hillsboro</strong> (~60 mi from campus). <strong>$36B expansion</strong> (largest private investment in Oregon history). 23,000+ employees at Ronler Acres, Aloha, and Hawthorn Farm campuses. Intel's most advanced process node R&amp;D (18A) happens here. <strong>Primary university partner</strong> for research, internships, scholarships, and curriculum development.</li>
+        <li><strong>$50M NSF-Intel Partnership</strong> &mdash; national semiconductor education initiative. Oregon State is a core partner.</li>
+        <li><strong>SEMI Pacific Northwest Chapter</strong> &mdash; annual professional development seminar for students. Participating companies: Intel, Microchip, Tokyo Electron, Analog Devices, Nvidia.</li>
+        <li><strong>Tektronix</strong> &mdash; Beaverton OR (~55 mi). Test and measurement equipment for semiconductors.</li>
+        <li><strong>ON Semiconductor</strong> &mdash; former Oregon operations. Power semiconductors.</li>
+        <li><strong>Lam Research</strong> &mdash; Tualatin OR (~55 mi). Wafer fabrication equipment.</li>
+        <li><strong>Microchip Technology</strong> &mdash; Gresham OR (~70 mi). MCU and analog chip manufacturing.</li>
+      </ul>
+      <p><strong>For Kevin:</strong> Oregon State's semiconductor value comes from its proximity to Intel's Hillsboro campus &mdash; the most advanced chip R&amp;D site in the US outside of Intel's Arizona operations. Intel is Oregon State's primary university partner, meaning direct internship pipelines, co-funded research, and curriculum input. The $50M NSF-Intel partnership gives students access to cutting-edge semiconductor education funding. At ~$41K tuition with automatic international scholarships (up to $16K/year), Oregon State is one of the best-value options on this list. The 60-mile distance to Intel is commutable for summer internships. Combined with the 82% acceptance rate and test-optional policy, this is an ideal safety school for a semiconductor-focused applicant.</p>
+    </div>
+  </div>
+
+  <!-- ── APPLICATION STRATEGY ────────────────────────── -->
+  <h2>Application Strategy</h2>
+
+  <div class="callout-teal">
+    <h3>Core Strategy: Test-Blind and Test-Optional Arbitrage</h3>
+    <p>Kevin's ~1300 SAT is not competitive for top EE programs. But this school list is deliberately constructed so that <strong>the SAT never matters</strong>:</p>
+    <ul>
+      <li><strong>UC System (UCLA, UC Davis, UC Irvine, UCSD):</strong> Test-blind. SAT/ACT scores are <em>never reviewed</em>, never seen, never considered. Zero impact.</li>
+      <li><strong>Purdue, ASU, U of Arizona, RIT, Virginia Tech, Texas A&amp;M, UIUC, Boise State, Oregon State:</strong> Test-optional. Kevin should simply <strong>not submit</strong> his SAT scores. These schools will evaluate him on IB predicted grades, IELTS, essays, activities, and the NXP/UCLA summer story.</li>
+      <li><strong>UT Austin:</strong> <strong>SAT/ACT required.</strong> Kevin must submit his ~1300 SAT. It falls within the middle 50% range (1230-1480) but is at the lower end. This is the only school where SAT matters.</li>
+      <li><strong>HK Schools (all 5):</strong> Do not use SAT. Admission is based on IB predicted grades and IELTS only.</li>
+    </ul>
+    <p>Result: Kevin's SAT score is invisible across 18 of 19 applications. Only UT Austin sees it, and Kevin's score is within range.</p>
+  </div>
+
+  <h3>Application Timeline</h3>
+  <table>
+    <thead>
+      <tr><th>School</th><th>System</th><th>Round/Type</th><th>Deadline</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="5" class="region-us">United States</td></tr>
+      <tr><td>UCLA</td><td>UC Application</td><td>RD only</td><td class="warn">Nov 1-30, 2026</td><td>Test-blind. Dream school. UCLA summer EE camp.</td></tr>
+      <tr><td>UC Davis</td><td>UC Application</td><td>RD only</td><td class="warn">Nov 1-30, 2026</td><td>Test-blind. Same UC app as UCLA. Solidigm + Bosch SiC fab nearby.</td></tr>
+      <tr><td>UC Irvine</td><td>UC Application</td><td>RD</td><td class="warn">Nov 1-30, 2026</td><td>Test-blind. Same UC app. Irvine semiconductor hub: Broadcom, MediaTek, Synopsys within 10 mi.</td></tr>
+      <tr><td>UCSD</td><td>UC Application</td><td>RD</td><td class="warn">Nov 1-30, 2026</td><td>Test-blind. Same UC app. <strong>IELTS 7.0 required</strong> &mdash; Kevin must retake. Qualcomm HQ nearby.</td></tr>
+      <tr><td>UT Austin</td><td>Common App / ApplyTexas</td><td>EA / RD</td><td class="warn">Oct 15 (EA) / Dec 1 (RD)</td><td><strong>SAT required.</strong> ~1300 in middle 50%. #9 EE. Samsung MSSE program. NXP Austin.</td></tr>
+      <tr><td>Purdue</td><td>Common App</td><td>EA</td><td class="warn">Nov 1, 2026</td><td>EA gives earlier decision. Do NOT submit SAT.</td></tr>
+      <tr><td>ASU</td><td>Common App</td><td>EA / Rolling</td><td>Nov 1, 2026</td><td>Rolling admissions after EA. Apply early for best scholarship consideration.</td></tr>
+      <tr><td>U of Arizona</td><td>Common App</td><td>EA / Rolling</td><td>Nov 1, 2026</td><td>Rolling admissions. No SAT submission.</td></tr>
+      <tr><td>RIT</td><td>Common App</td><td>EA / RD</td><td class="warn">Nov 1 (EA) / Jan 15 (RD)</td><td>BS Microelectronic Engineering. Do NOT submit SAT.</td></tr>
+      <tr><td>UIUC</td><td>Common App / direct</td><td>EA / RD</td><td class="warn">Nov 1 (EA) / Jan 5 (RD)</td><td>Top-5 EE. Test-optional for Fall 2027.</td></tr>
+      <tr><td>Virginia Tech</td><td>Common App</td><td>EA</td><td class="warn">Nov 15, 2026</td><td>Test-optional through Fall 2028.</td></tr>
+      <tr><td>Texas A&amp;M</td><td>Common App / ApplyTexas</td><td>RD</td><td class="warn">Dec 1, 2026</td><td>IELTS 6.0 minimum. No SAT.</td></tr>
+      <tr><td>Oregon State</td><td>Common App / Direct</td><td>Rolling</td><td class="good">Priority Feb 1, 2027</td><td>Test-optional. IELTS 6.5. ~82% acceptance. Intel Silicon Forest ~60 mi. Auto scholarships up to $16K/yr.</td></tr>
+      <tr><td>Boise State</td><td>Direct application</td><td>Rolling</td><td class="good">By Mar 1, 2027</td><td>Test-optional. IELTS 6.0. ~87% acceptance. Micron global HQ ~5 mi. ~$25K tuition.</td></tr>
+      <tr><td colspan="5" class="region-hk">Hong Kong SAR</td></tr>
+      <tr><td>HKUST</td><td>Non-JUPAS</td><td>Main Round</td><td class="warn">~Jan 2027</td><td>Early round available ~Nov 2026. Apply to Dept of ECE (JS5250).</td></tr>
+      <tr><td>HKU</td><td>Non-JUPAS</td><td>Main Round</td><td class="warn">~Dec 2026</td><td>Earliest HK deadline. JS6987.</td></tr>
+      <tr><td>CUHK</td><td>Non-JUPAS</td><td>Main Round</td><td class="warn">~Jan 2027</td><td>JS4434 (ELEGN).</td></tr>
+      <tr><td>CityU</td><td>Non-JUPAS</td><td>Main Round</td><td class="warn">~Jan 2027</td><td>JS1205. Choose Microelectronics major after Y1.</td></tr>
+      <tr><td>PolyU</td><td>Non-JUPAS</td><td>Early / Main</td><td class="warn">Nov 17, 2026 / Feb 11, 2027</td><td>JS3170. Early round recommended.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Application System Summary</h3>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">UC Application</span><span class="value">UCLA + UC Davis + UC Irvine + UCSD (one application, four campuses, separate fees)</span></div>
+    <div class="info-item"><span class="label">Common App</span><span class="value">Purdue + ASU + U of Arizona + RIT + Virginia Tech + Texas A&amp;M + UIUC + UT Austin + Oregon State (one application, nine supplements)</span></div>
+    <div class="info-item"><span class="label">Direct Application</span><span class="value">Boise State (separate portal)</span></div>
+    <div class="info-item"><span class="label">HK Non-JUPAS</span><span class="value">5 separate applications (each university has its own portal)</span></div> 
+    <div class="info-item"><span class="label">Total Applications</span><span class="value">19 schools, 4 systems, 15 portal accounts</span></div>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>IELTS Consideration</h3>
+    <p>Kevin's IELTS 6.5 meets the minimum for 18 of 19 schools. <strong>UCSD requires IELTS 7.0</strong> &mdash; Kevin does not meet this and must retake IELTS before the Nov 30 UC deadline, or UCSD is not viable. Texas A&amp;M (6.0) and Boise State (6.0) are the only US schools where he has comfortable margin. At all others, 6.5 is at the exact floor. For UIUC, competitive applicants typically present 7.0+. If Kevin can retake and achieve a 7.0, he would gain a meaningful buffer, particularly for UCLA, UIUC, and UCSD where every point matters. <strong>Recommendation: retake IELTS if possible before Nov 2026 UC deadline &mdash; this would unlock UCSD as well.</strong> If not, the 6.5 still qualifies everywhere except UCSD.</p>
+  </div>
+
+  <!-- ── PSYCHOLOGICAL ASSESSMENT ───────────────────────── -->
+  <h2>Psychological Assessment</h2>
+  <div class="psych-grid">
+    <div class="psych-col strengths">
+      <h3>Strengths &amp; Levers</h3>
+      <ul>
+        <li><strong>Clear career direction</strong> &mdash; chip design/testing is specific and rare among IB students. Most have vague goals.</li>
+        <li><strong>Genuine industry exposure</strong> &mdash; father at NXP Tianjin gives Kevin firsthand understanding of semiconductor manufacturing and testing. This is not a borrowed interest.</li>
+        <li><strong>Ideal HL combination</strong> &mdash; Math AA + Physics is the exact prerequisite for every EE program worldwide.</li>
+        <li><strong>UCLA summer camp</strong> &mdash; demonstrates genuine interest in US EE education and gives a concrete personal connection to his dream school.</li>
+        <li><strong>Arizona network</strong> &mdash; father's chip supplier contacts create potential internship pipeline at TSMC Arizona / Intel Chandler.</li>
+        <li><strong>Test-blind strategy</strong> &mdash; SAT weakness is fully neutralized by school selection.</li>
+        <li><strong>Economics HL</strong> &mdash; adds a business/strategic dimension to his profile, useful for understanding the semiconductor industry's commercial side.</li>
+      </ul>
+    </div>
+    <div class="psych-col conflicts">
+      <h3>Risks &amp; Concerns</h3>
+      <ul>
+        <li><strong>IB 35-37 is strong but not stellar</strong> for UCLA (~10.8% acceptance) and HKUST (36-40 competitive range). These are genuine reaches.</li>
+        <li><strong>IELTS 6.5 at the floor</strong> &mdash; zero margin on several schools. Retake recommended.</li>
+        <li><strong>Essay risk</strong> &mdash; the NXP father story could come across as "riding on family connections" if not framed as Kevin's <em>own</em> curiosity about why chips fail, not dad's job title.</li>
+        <li><strong>SL subject uncertainty</strong> &mdash; assuming English B at SL. Some US schools may require English A for direct admission without additional language testing.</li>
+        <li><strong>Application volume</strong> &mdash; 19 schools across 4 systems is demanding. Time management between IB coursework and applications is critical, especially with the Nov 1-30 UC deadline and UT Austin's Oct 15 EA deadline.</li>
+        <li><strong>SAT confidence</strong> &mdash; even though strategically irrelevant, a low SAT score may affect Kevin's confidence. Frame it positively: this list is chosen because test-blind/optional means his IB grades and story are what matters.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── ACTION PLAN ────────────────────────────────────── -->
+  <h2>Action Plan</h2>
+  <table>
+    <thead>
+      <tr><th>Priority</th><th>Action</th><th>Timeline</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="good">1</td>
+        <td><strong>Retake IELTS</strong> &mdash; aim for 7.0 to create buffer above 6.5 floor</td>
+        <td>Before Sep 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td class="good">2</td>
+        <td><strong>Confirm HL predicted grades</strong> &mdash; need Grade 6+ in HL Math and HL Physics for HKU; confirm overall 35-37 calculation</td>
+        <td>Sep 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td class="good">3</td>
+        <td><strong>Register UC Application account</strong> &mdash; one account covers UCLA + UC Davis</td>
+        <td>Aug 2026 (UC app opens Aug 1)</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td class="good">4</td>
+        <td><strong>Draft UC PIQs</strong> (4 &times; 350 words) &mdash; focus on NXP/chip testing story + UCLA summer camp</td>
+        <td>Sep-Oct 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td class="good">5</td>
+        <td><strong>Register Common App</strong> &mdash; add Purdue, ASU, U of Arizona</td>
+        <td>Aug 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td class="good">6</td>
+        <td><strong>Submit UC Application</strong> (UCLA + UC Davis)</td>
+        <td class="warn">By Nov 30, 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td class="good">7</td>
+        <td><strong>Submit Common App EA</strong> &mdash; Purdue, ASU, U of Arizona (do NOT send SAT scores)</td>
+        <td class="warn">By Nov 1, 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td class="good">8</td>
+        <td><strong>Submit HK Non-JUPAS applications</strong> &mdash; start with HKU (earliest deadline), then HKUST, CUHK, CityU, PolyU</td>
+        <td class="warn">Dec 2026 - Feb 2027</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td>Request IB predicted grades transcript from school coordinator</td>
+        <td>Oct 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td>Request teacher recommendations (Common App requires 1-2 letters)</td>
+        <td>Oct 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td>Research scholarship opportunities at ASU and U of Arizona (Arizona-specific merit awards)</td>
+        <td>Nov 2026</td>
+        <td>Pending</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td>Visa preparation (F-1 for US, student visa for HK) &mdash; begin after offers received</td>
+        <td>Mar-May 2027</td>
+        <td>Pending</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── APPLICATION LOGISTICS ──────────────────────────── -->
+  <h2>Application Logistics</h2>
+
+  <h3>Deadlines Summary</h3>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">US EA (Purdue, ASU, U of Arizona)</span><span class="value warn">Nov 1, 2026</span></div>
+    <div class="info-item"><span class="label">US UC Application (UCLA, UC Davis)</span><span class="value warn">Nov 1-30, 2026</span></div>
+    <div class="info-item"><span class="label">HK Non-JUPAS (HKU &mdash; earliest)</span><span class="value warn">~Dec 2026</span></div>
+    <div class="info-item"><span class="label">HK Non-JUPAS (HKUST, CUHK, CityU)</span><span class="value warn">~Jan 2027</span></div>
+    <div class="info-item"><span class="label">HK Non-JUPAS (PolyU &mdash; latest)</span><span class="value">~Feb 2027</span></div>
+    <div class="info-item"><span class="label">IB Final Exams</span><span class="value">May 2027</span></div>
+  </div>
+
+  <h3>Estimated Application Fees</h3>
+  <table>
+    <thead><tr><th>School</th><th>Application Fee</th><th>System</th></tr></thead>
+    <tbody>
+      <tr><td>UCLA</td><td>$80 (UC app fee)</td><td>UC Application</td></tr>
+      <tr><td>UC Davis</td><td>$80 (UC app fee)</td><td>UC Application</td></tr>
+      <tr><td>Purdue</td><td>$60</td><td>Common App</td></tr>
+      <tr><td>ASU</td><td>$50-70</td><td>Common App</td></tr>
+      <tr><td>U of Arizona</td><td>$50-65</td><td>Common App</td></tr>
+      <tr><td>UC Irvine</td><td>$80</td><td>UC Application</td></tr>
+      <tr><td>RIT</td><td>$65</td><td>Common App</td></tr>
+      <tr><td>Virginia Tech</td><td>$60</td><td>Common App</td></tr>
+      <tr><td>Texas A&amp;M</td><td>$75 (by Dec 1)</td><td>Common App</td></tr>
+      <tr><td>UIUC</td><td>$70</td><td>Common App</td></tr>
+      <tr><td>HKUST</td><td>~HK$450</td><td>Non-JUPAS direct</td></tr>
+      <tr><td>HKU</td><td>~HK$450</td><td>Non-JUPAS direct</td></tr>
+      <tr><td>CUHK</td><td>~HK$450</td><td>Non-JUPAS direct</td></tr>
+      <tr><td>CityU</td><td>~HK$450</td><td>Non-JUPAS direct</td></tr>
+      <tr><td>PolyU</td><td>~HK$450</td><td>Non-JUPAS direct</td></tr>
+      <tr><td colspan="3"><strong>Total estimated: ~$985 (US) + ~HK$2,250 (HK) &asymp; $1,275 USD</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>IELTS Status</h3>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Current Score</span><span class="value warn">6.5 overall</span></div>
+    <div class="info-item"><span class="label">Comfortable Margin</span><span class="value good">6.0 (HKUST, HKU, CUHK, PolyU, Texas A&amp;M)</span></div>
+    <div class="info-item"><span class="label">Floor Requirement</span><span class="value warn">6.5 (UCLA, Purdue, UC Davis, UC Irvine, ASU, U of Arizona, CityU, RIT, Virginia Tech, UIUC)</span></div>
+    <div class="info-item"><span class="label">Competitive Expectation</span><span class="value warn">7.0+ recommended for UIUC Grainger</span></div>
+    <div class="info-item"><span class="label">Recommendation</span><span class="value">Retake for 7.0 buffer if possible</span></div>
+  </div>
+
+  <h3>Documents Checklist</h3>
+  <ul>
+    <li><strong>IB Predicted Grades transcript</strong> &mdash; required for all 15 schools. Must show HL Math, HL Physics, HL Economics with predicted scores.</li>
+    <li><strong>IELTS certificate</strong> &mdash; official score report sent to each university (institutional codes vary).</li>
+    <li><strong>UC PIQ essays</strong> &mdash; 4 &times; 350 words for UCLA + UC Davis + UC Irvine (same essays for all three).</li>
+    <li><strong>Common App essay</strong> &mdash; personal statement (650 words) + supplemental essays for Purdue, ASU, U of Arizona, RIT, Virginia Tech, Texas A&amp;M, UIUC.</li>
+    <li><strong>HK personal statements</strong> &mdash; each HK university requires its own statement (typically 500-1000 words).</li>
+    <li><strong>Teacher recommendations</strong> &mdash; 1-2 for Common App schools; HK varies by university.</li>
+    <li><strong>UCLA summer camp certificate/description</strong> &mdash; proof of participation for UC activities section.</li>
+    <li><strong>Passport copy</strong> &mdash; for international applicant identification.</li>
+    <li><strong>SAT scores</strong> &mdash; <strong>DO NOT SEND.</strong> All US schools on this list are test-blind or test-optional. Sending scores can only hurt.</li>
+  </ul>
+
+  <h3>Predicted vs. Final Grades Mechanism</h3>
+  <div class="callout-teal">
+    <h3>How This Works</h3>
+    <p><strong>Hong Kong:</strong> Non-JUPAS admission is based on <strong>predicted IB grades</strong> submitted in the application (Dec 2026 - Feb 2027). Conditional offers are issued based on predictions. Final IB results (July 2027) must meet the conditions of the offer. If Kevin predicts 36 and achieves 34, some offers may be withdrawn if the condition was "achieve 35 overall."</p>
+    <p><strong>United States:</strong> US universities make admission decisions based on predicted grades plus transcripts through Grade 12. Offers are <strong>conditional on successful IB Diploma completion</strong> &mdash; meaning Kevin must pass his IB exams and receive the Diploma, but the specific score is less critical than for HK (the offer is rarely rescinded for a 1-2 point drop). UCLA and UC Davis particularly focus on <strong>course rigor and upward grade trajectory</strong> rather than specific point totals.</p>
+    <p><strong>Key risk:</strong> If Kevin's final IB score drops significantly below predictions (e.g., 35 predicted but 31 final), HK conditional offers may be withdrawn. Always predict conservatively.</p>
+  </div>
+
+  <!-- ── EMAIL-READY SUMMARY ────────────────────────────── -->
+  <h2>Email-Ready Summary</h2>
+  <div class="email-box">Subject: Kevin's College Plan — HK + US Electrical Engineering (2027 Entry)
+
+Hi Kevin,
+
+Here's a summary of your college application plan for 2027 entry. You're applying to 15 schools across Hong Kong and the US, all for Electrical Engineering, Microelectronics, or closely related programs.
+
+YOUR PROFILE
+- IB predicted: 35-37
+- HL: Math AA, Physics, Economics
+- IELTS: 6.5 (meets all minimums; retake recommended for 7.0 buffer)
+- SAT: ~1300 (NOT submitting — all schools are test-blind or test-optional)
+- UCLA summer EE camp experience
+- Father works at NXP Tianjin (chip testing) — strong industry connection
+
+HONG KONG (5 schools, Non-JUPAS)
+1. HKUST — BEng Electronic Engineering (REACH, JS5250, dual-track: declare Electronic Engineering or Microelectronics & IC after Y1)
+2. HKU — BEng Electrical Engineering (REACH, JS6987, IB 33+, Grade 6+ in HL Math/Physics)
+3. CUHK — BEng Electronic Engineering (MATCH, JS4434, founded by Prof. Charles Kao)
+4. CityU — BEng Microelectronics Engineering (MATCH — BEST FIT, JS1205, only dedicated microelectronics major in HK)
+5. PolyU — BEng Electrical Engineering (SAFETY, JS3170, IB 32+, Early Round Nov 17 / Main Round Feb 11)
+
+UNITED STATES (14 schools)
+6. UCLA — BS Electrical Engineering (REACH, your dream school, test-blind, UC app)
+7. UC Irvine — BS Electrical Engineering (MATCH — SEMICONDUCTOR HUB, test-blind, UC app, Irvine chip design cluster: Broadcom, MediaTek, Toshiba, Synopsys, Skyworks all within 10 mi)
+8. UC San Diego — BS Electrical Engineering (REACH — QUALCOMM HQ, test-blind, UC app, IELTS 7.0 BLOCKER, Qualcomm HQ 5mi + Qualcomm Institute on campus, Nano3 cleanroom)
+9. Purdue — BS Electrical Engineering (MATCH, top-10 EE, test-optional, Common App, SK hynix fab + MediaTek design center on campus)
+10. UC Davis — BS Electrical Engineering (MATCH, test-blind, UC app, Solidigm + Bosch SiC fab nearby)
+11. ASU — BSE Engineering Science (Microelectronics) (MATCH, Arizona connection, Common App, Silicon Desert: TSMC + Intel + Amkor + NXP)
+12. U of Arizona — BS Electrical Engineering (SAFETY, Arizona connection, Common App)
+13. RIT — BS Microelectronic Engineering (MATCH — SPECIAL PROGRAM, first dedicated microelectronics BS in the US, own cleanroom, 4 paid co-ops, NXP recruits grads, test-optional, Common App)
+14. Virginia Tech — BS Electrical Engineering (MATCH, test-optional through Fall 2028, Common App)
+15. Texas A&M — BS Electrical Engineering (MATCH, test-optional, IELTS 6.0 floor, Dec 1 deadline, Common App, SpaceX Terafab 20 mi away)
+16. UIUC — BS Electrical Engineering (REACH, top-5 EE Grainger College, test-optional Fall 2027, Holonyak Microelectronics Lab, Common App)
+17. UT Austin — BS Electrical Engineering (REACH — TOP 10 EE, SAT REQUIRED, #9 undergrad EE, Samsung MSSE fully-funded program, NXP Austin design center, Common App/ApplyTexas)
+18. Boise State — BS Electrical Engineering (SAFETY — MICRON HUB, test-optional, IELTS 6.0, ~87% acceptance, ~$25K tuition, Micron global HQ 5mi, on-campus Micron Center)
+19. Oregon State — BS Electrical & Computer Engineering (SAFETY — SILICON FOREST, test-optional, IELTS 6.5, ~82% acceptance, Intel Hillsboro $36B expansion 60mi, auto scholarships up to $16K/yr)
+
+KEY DATES
+- Aug 2026: UC Application and Common App open
+- Oct 15, 2026: UT Austin Early Action deadline (SAT required)
+- Nov 1, 2026: Purdue, ASU, U of Arizona, RIT, Virginia Tech EA/Early Action deadline
+- Nov 1-30, 2026: UCLA + UC Davis + UC Irvine + UCSD UC Application window (IELTS 7.0 needed for UCSD)
+- Dec 1, 2026: Texas A&M deadline
+- Dec 2026 - Feb 2027: HK Non-JUPAS deadlines (HKU earliest, PolyU latest)
+- Jan 2027: UIUC regular deadline
+- Feb 1, 2027: Oregon State priority deadline (rolling admissions)
+- Mar 1, 2027: Boise State rolling deadline
+
+STRATEGY
+- Do NOT submit SAT scores to any school EXCEPT UT Austin (the only school requiring it).
+- CRITICAL: Retake IELTS for 7.0 before Nov 30 UC deadline — UCSD requires 7.0, and 7.0 creates buffer for UIUC and all other schools.
+- UC PIQs: focus on NXP/chip testing story + UCLA summer camp. Same 4 essays go to UCLA, UC Davis, UC Irvine, and UCSD.
+- CityU Microelectronics Engineering is the most directly relevant HK program for chip design.
+- HKUST's new dual-track admission lets you declare Microelectronics & IC as a major — directly aligned with your chip design goal.
+- RIT's dedicated Microelectronic Engineering BS is unique in the US — own cleanroom, 4 paid co-ops, NXP hires graduates.
+- ASU and U of Arizona place you in the "Silicon Desert" — close to TSMC Arizona and Intel Chandler, near your father's supplier contacts.
+- UT Austin's Samsung MSSE program is fully funded by Samsung — internships, $70K scholarships, Samsung researchers as PhD advisors. Worth the SAT requirement.
+- Boise State is the most affordable US school (~$25K) with the lowest IELTS (6.0) and Micron global HQ 5 miles from campus.
+- Oregon State offers automatic Regional Awards up to $16K/yr for international students — no separate application needed.
+- Texas A&M and Boise State are the only US schools with a comfortable IELTS margin (6.0 floor vs your 6.5).
+
+NEXT STEPS
+1. Confirm HL predicted grades (need Grade 6+ in Math and Physics for HKU)
+2. Retake IELTS (before Sep 2026)
+3. Register UC Application (opens Aug 1)
+4. Register Common App (opens Aug 1)
+5. Draft UC PIQs and Common App essay
+6. Research RIT co-op program details and NXP alumni connections
+7. Submit US applications by Nov/Dec deadlines
+8. Submit HK applications Dec 2026 - Feb 2027
+
+Let me know if you have questions about any of these schools or the application process.
+
+Best regards,
+[Your Counselor]</div>
+
+  <div class="email-box">Subject: Kevin — US Universities & Nearby Semiconductor Companies (Quick Reference)
+
+14 US schools, ranked by semiconductor ecosystem strength:
+
+1. ASU (Tempe, AZ) — Silicon Desert
+   - TSMC $65B fab (15mi), Intel Chandler (10mi), Amkor $2B packaging (20mi)
+   - Microchip HQ (on campus doorstep), onsemi HQ (10mi), NXP Chandler (10mi)
+   - Applied Materials R&D (Tempe), ASM International (Scottsdale)
+   - Most complete semiconductor ecosystem in the US outside Silicon Valley
+
+2. UC San Diego (San Diego, CA) — Qualcomm HQ Ecosystem
+   - Qualcomm global HQ (5mi), $26M+ contributions to UCSD
+   - Qualcomm Institute on campus, Nano3 fabrication facility (on campus)
+   - Intel, Infineon, Skyworks, Keysight, ASML all within 25mi
+   - Strongest chip design internship pipeline in the UC system
+
+3. Boise State (Boise, ID) — Micron Global HQ
+   - Micron global HQ (5mi), 200+ summer interns/year
+   - On-campus Micron Center for Materials Research
+   - Tokyo Electron UPWARDS partnership (11-university US-Japan network)
+   - $75M workforce investment; most affordable US school (~$25K)
+
+4. UC Irvine (Irvine, CA) — Fabless Chip Design Capital
+   - Broadcom global HQ (5mi), MediaTek design center (5mi), Toshiba America HQ (5mi)
+   - Synopsys EDA (5mi), Skyworks RF/analog (8mi), Microchip/Microsemi (10mi)
+   - On-campus INRF cleanroom
+   - Best school for chip DESIGN internships; NXP has SoCal presence
+
+5. UT Austin (Austin, TX) — Samsung + NXP + TI
+   - Samsung Austin Semiconductor (15mi), $70K scholarships, co-managed research
+   - Samsung Taylor $40B fab (40mi), NXP Austin design center (in city)
+   - TI Dallas (180mi), Silicon Labs Austin (in city)
+   - Samsung MSSE fully funded grad program; #9 undergrad EE
+
+6. Purdue (West Lafayette, IN) — On-Campus Semiconductor Hub
+   - SK hynix $4B HBM fab (on campus, operational Oct 2028)
+   - MediaTek IC design center (on campus)
+   - SkyWater $1.8B fab (West Lafayette), Birck Nanotechnology Center cleanroom (on campus)
+   - SCALE program (DoD semiconductor workforce)
+
+7. UC Davis (Davis, CA) — Greater Sacramento Hub
+   - Solidigm/SK hynix global R&D HQ, 1,900 employees (20mi)
+   - Bosch $2B SiC fab (20mi), Samsung R&D (25mi), Intel R&D (25mi)
+   - On-campus CNM2 nano/micro manufacturing facility
+
+8. RIT (Rochester, NY) — Microelectronic Engineering + NY Corridor
+   - On-campus Semiconductor Nanofabrication Lab (teaching cleanroom)
+   - On-campus III-V EPICenter (compound semiconductor materials)
+   - Micron $100B megafab (150mi, Syracuse)
+   - NXP hires graduates directly; 4 required paid co-op blocks
+
+9. Oregon State (Corvallis, OR) — Silicon Forest
+   - Intel Hillsboro $36B expansion (60mi), 23,000+ employees
+   - $50M NSF-Intel partnership, SEMI Pacific Northwest Chapter
+   - Tektronix (10mi), Lam Research (60mi), Microchip (60mi)
+   - Automatic Regional Awards up to $16K/yr for international students
+
+10. Texas A&M (College Station, TX) — Emerging Mega-Hub
+    - SpaceX Terafab $16.8B+ (20mi, under construction)
+    - $226M Semiconductor Institute cleanroom on RELLIS campus (opens Q1 2028)
+    - Samsung Taylor fab (120mi), NXP Austin (100mi), TI Sherman (200mi)
+    - Texas is #1 US state for semiconductor exports (14 consecutive years)
+
+11. UIUC (Urbana-Champaign, IL) — Academic Powerhouse
+    - Samsung $2M+ partnership, scholarships, Semiconductor Engineering minor
+    - Holonyak Micro & Nanotech Lab cleanroom (on campus)
+    - ASAP Center: TSMC, Intel, IBM, AMD, Sandia as industry members
+    - EpiWorks compound semiconductor fab (Champaign)
+    - Weakness: no nearby manufacturing fabs
+
+12. UCLA (Los Angeles, CA) — SoCal Design Corridor
+    - Broadcom (40mi), MediaTek (40mi), Synopsys (40mi), Toshiba (40mi)
+    - NXP SoCal presence, Northrop Grumman defense electronics (20mi)
+    - Strong for chip design, no wafer fabs locally
+
+13. U of Arizona (Tucson, AZ) — Modest Local, Phoenix Accessible
+    - TI design center (Tucson), Onto Innovation (Tucson), Raytheon (Tucson)
+    - On-campus Center for Semiconductor Manufacturing
+    - Full Silicon Desert ecosystem 100mi north (Phoenix metro)
+
+14. Virginia Tech (Blacksburg, VA) — Weakest Semiconductor Ecosystem
+    - NBE Technologies (on campus, chip bonding materials)
+    - Moog (Blacksburg, defense electronics)
+    - No nearby fabs or major chip companies
+    - Best treated as pure academic match, not industry-adjacent
+
+NXP PROXIMITY (Kevin's father's company):
+- Direct: NXP Chandler, AZ (10mi from ASU), NXP Austin, TX (in city, UT Austin)
+- SoCal presence: NXP design centers accessible from UCLA, UC Irvine, UCSD
+- Graduate employer: RIT Microelectronic Engineering program</div>
+
+  <div class="email-box">Subject: Kevin — HK Universities & Nearby Semiconductor Companies (Quick Reference)
+
+5 HK schools, ranked by semiconductor ecosystem strength:
+
+1. HKUST (Clear Water Bay) — Spin-offs + Intel Joint Lab
+   - Hong Kong Science Park ~20 min drive (200+ microelectronics companies)
+   - ASMPT (semiconductor assembly/packaging leader, HKEX:0522): 20+ internship vacancies/year at HKUST
+   - Huawei HKRC (460+ staff, chipset focus): recruits HKUST graduates + interns
+   - Atom Semiconductor (HKUST spin-off, fabless IC design, at Science Park)
+   - MOONSI Tech (HKUST spin-off, neuromorphic chips, at Science Park)
+   - HKUST-Intel Joint Laboratory (near-memory computing for AI, 3-year partnership)
+   - JC STEM FACT Lab (compute-in-memory chips, AI accelerators, tape-out capability)
+   - Strongest overall semiconductor ecosystem in HK
+
+2. CityU (Kowloon Tong) — Best Industry Internship Pipeline
+   - 80-100 internship places/year with chip companies
+   - Partners: Huawei, Sensetime, ASM Technology, Sengital, M-Lab, Lexiwave, SUGA Electronics, Compass Technology
+   - MSc Intelligent Semiconductor Manufacturing interns at SwaySure + HiSilicon
+   - Dedicated ADSE6203 Internship Scheme in Semiconductor Industry (6-12 weeks, 3 credits)
+   - Career employers: Huawei, AMASIC, UMEC, REDISH, Infineon, Solomon Systech
+   - #1 in HK for Electrical & Electronic Engineering (U.S. News 2023)
+   - Only dedicated BEng Microelectronics Engineering in HK (Kevin's target: JS1205)
+
+3. CUHK (Sha Tin) — Chip Design Training + New Research Centre
+   - Hong Kong Science Park ~15 min away
+   - Cooperates with HK + Shenzhen chip enterprises on R&D projects
+   - New CHIP Centre (InnoHK, with National University of Singapore, March 2026): 3D heterogeneous integration, advanced packaging, wafer bonding
+   - MSc Microelectronics & IC (Fall 2026): internship partners TSMC, MediaTek, Huawei HiSilicon; MPW tape-out via TSMC
+   - Full EDA licenses: Cadence, Synopsys, Mentor
+   - Co-op@CUHK: 6-8 month paid internships, 130+ company partners, 700+ placements
+   - Founded by Prof. Charles Kao (Nobel laureate, father of fiber optics)
+
+4. PolyU (Hung Hom) — Structured WIE + ASTRI Pipeline
+   - WIE (Work-Integrated Education): mandatory internship for all engineering programs
+   - ASMPT 1-year internship offered to PolyU ISE/PEM students (20+ vacancies)
+   - ASTRI Summer Internship (60 openings, includes Advanced Electronic Components & Systems division)
+   - STEM Internship Scheme: govt-funded HK$11,790/month, non-local eligible (40% quota)
+   - General engineering focus, not semiconductor-specialized
+
+5. HKU (Pokfulam) — World-Class Research, Weakest Industry Pipeline
+   - CASIC (Centre for Advanced Semiconductors & Integrated Circuits): SiC cryogenic neuromorphic chips (Nature Communications), MoS2 in-memory search chips
+   - EMUS Lab (Emerging Microelectronics & Ubiquitous Computing Systems)
+   - 7 ECE faculty won NSFC Young Scientists Fund (2026)
+   - No dedicated semiconductor internship program at undergraduate level
+   - Best suited for students planning PhD/research career
+
+GREATER BAY AREA CONTEXT:
+- Shenzhen is 30 min from HK — world's largest chip manufacturing cluster
+- HK Microelectronics R&D Institute (MRDI): SiC + GaN pilot lines opening 2026 (Yuen Long)
+- J2 Semiconductor: HK's first SiC 8-inch wafer fab, HK$6.9B investment, 240K wafers/year by 2028
+- MassPhoton: GaN epitaxial wafer pilot line at Science Park (HK$200M investment)
+- IceMOS: Power MOSFET technology at Science Park ($22M Series E)
+- By Kevin's graduation in 2031, HK semiconductor landscape will be transformed
+
+NXP PROXIMITY (Kevin's father's company):
+- NXP Tianjin: direct access from all HK schools (father's current location)
+- NXP has design centers in Shenzhen (30 min from HK border)
+- Greater Bay Area is NXP's key China operations base</div>
+
+  <p style="color:#8b949e; font-size:0.8rem; margin-top:2rem; border-top:1px solid #21262d; padding-top:1rem;">
+    This plan was prepared for Kevin, 2027 entry. All requirements are based on the most recently available admissions data (2025-2026). Verify specific program codes, deadlines, and IELTS institutional codes on each university's official admissions page before submitting applications. Tuition figures are approximate for non-local/international students and may change.
+  </p>
+
+</div>
+</body>
+</html>
+</div>
+</body>
+</html>

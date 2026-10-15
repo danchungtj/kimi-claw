@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Max (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background: #0d1117; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; margin: 0; padding: 0; }
+    .container { max-width: 920px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+    h1 { color: #e6edf3; font-size: 2.2rem; font-weight: 800; margin: 0 0 0.4rem 0; line-height: 1.2; }
+    h2 { color: #e6edf3; font-size: 1.5rem; font-weight: 700; margin: 2.5rem 0 1rem 0; padding-top: 1.5rem; border-top: 1px solid #21262d; }
+    h3 { color: #e6edf3; font-size: 1.15rem; font-weight: 600; margin: 1.5rem 0 0.6rem 0; }
+    h4 { color: #e6edf3; font-size: 1rem; font-weight: 600; margin: 1rem 0 0.4rem 0; }
+    .subtitle { color: #8b949e; font-size: 1rem; margin: 0 0 1.5rem 0; font-style: italic; }
+    .meta { color: #6e7681; font-size: 0.8rem; font-family: 'SF Mono', Monaco, monospace; margin: 0 0 2rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid #21262d; }
+    p { color: #c9d1d9; }
+    .lead { font-size: 1.1rem; color: #c9d1d9; background: rgba(0, 212, 170, 0.05); border-left: 3px solid #00d4aa; padding: 1rem 1.25rem; margin: 0 0 2rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.88rem; }
+    th, td { border: 1px solid #21262d; padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; }
+    th { background: rgba(212, 168, 75, 0.08); color: #e6edf3; font-weight: 600; }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    td:first-child { color: #e6edf3; font-weight: 600; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { color: #79c0ff; text-decoration: underline; }
+    code { background: rgba(110, 118, 129, 0.2); padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.9em; color: #e6edf3; }
+    .back-link { color: #8b949e; font-size: 0.85rem; }
+    .back-link:hover { color: #00d4aa; }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+
+    /* Callouts */
+    .callout { border-radius: 8px; padding: 1.1rem 1.3rem; margin: 1.5rem 0; }
+    .callout h4 { margin: 0 0 0.5rem 0; }
+    .callout p { margin: 0.3rem 0; }
+    .callout-red { background: rgba(248, 113, 113, 0.08); border-left: 4px solid #f87171; }
+    .callout-red h4 { color: #f87171; }
+    .callout-yellow { background: rgba(251, 191, 36, 0.08); border-left: 4px solid #fbbf24; }
+    .callout-yellow h4 { color: #fbbf24; }
+    .callout-teal { background: rgba(0, 212, 170, 0.08); border-left: 4px solid #00d4aa; }
+    .callout-teal h4 { color: #00d4aa; }
+
+    /* Hero */
+    .hero { background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04)); border: 1px solid #d4a84b; border-left: 6px solid #d4a84b; border-radius: 10px; padding: 1.5rem 1.75rem; margin: 1.5rem 0; }
+    .hero h3 { color: #f0d080; margin: 0 0 1rem 0; font-size: 1.3rem; }
+    .hero p { margin: 0.6rem 0; }
+
+    /* Info grid */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .info-item { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1rem 1.2rem; }
+    .info-item .label { display: block; color: #8b949e; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem; }
+    .info-item .val { color: #e6edf3; font-size: 0.95rem; font-weight: 600; }
+    .info-item .val.good { color: #00d4aa; }
+    .info-item .val.warn { color: #fbbf24; }
+    .info-item .val.bad { color: #f87171; }
+
+    /* Uni cards */
+    .uni-card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1rem 0; }
+    .uni-card.reach { border-left: 4px solid #f87171; }
+    .uni-card.match { border-left: 4px solid #00d4aa; }
+    .uni-card.safety { border-left: 4px solid #fbbf24; }
+    .uni-card h3 { margin: 0 0 0.5rem 0; }
+    .uni-card .code-note { background: rgba(110, 118, 129, 0.2); color: #8b949e; padding: 0.15rem 0.5rem; border-radius: 3px; font-size: 0.78rem; font-family: 'SF Mono', Monaco, monospace; margin-left: 0.5rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; }
+    .badge.reach { background: rgba(248,113,113,0.12); color: #f87171; }
+    .badge.match { background: rgba(0,212,170,0.12); color: #00d4aa; }
+    .badge.safety { background: rgba(251,191,36,0.12); color: #fbbf24; }
+
+    /* Reqs grid */
+    .reqs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.8rem 0; }
+    .reqs > div { background: rgba(255,255,255,0.03); border-radius: 6px; padding: 0.6rem 0.8rem; }
+    .reqs .label { display: block; color: #8b949e; font-size: 0.75rem; margin-bottom: 0.2rem; }
+    .reqs .val { font-weight: 600; font-size: 0.9rem; }
+    .reqs .val.good { color: #00d4aa; }
+    .reqs .val.warn { color: #fbbf24; }
+    .reqs .val.bad { color: #f87171; }
+
+    /* Psych grid */
+    .psych-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+    .psych-col { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.2rem; }
+    .psych-col.strengths { border-left: 4px solid #00d4aa; }
+    .psych-col.concerns { border-left: 4px solid #f87171; }
+    .psych-col h4 { margin: 0 0 0.6rem 0; }
+    .psych-col ul { margin: 0; padding-left: 1.2rem; }
+    .psych-col li { margin-bottom: 0.4rem; font-size: 0.9rem; }
+
+    /* Summary box */
+    .summary-box { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 1.5rem 1.75rem; margin: 2rem 0; }
+    .summary-box pre { color: #c9d1d9; font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace; font-size: 0.82rem; line-height: 1.5; white-space: pre-wrap; margin: 0; }
+
+    /* ED guide table */
+    .ed-guide-table th { background: rgba(212, 168, 75, 0.12); }
+    .ed-guide-table td:nth-child(2) { color: #f87171; font-weight: 600; }
+    .ed-guide-table td:nth-child(3) { color: #00d4aa; }
+    .ed-guide-table td:nth-child(4) { color: #58a6ff; }
+
+    /* Region color coding */
+    td.region-us { color: #58a6ff; font-weight: 600; }
+    td.region-hk { color: #c084fc; font-weight: 600; }
+    td.region-au { color: #fbbf24; font-weight: 600; }
+
+    /* Plan cards */
+    .plan-card { background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+    .plan-card h4 { margin: 0 0 0.5rem 0; }
+    .plan-card.plan-a { border-left: 4px solid #00d4aa; }
+    .plan-card.plan-b { border-left: 4px solid #fbbf24; }
+    .plan-card.plan-c { border-left: 4px solid #58a6ff; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan — Max</h1>
+  <p class="subtitle">US (ED/EA/ED2/RD strategy) and Hong Kong applications — 2027 Entry</p>
+  <p class="meta">Sourced from official university pages and admissions materials &middot; Last updated September 2026 &middot; All costs in USD unless noted</p>
+
+  <div class="lead">
+    Max is a strong IB student targeting a broad list of 12 US universities and 4 Hong Kong choices (including a CityU-Columbia joint degree). His US list spans ranks 16 to 137, with a mix of ED/EA/RD options. His two biggest decisions: which school to apply Early Decision to, and whether to retake IELTS before November deadlines.
+  </div>
+
+  <!-- ==================== 1. STUDENT PROFILE ==================== -->
+  <h2>1. Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="val">Max</span></div>
+    <div class="info-item"><span class="label">Entry Year</span><span class="val">September 2027</span></div>
+    <div class="info-item"><span class="label">Curriculum</span><span class="val">IB Diploma</span></div>
+    <div class="info-item"><span class="label">Predicted IB</span><span class="val warn">34–37 / 45</span></div>
+    <div class="info-item"><span class="label">SAT</span><span class="val">1400 / 1600</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="val warn">6.5 overall (no band below 6.0)</span></div>
+    <div class="info-item"><span class="label">Target Destinations</span><span class="val">United States, Hong Kong</span></div>
+    <div class="info-item"><span class="label">Also Listed</span><span class="val">Australia (Sydney, Melbourne)</span></div>
+  </div>
+
+  <!-- ==================== 2. CRITICAL CALLOUTS ==================== -->
+  <h2>2. Critical Callouts</h2>
+
+  <div class="callout callout-red">
+    <h4>IELTS 6.5 is below the recommended/required threshold for 5 of Max's 12 US schools</h4>
+    <p>WashU, Vanderbilt, F&amp;M, Rochester, and Rhodes all recommend or require IELTS 7.0. Max's current 6.5 meets the minimum for UW-Madison, Rutgers, UW Seattle, Texas A&amp;M, Houston, and the UC system, but puts him at a disadvantage at the more selective private schools.</p>
+    <p><strong>Action:</strong> Retake IELTS by October 2026 targeting 7.0 overall (6.5+ in every band). This single action expands the list of competitive schools significantly.</p>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>ED1 is a binding financial commitment — read before signing</h4>
+    <p>If Max is accepted Early Decision, he <strong>must</strong> enroll and withdraw all other applications. He cannot compare financial aid packages from other schools. For international families, this means the family must be confident they can afford the school before applying ED. The only release is genuine financial hardship.</p>
+  </div>
+
+  <div class="callout callout-yellow">
+    <h4>UC System is test-blind — SAT 1400 will not be considered at all</h4>
+    <p>All University of California campuses are <a href="https://admission.universityofcalifornia.edu/admission-requirements/freshman-requirements/test-score-policy/" target="_blank">permanently test-blind</a> (per UC's official policy). SAT/ACT scores are never reviewed, even if submitted. UC admissions focus entirely on GPA, course rigor, personal insight essays (4 of 8 prompts, 350 words each), and activities. Max's SAT 1400 is irrelevant for UC.</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Need-blind vs need-aware — fact check on Max's ED1-target schools</h4>
+    <p><strong>None of Max's ED1-target private schools are need-blind for internationals.</strong> All four are need-aware, meaning requesting financial aid factors into the admissions decision:</p>
+    <p>&bull; <a href="https://admissions.rochester.edu/applying/international-students/" target="_blank">Rochester</a> &mdash; need-aware for internationals, meets 100% demonstrated need once admitted (NOT need-blind).</p>
+    <p>&bull; <a href="https://financialaid.wustl.edu/applying-for-aid/first-time-applicants/" target="_blank">WashU</a> &mdash; need-aware for internationals, meets 100% need (no loans) for admitted freshmen.</p>
+    <p>&bull; <a href="https://www.vanderbilt.edu/financialaid/applying-for-aid/" target="_blank">Vanderbilt</a> &mdash; need-aware for internationals, meets 100% need with all-grant packages (no loans).</p>
+    <p>&bull; <a href="https://www.fandm.edu/apply/international-student-admission/" target="_blank">F&amp;M</a> &mdash; need-aware for internationals, meets 100% need for all 4 years.</p>
+    <p>Only ~10 US universities are need-blind for internationals (Harvard, Yale, Princeton, MIT, Amherst, Dartmouth, Bowdoin, Washington &amp; Lee, Brown, Notre Dame). None are on Max's list. Requesting substantial aid at any of Max's ED1 targets <strong>reduces acceptance odds</strong> — the rest of the application must be exceptional.</p>
+  </div>
+
+  <div class="callout callout-yellow">
+    <h4>SAT Policy: Not all schools are test-optional — UC is test-blind</h4>
+    <p><strong>No, not all schools on Max's list are SAT-optional.</strong> Here's the breakdown for Fall 2027 entry:</p>
+    <p>&bull; <strong>10 of 12 US schools are Test-Optional</strong> — SAT/ACT not required, but considered if submitted. Max can withhold his 1400 if he chooses. Cal Poly SLO and UC System are Test-Blind (scores NOT considered at all). Verified via official sources:</p>
+    <p style="padding-left:1.2rem;">&mdash; <a href="https://bulletin.wustl.edu/undergrad/admissions/" target="_blank">WashU</a>: "test-optional policy for applicants for admission in the fall semester of 2027"</p>
+    <p style="padding-left:1.2rem;">&mdash; <a href="https://admissions.vanderbilt.edu/apply/testing-policies/" target="_blank">Vanderbilt</a>: "test-optional policy for students applying for undergraduate admission to the classes entering in the fall of 2027 or 2028" (will require testing for Fall 2029)</p>
+    <p style="padding-left:1.2rem;">&mdash; <a href="https://admissions.rochester.edu/applying/testing-policies/" target="_blank">Rochester</a>: "test optional truly does mean test optional — for all applications through all phases"</p>
+    <p style="padding-left:1.2rem;">&mdash; <a href="https://admissions.tamu.edu/apply/international/international-freshman.html" target="_blank">Texas A&amp;M</a>: "test optional and does not require ACT or SAT scores for freshman applicants"</p>
+    <p style="padding-left:1.2rem;">&mdash; UW-Madison, F&amp;M, Rutgers, UW Seattle, Rhodes, U of Houston: all test-optional (per <a href="https://www.deweysmart.com/admissions/test-policy-tracker" target="_blank">Dewey Smart 2026-27 Tracker</a>)</p>
+    <p>&bull; <strong>UC System is Test-Blind</strong> &mdash; <a href="https://admission.universityofcalifornia.edu/admission-requirements/freshman-requirements/test-score-policy/" target="_blank">permanently test-blind</a>. SAT/ACT scores are NEVER reviewed, even if submitted. Max's SAT 1400 is completely irrelevant for UC.</p>
+    <p>&bull; <strong>3 HK schools</strong> &mdash; Do not use SAT/ACT. Admissions based on IB predicted grades and English proficiency (IELTS).</p>
+    <p><strong>Bottom line:</strong> Max's SAT 1400 can help at 10 schools (if submitted) and is ignored at UC. At test-optional schools with a 1400 within or above the middle 50% (UW-Madison, F&amp;M, Rutgers, Rhodes, Texas A&amp;M), submitting is recommended. At reach schools where 1400 is below the middle 50% (WashU, Vanderbilt), withholding is safer.</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Texas A&amp;M and University of Houston are exceptionally affordable safety options</h4>
+    <p>Texas A&amp;M: ~$30,451/yr total cost. University of Houston: ~$27,776/yr. Both have high acceptance rates (57% and ~70%) and accept IELTS 6.0 and 6.5 respectively. These are strong financial safeties with genuine academic quality.</p>
+  </div>
+
+  <!-- ==================== 3. BOTTOM LINE ==================== -->
+  <h2>3. Bottom Line</h2>
+  <div class="hero">
+    <h3>Assessment</h3>
+    <p>Max's IB 34–37 places him in the competitive range for many of his target schools, particularly the public flagships (UW-Madison, UW Seattle, Rutgers) and the LACs (F&amp;M, Rhodes). His SAT 1400 is useful for test-optional schools where submitting can help, but is below the middle 50% at top-20 schools like WashU (1480–1560) and Vanderbilt (1470–1560). His IELTS 6.5 is the biggest bottleneck — it meets the floor for 6 of 11 US schools and all 3 HK schools, but falls short of the 7.0 recommended at his top-choice private universities.</p>
+
+    <h3>Strategy</h3>
+    <p><strong>Immediate:</strong> Retake IELTS targeting 7.0+ by October 2026. This is the single highest-leverage action. <strong>ED1:</strong> If IELTS 7.0 achieved, apply ED1 to University of Rochester (Nov 1) — test-optional, ~30% acceptance with ED boost, meets 100% demonstrated need. <strong>EA:</strong> Apply EA to UW-Madison (Nov 1), Rutgers (Nov 1), and Rhodes (Nov 15) — all non-binding, all accept IELTS 6.5. <strong>RD:</strong> Remaining US schools + all 3 HK schools. <strong>ED2:</strong> If deferred/rejected from ED1 and IELTS improved, consider ED2 at F&amp;M (Jan 15) or WashU (Jan 4).</p>
+
+    <h3>Key Watch</h3>
+    <p>The IELTS retake. Without 7.0, Max cannot competitively apply to 5 of his 12 US schools and is limited to EA/RD at public flagships and safeties. With 7.0, his ED1 strategy unlocks Rochester, F&amp;M, and potentially WashU.</p>
+  </div>
+
+  <!-- ==================== ED/EA/ED2/RD GUIDE ==================== -->
+  <h2>4. Understanding ED, EA, ED2 &amp; RD — The Framework</h2>
+  <p>US universities use different application rounds, each with different rules, deadlines, and strategic implications. Understanding these is essential before choosing where to apply early.</p>
+
+  <table class="ed-guide-table">
+    <thead>
+      <tr>
+        <th>Plan</th>
+        <th>Binding?</th>
+        <th>Can apply early elsewhere?</th>
+        <th>Typical Deadline</th>
+        <th>Decision By</th>
+        <th>Statistical Advantage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ED1</strong><br>Early Decision I</td>
+        <td>Yes — must enroll</td>
+        <td>EA at other schools OK (usually)</td>
+        <td>Nov 1–2</td>
+        <td>Mid-December</td>
+        <td>Large — often 2–3x RD rate</td>
+      </tr>
+      <tr>
+        <td><strong>EA</strong><br>Early Action</td>
+        <td>No</td>
+        <td>Yes, freely</td>
+        <td>Nov 1–15</td>
+        <td>Dec – Jan</td>
+        <td>Small — mainly an early answer</td>
+      </tr>
+      <tr>
+        <td><strong>ED2</strong><br>Early Decision II</td>
+        <td>Yes — must enroll</td>
+        <td>Same rules as ED1, later clock</td>
+        <td>Jan 1–15</td>
+        <td>February</td>
+        <td>Large — similar to ED1</td>
+      </tr>
+      <tr>
+        <td><strong>RD</strong><br>Regular Decision</td>
+        <td>No</td>
+        <td>N/A — this is the default</td>
+        <td>Jan 1–15</td>
+        <td>March – April</td>
+        <td>Baseline (lowest rate)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-red">
+    <h4>What "binding" actually means</h4>
+    <p>An ED acceptance is a contract signed by the student, a parent, and the counselor. If admitted ED, the student must:</p>
+    <ol style="margin: 0.5rem 0; padding-left: 1.5rem;">
+      <li>Withdraw every other college application immediately</li>
+      <li>Enroll at that school</li>
+      <li>Pay the enrollment deposit within ~2 weeks</li>
+      <li>Accept the financial aid package without comparing it to other schools</li>
+    </ol>
+    <p>The only widely recognized release is <strong>genuine financial hardship</strong> — if the aid package makes attendance unaffordable, the student can be released. But "I got a better offer elsewhere" is not a valid reason.</p>
+  </div>
+
+  <div class="callout callout-yellow">
+    <h4>Why ED acceptance rates look so much higher (and why the boost is real but smaller than it looks)</h4>
+    <p>ED acceptance rates are often 2–3x the RD rate. Part of this is pool composition — recruited athletes, legacies, and the strongest applicants self-select into ED. But part is genuine: universities fill 30–50% of their class from the ED pool because binding commitment solves their "yield" problem (knowing admitted students will attend). For a typical strong applicant, ED's real edge is meaningful but smaller than the raw numbers suggest. It is largest at private schools that fill a third to half of their class early.</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>EA is low-risk, high-value — apply EA wherever possible</h4>
+    <p>EA gives an early answer with zero commitment. If accepted EA, Max keeps the offer as a "floor" under his list and can still compare all offers until May 1. At public flagships (UW-Madison, Rutgers, UW Seattle), EA also often gives <strong>scholarship and honors-college priority</strong>. There is almost no downside to applying EA where offered.</p>
+  </div>
+
+  <h3>Max's ED/EA/ED2 Options by School</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>School</th>
+        <th>ED1</th>
+        <th>EA</th>
+        <th>ED2</th>
+        <th>RD</th>
+        <th>IELTS Needed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Washington U in St. Louis</td><td>Nov 2</td><td>Nov 2</td><td>Jan 4</td><td>Jan 4</td><td style="color:#f87171;">7.0 (rec.)</td></tr>
+      <tr><td>Vanderbilt</td><td>Nov 1</td><td>—</td><td>Jan 1</td><td>Jan 1</td><td style="color:#f87171;">7.0 (rec.)</td></tr>
+      <tr><td>UW-Madison</td><td>—</td><td>Nov 1</td><td>—</td><td>Jan 15</td><td style="color:#00d4aa;">6.5 ✓</td></tr>
+      <tr><td>Franklin &amp; Marshall</td><td>Nov 15</td><td>—</td><td>Jan 15</td><td>Jan 15</td><td style="color:#f87171;">7.0</td></tr>
+      <tr><td>Rutgers – New Brunswick</td><td>—</td><td>Nov 1</td><td>—</td><td>Dec 1</td><td style="color:#00d4aa;">6.5 ✓</td></tr>
+      <tr><td>UW Seattle</td><td>—</td><td>—</td><td>—</td><td>Nov 15</td><td style="color:#00d4aa;">6.5 ✓</td></tr>
+      <tr><td>U of Rochester</td><td>Nov 1</td><td>—</td><td>Jan 5</td><td>Jan 5</td><td style="color:#f87171;">7.0</td></tr>
+      <tr><td>Rhodes College</td><td>Nov 1</td><td>Nov 15</td><td>Jan 15</td><td>Jan 15</td><td style="color:#f87171;">7.0</td></tr>
+      <tr><td>Texas A&amp;M</td><td>—</td><td>—</td><td>—</td><td>Dec 1</td><td style="color:#00d4aa;">6.0 ✓</td></tr>
+      <tr><td>U of Houston</td><td>—</td><td>—</td><td>—</td><td>May 3 (Scholarship: Nov 2)</td><td style="color:#00d4aa;">6.5 ✓</td></tr>
+      <tr><td>UC System</td><td>—</td><td>—</td><td>—</td><td>Nov 30</td><td style="color:#00d4aa;">6.5 ✓ (7.0 competitive)</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== 5. UNIVERSITY APPLICATION LIST ==================== -->
+  <h2>5. University Application List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Region</th>
+        <th>University</th>
+        <th>IB Comp.</th>
+        <th>IELTS</th>
+        <th>SAT Policy</th>
+        <th>Gap</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="region-us">US</td><td><a href="https://admissions.washu.edu/how-to-apply/first-year-international-applicants/" target="_blank">WashU (St. Louis)</a></td><td>38+</td><td style="color:#f87171;">7.0</td><td>Test-Optional</td><td style="color:#f87171;">−1 to −4</td><td><span class="badge reach">REACH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://admissions.vanderbilt.edu/apply/first-year-process/" target="_blank">Vanderbilt</a></td><td>38+</td><td style="color:#f87171;">7.0</td><td>Test-Optional</td><td style="color:#f87171;">−1 to −4</td><td><span class="badge reach">REACH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://admissions.wisc.edu/apply-as-a-freshman/" target="_blank">UW-Madison</a></td><td>~37</td><td style="color:#00d4aa;">6.5 ✓</td><td>Test-Optional</td><td style="color:#00d4aa;">0 to +0</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://www.fandm.edu/apply/international-student-admission/" target="_blank">Franklin &amp; Marshall</a></td><td>34–36</td><td style="color:#f87171;">7.0</td><td>Test-Optional</td><td style="color:#00d4aa;">0 to +3</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://admissions.rutgers.edu/apply#application" target="_blank">Rutgers – New Brunswick</a></td><td>32–34</td><td style="color:#00d4aa;">6.5 ✓</td><td>Test-Optional</td><td style="color:#00d4aa;">+3 to +5</td><td><span class="badge safety">SAFETY</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://admit.washington.edu/apply/first-year/how-to-apply/" target="_blank">UW Seattle</a></td><td>32–34</td><td style="color:#00d4aa;">6.5 ✓</td><td>Test-Optional</td><td style="color:#00d4aa;">+3 to +5</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://admissions.rochester.edu/applying/first-year-students/" target="_blank">U of Rochester</a></td><td>34–36</td><td style="color:#f87171;">7.0</td><td>Test-Optional</td><td style="color:#00d4aa;">0 to +3</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://www.rhodes.edu/admission-aid/international-student-admission/international-application-checklist" target="_blank">Rhodes College</a></td><td>32–34</td><td style="color:#f87171;">7.0</td><td>Test-Optional</td><td style="color:#00d4aa;">+3 to +5</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://admissions.tamu.edu/apply/freshman/index.html#needed" target="_blank">Texas A&amp;M</a></td><td>30–32</td><td style="color:#00d4aa;">6.0 ✓</td><td>Test-Optional (int'l)</td><td style="color:#00d4aa;">+5 to +7</td><td><span class="badge safety">SAFETY</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://www.uh.edu/undergraduate-admissions/apply/international/international-freshman/international-freshman-process/" target="_blank">U of Houston</a></td><td>30–32</td><td style="color:#00d4aa;">6.5 ✓</td><td>Test-Optional</td><td style="color:#00d4aa;">+5 to +7</td><td><span class="badge safety">SAFETY</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/" target="_blank">UC System</a></td><td>35–38 (top), 32–35 (mid)</td><td style="color:#00d4aa;">6.5 ✓</td><td>Test-Blind</td><td style="color:#fbbf24;">Varies</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-us">US</td><td><a href="https://www.calpoly.edu/admissions/international-student" target="_blank">Cal Poly San Luis Obispo</a></td><td>~38 (avg admitted)</td><td style="color:#00d4aa;">6.5 ✓</td><td>Test-Blind</td><td style="color:#fbbf24;">−1 to −4</td><td><span class="badge reach">REACH</span></td></tr>
+      <tr><td class="region-hk">HK</td><td><a href="https://admission.cuhk.edu.hk/application/non-jupas/" target="_blank">CUHK (Human Movement Science)</a></td><td>30+ (34+ comp.)</td><td style="color:#00d4aa;">6.0 ✓</td><td>N/A</td><td style="color:#00d4aa;">+4 to +7</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-hk">HK</td><td><a href="https://www.polyu.edu.hk/study/ug/admissions/international-other-qualifications/" target="_blank">PolyU (Sports Science &amp; Tech)</a></td><td>32+ (30 for interview)</td><td style="color:#00d4aa;">6.0 ✓</td><td>N/A</td><td style="color:#00d4aa;">+5 to +7</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-hk">HK</td><td><a href="https://www.cityu.edu.hk/admo/international" target="_blank">CityU (Finance)</a></td><td>30+ (34+ comp.)</td><td style="color:#00d4aa;">6.5 ✓</td><td>N/A</td><td style="color:#00d4aa;">+4 to +7</td><td><span class="badge match">MATCH</span></td></tr>
+      <tr><td class="region-hk">HK</td><td><a href="https://cityu-hk.gs.columbia.edu/" target="_blank">CityU + Columbia Joint Degree</a></td><td>38+ (Ivy-level)</td><td style="color:#f87171;">7.0</td><td>SAT/ACT Required</td><td style="color:#f87171;">−1 to −4</td><td><span class="badge reach">REACH</span></td></tr>
+      <tr><td class="region-au">AU</td><td>U of Sydney / U of Melbourne</td><td>33–35</td><td style="color:#00d4aa;">6.5 ✓</td><td>N/A</td><td>—</td><td><span class="badge match">MATCH</span></td></tr>
+    </tbody>
+  </table>
+  <p style="color:#8b949e;font-size:0.82rem;">Gap = Student's predicted IB low end (34) minus competitive IB low end. Negative = REACH. 0 to +3 = MATCH. +4 or more = SAFETY. UC System varies by campus (Berkeley/UCLA = REACH, Davis/Irvine = MATCH, Santa Cruz/Riverside = SAFETY). Australia listed for completeness; not the primary focus of this plan.</p>
+
+  <!-- ==================== 6. PROGRAM DEEP DIVE ==================== -->
+  <h2>6. Program Deep Dive — United States</h2>
+  <p>Max's US list spans 12 institutions across 8 states. Below is a detailed breakdown of each school's admissions scheme, deadlines, requirements, and what they offer international students.</p>
+
+  <!-- WashU -->
+  <div class="uni-card reach">
+    <h3>Washington University in St. Louis — <a href="https://admissions.washu.edu/how-to-apply/first-year-international-applicants/" target="_blank">International Admissions</a>
+      <span class="badge reach">REACH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #16 &middot; St. Louis, Missouri &middot; Private research university &middot; ~11% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val bad">38+ (realistic floor)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad"><a href="https://admissions.washu.edu/how-to-apply/english-testing-requirements/" target="_blank">7.0</a> recommended (6.5 min)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional (<a href="https://bulletin.wustl.edu/undergrad/admissions/" target="_blank">Fall 2027</a>)</span></div>
+      <div><span class="label">SAT Competitive</span><span class="val warn">1480–1560 (if submitted)</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> ED1 (Nov 2, decision Dec 15), EA (Nov 2, decision Dec 23), ED2 (Jan 4, decision Feb 14), RD (Jan 4, decision late March). WashU is one of the few schools offering both ED1 <em>and</em> EA in the same cycle — students can apply EA to get an early read without commitment, or ED1 for the binding boost.</p>
+    <p><strong>Competitiveness for Max:</strong> IB 34–37 is below the typical admitted range. SAT 1400 is below the middle 50% (1480–1560). IELTS 6.5 is below the recommended 7.0. This is a reach under any plan. ED1 offers the largest statistical boost, but the family must be prepared for ~$97K/yr without comparing aid.</p>
+    <p><strong>Tuition:</strong> ~$96,994/yr total cost of attendance (tuition + room + board + fees). $75 application fee (waived if applying for financial aid). Need-aware for international students; meets 100% demonstrated need.</p>
+  </div>
+
+  <!-- Vanderbilt -->
+  <div class="uni-card reach">
+    <h3>Vanderbilt University — <a href="https://admissions.vanderbilt.edu/apply/first-year-process/" target="_blank">First-Year Application</a>
+      <span class="badge reach">REACH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #16 &middot; Nashville, Tennessee &middot; Private research university &middot; ~5% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val bad">38+ (realistic floor)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad"><a href="https://admissions.vanderbilt.edu/apply/testing-policies/" target="_blank">7.0</a> recommended</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional (through Fall 2028)</span></div>
+      <div><span class="label">SAT Competitive</span><span class="val warn">1470–1560 (middle 50%)</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> ED1 (Nov 1), Scholarship consideration (Dec 1), ED2 (Jan 1), RD (Jan 1). No EA. Vanderbilt is one of the most selective universities in the US (~5% overall). ED is the primary mechanism for competitive applicants.</p>
+    <p><strong>Competitiveness for Max:</strong> Very high reach. IB and SAT both below competitive range. IELTS 6.5 below recommended 7.0. <a href="https://www.vanderbilt.edu/financialaid/applying-for-aid/" target="_blank">Vanderbilt meets 100% of demonstrated need</a> with all-grant packages (no loans) for international freshmen, but admissions is <a href="https://www.vanderbilt.edu/financialaid/applying-for-aid/" target="_blank">need-aware</a> — requesting aid reduces chances further.</p>
+    <p><strong>Tuition:</strong> ~$96,896/yr total cost. $50 application fee. Need-aware for internationals.</p>
+  </div>
+
+  <!-- UW-Madison -->
+  <div class="uni-card match">
+    <h3>University of Wisconsin–Madison — <a href="https://admissions.wisc.edu/apply-as-a-freshman/" target="_blank">First-Year Admissions</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #34 &middot; Madison, Wisconsin &middot; Public flagship &middot; ~41% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val warn">~37 (historical average)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://admissions.wisc.edu/apply-as-a-freshman/" target="_blank">6.5</a> (MET ✓)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional (extended Fall 2027)</span></div>
+      <div><span class="label">SAT Competitive</span><span class="val warn">1370–1490 (if submitted)</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> EA (Nov 1, decision by Jan 31), RD (Jan 15, decision by Mar 31). No ED. EA is non-binding — strongly recommended for scholarship and honors consideration.</p>
+    <p><strong>Competitiveness for Max:</strong> Solid match. IB 37 is at the historical average; Max's 34–37 range puts him at the boundary. IELTS 6.5 meets requirement exactly. SAT 1400 is within the middle 50% (1370–1490), so submitting could help. EA is the clear play — non-binding, early answer, scholarship priority.</p>
+    <p><strong>Tuition:</strong> ~$76,892/yr total cost (nonresident). $80 application fee. Large public research university with AAU membership, Big Ten athletics, strong programs in business, engineering, life sciences, and journalism.</p>
+  </div>
+
+  <!-- F&M -->
+  <div class="uni-card match">
+    <h3>Franklin &amp; Marshall College — <a href="https://www.fandm.edu/apply/international-student-admission/" target="_blank">International Student Admission</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #34 (LAC) &middot; Lancaster, Pennsylvania &middot; Private liberal arts &middot; ~32% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val warn">34–36 (good range)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad"><a href="https://www.fandm.edu/apply/international-student-admission/" target="_blank">7.0</a> (below; needs retake)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional (considered if submitted)</span></div>
+      <div><span class="label">SAT Average</span><span class="val warn">1310–1470 (middle 50%)</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> ED1 (Nov 15, decision Dec 15), ED2 (Jan 15, decision Feb 15), RD (Jan 15, decision Apr 1). No EA. F&amp;M highly values ED applicants. ED1 enrollees receive a $1,000 F&amp;M Experience Fund for research, internships, or study abroad.</p>
+    <p><strong>Competitiveness for Max:</strong> Good match if IELTS retaken to 7.0. IB 34–37 is competitive. SAT 1400 is within the middle 50% — submitting could strengthen the application. <a href="https://www.fandm.edu/apply/international-student-admission/" target="_blank">F&amp;M meets 100% of demonstrated need</a> for international students (need-aware, all-grant packages). With only ~32% acceptance, ED1 or ED2 gives a meaningful boost.</p>
+    <p><strong>Tuition:</strong> ~$92,100/yr total cost. $60 application fee. Small LAC (~2,400 students), strong in biology, government, economics, and pre-professional programs. 65% of students do faculty-mentored research.</p>
+  </div>
+
+  <!-- Rutgers -->
+  <div class="uni-card safety">
+    <h3>Rutgers University – New Brunswick — <a href="https://admissions.rutgers.edu/apply#application" target="_blank">Undergraduate Application</a>
+      <span class="badge safety">SAFETY</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #44 &middot; Piscataway, New Jersey &middot; Public flagship &middot; ~65% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">32–34 (manageable)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://admissions.rutgers.edu/apply/international-applicants" target="_blank">6.5</a> (MET ✓)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional (through 2027)</span></div>
+      <div><span class="label">App Fee</span><span class="val">$70</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> EA (Nov 1, decision by Jan 31), RD (Dec 1, decision by Feb 28). No ED. EA is non-binding and recommended — gives early answer and scholarship priority.</p>
+    <p><strong>Competitiveness for Max:</strong> Strong safety. IB 34–37 is well above the competitive range. IELTS 6.5 met. Large public research university with genuine strengths in pharmacy, business, psychology, and engineering. Proximity to NYC and Philadelphia for internships.</p>
+    <p><strong>Tuition:</strong> ~$62,782/yr total cost (nonresident). One of the more affordable options on Max's list while still being a Top-50 research university.</p>
+  </div>
+
+  <!-- UW Seattle -->
+  <div class="uni-card match">
+    <h3>University of Washington — <a href="https://admit.washington.edu/apply/first-year/how-to-apply/" target="_blank">First-Year Application</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #49 &middot; Seattle, Washington &middot; Public flagship &middot; ~42% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val warn">32–34 (competitive)</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0 <a href="https://admit.washington.edu/apply/first-year/how-to-apply/" target="_blank">minimum</a> ✓ (7.0 <a href="https://admit.washington.edu/apply/first-year/how-to-apply/" target="_blank">recommended</a>)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional (permanently removed)</span></div>
+      <div><span class="label">SAT Range</span><span class="val warn">1260–1510 (middle 50%)</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> RD only (Nov 15, decision Mar 1–15). No ED, no EA. Single deadline — early November but it's the only round. Note: UW Seattle's deadline is <strong>earlier than most RD deadlines</strong> (Nov 15 vs. Jan 1–15).</p>
+    <p><strong>Competitiveness for Max:</strong> Solid match. IB 34–37 above competitive floor. IELTS 6.5 exceeds the <a href="https://admit.washington.edu/apply/first-year/how-to-apply/" target="_blank">6.0 minimum</a> (7.0 recommended per <a href="https://admit.washington.edu/apply/first-year/how-to-apply/" target="_blank">UW admissions</a>). SAT permanently test-optional — submitting 1400 (within range) can help. Seattle gives direct access to Amazon, Microsoft, Boeing for internships.</p>
+    <p><strong>Tuition:</strong> ~$67,800/yr total cost (nonresident). $95 application fee. Major public research university, top-ranked in computer science, engineering, and medicine. ~48,000 students.</p>
+  </div>
+
+  <!-- Rochester -->
+  <div class="uni-card match">
+    <h3>University of Rochester — <a href="https://admissions.rochester.edu/applying/first-year-students/" target="_blank">First-Year Students</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #49 &middot; Rochester, New York &middot; Private research university &middot; ~30% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val warn">34–36 (competitive)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad"><a href="https://admissions.rochester.edu/applying/international-students#english-language-exams" target="_blank">7.0</a> (no subscore below 6.5)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional (<a href="https://admissions.rochester.edu/applying/testing-policies/" target="_blank">Fall 2027</a>)</span></div>
+      <div><span class="label">SAT Competitive</span><span class="val warn">680–790 per section</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> ED1 (Nov 1, decision mid-Dec), ED2 (Jan 5, decision Feb), RD (Jan 5, decision late Mar). No EA. Rochester is test-optional and takes a holistic approach — strong for students whose IB grades are their strongest asset.</p>
+    <p><strong>Competitiveness for Max:</strong> Best ED1 target if IELTS retaken to 7.0. IB 34–37 is competitive. SAT 1400 is middling but test-optional helps — can withhold. ~30% acceptance with ED boost (potentially 40%+ at ED rate) makes this a strategic ED1 play. Rochester <a href="https://admissions.rochester.edu/applying/international-students/" target="_blank">meets 100% demonstrated need</a> but is <a href="https://admissions.rochester.edu/applying/international-students/" target="_blank">need-aware</a> for internationals (NOT need-blind — requesting aid factors into the admissions decision).</p>
+    <p><strong>Tuition:</strong> ~$96,022/yr total cost. $50 application fee. Strong in optics, music (Eastman School), political science, and pre-med. ~12,000 students, small class sizes.</p>
+  </div>
+
+  <!-- Rhodes -->
+  <div class="uni-card match">
+    <h3>Rhodes College — <a href="https://www.rhodes.edu/admission-aid/international-student-admission/international-application-checklist" target="_blank">International Application Checklist</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #49 (LAC) &middot; Memphis, Tennessee &middot; Private liberal arts &middot; ~49% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">32–36 (good range)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad"><a href="https://www.rhodes.edu/admission-aid/apply-rhodes/test-optional-faqs" target="_blank">7.0</a> (below; needs retake)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional</span></div>
+      <div><span class="label">SAT Competitive</span><span class="val warn">1310–1470 (middle 50%)</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> ED1 (Nov 1), ED2 (Jan 15), EA (Nov 15), RD (Jan 15). One of the few schools offering <strong>all four rounds</strong>. $0 application fee. EA gives early read without commitment; ED gives boost. ~49% acceptance rate — the most accessible LAC on Max's list.</p>
+    <p><strong>Competitiveness for Max:</strong> Solid match if IELTS retaken. IB 34–37 well above competitive floor. SAT 1400 within middle 50%. Merit scholarships from $20K–$43K/yr (no separate application needed) — significant given ~$78K total cost. 90%+ grad school acceptance rate. Strong internship pipeline via FedEx, International Paper, and Memphis business community.</p>
+    <p><strong>Tuition:</strong> ~$77,856/yr total cost (sticker). Average net price ~$30,590/yr after aid. No application fee.</p>
+  </div>
+
+  <!-- Texas A&M -->
+  <div class="uni-card safety">
+    <h3>Texas A&amp;M University — <a href="https://admissions.tamu.edu/apply/freshman/index.html#needed" target="_blank">Freshman Admissions</a>
+      <span class="badge safety">SAFETY</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #59 &middot; College Station, Texas &middot; Public flagship &middot; ~57% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">30–32 (well within range)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://admissions.tamu.edu/apply/international/international-freshman.html" target="_blank">6.0</a> (MET ✓)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional for internationals (if English met)</span></div>
+      <div><span class="label">App Fee</span><span class="val">$90</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> RD only (Dec 1, documents due Dec 15). No ED, no EA. Single deadline for all applicants (domestic and international). Apply via Common App or ApplyTexas.</p>
+    <p><strong>Competitiveness for Max:</strong> Strong safety. IB 34–37 well above floor. IELTS 6.0 met (Max has 6.5). SAT not required if English proficiency met. Very affordable at ~$30K/yr. Large public research university (53,000+ students), strong in engineering, agriculture, business, and petroleum. "Aggie Network" alumni base of 500,000+.</p>
+    <p><strong>Tuition:</strong> ~$30,451/yr total cost (international). $90 application fee. One of the best value-for-money options on Max's list.</p>
+  </div>
+
+  <!-- U of Houston -->
+  <div class="uni-card safety">
+    <h3>University of Houston — <a href="https://www.uh.edu/undergraduate-admissions/apply/international/international-freshman/international-freshman-process/" target="_blank">International Freshman Process</a>
+      <span class="badge safety">SAFETY</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">US News #137 &middot; Houston, Texas &middot; Public R1 &middot; ~70% acceptance</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">30–32 (well within range)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://www.uh.edu/undergraduate-admissions/apply/international/international-freshman/international-freshman-process/" target="_blank">6.5</a> (MET ✓)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Optional</span></div>
+      <div><span class="label">App Fee</span><span class="val">$90</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> Scholarship priority (Nov 2), RD (May 3). No ED, no EA. Tier One Scholarship (full tuition + 2 years housing) has an earlier Nov deadline — apply early for scholarship consideration.</p>
+    <p><strong>Competitiveness for Max:</strong> Financial safety. IB 34-37 well above competitive floor. IELTS 6.5 met. ~70% acceptance. Located in Houston (energy capital), strong industry connections with NASA, Chevron, ExxonMobil. C.T. Bauer College of Business (AACSB) is well-regarded.</p>
+    <p><strong>Tuition:</strong> ~$27,776/yr total cost (international). $90 application fee. Most affordable option on Max's list.</p>
+  </div>
+
+  <!-- UC System -->
+  <div class="uni-card match">
+    <h3>University of California System — <a href="https://admission.universityofcalifornia.edu/how-to-apply/applying-as-a-first-year/" target="_blank">First-Year Application</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">9 undergraduate campuses &middot; California &middot; Public &middot; Permanently Test-Blind</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val warn">35–38 (UCB/UCLA), 32–35 (mid-tier)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://admission.universityofcalifornia.edu/admission-requirements/freshman-requirements/english-language-proficiency.html" target="_blank">6.5</a> minimum (7.0 competitive)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val bad">Test-Blind (scores never reviewed)</span></div>
+      <div><span class="label">App Fee</span><span class="val">$95 per campus</span></div>
+    </div>
+    <p><strong>Admissions Schemes:</strong> Single application deadline (Nov 30, decision March). No ED, no EA, no ED2. One UC application covers all 9 campuses — pay $95 per campus. 4 Personal Insight essays (350 words each, chosen from 8 prompts). No letters of recommendation for most campuses.</p>
+    <p><strong>Competitiveness for Max:</strong> Mixed — depends on campus. UC Berkeley and UCLA are reaches (38+ IB, IELTS 7.0+). UC San Diego, Davis, Irvine, Santa Barbara are matches. UC Santa Cruz, Riverside, Merced are safeties. SAT 1400 is irrelevant (test-blind). Application focuses entirely on GPA, course rigor, PIQ essays, and 20 activity slots.</p>
+    <p><strong>Tuition:</strong> ~$46,000–$68,000/yr (nonresident, varies by campus). $95 per campus application fee. No financial aid for international students at most UC campuses.</p>
+  </div>
+
+  <!-- Cal Poly SLO -->
+  <div class="uni-card reach">
+    <h3>Cal Poly San Luis Obispo &mdash; <a href="https://www.calpoly.edu/admissions/international-student" target="_blank">International Admissions</a>
+      <span class="badge reach">REACH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">California State University system &middot; San Luis Obispo, CA &middot; Public polytechnic &middot; ~30% acceptance &middot; "Learn by Doing"</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val bad">~38 (avg admitted)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://www.calpoly.edu/admissions/international-student/selection-criteria/english-exam-requirements" target="_blank">6.5</a> &#10003; (MET)</span></div>
+      <div><span class="label">SAT Policy</span><span class="val">Test-Blind (<a href="https://www.calstate.edu/apply/freshman/getting_into_the_csu/Pages/testing-requirements.aspx" target="_blank">CSU system</a> &mdash; SAT/ACT NOT considered)</span></div>
+      <div><span class="label">App Deadline</span><span class="val">Dec 1, 2026</span></div>
+      <div><span class="label">App Fee</span><span class="val">$70</span></div>
+      <div><span class="label">App Platform</span><span class="val"><a href="https://www2.calstate.edu/apply" target="_blank">Cal State Apply</a></span></div>
+    </div>
+    <p><strong>Program:</strong> Cal Poly SLO is the most selective campus in the 23-school CSU system, with a polytechnic "Learn by Doing" philosophy. Strong programs in engineering, business, agriculture, and architecture. 65+ undergraduate majors. Major-specific admission &mdash; students apply directly to a program.</p>
+    <p><strong>Admissions:</strong> Single deadline Dec 1 via Cal State Apply. No ED/EA. No essays or letters of recommendation required &mdash; admission is primarily GPA and coursework-driven. Major-specific selection (each program has its own competitive pool). IB accepted; AP/IB credit awarded for qualifying scores.</p>
+    <p><strong>Competitiveness for Max:</strong> Reach. Average admitted IB is ~38, placing Max's 34-37 at the lower end. However, CSU is test-blind so SAT 1400 is irrelevant &mdash; IB GPA carries full weight. IELTS 6.5 meets the requirement exactly. The major Max applies to matters hugely &mdash; engineering and architecture are below 15% acceptance, while less competitive majors may be more accessible.</p>
+    <p><strong>Tuition:</strong> ~$18,684/yr (out-of-state) + ~$19,412 room &amp; board = ~$38,096/yr total. One of the most affordable US options on this list.</p>
+    <p><strong>Tennis:</strong> <a href="https://gopoly.com/sports/mens-tennis" target="_blank">NCAA Division I, Big West Conference</a>. See Section 12 for full tennis analysis.</p>
+  </div>
+
+  <!-- ==================== HK DEEP DIVE ==================== -->
+  <h2>7. Program Deep Dive — Hong Kong</h2>
+  <p>Hong Kong applications are submitted directly to each university via Non-JUPAS (for IB students). Each university has independent deadlines and application fees — applying to one HK university does not consume a UCAS or Common App choice. HK universities accept predicted IB grades and release conditional offers.</p>
+
+  <!-- CUHK -->
+  <div class="uni-card match">
+    <h3>CUHK — <a href="https://admission.cuhk.edu.hk/application/non-jupas/" target="_blank">Human Movement Science &amp; Health Studies</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">Faculty of Education &middot; Non-JUPAS Year 1 &middot; HK$145K/yr (non-local)</p>
+    <div class="reqs">
+      <div><span class="label">IB Minimum</span><span class="val good">30/45 (34+ competitive)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://admission.cuhk.edu.hk/application/non-jupas/language-requirements/" target="_blank">6.0</a> ✓ (MET)</span></div>
+      <div><span class="label">TOEFL</span><span class="val">80</span></div>
+      <div><span class="label">App Fee</span><span class="val">HK$500</span></div>
+    </div>
+    <p><strong>Program:</strong> Interdisciplinary degree combining exercise science, health studies, and physical education. Based in the Faculty of Education. 123 credit units over 4 years. Flexible curriculum with options for minors, double majors, or double degrees.</p>
+    <p><strong>Admissions:</strong> Advance Offer round (Nov 12, 2026 — early notification from Dec 2026), Regular round (Jan 7, 2027). Can select up to 3 programme choices in priority order. Applications open Oct 2, 2026. Scholarships awarded automatically — no separate application needed.</p>
+    <p><strong>Competitiveness for Max:</strong> Solid match. IB 34–37 is competitive. IELTS 6.5 exceeds the 6.0 minimum. Apply in the Advance Offer round for best chances. CUHK is ranked #36 QS World 2026, part of HK's top 3 universities.</p>
+  </div>
+
+  <!-- PolyU -->
+  <div class="uni-card match">
+    <h3>PolyU — <a href="https://www.polyu.edu.hk/study/ug/admissions/international-other-qualifications/" target="_blank">BSc (Hons) Sports Science and Technology</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">Faculty of Engineering &middot; Programme code JS3160 (within JS3005 Engineering Scheme) &middot; HK$145K/yr (non-local)</p>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">32+ (30 for interview consideration)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://www.polyu.edu.hk/study/ug/admissions/international-other-qualifications/" target="_blank">6.0</a> ✓ (MET)</span></div>
+      <div><span class="label">App Deadline</span><span class="val">Nov 17, 2026</span></div>
+      <div><span class="label">App Fee</span><span class="val">~HK$450</span></div>
+    </div>
+    <p><strong>Program:</strong> Part of PolyU's Bachelor's Degree Scheme in Engineering (JS3005). Students enter via broad engineering admission, complete a Common Year One curriculum, then select their major (Sports Science and Technology, JS3160) based on Year 1 GPA, entrance score, and interview. 4-year program, 120–124 credits. PolyU is known for applied and professional programs with strong industry connections.</p>
+    <p><strong>Admissions:</strong> Single deadline (Nov 17, 2026 for Non-JUPAS / International). Direct application through PolyU's eAdmission System. IB applicants with strong predicted grades may be invited for admission interview.</p>
+    <p><strong>Competitiveness for Max:</strong> Good match. IB 34–37 is well above the 30 threshold for interview consideration. IELTS 6.5 exceeds 6.0 minimum. PolyU is ranked #57 QS World 2026. The Engineering Scheme admits ~371 students total across 16 majors, so Sports Science &amp; Technology is a specialized option within that intake.</p>
+  </div>
+
+  <!-- CityU -->
+  <div class="uni-card match">
+    <h3>CityU — <a href="https://www.cityu.edu.hk/admo/international" target="_blank">BBA Finance</a>
+      <span class="badge match">MATCH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">College of Business &middot; Non-JUPAS &middot; HK$145K/yr (non-local)</p>
+    <div class="reqs">
+      <div><span class="label">IB Minimum</span><span class="val good">30/45 (34+ competitive)</span></div>
+      <div><span class="label">IELTS</span><span class="val good"><a href="https://www.cityu.edu.hk/admo/international" target="_blank">6.5</a> ✓ (MET)</span></div>
+      <div><span class="label">TOEFL</span><span class="val">79</span></div>
+      <div><span class="label">App Fee</span><span class="val">HK$400</span></div>
+    </div>
+    <p><strong>Program:</strong> BBA in Finance from CityU's College of Business (AACSB accredited, triple crown). Covers corporate finance, investment, financial markets, and risk management. 4-year program. CityU is ranked #62 QS World 2026 and #1 globally for young universities in some rankings.</p>
+    <p><strong>Admissions:</strong> Early round (~Nov 2026), Regular round (~Jan 2027). Direct application through CityU's online portal. Up to 3 programme choices.</p>
+    <p><strong>Competitiveness for Max:</strong> Solid match. IB 34–37 is competitive. IELTS 6.5 meets requirement exactly. CityU's BBA Finance is one of its most popular programs — earlier application is better. Strong placement in Hong Kong's financial sector.</p>
+  </div>
+
+  <!-- CityU + Columbia Joint Degree -->
+  <div class="uni-card reach">
+    <h3>CityU + Columbia Joint Bachelor's Degree &mdash; <a href="https://cityu-hk.gs.columbia.edu/" target="_blank">Joint Degree Program</a>
+      <span class="badge reach">REACH</span></h3>
+    <p style="color:#8b949e;font-size:0.85rem;">City University of Hong Kong + Columbia University School of General Studies &middot; 2+2 dual degree &middot; Two bachelor's diplomas</p>
+    <div class="callout callout-red" style="margin:0.5rem 0;">
+      <h4 style="color:#f87171;">IELTS 7.0 required &mdash; Max currently has 6.5</h4>
+      <p style="font-size:0.88rem;">The Joint Degree Program requires <strong>IELTS 7.0 overall (no band below 6.5)</strong> per the <a href="https://cityu-hk.gs.columbia.edu/content/language-proficiency" target="_blank">official language proficiency page</a>. Max's current IELTS 6.5 does NOT meet this requirement. He would need to retake IELTS targeting 7.0. <strong>Alternative:</strong> SAT with 700+ on Reading &amp; Writing section may substitute for IELTS per Columbia's <a href="https://undergrad.admissions.columbia.edu/apply/international/english-proficiency" target="_blank">English proficiency policy</a> &mdash; but the program requires meeting both institutions' standards.</p>
+    </div>
+    <div class="reqs">
+      <div><span class="label">Program</span><span class="val">2 yrs CityU HK + 2 yrs Columbia NYC</span></div>
+      <div><span class="label">Degrees</span><span class="val">Two BA diplomas (one from each)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad"><a href="https://cityu-hk.gs.columbia.edu/content/language-proficiency" target="_blank">7.0</a> (Gap: &minus;0.5)</span></div>
+      <div><span class="label">SAT/ACT</span><span class="val bad">Required (no AP/IB substitution)</span></div>
+      <div><span class="label">App Deadline</span><span class="val">Jan 2, 2027</span></div>
+      <div><span class="label">App Fee</span><span class="val">US$80</span></div>
+      <div><span class="label">App Platform</span><span class="val"><a href="https://admissions.gs.columbia.edu/apply/?pk=hk4" target="_blank">Columbia GS portal</a> (NOT Common App)</span></div>
+    </div>
+    <p><strong>Program:</strong> Partnership since 2012, <a href="https://cityu-hk.gs.columbia.edu/news/columbia-university-expands-joint-bachelors-degree-program-city-university-hong-kong" target="_blank">expanded in September 2025</a> to allow direct high school entry starting Fall 2026. Students spend Years 1-2 at CityU HK studying one of 12 eligible majors, then Years 3-4 at Columbia University's School of General Studies in New York City completing the Core Curriculum and a major. Graduates earn two separate bachelor's diplomas &mdash; one from CityUHK, one from Columbia.</p>
+    <p><strong>12 Eligible CityUHK Majors:</strong> Business Decision Analytics, Business Economics, Computational Finance and Financial Technology, Computer Science, Computing Mathematics, Global Business, International Relations and Global Affairs, Linguistics and Language Applications, Management, Marketing, Physics, Psychology, Public Affairs and Management.</p>
+    <p><strong>Columbia Major Options:</strong> Computer Science, East Asian Languages and Cultures, Economics, Linguistics, Mathematics, Physics, Political Science, Psychology, Sociology.</p>
+    <p><strong>Admissions:</strong> Joint committee of Columbia and CityUHK admissions representatives. Requires: online application (NOT Common App), high school transcripts, predicted grades (for IB), school profile, standardized test scores (SAT/ACT), personal essay, 2 letters of recommendation, English interview. Application deadline January 2.</p>
+    <p><strong>Competitiveness for Max:</strong> Reach / wildcard. This is an Ivy League dual degree &mdash; competitive at a level comparable to Columbia's regular admissions (~4-5% acceptance). IB 38+ likely needed to be competitive. IELTS 7.0 is a hard requirement Max doesn't currently meet. SAT 1400 is on the lower end for Columbia. <strong>Strategy:</strong> Apply to CityU BBA Finance as the primary HK choice, and treat the Joint Degree as a moonshot reach. If interested, Max must retake IELTS targeting 7.0+ and push IB predicted to 37-38+.</p>
+    <p><strong>Tuition:</strong> Years 1-2: CityU HK tuition (~HK$145K/yr). Years 3-4: <a href="https://tau.gs.columbia.edu/content/tuition-fees" target="_blank">Columbia GS tuition</a> (~US$66,000/yr). Financial aid available at Columbia for Years 3-4.</p>
+    <p><strong>Contact:</strong> <a href="mailto:cityuhk-jointba@columbia.edu">cityuhk-jointba@columbia.edu</a></p>
+    <p class="source-ref" style="font-size:0.82rem;color:#6e7681;">Verified sources: <a href="https://cityu-hk.gs.columbia.edu/" target="_blank">Program homepage</a>; <a href="https://cityu-hk.gs.columbia.edu/content/application-process-requirements-non-jupas-applicants" target="_blank">Application requirements</a>; <a href="https://cityu-hk.gs.columbia.edu/content/language-proficiency" target="_blank">Language proficiency</a>; <a href="https://cityu-hk.gs.columbia.edu/news/columbia-university-expands-joint-bachelors-degree-program-city-university-hong-kong" target="_blank">Sept 2025 expansion announcement</a>; <a href="https://undergrad.admissions.columbia.edu/apply/international/english-proficiency" target="_blank">Columbia English proficiency</a>. Program confirmed ACTIVE &mdash; unlike the HKU-Cambridge YSS program (cancelled 2024), this program is expanding with a new direct-entry pathway for Fall 2026.</p>
+  </div>
+
+  <!-- ==================== 8. APPLICATION STRATEGY ==================== -->
+  <h2>8. Application Strategy</h2>
+
+  <div class="plan-card plan-a">
+    <h4 style="color:#00d4aa;">Plan A — If IELTS retaken to 7.0+ (Recommended)</h4>
+    <table>
+      <thead>
+        <tr><th>Round</th><th>School(s)</th><th>Deadline</th><th>Binding?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>ED1</strong></td><td>University of Rochester</td><td>Nov 1</td><td>Yes</td></tr>
+        <tr><td><strong>EA</strong></td><td>UW-Madison, Rutgers, Rhodes (EA)</td><td>Nov 1, Nov 1, Nov 15</td><td>No</td></tr>
+        <tr><td><strong>RD (early)</strong></td><td>UW Seattle, UC System, Texas A&amp;M</td><td>Nov 15, Nov 30, Dec 1</td><td>No</td></tr>
+        <tr><td><strong>ED2 (if deferred from ED1)</strong></td><td>F&amp;M or WashU</td><td>Jan 4 / Jan 15</td><td>Yes</td></tr>
+        <tr><td><strong>RD</strong></td><td>WashU, Vanderbilt, F&amp;M, U of Houston + remaining</td><td>Jan 1–15</td><td>No</td></tr>
+        <tr><td><strong>HK (Non-JUPAS)</strong></td><td>CUHK, PolyU, CityU — all 3</td><td>Nov–Jan</td><td>No</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Why Rochester ED1:</strong> Test-optional (SAT 1400 can be withheld), ~30% acceptance with ED boost potentially 40%+, <a href="https://admissions.rochester.edu/applying/international-students/" target="_blank">meets 100% demonstrated need</a> (need-aware), IB 34–37 competitive. If deferred, ED2 at F&amp;M (Jan 15, no SAT needed, 32% acceptance with ED boost) as a strong alternative.</p>
+  </div>
+
+  <div class="plan-card plan-b">
+    <h4 style="color:#fbbf24;">Plan B — If IELTS stays at 6.5</h4>
+    <table>
+      <thead>
+        <tr><th>Round</th><th>School(s)</th><th>Deadline</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>EA</strong></td><td>UW-Madison (Nov 1), Rutgers (Nov 1)</td><td>Non-binding — primary early targets</td></tr>
+        <tr><td><strong>RD (early)</strong></td><td>UW Seattle (Nov 15), UC System (Nov 30), Texas A&amp;M (Dec 1)</td><td>These schools accept IELTS 6.5/6.0</td></tr>
+        <tr><td><strong>RD</strong></td><td>U of Houston, all schools accepting 6.5</td><td>Jan–May</td></tr>
+        <tr><td><strong>HK (Non-JUPAS)</strong></td><td>CUHK, PolyU, CityU — all 3 accept 6.5 max or lower</td><td>Nov–Jan</td></tr>
+        <tr><td colspan="3" style="color:#f87171;"><strong>Cannot apply to:</strong> WashU, Vanderbilt, F&amp;M, Rochester, Rhodes (need IELTS 7.0)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Limitation:</strong> Without IELTS 7.0, Max loses 5 of his 12 US schools including both rank-16 schools and all three ED1 options. The strategy narrows to EA + RD at public flagships and safeties. HK applications remain fully viable.</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>EA is always correct — apply EA to UW-Madison and Rutgers regardless of plan</h4>
+    <p>Even under Plan A (with IELTS retake), Max should apply EA to UW-Madison (Nov 1) and Rutgers (Nov 1). Both accept IELTS 6.5, both are non-binding, and both give scholarship/honors priority to EA applicants. An EA acceptance from either school gives Max a "floor" — a guaranteed option he can hold while waiting for ED1/RD results.</p>
+  </div>
+
+  <div class="callout callout-yellow">
+    <h4>Hong Kong applications are independent — no conflict with US rounds</h4>
+    <p>Non-JUPAS applications to CUHK, PolyU, and CityU are submitted directly to each university. They do not use Common App, do not conflict with ED1/EA/RD timelines, and do not prevent Max from accepting a US offer. HK universities use predicted IB grades and release conditional offers. Apply to all 3 — the HK$500/HK$450 application fees are modest insurance policies against a disappointing US cycle.</p>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>ED1 is a binding commitment — understand what "binding" means before applying</h4>
+    <p>If Max is admitted ED1 to Rochester (or any ED school), he <strong>must</strong> enroll and <strong>must</strong> withdraw all other applications. The only legitimate exit is if the financial aid package is demonstrably insufficient and the family cannot afford the cost. Ensure the family has discussed the financial implications before November 1.</p>
+  </div>
+
+  <h3>Australia (Noted but Not a Primary Target)</h3>
+  <p>Max listed University of Sydney and University of Melbourne on his spreadsheet. Both accept IB 34-37 and IELTS 6.5. However, the user's request focuses on US and HK. These two Australian universities remain as backup options — applications are due in January and do not conflict with US rounds.</p>
+  </div>
+
+  <!-- ==================== SECTION 9: PSYCHOLOGICAL ASSESSMENT ==================== -->
+  <h2 id="psych">9. Psychological Assessment</h2>
+  <div class="info-grid" style="grid-template-columns: 1fr 1fr;">
+    <div class="info-item">
+      <span class="label">Academic Confidence</span>
+      <span class="val good">Strong</span>
+      <p style="font-size:0.85rem;margin-top:0.4rem;color:#8b949e;">IB 34-37 is a solid range. With SAT 1400 as confirmation, Max can compete at match schools and stretch for reaches. The range is broad (34-37) — the final predicted score matters significantly for HK universities which use specific IB cutoffs.</p>
+    </div>
+    <div class="info-item">
+      <span class="label">Risk Tolerance</span>
+      <span class="val warn">Moderate</span>
+      <p style="font-size:0.85rem;margin-top:0.4rem;color:#8b949e;">Max's list includes 2 reaches and a mix of matches/safeties. This is well-balanced. However, ED1 binding commitment requires the family to be comfortable with the financial implications. If the family cannot afford Rochester without substantial aid, ED1 should not be used.</p>
+    </div>
+    <div class="info-item">
+      <span class="label">English Readiness</span>
+      <span class="val bad">Gap Identified</span>
+      <p style="font-size:0.85rem;margin-top:0.4rem;color:#8b949e;">IELTS 6.5 is functional but below the 7.0 threshold for 5 of 11 US schools. This is the single biggest limiting factor. Max must decide whether to retake IELTS before November. If he does not, his US options shrink by nearly half.</p>
+    </div>
+    <div class="info-item">
+      <span class="label">Destination Preference</span>
+      <span class="val warn">US-First, HK Backup</span>
+      <p style="font-size:0.85rem;margin-top:0.4rem;color:#8b949e;">Max's list is 12 US schools vs 4 HK choices, suggesting the US is the primary target. HK serves as geographic and financial insurance. The 2 Australian schools are further backup. This hierarchy is healthy but means the IELTS gap is even more critical.</p>
+    </div>
+    <div class="info-item">
+      <span class="label">Program Diversity</span>
+      <span class="val warn">Broad</span>
+      <p style="font-size:0.85rem;margin-top:0.4rem;color:#8b949e;">Max's US interests span business (F&amp;M, Rhodes), general sciences (Rochester, UW Seattle), and large public universities (UW-Madison, Rutgers, Texas A&amp;M). HK interests are split between sports science (CUHK, PolyU) and finance (CityU). This breadth is fine but suggests Max has not yet narrowed his academic direction.</p>
+    </div>
+    <div class="info-item">
+      <span class="label">Timeline Pressure</span>
+      <span class="val warn">Manageable</span>
+      <p style="font-size:0.85rem;margin-top:0.4rem;color:#8b949e;">The most urgent deadline is November 1 (ED1 + many EA rounds). Max needs to finalize his Common App essay, secure teacher recommendations, and send SAT/IELTS scores by mid-October. The IELTS retake decision must be made immediately — the latest test date that yields results before Nov 1 is approximately early October.</p>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 10: ACTION PLAN ==================== -->
+  <h2 id="action">10. Action Plan</h2>
+  <div class="uni-card match">
+    <h3>Phase 1: September to Early October — Preparation</h3>
+    <table>
+      <thead><tr><th>Task</th><th>Deadline</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Decide on IELTS retake</td><td>Immediate</td><td>Book the earliest available test. Must receive results before Nov 1 for ED1/EA. Target 7.0 overall.</td></tr>
+        <tr><td>Draft Common App personal essay</td><td>Oct 1</td><td>650 words. Use the admissions-essay-builder skill for human-voiced editing.</td></tr>
+        <tr><td>Request teacher recommendations (2)</td><td>Oct 1</td><td>Choose teachers who know Max well. Provide them with the Common App recommender link.</td></tr>
+        <tr><td>Counselor recommendation + transcript</td><td>Oct 1</td><td>Request predicted IB grades from the school counselor. Ensure counselor has the Common App School Report form.</td></tr>
+        <tr><td>Finalize ED1 vs EA decision</td><td>Oct 15</td><td>Must decide before Nov 1. ED1 Rochester only if IELTS 7.0 achieved. Otherwise, EA-only strategy.</td></tr>
+        <tr><td>Register for CSS Profile (if applying for aid)</td><td>Oct 15</td><td>Required by WashU, Vanderbilt, F&amp;M, Rochester for need-based aid. Not all schools require it.</td></tr>
+        <tr><td>Send SAT scores via College Board</td><td>Oct 20</td><td>Send to all Common App schools. SAT 1400 is a strong score for matches and safeties.</td></tr>
+        <tr><td>Send IELTS scores via British Council</td><td>Oct 20</td><td>Send to all schools. If retaking, send updated scores as soon as available.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="uni-card match">
+    <h3>Phase 2: November 1 to December 15 — Early Rounds</h3>
+    <table>
+      <thead><tr><th>Task</th><th>Deadline</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Submit ED1 application (if IELTS 7.0)</td><td>Nov 1</td><td>Rochester ED1. Binding. Can only apply to one ED1 school.</td></tr>
+        <tr><td>Submit EA applications</td><td>Nov 1</td><td>UW-Madison, Rutgers, Rhodes (priority scholarship deadline). All non-binding.</td></tr>
+        <tr><td>Submit UW Seattle application</td><td>Nov 15</td><td>UW Seattle EA deadline is Nov 15.</td></tr>
+        <tr><td>Submit HK Non-JUPAS: CUHK</td><td>Nov 15</td><td>CUHK Non-JUPAS early round. Direct application via CUHK portal.</td></tr>
+        <tr><td>Submit HK Non-JUPAS: PolyU</td><td>Nov 15</td><td>PolyU Non-JUPAS early round. Direct application via PolyU portal.</td></tr>
+        <tr><td>Submit HK Non-JUPAS: CityU</td><td>Nov 15</td><td>CityU Non-JUPAS early round. Direct application via CityU portal.</td></tr>
+        <tr><td>Early decision result (ED1)</td><td>~Dec 15</td><td>If admitted: withdraw all other applications. If deferred: move to RD pool. If denied: pivot to ED2 strategy.</td></tr>
+        <tr><td>Early action results (EA)</td><td>Dec–Jan</td><td>Non-binding. Can accept, defer, or decline. Use EA acceptances as a "floor" while waiting for RD.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="uni-card match">
+    <h3>Phase 3: January to March — Regular Decision + ED2</h3>
+    <table>
+      <thead><tr><th>Task</th><th>Deadline</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Submit ED2 application (if deferred/denied ED1)</td><td>Jan 1</td><td>If Rochester ED1 was denied, consider if any ED2 schools are on the list. F&amp;M offers ED2.</td></tr>
+        <tr><td>Submit RD applications (all remaining US)</td><td>Jan 1</td><td>WashU, Vanderbilt, Texas A&amp;M, U of Houston, UC System (Nov 30), F&amp;M (if not ED2), Rhodes (if not EA).</td></tr>
+        <tr><td>Submit FAFSA (if applicable)</td><td>Jan 1</td><td>FAFSA is for US citizens/permanent residents. International students typically do not file FAFSA but may need it for some aid.</td></tr>
+        <tr><td>Submit Australian applications (backup)</td><td>Jan 31</td><td>University of Sydney and University of Melbourne. Direct application or via agent.</td></tr>
+        <tr><td>RD decisions released</td><td>Mar–Apr</td><td>Compare offers, financial aid packages, and make final decision by May 1 (US National College Decision Day).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="uni-card match">
+    <h3>Phase 4: April to May — Decision</h3>
+    <table>
+      <thead><tr><th>Task</th><th>Deadline</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Compare all offers</td><td>Apr 15</td><td>Weigh academic fit, financial aid, location, program quality. Create a comparison spreadsheet.</td></tr>
+        <tr><td>National College Decision Day (US)</td><td>May 1</td><td>Accept one US offer and pay enrollment deposit. Decline all others.</td></tr>
+        <tr><td>HK university acceptance deadline</td><td>May–Jun</td><td>HK universities typically require deposit by late May or June. Check each university's specific deadline.</td></tr>
+        <tr><td>Final IB exams</td><td>May</td><td>Must achieve final IB scores that meet the conditional offer requirements. HK offers are conditional on final IB results.</td></tr>
+        <tr><td>IB results released</td><td>Jul 5</td><td>Send final IB scores to accepted university. If scores fall below conditional offer, contact the university immediately.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== SECTION 11: APPLICATION LOGISTICS ==================== -->
+  <h2 id="logistics">11. Application Logistics</h2>
+
+  <div class="hero">
+    <h3>How many application systems does Max need? 4 platforms + 4 HK portals = 8 logins</h3>
+    <p>Max's 16 choices are spread across <strong>4 distinct application platforms</strong> and <strong>4 separate HK university portals</strong>. The good news: <strong>10 of 12 US schools</strong> can be submitted through a single Common App account. The UC System, Cal State Apply, and the 4 Hong Kong choices each require their own separate logins. The CityU-Columbia Joint Degree has its own portal on Columbia's site.</p>
+  </div>
+
+  <h3>Application Systems Overview — All 14 Schools</h3>
+  <table>
+    <thead><tr><th>System</th><th>Portal</th><th>Max's Schools</th><th>Count</th><th>Key Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Common App</strong></td>
+        <td><a href="https://www.commonapp.org" target="_blank">commonapp.org</a></td>
+        <td>WashU, Vanderbilt, UW-Madison, F&amp;M, Rutgers, UW Seattle, Rochester, Rhodes, Texas A&amp;M, U of Houston</td>
+        <td><strong>10 schools</strong></td>
+        <td>One account, one personal essay (650 words), one set of recommendations. Each school may add supplemental questions. Texas A&amp;M and U of Houston also accept <a href="https://www.applytexas.org" target="_blank">ApplyTexas</a> as an alternative, but Common App is simpler — use Common App for all 10.</td>
+      </tr>
+      <tr>
+        <td><strong>2. UC Application</strong></td>
+        <td><a href="https://apply.universityofcalifornia.edu" target="_blank">apply.universityofcalifornia.edu</a></td>
+        <td>UC System (all campuses Max applies to)</td>
+        <td><strong>1 system</strong></td>
+        <td><strong>Not on Common App.</strong> One application covers all UC campuses — pay $95 per campus. Opens Aug 1, <strong>deadline Nov 30</strong> (earlier than most RD). Requires 4 Personal Insight essays (350 words each, from 8 prompts). No letters of recommendation. Test-blind — SAT/ACT not reviewed.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Cal State Apply</strong></td>
+        <td><a href="https://www2.calstate.edu/apply" target="_blank">calstate.edu/apply</a></td>
+        <td>Cal Poly SLO</td>
+        <td><strong>1 school</strong></td>
+        <td><strong>Not on Common App.</strong> Fee: $70. <strong>Deadline Dec 1</strong>. No essays, no letters of recommendation. Test-blind (CSU system). Major-specific admission — apply directly to a program. IB accepted.</td>
+      </tr>
+      <tr>
+        <td><strong>4. CUHK Portal</strong></td>
+        <td><a href="https://www.admission.cuhk.edu.hk/application" target="_blank">admission.cuhk.edu.hk</a></td>
+        <td>CUHK (Non-JUPAS)</td>
+        <td><strong>1 school</strong></td>
+        <td>Direct application. Fee: HK$500. Separate account from Common App. Accepts predicted IB grades. Conditional offer system.</td>
+      </tr>
+      <tr>
+        <td><strong>5. PolyU Portal</strong></td>
+        <td><a href="https://www.polyu.edu.hk/admission/" target="_blank">polyu.edu.hk/admission</a></td>
+        <td>PolyU (Non-JUPAS)</td>
+        <td><strong>1 school</strong></td>
+        <td>Direct application via PolyU eAdmission. Fee: HK$450. Separate account. Conditional offer system.</td>
+      </tr>
+      <tr>
+        <td><strong>6. CityU Portal</strong></td>
+        <td><a href="https://www.sgs.cityu.edu.hk/admission/" target="_blank">sgs.cityu.edu.hk</a></td>
+        <td>CityU Finance (Non-JUPAS)</td>
+        <td><strong>1 school</strong></td>
+        <td>Direct application via CityU Online Application. Fee: HK$300-$500. Separate account. Conditional offer system.</td>
+      </tr>
+      <tr>
+        <td><strong>7. Columbia GS Portal</strong></td>
+        <td><a href="https://admissions.gs.columbia.edu/apply/?pk=hk4" target="_blank">admissions.gs.columbia.edu</a></td>
+        <td>CityU + Columbia Joint Degree</td>
+        <td><strong>1 program</strong></td>
+        <td><strong>NOT on Common App.</strong> Fee: US$80. <strong>Deadline Jan 2</strong>. Joint admissions committee (Columbia + CityUHK). Requires SAT/ACT, personal essay, 2 recommendations, English interview. Separate from CityU Non-JUPAS application.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-teal">
+    <h4>Bottom line: Start with Common App — it covers 10 of 14 schools</h4>
+    <p>Max should create his <a href="https://www.commonapp.org" target="_blank">Common App</a> account first (opens Aug 1). He can add all 10 Common App schools to one application, write one 650-word personal essay, and request teacher/counselor recommendations once. The <a href="https://apply.universityofcalifornia.edu" target="_blank">UC Application</a> is the second system (also opens Aug 1, but deadline Nov 30 — earlier). The 3 HK portals are independent and can be done in parallel. None of the HK portals conflict with US ED/EA timelines.</p>
+  </div>
+
+  <div class="callout callout-yellow">
+    <h4>UC Application deadline (Nov 30) is the tightest bottleneck</h4>
+    <p>The UC Application must be submitted by <strong>November 30</strong> — the same window as ED1 (Nov 1) and EA (Nov 1-15). Max must prioritize the UC essays (4 × 350 words) in October alongside his Common App essay. Unlike Common App, UC does not accept letters of recommendation or SAT scores. The UC Personal Insight questions are completely different from the Common App essay prompts — Max cannot reuse his Common App essay for UC.</p>
+  </div>
+
+  <h3>Detailed Logistics — United States (Common App + UC Application)</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Platform</td><td><a href="https://www.commonapp.org" target="_blank">Common App</a> — all 11 US schools accept it. UC System uses its own <a href="https://apply.universityofcalifornia.edu" target="_blank">UC Application</a> (separate portal, opens Aug 1, deadline Nov 30).</td></tr>
+      <tr><td>Application Fee</td><td>$0-$95 per school. Total for all 11 US schools: approximately $700-$800. Fee waivers available for students with financial need via Common App.</td></tr>
+      <tr><td>SAT Scores</td><td>Sent via <a href="https://collegereadiness.collegeboard.org" target="_blank">College Board</a>. Cost: $12 per school. Send SAT 1400 to all schools. UC System does NOT accept SAT scores (test-blind).</td></tr>
+      <tr><td>IELTS Scores</td><td>Sent via <a href="https://www.ielts.org" target="_blank">British Council / IELTS</a>. Cost: ~$25 per school. Send to all schools (or updated scores if retaking). Must send official scores.</td></tr>
+      <tr><td>Transcript</td><td>Submitted by school counselor via Common App School Report. Must include predicted IB grades.</td></tr>
+      <tr><td>Teacher Recommendations</td><td>2 required. Submitted via Common App by teachers. Choose one humanities/English teacher and one science/math teacher.</td></tr>
+      <tr><td>Counselor Recommendation</td><td>1 required. Submitted via Common App by school counselor. Includes School Profile, transcript, and counselor's letter.</td></tr>
+      <tr><td>Personal Essay</td><td>650 words, submitted via Common App. Same essay goes to all Common App schools.</td></tr>
+      <tr><td>Supplemental Essays</td><td>WashU, Vanderbilt, Rochester may require supplemental essays. Check each school's Common App section. Most public universities (UW-Madison, Rutgers, Texas A&amp;M, U of Houston) do NOT require supplemental essays.</td></tr>
+      <tr><td>CSS Profile</td><td>Required by private schools (WashU, Vanderbilt, F&amp;M, Rochester, Rhodes) for need-based financial aid. Submit via <a href="https://cssprofile.collegeboard.org" target="_blank">College Board CSS Profile</a>.</td></tr>
+      <tr><td>Financial Aid (International)</td><td>International students are NOT eligible for US federal aid (FAFSA). Need-based aid from private universities is available but limited. Merit scholarships are more accessible — check each school's merit aid page.</td></tr>
+      <tr><td>Predicted vs Final Grades</td><td>US universities use predicted IB grades for admission decisions. Admission is typically unconditional — if Max is admitted and enrolls, he must still send final IB scores but a slight dip usually does not rescind the offer (unlike HK conditional offers).</td></tr>
+      <tr><td>Visa (F-1)</td><td>After accepting a US offer and paying the enrollment deposit, Max will receive an I-20 form from the university. He then applies for an F-1 student visa at a US embassy/consulate. Requires proof of funds for one year of study.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Detailed Logistics — Hong Kong (3 Separate Portals)</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Platform</td><td>Each HK university has its own portal. No Common App. Apply directly to each university separately.</td></tr>
+      <tr><td>CUHK Application</td><td><a href="https://www.admission.cuhk.edu.hk/application" target="_blank">CUHK Online Application System</a>. Fee: HK$500. Non-JUPAS deadline: early Nov (main round).</td></tr>
+      <tr><td>PolyU Application</td><td><a href="https://www.polyu.edu.hk/admission/" target="_blank">PolyU eAdmission</a>. Fee: HK$450. Non-JUPAS deadline: mid-Nov (main round).</td></tr>
+      <tr><td>CityU Application</td><td><a href="https://www.sgs.cityu.edu.hk/admission/" target="_blank">CityU Online Application</a>. Fee: HK$300-$500. Non-JUPAS deadline: early Nov (main round).</td></tr>
+      <tr><td>IELTS</td><td>All 3 HK universities accept IELTS 6.0-6.5 for Non-JUPAS. Max's 6.5 is sufficient for all HK schools on his list.</td></tr>
+      <tr><td>Predicted vs Final Grades</td><td><strong>HK offers are conditional.</strong> Max receives a conditional offer based on predicted IB grades. If his final IB scores fall below the condition, the offer may be withdrawn. This is different from the US system where offers are typically unconditional.</td></tr>
+      <tr><td>Visa</td><td>Student visa (student label) applied for via the Hong Kong Immigration Department through the university. The university sponsors the visa application. Processing takes 6-8 weeks. No interview required.</td></tr>
+      <tr><td>Documents Required</td><td>IB predicted grades (from school), IELTS certificate, passport copy, personal statement, recommendation letter (1-2), extracurricular records (especially relevant for sports science programs at CUHK/PolyU).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cost Summary</h3>
+  <table>
+    <thead><tr><th>Category</th><th>Est. Cost (USD)</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>US application fees (12 schools)</td><td>~$770-$870</td><td>$0 (U of Houston) to $95 (Rutgers) per school</td></tr>
+      <tr><td>HK application fees (3 schools)</td><td>~$160</td><td>HK$300-$500 per school (~$40-$65 USD each)</td></tr>
+      <tr><td>SAT score sends</td><td>~$120</td><td>$12 x 10 Common App schools (minus UC System + Cal Poly SLO which are test-blind)</td></tr>
+      <tr><td>IELTS score sends</td><td>~$300</td><td>~$25 x 12 schools (including HK + Australia)</td></tr>
+      <tr><td>IELTS retake (if planned)</td><td>~$260</td><td>IELTS test fee</td></tr>
+      <tr><td>CSS Profile</td><td>$25 (first school) + $16 each</td><td>~$89 for 5 private schools (Rochester, WashU, Vanderbilt, F&amp;M, Rhodes)</td></tr>
+      <tr><td><strong>Total estimated</strong></td><td><strong>~$1,700-$2,000</strong></td><td>Excludes deposit and visa fees</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-yellow">
+    <h4>UC System deadline is November 30 — earlier than most RD deadlines</h4>
+    <p>The UC Application portal opens August 1 and closes November 30. This is well before the January 1 RD deadline at most other schools. Max must prioritize UC applications in November alongside his EA applications. The UC system is test-blind — SAT scores are NOT reviewed, so Max's IB grades carry full weight.</p>
+  </div>
+
+  <!-- ==================== SECTION 12: TENNIS & ATHLETIC SCHOLARSHIP ==================== -->
+  <h2 id="tennis">12. Tennis &amp; Athletic Scholarship Opportunity</h2>
+
+  <p class="lead">Max is a ranked junior tennis player competing at a high level, with multiple tournament wins. This section maps each US school on his list to its NCAA tennis program, identifies where athletic scholarships are possible, and outlines how Max should contact coaches to be considered for recruitment and athletic financial aid.</p>
+
+  <div class="callout callout-red">
+    <h4>Critical: Only 6 of 12 US schools can offer Max athletic tennis scholarship money</h4>
+    <p>Three groups emerged from research:</p>
+    <ul style="margin:0.5rem 0 0 1.2rem; font-size:0.9rem;">
+      <li><strong style="color:#f87171;">6 D1 schools (athletic scholarships possible):</strong> Vanderbilt, UW-Madison, UW Seattle, Texas A&amp;M, UC Berkeley, <strong>Cal Poly SLO (NEW)</strong>. These are the priority targets for athletic money.</li>
+      <li><strong style="color:#fbbf24;">4 D3 schools (NO athletic scholarships):</strong> WashU, Franklin &amp; Marshall, Rochester, Rhodes. D3 rules prohibit athletic scholarships &mdash; but a tennis coach's support can still boost admissions at academically elite D3 schools.</li>
+      <li><strong style="color:#f87171;">2 schools with NO men's tennis program at all:</strong> Rutgers-New Brunswick (men's tennis <a href="https://scarletknights.com/news/2006/7/14/Rutgers_Athletics_Eliminates_Six_Sports" target="_blank">eliminated in 2006 budget cuts</a>) and University of Houston (only sponsors women's tennis &mdash; see <a href="https://uhcougars.com/sports/womens-tennis" target="_blank">Houston tennis = women's only</a>). No tennis opportunity at these two schools.</li>
+    </ul>
+  </div>
+
+  <h3>Men's Tennis Programs at All 12 US Schools</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">School</th>
+        <th>Men's Tennis?</th>
+        <th>NCAA Div</th>
+        <th>Conference</th>
+        <th>ITA Rank<br><span style="font-weight:400;font-size:0.75rem;color:#8b949e;">Final 2026</span></th>
+        <th>Head Coach &amp; Email</th>
+        <th>Athletic $ ?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="https://washubears.com/sports/mens-tennis" target="_blank">WashU</a></td><td>Yes</td><td>D3</td><td>UAA</td><td style="color:#00d4aa;font-weight:600">#13</td><td>Roger Follmer<br><code>follmer@wustl.edu</code></td><td style="color:#f87171">No (D3)</td></tr>
+      <tr><td><a href="https://vucommodores.com/sports/mten" target="_blank">Vanderbilt</a></td><td>Yes</td><td>D1</td><td>SEC</td><td style="color:#00d4aa;font-weight:600">#23</td><td>Scott Brown<br><code>scott.brown@vanderbilt.edu</code></td><td style="color:#00d4aa">Yes</td></tr>
+      <tr><td><a href="https://uwbadgers.com/sports/mens-tennis" target="_blank">UW-Madison</a></td><td>Yes</td><td>D1</td><td>Big Ten</td><td style="color:#00d4aa;font-weight:600">#34</td><td>Danny Westerman<br><code>DBW@athletics.wisc.edu</code></td><td style="color:#00d4aa">Yes</td></tr>
+      <tr><td><a href="https://godiplomats.com/sports/mens-tennis" target="_blank">Franklin &amp; Marshall</a></td><td>Yes</td><td>D3</td><td>Centennial</td><td style="color:#00d4aa;font-weight:600">#45</td><td>Bruce Myers<br><code>bmyers@fandm.edu</code></td><td style="color:#f87171">No (D3)</td></tr>
+      <tr><td><a href="https://scarletknights.com/news/2006/7/14/Rutgers_Athletics_Eliminates_Six_Sports" target="_blank">Rutgers–New Brunswick</a></td><td style="color:#f87171"><strong>No men's team</strong></td><td>—</td><td>—</td><td style="color:#8b949e">N/A</td><td>— (eliminated 2006)</td><td style="color:#8b949e">N/A</td></tr>
+      <tr><td><a href="https://gohuskies.com/sports/mens-tennis" target="_blank">UW Seattle</a></td><td>Yes</td><td>D1</td><td>Big Ten</td><td style="color:#8b949e">Unranked</td><td>Rahim Esmail<br><code>rwesmail@uw.edu</code></td><td style="color:#00d4aa">Yes</td></tr>
+      <tr><td><a href="https://uofrathletics.com/sports/mens-tennis" target="_blank">Rochester</a></td><td>Yes</td><td>D3</td><td>UAA</td><td style="color:#00d4aa;font-weight:600">#59</td><td>Matt Nielsen<br><code>mnielsen@sports.rochester.edu</code></td><td style="color:#f87171">No (D3)</td></tr>
+      <tr><td><a href="https://rhodeslynx.com/sports/mens-tennis" target="_blank">Rhodes College</a></td><td>Yes</td><td>D3</td><td>SAA</td><td style="color:#00d4aa;font-weight:600">#60</td><td>Tyler Cempre<br><code>cempret@rhodes.edu</code></td><td style="color:#f87171">No (D3)</td></tr>
+      <tr><td><a href="https://12thman.com/sports/mens-tennis" target="_blank">Texas A&amp;M</a></td><td>Yes</td><td>D1</td><td>SEC</td><td style="color:#00d4aa;font-weight:600">#11</td><td>Steve Denton<br><code>sdenton@athletics.tamu.edu</code></td><td style="color:#00d4aa">Yes</td></tr>
+      <tr><td><a href="https://uhcougars.com/sports/womens-tennis" target="_blank">University of Houston</a></td><td style="color:#f87171"><strong>No men's team</strong></td><td>—</td><td>—</td><td style="color:#8b949e">N/A</td><td>— (women's only)</td><td style="color:#8b949e">N/A</td></tr>
+      <tr><td><a href="https://calbears.com/sports/mens-tennis" target="_blank">UC Berkeley (Cal)</a></td><td>Yes</td><td>D1</td><td>ACC</td><td style="color:#00d4aa;font-weight:600">#35</td><td>Kris Kwinta<br><code>kkwinta@berkeley.edu</code></td><td style="color:#00d4aa">Yes</td></tr>
+      <tr><td><a href="https://gopoly.com/sports/mens-tennis" target="_blank">Cal Poly SLO</a></td><td>Yes</td><td>D1</td><td>Big West</td><td style="color:#8b949e">Unranked<br><span style="font-size:0.72rem">(peaked #55)</span></td><td>Nick Carless<br><code>ncarless@calpoly.edu</code></td><td style="color:#00d4aa">Yes</td></tr>
+    </tbody>
+  </table>
+  <p style="color:#8b949e;font-size:0.78rem;">Sources: ITA Year-End Rankings <a href="https://colleges.wearecollegetennis.com/rankings?type=national&gender=M&divisionType=DIV1&matchFormat=TEAM&season=2025-26&date=2026-05-20" target="_blank" style="color:#58a6ff;">D1 May 20</a> &amp; <a href="https://colleges.wearecollegetennis.com/rankings?type=national&gender=M&divisionType=DIV3&matchFormat=TEAM&season=2025-26&date=2026-05-27" target="_blank" style="color:#58a6ff;">D3 May 27</a>, 2026. Coach emails from each school's official athletics staff directory (verified Sept 2026). Note: for the UC System application, Max may target multiple UC campuses — UC Berkeley shown here as the representative D1 men's tennis program. UCLA also sponsors D1 men's tennis (Big Ten Conference); UC Santa Cruz competes in D3 (no athletic money). Other mid-tier UCs (San Diego, Davis, Irvine, Santa Barbara) all sponsor D1 men's tennis in the Big West Conference. Cal Poly SLO peaked at ITA #55 on Feb 19, 2026 but fell outside the top 75 by season's end. UW Seattle was briefly ranked #64 early in the season.</p>
+
+  <div class="callout callout-yellow">
+    <h4>About "Pro-Level" — Be Honest About the Level</h4>
+    <p>Recruiting coaches will distinguish between (a) a true ATP-ranked pro, (b) an ITF Junior ranked player, (c) a national-top junior in a country, and (d) a top-ranked city/club junior. The first two open doors at every D1 program; the latter two land you on recruiting lists but typically need more visibility. Max needs:</p>
+    <ul style="margin:0.3rem 0 0 1.2rem; font-size:0.9rem;">
+      <li><strong>A verified UTR rating</strong> (Universal Tennis Rating) — see benchmarks below. This is the global metric coaches use.</li>
+      <li><strong>An ITF Junior / WTN ranking</strong> if he has played internationally. If not, prioritize signing up for ITF Junior tournaments in the next 6-12 months to get on coach radars.</li>
+      <li><strong>A highlight video</strong> (5-8 min, singles points + technique, YouTube unlisted link).</li>
+      <li><strong>Tournament results</strong> with dates and any ITF/UTR/ATP points listed where applicable.</li>
+    </ul>
+  </div>
+
+  <!-- Cal Poly SLO Tennis Spotlight -->
+  <div class="callout callout-yellow" style="margin-top:1rem;">
+    <h4>Cal Poly SLO Tennis &mdash; D1 Big West (Added Sept 2026)</h4>
+    <p style="font-size:0.9rem;"><strong>Head Coach Nick Carless</strong> (<a href="mailto:ncarless@calpoly.edu">ncarless@calpoly.edu</a>) &mdash; 15th season, one of Cal Poly's longest-tenured coaches. Assistant: Jurgen De Jager (<a href="mailto:jdejager@calpoly.edu">jdejager@calpoly.edu</a>). Official athletics: <a href="https://gopoly.com/sports/mens-tennis" target="_blank">gopoly.com/sports/mens-tennis</a>.</p>
+    <ul style="margin:0.3rem 0 0 1.2rem;font-size:0.88rem;">
+      <li><strong>Division:</strong> NCAA Division I, Big West Conference</li>
+      <li><strong>2026 Season:</strong> 15-9 overall, reached Big West Championship. Coach Carless rebuilding after an 8-15 season &mdash; roster has 5 freshmen, creating recruitment opportunity.</li>
+      <li><strong>Roster:</strong> 12 players. Team WTN average: 12.14. Roster includes international players (Israel, Belgium, Netherlands, South Africa) &mdash; open to international recruits.</li>
+      <li><strong>Est. athletic aid per athlete:</strong> ~$14,966/year. Equivalency sport &mdash; partial scholarships are the norm.</li>
+      <li><strong>Facilities:</strong> Ronca Tennis Center (on-campus). Suburban campus in San Luis Obispo, CA &mdash; premium tennis weather year-round.</li>
+      <li><strong>Recruitment window:</strong> Coach Carless is actively rebuilding &mdash; this is a good time to reach out. 5 of 11 players from last year's squad departed, bringing in 5 freshmen. Roster turnover means spots are available for 2027 recruits.</li>
+    </ul>
+  </div>
+
+  <div class="hero">
+    <h3>Strategic Recommendation</h3>
+    <p><strong>Focus athletic recruitment outreach on the 6 D1 schools with men's tennis:</strong> Vanderbilt (SEC), UW-Madison (Big Ten), UW Seattle (Big Ten), Texas A&amp;M (SEC), UC Berkeley (ACC), Cal Poly SLO (Big West). Email the head coach directly at each school &mdash; see the template below.</p>
+    <p><strong>For the 4 D3 schools</strong> (WashU, F&amp;M, Rochester, Rhodes), still email the coach. D3 coaches cannot offer athletic money, but a "recruited athlete" designation meaningfully improves admission odds at academically elite D3 schools &mdash; coaches submit support lists to admissions.</p>
+    <p><strong>For Rutgers-NB and Houston:</strong> No tennis opportunity. These remain on the academic list only &mdash; Max could play club tennis (intramural) if he attends.</p>
+  </div>
+
+  <h3>NCAA D1 Scholarship Rules (2025-26 and Beyond)</h3>
+  <p>Men's tennis at the D1 level is an <strong>equivalency sport</strong>, meaning coaches split a scholarship pool across multiple players rather than giving full rides. The recent <a href="https://www.ncaa.org/news/2025/6/23/media-center-di-board-of-directors-formally-adopts-changes-to-roster-limits.aspx" target="_blank">House v. NCAA settlement</a> (effective 2025-26) adds revenue-sharing and roster limits:</p>
+  <ul>
+    <li><strong>Roster limit:</strong> 10 men per D1 program (formerly unlimited). Coaches must protect their top 10 — fewer walk-on spots but more concentrated scholarship money per player.</li>
+    <li><strong>Scholarship split:</strong> Coaches can divide scholarship money among the 10 roster spots. Most men's tennis players receive <strong>partial scholarships (30-80%)</strong>, with full rides reserved for top recruits. A handful of players may be walk-ons (no athletic aid).</li>
+    <li><strong>Revenue sharing:</strong> Beginning 2025-26, D1 schools can share up to ~$20.5M/year in revenue with athletes across all sports, including tennis players at major programs like Vanderbilt, Texas A&amp;M, and Cal.</li>
+    <li><strong>Old rule (replaced):</strong> Men's tennis previously had 4.5 "equivalency" scholarships to split. The new system gives coaches more flexibility but tighter roster caps.</li>
+    <li><strong>Benchmark:</strong> Vanderbilt reports average athletic aid per men's tennis player of ~$57,000/year — significant, but typically not a full ride.</li>
+  </ul>
+
+  <h3>UTR (Universal Tennis Rating) — What Coaches Look At</h3>
+  <p>UTR is the global 1.00-16.50 rating system used by every college tennis program to evaluate recruits. Max needs a verified UTR profile as soon as possible. Coaches will ask for his UTR before any further conversation.</p>
+
+  <div class="info-grid">
+    <div class="info-item">
+      <span class="label">UTR 1.00 - 8.00</span>
+      <span class="val">Beginner to club level. Below D1 recruiting radar.</span>
+    </div>
+    <div class="info-item">
+      <span class="label">UTR 9.00 - 10.50</span>
+      <span class="val">Strong high-school junior. Lower D3 / lower D2 level.</span>
+    </div>
+    <div class="info-item">
+      <span class="label">UTR 11.00 - 12.00</span>
+      <span class="val warn">D1 men's roster benchmark. Walk-on or partial-scholarship range at most D1 programs.</span>
+    </div>
+    <div class="info-item">
+      <span class="label">UTR 12.50 - 13.50</span>
+      <span class="val good">D1 starter range. Top-50 D1 programs will recruit at this level with major scholarships.</span>
+    </div>
+    <div class="info-item">
+      <span class="label">UTR 14.00+</span>
+      <span class="val good">Top D1 / pro-transition range. Vanderbilt, Texas A&amp;M, Cal will offer full rides.</span>
+    </div>
+    <div class="info-item">
+      <span class="label">Max's action</span>
+      <span class="val warn">Get a verified UTR profile ASAP at <a href="https://www.utrsports.net" target="_blank">utrsports.net</a>. Play UTR-sanctioned events; results from ITF/ATP auto-populate UTR.</span>
+    </div>
+  </div>
+
+  <div class="callout callout-yellow">
+    <h4>China-Based Player? Read This First: UTR vs CTJ Ranking</h4>
+    <p>Max is based in mainland China, where the <strong>CTJ (China Tennis Junior)</strong> system is the official national ranking. This is separate from UTR, and the two systems do <strong>not</strong> share data. Here's what matters:</p>
+    <table style="margin: 0.75rem 0; font-size: 0.85rem;">
+      <thead>
+        <tr><th style="width:25%">System</th><th>What It Is</th><th>Who Looks At It</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CTJ</strong> (China Tennis Junior)</td>
+          <td>CTA's official junior ranking for mainland China. Covers U12-U18. Tiers: A (national, 1,200 pts winner), B (provincial, 600 pts), C (city/open, 200 pts). Rolling 52-week, best 8 tournaments. <a href="https://wangquctjchaxunjfen.com.cn/" target="_blank">CTJ points lookup</a>.</td>
+          <td style="color:#fbbf24;">Chinese Tennis Association, provincial teams, domestic selection. <strong style="color:#f87171;">NOT looked at by US college coaches.</strong></td>
+        </tr>
+        <tr>
+          <td><strong>CTN</strong> (China Tennis Number)</td>
+          <td>A 10-level skill rating (CTN1 = international elite, CTN10 = beginner) administered by the CTA. Equivalent to a general self-assessment test, not a competition ranking. <a href="https://www.sport.gov.cn:8443/n315/n20001395/c20025517/part/20025768.pdf" target="_blank">Official CTN standards (PDF)</a>.</td>
+          <td style="color:#fbbf24;">Domestic use only. Not relevant for US recruiting.</td>
+        </tr>
+        <tr>
+          <td><strong>UTR</strong> (Universal Tennis Rating)</td>
+          <td>Global 1.00-16.50 scale. Free to create a profile at <a href="https://www.utrsports.net" target="_blank">utrsports.net</a>. Available in 130+ countries including mainland China. Verified events already exist in China (e.g., Shanghai academies hosting UTR-rated tournaments).</td>
+          <td style="color:#00d4aa;"><strong>EVERY US college coach.</strong> This is the only number that matters for recruiting.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 0.75rem;"><strong style="color:#f87171;">The critical gap:</strong> CTJ tournament results do <strong>NOT</strong> automatically flow into UTR. Only UTR-verified events count toward a Verified UTR rating. ITF junior tournament results DO auto-populate UTR.</p>
+    <p style="margin-top: 0.5rem;"><strong style="color:#00d4aa;">What Max must do:</strong></p>
+    <ol style="margin: 0.25rem 0 0 1.2rem; font-size: 0.88rem;">
+      <li><strong>Search his name on UTR first</strong> — if he has played any ITF junior events, results may already be in the system and he may have a projected UTR.</li>
+      <li><strong>Create a free UTR profile</strong> at <a href="https://app.utrsports.net/join" target="_blank">app.utrsports.net/join</a>. Even with zero verified results, he gets an estimated rating.</li>
+      <li><strong>Play UTR-verified events in China</strong> — verified tournaments exist (found in Shanghai; check for Chengdu-area events). These are the only matches that build a Verified UTR.</li>
+      <li><strong>Play ITF Junior tournaments</strong> — these feed UTR automatically and carry the most weight with D1 coaches.</li>
+      <li><strong>In coach emails</strong>: Mention his CTJ city/provincial ranking and tournament wins as supporting context, but lead with UTR. Coaches understand international players may not have full verified UTR profiles yet.</li>
+    </ol>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem;">Max can also enter match results manually if <em>both</em> players have UTR accounts — but these create a <strong>non-verified</strong> UTR (no blue checkmark), which carries less weight. Verified UTR from sanctioned events is the gold standard.</p>
+  </div>
+
+  <h3>How to Contact Coaches — Email Template</h3>
+  <p>Athletes can email coaches <strong>anytime</strong> — NCAA rules restrict only <em>coach-initiated</em> contact (no coach calls/emails to players before June 15 after sophomore year), but Max can reach out first at any point. For 2027 entry, Max should email coaches <strong>now (September 2026)</strong>. Send an update every 4-6 weeks with new tournament results.</p>
+  <p>Each email should include: a 1-paragraph intro, UTR/ranking, recent tournament results, highlight video link, academic profile (IB predicted, SAT, IELTS), upcoming schedule, and a clear ask (unofficial visit, call, or simply to be added to the recruiting list).</p>
+
+  <div class="summary-box" style="background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.5rem 1.75rem; margin: 1.5rem 0;">
+<pre style="white-space: pre-wrap; word-wrap: break-word; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.85rem; line-height: 1.7; margin: 0;">Subject: Max [Last Name] — 2027 Recruiting Class — Men's Tennis Inquiry
+
+Dear Coach [Last Name],
+
+My name is Max [Last Name], a junior tennis player based in [City, Country].
+I am on track to graduate in 2027 and am very interested in joining the
+men's tennis program at [University Name].
+
+About me as a player:
+- Universal Tennis Rating (UTR): [XX.XX] (verify at utrsports.net)
+- Current ranking: #[X] in [City/Region], [Country]
+- ITF Junior ranking: [if applicable, e.g., #XXX] (or "not yet ranked —
+  planning to play ITF Juniors in [month/year]")
+- Recent tournament results:
+   - [Tournament name, date] — Champion / Finalist / Semifinalist
+   - [Tournament name, date] — Champion / Finalist / Semifinalist
+   - [Tournament name, date] — Champion / Finalist / Semifinalist
+- Highlight video (5 min, singles + technique): [YouTube unlisted link]
+- Upcoming schedule: [list 2-3 upcoming tournaments with dates]
+
+Academic profile:
+- IB Diploma candidate — predicted 34-37 (HL: [subjects]; SL: [subjects])
+- SAT: 1400
+- IELTS: 6.5 (retaking for 7.0 in [month/year])
+- Intended major: [subject]
+
+I would appreciate the opportunity to learn more about [University Name]'s
+men's tennis program, roster needs for fall 2027, and any athletic
+scholarship opportunities. I am available for an unofficial visit to campus
+and can travel on [dates].
+
+Thank you for your time and consideration.
+
+Best regards,
+Max [Last Name]
+[Phone — include country code]
+[Email]
+[City, Country]</pre>
+  </div>
+
+  <h3>NCAA Eligibility Center — Required for D1/D2</h3>
+  <p>To compete at the D1 or D2 level, Max must register with the <a href="https://web3.ncaa.org/ecwr3/" target="_blank">NCAA Eligibility Center</a>. Key points:</p>
+  <ul>
+    <li><strong>Cost:</strong> ~$100 USD for international students (one-time fee).</li>
+    <li><strong>Academic requirements:</strong> 16 core courses, minimum 2.3 GPA (D1) / 2.2 GPA (D2). IB courses count toward core-course requirements — Max must submit his IB transcript to the Eligibility Center for evaluation.</li>
+    <li><strong>SAT/ACT:</strong> <a href="https://www.ncaa.org/eligibility-center/initial-eligibility-requirements/division-i/" target="_blank">No longer mandatory since January 2023</a>. Max's SAT 1400 is helpful context but is not required for D1/D2 eligibility.</li>
+    <li><strong>Amateurism:</strong> Max must maintain amateur status. If he has earned prize money at professional tournaments, this could affect eligibility — review with the Eligibility Center before signing any pro contracts or accepting appearance fees.</li>
+    <li><strong>Timeline:</strong> Register at the start of junior year (i.e. now — September 2026). Final amateurism certification is required before enrolling in fall 2027.</li>
+  </ul>
+
+  <div class="callout callout-yellow">
+    <h4>If Max Has Played Pro Tournaments — Watch Amateurism</h4>
+    <p>If Max has competed in ITF Futures, ATP Challengers, or any event with prize money, his amateur status may be at risk. The NCAA Eligibility Center reviews this case-by-case. Playing "open" prize-money events can trigger a "professional" classification that voids NCAA eligibility. <strong>Before accepting any prize money or signing with an agent, consult the Eligibility Center's amateurism rules.</strong> Up to $10,000/year in prize money is generally permissible under "actual and necessary expenses" exceptions, but documentation is critical.</p>
+  </div>
+
+  <h3>D1 Recruiting Timeline (For 2027 Entry)</h3>
+  <table class="ed-guide-table">
+    <thead><tr><th style="width:24%">When</th><th>What Coaches / Athletes Can Do</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Anytime</strong> (athlete-initiated)</td><td>Max can email coaches, send video, or visit campus unofficially at his own expense. Coaches cannot respond to recruit emails before June 15 after sophomore year, but they receive and track all inquiries.</td></tr>
+      <tr><td><strong>June 15, 2026</strong></td><td>D1/D2 coaches may begin initiating contact with prospects (calls, emails, texts, social media DMs). Max is now in the "open" recruiting window.</td></tr>
+      <tr><td><strong>Aug 1, 2026</strong></td><td>Official visits (school-paid) may begin. Coaches can host Max on a 48-hour official visit — typically a strong signal of recruiting interest.</td></tr>
+      <tr><td><strong>Sept 2026 → Spring 2027</strong></td><td>"Live period" — coaches watch Max play in person at UTR / ITF events. Max should send coaches his tournament schedule in advance.</td></tr>
+      <tr><td><strong>Nov 10-17, 2026</strong></td><td>Early signing period. D1 eliminated the NLI in 2024 — top recruits now sign binding <a href="https://www.ncaa.org/student-athletes/scholarships-and-financial-aid/" target="_blank">financial aid agreements</a> instead. This is the first window.</td></tr>
+      <tr><td><strong>April 2027 onward</strong></td><td>Regular signing period opens. Most tennis recruits sign financial aid agreements here for fall 2027 entry.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-teal">
+    <h4>Recommended Next Steps for Max (September-October 2026)</h4>
+    <ol style="margin:0.3rem 0 0 1.2rem; font-size:0.9rem;">
+      <li><strong>Create a verified UTR profile</strong> at <a href="https://www.utrsports.net" target="_blank">utrsports.net</a>. If Max has played events that feed UTR (ITF, ATP, national-association tournaments), his rating auto-populates. If not, sign up for at least 2 UTR-sanctioned tournaments in the next 3 months.</li>
+      <li><strong>Register with the NCAA Eligibility Center</strong> (~$100) at <a href="https://web3.ncaa.org/ecwr3/" target="_blank">web3.ncaa.org/ecwr3</a>. Submit IB transcript for core-course evaluation.</li>
+      <li><strong>Film a 5-8 minute highlight video</strong>: match-point singles action with clear court visibility, plus a 60-second technique block (serve, forehand, backhand, volley). Upload to YouTube as "unlisted".</li>
+      <li><strong>Email the 5 D1 coaches</strong> listed above using the template, customized per school. Send first contact by October 1, 2026.</li>
+      <li><strong>Email the 4 D3 coaches</strong> (WashU, F&amp;M, Rochester, Rhodes) separately — ask about "recruited athlete" admissions support. Same timeline.</li>
+      <li><strong>Schedule unofficial campus visits</strong> at any D1 school Max is seriously considering. Coaches can meet with him on unofficial visits even before Aug 1 if it is athlete-initiated.</li>
+      <li><strong>Send updates every 4-6 weeks</strong> to all 9 coaches with new tournament results, UTR movements, and academic updates (e.g. new IELTS 7.0 score, new SAT attempt).</li>
+    </ol>
+  </div>
+
+  <div class="callout callout-yellow">
+    <h4>About Title IX and Men's Tennis Disappearances</h4>
+    <p>Men's tennis is one of the most frequently cut sports in US college athletics, especially at state schools under Title IX pressure. Rutgers-New Brunswick cut men's tennis in 2006; Houston has never sponsored men's tennis at the varsity level. This is why only 6 of Max's 12 US schools offer men's tennis at all — and why a tennis-driven application strategy must focus on those 6.</p>
+  </div>
+
+  <!-- ==================== SECTION 13: SOURCES ==================== -->
+  <h2 id="sources">13. Sources &amp; References</h2>
+  <table>
+    <thead><tr><th>Source</th><th>URL</th></tr></thead>
+    <tbody>
+      <tr><td>Common App</td><td><a href="https://www.commonapp.org" target="_blank">commonapp.org</a></td></tr>
+      <tr><td>UC Application Portal</td><td><a href="https://apply.universityofcalifornia.edu" target="_blank">apply.universityofcalifornia.edu</a></td></tr>
+      <tr><td>College Board (SAT/CSS Profile)</td><td><a href="https://collegereadiness.collegeboard.org" target="_blank">collegereadiness.collegeboard.org</a></td></tr>
+      <tr><td>IELTS Official</td><td><a href="https://www.ielts.org" target="_blank">ielts.org</a></td></tr>
+      <tr><td>WashU Admissions</td><td><a href="https://admissions.wustl.edu" target="_blank">admissions.wustl.edu</a></td></tr>
+      <tr><td>Vanderbilt Admissions</td><td><a href="https://www.vanderbilt.edu/admissions/" target="_blank">vanderbilt.edu/admissions</a></td></tr>
+      <tr><td>UW-Madison Admissions</td><td><a href="https://admissions.wisc.edu" target="_blank">admissions.wisc.edu</a></td></tr>
+      <tr><td>Franklin &amp; Marshall Admissions</td><td><a href="https://www.fandm.edu/admissions" target="_blank">fandm.edu/admissions</a></td></tr>
+      <tr><td>Rutgers Admissions</td><td><a href="https://admissions.rutgers.edu" target="_blank">admissions.rutgers.edu</a></td></tr>
+      <tr><td>UW Seattle Admissions</td><td><a href="https://www.washington.edu/admissions/" target="_blank">washington.edu/admissions</a></td></tr>
+      <tr><td>U of Rochester Admissions</td><td><a href="https://enrollment.rochester.edu" target="_blank">enrollment.rochester.edu</a></td></tr>
+      <tr><td>Rhodes College Admissions</td><td><a href="https://www.rhodes.edu/admission-aid" target="_blank">rhodes.edu/admission-aid</a></td></tr>
+      <tr><td>Texas A&amp;M Admissions</td><td><a href="https://admissions.tamu.edu" target="_blank">admissions.tamu.edu</a></td></tr>
+      <tr><td>U of Houston Admissions</td><td><a href="https://www.uh.edu/admissions/" target="_blank">uh.edu/admissions</a></td></tr>
+      <tr><td>CUHK Admissions</td><td><a href="https://www.admission.cuhk.edu.hk" target="_blank">admission.cuhk.edu.hk</a></td></tr>
+      <tr><td>PolyU Admissions</td><td><a href="https://www.polyu.edu.hk/admission/" target="_blank">polyu.edu.hk/admission</a></td></tr>
+      <tr><td>CityU Admissions</td><td><a href="https://www.sgs.cityu.edu.hk/admission/" target="_blank">sgs.cityu.edu.hk/admission</a></td></tr>
+      <tr><td>Cal Poly SLO International Admissions</td><td><a href="https://www.calpoly.edu/admissions/international-student" target="_blank">calpoly.edu/admissions/international-student</a></td></tr>
+      <tr><td>Cal Poly SLO English Requirements</td><td><a href="https://www.calpoly.edu/admissions/international-student/selection-criteria/english-exam-requirements" target="_blank">calpoly.edu &mdash; IELTS 6.5</a></td></tr>
+      <tr><td>CSU Testing Requirements (Test-Blind)</td><td><a href="https://www.calstate.edu/apply/freshman/getting_into_the_csu/Pages/testing-requirements.aspx" target="_blank">calstate.edu &mdash; test-blind policy</a></td></tr>
+      <tr><td>Cal State Apply Portal</td><td><a href="https://www2.calstate.edu/apply" target="_blank">calstate.edu/apply</a></td></tr>
+      <tr><td>Cal Poly SLO Men's Tennis</td><td><a href="https://gopoly.com/sports/mens-tennis" target="_blank">gopoly.com/sports/mens-tennis</a></td></tr>
+      <tr><td>CityU-Columbia Joint Degree Program</td><td><a href="https://cityu-hk.gs.columbia.edu/" target="_blank">cityu-hk.gs.columbia.edu</a></td></tr>
+      <tr><td>CityU-Columbia Application Requirements</td><td><a href="https://cityu-hk.gs.columbia.edu/content/application-process-requirements-non-jupas-applicants" target="_blank">cityu-hk.gs.columbia.edu &mdash; application</a></td></tr>
+      <tr><td>CityU-Columbia Language Proficiency</td><td><a href="https://cityu-hk.gs.columbia.edu/content/language-proficiency" target="_blank">cityu-hk.gs.columbia.edu &mdash; IELTS 7.0</a></td></tr>
+      <tr><td>CityU-Columbia Program Expansion (Sept 2025)</td><td><a href="https://cityu-hk.gs.columbia.edu/news/columbia-university-expands-joint-bachelors-degree-program-city-university-hong-kong" target="_blank">cityu-hk.gs.columbia.edu &mdash; expansion news</a></td></tr>
+      <tr><td>Columbia English Proficiency</td><td><a href="https://undergrad.admissions.columbia.edu/apply/international/english-proficiency" target="_blank">Columbia undergrad admissions &mdash; English</a></td></tr>
+      <tr><td>NACAC (ED/EA guidelines)</td><td><a href="https://www.nacacnet.org" target="_blank">nacacnet.org</a></td></tr>
+      <tr><td>NCAA Eligibility Center</td><td><a href="https://web3.ncaa.org/ecwr3/" target="_blank">web3.ncaa.org/ecwr3</a></td></tr>
+      <tr><td>NCAA House v. NCAA Settlement</td><td><a href="https://www.ncaa.org/news/2025/6/23/media-center-di-board-of-directors-formally-adopts-changes-to-roster-limits.aspx" target="_blank">ncaa.org — House Settlement</a></td></tr>
+      <tr><td>NCAA Initial Eligibility (SAT/ACT rules)</td><td><a href="https://www.ncaa.org/eligibility-center/initial-eligibility-requirements/division-i/" target="_blank">ncaa.org — Initial Eligibility</a></td></tr>
+      <tr><td>UTR (Universal Tennis Rating)</td><td><a href="https://www.utrsports.net" target="_blank">utrsports.net</a></td></tr>
+      <tr><td>CTJ (China Tennis Junior) — China's official junior ranking system</td><td><a href="https://wangquctjchaxunjfen.com.cn/" target="_blank">wangquctjchaxunjfen.com.cn</a></td></tr>
+      <tr><td>CTN (China Tennis Number) — CTA skill rating standards (PDF)</td><td><a href="https://www.sport.gov.cn:8443/n315/n20001395/c20025517/part/20025768.pdf" target="_blank">sport.gov.cn (official CTA document)</a></td></tr>
+      <tr><td>UTR International Recruiting Guide for Tennis</td><td><a href="https://www.tnsrecruit.com/international-tennis-recruiting-guide" target="_blank">tnsrecruit.com</a></td></tr>
+      <tr><td>NCAA Scholarships &amp; Financial Aid (NLI eliminated D1 2024)</td><td><a href="https://www.ncaa.org/student-athletes/scholarships-and-financial-aid/" target="_blank">ncaa.org — Scholarships &amp; Financial Aid</a></td></tr>
+      <tr><td>Vanderbilt Men's Tennis Athletics</td><td><a href="https://vucommodores.com/sports/mten" target="_blank">vucommodores.com/sports/mten</a></td></tr>
+      <tr><td>Texas A&amp;M Men's Tennis (12th Man)</td><td><a href="https://12thman.com/sports/mens-tennis" target="_blank">12thman.com/sports/mens-tennis</a></td></tr>
+      <tr><td>UC Berkeley Men's Tennis (Cal Bears)</td><td><a href="https://calbears.com/sports/mens-tennis" target="_blank">calbears.com/sports/mens-tennis</a></td></tr>
+      <tr><td>UW-Madison Men's Tennis (Badgers)</td><td><a href="https://uwbadgers.com/sports/mens-tennis" target="_blank">uwbadgers.com/sports/mens-tennis</a></td></tr>
+      <tr><td>UW Seattle Men's Tennis (Huskies)</td><td><a href="https://gohuskies.com/sports/mens-tennis" target="_blank">gohuskies.com/sports/mens-tennis</a></td></tr>
+      <tr><td>WashU Men's Tennis (Bears)</td><td><a href="https://washubears.com/sports/mens-tennis" target="_blank">washubears.com/sports/mens-tennis</a></td></tr>
+      <tr><td>F&amp;M Men's Tennis (Diplomats)</td><td><a href="https://godiplomats.com/sports/mens-tennis" target="_blank">godiplomats.com/sports/mens-tennis</a></td></tr>
+      <tr><td>Rochester Men's Tennis (Yellowjackets)</td><td><a href="https://uofrathletics.com/sports/mens-tennis" target="_blank">uofrathletics.com/sports/mens-tennis</a></td></tr>
+      <tr><td>Rhodes College Men's Tennis (Lynx)</td><td><a href="https://rhodeslynx.com/sports/mens-tennis" target="_blank">rhodeslynx.com/sports/mens-tennis</a></td></tr>
+      <tr><td>Rutgers Athletics — 2006 Sport Cuts Announcement</td><td><a href="https://scarletknights.com/news/2006/7/14/Rutgers_Athletics_Eliminates_Six_Sports" target="_blank">scarletknights.com — 2006 Sport Eliminations</a></td></tr>
+      <tr><td>University of Houston Tennis (Women's Only)</td><td><a href="https://uhcougars.com/sports/womens-tennis" target="_blank">uhcougars.com/sports/womens-tennis</a></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ==================== SECTION 14: SUMMARY ==================== -->
+  <h2 id="summary">14. Summary</h2>
+  <div class="summary-box" style="background: #161b22; border: 1px solid #21262d; border-radius: 8px; padding: 1.5rem 1.75rem; margin: 1.5rem 0;">
+<pre style="white-space: pre-wrap; word-wrap: break-word; color: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.9rem; line-height: 1.8; margin: 0;">COLLEGE PLAN SUMMARY — Max (2027 Entry)
+============================================================
+
+STUDENT PROFILE
+- Predicted IB: 34-37 | SAT: 1400 | IELTS: 6.5 (no section below 6.0)
+- Target: US (12 schools) + Hong Kong (4 choices, incl. CityU-Columbia joint degree)
+- Australia (2 schools) noted as backup
+
+CRITICAL ISSUE
+- IELTS 6.5 is below the 7.0 minimum for 5 of 12 US schools
+  (WashU, Vanderbilt, F&amp;M, Rochester, Rhodes)
+- CityU-Columbia Joint Degree also requires IELTS 7.0 (see below)
+- Without IELTS 7.0: lose both reach schools + all ED1 options + Columbia joint degree
+- HK schools (CUHK, PolyU, CityU Finance) all accept IELTS 6.5 — no issue there
+
+NEW ADDITIONS (Sept 2026)
+- Cal Poly SLO (US, REACH): D1 tennis, test-blind, IELTS 6.5 met, $38K/yr
+  https://www.calpoly.edu/admissions/international-student
+  Tennis: Coach Nick Carless, ncarless@calpoly.edu, D1 Big West
+  https://gopoly.com/sports/mens-tennis
+- CityU + Columbia Joint Degree (HK, REACH/moonshot): 2+2 dual degree
+  Requires IELTS 7.0 + SAT/ACT, deadline Jan 2, NOT on Common App
+  https://cityu-hk.gs.columbia.edu/
+  Contact: cityuhk-jointba@columbia.edu
+  CONFIRMED ACTIVE — program expanding (unlike HKU-Cambridge YSS, cancelled)
+
+STRATEGY (Plan A — with IELTS retake to 7.0)
+- ED1: U of Rochester (Nov 1, binding, 2-3x acceptance boost)
+- EA: UW-Madison, Rutgers, Rhodes, UW Seattle (non-binding)
+- RD: WashU, Vanderbilt, Texas A&amp;M, U of Houston, UC System
+- Cal State Apply: Cal Poly SLO (Dec 1 deadline, test-blind)
+- HK Non-JUPAS: CUHK, PolyU, CityU Finance (independent timeline)
+- Columbia Joint Degree: Jan 2 deadline (separate app, moonshot)
+- ED2 backup: F&amp;M (Jan deadline, if ED1 deferred/denied)
+
+STRATEGY (Plan B — without IELTS retake)
+- No ED1 available (all ED1 schools need IELTS 7.0)
+- EA: UW-Madison, Rutgers, UW Seattle (accept 6.5)
+- RD: Texas A&amp;M, U of Houston, UC System
+- Cal State Apply: Cal Poly SLO (test-blind, IELTS 6.5 OK)
+- HK Non-JUPAS: CUHK, PolyU, CityU Finance (fully viable with 6.5)
+- No Columbia Joint Degree (needs IELTS 7.0)
+- Lose: WashU, Vanderbilt, F&amp;M, Rochester, Rhodes, Columbia joint degree
+
+KEY DEADLINES
+- Oct 1: Common App essay draft, teacher recs requested
+- Nov 1: ED1 (Rochester) + EA (UW-Madison, Rutgers, Rhodes)
+- Nov 15: UW Seattle EA + HK Non-JUPAS applications
+- Nov 30: UC System application deadline
+- Dec 1: Cal Poly SLO (Cal State Apply deadline)
+- Jan 1: RD applications + ED2 (F&amp;M)
+- Jan 2: CityU-Columbia Joint Degree deadline
+- May 1: US National College Decision Day
+
+APPLICATION FEES (estimated)
+- US (12 schools): ~$820 | HK (4 choices): ~$240
+- SAT/IELTS score sends: ~$430 | CSS Profile: ~$105
+- IELTS retake: ~$260 | Total: ~$1,850-$2,150
+
+APPLICATION PLATFORMS (7 total)
+- Common App: WashU, Vanderbilt, UW-Madison, F&amp;M, Rutgers, UW Seattle,
+  Rochester, Rhodes, Texas A&amp;M, U of Houston (10 schools)
+- UC Application: UC System (1 application, multiple campuses)
+- Cal State Apply: Cal Poly SLO
+- CUHK eAdmission, PolyU eAdmission, CityU online portal
+- Columbia GS portal (Joint Degree, NOT Common App)
+
+TIERS
+- REACH (4): WashU (#16), Vanderbilt (#16), Cal Poly SLO (~30% accept),
+  CityU-Columbia (Ivy-level)
+- MATCH (6): UW-Madison (#39), F&amp;M (#35 LAC), UW Seattle (#46),
+  Rochester (#36), Rhodes (#56 LAC), UC mid-tier
+- SAFETY (4): Rutgers (#41), Texas A&amp;M (#30), U of Houston (#272),
+  UC low-tier
+
+TENNIS / ATHLETIC SCHOLARSHIP (see Section 12)
+- 6 of 12 US schools have D1 men's tennis (athletic $ possible):
+  Vanderbilt (SEC), UW-Madison (Big Ten), UW Seattle (Big Ten),
+  Texas A&amp;M (SEC), UC Berkeley (ACC), Cal Poly SLO (Big West)
+- 4 are D3 (NO athletic $, but coach support boosts admissions):
+  WashU, F&amp;M, Rochester, Rhodes
+- 2 have NO men's tennis: Rutgers-NB (cut 2006), U of Houston (women's only)
+- Action items: Get verified UTR profile + film highlight video + email
+  all 10 coaches by Oct 1, 2026
+- D1 men's tennis: 10 roster spots, partial scholarships (30-80%); full rides
+  rare. Register w/ NCAA Eligibility Center (~$100, IB transcript) at
+  web3.ncaa.org/ecwr3
+- Watch amateurism if Max has any pro prize money — could void eligibility
+- IMPORTANT for China-based Max: CTJ ranking (China's domestic system) is NOT
+  seen by US coaches. He needs a UTR profile (free at utrsports.net). CTJ
+  results don't auto-flow to UTR — must play UTR-verified events or ITF
+  juniors. Mention CTJ city ranking in coach emails as supporting context only
+
+ED/EA/ED2/RD EXPLAINED
+- ED1: Binding | Nov 1 deadline | ~2-3x RD acceptance rate
+- EA: Non-binding | Nov 1-15 deadline | small boost, scholarship priority
+- ED2: Binding | Jan 1 deadline | similar boost to ED1
+- RD: Non-binding | Jan 1 deadline | baseline acceptance rate
+- Binding = must enroll if admitted, must withdraw all other applications
+
+NEXT STEPS
+1. Book IELTS retake IMMEDIATELY (target 7.0)
+2. Finalize ED1 vs EA decision by Oct 15
+3. Draft Common App essay by Oct 1
+4. Submit HK Non-JUPAS by Nov 15
+5. Submit UC System by Nov 30
+6. Submit Cal Poly SLO via Cal State Apply by Dec 1
+7. Submit CityU-Columbia Joint Degree by Jan 2 (if pursuing)</pre>
+  </div>
+
+  <p style="color: #6e7681; font-size: 0.8rem; margin-top: 2rem;">Generated from Max's college choices spreadsheet. All deadlines and requirements verified against official university admissions pages. Consult each university's website for the most current information.</p>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Alina (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.6; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:.5rem; margin-bottom:.25rem; }
+    h2 { color:#e6edf3; margin-top:2.5rem; font-size:1.3rem; border-bottom:1px solid #30363d; padding-bottom:.4rem; }
+    h3 { color:#d4a84b; font-size:1.05rem; margin-top:1.5rem; }
+    .top-nav { margin-bottom:1.5rem; }
+    .top-nav a { color:#8b949e; font-size:0.875rem; }
+    .top-nav a:hover { color:#d4a84b; }
+    .info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:0.75rem; margin:1rem 0 2rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { display:block; color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { display:block; color:#e6edf3; font-size:0.95rem; }
+    .value.good { color:#00d4aa; }
+    .value.warn { color:#fbbf24; }
+    .value.bad { color:#f87171; }
+    .callout { border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; }
+    .hero { background:linear-gradient(135deg,rgba(212,168,75,0.12),rgba(212,168,75,0.04)); border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px; padding:1.5rem 1.75rem; margin:1.5rem 0 2rem; }
+    .hero p { margin:0.5rem 0; }
+    .hero strong { color:#f0d080; }
+    table { width:100%; border-collapse:collapse; margin:1rem 0 2rem; font-size:0.82rem; }
+    th { background:#161b22; color:#d4a84b; padding:0.6rem 0.5rem; text-align:left; border-bottom:2px solid #30363d; font-size:0.75rem; text-transform:uppercase; }
+    td { padding:0.5rem; border-bottom:1px solid #21262d; color:#c9d1d9; }
+    td.good { color:#00d4aa; }
+    td.bad { color:#f87171; }
+    td.warn { color:#fbbf24; }
+    td.region-uk { color:#7eb8e8; font-weight:600; }
+    td.region-hk { color:#c084fc; font-weight:600; }
+    .uni-card { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.25rem 1.5rem; margin:1rem 0; }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; }
+    .badge { font-size:0.7rem; padding:0.15rem 0.5rem; border-radius:3px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .code-note { font-size:0.78rem; color:#8b949e; font-family:Consolas,monospace; margin-left:0.5rem; }
+    .reqs { display:flex; gap:2rem; margin:0.75rem 0 1rem; flex-wrap:wrap; }
+    .reqs .label-sm { font-size:0.72rem; color:#8b949e; text-transform:uppercase; display:block; }
+    .reqs .val { font-size:0.9rem; }
+    .reqs .val.good { color:#00d4aa; }
+    .reqs .val.warn { color:#fbbf24; }
+    .reqs .val.bad { color:#f87171; }
+    .fit { font-size:0.88rem; margin:0.4rem 0; color:#c9d1d9; }
+    .psych-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:1.5rem 0; }
+    .psych-col { background:#161b22; border-radius:8px; padding:1.1rem 1.3rem; }
+    .psych-col h3 { margin-top:0; }
+    .psych-col ul { padding-left:1.1rem; font-size:0.88rem; }
+    .psych-col li { margin-bottom:0.5rem; }
+    .psych-col.strengths { border-left:4px solid #00d4aa; }
+    .psych-col.concerns { border-left:4px solid #f87171; }
+    .psych-col.strengths h3 { color:#00d4aa; }
+    .psych-col.concerns h3 { color:#f87171; }
+    .summary-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0 2rem; }
+    .summary-box pre { white-space:pre-wrap; font-family:'Segoe UI',-apple-system,sans-serif; font-size:0.92rem; line-height:1.7; color:#c9d1d9; margin:0; }
+    .action-list { counter-reset:item; list-style:none; padding-left:0; }
+    .action-list li { counter-increment:item; margin-bottom:0.6rem; padding-left:2rem; position:relative; font-size:0.9rem; }
+    .action-list li:before { content:counter(item); position:absolute; left:0; top:0; background:#d4a84b; color:#0d1117; width:1.5rem; height:1.5rem; border-radius:50%; text-align:center; line-height:1.5rem; font-size:0.75rem; font-weight:700; }
+    .timeline-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:0.75rem; margin:1rem 0 2rem; }
+    .timeline-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; border-left:3px solid #d4a84b; }
+    .timeline-item .date { font-size:0.72rem; color:#d4a84b; text-transform:uppercase; letter-spacing:0.05em; }
+    .timeline-item .task { font-size:0.85rem; color:#c9d1d9; }
+    @media(max-width:700px) { .psych-grid{grid-template-columns:1fr;} .reqs{flex-direction:column;gap:0.5rem;} }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a> &nbsp;|&nbsp;
+    <a href="esat-china-guide-alina-2027.html">ESAT Guide &rarr;</a> &nbsp;|&nbsp;
+
+  </div>
+
+  <h1>College Plan — Alina</h1>
+  <p style="color:#8b949e;font-size:0.9rem;">TEHS ID.IB &middot; 2027 Entry &middot; Biological Sciences &middot; United Kingdom</p>
+
+  <!-- ── 1. STUDENT PROFILE ───────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Alina</span></div>
+    <div class="info-item"><span class="label">School</span><span class="value">TEHS ID.IB (IB Code 001788)</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">June 2027</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">45 / 45 (perfect — top 1% at TEHS)</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">Math AA HL, Biology HL, Chemistry HL</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">English B SL, plus two additional SLs</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value">7.0 overall (meets Imperial/UCL/Warwick/KCL; Cambridge requires 7.5 — retake needed before Oct 15)</span></div>
+    <div class="info-item"><span class="label">Career Interest</span><span class="value">Biological research — molecular biology, disease mechanisms, translational medicine</span></div>
+    <div class="info-item"><span class="label">Target Destinations</span><span class="value">United Kingdom (UCAS) + Hong Kong (Non-JUPAS)</span></div>
+    <div class="info-item"><span class="label">Key Activities</span><span class="value">iGEM project (engineered Mn-SOD variants for cataract eye drops); Yunnan field ecology study; mathematical modelling of ocular drug delivery</span></div>
+    <div class="info-item"><span class="label">Nationality</span><span class="value">Chinese passport (international applicant)</span></div>
+  </div>
+
+  <!-- ── 2. CRITICAL CALLOUTS ───────────────────────── -->
+  <h2>Critical Callouts</h2>
+
+  <div class="callout-red">
+    <strong>UCAS constraint: Must choose Cambridge OR Oxford — cannot apply to both.</strong><br>
+    UCAS rules prohibit applying to both Oxford and Cambridge in the same cycle. Alina must pick one. Recommendation: <strong>Cambridge NatSci (Bio)</strong> — her ESAT is already booked for Cambridge, and NatSci's breadth suits her cross-disciplinary interests (molecular biology ↔ ecology). See <a href="esat-china-guide-alina-2027.html">ESAT Guide</a>.
+  </div>
+
+  <div class="callout-teal">
+    <strong>ESAT serves double duty.</strong> From 2027 entry, <strong>Imperial College also requires ESAT</strong> for all biological sciences programmes. Alina sits ESAT once (Oct 12/13, 2026) and the score goes to both Cambridge and Imperial automatically. No additional admissions test needed.
+  </div>
+
+  <div class="callout-yellow">
+    <strong>IELTS 7.0 is 0.5 short for Cambridge.</strong> Cambridge requires IELTS 7.5 overall (7.0 each band). Alina's 7.0 doesn't clear this. Cambridge does <strong>not</strong> accept IB English B (HL or SL) as an English language waiver — only IELTS 7.5, C1/C2 Cambridge English, or specific national qualifications (Abitur, HKDSE, etc.). <strong>She must retake IELTS targeting 7.5 overall / 7.0 each band before the Oct 15 deadline.</strong> Book the earliest available test date.
+  </div>
+
+  <div class="callout-teal">
+    <strong>IB 45 is the strongest profile in TEHS history.</strong> Only ~1% of TEHS IB students score 43-45. A predicted 45 with 3 HLs (Math AA, Biology, Chemistry) clears every UK university's IB threshold. The real differentiators will be: ESAT score, interview performance, and the UCAS personal statement.
+  </div>
+
+  <div class="callout-teal">
+    <strong>Hong Kong is a parallel hedge — no cap, no conflict with UCAS.</strong> Hong Kong uses <strong>Non-JUPAS</strong>: a direct application to each university, with <strong>no limit on how many universities she applies to</strong>. It runs entirely in parallel with UCAS, so it costs her nothing strategically. If the ESAT or the Cambridge interview goes wrong, <strong>HKU Biomedical Sciences and HKUST Biomedical &amp; Health Sciences are world-class research routes at roughly half the cost of the UK</strong> (4-year total ~HK$1.0–1.3M vs the UK's £152K–188K). HKU accepts a predicted 45 far above its IB 38 boundary; her IELTS 7.0 already clears every HK university's English bar.
+  </div>
+
+  <div class="callout-yellow">
+    <strong>HK target: HKU Young Scientist Scheme (YSS).</strong> This is the strongest single reason to rank HKU ahead of the other Hong Kong universities. YSS guarantees a first-summer research fellowship, a <strong>funded Overseas Research Fellowship</strong> (Cambridge, Imperial, CERN, Yale, Berkeley among the hosts), a guaranteed exchange/visiting place, a research mentor from Year 1, and a HK$10,000–70,000 scholarship. There is <strong>no application</strong> — selected Non-JUPAS applicants are invited. <a href="evidence-alina-yss-cambridge-2027.html">Full YSS section + evidence page with local documents &#8594;</a><br>
+    <span style="color:#f87171;"><strong>Correction:</strong> an earlier note claimed YSS offers a route to a <strong>Cambridge BA</strong>. That is <strong>not confirmed</strong> for 2027 entry — the Natural Sciences Cambridge-track is absent from current HKU materials. Do not rely on it. <a href="evidence-alina-yss-cambridge-2027.html">See the evidence &#8594;</a></span>
+  </div>
+
+  <!-- ── 3. BOTTOM LINE ──────────────────────────────── -->
+  <h2>Bottom Line</h2>
+  <div class="hero">
+    <p><strong>Assessment:</strong> Alina is the strongest candidate TEHS has produced. Predicted 45/45 with HL Math AA, Biology, and Chemistry — she clears every UK bioscience programme's IB threshold with room to spare. The bottleneck is not grades; it's the ESAT, the interview, the personal statement, and the IELTS 7.5 for Cambridge. Cambridge NatSci (Bio) is the logical first choice: her ESAT is already booked, NatSci's interdisciplinary structure matches her interests, and a predicted 45 puts her in the strongest possible position.</p>
+
+    <p><strong>Strategy:</strong> 5 UCAS choices: Cambridge NatSci (Bio), Imperial Bio Sciences, UCL Biological Sciences, Warwick Biological Sciences, KCL Biomedical Science. Cambridge and Imperial both use ESAT — one test, two applications. UCL, Warwick and KCL are near-certain offers at IB 45. The real effort goes into ESAT prep (Oct 2026) and the personal statement (Aug-Oct 2026). Oxford is the alternative if she prefers the tutorial system and early specialisation — but the ESAT booking favours Cambridge.</p>
+
+    <p><strong>Hong Kong hedge:</strong> Running in parallel, she lodges <strong>Non-JUPAS applications to HKU (Biomedical Sciences, BSc, Science Master Class), HKUST (Biomedical &amp; Health Sciences) and CUHK (Biomedical Sciences)</strong>, with CityU or PolyU as a safety. HK has no application cap and no conflict with UCAS, so this is pure insurance: if the ESAT score or the Cambridge interview disappoints, HKU and HKUST are genuine world-class research degrees — and materially cheaper. HKU's BBiomedSc is the single closest match to her goal (molecular biology → translational medicine) outside the UK.</p>
+
+    <p><strong>Key watch:</strong> <strong>The personal statement.</strong> Alina's current UCAS essay draft is technically dense but reads like a textbook. It needs to become personal, reflective, and show genuine curiosity, not just knowledge.</p>
+  </div>
+
+  <!-- ── 4. UNIVERSITY APPLICATION LIST ──────────────── -->
+  <h2>University Application List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Region</th>
+        <th>University</th>
+        <th>Programme</th>
+        <th>Code</th>
+        <th>IB Req</th>
+        <th>IELTS</th>
+        <th>Gap</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="region-uk">UK</td>
+        <td>Cambridge</td>
+        <td><a href="https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences-ba-hons-msci" target="_blank">Natural Sciences (Biological)</a></td>
+        <td>BCF0</td>
+        <td>41–42, 776 HL</td>
+        <td>7.5/7.0 — retake needed</td>
+        <td class="good">+3 to +4</td>
+        <td class="bad">REACH</td>
+      </tr>
+      <tr>
+        <td class="region-uk">UK</td>
+        <td>Imperial College</td>
+        <td><a href="https://www.imperial.ac.uk/study/courses/undergraduate/biological-sciences/" target="_blank">Biological Sciences BSc</a></td>
+        <td>C100</td>
+        <td>38, 666 HL (Bio + Chem/Math/Phys)</td>
+        <td>7.0/6.5</td>
+        <td class="good">+7</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-uk">UK</td>
+        <td>UCL</td>
+        <td><a href="https://www.ucl.ac.uk/prospective-students/undergraduate/degrees/biological-sciences-bsc-2026" target="_blank">Biological Sciences BSc</a></td>
+        <td>C900</td>
+        <td>38, 18 pts in 3 HL (6 in Bio)</td>
+        <td>6.5/6.0 (Level 4)</td>
+        <td class="good">+7</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-uk">UK</td>
+        <td>Warwick</td>
+        <td><a href="https://warwick.ac.uk/study/undergraduate/courses/bsc-biological-sciences-placement-year/" target="_blank">Biological Sciences BSc</a></td>
+        <td>C100</td>
+        <td>34, 5 in HL Bio + 5 in HL 2nd sci</td>
+        <td>6.0/5.5</td>
+        <td class="good">+11</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+      <tr>
+        <td class="region-uk">UK</td>
+        <td>KCL</td>
+        <td><a href="https://www.kcl.ac.uk/study/undergraduate/courses/biomedical-science-bsc" target="_blank">Biomedical Science BSc</a></td>
+        <td>BC99</td>
+        <td>36, 6+6 in HL Bio + Chem</td>
+        <td>6.5/6.0 (Band D)</td>
+        <td class="good">+9</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:0.82rem;color:#8b949e;">Note: "Gap" = predicted IB (45) minus competitive IB range low end. Cambridge is listed as REACH because Oxbridge admissions are never guaranteed regardless of predicted score — the ESAT and interview are decisive. All others are MATCH/SAFETY based on IB alone. UCAS allows maximum 5 choices.</p>
+
+  <h3>Hong Kong — Non-JUPAS</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Region</th>
+        <th>University</th>
+        <th>Programme</th>
+        <th>Code</th>
+        <th>IB Req</th>
+        <th>IELTS</th>
+        <th>Gap</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td>HKU</td>
+        <td><a href="https://biomedsc.hku.hk/prospective-students" target="_blank">Bachelor of Biomedical Sciences (BBiomedSc)</a></td>
+        <td>JS6949</td>
+        <td>38 (competitive ~40–41); HL Chem or Bio</td>
+        <td class="good">6.5 — met (has 7.0)</td>
+        <td class="good">+7</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td>HKU</td>
+        <td><a href="https://www.scifac.hku.hk/prospective/ug/admissions/requirements-and-application" target="_blank">BSc (broad-based — Biochemistry / Biological Sciences)</a></td>
+        <td>JS6901</td>
+        <td>32 (lowest admitted)</td>
+        <td class="good">6.5 — met</td>
+        <td class="good">+13</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td>HKU</td>
+        <td><a href="https://www.scifac.hku.hk/prospective/ug/admissions/requirements-and-application" target="_blank">Science Master Class (elite research stream)</a></td>
+        <td>JS6688</td>
+        <td>Top science applicants; quota ~26 places</td>
+        <td class="good">6.5 — met</td>
+        <td class="warn">n/a — quota-limited</td>
+        <td class="bad">REACH</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td>HKUST</td>
+        <td><a href="https://join.hkust.edu.hk/our-programs/school-of-science/biomedical-and-health-sciences" target="_blank">BSc Biomedical and Health Sciences (BMH)</a></td>
+        <td>JS5118</td>
+        <td>Maths + one of Chem/Bio; competitive (mid-30s to low-40s)</td>
+        <td class="good">6.0 — met</td>
+        <td class="good">+5</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td>CUHK</td>
+        <td><a href="https://biomedsci.sbs.cuhk.edu.hk/" target="_blank">BSc Biomedical Sciences</a></td>
+        <td>JS4550</td>
+        <td>Diploma 30 min; Chem/Bio preferred; competitive ~39–42</td>
+        <td class="good">6.0 — met</td>
+        <td class="warn">+3</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td>CityU</td>
+        <td><a href="https://www.cityu.edu.hk/catalogue/ug/current/Major/BSC1_BMS-0.htm" target="_blank">BSc Biomedical Sciences</a></td>
+        <td>—</td>
+        <td>33+; HL Chem or Bio</td>
+        <td class="good">6.5 — met</td>
+        <td class="good">+12</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td>PolyU</td>
+        <td><a href="https://www.polyu.edu.hk/abct/study/undergraduate-programmes/" target="_blank">BSc Applied Biology with Biotechnology (Science Scheme)</a></td>
+        <td>01402</td>
+        <td>32+ typical; predicted 30+ may be interviewed</td>
+        <td class="good">6.0–6.5 — met</td>
+        <td class="good">+13</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem;color:#8b949e;">Hong Kong uses <strong>Non-JUPAS</strong> (direct application to each university) — there is <strong>no cap on the number of universities</strong>, and predicted grades are accepted. HKU allows a maximum of 3 choices on one application; HKUST allows 2. Programmes marked SAFETY are near-locks at IB 45; MATCH still turns on the interview/personal statement; Science Master Class is REACH purely because the quota is ~26 places.</p>
+
+  <!-- ── 5. PROGRAMME DEEP DIVE ──────────────────────── -->
+  <h2>United Kingdom — Programme Deep Dive</h2>
+
+  <p style="font-size:0.9rem;color:#c9d1d9;">UCAS application. 5 choices maximum. Cambridge and Imperial both require ESAT (same test, same sitting). Alina cannot apply to both Oxford and Cambridge — recommendation is Cambridge. Deadline for Cambridge: <strong>15 October 2026</strong>. All others: January 2027.</p>
+
+  <!-- Cambridge -->
+  <div class="uni-card reach">
+    <h3>Cambridge — <a href="https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences-ba-hons-msci" target="_blank">Natural Sciences (Biological)</a>
+      <span class="code-note">BCF0</span>
+      <span class="badge reach">REACH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">41–42, 776 HL (realistic: 43+ / 777)</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val warn">7.5 overall, 7.0 each — Alina has 7.0, must retake for 7.5</span></div>
+      <div><span class="label-sm">ESAT</span><span class="val">Math 1 + Biology + Chemistry (Oct 12/13, 2026)</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">15 Oct 2026 + My Cambridge App 22 Oct</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> NatSci is Cambridge's flagship science degree — broad first year covering physics, chemistry, biology and maths, then specialisation from Year 2. The Biological pathway allows focus on molecular biology, genetics, ecology, neuroscience and more. 3 years (BA) or 4 years (MSci). Small-group supervisions are the defining feature — 1-3 students per hour with a world expert.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> Her essay shows genuine interest spanning molecular biology (T2D, cataracts) and ecology (Yunnan food webs) — NatSci's breadth lets her explore both before specialising. The supervision system rewards exactly the kind of "think aloud" problem-solving she'd encounter in research. Her iGEM project (protein engineering) and mathematical modelling experience are strong signals she can handle the quantitative side of modern biology.</p>
+    <p class="fit"><strong>Competitiveness:</strong> Predicted 45 clears the 41-42 offer requirement. But Cambridge makes ~75% of offers to applicants with 43+ — so she's in the strongest band. The ESAT is the real filter. Typical successful applicants score 5.0+ per module. Interview (December) is academic problem-solving, not general chat.</p>
+    <p class="fit"><strong>Tuition (international):</strong> ~&pound;37,293/yr (2027/28 est.) &middot; 3 years = ~&pound;112K total.</p>
+    <div class="callout-teal">
+      <h4 style="margin-top:0;color:#00d4aa;">Cambridge College Choice Strategy</h4>
+      <p style="font-size:0.88rem;line-height:1.6;color:#c9d1d9;">Cambridge has 29 undergraduate colleges. You apply to one (or make an Open Application). Your college choice does <strong>not</strong> affect what you study or your degree &mdash; the university sets the curriculum and exams &mdash; but it <strong>does affect your admission odds</strong>. Offer rates range from 13% (Pembroke) to 33% (Murray Edwards) among standard colleges. The Winter Pool (~21% of all offers) means strong applicants rejected by their first-choice college can be "pooled" to another.</p>
+      <p style="font-size:0.88rem;line-height:1.6;color:#c9d1d9;margin-top:0.8rem;"><strong>Mature colleges</strong> (Hughes Hall 42.6%, St Edmund's 37.2%, Wolfson 36.5%) have the highest offer rates but are <strong>NOT available</strong> to Alina &mdash; they require applicants to be 21+.</p>
+      <table style="width:100%;font-size:0.82rem;border-collapse:collapse;margin:1rem 0;">
+        <thead>
+          <tr style="border-bottom:1px solid #30363d;">
+            <th style="text-align:left;padding:0.4rem 0.5rem;color:#8b949e;">College</th>
+            <th style="text-align:center;padding:0.4rem 0.5rem;color:#8b949e;">Offer Rate</th>
+            <th style="text-align:center;padding:0.4rem 0.5rem;color:#8b949e;">Accept Rate</th>
+            <th style="text-align:left;padding:0.4rem 0.5rem;color:#8b949e;">Key Advantage for Alina</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.4rem 0.5rem;"><strong>Murray Edwards</strong></td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">33.1%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">25.9%</td>
+            <td style="padding:0.4rem 0.5rem;">Women's college. Highest accept rate. BUT 66.5% of offers via Pool &mdash; few direct admits.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.4rem 0.5rem;"><strong>Girton</strong></td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">30.5%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">23.2%</td>
+            <td style="padding:0.4rem 0.5rem;">2nd highest accept rate. Far from centre (3km) but good facilities, less competitive.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.4rem 0.5rem;"><strong>Newnham</strong></td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">25.5%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;">&mdash;</td>
+            <td style="padding:0.4rem 0.5rem;">Women's college. Strong STEM/NatSci tradition. Good offer rate.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.4rem 0.5rem;"><strong>Churchill</strong></td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">23.6%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">24.4%</td>
+            <td style="padding:0.4rem 0.5rem;"><strong>Recommended.</strong> STEM-focused. Chinese sources rate 5 stars for Chinese student friendliness. Strong NatSci.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.4rem 0.5rem;"><strong>Robinson</strong></td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">24.8%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#00d4aa;">21.7%</td>
+            <td style="padding:0.4rem 0.5rem;"><strong>Recommended.</strong> Highest Chinese student proportion at Cambridge. STEM-friendly.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.4rem 0.5rem;color:#8b949e;">Fitzwilliam</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#8b949e;">23.7%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#8b949e;">17.0%</td>
+            <td style="padding:0.4rem 0.5rem;color:#8b949e;">International-friendly, good Chinese student representation.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;">
+            <td style="padding:0.4rem 0.5rem;color:#8b949e;">Homerton</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#8b949e;">25.5%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#8b949e;">21.5%</td>
+            <td style="padding:0.4rem 0.5rem;color:#8b949e;">Large college, growing reputation, less competitive.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;background:rgba(248,113,113,0.04);">
+            <td style="padding:0.4rem 0.5rem;color:#f87171;">Emmanuel</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#f87171;">14.3%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#f87171;">&mdash;</td>
+            <td style="padding:0.4rem 0.5rem;color:#f87171;">Lowest offer rate at Cambridge. Avoid.</td>
+          </tr>
+          <tr style="border-bottom:1px solid #21262d;background:rgba(248,113,113,0.04);">
+            <td style="padding:0.4rem 0.5rem;color:#f87171;">St John's</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#f87171;">15.4%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#f87171;">12.4%</td>
+            <td style="padding:0.4rem 0.5rem;color:#f87171;">Most competitive. Avoid.</td>
+          </tr>
+          <tr style="background:rgba(248,113,113,0.04);">
+            <td style="padding:0.4rem 0.5rem;color:#f87171;">Pembroke</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#f87171;">17.3%</td>
+            <td style="text-align:center;padding:0.4rem 0.5rem;color:#f87171;">12.5%</td>
+            <td style="padding:0.4rem 0.5rem;color:#f87171;">2nd most competitive. Avoid.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.88rem;line-height:1.6;color:#c9d1d9;margin-top:0.8rem;"><strong>For Alina:</strong> As a female Chinese NatSci applicant, <strong style="color:#00d4aa;">Churchill</strong> and <strong style="color:#00d4aa;">Robinson</strong> are the strongest strategic choices. Churchill is STEM-focused with a 24.4% acceptance rate and is explicitly recommended by Chinese admissions consultants (搜狐, 新东方) for Chinese STEM applicants. Robinson has the highest Chinese student community at Cambridge. Both have offer rates above the ~20% Cambridge average.</p>
+      <p style="font-size:0.88rem;line-height:1.6;color:#c9d1d9;margin-top:0.6rem;"><strong>Women's colleges</strong> (Murray Edwards, Newnham) offer higher statistical acceptance rates, but Murray Edwards issues 66.5% of its offers through the Winter Pool &mdash; meaning few applicants get a direct offer. Newnham has a strong STEM tradition and is worth considering.</p>
+      <p style="font-size:0.82rem;line-height:1.5;color:#8b949e;margin-top:0.6rem;"><strong>Winter Pool:</strong> ~21% of all Cambridge offers come through Pool. If Alina's first-choice college rejects her but her academic profile is strong, other colleges can "pool" her. This means college choice is not make-or-break &mdash; but applying to a less oversubscribed college increases the chance of a direct offer.</p>
+      <p style="font-size:0.82rem;line-height:1.5;color:#8b949e;margin-top:0.4rem;">Data: Cambridge Official Admissions Statistics 2025 cycle (published May 2026) + 2026 cycle data (Chinese sources). Offer rates from 2026 cycle; acceptance rates from 2024/25 cycle.</p>
+    </div>
+  </div>
+
+  <!-- Imperial -->
+  <div class="uni-card match">
+    <h3>Imperial College London — <a href="https://www.imperial.ac.uk/study/courses/undergraduate/biological-sciences/" target="_blank">Biological Sciences BSc</a>
+      <span class="code-note">C100</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">38 min, 666 HL (Bio + Chem/Math/Phys). Typical: 39-40.</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">7.0 overall, 6.5 each (HIGHER band) — MET</span></div>
+      <div><span class="label-sm">ESAT</span><span class="val">Required from 2027 entry — Math 1 + Biology + Chemistry (same test as Cambridge)</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">15 Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> 3-year BSc at South Kensington campus. Imperial's life sciences department is research-intensive — final year research project in a real lab. Optional 4th year (MSci) with year in industry/research abroad. 9:1 applicant-to-place ratio.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> Imperial is the UK's #2 university for bioscience research (after Cambridge). No interview for Biological Sciences — ESAT score is the main differentiator. Imperial's quantitative approach to biology (bioinformatics, computational modelling) matches Alina's mathematical modelling experience. The ESAT she's already prepping for Cambridge covers Imperial too.</p>
+    <p class="fit"><strong>Competitiveness:</strong> IB 45 is +7 above the minimum. No interview. If her ESAT is strong (5.0+), this is a near-certain offer. Imperial now requires ESAT for all bio programmes from 2027 — this is new, so applicant numbers may shift.</p>
+    <p class="fit"><strong>Tuition (international):</strong> ~&pound;37,900/yr &middot; 3 years = ~&pound;114K total.</p>
+  </div>
+
+  <!-- UCL -->
+  <div class="uni-card match">
+    <h3>UCL — <a href="https://www.ucl.ac.uk/prospective-students/undergraduate/degrees/biological-sciences-bsc-2026" target="_blank">Biological Sciences BSc</a>
+      <span class="code-note">C900</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">38, 18 pts in 3 HL (6 in Bio, 5+ in each)</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.5/6.0 (Level 4) — EXCEEDED</span></div>
+      <div><span class="label-sm">ESAT</span><span class="val">Not required</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">15 Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> 3-year BSc at Bloomsbury campus. UCL's bioscience division is one of the UK's largest. Note: from 2027 entry, UCL splits Biological Sciences into 5 specialisation tracks (Genetics, Cell &amp; Development, Biodiversity &amp; Conservation, Human Genetics, Zoology). No interview, no admissions test.</p>
+    <p class="fit"><strong>Competitiveness:</strong> IB 45 is +7 above minimum. No test, no interview. Near-certain offer — UCL is the strongest "match" safety in this list.</p>
+    <p class="fit"><strong>Tuition (overseas):</strong> ~&pound;42,700/yr &middot; 3 years = ~&pound;128K total.</p>
+  </div>
+
+  <!-- Warwick -->
+  <div class="uni-card safety">
+    <h3>Warwick — <a href="https://warwick.ac.uk/study/undergraduate/courses/bsc-biological-sciences-placement-year/" target="_blank">Biological Sciences BSc</a>
+      <span class="code-note">C100</span>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">34, 5 in HL Bio + 5 in HL 2nd sci</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0/5.5 — EXCEEDED</span></div>
+      <div><span class="label-sm">ESAT</span><span class="val">Not required</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">15 Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> 3-year BSc (or 4-year with placement year). RSB-accredited. Strong tutorial system, wide module choice. Warwick's life sciences department is growing fast with new genomics and integrative biology facilities.</p>
+    <p class="fit"><strong>Competitiveness:</strong> IB 45 is +11 above minimum. Guaranteed offer territory. Placement year option is valuable for industry experience.</p>
+    <p class="fit"><strong>Tuition (international):</strong> ~&pound;35,530/yr &middot; 3 years = ~&pound;107K total (or 4 years with placement).</p>
+  </div>
+
+  <!-- KCL -->
+  <div class="uni-card safety">
+    <h3>KCL — <a href="https://www.kcl.ac.uk/study/undergraduate/courses/biomedical-science-bsc" target="_blank">Biomedical Science BSc</a>
+      <span class="code-note">BC99</span>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">36, 6+6 in HL Bio + Chem</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.5/6.0 (Band D) — EXCEEDED</span></div>
+      <div><span class="label-sm">ESAT</span><span class="val">Not required</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">15 Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> 3-year BSc at Guy's Campus (London Bridge). Part of one of Europe's largest medical education centres. Common Year 1 curriculum lets students switch between Biochemistry, Neuroscience, Pharmacology, Molecular Genetics and other bioscience degrees after Year 1.</p>
+    <p class="fit"><strong>Competitiveness:</strong> IB 45 is +9 above minimum. Guaranteed offer. KCL is the strongest "safety" — it's a top-10 UK university with a bioscience programme that feeds directly into King's medical research.</p>
+    <p class="fit"><strong>Tuition (international):</strong> ~&pound;33,450/yr &middot; 3 years = ~&pound;100K total.</p>
+  </div>
+
+  <h2>Hong Kong — Programme Deep Dive</h2>
+
+  <p style="font-size:0.9rem;color:#c9d1d9;">Non-JUPAS application — direct to each university, no central system, no cap on the number of universities. Predicted grades are accepted; offers are conditional and confirmed by final IB results in July 2027. The picks below are chosen for Alina's goal — <strong>molecular biology, disease mechanisms and translational medicine</strong>. HKU's BBiomedSc is the strongest single match in Hong Kong; HKUST's BMH is the strongest match for her quantitative/modelling side; CUHK offers the deep clinical-research environment of a medical faculty.</p>
+
+  <!-- HKU BBiomedSc -->
+  <div class="uni-card match">
+    <h3>HKU — <a href="https://biomedsc.hku.hk/prospective-students" target="_blank">Bachelor of Biomedical Sciences (BBiomedSc)</a>
+      <span class="code-note">JS6949</span>
+      <span class="badge match">MATCH — TOP HK PICK</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">38 lower boundary (competitive admits ~40–41). Alina has 45.</span></div>
+      <div><span class="label-sm">Subject Req</span><span class="val good">HL Chemistry or Biology — she has both at HL</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.5 (met — has 7.0)</span></div>
+      <div><span class="label-sm">Interview</span><span class="val">Shortlisted non-JUPAS: Dec &amp; Apr. First-choice preference.</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Early round ~mid-Nov 2026; main round Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> A 4-year, 240-credit research-first biomedical degree taught by HKUMed — Hong Kong's top-ranked medical faculty. Core covers molecular and cell biology, genetics and genomics, anatomy, physiology, pharmacology, immunology and microbiology. Four majors: <strong>Biomedical Research</strong>, <strong>Bioinformatics</strong>, Clinical Sciences and Health Technology. Students can also pivot toward medicine or a research master's/PhD.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> This is the closest thing in Hong Kong to what she wants. The <strong>Biomedical Research major</strong> is built around disease mechanisms and translational science; the <strong>Bioinformatics major</strong> plugs directly into her mathematical modelling of ocular drug delivery and her iGEM protein-engineering work. A predicted 45 sits 7 points above the lower boundary — she is comfortably in the strongest band. The deadline is the same window as her UK work, so it slots in with no extra risk.</p>
+    <p class="fit"><strong>Competitiveness:</strong> The most selective bioscience route at HKU. Preference is given to first-choice applicants, so she should rank BBiomedSc first. The interview (Dec/Apr) rewards genuine research curiosity — her iGEM project is exactly the material to discuss.</p>
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HK$249,000/yr (2026/27 STEM-faculty rate) &middot; 4 years &asymp; HK$996K.</p>
+  </div>
+
+  <!-- HKU BSc + Science Master Class -->
+  <div class="uni-card safety">
+    <h3>HKU — <a href="https://www.scifac.hku.hk/prospective/ug/admissions/requirements-and-application" target="_blank">BSc (broad-based)</a> &amp; <a href="https://www.scifac.hku.hk/prospective/ug/admissions/requirements-and-application" target="_blank">Science Master Class</a>
+      <span class="code-note">JS6901 / JS6688</span>
+      <span class="badge safety">SAFETY (with a REACH option inside)</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">BSc JS6901: 32 lowest admitted. Master Class JS6688: top science applicants only.</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.5 (met)</span></div>
+      <div><span class="label-sm">Quota</span><span class="val warn">BSc 253 places; Science Master Class ~26 places</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Early round ~mid-Nov 2026; main round Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> The BSc (JS6901) is HKU's broad-based science degree — students explore before declaring a major, with paths into <strong>Biochemistry, Biological Sciences and Molecular Biology &amp; Biotechnology</strong>. The <strong>Science Master Class (JS6688)</strong> is HKU's elite research stream for the strongest science students, with one-on-one research mentorship and a small (~26-place) cohort.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> JS6901 is a near-certain safety at IB 45 with room to move into a molecular-biology major. JS6688 is the value play: at a predicted 45 she is exactly the profile it is designed for, and it gives her genuine research training from Year 1 — a strong hedge if the Cambridge offer doesn't materialise. Because HKU allows 3 choices on one application, she can list BBiomedSc, BSc and Science Master Class together.</p>
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HK$249,000/yr (2026/27 STEM rate) &middot; 4 years &asymp; HK$996K.</p>
+  </div>
+
+  <!-- HKUST BMH -->
+  <div class="uni-card match">
+    <h3>HKUST — <a href="https://join.hkust.edu.hk/our-programs/school-of-science/biomedical-and-health-sciences" target="_blank">BSc Biomedical and Health Sciences (BMH)</a>
+      <span class="code-note">JS5118</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">Maths + one of Chemistry/Biology; competitive (mid-30s to low-40s). Alina has all three.</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0 (met)</span></div>
+      <div><span class="label-sm">Priority Round</span><span class="val warn">25 Nov 2026 (rolling from 26 Nov; closes 30 Jun 2027)</span></div>
+      <div><span class="label-sm">App Fee</span><span class="val">HK$600</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> A 4-year BSc built around turning ideas into practice — omics technologies, computational analytical pipelines, genome-editing disease models, GWAS and modelling for pre-clinical drug/treatment discovery. Case-study series in Years 2–3, then a BMH research project or capstone in Year 4. Internship/volunteering in clinics and diagnostic labs.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> BMH's heavy <strong>computational and omics emphasis</strong> matches her mathematical-modelling strength and gives her a biological-science route that a pure wet-lab degree wouldn't. HKUST's research culture and Undergraduate Research Opportunities Program suit a student who wants lab experience early. Her profile (Math AA HL + Bio HL + Chem HL) clears the subject requirements outright. HKUST offers a <strong>Priority Round (25 Nov 2026)</strong> with offers from late December — an early HK offer would be a low-cost hedge.</p>
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HK$260,000/yr (2027/28 rate) &middot; 4 years &asymp; HK$1.04M.</p>
+  </div>
+
+  <!-- CUHK BMS -->
+  <div class="uni-card match">
+    <h3>CUHK — <a href="https://biomedsci.sbs.cuhk.edu.hk/" target="_blank">BSc Biomedical Sciences</a>
+      <span class="code-note">JS4550</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">Diploma 30 min (university); competitive admits ~39–42. Alina has 45.</span></div>
+      <div><span class="label-sm">Subject Req</span><span class="val good">2 subjects incl. ≥1 of Biology/Chemistry — she has both at HL</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0 (met)</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Must be listed as FIRST CHOICE on the CUHK application to be interviewed</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> A bioscience degree within CUHK's Faculty of Medicine, delivered by the School of Biomedical Sciences on the teaching-hospital campus. Curriculum spans molecular and cell biology, genetics, cancer biology, pharmacology and biomedical technology, with strong research-project options.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> CUHK Medicine's research depth — and its proximity to a 1,400-bed teaching hospital — gives exceptional translational-medicine exposure, matching her stated interest in disease mechanisms. The catch: to be considered for interview, she must place Biomedical Sciences as her <strong>first choice</strong> on the CUHK application, which effectively makes it her HK "statement of intent". Worth it if she wants the medical-faculty research route alongside HKU.</p>
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HK$230,000/yr (2027/28 rate) &middot; 4 years &asymp; HK$920K.</p>
+  </div>
+
+  <!-- CityU BMS -->
+  <div class="uni-card safety">
+    <h3>CityU — <a href="https://www.cityu.edu.hk/catalogue/ug/current/Major/BSC1_BMS-0.htm" target="_blank">BSc Biomedical Sciences</a>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">33+; HL Chemistry or Biology</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.5 (met)</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Main round Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> An industry-informed biomedical sciences major with heavy exposure to medical laboratory technology, modern biotechnology and clinical/industrial training, through partnerships with healthcare, medical-laboratory and biotech sectors. The university operates a BSL-3 laboratory used for infectious-disease research.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> A pragmatic safety with a strong applied-biomedicine and diagnostics focus. At IB 45 and IELTS 7.0 she clears every requirement comfortably; it is here to guarantee at least one HK offer. Tuition is the lowest of the group.</p>
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HK$190,000/yr (2026/27 rate) &middot; 4 years &asymp; HK$760K.</p>
+  </div>
+
+  <!-- PolyU Applied Biology with Biotechnology -->
+  <div class="uni-card safety">
+    <h3>PolyU — <a href="https://www.polyu.edu.hk/abct/study/undergraduate-programmes/" target="_blank">BSc Applied Biology with Biotechnology</a>
+      <span class="code-note">Science Scheme 01402</span>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB Competitive</span><span class="val">32+ typical; predicted 30+ may be interviewed</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0–6.5 (met)</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Main round Jan 2027</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> Offered through PolyU's Bachelor's Degree Scheme in Science (common first year, then major). Applied Biology with Biotechnology covers molecular biology, genetics, biochemistry, genetic engineering, enzyme and fermentation technology, and bioinformatics, ending in an individual research project. It is the <strong>first programme in Hong Kong accredited by the UK's Royal Society of Biology</strong>.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> A hands-on, lab-heavy biotechnology degree with strong local and international industry attachments — a solid safety with a genuinely relevant curriculum. PolyU states that candidates with a predicted IB of 30 or above may be interviewed, so at 45 she is well clear.</p>
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HK$240,000/yr (2027/28 rate) &middot; 4 years &asymp; HK$960K.</p>
+  </div>
+
+  <!-- ── 5b. HONG KONG ELITE & SPECIAL PROGRAMMES ─────── -->
+  <h2>Hong Kong — Elite &amp; Special Programmes (research, work placement, year abroad, double degrees)</h2>
+
+  <p style="font-size:0.9rem;color:#c9d1d9;">Beyond the standard degrees above, HKU and HKUST run <strong>flagship tracks that reward exactly Alina's profile</strong> — an IB 45 with genuine lab research (iGEM), field ecology and mathematical modelling. These are the programmes that offer funded overseas research placements, accelerated double degrees, and guaranteed exchange. She is competitive for all of them, so the strategy below is to target them deliberately rather than land in a generic BSc.</p>
+
+  <div class="hero">
+    <p><strong>★ The single most valuable HK finding for Alina: the HKU Young Scientist Scheme (YSS).</strong></p>
+    <p>HKU's Faculty of Science reserves YSS for its strongest research students. It is worth targeting in its own right, and it is the clearest reason to rank HKU ahead of the other Hong Kong universities.</p>
+    <p><strong>What YSS guarantees</strong> (verified from the official 2026&ndash;27 booklet): a <strong>Summer Research Fellowship</strong> in her first summer under a professor; a further SRF or a funded <strong>Overseas Research Fellowship</strong> at a foreign institution (past hosts include Cambridge, Imperial, CERN, Yale, UC Berkeley, Johns Hopkins); a guaranteed <strong>international exchange / visiting / summer study</strong> place; attendance at an <strong>international scientific conference</strong>; an <strong>individual research mentor from Year 1</strong>; and an <strong>entrance scholarship of HK$10,000&ndash;70,000</strong>.</p>
+    <p>There is <strong>no application</strong>: selected Non-JUPAS applicants are invited, so the practical move is to rank HKU BSc <em>JS6901</em> high and make the research intent explicit in the personal statement.</p>
+  </div>
+
+  <div class="callout callout-red">
+    <p style="margin:0 0 0.5rem;"><strong>Correction &mdash; the "Cambridge BA via YSS" claim is NOT confirmed for 2027 entry.</strong></p>
+    <p style="margin:0 0 0.5rem;">An earlier draft of this plan stated that YSS offers a Cambridge-track leading to a Cambridge BA (up to 4 degrees in 4&ndash;5 years). That scheme <strong>did exist from 2019&ndash;2024</strong>, but it no longer appears in HKU's current materials: the YSS 2026&ndash;27 booklet does not mention it, and the most recent HKU&ndash;Cambridge dual-degree flyer (Oct 2025) advertises <strong>Engineering only</strong>, having dropped Natural Sciences.</p>
+    <p style="margin:0;"><strong>Do not rely on this route.</strong> The Cambridge ambition should stand on the UCAS application to Cambridge Natural Sciences (Choice 1). Treat YSS as a top research programme with a funded overseas fellowship &mdash; which is valuable on its own. Before mentioning the Cambridge-track to Alina or her parents, confirm it in writing by emailing <span style="font-family:Consolas,monospace;">sci.ug.admission@hku.hk</span>. <a href="evidence-alina-yss-cambridge-2027.html">See the full evidence page with local documents &#8594;</a></p>
+  </div>
+
+  <!-- ── 5c. DEDICATED YSS SECTION ────────────────────── -->
+  <h2>Focus: HKU Young Scientist Scheme (YSS) &mdash; Alina's HK Target</h2>
+
+  <p style="font-size:0.9rem;color:#c9d1d9;">This is the one Hong Kong programme worth building a strategy around. It is not a separate degree &mdash; it is an <strong>enhancement track layered on top of the 6901 BSc</strong> (or included by default in the 6688 Science Master Class). Selection is made by the Faculty; there is no form to fill in.</p>
+
+  <div class="uni-card reach">
+    <h3>HKU &mdash; <a href="https://www.scifac.hku.hk/prospective/ug/6901-bsc/yss" target="_blank">Young Scientist Scheme (YSS)</a>
+      <span class="code-note">6901 BSc &amp; 6688 SMC</span>
+      <span class="badge reach">ELITE TRACK</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">Who gets in</span><span class="val">6688 SMC students automatically; JUPAS 6901 with best-5 HKDSE 35+; <strong>selected Non-JUPAS applicants are invited</strong></span></div>
+      <div><span class="label-sm">How to apply</span><span class="val"><strong>No application, no interview</strong> &mdash; selection is made from admitted students</span></div>
+      <div><span class="label-sm">When</span><span class="val">From Year 1; outstanding 6901 students can join after Year 1</span></div>
+    </div>
+    <p class="fit"><strong>The seven guarantees</strong> (verbatim from the 2026&ndash;27 booklet): first-summer Summer Research Fellowship (SRF); a further SRF <em>or</em> an Overseas Research Fellowship (ORF) at a foreign institution; international exchange, visiting or summer study; an entrance scholarship of HK$10,000&ndash;70,000; attendance at an international scientific conference; individual guidance from a research mentor; and the Frontiers of Science Honours Seminar.</p>
+    <p class="fit"><strong>Research areas available:</strong> Biological Sciences, Chemistry, Earth &amp; Planetary Sciences, Physics, Mathematics &mdash; Alina would sit in Biological Sciences.</p>
+    <p class="fit"><strong>ORF host institutions (examples):</strong> Columbia, Johns Hopkins, UBC, UC Berkeley, UCLA, Toronto, Yale School of Medicine; CERN, Imperial College London, <strong>University of Cambridge</strong>; Chinese Academy of Sciences, Fudan, Kyoto, Peking. <em>(Note: Cambridge appears here as a one-summer research host, not as a degree.)</em></p>
+    <p class="fit"><strong>Why it fits Alina:</strong> the programme is designed for exactly her profile &mdash; an IB 45 student with real lab work (iGEM protein engineering) and modelling experience. The first-summer SRF would place her straight into a molecular-biology lab, and the later ORF is a funded overseas research summer she would otherwise have to arrange and pay for herself. The scholarship offsets part of the non-local tuition.</p>
+    <p class="fit"><strong>Action:</strong> rank HKU BSc <em>JS6901</em> high, and write the HK personal statement around research intent &mdash; the iGEM project, the drug-delivery modelling, and a stated PhD ambition. That is what the Faculty reads when selecting Non-JUPAS invitees. <a href="evidence-alina-yss-cambridge-2027.html">Verify every claim against the local booklet &#8594;</a></p>
+  </div>
+
+  <div class="callout callout-teal">
+    <p style="margin:0;"><strong>Also true of the 6688 Science Master Class:</strong> students admitted to 6688 are <strong>automatically accepted into YSS</strong> (no selection needed), and the programme is HK$218,000/yr non-local. The trade-off is the CGPA condition &mdash; fall below it and she transfers to the 6901 BSc. If she wants the YSS certainty without that risk, the 6901 BSc route (then invited into YSS) is the safer path.</p>
+  </div>
+
+  <div class="uni-card reach">
+    <h3>HKU — <a href="https://www.scifac.hku.hk/prospective/ug" target="_blank">6688 BSc &amp; Master of Research (Science Master Class)</a>
+      <span class="code-note">Double degree</span>
+      <span class="badge reach">REACH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">Duration</span><span class="val">303 credits in under 4.5 years (two degrees)</span></div>
+      <div><span class="label-sm">Non-local tuition</span><span class="val">HK$218,000/yr; 50% scholarship on MRes tuition</span></div>
+      <div><span class="label-sm">Condition</span><span class="val">Must keep a high CGPA or transfer to 6901 BSc</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> Hong Kong's first fast-track <strong>BSc + MRes double degree</strong>, built for research-aspiring students. Includes research postgraduate courses, a 42-credit research project, and Grand-Master special tutorials, with full YSS opportunities guaranteed.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> she would leave with a master's-level research qualification and a publishable project about a year earlier than a conventional route — ideal for a PhD application in molecular biology or disease mechanisms. The CGPA condition is the main risk to weigh.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>HKU — Intensive Majors in Biological Sciences &amp; Molecular Biology &amp; Biotechnology
+      <span class="code-note">Within 6901 BSc</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">Credits</span><span class="val">144 (vs 96 for standard major)</span></div>
+      <div><span class="label-sm">Accreditation</span><span class="val good">Royal Society of Biology (UK)</span></div>
+      <div><span class="label-sm">Flexibility</span><span class="val">1 Major / 2 Majors / Major-Minor / Major-2 Minors</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> Within the flexible 6901 BSc, students choose freely among 11 majors (no quota, no GPA gate). The <strong>Intensive</strong> versions carry 144 credits of deep specialisation and are accredited by the UK's Royal Society of Biology. The same structure allows a <strong>double major</strong> — e.g. Molecular Biology &amp; Biotechnology plus Biochemistry — or a major-minor combination.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> if she forgoes the accelerated Master Class, the Intensive Major gives her the depth and RSB accreditation a research career needs, while the double-major option lets her add biochemistry or bioinformatics alongside molecular biology.</p>
+  </div>
+
+  <div class="uni-card reach">
+    <h3>HKUST — <a href="https://science.hkust.edu.hk/ire-program" target="_blank">International Research Enrichment (IRE)</a>
+      <span class="code-note">JS5101</span>
+      <span class="badge reach">REACH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">Intake</span><span class="val">~21 students per year</span></div>
+      <div><span class="label-sm">Non-JUPAS tip</span><span class="val">Put IRE as <strong>first choice</strong> (Group A/B as backup)</span></div>
+      <div><span class="label-sm">Major choice</span><span class="val">Free pick: Biochemistry &amp; Cell Biology, Biotechnology (+ others)</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> HKUST's flagship research track. Built on the Science Group A/B curriculum but adds a <strong>funded overseas summer research internship as a graduation requirement</strong> (SCIE3900) — past hosts include Stanford, MIT, Yale, Imperial, ETH Zurich and Cambridge. Also includes entry to UROP from Year 1, individual mentoring, and sessions with Nobel laureates. Most graduates go on to top-PhD programmes.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> this is the most research-dense four-year degree in Hong Kong and the clearest pipeline into a US/UK PhD. Her iGEM protein-engineering project and modelling work map directly onto what IRE selects for. The 45/45 clears its bar comfortably. <em>No work-placement/business elements here — it is pure science research.</em></p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>HKUST — <a href="https://techmgmt.hkust.edu.hk/" target="_blank">BSc &amp; BBA Dual Degree in Technology &amp; Management (T&amp;M-DDP)</a>
+      <span class="code-note">JS5901</span>
+      <span class="badge safety">OPTION</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">Duration</span><span class="val">5 years — two degrees (BSc + BBA)</span></div>
+      <div><span class="label-sm">Science option</span><span class="val">BSc in Biotechnology</span></div>
+      <div><span class="label-sm">Admission</span><span class="val">Direct (JS5901) or via Science school in Year 2</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> Hong Kong's first technology-and-management double degree. Students take science and business every year, plus signature TEMG courses: <strong>T&amp;M Corporate Consulting Projects</strong> (past sponsors include Google, JPMorgan, Bayer Japan, IBM, P&amp;G) and an <strong>international business plan competition</strong> with UIUC, NUS and KAUST. Includes overseas exchange and internships.</p>
+    <p class="fit"><strong>Why it fits Alina:</strong> for the <em>translational</em> side of her ambition — turning a lab discovery (like her iGEM eye-drop) into a product — this is the only HK programme that pairs bench science with commercial training. It sits alongside the research tracks rather than replacing them; only pursue it if the industry/commercialisation path genuinely appeals.</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>HKUST — <a href="https://bibu.hkust.edu.hk/" target="_blank">BSc in Biotechnology and Business</a>
+      <span class="code-note">JS5811</span>
+      <span class="badge safety">OPTION</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label-sm">Duration</span><span class="val">4 years</span></div>
+      <div><span class="label-sm">Focus</span><span class="val">Biotechnology + business, jointly offered by Science and Business</span></div>
+    </div>
+    <p class="fit"><strong>Programme:</strong> A four-year joint degree combining biotechnology (biology, biochemistry, molecular biology) with management, marketing and finance — a lighter, faster alternative to the five-year T&amp;M-DDP for the same biotech-industry direction.</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <p style="margin:0;"><strong>Also true across both universities:</strong> <strong>Undergraduate Research Opportunities Program (UROP)</strong> opens 400+ faculty research projects — at HKUST students can begin as early as their first summer. At HKU, the flexible BSc structure itself functions as a built-in double-major system (1 Major / 2 Majors / Major-Minor / Major-2 Minors). And every HK degree can be extended with a paid <strong>summer or year-long industry internship</strong>; non-local graduates also get the 24-month IANG work visa after graduation, with no sponsor needed.</p>
+  </div>
+
+  <!-- ── 6. APPLICATION STRATEGY ──────────────────────── -->
+  <h2>Application Strategy</h2>
+
+  <h3>UCAS 5-Choice Allocation</h3>
+  <table>
+    <thead><tr><th>#</th><th>Choice</th><th>Role</th><th>Deadline</th><th>ESAT?</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Cambridge NatSci (Bio)</td><td class="bad">Reach</td><td>15 Oct 2026</td><td>Yes (M1+Bio+Chem)</td></tr>
+      <tr><td>2</td><td>Imperial Bio Sciences</td><td class="good">Match</td><td>15 Jan 2027</td><td>Yes (same score)</td></tr>
+      <tr><td>3</td><td>UCL Biological Sciences</td><td class="good">Match</td><td>15 Jan 2027</td><td>No</td></tr>
+      <tr><td>4</td><td>Warwick Biological Sciences</td><td class="warn">Safety</td><td>15 Jan 2027</td><td>No</td></tr>
+      <tr><td>5</td><td>KCL Biomedical Science</td><td class="warn">Safety</td><td>15 Jan 2027</td><td>No</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Hong Kong — Non-JUPAS Allocation (parallel to UCAS)</h3>
+  <table>
+    <thead><tr><th>Priority</th><th>University &amp; Programme</th><th>Role</th><th>Application</th><th>Deadline</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>HKU — BBiomedSc (JS6949)</td><td class="good">Match</td><td rowspan="3">One HKU application, <strong>max 3 choices</strong></td><td>Early ~mid-Nov 2026 / main Jan 2027</td></tr>
+      <tr><td>2</td><td>HKU — BSc (JS6901)</td><td class="warn">Safety</td><td>same</td></tr>
+      <tr><td>3</td><td>HKU — Science Master Class (JS6688)</td><td class="bad">Reach</td><td>same</td></tr>
+      <tr><td>4</td><td>HKUST — Biomedical &amp; Health Sciences (JS5118)</td><td class="good">Match</td><td rowspan="2">One HKUST application, <strong>max 2 choices</strong> (add Science Group B as choice 2)</td><td class="warn">Priority 25 Nov 2026</td></tr>
+      <tr><td>5</td><td>HKUST — Science (Group B)</td><td class="warn">Safety</td><td>Priority 25 Nov 2026</td></tr>
+      <tr><td>6</td><td>CUHK — Biomedical Sciences (JS4550)</td><td class="good">Match</td><td>Direct, per-programme — <strong>must be first choice</strong> for interview</td><td>Main round Jan 2027</td></tr>
+      <tr><td>7</td><td>CityU — Biomedical Sciences</td><td class="warn">Safety</td><td>Direct, per-programme (HK$450 for up to 3 choices)</td><td>Jan 2027</td></tr>
+      <tr><td>8</td><td>PolyU — Applied Biology with Biotechnology</td><td class="warn">Safety</td><td>Direct, per-programme</td><td>Jan 2027</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:#c9d1d9;"><strong>How to run it:</strong> Hong Kong sits outside UCAS entirely, so nothing here competes with the 5 UK choices. Use HKU's 3-choice allowance in full (BBiomedSc + BSc + Science Master Class), then HKUST (BMH + Science Group B), then CUHK with Biomedical Sciences as first choice, and lodge one safety (CityU or PolyU). <strong>Timing:</strong> Alina's late-September-to-October is already full (ESAT 12/13 Oct, UCAS 15 Oct, IELTS retake). The clean window is <strong>early-to-mid November</strong> — submit the HKUST Priority Round by <strong>25 Nov 2026</strong> (offers from late December) and the HKU early round at the same time, so HK decisions land <em>before</em> Cambridge's 27 January outcome and act as a genuine hedge. HK offers do not bind her; she can hold them and decline if the UK comes through.</p>
+
+  <h3>Cambridge vs Oxford — Decision</h3>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;">
+    <div style="background:#161b22;border:1px solid #21262d;border-radius:8px;padding:1rem 1.25rem;border-left:4px solid #00d4aa;">
+      <h3 style="margin-top:0;color:#00d4aa;">Cambridge (Recommended)</h3>
+      <ul style="font-size:0.86rem;padding-left:1.1rem;">
+        <li>ESAT already booked (12/13 Oct 2026)</li>
+        <li>NatSci breadth: explore molecular + ecology before specialising</li>
+        <li>Supervisions = 1-on-1 with world experts</li>
+        <li>IELTS 7.5 required for Cambridge — Alina has 7.0, must retake before Oct 15</li>
+        <li>IB offer 41-42 — she's predicted 45</li>
+      </ul>
+    </div>
+    <div style="background:#161b22;border:1px solid #21262d;border-radius:8px;padding:1rem 1.25rem;border-left:4px solid #fbbf24;">
+      <h3 style="margin-top:0;color:#fbbf24;">Oxford (Alternative)</h3>
+      <ul style="font-size:0.86rem;padding-left:1.1rem;">
+        <li>Biology (C100) or Biochemistry (C700) — more specialised from Year 1</li>
+        <li>Tutorial system = similar small-group teaching</li>
+        <li>IB offer 39 — less demanding than Cambridge</li>
+        <li>Biochemistry is 4-year MBiochem with research project year</li>
+        <li>Would need to verify if ESAT is required for Oxford Biology</li>
+      </ul>
+    </div>
+  </div>
+
+  <p style="font-size:0.88rem;color:#8b949e;"><strong>Recommendation:</strong> Cambridge. The ESAT is already booked, NatSci's breadth suits her cross-disciplinary interests, and the supervision system is unmatched for developing research thinking.</p>
+
+  <!-- ── 7. PSYCHOLOGICAL ASSESSMENT ──────────────────── -->
+  <h2>Psychological Assessment — Career Matching</h2>
+  <div class="psych-grid">
+    <div class="psych-col strengths">
+      <h3>Strengths</h3>
+      <ul>
+        <li><strong>Perfect academic record:</strong> IB 45 predicted with 3 HLs (Math AA, Biology, Chemistry) — the maximum possible score. This is not just intelligence; it's discipline and consistency.</li>
+        <li><strong>Genuine research experience:</strong> iGEM project (protein engineering, E. coli expression, enzymatic screening) is real lab work — not a summer camp. She troubleshot protein misfolding by proposing chaperone co-expression and temperature optimisation. That's a researcher's mindset.</li>
+        <li><strong>Quantitative thinking:</strong> Building 0D and 1D mathematical models of ocular drug behaviour shows she can bridge wet-lab and computational biology — a rare and valued skill.</li>
+        <li><strong>Field ecology experience:</strong> Yunnan food-web study + Winogradsky column work shows she's not just a lab rat — she understands biology at multiple scales.</li>
+        <li><strong>Personal motivation:</strong> Family history with diabetes gives her a real, emotional connection to disease biology — not just intellectual curiosity.</li>
+      </ul>
+    </div>
+    <div class="psych-col concerns">
+      <h3>Concerns</h3>
+      <ul>
+        <li><strong>UCAS essay reads like a textbook:</strong> The personal statement is technically dense but lacks voice. It reads like an AI summarising a biochemistry textbook rather than a curious 17-year-old. This is the biggest risk to her Cambridge application.</li>
+        <li><strong>Over-reliance on jargon:</strong> "Aberrant phosphorylation of insulin receptor substrates" — admissions tutors know what this means; what they want to know is <em>what Alina thinks about it</em>, not whether she can recite it.</li>
+        <li><strong>Interview risk:</strong> Cambridge interviews test thinking, not knowledge. If she responds to unfamiliar questions by defaulting to textbook language rather than reasoning through the problem, she'll underperform. Needs mock interviews.</li>
+        <li><strong>IELTS 7.0 vs Cambridge 7.5:</strong> Cambridge does not accept IB English B as a waiver. She must retake IELTS targeting 7.5 overall / 7.0 each band — book the earliest test date before Oct 15.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 8. ACTION PLAN ──────────────────────────────── -->
+  <h2>Action Plan</h2>
+
+  <h3>Immediate (Sep–Oct 2026)</h3>
+  <ol class="action-list">
+    <li><strong>Book IELTS retake.</strong> Must achieve 7.5 overall / 7.0 each band for Cambridge. Current 7.0 falls short. Book earliest available test date before 15 Oct deadline.</li>
+    <li><strong>Rewrite UCAS personal statement.</strong> Current draft is textbook-heavy; needs personal voice + novel research angles. Target: completed by 1 Oct.</li>
+    <li><strong>ESAT preparation.</strong> Weekly timed mocks (Math 1 + Biology + Chemistry back-to-back). See <a href="esat-china-guide-alina-2027.html">ESAT Guide</a> for full prep schedule.</li>
+    <li><strong>Submit UCAS application.</strong> Cambridge deadline: 15 Oct 2026, 6pm UK time. Must include Cambridge as Choice 1. Other 4 choices can be added later (before 15 Jan 2027).</li>
+    <li><strong>Submit My Cambridge Application.</strong> Deadline: 22 Oct 2026. Includes transcript and additional info not in UCAS.</li>
+  </ol>
+
+  <h3>November 2026 – January 2027</h3>
+  <ol class="action-list">
+    <li><strong>16 Nov: ESAT results.</strong> Check UAT-UK account. Score sent to Cambridge and Imperial automatically.</li>
+    <li><strong>Add remaining UCAS choices.</strong> Imperial, UCL, Warwick, KCL — all by 15 Jan 2027.</li>
+    <li><strong>Cambridge interview prep.</strong> Practice thinking aloud on unfamiliar biological problems. Mock interviews with TEHS counselors. Focus: "I don't know, but here's how I'd reason through it" — not reciting answers.</li>
+  </ol>
+
+  <h3>Hong Kong — Non-JUPAS (Nov 2026)</h3>
+  <ol class="action-list">
+    <li><strong>Submit HKUST Priority Round.</strong> Application fee HK$600. Choices: Biomedical &amp; Health Sciences (JS5118) first, Science (Group B) second. <strong>Deadline 25 Nov 2026</strong> — offers roll out from late December. <em>If she wants the research flagship, swap the first choice to International Research Enrichment (JS5101) with Science (Group B) as backup — IRE must be first choice.</em></li>
+    <li><strong>Submit HKU application.</strong> One application, up to 3 choices: BBiomedSc (JS6949) first, then BSc (JS6901) and Science Master Class (JS6688). Target the early round (~mid-Nov) or main round (Jan 2027).</li>
+    <li><strong>Flag research intent for the elite tracks.</strong> She is not admitted to YSS by application &mdash; she is <em>selected</em> from admitted students. So make the research case loudly in the HK personal statements (iGEM, the modelling work, PhD ambition) to trigger the YSS invitation. For HKUST, ranking IRE (JS5101) first is the explicit signal. <em>(The HKU&ndash;Cambridge Natural Sciences track is not currently advertised &mdash; see the correction note above and the evidence page.)</em></li>
+    <li><strong>Submit CUHK application.</strong> Place Biomedical Sciences (JS4550) as <strong>first choice</strong> — required to be considered for interview. Also lodge one safety: CityU Biomedical Sciences or PolyU Applied Biology with Biotechnology.</li>
+    <li><strong>Prepare a tailored HK personal statement.</strong> Each HK university asks for its own statement — reuse the UCAS core but lead with why that specific programme (HKU's Biomedical Research/Bioinformatics majors, HKUST's omics focus, CUHK's clinical research).</li>
+  </ol>
+
+  <h3>December 2026 – January 2027</h3>
+  <ol class="action-list">
+    <li><strong>December: Cambridge interviews.</strong> Online for international applicants. Academic problem-solving in Biology, Chemistry, Maths.</li>
+    <li><strong>27 Jan 2027: Cambridge decision released.</strong> Offer, pool, or rejection. If pooled, another college may make an offer within days.</li>
+    <li><strong>Conditional offers arrive</strong> from Imperial, UCL, Warwick, KCL (typically Jan–Mar 2027).</li>
+    <li><strong>Hong Kong offers and interviews.</strong> HKUST and HKU offers from late Dec 2026 onward; HKU BBiomedSc interviews typically Dec and Apr. HK offers are a hedge — hold them until the Cambridge outcome is known.</li>
+  </ol>
+
+  <h3>May–July 2027</h3>
+  <ol class="action-list">
+    <li><strong>May 2027: IB Diploma exams.</strong> All subjects. The offers are conditional on final IB scores.</li>
+    <li><strong>July 2027: IB results published.</strong> Meet conditional offers. With predicted 45, even a small dip clears Cambridge's 41-42 requirement.</li>
+    <li><strong>August 2027: Confirmation.</strong> Firm choice confirmed. Apply for UK Student Visa. Arrange accommodation.</li>
+  </ol>
+
+  <h3>September 2027</h3>
+  <ol class="action-list">
+    <li><strong>Enrol at Cambridge</strong> (or insurance choice). Welcome week, supervision setups, lab rotations begin.</li>
+    <li><strong>If the UK does not come through:</strong> enrol at HKU BBiomedSc or HKUST BMH — world-class research degrees at roughly half the UK cost. Apply for the HK student visa (via the university, ~6–8 weeks) and arrange hostel.</li>
+  </ol>
+
+  <!-- ── 9. COST SUMMARY ──────────────────────────────── -->
+  <h2>Cost Summary (3-year UK BSc/BA &middot; 4-year HK BSc)</h2>
+  <table>
+    <thead><tr><th>University</th><th>Tuition/yr (intl)</th><th>3-yr Total</th><th>Living/yr</th><th>3-yr Total (est.)</th></tr></thead>
+    <tbody>
+      <tr><td>Cambridge</td><td>~&pound;37,293</td><td>~&pound;112K</td><td>~&pound;18,000</td><td>~&pound;166K (&yen;1.51M)</td></tr>
+      <tr><td>Imperial</td><td>~&pound;37,900</td><td>~&pound;114K</td><td>~&pound;20,000</td><td>~&pound;174K (&yen;1.58M)</td></tr>
+      <tr><td>UCL</td><td>~&pound;42,700</td><td>~&pound;128K</td><td>~&pound;20,000</td><td>~&pound;188K (&yen;1.71M)</td></tr>
+      <tr><td>Warwick</td><td>~&pound;35,530</td><td>~&pound;107K</td><td>~&pound;15,000</td><td>~&pound;152K (&yen;1.38M)</td></tr>
+      <tr><td>KCL</td><td>~&pound;33,450</td><td>~&pound;100K</td><td>~&pound;18,000</td><td>~&pound;154K (&yen;1.40M)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Hong Kong (4-year, non-local tuition)</h3>
+  <table>
+    <thead><tr><th>University</th><th>Tuition/yr (non-local)</th><th>4-yr Tuition</th><th>Living/yr</th><th>4-yr Total (est.)</th></tr></thead>
+    <tbody>
+      <tr><td>HKU (STEM faculty)</td><td>~HK$249,000</td><td>~HK$996K</td><td>~HK$70,000</td><td>~HK$1.28M (&yen;1.18M)</td></tr>
+      <tr><td>HKUST</td><td>~HK$260,000</td><td>~HK$1.04M</td><td>~HK$70,000</td><td>~HK$1.32M (&yen;1.21M)</td></tr>
+      <tr><td>CUHK</td><td>~HK$230,000</td><td>~HK$920K</td><td>~HK$62,000</td><td>~HK$1.17M (&yen;1.08M)</td></tr>
+      <tr><td>CityU</td><td>~HK$190,000</td><td>~HK$760K</td><td>~HK$70,000</td><td>~HK$1.04M (&yen;0.96M)</td></tr>
+      <tr><td>PolyU</td><td>~HK$240,000</td><td>~HK$960K</td><td>~HK$70,000</td><td>~HK$1.24M (&yen;1.14M)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem;color:#8b949e;">Exchange rate: &pound;1 &asymp; &yen;9.1 and HK$1 &asymp; &yen;0.92 (Sep 2026). Living costs are estimates (London universities are ~30% more expensive than Warwick; HK living includes hostel). Cambridge college fees may vary slightly. HK fee basis: HKU &amp; CityU are the 2026/27 published non-local rates; HKUST, CUHK and PolyU have announced 2027/28 rates. HK degrees run 4 years, so even with the extra year the total (&asymp;&yen;0.96–1.21M) is <strong>materially cheaper than the UK</strong> (&asymp;&yen;1.38–1.71M). All figures should be rechecked on official university pages before enrolment.</p>
+
+  <!-- ── 10. APPLICATION LOGISTICS ────────────────────── -->
+  <h2>Application Logistics — United Kingdom &amp; Hong Kong</h2>
+
+  <h3>United Kingdom — UCAS</h3>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Application System</span><span class="value">UCAS (max 5 choices). Cannot apply to both Oxford and Cambridge.</span></div>
+    <div class="info-item"><span class="label">Grades Used</span><span class="value">Predicted IB grades (Nov 2026). Conditional offers confirmed by final IB results (July 2027).</span></div>
+    <div class="info-item"><span class="label">Cambridge Deadline</span><span class="value">15 Oct 2026, 6pm UK time + My Cambridge Application by 22 Oct</span></div>
+    <div class="info-item"><span class="label">Other Deadlines</span><span class="value">15 Jan 2027 (equal consideration)</span></div>
+    <div class="info-item"><span class="label">UCAS Fee</span><span class="value">&pound;28.50 for 2027 entry (one choice), &pound;42.50 for 2-5 choices</span></div>
+    <div class="info-item"><span class="label">Documents</span><span class="value">UCAS personal statement (3 questions), predicted grades from TEHS, teacher reference, transcript (blue seal = predicted), passport copy, My Cambridge Application form + &pound;60 fee</span></div>
+    <div class="info-item"><span class="label">ESAT Fee</span><span class="value">&pound;133 (&asymp; &yen;1,210) — paid at booking via Pearson VUE</span></div>
+    <div class="info-item"><span class="label">UK Student Visa</span><span class="value">Tier 4 (General). ~&pound;490 visa fee + &pound;1,555 IHS/yr. Requires CAS from university after offer confirmation. Process: 4-6 weeks.</span></div>
+  </div>
+
+  <h3>Hong Kong — Non-JUPAS</h3>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Application System</span><span class="value">Direct to each university (no central system, no cap on how many you apply to). Runs fully parallel to UCAS — an HK offer costs nothing against the UK plan.</span></div>
+    <div class="info-item"><span class="label">Choices Per Application</span><span class="value">HKU: max 3 programme choices on one application. HKUST: max 2 choices. CUHK / CityU / PolyU: separate portal per university.</span></div>
+    <div class="info-item"><span class="label">Grades Used</span><span class="value">Predicted IB grades (Nov 2026) for the offer; final IB results (July 2027) to confirm. Rolling admission — earlier is better.</span></div>
+    <div class="info-item"><span class="label">Deadlines</span><span class="value">HKUST Priority Round: 25 Nov 2026 (reviewed from 26 Nov; main round closes 30 Jun 2027). HKU main round: early Jan 2027 (early applications from mid-Nov). CUHK / CityU / PolyU: Nov 2026 – Jan 2027.</span></div>
+    <div class="info-item"><span class="label">English Requirement</span><span class="value">IELTS 6.5 overall (HKU, HKUST, CUHK, CityU). Alina's 7.0 already clears every HK university.</span></div>
+    <div class="info-item"><span class="label">Application Fee</span><span class="value">HK$450 (CityU, up to 3 choices) – HK$600 (HKUST). HKU / CUHK similar range. Non-refundable.</span></div>
+    <div class="info-item"><span class="label">Documents</span><span class="value">Online form, predicted grades from TEHS, school transcript, personal statement (HKU), portfolio of activities (iGEM, Yunnan ecology), passport copy, IELTS report.</span></div>
+    <div class="info-item"><span class="label">Interviews</span><span class="value">HKU BBiomedSc: Dec &amp; Apr rounds (first-choice preference). CUHK BMS: must list as first choice to be considered. Others may interview shortlisted applicants.</span></div>
+    <div class="info-item"><span class="label">HK Student Visa</span><span class="value">Arranged through the university after offer acceptance (entry permit via HK Immigration Dept). ~6-8 weeks. No IHS-style health surcharge.</span></div>
+  </div>
+
+  <!-- ── 11. SUMMARY ─────────────────────────────────── -->
+  <h2>Summary</h2>
+  <div class="summary-box">
+    <pre>Alina — 2027 Entry — UK + Hong Kong — Biological Sciences
+
+IB predicted 45/45 | IELTS 7.0 | ESAT booked Oct 12/13, 2026 (M1+Bio+Chem)
+HL: Math AA, Biology, Chemistry | English B SL | iGEM, Yunnan field ecology, math modelling
+
+UK — UCAS (5 CHOICES)
+CHOICE 1 — Cambridge NatSci (Bio) — BCF0 — 15 Oct deadline — ESAT required
+  IB 41-42 needed (she has 45) | IELTS 7.5 required (she has 7.0 — retake needed) | ~&pound;166K/3yr
+CHOICE 2 — Imperial Bio Sciences — C100 — 15 Jan — ESAT (same score)
+  IB 38 needed | IELTS 7.0 (met) | No interview | ~&pound;174K/3yr
+CHOICE 3 — UCL Biological Sciences — C900 — 15 Jan — No test
+  IB 38 needed | IELTS 6.5 (exceeded) | ~&pound;188K/3yr
+CHOICE 4 — Warwick Biological Sciences — C100 — 15 Jan — No test
+  IB 34 needed | IELTS 6.0 (exceeded) | ~&pound;152K/3yr
+CHOICE 5 — KCL Biomedical Science — BC99 — 15 Jan — No test
+  IB 36 needed | IELTS 6.5 (exceeded) | ~&pound;154K/3yr
+
+HONG KONG — Non-JUPAS (parallel to UCAS, no cap, no conflict)
+  Direct application per university. Predicted grades OK. Rolling admission.
+  IELTS 6.5 needed — her 7.0 already clears every HK university.
+  HKU (max 3 choices): BBiomedSc JS6949 (MATCH) | BSc JS6901 (SAFETY) | Science Master Class JS6688 (REACH)
+  HKUST (max 2): Biomedical &amp; Health Sciences JS5118 (MATCH) — Priority Round 25 Nov 2026
+  CUHK: Biomedical Sciences JS4550 (MATCH) — must be first choice for interview
+  CityU BMS (SAFETY) | PolyU Applied Biology w/ Biotechnology 01402 (SAFETY)
+  Cost: 4-yr total ~HK$1.0–1.24M (&asymp;&yen;0.96–1.21M) — materially cheaper than the UK (&asymp;&yen;1.38–1.71M)
+
+HONG KONG ELITE TRACKS (she is competitive — target these deliberately)
+  HKU Young Scientist Scheme (YSS) — HER HK TARGET. SRF first-summer research fellowship,
+    funded Overseas Research Fellowship (Cambridge/Imperial/CERN/Yale/Berkeley among hosts),
+    guaranteed exchange, mentor from Year 1, scholarship HK$10k-70k.
+    Selected Non-JUPAS applicants invited — no application. 6688 SMC students auto-enrolled.
+  >> CORRECTION: the "Cambridge BA via YSS" route is NOT confirmed for 2027 entry.
+     The NatSci Cambridge-track existed 2019-2024 but is absent from current HKU materials
+     (YSS 2026-27 booklet makes no mention; Oct 2025 dual-degree flyer = Engineering only).
+     Do not rely on it. Verify in writing: sci.ug.admission@hku.hk
+     Evidence page: evidence-alina-yss-cambridge-2027.html
+  HKU 6688 BSc+MRes Science Master Class — two degrees in &lt;4.5 yrs, research project, YSS guaranteed.
+  HKU Intensive Majors (Biological Sciences / Molecular Biology &amp; Biotechnology) — RSB-UK accredited.
+  HKUST IRE (JS5101) — funded OVERSEAS summer research internship required for graduation
+    (Stanford/MIT/Yale/ETH/Imperial hosts); UROP from Year 1; ~21 intake. PUT IRE FIRST CHOICE.
+  HKUST T&M-DDP (JS5901) — BSc &amp; BBA double degree in 5 yrs, corporate consulting projects.
+  HKUST BIBU (JS5811) — BSc Biotechnology and Business, 4 yrs.
+
+KEY DECISIONS
+  1. Cambridge vs Oxford: Cambridge (ESAT already booked, NatSci breadth)
+  2. IELTS: must retake for 7.5 overall / 7.0 each band (Cambridge min; also strengthens HK)
+  3. Personal statement: rewrite needed — current draft is textbook-heavy
+  4. Interview prep: Cambridge (Dec) and HKU BBiomedSc (Dec/Apr) — think aloud, don't recite
+  5. HK is a hedge, not a fallback: run Non-JUPAS in parallel — an HK offer costs nothing
+
+TIMELINE
+  Sep-Oct 2026: Rewrite essay. ESAT prep. Book IELTS retake for 7.5.
+  15 Oct 2026: UCAS deadline (Cambridge). 22 Oct: My Cambridge Application.
+  12/13 Oct 2026: Sit ESAT (Tianjin/Beijing).
+  Nov 2026: Open HK Non-JUPAS applications (HKUST Priority 25 Nov; HKU/CUHK from mid-Nov).
+  16 Nov 2026: ESAT results.
+  Dec 2026: Cambridge interviews; HKU BBiomedSc interview round.
+  15 Jan 2027: Add remaining 4 UCAS choices. HK main-round deadlines.
+  27 Jan 2027: Cambridge decision.
+  May 2027: IB exams. Jul 2027: Results. Sep 2027: Enrolment (UK or HK).
+
+All fees verified Sep 2026. Recheck before paying deposits.</pre>
+  </div>
+
+  <footer style="margin-top:3rem;padding-top:1rem;border-top:1px solid #21262d;font-size:0.75rem;color:#8b949e;">
+    <p>Prepared for Alina and TEHS counseling. Sep 2026.</p>
+    <p>Related: <a href="esat-china-guide-alina-2027.html">ESAT China Guide</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

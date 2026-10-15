@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beating the GFW in 2026 — Protocols, Clients, and a RabbitPro Setup Guide</title>
+<link rel="stylesheet" href="../research.css">
+</head>
+<body>
+<div class="container">
+
+<div class="top-nav">
+  <a href="index.html" class="back-link">&larr; Back to AI &amp; Tech</a>
+  <div class="lang-toggle">
+    <span class="active">EN</span>
+  </div>
+</div>
+
+<h1>Beating the GFW in 2026</h1>
+<p class="meta">Protocols, clients, and a RabbitPro setup guide for Tianjin &middot; October 2026 &middot; 14 sources</p>
+
+<div class="exec-summary">
+  <h2>Executive Summary</h2>
+  <p>Your RabbitPro subscription is not the bottleneck. The bottleneck is <strong>which protocol node you connect to and which client app you use</strong>. The Quick Import section on your dashboard is just a list of client apps; every one of them can talk to the same RabbitPro servers. Reliability behind the Great Firewall comes from picking the right <em>protocol</em> inside those apps.</p>
+  <p><strong>The recommendation, up front:</strong> use a client built on the <strong>mihomo (Clash Meta) kernel</strong> &mdash; on Windows that is <strong>Clash Verge Rev</strong>, on Android <strong>Clash Meta for Android (CMFA)</strong>, on iPhone <strong>Shadowrocket</strong> or <strong>Stash</strong> &mdash; and inside the app, prefer nodes labeled <strong>VLESS + Reality</strong> first and <strong>Hysteria2</strong> second. Avoid plain Shadowsocks, VMess-without-TLS, and anything on an unusual port. Those are what the GFW kills within minutes.</p>
+  <div class="stats-row">
+    <span class="stat-chip">VLESS+Reality = stealth king</span>
+    <span class="stat-chip yellow">Hysteria2 = speed king</span>
+    <span class="stat-chip">mihomo kernel</span>
+    <span class="stat-chip red">avoid plain SS / OpenVPN</span>
+  </div>
+</div>
+
+<div class="warning">
+  <strong>Read this first:</strong> "Quick Import" on the RabbitPro dashboard does not give you different VPNs. It gives you <em>config files for different client apps</em>. The same servers sit behind every button. Swapping from Shadowrocket to Quantumult X without changing which <em>node type</em> you pick will change nothing. The fix is: right client + right protocol node, together.
+</div>
+
+<h2>1. Why Your VPN Is "Blocked All the Time"</h2>
+<p>The GFW does not block "your VPN account." It fingerprints <strong>encrypted handshakes in passing</strong> and blocks the server IP, at industrial scale. Research from the GFW Report team (USENIX Security 2023) showed the censor no longer waits for someone to report a proxy; it detects the handshake pattern of Shadowsocks, OpenVPN, and bare WireGuard automatically, usually within minutes of connecting.<sup><a href="#ref-1">[1]</a></sup></p>
+<p>That is why your experience is "inconsistent": some RabbitPro nodes use older protocols that get fingerprinted and IP-banned quickly, others use modern camouflage that survives. When a node dies, the app looks like "the VPN is down," but really only that one server's IP got burned. The fix is to prefer node types the GFW cannot cheaply fingerprint.</p>
+
+<h2>2. What Works in 2026 (and What Is Dead)</h2>
+<p>Based on current research and reporting, verified August&ndash;October 2026:<sup><a href="#ref-1">[1]</a></sup><sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-3">[3]</a></sup></p>
+
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;text-align:left;">
+      <th style="padding:0.5rem;">Protocol</th>
+      <th style="padding:0.5rem;">Transport</th>
+      <th style="padding:0.5rem;">GFW resistance</th>
+      <th style="padding:0.5rem;">Speed</th>
+      <th style="padding:0.5rem;">Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>VLESS + Reality</strong></td>
+      <td style="padding:0.5rem;">TCP 443</td>
+      <td style="padding:0.5rem;">Highest &mdash; borrows a real site's TLS handshake (Apple/Microsoft); active probes get the real site back</td>
+      <td style="padding:0.5rem;">Near line rate</td>
+      <td style="padding:0.5rem;"><strong>Use first</strong></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Hysteria2</strong></td>
+      <td style="padding:0.5rem;">QUIC / UDP 443</td>
+      <td style="padding:0.5rem;">High &mdash; looks like HTTP/3; Salamander obfuscation turns packets into random noise</td>
+      <td style="padding:0.5rem;">Fastest, esp. on lossy/congested links</td>
+      <td style="padding:0.5rem;"><strong>Use for speed</strong>; falls over if UDP is throttled</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;">TUIC v5</td>
+      <td style="padding:0.5rem;">QUIC / UDP</td>
+      <td style="padding:0.5rem;">High</td>
+      <td style="padding:0.5rem;">Very fast</td>
+      <td style="padding:0.5rem;">Good alternative to Hysteria2</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;">Trojan (TLS)</td>
+      <td style="padding:0.5rem;">TCP 443</td>
+      <td style="padding:0.5rem;">Medium &mdash; real TLS, but the server's own SNI is visible; being retired in favor of Reality</td>
+      <td style="padding:0.5rem;">Fast</td>
+      <td style="padding:0.5rem;">Acceptable fallback</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;">VMess + TLS/WS</td>
+      <td style="padding:0.5rem;">TCP</td>
+      <td style="padding:0.5rem;">Medium-low &mdash; pattern analysis catches it more often now</td>
+      <td style="padding:0.5rem;">Medium</td>
+      <td style="padding:0.5rem;">Only if nothing else</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;">Shadowsocks (plain)</td>
+      <td style="padding:0.5rem;">TCP/UDP</td>
+      <td style="padding:0.5rem;">Low &mdash; fingerprinted automatically since 2021</td>
+      <td style="padding:0.5rem;">Fast until blocked</td>
+      <td style="padding:0.5rem;"><strong>Avoid</strong></td>
+    </tr>
+    <tr>
+      <td style="padding:0.5rem;">OpenVPN / bare WireGuard</td>
+      <td style="padding:0.5rem;">UDP/TCP</td>
+      <td style="padding:0.5rem;">Dead &mdash; handshake identified in milliseconds</td>
+      <td style="padding:0.5rem;">&mdash;</td>
+      <td style="padding:0.5rem;"><strong>Avoid</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="highlight">
+  <strong>The two that matter:</strong><br>
+  <strong>VLESS + Reality</strong> hides inside TCP port 443 and presents the genuine TLS certificate of a major website. The GFW cannot block it without also blocking Apple or Microsoft, which it will not do. This is the dependable, always-on choice.<sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-4">[4]</a></sup><br><br>
+  <strong>Hysteria2</strong> rides QUIC (UDP) with its own congestion control, so on a lossy or throttled line it is dramatically faster than anything TCP-based. Its weakness: some networks (and the GFW during sensitive windows) throttle or drop unfamiliar UDP, which kills it first. Keep it as the speed option for when UDP flows freely.<sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-5">[5]</a></sup>
+</div>
+
+<h2>3. The Client Apps in Your Quick Import, Ranked</h2>
+<p>Every button in your Quick Import is a different <em>client app</em>. They all reach the same RabbitPro servers, but they differ in which modern protocols they support and how well they auto-switch when a node dies. Here is what each one is good for, with protocol support verified against current docs.<sup><a href="#ref-6">[6]</a></sup><sup><a href="#ref-7">[7]</a></sup><sup><a href="#ref-8">[8]</a></sup></p>
+
+<table style="width:100%;border-collapse:collapse;margin:1rem 0;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;text-align:left;">
+      <th style="padding:0.5rem;">Client</th>
+      <th style="padding:0.5rem;">Platform</th>
+      <th style="padding:0.5rem;">Kernel</th>
+      <th style="padding:0.5rem;">VLESS+Reality</th>
+      <th style="padding:0.5rem;">Hysteria2</th>
+      <th style="padding:0.5rem;">Verdict</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Clash Verge Rev</strong> (uses "ClashX/CFW/CFA Config")</td>
+      <td style="padding:0.5rem;">Windows / macOS / Linux</td>
+      <td style="padding:0.5rem;">mihomo (Clash Meta)</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;"><strong>Best desktop pick</strong></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Shadowrocket</strong></td>
+      <td style="padding:0.5rem;">iOS / macOS</td>
+      <td style="padding:0.5rem;">own engine + plugins</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;"><strong>Best iPhone pick</strong> ($2.99)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Stash</strong> (Clash-based iOS)</td>
+      <td style="padding:0.5rem;">iOS / macOS</td>
+      <td style="padding:0.5rem;">mihomo</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Strong iOS alternative</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Clash Meta for Android (CMFA)</strong></td>
+      <td style="padding:0.5rem;">Android</td>
+      <td style="padding:0.5rem;">mihomo</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;"><strong>Best Android pick</strong> (free, open source)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>FlClash</strong></td>
+      <td style="padding:0.5rem;">Android / Win / Mac / Linux</td>
+      <td style="padding:0.5rem;">mihomo</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Cross-platform alternative; Material You UI</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Hiddify</strong></td>
+      <td style="padding:0.5rem;">Android / iOS / Win / Mac / Linux</td>
+      <td style="padding:0.5rem;">sing-box</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Free, multi-platform; good for beginners</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Surge</strong></td>
+      <td style="padding:0.5rem;">iOS / macOS</td>
+      <td style="padding:0.5rem;">own engine</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Yes</td>
+      <td style="padding:0.5rem;">Most powerful, most expensive; overkill for most</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;"><strong>Quantumult X</strong></td>
+      <td style="padding:0.5rem;">iOS / macOS</td>
+      <td style="padding:0.5rem;">own engine</td>
+      <td style="padding:0.5rem;">Yes (VLESS-Reality, VLESS-Vision)</td>
+      <td style="padding:0.5rem;">Partial / improved recently</td>
+      <td style="padding:0.5rem;">Capable, but Hysteria2 support lags Shadowrocket</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:0.5rem;">Quantumult (original)</td>
+      <td style="padding:0.5rem;">iOS</td>
+      <td style="padding:0.5rem;">own engine</td>
+      <td style="padding:0.5rem;">Limited</td>
+      <td style="padding:0.5rem;">Limited</td>
+      <td style="padding:0.5rem;">Superseded by Quantumult X; skip</td>
+    </tr>
+    <tr>
+      <td style="padding:0.5rem;">Clash for Windows (CFW) / ClashX (original)</td>
+      <td style="padding:0.5rem;">Windows / macOS</td>
+      <td style="padding:0.5rem;">old Clash Premium</td>
+      <td style="padding:0.5rem;">No</td>
+      <td style="padding:0.5rem;">No</td>
+      <td style="padding:0.5rem;"><strong>Dead</strong> &mdash; repo deleted 2023; do not use</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="warning">
+  <strong>Critical point about the old Clash core:</strong> the original Clash (and Clash Premium) was abandoned in November 2023. It does <em>not</em> support VLESS+Reality or Hysteria2. The community fork <strong>mihomo</strong> (formerly Clash.Meta) is the actively maintained successor and is what Clash Verge Rev, ClashX Pro, Stash, and most modern "Clash" apps bundle. If you are on an old Clash for Windows install, that alone explains why modern nodes never connect.<sup><a href="#ref-6">[6]</a></sup><sup><a href="#ref-9">[9]</a></sup>
+</div>
+
+<h2>4. The Recommendation for Tianjin</h2>
+<div class="action-box">
+  <h3>Desktop (Windows / Mac)</h3>
+  <p><strong>Install Clash Verge Rev</strong> (actively maintained, bundles the mihomo kernel, auto-updates the core from the GUI). Import using the <strong>"Copy ClashX / CFW / CFA Config"</strong> or <strong>"Import ClashX / CFW / CFA Config"</strong> button on your RabbitPro dashboard &mdash; despite the old name, the config is standard Clash YAML and Verge Rev reads it fine.</p>
+</div>
+<div class="action-box">
+  <h3>iPhone / iPad</h3>
+  <p><strong>Use Shadowrocket</strong> (the "Shadowrocket 两步导入" button on your dashboard is built for exactly this). It supports VLESS+Reality and Hysteria2, auto-updates subscriptions, and is the best-maintained iOS client for this use case. Stash is an equally good Clash-based alternative if you prefer a mihomo core on iOS.</p>
+</div>
+<div class="action-box">
+  <h3>Android (Vivo X70 Pro+)</h3>
+  <p><strong>Use Clash Meta for Android (CMFA)</strong> &mdash; the official Android client from the MetaCubeX team, built on the same mihomo kernel as Clash Verge Rev. It supports VLESS+Reality, Hysteria2, and TUIC, and reads the same Clash YAML subscription URL from your RabbitPro dashboard. Free and open source. <strong>FlClash</strong> is a good alternative if you want a Material You interface and cross-platform sync.</p>
+</div>
+<div class="action-box">
+  <h3>Inside the app: pick the right node</h3>
+  <p>Whichever client you use, the single biggest improvement is <strong>node selection</strong>. In the server list, prefer in this order:</p>
+  <ol>
+    <li><strong>VLESS + Reality</strong> nodes &mdash; your default, most block-resistant</li>
+    <li><strong>Hysteria2</strong> nodes &mdash; switch to these for speed on good days / when UDP is open</li>
+    <li><strong>Trojan</strong> or <strong>TUIC</strong> &mdash; acceptable fallbacks</li>
+    <li>Anything labeled plain <strong>Shadowsocks / SS</strong> or <strong>VMess</strong> without TLS &mdash; last resort only</li>
+  </ol>
+  <p>Enable the client's <strong>auto-select / url-test group</strong> so it measures latency and moves off a burned node by itself instead of sitting dead until you notice.</p>
+</div>
+
+<h2>5. Windows 11 &mdash; Download Clash Verge Rev</h2>
+<p>You are on a 64-bit Windows 11 machine, so you want the <strong>x64 installer</strong>. Current stable release is <strong>v2.5.7</strong> (October 2026), which bundles the mihomo (Clash Meta) kernel &mdash; nothing extra to install.<sup><a href="#ref-11">[11]</a></sup> Click one of these to download directly from the official GitHub releases:</p>
+
+<div class="action-box">
+  <h3>Download &mdash; pick one</h3>
+  <p style="margin-bottom:0.75rem;"><strong>Recommended (standard x64 installer):</strong></p>
+  <p><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.7/Clash.Verge_2.5.7_x64-setup.exe" target="_blank" style="display:inline-block;background:#1f6feb;color:#fff;padding:0.6rem 1.1rem;border-radius:6px;font-weight:600;">&darr; Clash.Verge_2.5.7_x64-setup.exe</a></p>
+  <p style="margin:0.9rem 0 0.4rem;"><strong>Only if the app opens to a blank / white window</strong> (missing WebView2 runtime &mdash; rare on a normal Windows 11 install):</p>
+  <p><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.7/Clash.Verge_2.5.7_x64_fixed_webview2-setup.exe" target="_blank" style="display:inline-block;background:#21262d;color:#c9d1d9;padding:0.6rem 1.1rem;border-radius:6px;border:1px solid #30363d;">&darr; Clash.Verge_2.5.7_x64_fixed_webview2-setup.exe</a></p>
+  <p style="margin:0.9rem 0 0;font-size:0.9em;color:#8b949e;">Not sure which? Take the first one. The WebView2 build is only a fallback for systems where the normal installer shows a blank window. All releases: <a href="https://github.com/clash-verge-rev/clash-verge-rev/releases" target="_blank">github.com/clash-verge-rev/clash-verge-rev/releases</a></p>
+</div>
+
+<div class="warning">
+  <strong>Download only from GitHub.</strong> Clash Verge Rev is free and open source. Do not download it from random mirror sites, "VPN download" portals, or forum attachments &mdash; repacked installers are a common malware vector. The two buttons above point straight at the project's official GitHub release assets.<sup><a href="#ref-11">[11]</a></sup>
+</div>
+
+<h2>6. Windows 11 &mdash; Install and Import Your RabbitPro Config</h2>
+<p>The RabbitPro <strong>"Copy ClashX / CFW / CFA Config"</strong> button copies a <em>subscription URL</em> to your clipboard. You paste that URL into Clash Verge Rev as a "Remote profile." Here is the whole flow, click by click.<sup><a href="#ref-12">[12]</a></sup></p>
+
+<h3>6A. Install</h3>
+<ol>
+  <li>Run the <code>Clash.Verge_2.5.7_x64-setup.exe</code> you downloaded. Click through the installer with the defaults.</li>
+  <li>Launch <strong>Clash Verge</strong> from the Start menu. On first run Windows may ask about network access &mdash; allow it.</li>
+  <li>Confirm the kernel: go to <strong>Settings</strong> (gear icon) &rarr; the core version should read <strong>mihomo</strong> / <strong>Clash Meta</strong>. It ships bundled, so this is just a sanity check.</li>
+</ol>
+
+<h3>6B. Copy the config from RabbitPro</h3>
+<ol>
+  <li>Open your RabbitPro dashboard in the browser (the page in your screenshot).</li>
+  <li>In the <strong>Quick Import</strong> box (lower right), click <strong>"Copy ClashX / CFW / CFA Config"</strong>. This copies the subscription URL to your clipboard. (Use the <em>Copy</em> button, not the <em>Import</em> button &mdash; Import tries to launch an app you may not have set as default.)</li>
+</ol>
+
+<h3>6C. Paste it into Clash Verge Rev as a Remote profile</h3>
+<ol>
+  <li>In Clash Verge Rev, click the <strong>Profiles</strong> tab (left sidebar, looks like a document icon).</li>
+  <li>Click <strong>New Profile</strong> (top of the page).</li>
+  <li>Choose the <strong>Remote</strong> profile type.</li>
+  <li>Paste the subscription URL (Ctrl+V) into the <strong>URL</strong> field.</li>
+  <li>Give it a name, e.g. <code>RabbitPro</code>.</li>
+  <li>Set <strong>auto-update interval</strong> to <strong>1440</strong> minutes (24 hours) so the node list refreshes itself as RabbitPro rotates burned servers.</li>
+  <li>Click <strong>Save</strong>. The app downloads the subscription and the profile appears in the list.</li>
+  <li>Click the profile once to <strong>activate</strong> it (it highlights).</li>
+</ol>
+
+<h3>6D. Pick a node and turn it on</h3>
+<ol>
+  <li>Click the <strong>Proxies</strong> tab (left sidebar).</li>
+  <li>You will see one or more <strong>groups</strong> (e.g. "Proxy", "Auto"). Click a group to expand the nodes inside it.</li>
+  <li>Pick a node whose name indicates <strong>VLESS / Reality</strong> first, or <strong>Hysteria2</strong> for speed. (See section 2 for why.)</li>
+  <li>Go to <strong>Settings</strong> and toggle <strong>System Proxy</strong> ON. That routes your browser and most apps through the node.</li>
+  <li>Test it: open <code>google.com</code> or <code>youtube.com</code>. If it loads, you are through.</li>
+</ol>
+
+<div class="highlight">
+  <strong>System Proxy vs TUN mode:</strong> start with <strong>System Proxy</strong> &mdash; it is one toggle and covers browsers and most apps. <strong>TUN mode</strong> captures <em>all</em> traffic at the network layer (including apps that ignore proxy settings) but needs an extra service install and admin rights. Get System Proxy working first; only add TUN if you find an app that bypasses it.<sup><a href="#ref-12">[12]</a></sup>
+</div>
+
+<h3>6E. If a node is dead</h3>
+<p>Do not reinstall anything. Open <strong>Proxies</strong>, click the lightning-bolt / latency-test icon to re-test all nodes, and click a different one. Better: in the group, choose the <strong>"Auto" / url-test</strong> option if RabbitPro's config provides one &mdash; the app then measures latency and hops off a burned node by itself.</p>
+
+<h2>7. iPhone &mdash; Shadowrocket (for completeness)</h2>
+<ol>
+  <li>Install <strong>Shadowrocket</strong> from the App Store (needs a non-China Apple ID; US store, $2.99).<sup><a href="#ref-8">[8]</a></sup></li>
+  <li>On the RabbitPro dashboard, tap <strong>"Shadowrocket 两步导入"</strong> &mdash; it is a two-step deep link that adds the subscription directly into the app.</li>
+  <li>In Shadowrocket, tap the subscription, then pick a node &mdash; prefer <strong>VLESS/Reality</strong>, then <strong>Hysteria2</strong>.</li>
+  <li>Enable the global routing toggle. In settings, turn on subscription auto-update so the node list refreshes as RabbitPro rotates burned IPs.</li>
+</ol>
+
+<h3>7A. Keep a hot spare</h3>
+<p>The single most reliable setup behind the GFW is <strong>two clients with two protocol types ready to go</strong>. When Hysteria2 dies during a sensitive window (UDP throttling), you flip to a VLESS+Reality node in seconds instead of troubleshooting. Both Clash Verge Rev and Shadowrocket can hold the full node list at once &mdash; you just tap a different server.</p>
+
+<h2>8. Android (Vivo X70 Pro+) &mdash; Download Clash Meta for Android</h2>
+<p>Your Vivo X70 Pro+ has a Snapdragon 888+ processor, which is <strong>ARM64 (arm64-v8a)</strong> architecture. You want the ARM64 build of Clash Meta for Android (CMFA), the official Android client from the MetaCubeX team that also maintains the mihomo kernel. Current stable release is <strong>v2.11.35</strong>. It is free, open source, and supports VLESS+Reality, Hysteria2, and TUIC out of the box.<sup><a href="#ref-13">[13]</a></sup><sup><a href="#ref-14">[14]</a></sup></p>
+
+<div class="action-box">
+  <h3>Download &mdash; pick one</h3>
+  <p style="margin-bottom:0.75rem;"><strong>Recommended (ARM64 &mdash; matches your Vivo X70 Pro+):</strong></p>
+  <p><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.35/cmfa-2.11.35-meta-arm64-v8a-release.apk" target="_blank" style="display:inline-block;background:#1f6feb;color:#fff;padding:0.6rem 1.1rem;border-radius:6px;font-weight:600;">&darr; cmfa-2.11.35-meta-arm64-v8a-release.apk</a></p>
+  <p style="margin:0.9rem 0 0.4rem;"><strong>Universal (works on any Android 8+ device, slightly larger):</strong></p>
+  <p><a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.35/cmfa-2.11.35-meta-universal-release.apk" target="_blank" style="display:inline-block;background:#21262d;color:#c9d1d9;padding:0.6rem 1.1rem;border-radius:6px;border:1px solid #30363d;">&darr; cmfa-2.11.35-meta-universal-release.apk</a></p>
+  <p style="margin:0.9rem 0 0;font-size:0.9em;color:#8b949e;">Not sure which? The <code>arm64-v8a</code> build is correct for your Vivo X70 Pro+. The universal build works on any device but is larger. All releases: <a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases" target="_blank">github.com/MetaCubeX/ClashMetaForAndroid/releases</a></p>
+</div>
+
+<div class="warning">
+  <strong>Install from GitHub only.</strong> Android allows sideloading APKs, so there is no Play Store gatekeeping &mdash; but that also means repacked APKs with malware circulate on download portals. Only install the APK from the official MetaCubeX GitHub releases. If GitHub is slow in China, use a GitHub proxy (e.g., <code>gh-proxy.com</code>) to prefix the URL, but verify the file comes from the official repo.<sup><a href="#ref-13">[13]</a></sup>
+</div>
+
+<h2>9. Android &mdash; Install and Import Your RabbitPro Config</h2>
+<p>The setup is nearly identical to Windows: install the APK, import the subscription URL as a profile, pick a node, and start. The RabbitPro "Copy ClashX / CFW / CFA Config" button copies the same Clash YAML subscription URL that CMFA reads.<sup><a href="#ref-14">[14]</a></sup></p>
+
+<h3>9A. Install the APK</h3>
+<ol>
+  <li>On your Vivo X70 Pro+, open the browser and download the <code>cmfa-2.11.35-meta-arm64-v8a-release.apk</code> from the link above.</li>
+  <li>If this is your first time installing an APK, Android will warn you about installing from unknown sources. Tap <strong>Settings</strong> on the prompt and enable <strong>"Allow from this source"</strong> for your browser app.</li>
+  <li>Tap <strong>Install</strong>. The app installs as <strong>Clash Meta</strong> (the icon is a cat-like logo).</li>
+  <li>Open the app. It will ask for <strong>VPN permission</strong> &mdash; this is normal. Android requires it because the app creates a local VPN interface to route traffic. Tap <strong>Allow</strong>.</li>
+</ol>
+
+<h3>9B. Copy the config from RabbitPro</h3>
+<ol>
+  <li>Open your RabbitPro dashboard in the phone browser (or on your PC, copy the URL and send it to yourself).</li>
+  <li>Tap <strong>"Copy ClashX / CFW / CFA Config"</strong> in the Quick Import section. This copies the subscription URL to your clipboard.</li>
+</ol>
+
+<h3>9C. Import the subscription into CMFA</h3>
+<ol>
+  <li>Open <strong>Clash Meta</strong> (CMFA).</li>
+  <li>Tap <strong>Configuration</strong> (the config tab, usually the second tab at the bottom).</li>
+  <li>Tap the <strong>+</strong> button to create a new configuration.</li>
+  <li>Select <strong>Import from URL</strong>.</li>
+  <li>Paste the subscription URL (long-press &rarr; Paste) into the URL field.</li>
+  <li>Set <strong>auto-update</strong> to <strong>1440</strong> minutes (24 hours) so the node list refreshes itself as RabbitPro rotates burned servers.</li>
+  <li>Tap <strong>Save</strong>. The app downloads the subscription and the profile appears in the list.</li>
+  <li>Tap the profile to <strong>activate</strong> it (it highlights).</li>
+</ol>
+
+<h3>9D. Pick a node and start</h3>
+<ol>
+  <li>Return to the <strong>main page</strong> and tap the <strong>Start</strong> button (the large toggle at the top). The VPN key icon appears in your status bar.</li>
+  <li>Tap <strong>Proxy</strong> to view and select nodes. Expand the group to see all servers.</li>
+  <li>Pick a node whose name indicates <strong>VLESS / Reality</strong> first, or <strong>Hysteria2</strong> for speed. (See section 2 for why.)</li>
+  <li>Test it: open <code>google.com</code> or <code>youtube.com</code> in the browser. If it loads, you are through.</li>
+</ol>
+
+<div class="highlight">
+  <strong>Vivo battery optimization tip:</strong> Vivo's Funtouch OS (based on Android 16) is aggressive about killing background apps to save battery. Go to <strong>Settings &rarr; Battery &rarr; Background Power Management</strong>, find <strong>Clash Meta</strong>, and set it to <strong>"Allow background activity"</strong> or add it to the <strong>do-not-kill whitelist</strong>. Otherwise the VPN will drop when the screen turns off.
+</div>
+
+<h3>9E. If a node is dead</h3>
+<p>Open the <strong>Proxy</strong> tab, tap the latency-test icon (lightning bolt) to re-test all nodes, and tap a different one. If the group has an <strong>Auto / url-test</strong> option, select it &mdash; CMFA will measure latency and hop off a burned node by itself.</p>
+
+<h2>10. If RabbitPro's Nodes Are All Old Protocol</h2>
+<p>This is the one thing to verify, because no client can fix a server-side problem. If your RabbitPro node list contains <em>only</em> Shadowsocks and VMess (no VLESS, no Reality, no Hysteria2), then the instability is the provider, not your apps. The dashboard announcement mentions Clash/Mihomo and OpenClash, which strongly suggests modern protocol support, but confirm by checking the actual node list after import. If it is all legacy protocol, the honest fix is a provider that runs VLESS+Reality / Hysteria2 nodes &mdash; the 2026 ecosystem standard.<sup><a href="#ref-10">[10]</a></sup></p>
+
+<h2>11. Takeaways</h2>
+<ul>
+  <li>Quick Import = client apps, not different VPNs. Reliability comes from <strong>protocol node choice</strong>.</li>
+  <li><strong>VLESS + Reality</strong> is the stealth standard in 2026; <strong>Hysteria2</strong> is the speed standard. Use both.</li>
+  <li>Use a <strong>mihomo-kernel client</strong>: Clash Verge Rev on desktop, Clash Meta for Android (CMFA) on Android, Shadowrocket or Stash on iPhone.</li>
+  <li>Never rely on plain Shadowsocks, OpenVPN, or bare WireGuard &mdash; the GFW fingerprints them in minutes.</li>
+  <li>Enable subscription auto-update and a url-test auto-switch group so burned nodes replace themselves.</li>
+</ul>
+
+<h2>12. Glossary &mdash; What the Acronyms Mean and How the Tech Works</h2>
+<p>Every acronym and technology term on this page, in plain English. Grouped by category so you can scan.</p>
+
+<h3>A. The Big Picture</h3>
+
+<p><strong>GFW &mdash; Great Firewall (of China)</strong></p>
+<p>The combination of legal and technical systems China uses to control what its citizens can access on the internet. It is not a single wall but a stack of techniques: DNS poisoning (making a domain resolve to the wrong IP), IP blocking (dropping all traffic to certain addresses), SNI filtering (reading the "which website do you want?" field in a connection and cutting it if the site is banned), and DPI (deep packet inspection &mdash; see below). The GFW is operated by the Cyberspace Administration of China and has been progressively upgraded since ~2003. Its 2021 upgrade &mdash; automated fingerprinting of encrypted handshakes at industrial scale &mdash; is why old proxy protocols like plain Shadowsocks now die within minutes.<sup><a href="#ref-1">[1]</a></sup></p>
+
+<p><strong>DPI &mdash; Deep Packet Inspection</strong></p>
+<p>A firewall technique that does not just read the address on the envelope (the IP header) but opens the envelope and reads the contents of every data packet. Standard firewalls look at "where is this going?" DPI looks at "what kind of traffic is this?" and can identify the protocol by its handshake pattern, timing, packet sizes, and byte sequences &mdash; even when the payload is encrypted. The GFW uses AI-driven DPI to fingerprint VPN protocols in milliseconds and block their servers automatically. Every modern circumvention protocol is, at its core, an attempt to make DPI see something that looks like normal HTTPS web browsing.</p>
+
+<p><strong>VPN &mdash; Virtual Private Network</strong></p>
+<p>Originally: an encrypted tunnel between your computer and a corporate network, so you could work from home securely. In the GFW context, the term is used loosely to mean any encrypted proxy service that tunnels your traffic to a server outside China. Strictly speaking, most modern GFW circumvention tools are <em>proxies</em> (see below), not VPNs &mdash; but everyone calls them "VPNs" in conversation.</p>
+
+<p><strong>Proxy</strong></p>
+<p>A server that sits between you and the website you want to reach. You send your request to the proxy; the proxy forwards it to the website; the website sends the response back to the proxy; the proxy sends it to you. The website sees the proxy's IP, not yours. A <em>circumvention proxy</em> adds a layer of encryption and camouflage so that the GFW, sitting between you and the proxy, cannot tell that you are talking to a proxy &mdash; it looks like you are talking to a normal website.</p>
+
+<p><strong>Subscription / "Airport" (机场, jīchǎng)</strong></p>
+<p>A paid service that sells you a list of proxy servers, delivered as a URL your client app downloads automatically. The name "airport" comes from Shadowsocks's paper-airplane logo &mdash; running a fleet of proxy servers resembles running an airport. RabbitPro is an "airport." The subscription URL you paste into Clash Verge Rev is how the client pulls the full server list, routing rules, and protocol configuration in one go.<sup><a href="#ref-10">[10]</a></sup></p>
+
+<h3>B. Proxy Protocols (the "languages" your client and server speak)</h3>
+
+<p><strong>Shadowsocks (SS)</strong></p>
+<p>One of the oldest circumvention protocols, created in 2012 by a Chinese developer. It encrypts traffic and sends it through a proxy server, but the encryption layer has a recognizable pattern. The GFW learned to fingerprint this pattern in 2021 and now blocks Shadowsocks servers automatically, usually within minutes. Intended for: lightweight, fast proxying. Status in 2026: <strong>dead as a primary method</strong> behind the GFW. Still useful on networks without active DPI.</p>
+
+<p><strong>VMess (V2Ray Message)</strong></p>
+<p>The protocol developed by the V2Ray project (2016). More sophisticated than Shadowsocks: it has its own encryption layer, supports multiple transport methods (WebSocket, gRPC, TCP), and can ride behind a CDN. Intended for: general-purpose encrypted proxying with better obfuscation than Shadowsocks. Weakness: its encryption layer is itself a recognizable pattern, and it requires time synchronization (if your clock is off by 30 seconds, it fails). The GFW's pattern-analysis models now catch it more often. Status: works, but superseded by VLESS.</p>
+
+<p><strong>VLESS</strong></p>
+<p>The lightweight successor to VMess, developed by the Xray project (2020). The key insight: instead of adding its own encryption layer (which is a fingerprint), VLESS strips encryption out entirely and relies on TLS to do it. This makes the traffic look like ordinary HTTPS. Intended for: high-speed, low-overhead proxying that is harder to fingerprint. On its own, VLESS is just a transport &mdash; its power comes from pairing it with Reality (below).</p>
+
+<p><strong>Reality</strong></p>
+<p>A transport layer for VLESS, developed by the Xray-core project (2023). It is the hardest thing for the GFW to detect in 2026. How it works: when your client connects, the server performs a genuine TLS 1.3 handshake against a real third-party website (e.g., <code>microsoft.com</code>, <code>apple.com</code>). The GFW, inspecting the handshake, sees byte-for-byte identical traffic to someone browsing Microsoft's website &mdash; the same certificate, the same cipher suites, the same JA3 fingerprint. If the GFW actively probes the server (sending its own connection to check), the server forwards that probe to the real Microsoft, so the censor gets Microsoft's real homepage back. The GFW cannot block your server without also blocking Microsoft, which it will not do. Intended for: maximum stealth in DPI-heavy environments. <strong>This is the #1 recommendation on this page.</strong><sup><a href="#ref-2">[2]</a></sup><sup><a href="#ref-4">[4]</a></sup></p>
+
+<p><strong>XTLS-Vision (a.k.a. "Vision")</strong></p>
+<p>A flow-control layer that runs on top of VLESS+Reality. It solves a subtle problem: even when the TLS handshake looks perfect, the GFW's AI can detect "TLS-in-TLS" &mdash; the pattern of encrypted data being wrapped inside another encrypted stream, because the inner tunnel produces predictable packet sizes and timing. Vision adds dynamic padding and record-splitting so the packet sizes match the statistical distribution of real browser traffic. Intended for: closing the last detection gap that Reality alone does not cover. You do not configure this manually; the client handles it when you select a VLESS+Reality+Vision node.<sup><a href="#ref-4">[4]</a></sup></p>
+
+<p><strong>Hysteria2</strong></p>
+<p>A proxy protocol built on QUIC (UDP), developed by the apernet team (2023). It is the fastest protocol in 2026 for lossy or congested networks. How it works: TCP (used by VLESS, Trojan, etc.) interprets packet loss as congestion and slows itself down. Hysteria2 uses QUIC's congestion control, which keeps pushing at the rate the link can actually carry, so on a bad connection it is dramatically faster. For camouflage, it disguises itself as HTTP/3 traffic, and its "Salamander" obfuscation layer XORs every packet with a key derived from a password, making the UDP flow look like random noise. Intended for: speed on bad networks. Weakness: if the network blocks or throttles unfamiliar UDP (common during sensitive political windows in China), Hysteria2 dies first. <strong>Use as your speed option, with VLESS+Reality as the fallback.</strong><sup><a href="#ref-3">[3]</a></sup><sup><a href="#ref-5">[5]</a></sup></p>
+
+<p><strong>TUIC (TUIC v5)</strong></p>
+<p>Another QUIC/UDP-based proxy protocol, similar in spirit to Hysteria2. Also fast on lossy networks, also uses custom congestion control. Slightly less widely deployed than Hysteria2 but supported by mihomo and most modern clients. Intended for: a UDP alternative to Hysteria2 when you want variety in your protocol mix.</p>
+
+<p><strong>Trojan</strong></p>
+<p>A proxy protocol (not related to malware despite the name) that runs on TCP port 443 and mimics HTTPS traffic. When someone connects with the wrong password, it serves a real webpage, so the server looks like an ordinary website. Intended for: stealth via TLS camouflage. Status in 2026: still works but being superseded by Reality, which is strictly better at defeating active probing. Trojan's server SNI is still visible to DPI, whereas Reality borrows a real site's entire handshake.</p>
+
+<p><strong>WireGuard</strong></p>
+<p>A modern, fast VPN protocol used widely outside China. Its handshake is distinctive and the GFW identifies it in milliseconds. Intended for: fast, simple VPN tunneling on open networks. Status behind the GFW: <strong>dead on its own.</strong> Only works if hidden inside a TCP or QUIC wrapper (e.g., udp2raw), which adds complexity.</p>
+
+<p><strong>OpenVPN</strong></p>
+<p>The legacy open-source VPN protocol. Its handshake is one of the most heavily fingerprinted on the internet. Status behind the GFW: <strong>dead.</strong> Do not use.</p>
+
+<h3>C. Network Transports &amp; Encryption</h3>
+
+<p><strong>TCP &mdash; Transmission Control Protocol</strong></p>
+<p>The workhorse of the internet. Every web page, every email, every file download uses TCP. It is reliable (guarantees delivery), ordered (packets arrive in sequence), and connection-based. Its weakness for proxying: it treats packet loss as congestion and slows down, which makes it crawl on bad connections. VLESS+Reality, Trojan, and VMess all run over TCP.</p>
+
+<p><strong>UDP &mdash; User Datagram Protocol</strong></p>
+<p>The "fire and forget" protocol. No guaranteed delivery, no ordering, no connection setup. Faster than TCP because it does not wait for acknowledgments. Used by DNS, online gaming, video calls, and QUIC. Hysteria2 and TUIC run over UDP. Its risk behind the GFW: some networks block or throttle unfamiliar UDP traffic entirely, which kills UDP-based protocols.</p>
+
+<p><strong>TLS &mdash; Transport Layer Security (formerly SSL)</strong></p>
+<p>The encryption protocol that makes HTTPS work. When you see the padlock in your browser, that is TLS. It performs a "handshake" &mdash; client and server exchange cryptographic keys &mdash; then encrypts everything after that. Every modern proxy protocol (VLESS, Trojan, Hysteria2) uses or mimics TLS to look like ordinary web traffic. TLS 1.3 (the current version) is what Reality borrows from real websites.</p>
+
+<p><strong>QUIC &mdash; Quick UDP Internet Connections</strong></p>
+<p>A modern transport protocol built on UDP, developed by Google and now the basis of HTTP/3. It combines the speed of UDP with reliability and encryption, and it eliminates TCP's "head-of-line blocking" (where one lost packet stalls all subsequent data). Hysteria2 and TUIC are built on QUIC. When you see "HTTP/3" or "QUIC" in a browser, it is the same underlying technology.</p>
+
+<p><strong>SNI &mdash; Server Name Indication</strong></p>
+<p>A field in the TLS handshake that says "I want to connect to example.com." The GFW reads this field to decide whether to cut the connection. If your SNI says <code>google.com</code>, the GFW blocks it. Reality solves this by putting a legitimate domain (e.g., <code>microsoft.com</code>) in the SNI, so the censor sees a request for an allowed site.</p>
+
+<p><strong>JA3 &mdash; a TLS fingerprinting method</strong></p>
+<p>A technique for identifying clients by the exact bytes they send in the TLS "Client Hello" message. Different browsers and different proxy tools produce different JA3 fingerprints. The GFW uses JA3 to identify proxy traffic. Reality defeats this by making the fingerprint byte-for-byte identical to Chrome browsing a real website.</p>
+
+<p><strong>WebSocket (WS) / gRPC</strong></p>
+<p>Alternative transport methods that carry proxy traffic inside what looks like normal web requests. WebSocket is a persistent two-way connection that looks like an HTTP upgrade. gRPC is a remote-procedure-call framework that rides HTTP/2. Both are used when a protocol needs to hide behind a CDN or look like ordinary web API traffic. Intended for: extra camouflage layers on top of VMess/VLESS.</p>
+
+<p><strong>CDN &mdash; Content Delivery Network</strong></p>
+<p>A network of servers (e.g., Cloudflare) that sits between a website and its visitors, caching content and hiding the origin server's real IP. Some proxy setups route traffic through a CDN so the GFW sees a connection to Cloudflare (which it cannot block without breaking half the internet) rather than to the proxy server directly.</p>
+
+<p><strong>Salamander</strong></p>
+<p>Hysteria2's obfuscation layer. It XORs every QUIC packet &mdash; including headers &mdash; with a key derived from a pre-shared password via HMAC. The result: UDP datagrams whose entropy matches legitimate encrypted traffic, so DPI cannot match them to any known protocol fingerprint. Intended for: making Hysteria2's UDP traffic look like random noise rather than QUIC.<sup><a href="#ref-5">[5]</a></sup></p>
+
+<h3>D. Cores, Kernels &amp; Client Apps</h3>
+
+<p><strong>V2Ray</strong></p>
+<p>The original proxy framework project (2016) that created the VMess protocol. It is a "core" &mdash; a command-line engine that speaks proxy protocols and routes traffic. The project is largely superseded by Xray.</p>
+
+<p><strong>Xray / Xray-core</strong></p>
+<p>The community fork of V2Ray (2020) that developed VLESS, Reality, and XTLS-Vision. It is the engine that powers RabbitPro's VLESS+Reality nodes and most modern circumvention infrastructure. If you see "Reality" or "Vision" in a node name, the server is running Xray-core.</p>
+
+<p><strong>Clash</strong></p>
+<p>A rule-based proxy client (2018&ndash;2023) that could manage multiple proxy servers and route traffic by rules (e.g., "Chinese sites go direct, everything else goes through the proxy"). The original Clash core was abandoned in November 2023 when the author deleted the GitHub repository. <strong>It does not support VLESS, Reality, or Hysteria2.</strong> If you are using an old Clash for Windows install, that is likely your problem.</p>
+
+<p><strong>mihomo (formerly Clash.Meta / Clash Meta)</strong></p>
+<p>The community-maintained fork of Clash that picked up after the original was abandoned. It is fully compatible with old Clash config files (YAML) but adds support for VLESS, Reality, Hysteria2, TUIC, and other modern protocols. It is the default "kernel" (core engine) bundled inside Clash Verge Rev, ClashX Pro, Stash, and most actively maintained "Clash" apps in 2026. <strong>If a client says "Clash Meta" or "mihomo," it supports the modern protocols you need.</strong><sup><a href="#ref-6">[6]</a></sup></p>
+
+<p><strong>Clash Verge Rev</strong></p>
+<p>A graphical desktop client (Windows / macOS / Linux) built with Rust+Tauri that bundles the mihomo kernel. It is the recommended successor to the dead Clash for Windows. You install it, paste a subscription URL, and manage nodes and routing rules through a GUI. It is free and open source. <strong>This is the client recommended on this page for Windows 11.</strong></p>
+
+<p><strong>Shadowrocket</strong></p>
+<p>An iOS/macOS proxy client ($2.99 on the US App Store) with its own engine. It supports VLESS+Reality, Hysteria2, TUIC, Trojan, Shadowsocks, VMess, WireGuard, and more. It is the most popular and best-maintained proxy app on iPhone. Not related to Clash/mihomo &mdash; it has its own protocol stack. <strong>Recommended on this page for iPhone.</strong></p>
+
+<p><strong>Surge</strong></p>
+<p>A professional-grade iOS/macOS proxy client (paid, premium price &mdash; $49.99/year on Mac). The most technically advanced proxy app in the Apple ecosystem: full system-level traffic capture, MITM (man-in-the-middle) HTTPS inspection, JavaScript scripting engine, 20+ rule types. Supports VLESS+Reality and Hysteria2. Intended for: power users and network engineers. Overkill for most people, but the gold standard if you want maximum control.</p>
+
+<p><strong>Quantumult X (QX)</strong></p>
+<p>An iOS/macOS proxy client ($7.99 on the US App Store) by the same developer as Quantumult. Supports a wide range of protocols including VLESS-Reality and Hysteria2 (the latter partially). Popular for its JavaScript scripting and rewrite capabilities. A capable alternative to Shadowrocket, though its Hysteria2 support historically lags behind Shadowrocket's.</p>
+
+<p><strong>Stash</strong></p>
+<p>An iOS/macOS proxy client built on the mihomo kernel. It is essentially "Clash for iPhone" &mdash; full Clash YAML compatibility with a native iOS interface. Supports everything mihomo supports (VLESS+Reality, Hysteria2, TUIC). A strong alternative to Shadowrocket if you prefer a Clash-based workflow on iPhone.</p>
+
+<p><strong>Clash Meta for Android (CMFA)</strong></p>
+<p>The official Android proxy client from the MetaCubeX team (the same group that maintains the mihomo kernel). It is the Android equivalent of Clash Verge Rev &mdash; same kernel, same protocol support (VLESS+Reality, Hysteria2, TUIC), same Clash YAML config. Free and open source, distributed as an APK on GitHub (not on the Play Store in China). Intended for: Android users who want the full mihomo feature set. The old "Clash for Android" (CFA) is abandoned; CMFA is its successor.<sup><a href="#ref-13">[13]</a></sup></p>
+
+<p><strong>FlClash</strong></p>
+<p>A cross-platform Clash client built with Flutter (Material You design language) that runs on Android, Windows, macOS, and Linux. Uses the mihomo kernel. Intended for: users who want the same app and config across phone and desktop with a modern UI, and who prefer a Material You aesthetic. A capable alternative to CMFA on Android.</p>
+
+<p><strong>Hiddify</strong></p>
+<p>A free, open-source, multi-platform proxy client built on the sing-box core (not mihomo). Runs on Android, iOS, Windows, macOS, and Linux. Supports VLESS+Reality, Hysteria2, TUIC, and most major protocols. Intended for: users who want a simple, cross-platform client with minimal configuration. A good choice if you find CMFA's interface too technical.</p>
+
+<h3>E. Client App Concepts</h3>
+
+<p><strong>System Proxy</strong></p>
+<p>A setting in the operating system that says "send all HTTP/HTTPS traffic through this address." When you toggle System Proxy ON in Clash Verge Rev, your browser and most apps route through the proxy. Simple, one-click, covers most use cases. Limitation: some apps (certain games, command-line tools, UWP apps) ignore the system proxy setting entirely.</p>
+
+<p><strong>TUN Mode</strong></p>
+<p>A stronger proxy mode that creates a virtual network interface at the OS level and intercepts <em>all</em> outbound traffic &mdash; including from apps that ignore system proxy settings. Requires admin privileges and an extra service install. Intended for: full-tunnel coverage when System Proxy is not enough. Start with System Proxy; only enable TUN if you find an app that bypasses it.</p>
+
+<p><strong>url-test / Auto-select group</strong></p>
+<p>A feature in Clash/mihomo configs that periodically tests every node's latency by making HTTP requests through each one, then automatically selects the fastest. Intended for: hands-off reliability &mdash; when a node gets burned, the group moves to the next fastest one without you touching anything.</p>
+
+<p><strong>Rule-based routing</strong></p>
+<p>The Clash/mihomo model where traffic is routed by rules: "Chinese domains go direct, Google goes through the proxy, ads go to REJECT." Intended for: saving bandwidth (you do not proxy domestic traffic) and precision control. You do not write these rules yourself &mdash; the RabbitPro subscription includes them in the config.</p>
+
+<p><strong>Subscription auto-update</strong></p>
+<p>A client feature that periodically re-downloads the subscription URL to refresh the node list. Intended for: keeping your server list current as the airport rotates burned IPs and adds new servers. Set to 24 hours (1440 minutes) by default.</p>
+
+<h3>F. Infrastructure Terms</h3>
+
+<p><strong>CN2 GIA</strong></p>
+<p>A premium network route operated by China Telecom (AS4809). "CN2" is the second-generation backbone network; "GIA" stands for Global Internet Access &mdash; the highest-priority tier with dedicated international bandwidth. Traffic on CN2 GIA routes has lower latency and less congestion than standard China Telecom routes. Premium airports and VPS providers (BandwagonHost, DMIT) advertise CN2 GIA as a quality marker. Intended for: the best possible network path between China and overseas servers.</p>
+
+<p><strong>IPLC &mdash; International Private Leased Circuit</strong></p>
+<p>A dedicated, private network link between two points that does not traverse the public internet at all. Because IPLC traffic never touches the GFW (it enters a private circuit inside China and exits overseas), it is effectively unblockable. Intended for: maximum reliability &mdash; used by the most premium airports. Very expensive, which is why it is rare on budget subscriptions.</p>
+
+<p><strong>ASN &mdash; Autonomous System Number</strong></p>
+<p>A unique number assigned to a network operator (e.g., China Telecom is AS4134, its CN2 backbone is AS4809, Cloudflare is AS13335). In the Reality context, best practice is to borrow a cover website that is hosted in the same ASN as your VPS, so the connection looks like it is staying within the same network operator. Intended for: making the camouflage tighter.</p>
+
+<p><strong>BBR (Bottleneck Bandwidth and Round-trip propagation time)</strong></p>
+<p>A TCP congestion control algorithm developed by Google and shipped in the Linux kernel. It is faster than the default (CUBIC) on long-distance, lossy links. VPS providers for China-facing proxy servers typically enable BBR (or BBRv3) to improve throughput. Not something you configure on the client side.</p>
+
+<p><strong>VPS &mdash; Virtual Private Server</strong></p>
+<p>A virtualized Linux server you rent from a provider (BandwagonHost, DMIT, Vultr, etc.). If you self-host a proxy instead of using an airport like RabbitPro, the proxy server software (Xray-core, Hysteria2 server) runs on a VPS. RabbitPro handles this for you &mdash; you do not need a VPS unless you want to self-host.</p>
+
+<div class="footnotes">
+  <h2>Sources</h2>
+  <ol>
+    <li id="ref-1">Rutzgo — <a href="https://rutzgo.com/practical/china-vpn-protocols-deep-dive-2026/" target="_blank">VPN Protocols That Actually Work in China: VLESS+REALITY, Hysteria2 (2026)</a></li>
+    <li id="ref-2">Botmonster — <a href="https://botmonster.com/self-hosting/vless-reality-vs-hysteria-2/" target="_blank">VLESS Reality still works where Hysteria 2 gets blocked</a></li>
+    <li id="ref-3">VPNBaron — <a href="https://vpnbaron.com/docs/kb/hysteria2-vs-vless/" target="_blank">Hysteria2 vs VLESS Reality (2026)</a></li>
+    <li id="ref-4">Great Firewall Guide — <a href="https://greatfirewallguide.com/lab/vless-reality-vision" target="_blank">VLESS-Reality-Vision: The 2026 Secure Standard</a></li>
+    <li id="ref-5">NexTunnel — <a href="https://nextunnel.com/fa/blog/reality-vs-hysteria2-vs-trojan-2026" target="_blank">Reality vs Hysteria2 vs Trojan (2026)</a></li>
+    <li id="ref-6">ClashNote — <a href="https://clashnote.com/en/blog/articles/clash-meta-upgrade-guide.html" target="_blank">Clash Meta (mihomo) Core Upgrade 2026</a></li>
+    <li id="ref-7">1Clash — <a href="https://1clash.com/en/" target="_blank">Clash All-Platform Client Downloads (mihomo core)</a></li>
+    <li id="ref-8">vpnon.io — <a href="https://vpnon.io/en/blog/best-shadowrocket-alternatives-ios-2026" target="_blank">Best Shadowrocket Alternatives for iPhone in 2026</a></li>
+    <li id="ref-9">ClashSky — <a href="https://clashsky.com/en/download.html" target="_blank">Clash Client Download (Mihomo core)</a></li>
+    <li id="ref-10">arXiv (Stanford / GFW Report) — <a href="https://arxiv.org/html/2606.18427v1" target="_blank">Understanding the "Airport" Censorship Circumvention Ecosystem in China</a></li>
+    <li id="ref-11">GitHub — <a href="https://github.com/clash-verge-rev/clash-verge-rev/releases" target="_blank">clash-verge-rev/clash-verge-rev Releases (official downloads)</a></li>
+    <li id="ref-12">FreeGuard VPN Docs — <a href="https://freeguardvpn.com/docs/clash-verge-setup/" target="_blank">Clash Verge Rev Setup Guide (import subscription, system proxy vs TUN)</a></li>
+    <li id="ref-13">GitHub (MetaCubeX) — <a href="https://github.com/MetaCubeX/ClashMetaForAndroid/releases" target="_blank">ClashMetaForAndroid Releases (official APK downloads)</a></li>
+    <li id="ref-14">ClashX.tech — <a href="https://clashx.tech/en/android-proxy-tools-2026" target="_blank">Best Android Proxy Tools 2026: V2RayNG, Clash Meta for Android, SagerNet, Surfboard, and Hiddify Compared</a></li>
+  </ol>
+</div>
+
+</div>
+</body>
+</html>

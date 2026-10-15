@@ -46,7 +46,7 @@ Pick a descriptive short name: `course-registration`, `parent-survey`, `ee-topic
 ### 2.1 Create folder and Wrangler project
 
 ```bash
-cd "e:\AI CODING\= DAN PROJECTS\kimi-claw\online-forms"
+cd "g:\AI CODING\= DAN PROJECTS\kimi-claw\online-forms"
 mkdir {form-slug}
 cd {form-slug}
 
