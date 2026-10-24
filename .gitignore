@@ -49,3 +49,8 @@ research/admissions/essays/
 .trae/
 .wrangler/
 tmp/
+
+# Cloned repos for class ideas — available on GitHub, don't bloat this repo
+class-ideas/slop-new-york/
+class-ideas/starter-kit-racing/
+class-ideas/web-ocean/

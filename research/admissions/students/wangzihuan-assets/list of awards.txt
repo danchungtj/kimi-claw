@@ -1,0 +1,21 @@
+N0.	比赛名称   Competition Name								奖项  Award
+24-25-01	第五届（2024-2025学年）全国青少年科技教育成果展示大赛ICode未来编程赛								省级三等奖
+	The 5th (2024-2025 Academic Year) National Youth Science and Technology Education Achievement Exhibition Competition - ICode Future Programming Contest								Provincial Third Prize
+24-25-02	第七届天津市河西区青少年人工智能教育（无人机）成果展示活动——秘境探险项目								中学组第二名
+	The 7th Tianjin Hexi District Youth Artificial Intelligence Education (UAV) Achievement Exhibition Activity - Secret Realm Exploration Project								2nd Place in Middle School Group
+24-25-03	第20届宋庆龄少年儿童发明奖天津市赛-发明作品								省级一等奖
+	The 20th Soong Ching Ling Children's Invention Award Tianjin Competition - Invention Works								Provincial First Prize
+24-25-04	第九届全国青少年无人机大赛天津市赛-飞跃巅峰赛								省级一等奖
+	The 9th National Youth UAV Competition Tianjin Division - Peak Leap Race								Provincial First Prize
+24-25-05	第九届全国青少年无人机大赛总决赛								全国三等奖
+	The 9th National Youth UAV Competition National Finals								National Third Prize
+24-25-06	2024-2025赛季全球发明大会中国区-天津市赛								省级二等奖
+	2024-2025 Season Global Invention Convention China Region - Tianjin Division								Provincial Second Prize
+24-25-07	2024-2025学年全球发明大会中国区全国总决赛								全国一等奖
+	2024-2025 Academic Year Global Invention Convention China Region National Finals								National First Prize
+24-25-08	第二届中泰青少年科创文化节-机器人挑战赛								优秀奖
+	The 2nd China-Thailand Youth Science and Innovation Cultural Festival - Robot Challenge								Excellence Award
+24-25-09	第十一届全国青年科普创新实验暨作品大赛天津赛区								省级二等奖
+	The 11th National Youth Science Popularization Innovation Experiment and Works Competition Tianjin Division								Provincial Second Prize
+24-25-10	第九届胜炫YTAC亚洲青少年科技挑战赛								金奖+永续发展创意奖
+	The 9th Shengxuan YTAC Asian Youth Science and Technology Challenge								Gold Award + Sustainable Development Creativity Award

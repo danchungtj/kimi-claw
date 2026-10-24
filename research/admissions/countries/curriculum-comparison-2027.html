@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curriculum Comparison: IB vs AP vs Gaokao vs A-Level vs OSSD | Admissions Guide for Parents</title>
+<style>
+:root {
+  --ib: #2563eb; --ap: #dc2626; --gaokao: #ea580c; --alevel: #7c3aed; --ossd: #059669;
+  --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --dim: #8b949e;
+  --gold: #d4a84b; --green: #4a8c6d; --red: #e5534b; --yellow: #d29922; --blue: #58a6ff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--text); line-height: 1.7; font-size: 16px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: Georgia, serif; line-height: 1.3; }
+h1 { font-size: 2.2em; color: var(--gold); text-align: center; margin-bottom: 8px; }
+h2 { font-size: 1.5em; color: var(--text); margin: 40px 0 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.15em; margin: 20px 0 8px; }
+p { margin-bottom: 12px; }
+ul, ol { margin: 8px 0 16px 24px; }
+li { margin-bottom: 6px; }
+strong { color: var(--text); }
+.subtitle { text-align: center; color: var(--dim); font-size: 1.1em; margin-bottom: 30px; }
+.hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border: 1px solid var(--gold); border-radius: 12px; padding: 28px; margin-bottom: 32px; text-align: center; }
+.hero h1 { color: var(--gold); margin-bottom: 10px; }
+.hero .tagline { color: var(--text); font-size: 1.05em; max-width: 800px; margin: 0 auto; }
+.hero .last-updated { color: var(--dim); font-size: 0.85em; margin-top: 12px; }
+.rating-bar { display: inline-block; padding: 3px 12px; border-radius: 4px; font-size: 0.8em; font-weight: bold; font-family: Helvetica, Arial, sans-serif; }
+.rating-highest { background: #1a5e3a; color: #6fcf97; border: 1px solid #2ea363; }
+.rating-high { background: #1a4a3a; color: #5ec89a; border: 1px solid #3a9b6e; }
+.rating-mid { background: #4a3e1a; color: #e8c75a; border: 1px solid #b8941e; }
+.rating-mod { background: #3a2e4a; color: #c7a8e8; border: 1px solid #7a5fa0; }
+.rating-low { background: #4a1a1a; color: #e88080; border: 1px solid #b03e3e; }
+.compare-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.9em; font-family: Helvetica, Arial, sans-serif; }
+.compare-table th { background: #21262d; color: var(--text); padding: 10px 12px; text-align: left; font-weight: bold; border-bottom: 2px solid var(--border); position: sticky; top: 0; }
+.compare-table th:first-child { width: 22%; color: var(--dim); }
+.compare-table th:nth-child(2) { color: var(--ib); }
+.compare-table th:nth-child(3) { color: var(--ap); }
+.compare-table th:nth-child(4) { color: var(--gaokao); }
+.compare-table th:nth-child(5) { color: var(--alevel); }
+.compare-table th:nth-child(6) { color: var(--ossd); }
+.compare-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.compare-table tr:hover td { background: rgba(88, 166, 255, 0.03); }
+.compare-table td:first-child { font-weight: bold; color: var(--dim); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin: 16px 0; }
+.card-ib { border-left: 4px solid var(--ib); }
+.card-ap { border-left: 4px solid var(--ap); }
+.card-gaokao { border-left: 4px solid var(--gaokao); }
+.card-alevel { border-left: 4px solid var(--alevel); }
+.card-ossd { border-left: 4px solid var(--ossd); }
+.card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 1.3em; }
+.card .badge { font-size: 0.65em; padding: 3px 10px; border-radius: 4px; font-family: Helvetica, Arial, sans-serif; }
+.callout { border-radius: 8px; padding: 16px 20px; margin: 16px 0; border-left: 4px solid; }
+.callout-blue { background: rgba(37, 99, 235, 0.08); border-color: var(--blue); }
+.callout-green { background: rgba(74, 140, 109, 0.08); border-color: var(--green); }
+.callout-red { background: rgba(229, 83, 75, 0.08); border-color: var(--red); }
+.callout-gold { background: rgba(212, 168, 75, 0.08); border-color: var(--gold); }
+.callout-yellow { background: rgba(210, 153, 34, 0.08); border-color: var(--yellow); }
+.callout-title { font-weight: bold; font-size: 1.05em; margin-bottom: 6px; }
+.score-box { display: inline-block; background: #21262d; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; margin: 2px 4px 2px 0; font-family: Helvetica, Arial, sans-serif; font-size: 0.85em; }
+.score-box strong { color: var(--gold); }
+.dimension-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88em; }
+.dimension-table th { background: #21262d; padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--border); font-family: Helvetica, Arial, sans-serif; }
+.dimension-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.dimension-table td:first-child { font-weight: bold; color: var(--dim); width: 20%; }
+.check { color: #6fcf97; font-weight: bold; }
+.cross { color: #e5534b; font-weight: bold; }
+.partial { color: #e8c75a; font-weight: bold; }
+.destinations { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.dest-tag { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; font-size: 0.85em; font-family: Helvetica, Arial, sans-serif; }
+.dest-yes { background: rgba(111, 207, 151, 0.1); border: 1px solid #2ea363; }
+.dest-partial { background: rgba(232, 199, 90, 0.1); border: 1px solid #b8941e; }
+.dest-no { background: rgba(229, 83, 75, 0.08); border: 1px solid #b03e3e; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.disclaimer { margin-top: 40px; padding: 16px; background: rgba(139, 148, 158, 0.05); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85em; color: var(--dim); }
+.toc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 28px; margin-bottom: 32px; }
+.toc h3 { margin-bottom: 10px; color: var(--gold); }
+.toc ol { margin-left: 20px; }
+.toc li { margin-bottom: 6px; }
+.toc a { color: var(--text); }
+.bottom-line { background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid var(--gold); border-radius: 12px; padding: 28px; margin: 32px 0; }
+.bottom-line h2 { color: var(--gold); border-bottom: none; margin-top: 0; }
+@media (max-width: 768px) { body { padding: 12px; } h1 { font-size: 1.6em; } .compare-table { font-size: 0.75em; } .compare-table th, .compare-table td { padding: 5px 6px; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Which Curriculum Opens the Most Doors?</h1>
+  <div class="tagline">A parent's guide to comparing IB, AP, Gaokao, A-Level, and OSSD for international university admissions.<br>Written for middle school families deciding which path to take.</div>
+  <div style="margin-top: 14px;"><a href="curriculum-comparison-2027-zh.html" style="color: var(--gold); font-size: 0.9em; text-decoration: underline;">中文版 / Chinese Version</a></div>
+</div>
+
+<div class="toc">
+  <h3>Table of Contents</h3>
+  <ol>
+    <li><a href="#summary">Quick Summary: Admissions Power Ranking</a></li>
+    <li><a href="#master-table">Master Comparison Table</a></li>
+    <li><a href="#ib">IB Diploma Programme</a></li>
+    <li><a href="#ap">AP (Advanced Placement)</a></li>
+    <li><a href="#gaokao">Gaokao (National College Entrance Exam)</a></li>
+    <li><a href="#alevel">A-Level (British Curriculum)</a></li>
+    <li><a href="#ossd">OSSD (Ontario Secondary School Diploma)</a></li>
+    <li><a href="#deep-dive">Deep Dive: Comparison by Dimension</a></li>
+    <li><a href="#destinations">Comparison by Destination Country</a></li>
+    <li><a href="#ib-score-map">IB Score to University: What Score Gets You Where?</a></li>
+    <li><a href="#timeline">Timeline Comparison</a></li>
+    <li><a href="#bottom-line">The Bottom Line for Parents</a></li>
+    <li><a href="#glossary">Glossary of Key Terms</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</div>
+
+<h2 id="summary">1. Quick Summary: Admissions Power Ranking</h2>
+<p>Before diving into details, here is the ranking of each curriculum's <strong>"admissions power"</strong> - how widely it is accepted, how few additional exams are needed, and how much leverage it gives the student.</p>
+
+<table class="compare-table">
+<tr><th>Rank</th><th>Curriculum</th><th>Admissions Power</th><th>Key Advantage</th><th>Key Limitation</th><th>Extra Exams Beyond Curriculum</th></tr>
+<tr><td style="text-align:center;"><strong>1</strong></td><td style="color:var(--ib);font-weight:bold;">IB Diploma</td><td><span class="rating-bar rating-highest">HIGHEST</span></td><td>Universal recognition; no SAT needed by many US universities; HL subjects treated as college-level</td><td>Rigorous workload; requires full diploma (cannot cherry-pick subjects)</td><td>Only IELTS (6.0-7.5). SAT optional at many top US schools. Yale accepts IB scores instead of SAT.</td></tr>
+<tr><td style="text-align:center;"><strong>2</strong></td><td style="color:var(--ap);font-weight:bold;">AP</td><td><span class="rating-bar rating-high">HIGH</span></td><td>Most natural path for US universities; flexible subject choice</td><td>SAT required by most US universities (2026-27: Harvard, Yale, Brown, Dartmouth, Cornell all require it)</td><td>SAT (1450+ for competitive) + IELTS/TOEFL. Need 5-8 APs with scores of 4-5 for Ivy League.</td></tr>
+<tr><td style="text-align:center;"><strong>3</strong></td><td style="color:var(--alevel);font-weight:bold;">A-Level</td><td><span class="rating-bar rating-high">HIGH</span></td><td>Gold standard for UK; no SAT needed for UK, Canada, Australia; deep subject specialization</td><td>Less recognized in the US (some top US schools still want SAT alongside A-Levels)</td><td>IELTS (6.0-7.5). SAT may be needed for US top-tier. Only 3 subjects needed.</td></tr>
+<tr><td style="text-align:center;"><strong>4</strong></td><td style="color:var(--gaokao);font-weight:bold;">Gaokao</td><td><span class="rating-bar rating-mid">MODERATE</span></td><td>Free; required for Chinese universities; accepted by growing number of overseas universities</td><td>Extremely competitive; province-specific; many top universities still require additional qualifications</td><td>SAT often needed for US. IELTS 6.0-7.5 always needed. Cambridge requires top 0.1% in province + additional exams.</td></tr>
+<tr><td style="text-align:center;"><strong>5</strong></td><td style="color:var(--ossd);font-weight:bold;">OSSD</td><td><span class="rating-bar rating-mod">MODERATE</span></td><td>No single make-or-break exam; coursework-based; easiest pathway; Canada local student channel</td><td>Least recognized by US top-tier; some universities now scrutinize OSSD grades more closely</td><td>IELTS for non-Canada destinations. SAT may be needed for US. ENG4U may exempt IELTS at some AU universities.</td></tr>
+</table>
+
+<h2 id="master-table">2. Master Comparison Table</h2>
+<table class="compare-table">
+<tr><th>Dimension</th><th>IB Diploma</th><th>AP</th><th>Gaokao</th><th>A-Level</th><th>OSSD</th></tr>
+<tr><td>Country of Origin</td><td>Switzerland (international)</td><td>USA</td><td>China</td><td>UK</td><td>Canada (Ontario)</td></tr>
+<tr><td>Duration</td><td>3 years (Grades 10-12)</td><td>1-3 years (Grades 9-12)</td><td>12 years culminating in 2-3 day exam</td><td>2 years (Years 12-13)</td><td>4 years (Grades 9-12)</td></tr>
+<tr><td>Number of Subjects/Exams</td><td>6 subjects (3 HL + 3 SL) + TOK + EE + CAS</td><td>3-8+ AP exams (student choice)</td><td>3-4 subjects (Chinese, Math, English + 1 elective)</td><td>3 subjects (4 optional)</td><td>30 credits across 4 years; 6 Grade 12 U/M courses</td></tr>
+<tr><td>Assessment Style</td><td>Final exams + internal assessments + EE + TOK</td><td>Final exams only (1-5 scale)</td><td>Single final exam (2-3 days, whole future determined)</td><td>Final exams (linear, end of Year 13)</td><td>Continuous coursework + OSSLT literacy test</td></tr>
+<tr><td>Scoring System</td><td>1-7 per subject, max 45 total (42 + 3 bonus)</td><td>1-5 per exam</td><td>0-750+ (province-dependent)</td><td>A* to E (per subject)</td><td>Percentage grades (0-100%)</td></tr>
+<tr><td>SAT Required?</td><td><span class="partial">Optional</span> at many US schools; Yale accepts IB instead</td><td><span class="cross">Yes</span> at most US universities (2026-27: 6 of 8 Ivies require it)</td><td><span class="cross">Yes</span> for most US universities</td><td><span class="partial">Sometimes</span> Not for UK/Canada/AU; may be needed for US top-tier</td><td><span class="partial">Sometimes</span> Many US schools accept OSSD without SAT</td></tr>
+<tr><td>IELTS Required?</td><td><span class="check">Yes</span> (6.0-7.5)</td><td><span class="check">Yes</span> (6.5-7.5)</td><td><span class="check">Yes</span> (6.0-7.5; some US schools accept Gaokao English)</td><td><span class="check">Yes</span> (6.0-7.5)</td><td><span class="partial">Sometimes</span> Some Australian universities accept ENG4U instead</td></tr>
+<tr><td>Accepted by US?</td><td><span class="check">All</span>. 38-42+ for Ivies</td><td><span class="check">All</span> (native US). 5-8 APs at 4-5 for Ivies</td><td><span class="partial">30+</span> universities accept directly</td><td><span class="check">Most</span>. Top schools may still want SAT</td><td><span class="partial">Many</span> accept; top-tier scrutinize</td></tr>
+<tr><td>Accepted by UK?</td><td><span class="check">All</span>. 38-42 for Oxbridge</td><td><span class="check">Yes</span>. 3-5 APs at 5 for Oxbridge</td><td><span class="partial">52 unis</span>. Cambridge: top 0.1% in province</td><td><span class="check">All</span> (native UK). A*A*A-AAA for Oxbridge</td><td><span class="check">Yes</span>. G5 and Russell Group accept</td></tr>
+<tr><td>Accepted by Canada?</td><td><span class="check">All</span>. 28-38+</td><td><span class="check">Yes</span></td><td><span class="check">Yes</span>. UofT, UBC, McGill require it</td><td><span class="check">All</span>. BBB-AAA</td><td><span class="check">All</span> (native). OUAC local channel</td></tr>
+<tr><td>Accepted by Australia?</td><td><span class="check">All</span>. 28-36+</td><td><span class="check">Yes</span></td><td><span class="check">7 of 8 Group of Eight</span> (70-85%)</td><td><span class="check">All</span></td><td><span class="check">All</span>. ENG4U may replace IELTS</td></tr>
+<tr><td>Accepted by Europe?</td><td><span class="check">All</span>. Netherlands 28-32</td><td><span class="partial">Some</span>. Usually needs SAT</td><td><span class="cross">Limited</span></td><td><span class="check">Yes</span>. Widely accepted</td><td><span class="partial">Some</span></td></tr>
+<tr><td>GPA Weighting (US)</td><td>HL = +1.0 (A=5.0, same as AP)</td><td>AP = +1.0 (A=5.0)</td><td>Not applicable</td><td>Varies by university</td><td>4U/4M may be weighted</td></tr>
+<tr><td>University Credit</td><td>HL 6-7 earns credit (up to 30 at McGill)</td><td>Score 4-5 earns credit at 4,000+ schools</td><td>None</td><td>May earn credit at some US schools</td><td>Limited</td></tr>
+<tr><td>Difficulty</td><td><span class="rating-bar rating-high">Very Hard</span></td><td><span class="rating-bar rating-high">Hard</span></td><td><span class="rating-bar rating-highest">Extremely Hard</span></td><td><span class="rating-bar rating-mid">Moderate-Hard</span></td><td><span class="rating-bar rating-low">Easiest</span></td></tr>
+<tr><td>Global Flexibility</td><td><span class="check">Highest</span></td><td><span class="partial">High for US</span></td><td><span class="partial">Moderate</span></td><td><span class="check">High</span></td><td><span class="partial">Moderate</span></td></tr>
+</table>
+
+<h2 id="ib">3. IB Diploma Programme</h2>
+<div class="card card-ib">
+  <h3>IB Diploma <span class="badge" style="background:rgba(37,99,235,0.2);color:var(--ib);border:1px solid var(--ib);">RANK #1 - HIGHEST ADMISSIONS POWER</span></h3>
+  <p><strong>What it is:</strong> A three-year international curriculum (Grades 10-12, ages 15-18) administered by the International Baccalaureate Organization in Geneva. Students take 6 subjects (3 at Higher Level, 3 at Standard Level), plus Theory of Knowledge (TOK), an Extended Essay (EE), and Creativity, Activity, Service (CAS).</p>
+  <p><strong>Why it ranks #1:</strong> The IB Diploma is the only curriculum that lets a student apply to virtually any university in the world with just their IB scores and an IELTS test. No SAT needed at most US universities. No additional country-specific exams. One curriculum, all destinations.</p>
+  <h3>Key Numbers</h3>
+  <table class="dimension-table">
+    <tr><th>University Tier</th><th>IB Score Required</th><th>HL Requirement</th></tr>
+    <tr><td>Oxford / Cambridge</td><td>38-42</td><td>HL 7,7,6 (specific subjects required)</td></tr>
+    <tr><td>Ivy League / MIT / Stanford</td><td>38-42</td><td>HL 6-7 in all subjects; SAT optional</td></tr>
+    <tr><td>Imperial / UCL / Edinburgh</td><td>36-38</td><td>HL 6-6-6 minimum</td></tr>
+    <tr><td>Top 20-50 US (Duke, UCLA, NYU)</td><td>34-38</td><td>HL 5-6 in relevant subjects</td></tr>
+    <tr><td>Russell Group (KCL, Durham, Bristol)</td><td>32-36</td><td>HL 5-6</td></tr>
+    <tr><td>Netherlands (UvA, Leiden, TU Delft)</td><td>28-33</td><td>HL Math + Physics for engineering</td></tr>
+    <tr><td>McGill / UofT / UBC</td><td>28-38</td><td>Math + sciences at HL for STEM</td></tr>
+    <tr><td>Global pass rate baseline</td><td>24 (minimum diploma)</td><td>Global average ~30</td></tr>
+  </table>
+  <div class="callout callout-blue">
+    <div class="callout-title">The SAT Advantage</div>
+    <p>For 2026-27, Yale University explicitly allows students to submit IB exam scores <strong>instead of</strong> SAT/ACT. Columbia and Princeton remain test-optional. Harvard, Brown, Dartmouth, and Cornell require the SAT, but IB students with strong HL scores (6-7) still receive a significant admissions advantage because IB HL courses are treated as equivalent to AP courses for GPA weighting purposes (A in HL = 5.0 on weighted scale).</p>
+  </div>
+  <h3>What You Need to Apply Anywhere</h3>
+  <ul>
+    <li><span class="score-box">IB Diploma scores (predicted + final)</span></li>
+    <li><span class="score-box">IELTS 6.0-7.5</span></li>
+    <li><span class="score-box">SAT <strong>optional</strong> at many US universities</span></li>
+    <li><span class="score-box">No additional country-specific exams</span></li>
+  </ul>
+  <h3>Strengths</h3>
+  <ul>
+    <li><strong>Universal recognition:</strong> Accepted by every major university system worldwide</li>
+    <li><strong>No SAT required</strong> by many US universities (test-optional or test-flexible)</li>
+    <li><strong>HL courses = weighted GPA:</strong> IB HL courses are treated as honors/college-level, giving the same +1.0 GPA boost as AP courses</li>
+    <li><strong>Holistic education:</strong> TOK, EE, and CAS develop research, critical thinking, and community engagement skills that universities explicitly value</li>
+    <li><strong>University credit:</strong> HL scores of 6-7 can earn up to 30 credits at universities like McGill, Harvard (placement), and many others</li>
+    <li><strong>One curriculum, all destinations:</strong> Unlike AP (US-focused) or A-Level (UK-focused), IB is genuinely international</li>
+  </ul>
+  <h3>Weaknesses</h3>
+  <ul>
+    <li><strong>Heavy workload:</strong> 6 subjects + EE + TOK + CAS is demanding</li>
+    <li><strong>All-or-nothing:</strong> Cannot cherry-pick subjects; must complete the full diploma</li>
+    <li><strong>Cost:</strong> ~$1,200-2,000 in exam fees per student (school-dependent)</li>
+    <li><strong>Availability:</strong> Not all schools offer IB; requires IBO authorization</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">US - All universities</div>
+    <div class="dest-tag dest-yes">UK - All universities</div>
+    <div class="dest-tag dest-yes">Canada - All universities</div>
+    <div class="dest-tag dest-yes">Australia - All universities</div>
+    <div class="dest-tag dest-yes">Netherlands - All universities</div>
+    <div class="dest-tag dest-yes">Hong Kong - All universities</div>
+    <div class="dest-tag dest-yes">Singapore - All universities</div>
+    <div class="dest-tag dest-yes">Germany - Accepted</div>
+  </div>
+</div>
+
+<h2 id="ap">4. AP (Advanced Placement)</h2>
+<div class="card card-ap">
+  <h3>AP <span class="badge" style="background:rgba(220,38,38,0.2);color:var(--ap);border:1px solid var(--ap);">RANK #2 - HIGH ADMISSIONS POWER</span></h3>
+  <p><strong>What it is:</strong> A program run by the US College Board offering university-level courses in 38 subjects. Students take individual AP exams (scored 1-5) in May of each year. Unlike IB, students choose which and how many APs to take.</p>
+  <p><strong>Why it ranks #2:</strong> AP is the native US system and gives students the strongest advantage for American universities. However, most US universities require the SAT alongside AP scores, and AP alone is less universally accepted outside the US compared to IB.</p>
+  <h3>Key Numbers</h3>
+  <table class="dimension-table">
+    <tr><th>University Tier</th><th>AP Exams Needed</th><th>Scores Required</th><th>SAT Also Needed?</th></tr>
+    <tr><td>Ivy League / MIT / Stanford</td><td>7-12 APs</td><td>Mostly 5s (a few 4s OK)</td><td>Yes (SAT 1500+)</td></tr>
+    <tr><td>Top 20 US</td><td>5-8 APs</td><td>4s and 5s</td><td>Yes (SAT 1450+)</td></tr>
+    <tr><td>Top 30 US</td><td>3-5 APs</td><td>4s and 5s</td><td>Sometimes</td></tr>
+    <tr><td>Top 50 US</td><td>3-5 APs</td><td>3s and 4s minimum</td><td>Recommended</td></tr>
+    <tr><td>Oxford / Cambridge</td><td>3-5 APs</td><td>5 on all</td><td>Yes (SAT 1450+)</td></tr>
+    <tr><td>Russell Group UK</td><td>3 APs</td><td>4-5 on all</td><td>Recommended</td></tr>
+  </table>
+  <div class="callout callout-red">
+    <div class="callout-title">The SAT Problem</div>
+    <p>For 2026-27, <strong>6 of 8 Ivy League universities require the SAT</strong>: Harvard, Yale, Brown, Dartmouth, Cornell, and Penn. MIT, Caltech, Stanford, Georgetown, and Johns Hopkins also require it. A-Level cannot replace the SAT. AP scores alone do not replace the SAT (except at Yale, which accepts AP or IB scores instead). This means AP students need <strong>both</strong> AP exams <strong>and</strong> the SAT.</p>
+  </div>
+  <div class="callout callout-yellow">
+    <div class="callout-title">The "444555" Rule</div>
+    <p>To be competitive for Top 30 US universities, a student needs AP scores that are mostly 4s and 5s. The common shorthand is "444555" - meaning at least three 4s and three 5s across six AP exams. A score of 3 is the minimum passing score but <strong>does not impress</strong> selective universities.</p>
+  </div>
+  <h3>Strengths</h3>
+  <ul>
+    <li><strong>US-native system:</strong> Most natural path for American universities</li>
+    <li><strong>Flexibility:</strong> Students choose which subjects to take; no mandatory full diploma</li>
+    <li><strong>GPA boost:</strong> AP courses give +1.0 weighted GPA (A=5.0)</li>
+    <li><strong>University credit:</strong> Score 4-5 earns credit at 4,000+ universities</li>
+    <li><strong>Subject specialization:</strong> Can focus entirely on STEM, humanities, or mix</li>
+    <li><strong>Gradual difficulty:</strong> Can start with 1-2 APs in Grade 10 and build up</li>
+  </ul>
+  <h3>Weaknesses</h3>
+  <ul>
+    <li><strong>SAT required:</strong> Most US universities require SAT alongside AP scores (double burden)</li>
+    <li><strong>Less international:</strong> Not as universally recognized as IB outside the US</li>
+    <li><strong>No holistic framework:</strong> No equivalent of IB's TOK, EE, or CAS</li>
+    <li><strong>Quantity pressure:</strong> Ivy League expects 7-12 APs</li>
+    <li><strong>All scores must be reported:</strong> Stanford and Yale (2025) require all AP scores</li>
+    <li><strong>Cost:</strong> ~$155 USD per exam internationally; 8 exams = ~$1,240</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">US - All universities</div>
+    <div class="dest-tag dest-yes">UK - Most (with SAT)</div>
+    <div class="dest-tag dest-yes">Canada - Accepted</div>
+    <div class="dest-tag dest-yes">Australia - Accepted</div>
+    <div class="dest-tag dest-partial">Netherlands - Less common</div>
+    <div class="dest-tag dest-partial">Europe - Usually needs SAT</div>
+    <div class="dest-tag dest-yes">Hong Kong - Accepted</div>
+    <div class="dest-tag dest-yes">Singapore - Accepted</div>
+  </div>
+</div>
+
+<h2 id="gaokao">5. Gaokao (National College Entrance Exam)</h2>
+<div class="card card-gaokao">
+  <h3>Gaokao <span class="badge" style="background:rgba(234,88,12,0.2);color:var(--gaokao);border:1px solid var(--gaokao);">RANK #4 - MODERATE ADMISSIONS POWER</span></h3>
+  <p><strong>What it is:</strong> China's national college entrance examination, taken by ~13 million students annually. A 2-3 day exam covering Chinese, Mathematics, English, and one elective subject. Scores are province-dependent and determine university placement in China.</p>
+  <p><strong>Why it ranks #4:</strong> The Gaokao is increasingly recognized internationally, but it remains primarily a domestic Chinese exam. Most top-tier universities abroad still require additional qualifications (SAT, IELTS, foundation programs) alongside Gaokao scores.</p>
+  <h3>International Recognition (2026)</h3>
+  <table class="dimension-table">
+    <tr><th>Country</th><th>Universities Accepting Gaokao</th><th>Requirements Beyond Gaokao</th></tr>
+    <tr><td>UK</td><td>52 universities (up from 39 in 2025)</td><td>IELTS 6.0-7.5. Cambridge: top 0.1% in province + interview. Oxford, Imperial, UCL do NOT accept Gaokao.</td></tr>
+    <tr><td>US</td><td>30+ universities</td><td>Most still want SAT + IELTS. Some accept Gaokao English in lieu of TOEFL. Stony Brook: Gaokao English 125/150.</td></tr>
+    <tr><td>Canada</td><td>Top schools require it from Chinese students</td><td>Must be certified via CHSI (xuexinwang). Recommended: above first-tier line.</td></tr>
+    <tr><td>Australia</td><td>7 of 8 Group of Eight (except Melbourne)</td><td>70-85% of total score. IELTS 6.5 (no band below 6.0).</td></tr>
+    <tr><td>Europe (non-UK)</td><td>Limited</td><td>Mostly via foundation/pathway programs</td></tr>
+  </table>
+  <div class="callout callout-red">
+    <div class="callout-title">The Cambridge Reality Check</div>
+    <p>Cambridge University accepts Gaokao scores, but requires the student to rank in the <strong>top 0.1% of their province</strong>. In a province like Henan with ~1.3 million test-takers, that means roughly the top 1,300 students. The student must also attend an in-person interview and may need additional subject tests. Very few students worldwide meet this bar each year.</p>
+  </div>
+  <h3>Strengths</h3>
+  <ul>
+    <li><strong>Free:</strong> No tuition cost; required by Chinese schools</li>
+    <li><strong>Domestic access:</strong> Required for Chinese universities (backup option)</li>
+    <li><strong>Growing recognition:</strong> 30+ countries now accept Gaokao scores</li>
+    <li><strong>Double insurance:</strong> Can apply to both Chinese and overseas universities</li>
+  </ul>
+  <h3>Weaknesses</h3>
+  <ul>
+    <li><strong>Single-exam pressure:</strong> One exam determines everything</li>
+    <li><strong>Province-dependent:</strong> Same score means different things in different provinces</li>
+    <li><strong>Still needs IELTS:</strong> Always required for overseas applications</li>
+    <li><strong>Often needs SAT too:</strong> Most US universities require SAT in addition</li>
+    <li><strong>Not accepted by Oxford/Imperial/UCL</strong></li>
+    <li><strong>Extremely competitive:</strong> 13 million test-takers</li>
+    <li><strong>No GPA/transcript:</strong> US holistic admissions value continuous records</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">China - All universities</div>
+    <div class="dest-tag dest-partial">UK - 52 universities (not Oxford/Imperial/UCL)</div>
+    <div class="dest-tag dest-partial">US - 30+ (most still want SAT)</div>
+    <div class="dest-tag dest-yes">Canada - Top universities</div>
+    <div class="dest-tag dest-yes">Australia - 7 of 8 Group of Eight</div>
+    <div class="dest-tag dest-no">Europe - Mostly pathway</div>
+    <div class="dest-tag dest-no">Hong Kong - Not accepted</div>
+  </div>
+</div>
+
+<h2 id="alevel">6. A-Level (British Curriculum)</h2>
+<div class="card card-alevel">
+  <h3>A-Level <span class="badge" style="background:rgba(124,58,237,0.2);color:var(--alevel);border:1px solid var(--alevel);">RANK #3 - HIGH ADMISSIONS POWER</span></h3>
+  <p><strong>What it is:</strong> The UK's pre-university qualification, taken over two years (ages 16-18). Students specialize in 3 subjects (sometimes 4), assessed by final exams at the end of the second year. Grades range from A* (highest) to E.</p>
+  <p><strong>Why it ranks #3:</strong> A-Level is the native UK system and gives the strongest advantage for British universities. No SAT is needed for the UK, Canada, or Australia. Only 3 subjects are required, allowing deep specialization.</p>
+  <h3>Key Numbers</h3>
+  <table class="dimension-table">
+    <tr><th>University Tier</th><th>A-Level Grades</th><th>IELTS</th><th>SAT Needed?</th></tr>
+    <tr><td>Oxford / Cambridge</td><td>A*A*A - A*AA</td><td>7.5 (no band below 7.0)</td><td>No (for UK)</td></tr>
+    <tr><td>Imperial / LSE / UCL</td><td>A*AA - AAA</td><td>7.0 (6.5 minimum)</td><td>No (for UK)</td></tr>
+    <tr><td>Russell Group</td><td>AAA - AAB</td><td>6.5</td><td>No</td></tr>
+    <tr><td>Other UK</td><td>BBB - CCC</td><td>6.0</td><td>No</td></tr>
+    <tr><td>Top US</td><td>AAA - A*A*A</td><td>7.0</td><td>Sometimes</td></tr>
+    <tr><td>Canada (UofT, McGill)</td><td>BBB - AAA</td><td>6.5</td><td>No</td></tr>
+    <tr><td>Australia Group of Eight</td><td>BBB - AAB</td><td>6.5</td><td>No</td></tr>
+  </table>
+  <div class="callout callout-green">
+    <div class="callout-title">The "3 Subjects" Advantage</div>
+    <p>A-Level students take only 3 subjects, chosen specifically to align with their intended university course. Oxford confirms: "Offers will normally only be made for three A-levels regardless of how many you are taking." Cambridge: "Our offers are usually based on 3 A levels taken together." The standard UK university admission requirement is <strong>3 A-Level passes</strong>.</p>
+  </div>
+  <h3>Strengths</h3>
+  <ul>
+    <li><strong>UK-native system:</strong> Direct route to all UK universities including Oxbridge</li>
+    <li><strong>No SAT needed</strong> for UK, Canada, Australia, Netherlands</li>
+    <li><strong>Deep specialization:</strong> Only 3 subjects; studied in great depth</li>
+    <li><strong>Clear grade requirements:</strong> Universities specify exact grades (e.g., "A*AA")</li>
+    <li><strong>Conditional offers:</strong> UK system tells you exactly what grade you need</li>
+    <li><strong>Lower workload than IB:</strong> 3 subjects + exams vs 6 subjects + EE + TOK + CAS</li>
+  </ul>
+  <h3>Weaknesses</h3>
+  <ul>
+    <li><strong>Less US-friendly:</strong> Some US top-tier universities still want SAT alongside</li>
+    <li><strong>Narrow specialization:</strong> Only 3 subjects; less well-rounded than IB</li>
+    <li><strong>Single final exam:</strong> All grades determined by end-of-Year-13 exams</li>
+    <li><strong>A-Level cannot replace SAT</strong> for US universities (unlike IB at test-flexible schools)</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">UK - All (native system)</div>
+    <div class="dest-tag dest-partial">US - Most; SAT may be needed</div>
+    <div class="dest-tag dest-yes">Canada - All</div>
+    <div class="dest-tag dest-yes">Australia - All</div>
+    <div class="dest-tag dest-yes">Netherlands - Accepted</div>
+    <div class="dest-tag dest-yes">Hong Kong - All</div>
+    <div class="dest-tag dest-yes">Singapore - All</div>
+    <div class="dest-tag dest-yes">Europe - Widely accepted</div>
+  </div>
+</div>
+
+<h2 id="ossd">7. OSSD (Ontario Secondary School Diploma)</h2>
+<div class="card card-ossd">
+  <h3>OSSD <span class="badge" style="background:rgba(5,150,105,0.2);color:var(--ossd);border:1px solid var(--ossd);">RANK #5 - MODERATE ADMISSIONS POWER</span></h3>
+  <p><strong>What it is:</strong> The Ontario Secondary School Diploma, Canada's high school graduation credential. Students earn 30 credits over 4 years, complete 40 hours of community service, and pass the OSSLT literacy test. University admission is based on the average of 6 Grade 12 U/M courses.</p>
+  <p><strong>Why it ranks #5:</strong> OSSD is the easiest curriculum (no single make-or-break exam) and is 100% accepted by Canadian universities with local student privileges. However, it is the least recognized by US top-tier universities.</p>
+  <h3>Key Numbers</h3>
+  <table class="dimension-table">
+    <tr><th>Requirement</th><th>Details</th></tr>
+    <tr><td>Total credits</td><td>30 (18 compulsory + 12 elective)</td></tr>
+    <tr><td>Grade 12 U/M courses for admission</td><td>6 (including ENG4U English)</td></tr>
+    <tr><td>Community service</td><td>40 hours minimum</td></tr>
+    <tr><td>Literacy test</td><td>OSSLT</td></tr>
+    <tr><td>UofT competitive programs</td><td>88-92%+ in top 6 Grade 12 U/M</td></tr>
+    <tr><td>Waterloo engineering</td><td>88-93%+ average</td></tr>
+  </table>
+  <div class="callout callout-green">
+    <div class="callout-title">The OUAC Local Student Advantage</div>
+    <p>Students registered in an Ontario-inspected school (holding a valid BSID number) apply through the <strong>OUAC local student channel</strong>, competing in the same pool as domestic Ontario students. The key principle: <strong>channel is determined by enrollment status, not nationality</strong>. A Chinese passport holder at an Ontario-inspected school gets local student treatment.</p>
+  </div>
+  <h3>Strengths</h3>
+  <ul>
+    <li><strong>Easiest curriculum:</strong> No single exam; continuous assessment</li>
+    <li><strong>Canada local advantage:</strong> OUAC local channel; same pool as Ontario residents</li>
+    <li><strong>ENG4U may replace IELTS:</strong> Some Australian universities accept Grade 12 English</li>
+    <li><strong>Flexible pacing:</strong> Can retake courses; online options available</li>
+  </ul>
+  <h3>Weaknesses</h3>
+  <ul>
+    <li><strong>Least recognized by US top-tier</strong></li>
+    <li><strong>Grade inflation concerns:</strong> Some private/online providers have damaged OSSD reputation</li>
+    <li><strong>Source verification:</strong> Universities now directly verify with the issuing school</li>
+    <li><strong>SAT may still be needed</strong> for competitive US universities</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">Canada - All (native)</div>
+    <div class="dest-tag dest-yes">UK - G5 + Russell Group</div>
+    <div class="dest-tag dest-yes">Australia - All Group of Eight</div>
+    <div class="dest-tag dest-partial">US - Many; SAT varies</div>
+    <div class="dest-tag dest-partial">Europe - Limited</div>
+    <div class="dest-tag dest-yes">Hong Kong - Accepted</div>
+  </div>
+</div>
+
+<h2 id="deep-dive">8. Deep Dive: Comparison by Dimension</h2>
+
+<h3>8.1 Standardized Exams: What Else Do You Need?</h3>
+<table class="dimension-table">
+  <tr><th>Curriculum</th><th>SAT/ACT</th><th>IELTS/TOEFL</th><th>Total Exam Burden</th></tr>
+  <tr><td>IB Diploma</td><td><span class="partial">Optional</span></td><td><span class="check">Yes</span> (6.0-7.5)</td><td><strong>Lowest</strong> - just IB + IELTS</td></tr>
+  <tr><td>AP</td><td><span class="cross">Yes</span> (6/8 Ivies require)</td><td><span class="check">Yes</span> (6.5-7.5)</td><td><strong>Highest</strong> - AP + SAT + IELTS</td></tr>
+  <tr><td>Gaokao</td><td><span class="cross">Often yes</span> for US</td><td><span class="check">Yes</span> (6.0-7.5)</td><td><strong>High</strong> - Gaokao + SAT + IELTS</td></tr>
+  <tr><td>A-Level</td><td><span class="partial">Sometimes</span> (US only)</td><td><span class="check">Yes</span> (6.0-7.5)</td><td><strong>Low</strong> - A-Level + IELTS (add SAT for US)</td></tr>
+  <tr><td>OSSD</td><td><span class="partial">Sometimes</span></td><td><span class="partial">Sometimes</span></td><td><strong>Low-Moderate</strong></td></tr>
+</table>
+
+<h3>8.2 Competitive Score Thresholds (Side-by-Side)</h3>
+<table class="dimension-table">
+  <tr><th>Target</th><th>IB Score</th><th>AP Scores</th><th>A-Level</th><th>Gaokao</th><th>OSSD</th></tr>
+  <tr><td>Oxbridge</td><td>38-42 (HL 776)</td><td>3-5 APs all 5 + SAT</td><td>A*A*A</td><td>Top 0.1% province</td><td>90-95%+</td></tr>
+  <tr><td>Ivy League</td><td>38-42 (SAT optional)</td><td>7-12 APs mostly 5s + SAT 1500+</td><td>A*A*A + SAT often</td><td>Not typical</td><td>92-95%+ + SAT</td></tr>
+  <tr><td>UCL/Imperial</td><td>36-38</td><td>3 APs at 5 + SAT</td><td>A*AA</td><td>Not accepted</td><td>85-90%+</td></tr>
+  <tr><td>Top 20-30 US</td><td>34-38</td><td>5-8 APs at 4-5 + SAT</td><td>AAA + SAT</td><td>Not typical</td><td>88-92%+ + SAT</td></tr>
+  <tr><td>Russell Group UK</td><td>32-36</td><td>3 APs at 4-5</td><td>AAB-BBB</td><td>75-85% + IELTS</td><td>80-85%+</td></tr>
+  <tr><td>Canada top</td><td>28-38</td><td>3-5 APs at 4-5</td><td>BBB-AAA</td><td>Above first-tier</td><td>80-92%+ (local)</td></tr>
+  <tr><td>Australia Group of Eight</td><td>28-36+</td><td>3 APs at 3-5</td><td>BBB-AAB</td><td>70-85%</td><td>80-88%+</td></tr>
+  <tr><td>Netherlands</td><td>28-32</td><td>3 APs + SAT</td><td>BBB-AAB</td><td>Not typical</td><td>75-80%+</td></tr>
+</table>
+
+<h2 id="destinations">9. Comparison by Destination Country</h2>
+
+<h3>9.1 For United Kingdom</h3>
+<table class="dimension-table">
+  <tr><th>Curriculum</th><th>Best Choice?</th><th>Notes</th></tr>
+  <tr><td>A-Level</td><td><span class="check">Best</span> (native system)</td><td>Direct route; no SAT needed; only 3 subjects</td></tr>
+  <tr><td>IB</td><td><span class="check">Excellent</span></td><td>38-42 for Oxbridge; accepted by all</td></tr>
+  <tr><td>AP</td><td><span class="partial">Good</span></td><td>Needs SAT alongside; 3-5 APs at 5 for Oxbridge</td></tr>
+  <tr><td>OSSD</td><td><span class="partial">Good</span></td><td>G5/Russell Group accept directly</td></tr>
+  <tr><td>Gaokao</td><td><span class="cross">Limited</span></td><td>52 universities; not Oxford/Imperial/UCL; Cambridge top 0.1%</td></tr>
+</table>
+
+<h3>9.2 For United States</h3>
+<table class="dimension-table">
+  <tr><th>Curriculum</th><th>Best Choice?</th><th>Notes</th></tr>
+  <tr><td>AP</td><td><span class="check">Best</span> (native system)</td><td>Most natural path; but needs SAT; 7-12 APs for Ivies</td></tr>
+  <tr><td>IB</td><td><span class="check">Excellent</span></td><td>SAT optional at many; HL=weighted GPA; 38-42 for Ivies</td></tr>
+  <tr><td>A-Level</td><td><span class="partial">Good</span></td><td>Accepted but SAT may be needed at top-tier</td></tr>
+  <tr><td>OSSD</td><td><span class="partial">Moderate</span></td><td>Many accept; top-tier scrutinize source</td></tr>
+  <tr><td>Gaokao</td><td><span class="cross">Limited</span></td><td>30+ universities; most still want SAT</td></tr>
+</table>
+
+<h3>9.3 For Canada</h3>
+<table class="dimension-table">
+  <tr><th>Curriculum</th><th>Best Choice?</th><th>Notes</th></tr>
+  <tr><td>OSSD</td><td><span class="check">Best</span> (native system)</td><td>OUAC local channel; same pool as Ontario students</td></tr>
+  <tr><td>IB</td><td><span class="check">Excellent</span></td><td>28-38; all universities accept</td></tr>
+  <tr><td>A-Level</td><td><span class="check">Excellent</span></td><td>BBB-AAA; no SAT needed</td></tr>
+  <tr><td>AP</td><td><span class="check">Good</span></td><td>Accepted as advanced coursework</td></tr>
+  <tr><td>Gaokao</td><td><span class="check">Accepted</span></td><td>UofT/UBC/McGill require it from Chinese students</td></tr>
+</table>
+
+<h3>9.4 For Australia</h3>
+<table class="dimension-table">
+  <tr><th>Curriculum</th><th>Best Choice?</th><th>Notes</th></tr>
+  <tr><td>IB</td><td><span class="check">Excellent</span></td><td>28-36+; all universities</td></tr>
+  <tr><td>A-Level</td><td><span class="check">Excellent</span></td><td>All universities; no SAT</td></tr>
+  <tr><td>OSSD</td><td><span class="check">Good</span></td><td>ENG4U may replace IELTS</td></tr>
+  <tr><td>Gaokao</td><td><span class="check">Good</span></td><td>7 of 8 Group of Eight accept (not Melbourne)</td></tr>
+  <tr><td>AP</td><td><span class="partial">Moderate</span></td><td>Accepted but less common</td></tr>
+</table>
+
+<h2 id="ib-score-map">10. IB Score to University: What Score Gets You Where?</h2>
+<p>The following mapping shows which universities are reachable at different IB Diploma score thresholds. This data is from our school's 2025 parent recruiting presentation, showing real-world admission outcomes. The IB Diploma is scored out of 45 points (42 from 6 subjects + 3 bonus from TOK/EE).</p>
+
+<div class="card card-ib" style="border-left: 4px solid var(--ib);">
+  <h3 style="color: var(--ib);">IB Score 26/45 (57%) - Top 100 Universities</h3>
+  <p>Even with a modest IB score of 26 (just above the 24-point pass threshold), students can access universities ranked in the global Top 100:</p>
+  <table class="dimension-table">
+    <tr><th>Global Rank</th><th>University</th><th>Country</th><th>National Rank</th></tr>
+    <tr><td>#54</td><td>University of Bristol</td><td>UK</td><td>#9 in UK</td></tr>
+    <tr><td>#60</td><td>University of Malaya</td><td>Malaysia</td><td>#1 in Malaysia</td></tr>
+    <tr><td>#65</td><td>University of Auckland</td><td>New Zealand</td><td>#1 in New Zealand</td></tr>
+    <tr><td>#75</td><td>Lund University</td><td>Sweden</td><td>#2 in Sweden</td></tr>
+    <tr><td>#80</td><td>University of Birmingham</td><td>UK</td><td>#12 in UK</td></tr>
+    <tr><td>#82</td><td>University of Leeds</td><td>UK</td><td>#14 in UK</td></tr>
+    <tr><td>#82</td><td>University of Adelaide</td><td>Australia</td><td>#8 in Australia</td></tr>
+    <tr><td>#89</td><td>Durham University</td><td>UK</td><td>#15 in UK</td></tr>
+    <tr><td>#96</td><td>University of Alberta</td><td>Canada</td><td>#4 in Canada</td></tr>
+  </table>
+</div>
+
+<div class="card card-ib" style="border-left: 4px solid #3b82f6;">
+  <h3 style="color: #3b82f6;">IB Score 34/45 (75%) - Top 50 Universities</h3>
+  <p>A score of 34 opens doors to the world's Top 50 universities across 6 countries:</p>
+  <table class="dimension-table">
+    <tr><th>Global Rank</th><th>University</th><th>Country</th><th>National Rank</th></tr>
+    <tr><td>#25</td><td>University of Toronto</td><td>Canada</td><td>#1 in Canada</td></tr>
+    <tr><td>#27</td><td>University of Edinburgh</td><td>UK</td><td>#5 in UK</td></tr>
+    <tr><td>#29</td><td>McGill University</td><td>Canada</td><td>#2 in Canada</td></tr>
+    <tr><td>#30</td><td>Australian National University</td><td>Australia</td><td>#4 in Australia</td></tr>
+    <tr><td>#34</td><td>University of Manchester</td><td>UK</td><td>#6 in UK</td></tr>
+    <tr><td>#37</td><td>Monash University</td><td>Australia</td><td>#5 in Australia</td></tr>
+    <tr><td>#38</td><td>University of British Columbia</td><td>Canada</td><td>#2 in Canada</td></tr>
+    <tr><td>#40</td><td>University of Queensland</td><td>Australia</td><td>#6 in Australia</td></tr>
+    <tr><td>#40</td><td>King's College London</td><td>UK</td><td>#7 in UK</td></tr>
+    <tr><td>#56</td><td>Yonsei University</td><td>South Korea</td><td>#3 in South Korea</td></tr>
+  </table>
+</div>
+
+<div class="card card-ib" style="border-left: 4px solid #6366f1;">
+  <h3 style="color: #6366f1;">IB Score 38/45 (84%) - Top 25 Universities</h3>
+  <p>A score of 38 puts students in range of the world's Top 25 universities, including G5 UK and Group of Eight Australia:</p>
+  <table class="dimension-table">
+    <tr><th>Global Rank</th><th>University</th><th>Country</th><th>National Rank</th></tr>
+    <tr><td>#2</td><td>Imperial College London</td><td>UK</td><td>#1 in UK</td></tr>
+    <tr><td>#9</td><td>University College London (UCL)</td><td>UK</td><td>#4 in UK</td></tr>
+    <tr><td>#13</td><td>University of Melbourne</td><td>Australia</td><td>#1 in Australia</td></tr>
+    <tr><td>#17</td><td>University of Hong Kong (HKU)</td><td>Hong Kong</td><td>#1 in HK</td></tr>
+    <tr><td>#18</td><td>University of Sydney</td><td>Australia</td><td>#2 in Australia</td></tr>
+    <tr><td>#19</td><td>University of New South Wales</td><td>Australia</td><td>#3 in Australia</td></tr>
+    <tr><td>#25</td><td>University of Toronto</td><td>Canada</td><td>#1 in Canada</td></tr>
+  </table>
+</div>
+
+<div class="card card-ib" style="border-left: 4px solid var(--gold);">
+  <h3 style="color: var(--gold);">IB Score 42/45 (93%) - Top 10 Universities</h3>
+  <p>A score of 42 puts students in the top tier globally. At this level:</p>
+  <ul>
+    <li><strong>US Top 10:</strong> Apply with SAT + extracurricular activities alongside IB scores</li>
+    <li><strong>Oxford & Cambridge:</strong> Direct application with IB scores (HL 7,7,7 typical)</li>
+    <li><strong>National University of Singapore (NUS):</strong> Direct application accepted</li>
+  </ul>
+  <div class="callout callout-gold" style="margin-top: 12px;">
+    <div class="callout-title">Important Note on US Top Universities</div>
+    <p>Even with IB 42/45, US top-10 universities (Harvard, MIT, Stanford, Princeton, etc.) typically require SAT scores and strong extracurricular activities in addition to IB scores. The IB alone is powerful, but US holistic admissions weigh multiple factors. Yale is a notable exception - it accepts IB scores instead of SAT.</p>
+  </div>
+</div>
+
+<div class="callout callout-blue">
+  <div class="callout-title">Key Takeaway for Parents</div>
+  <p>Look at the progression: a student scoring just <strong>26/45</strong> (barely passing) can still attend a Top 100 university like Bristol or Auckland. At <strong>34/45</strong> (a solid but not exceptional score), Top 50 universities like Toronto, Edinburgh, and McGill are within reach. At <strong>38/45</strong>, the world's Top 25 open up - including Imperial College London (#2 globally) and HKU. This is the power of the IB Diploma: every score band maps to a clear tier of universities, and even moderate scores unlock excellent institutions worldwide.</p>
+</div>
+
+<h2 id="timeline">11. Timeline Comparison</h2>
+<table class="dimension-table">
+  <tr><th>Grade</th><th>IB</th><th>AP</th><th>A-Level</th><th>OSSD</th><th>Gaokao</th></tr>
+  <tr><td>Grade 9 (Year 10)</td><td>Pre-IB/MYP</td><td>Optional: 1-2 APs</td><td>IGCSE/GCSE</td><td>Grade 9 credits</td><td>Regular curriculum</td></tr>
+  <tr><td>Grade 10 (Year 11)</td><td>IB Year 1 begins</td><td>1-3 APs</td><td>IGCSE/GCSE exams</td><td>Grade 10 credits</td><td>Regular curriculum</td></tr>
+  <tr><td>Grade 11 (Year 12)</td><td>IB Year 2</td><td>3-5 APs (peak year)</td><td>AS-Level exams</td><td>Grade 11 credits</td><td>Intensive prep</td></tr>
+  <tr><td>Grade 12 (Year 13)</td><td>IB Year 3 + final exams (May)</td><td>3-5 APs + SAT</td><td>A2 exams (May/June)</td><td>6 Grade 12 U/M courses</td><td>Gaokao (June)</td></tr>
+  <tr><td>Results</td><td>July (after exams)</td><td>July (after May exams)</td><td>August</td><td>Continuous (no single result day)</td><td>June (within 2-3 weeks)</td></tr>
+  <tr><td>University application</td><td>Predicted grades submitted Oct-Jan</td><td>SAT + AP scores + transcript</td><td>Predicted grades via UCAS Oct</td><td>Grade 12 midterm marks (OUAC)</td><td>After Gaokao results (June-July)</td></tr>
+</table>
+
+<div class="callout callout-gold">
+  <div class="callout-title">The Predicted Grades System (IB and A-Level)</div>
+  <p>Both IB and A-Level use <strong>predicted grades</strong> for university applications. Teachers submit predicted scores in October-January, before final exams in May. UK universities make "conditional offers" based on these predictions (e.g., "IB 36, HL Chemistry 6"). If the student meets the condition when results arrive in July/August, their place is confirmed. This system allows students to secure offers before their final exams.</p>
+</div>
+
+<h2 id="bottom-line">12. The Bottom Line for Parents</h2>
+<div class="bottom-line">
+  <h2>What Should My Child Take?</h2>
+
+  <div style="margin-top: 20px;">
+    <h3 style="color: #6fcf97;">If you want maximum flexibility (child hasn't decided destination):</h3>
+    <p><strong>Choose IB.</strong> One curriculum opens doors to every country with only IELTS as an additional test. No SAT needed at many US universities. HL courses give the same GPA boost as AP. The holistic framework (TOK, EE, CAS) is valued by admissions officers worldwide.</p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <h3 style="color: #58a6ff;">If your child is definitely going to the US:</h3>
+    <p><strong>Choose AP + SAT.</strong> This is the native US system. However, IB is equally strong - HL courses get the same GPA weighting as AP, and many US universities are test-optional for IB students. The choice between IB and AP for US-bound students comes down to learning style: AP is flexible and subject-specific; IB is structured and holistic.</p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <h3 style="color: #c7a8e8;">If your child is definitely going to the UK:</h3>
+    <p><strong>Choose A-Level or IB.</strong> A-Level is the native UK system and requires only 3 subjects. IB is equally accepted (38-42 for Oxbridge). Both use predicted grades and the UCAS conditional offer system. Either is excellent for UK.</p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <h3 style="color: #6fcf97;">If your child is definitely going to Canada:</h3>
+    <p><strong>Choose OSSD or IB.</strong> OSSD gives local student privileges through OUAC. IB is accepted by all Canadian universities (28-38+). If targeting UofT, UBC, or McGill specifically, OSSD's local channel is a significant advantage.</p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <h3 style="color: #e8c75a;">If your child wants to keep Chinese university as a backup:</h3>
+    <p><strong>Gaokao is required for Chinese universities</strong>, so this is not an either/or decision. Some students take the Gaokao <em>and</em> an international curriculum (IB/AP/A-Level), but this is extremely demanding. More commonly, students choose: either the Gaokao path (with overseas applications as secondary) or the international curriculum path (giving up Chinese university access).</p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <h3 style="color: #e88080;">If your child wants the easiest path:</h3>
+    <p><strong>Choose OSSD.</strong> No single make-or-break exam. Coursework-based assessment. Canada local student channel. But be aware: this is the least recognized by US top-tier universities, and some universities now scrutinize OSSD transcripts from private/online schools more closely.</p>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <h3 style="color: var(--gold);">The overall winner for a middle school parent who wants options:</h3>
+    <p style="font-size: 1.15em;"><strong>IB Diploma.</strong> It is the only curriculum where your child needs just their IB scores + IELTS to apply to virtually every university in the world. No SAT required at most US universities. HL subjects count as college-level for GPA purposes. The holistic education develops skills universities explicitly value. Yes, it is demanding - but it opens the most doors with the fewest additional requirements.</p>
+  </div>
+</div>
+
+<h2 id="glossary">13. Glossary of Key Terms</h2>
+<table class="dimension-table">
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td><strong>ATAR</strong></td><td>Australian Tertiary Admission Rank (0-99.95). The ranking score used by Australian universities for domestic admissions. IB scores are converted to ATAR equivalents (e.g., IB 30 ≈ ATAR 86.5).</td></tr>
+  <tr><td><strong>BSID</strong></td><td>Board School Identification Number. Ontario Ministry of Education identifier for inspected schools. A valid BSID determines whether a student gets OUAC local student status.</td></tr>
+  <tr><td><strong>CAS</strong></td><td>Creativity, Activity, Service. The IB Diploma's community engagement and extracurricular requirement.</td></tr>
+  <tr><td><strong>EE</strong></td><td>Extended Essay. A 4,000-word independent research paper required for the IB Diploma.</td></tr>
+  <tr><td><strong>ENG4U</strong></td><td>Grade 12 University-preparation English (Ontario). Some Australian universities accept ENG4U in place of IELTS.</td></tr>
+  <tr><td><strong>G5</strong></td><td>The UK's five elite universities: Oxford, Cambridge, Imperial College London, LSE, and UCL.</td></tr>
+  <tr><td><strong>Group of Eight</strong></td><td>Australia's eight leading research universities: Melbourne, Sydney, UNSW, ANU, Monash, Queensland, Adelaide, and UWA.</td></tr>
+  <tr><td><strong>HL (Higher Level)</strong></td><td>The more rigorous tier of IB subjects (3 per student). HL courses receive +1.0 GPA weighting (same as AP) and can earn university credit at scores of 6-7.</td></tr>
+  <tr><td><strong>IELTS</strong></td><td>International English Language Testing System. The most widely accepted English proficiency exam for non-native speakers. Scored 0-9.0.</td></tr>
+  <tr><td><strong>OUAC</strong></td><td>Ontario Universities' Application Centre. The central application platform for Ontario universities. Students at Ontario-inspected schools apply through the local student channel.</td></tr>
+  <tr><td><strong>OSSLT</strong></td><td>Ontario Secondary School Literacy Test. A required standardized literacy test for OSSD graduation.</td></tr>
+  <tr><td><strong>OSSD</strong></td><td>Ontario Secondary School Diploma. Canada's Ontario high school graduation credential, based on continuous coursework rather than a single final exam.</td></tr>
+  <tr><td><strong>Russell Group</strong></td><td>A network of 24 leading research-intensive universities in the UK, including Oxford, Cambridge, Imperial, UCL, LSE, Edinburgh, Manchester, and others.</td></tr>
+  <tr><td><strong>SAT</strong></td><td>Scholastic Assessment Test. The standardized test required by most US universities (scored 400-1600). IB students at many universities are exempt.</td></tr>
+  <tr><td><strong>SL (Standard Level)</strong></td><td>The standard tier of IB subjects (3 per student), less demanding than HL.</td></tr>
+  <tr><td><strong>TOK</strong></td><td>Theory of Knowledge. The IB Diploma's critical thinking and epistemology course.</td></tr>
+  <tr><td><strong>U/M courses</strong></td><td>University/Mixed preparation courses in the Ontario Grade 12 curriculum. The average of six U/M courses determines university admission.</td></tr>
+  <tr><td><strong>UCAS</strong></td><td>Universities and Colleges Admissions Service. The central application platform for UK universities.</td></tr>
+</table>
+
+<h2 id="sources">14. Sources</h2>
+<div style="font-size: 0.85em; color: var(--dim);">
+<ul>
+  <li><a href="https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/ib">McGill University - IB Admissions Requirements</a></li>
+  <li><a href="https://www.edualist.com/en/blog/ib-diploma-university-requirements/">Edualist - IB Diploma University Applications 2026: Score Thresholds by Country</a></li>
+  <li><a href="https://www.brickstostone.com/faq">Bricks to Stone - University Admissions FAQs (2026-2027 SAT/ACT requirements)</a></li>
+  <li><a href="https://college-council.com/en/blog/ap-exams-guide-international-students-uk-ireland-2026">College Council - AP Exams Complete Guide for International Students 2026</a></li>
+  <li><a href="https://qiantum.xdf.cn/answer/7940771.shtml">New Oriental - AP Exam Importance and Course Rigor (2026)</a></li>
+  <li><a href="https://www.edushaale.com/post/how-many-ap-exams-should-you-take">EduShaale - How Many AP Exams Should You Take?</a></li>
+  <li><a href="https://liuxue.xdf.cn/blog/blog_7967403.shtml">New Oriental - Gaokao Study Abroad Pathways (2026)</a></li>
+  <li><a href="https://qiantum.xdf.cn/news/hangzhou_8028483.shtml">New Oriental - Gaokao Direct Admission Score Requirements by Country (2026)</a></li>
+  <li><a href="https://www.stonybrookuniversity.cn/en/undergraduate/guide">Stony Brook University - Application Requirements (Gaokao English accepted)</a></li>
+  <li><a href="https://www.campusquant.com/guides/uk-entry-requirements/">CampusQuant - UK University Entry Requirements Explained</a></li>
+  <li><a href="https://ibos.school/how-many-a-levels-do-universities-really-expect">iBOS - How Many A Levels Do Universities Really Expect?</a></li>
+  <li><a href="https://www.leadingtuition.co.uk/blog/three-or-four-a-levels">Leading Tuition - Three or Four A Levels? (2026-27 Entry)</a></li>
+  <li><a href="https://www.cambridgeinternational.org/images/255120-cambridge-international-as-and-a-level-factsheet-english.pdf">Cambridge International - A-Level Guide for Universities</a></li>
+  <li><a href="https://ielts.xdf.cn/202610/15436796.html">New Oriental - OSSD Recognition: Canada, UK, Australia (2026)</a></li>
+  <li><a href="https://canadianvirtualschool.ca/online-ossd-accepted-by-canadian-universities/">Canadian Virtual School - OSSD Accepted by Canadian Universities</a></li>
+  <li><a href="https://unilink.org.uk/posts/2026-05-29-g5-university-admissions-2026-international-students/">UNILINK - G5 University Admissions 2026</a></li>
+  <li><a href="https://num8ers.com/guides/ib-grades-to-gpa-conversion-guide/">NUM8ERS - IB Grades to GPA Conversion Guide for US Universities (2026)</a></li>
+  <li><a href="https://lanterna.com/resources/top-us-universities-ib-recognition-2026-guide">Lanterna - Top US Universities IB Recognition 2026 Guide</a></li>
+  <li><a href="https://qiantum.xdf.cn/news/hangzhou_7959899.shtml">New Oriental - Applying from UK Schools to US/Canada/Singapore (2026)</a></li>
+  <li><a href="https://www.youfuliuxue.com/mbsy/34774.html">YouFu LiuXue - Weighted GPA Guide for US University Admissions (2026)</a></li>
+  <li><a href="https://www.connectprep.com/international-students-applying-to-us-colleges/">ConnectPrep - International Students Applying to US Colleges (2026-2027)</a></li>
+</ul>
+</div>
+
+<div class="disclaimer">
+  <p><strong>Disclaimer:</strong> This page is for informational purposes only and was compiled from publicly available university admissions pages and education consultancy sources in October 2026. Admission requirements change frequently. Always verify current requirements directly with each target university's official admissions website before making curriculum decisions. The "admissions power ranking" is an editorial assessment based on the breadth of acceptance, number of additional exams required, and GPA weighting advantages - it is not an official metric.</p>
+</div>
+
+</body>
+</html>

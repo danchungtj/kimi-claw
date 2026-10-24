@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WSC Debate Strategy — TLDR for Teams</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg:          #0a1628;
+      --bg-elev:     #11233d;
+      --bg-card:     #14273f;
+      --border:      #1f3553;
+      --border-soft: #1a2c47;
+      --text:        #e6edf3;
+      --text-muted:  #8b9bb4;
+      --text-dim:    #5e7290;
+      --gold:        #d4a84b;
+      --gold-soft:   rgba(212, 168, 75, 0.12);
+      --gold-border: rgba(212, 168, 75, 0.35);
+      --teal:        #00d4aa;
+      --teal-soft:   rgba(0, 212, 170, 0.1);
+      --red:         #f85149;
+      --red-soft:    rgba(248, 81, 73, 0.1);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+    .back-link {
+      display: inline-block;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0d1f3a 0%, #14273f 100%);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+    }
+    .hero-tag {
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 65ch;
+    }
+
+    /* TLDR Box */
+    .tldr {
+      background: var(--bg-elev);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+    }
+    .tldr h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+    .tldr ul { list-style: none; }
+    .tldr li {
+      position: relative;
+      padding-left: 1.5rem;
+      margin-bottom: 0.6rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .tldr li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Section headers */
+    h2.section {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 3rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    p { margin-bottom: 1rem; color: var(--text-muted); }
+    strong { color: var(--text); }
+    a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold-border); }
+    a:hover { border-bottom-style: solid; }
+
+    /* Format grid */
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .format-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+    }
+    .format-item .label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+    .format-item .value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .format-item .detail {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Scoring table */
+    .scoring-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+    .scoring-table th {
+      background: var(--bg-elev);
+      color: var(--gold);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--gold-border);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .scoring-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--text-muted);
+    }
+    .scoring-table td:first-child { color: var(--text); font-weight: 600; }
+    .scoring-table td .scale {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: 'SF Mono', Monaco, monospace;
+    }
+
+    /* Speaker role cards */
+    .role-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .role-card .role-header {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .role-card .role-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .role-card .role-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .role-card .role-tag {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    .role-card ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+    .role-card li {
+      position: relative;
+      padding-left: 1.2rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .role-card li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin: 1.5rem 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.65rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+    }
+    .timeline-time {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      font-family: 'SF Mono', Monaco, monospace;
+      letter-spacing: 0.05em;
+    }
+    .timeline-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0.2rem 0 0.3rem;
+    }
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* AREA framework */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1.5rem 0;
+    }
+    .area-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+    .area-box .letter {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .area-box .name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.4rem;
+    }
+    .area-box .desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      line-height: 1.4;
+    }
+
+    /* Callout boxes */
+    .callout {
+      border-radius: 8px;
+      padding: 1.25rem 1.75rem;
+      margin: 1.5rem 0;
+    }
+    .callout-teal {
+      background: var(--teal-soft);
+      border-left: 3px solid var(--teal);
+    }
+    .callout-red {
+      background: var(--red-soft);
+      border-left: 3px solid var(--red);
+    }
+    .callout-gold {
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+    }
+    .callout h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .callout-teal h4 { color: var(--teal); }
+    .callout-red h4 { color: var(--red); }
+    .callout-gold h4 { color: var(--gold); }
+    .callout p { color: var(--text); font-size: 0.92rem; margin-bottom: 0; }
+    .callout p + p { margin-top: 0.5rem; }
+
+    /* Fallacy cards */
+    .fallacy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: 6px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .fallacy-card .fallacy-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+    .fallacy-card .fallacy-spot {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .fallacy-card .fallacy-call {
+      font-size: 0.88rem;
+      color: var(--teal);
+      font-style: italic;
+    }
+    .fallacy-card .fallacy-spot strong { color: var(--text); }
+    .fallacy-card .fallacy-call strong { color: var(--teal); font-style: normal; }
+
+    /* Mistake list */
+    .mistake-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+    .mistake-list li {
+      display: flex;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+    }
+    .mistake-list li:last-child { border-bottom: none; }
+    .mistake-list .x {
+      color: var(--red);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .mistake-list .check {
+      color: var(--teal);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Two-column */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .two-col > div {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+    }
+    .two-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .two-col ul { list-style: none; }
+    .two-col li {
+      position: relative;
+      padding-left: 1rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .two-col li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.6em;
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    /* Practice drills */
+    .drill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .drill-card .frequency {
+      flex-shrink: 0;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .drill-card .drill-name {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .drill-card .drill-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-soft);
+      color: var(--text-dim);
+      font-size: 0.8rem;
+    }
+    footer a {
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    footer a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    footer p { margin-bottom: 0.4rem; color: var(--text-dim); }
+
+    /* Quote cards */
+    .quote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .quote-card .quote-text {
+      font-size: 1.05rem;
+      color: var(--text);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .quote-card .quote-author {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .quote-card .quote-use {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .quote-card .quote-use strong { color: var(--teal); }
+
+    /* Master Strategy */
+    .master-strategy {
+      background: #fff;
+      color: #1a1a2e;
+      border-radius: 8px;
+      padding: 2.5rem;
+      margin: 3rem 0 1rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.65;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border: 1px solid #ddd;
+    }
+    .master-header {
+      text-align: center;
+      border-bottom: 2px solid #1a1a2e;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .master-header .master-tag {
+      display: inline-block;
+      background: #1a1a2e;
+      color: #d4a84b;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+      font-family: -apple-system, sans-serif;
+    }
+    .master-header h2 {
+      font-size: 1.8rem;
+      color: #1a1a2e;
+      margin-bottom: 0.3rem;
+      font-weight: 800;
+    }
+    .master-header p {
+      color: #666;
+      font-size: 0.9rem;
+      font-family: -apple-system, sans-serif;
+    }
+    .master-section { margin-bottom: 1.5rem; }
+    .master-section h3 {
+      font-size: 1.05rem;
+      color: #1a1a2e;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.3rem;
+    }
+    .master-section ol {
+      padding-left: 1.5rem;
+      counter-reset: item;
+    }
+    .master-section li {
+      font-size: 0.85rem;
+      color: #333;
+      margin-bottom: 0.4rem;
+      font-family: -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .master-section li strong { color: #1a1a2e; }
+
+    .master-speaker {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: #f8f8f4;
+      border-left: 3px solid #d4a84b;
+      border-radius: 0 4px 4px 0;
+    }
+    .master-speaker-num {
+      flex-shrink: 0;
+      width: 2.2rem;
+      height: 2.2rem;
+      background: #1a1a2e;
+      color: #d4a84b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      font-family: -apple-system, sans-serif;
+    }
+    .master-speaker-body { flex: 1; }
+    .master-speaker-body h4 {
+      font-size: 0.95rem;
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+    }
+    .master-speaker-body p {
+      font-size: 0.82rem;
+      color: #444;
+      margin-bottom: 0.35rem;
+      font-family: -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .master-speaker-body p strong { color: #1a1a2e; }
+
+    .master-prep { margin-bottom: 1.5rem; }
+    .master-prep h3 {
+      font-size: 1.05rem;
+      color: #1a1a2e;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 0.3rem;
+    }
+    .master-prep-table { width: 100%; border-collapse: collapse; font-family: -apple-system, sans-serif; }
+    .master-prep-table td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid #e0e0d8;
+      font-size: 0.82rem;
+      color: #444;
+      vertical-align: top;
+    }
+    .master-prep-table td.master-time {
+      width: 3.5rem;
+      font-weight: 700;
+      color: #d4a84b;
+      font-family: 'SF Mono', Monaco, monospace;
+      font-size: 0.78rem;
+    }
+
+    .master-footer {
+      border-top: 2px solid #1a1a2e;
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+    .master-footer p {
+      font-size: 0.82rem;
+      color: #333;
+      margin-bottom: 0.5rem;
+      font-family: -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+    .master-footer p strong { color: #1a1a2e; }
+    .master-footer .print-url {
+      color: #999;
+      font-size: 0.75rem;
+      font-style: italic;
+      margin-top: 0.75rem;
+    }
+
+    .print-controls {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .print-controls button {
+      background: var(--bg-elev);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 0.6rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: -apple-system, sans-serif;
+      transition: background 0.2s, color 0.2s;
+    }
+    .print-controls button:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* Print styles */
+    @media print {
+      /* Override all CSS variables to black so var() resolves to #000 */
+      :root {
+        --bg:          #fff;
+        --bg-elev:     #fff;
+        --bg-card:     #fff;
+        --border:      #999;
+        --border-soft: #ccc;
+        --text:        #000;
+        --text-muted:  #000;
+        --text-dim:    #000;
+        --gold:        #000;
+        --gold-soft:   #f0f0f0;
+        --gold-border: #999;
+        --teal:        #000;
+        --teal-soft:   #f0f0f0;
+        --red:         #000;
+        --red-soft:    #f0f0f0;
+        --purple:      #000;
+        --purple-soft: #f0f0f0;
+      }
+      * {
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body { background: #fff !important; }
+      .container { max-width: 100% !important; padding: 1rem !important; }
+      .print-controls { display: none !important; }
+      .master-strategy {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0.5rem 0 !important;
+        margin: 1rem 0 !important;
+      }
+      .master-speaker, .master-section, .master-prep,
+      .quote-card, .fallacy-card, .role-card, .drill-card,
+      .format-item, .area-box, .callout, .two-col > div {
+        page-break-inside: avoid;
+      }
+      /* White backgrounds for all containers */
+      .hero, .tldr, .format-item, .role-card, .two-col > div,
+      .callout, .quote-card, .fallacy-card, .drill-card,
+      .area-box, .master-speaker, .scoring-table th,
+      .master-prep-table td, .master-strategy {
+        background: #fff !important;
+      }
+      /* Borders to gray */
+      .hero::before, .role-card, .master-speaker,
+      .callout-teal, .callout-red, .callout-gold,
+      .quote-card, .fallacy-card, .tldr,
+      .scoring-table th, .scoring-table td {
+        border-color: #999 !important;
+      }
+      /* Scale badges and table headers */
+      .scoring-table th { background: #eee !important; }
+      .scoring-table td .scale { background: #eee !important; }
+      /* Master strategy inverted elements */
+      .master-speaker-num, .master-header .master-tag {
+        background: #000 !important;
+        color: #fff !important;
+      }
+      a { text-decoration: underline !important; }
+    }
+
+    /* Speaker Worksheets */
+    .worksheet-section {
+      max-width: 800px;
+      margin: 3rem auto;
+      background: #fff;
+      color: #000;
+      font-family: Georgia, 'Times New Roman', serif;
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 2rem;
+      page-break-after: always;
+    }
+    .worksheet-section:last-child { page-break-after: auto; }
+    .ws-header {
+      text-align: center;
+      border-bottom: 3px double #333;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .ws-header h2 {
+      color: #000;
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.25rem;
+    }
+    .ws-header .ws-sub {
+      font-size: 0.85rem;
+      color: #555;
+      font-style: italic;
+    }
+    .ws-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #333;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid #333;
+      padding-bottom: 0.5rem;
+    }
+    .ws-meta span { display: inline-block; min-width: 30%; }
+    .ws-field {
+      margin-bottom: 1rem;
+    }
+    .ws-field-label {
+      font-weight: bold;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: #000;
+    }
+    .ws-field-label .ws-note {
+      font-weight: normal;
+      font-style: italic;
+      font-size: 0.8rem;
+      color: #666;
+    }
+    .ws-sub-label {
+      font-weight: normal;
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 0.15rem;
+      margin-top: 0.15rem;
+    }
+    .ws-lines {
+      border-bottom: 1px solid #999;
+      height: 1.8rem;
+      margin-bottom: 0;
+      margin-top: 0;
+    }
+    .ws-lines-2 { }
+    .ws-lines-3 { }
+    .ws-lines-4 { }
+    .ws-box {
+      border: 1px solid #999;
+      border-radius: 4px;
+      padding: 0.5rem;
+      min-height: 3rem;
+    }
+    .ws-checkbox {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #333;
+      margin-right: 0.4rem;
+      vertical-align: middle;
+    }
+    .ws-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .ws-checklist li {
+      font-size: 0.85rem;
+      padding: 0.2rem 0;
+      color: #000;
+    }
+    .ws-divider {
+      border: none;
+      border-top: 2px solid #333;
+      margin: 1.2rem 0;
+    }
+    .ws-quote-prompt {
+      text-align: center;
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #444;
+      margin-top: 1rem;
+      padding: 0.5rem;
+      border-top: 2px solid #333;
+    }
+    .ws-reminder {
+      background: #fffde6;
+      border: 1px solid #d4a84b;
+      border-radius: 4px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container { padding: 2rem 1.25rem 3rem; }
+      .hero { padding: 1.5rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .format-grid { grid-template-columns: 1fr; }
+      .area-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <a href="index.html" class="back-link">&larr; Learning Hub</a>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">World Scholar's Cup &middot; Team Debate &middot; 2026 Season</div>
+    <h1>Debate Strategy TLDR</h1>
+    <p>A no-fluff strategy page for our 3-person team. Everything you need to walk into the debate room ready: format rules, scoring breakdown, speaker roles, prep timeline, argument frameworks, rebuttal techniques, and practice drills. Read this once, drill it twice.</p>
+  </div>
+
+  <!-- TLDR -->
+  <div class="tldr">
+    <h2>The 30-Second TLDR</h2>
+    <ul>
+      <li><strong>4 out of 5 scoring categories are about presentation, not content.</strong> Polish your speaking skills more than your research.</li>
+      <li><strong>No devices in prep (2026 rule change).</strong> You get 15 minutes, one sheet of paper, and your brains. Pre-load curriculum examples beforehand.</li>
+      <li><strong>Use the AREA framework:</strong> Assertion, Reasoning, Evidence, Analysis. Every argument, every time.</li>
+      <li><strong>Speaker 1 sets the foundation, Speaker 2 does the heavy lifting, Speaker 3 synthesizes.</strong> Know your role before you walk in.</li>
+      <li><strong>Rebuttals win debates.</strong> Track opponents on a two-column flow sheet. Quote them verbatim. Destroy their logic.</li>
+      <li><strong>Teamwork is a shared score.</strong> If one person tanks, the whole team's score drops. Coordinate or die.</li>
+      <li><strong>Feedback is scored too.</strong> Be kind, be specific, be constructive. Never say "but."</li>
+    </ul>
+  </div>
+
+  <!-- FORMAT -->
+  <h2 class="section">Debate Format at a Glance</h2>
+  <p>The 2026 season brought key changes. Here's exactly what happens in the room:</p>
+
+  <div class="format-grid">
+    <div class="format-item">
+      <div class="label">Team Size</div>
+      <div class="value">3 vs 3</div>
+      <div class="detail">2-member teams allowed but capped at 30,000 / 40,000 pts</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Prep Time</div>
+      <div class="value">15 minutes</div>
+      <div class="detail">No devices, no notes, no outside materials. One blank sheet only.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Speech Time</div>
+      <div class="value">4 min / speaker</div>
+      <div class="detail">1 knock = 1 min left. 2 knocks = stop. Finish your sentence, then sit.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Between Speakers</div>
+      <div class="value">60 seconds</div>
+      <div class="detail">Talk with teammates, pass notes, adjust strategy.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Speeches Total</div>
+      <div class="value">6 speeches</div>
+      <div class="detail">Aff 1, Neg 1, Aff 2, Neg 2, Aff 3, Neg 3. No interruptions.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Peer Feedback</div>
+      <div class="value">90 sec / team</div>
+      <div class="detail">Constructive feedback to opponents. Must be kind. Scored.</div>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <h4>2026 Rule Change Alert</h4>
+    <p>Older WSC rules allowed laptops and internet during prep. <strong>The 2026 season prohibits ALL electronic devices at ALL stages of debate.</strong> If you've read old guides saying "Google during prep," that advice is now dead. Everything must come from your pre-loaded knowledge.</p>
+  </div>
+
+  <!-- SCORING -->
+  <h2 class="section">How You're Scored (Know What Judges Look For)</h2>
+  <p>The rubric has five categories. Four are individual scores; teamwork is shared across all three speakers. Understanding this breakdown tells you where to focus your energy.</p>
+
+  <table class="scoring-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Scale</th>
+        <th>What Judges Ask</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Content <span class="scale">1-7 ea</span></td>
+        <td>Per speaker</td>
+        <td>Quality of arguments, use of evidence, relevance to motion, logical reasoning</td>
+      </tr>
+      <tr>
+        <td>Style <span class="scale">1-7 ea</span></td>
+        <td>Per speaker</td>
+        <td>Clarity of speech, tone variation, confident delivery, engaging presentation</td>
+      </tr>
+      <tr>
+        <td>Strategy <span class="scale">1-7 ea</span></td>
+        <td>Per speaker</td>
+        <td>Organization of speech, time management, effective rebuttal, response to opponents</td>
+      </tr>
+      <tr>
+        <td>Teamwork <span class="scale">1-7 shared</span></td>
+        <td>All 3 same score</td>
+        <td>Do speeches fit together? Did teammates collaborate between speeches? Respectful behavior?</td>
+      </tr>
+      <tr>
+        <td>Feedback <span class="scale">1-7 shared</span></td>
+        <td>All 3 same score</td>
+        <td>Was peer feedback helpful, specific, and respectful?</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-teal">
+    <h4>The Scoring Insight Nobody Talks About</h4>
+    <p>Style + Strategy + Teamwork + Feedback = <strong>28 of the 49 individual+team points are about HOW you speak, not WHAT you say.</strong> Content is only 21 points (7 per speaker). A team with mediocre arguments but excellent delivery, tight organization, and great teamwork will beat a team with brilliant arguments delivered poorly.</p>
+    <p><strong>Translation:</strong> Practice speaking out loud. Practice eye contact. Practice your transitions. Practice giving feedback. This is where points leak.</p>
+  </div>
+
+  <!-- SPEAKER ROLES -->
+  <h2 class="section">Speaker Roles: Who Does What</h2>
+  <p>Each speaker has a distinct job. Assign roles based on strengths <strong>before</strong> the tournament, not in the prep room.</p>
+
+  <div class="role-card">
+    <div class="role-header">
+      <span class="role-num">1</span>
+      <span class="role-title">First Speaker</span>
+      <span class="role-tag">The Foundation</span>
+    </div>
+    <ul>
+      <li><strong>Define the motion</strong> (especially if Affirmative). Frame key terms favorably for your side.</li>
+      <li><strong>Present the team line</strong> — the overarching argument that all three speeches connect to.</li>
+      <li><strong>Deliver 1-2 substantive arguments</strong> with full AREA structure.</li>
+      <li><strong>Preview what Speakers 2 and 3 will cover</strong> to create a cohesive narrative.</li>
+      <li><strong>Set the tone</strong> — confidence here reverberates through the whole debate.</li>
+    </ul>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim);"><strong>Ideal for:</strong> Clear communicator who thinks fast under pressure and handles opening nerves well.</p>
+  </div>
+
+  <div class="role-card">
+    <div class="role-header">
+      <span class="role-num">2</span>
+      <span class="role-title">Second Speaker</span>
+      <span class="role-tag">The Heavy Lifter</span>
+    </div>
+    <ul>
+      <li><strong>Rebuild and extend</strong> Speaker 1's arguments — don't just repeat, deepen them.</li>
+      <li><strong>Deliver the most substantive material</strong> — this is the meatiest speech.</li>
+      <li><strong>Engage in clash</strong> — directly refute the opposing team's Speaker 1.</li>
+      <li><strong>Bring new evidence</strong> from curriculum subjects Speaker 1 didn't cover.</li>
+      <li><strong>Bridge</strong> between the setup and the summary. Connect back to the team line.</li>
+    </ul>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim);"><strong>Ideal for:</strong> Deep curriculum knowledge, strong analytical skills, good at thinking on their feet.</p>
+  </div>
+
+  <div class="role-card">
+    <div class="role-header">
+      <span class="role-num">3</span>
+      <span class="role-title">Third Speaker</span>
+      <span class="role-tag">The Closer</span>
+    </div>
+    <ul>
+      <li><strong>Summarize the debate</strong> from your side's perspective — tell the story of why you won.</li>
+      <li><strong>Identify the key clashes</strong> (2-3 main points of disagreement) and explain why you won each.</li>
+      <li><strong>NO new arguments.</strong> Synthesis only. New arguments in the final speech will be disregarded.</li>
+      <li><strong>Deliver the comparative close:</strong> "You've seen two worlds today..." Give judges a framework to vote for you.</li>
+      <li><strong>Leave the strongest final impression.</strong> End with a line that sticks.</li>
+    </ul>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim);"><strong>Ideal for:</strong> Big-picture thinker who can synthesize on the fly and deliver a memorable close.</p>
+  </div>
+
+  <!-- PREP TIMELINE -->
+  <h2 class="section">The 15-Minute Prep Timeline</h2>
+  <p>You have 15 minutes, no devices, one sheet of paper each. Here's how to slice it:</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">0-3 MIN</div>
+      <div class="timeline-title">Motion Analysis (Together)</div>
+      <div class="timeline-desc">Read the motion. Identify type (value, policy, comparison, actor). Define key terms together. Find the core clash. Confirm if you're Affirmative or Negative.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">3-8 MIN</div>
+      <div class="timeline-title">Case Building (Together)</div>
+      <div class="timeline-desc">Brainstorm 5-6 arguments. Pick the best 3-4. Assign arguments to speakers. Identify what the opposition will likely argue — plan your rebuttals now.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">8-12 MIN</div>
+      <div class="timeline-title">Argument Development (Individual)</div>
+      <div class="timeline-desc">Each speaker builds their assigned arguments using AREA. Pull curriculum examples from memory. Write bullet points, NOT full sentences. Anticipate counter-arguments.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">12-15 MIN</div>
+      <div class="timeline-title">Team Sync (Together)</div>
+      <div class="timeline-desc">Brief each other on your key points. Agree on definitions and team line. Predict opponents' strongest arguments and assign who rebuts what. Lock in speaking order.</div>
+    </div>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>Prep Time Killers</h4>
+    <p><strong>Don't</strong> write full speeches word-for-word. You'll sound scripted and lose eye contact points.<br>
+    <strong>Don't</strong> argue with teammates about strategy. Pick a direction and commit.<br>
+    <strong>Don't</strong> focus only on your own arguments. You need to know what your teammates are saying so you can reference and build on their points.<br>
+    <strong>Don't</strong> ignore what the opposition might say. Pre-planned rebuttals are 10x stronger than improvised ones.</p>
+  </div>
+
+  <!-- AREA FRAMEWORK -->
+  <h2 class="section">The AREA Framework: Build Every Argument This Way</h2>
+  <p>Half-built arguments lose debates. The AREA framework ensures every argument is complete, logical, and connected to the motion. Use it for every single argument in every single speech.</p>
+
+  <div class="area-grid">
+    <div class="area-box">
+      <div class="letter">A</div>
+      <div class="name">Assertion</div>
+      <div class="desc">State your claim clearly and confidently</div>
+    </div>
+    <div class="area-box">
+      <div class="letter">R</div>
+      <div class="name">Reasoning</div>
+      <div class="desc">Explain the logic — why is this true?</div>
+    </div>
+    <div class="area-box">
+      <div class="letter">E</div>
+      <div class="name">Evidence</div>
+      <div class="desc">Back it up with facts, examples, curriculum knowledge</div>
+    </div>
+    <div class="area-box">
+      <div class="letter">A</div>
+      <div class="name">Analysis</div>
+      <div class="desc">Connect back to the motion — why does this matter?</div>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Worked Example</h4>
+    <p><strong>Motion:</strong> "This house believes that technological progress has done more harm than good."</p>
+    <p><strong>Assertion:</strong> Technology has amplified inequality.<br>
+    <strong>Reasoning:</strong> While productivity has increased, benefits concentrate among those who own technology, not those who work with it.<br>
+    <strong>Evidence:</strong> From 1979 to 2020, productivity grew 60% but median wages only grew 16% (Economic Policy Institute).<br>
+    <strong>Analysis:</strong> This means technological "progress" created a world where working harder doesn't mean living better. That is harm, not good.</p>
+  </div>
+
+  <!-- WSC THEMES & MOTTOS -->
+  <h2 class="section">WSC Themes & Mottos: Your Cultural Ammunition</h2>
+  <p>Every WSC season has a theme. Every theme has a worldview baked into it. If you can reference the theme or a past theme in your debate speech, you signal to the judge that you understand WSC deeply. This is not about name-dropping. It is about weaving the thematic lens into your arguments so the judge feels you "get it."</p>
+
+  <div class="callout callout-gold">
+    <h4>Why This Matters in Debate</h4>
+    <p>Judges are WSC insiders. They have read the curriculum. They know the theme. When a debater connects a motion about AI ethics back to "Are We There Yet?" — the question of whether we have truly arrived at beneficial AI, or are just fooling ourselves — the judge thinks: "This scholar understands what WSC is about." That impression bleeds into every score category, especially Style and Strategy.</p>
+  </div>
+
+  <h3>The 2026 Theme: "Are We There Yet?"</h3>
+  <p>This is not a cute road-trip phrase. It is a philosophical question with four layers. Understanding each layer gives you four different angles to deploy in any debate:</p>
+
+  <div class="format-grid">
+    <div class="format-item">
+      <div class="label">"Are"</div>
+      <div class="value">Assessment</div>
+      <div class="detail">How do we know when we have arrived? What metrics define progress? Who gets to decide? Use this when debating policy effectiveness, success metrics, or whether a goal has been met.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">"We"</div>
+      <div class="value">Collective Identity</div>
+      <div class="detail">Who is included? Progress for whom? One person's utopia is another's dystopia. Use this when debating inequality, representation, or who benefits from a policy.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">"There"</div>
+      <div class="value">Destination</div>
+      <div class="detail">Does "there" even exist? Is it fixed or constantly moving? Nuclear fusion has been "30 years away" for decades. Use this when debating whether a goal is achievable or even real.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">"Yet"</div>
+      <div class="value">Patience & Time</div>
+      <div class="detail">The burden of waiting. Impatience vs. expectation. Use this when debating timelines, urgency, whether we should act now or wait for better solutions.</div>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>How to Use the Theme in Any Speech</h4>
+    <p><strong>Speaker 1:</strong> Frame the motion through the theme lens. "This motion asks us whether we have arrived at a point where [X] is necessary. We believe we have not." Or: "We are still on the journey toward [X], and this motion would send us backward."<br><br>
+    <strong>Speaker 2:</strong> Use a theme layer as an analytical tool. "The opposition assumes 'there' is a fixed destination. But as the 2026 theme reminds us, destinations shift. What looked like arrival in 2010 looks like a starting point today."<br><br>
+    <strong>Speaker 3:</strong> Close with the theme. "The question is not just whether this policy works. The question is: are we there yet? And the answer, after hearing both sides, is clear. We are not there. But the opposition's path takes us further away, not closer."</p>
+  </div>
+
+  <h3>Theme Archive: Every WSC Season (2008-2026)</h3>
+  <p>Referencing a past theme shows deep WSC cultural knowledge. If the motion is about nostalgia or the past, reference "Reconstructing the Past" (2023). If it is about the future, reference "Reigniting the Future" (2025). Here is the full archive:</p>
+
+  <table class="scoring-table">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Theme</th>
+        <th>Debate Angle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2026</td>
+        <td><strong>"Are We There Yet?"</strong></td>
+        <td>Progress, journeys, destinations, the question of arrival</td>
+      </tr>
+      <tr>
+        <td>2025</td>
+        <td>"Reigniting the Future"</td>
+        <td>Renewal, second chances, rekindling old flames in new contexts</td>
+      </tr>
+      <tr>
+        <td>2024</td>
+        <td>"Reimagining the Present"</td>
+        <td>Reframing the now, seeing current reality differently</td>
+      </tr>
+      <tr>
+        <td>2023</td>
+        <td>"Reconstructing the Past"</td>
+        <td>History, memory, rebuilding what was lost, authenticity</td>
+      </tr>
+      <tr>
+        <td>2022</td>
+        <td>"A World Re-Renewed"</td>
+        <td>Recovery, mistakes and corrections, starting over</td>
+      </tr>
+      <tr>
+        <td>2020</td>
+        <td>"A World Renewed"</td>
+        <td>Transformation, fixing broken systems, fresh starts</td>
+      </tr>
+      <tr>
+        <td>2019</td>
+        <td>"A World on the Margins"</td>
+        <td>Edge cases, neglected voices, unsolved mysteries, the overlooked</td>
+      </tr>
+      <tr>
+        <td>2018</td>
+        <td>"An Entangled World"</td>
+        <td>Interdependence, diplomacy, connections that cannot be severed</td>
+      </tr>
+      <tr>
+        <td>2017</td>
+        <td>"An Unlikely World"</td>
+        <td>Improbable outcomes, conspiracy, mythologies, the almost-impossible</td>
+      </tr>
+      <tr>
+        <td>2016</td>
+        <td>"An Imperfect World"</td>
+        <td>Flaws, justice, crime, disease, broken systems</td>
+      </tr>
+      <tr>
+        <td>2015</td>
+        <td>"The World Unbound"</td>
+        <td>Freedom, liberation, heroes, peering over the edge</td>
+      </tr>
+      <tr>
+        <td>2014</td>
+        <td>"The World Within"</td>
+        <td>Interior lives, espionage, decision-making, the mind</td>
+      </tr>
+      <tr>
+        <td>2013</td>
+        <td>"A World in Motion"</td>
+        <td>Migration, transportation, turbulence, movement</td>
+      </tr>
+      <tr>
+        <td>2012</td>
+        <td>"A World in Flux"</td>
+        <td>Change, instability, shifting landscapes</td>
+      </tr>
+      <tr>
+        <td>2011</td>
+        <td>"A World Transformed"</td>
+        <td>Metamorphosis, dramatic change, before and after</td>
+      </tr>
+      <tr>
+        <td>2010</td>
+        <td>"A World Divided"</td>
+        <td>Conflict, borders, separation, polarization</td>
+      </tr>
+      <tr>
+        <td>2009</td>
+        <td>"The Fall of Empires"</td>
+        <td>Decline, collapse, legacy, what remains after</td>
+      </tr>
+      <tr>
+        <td>2008</td>
+        <td>"The Frontier"</td>
+        <td>Boundaries, exploration, the edge of the known</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>WSC Culture & Catchphrases</h3>
+  <p>Beyond the annual theme, WSC has a distinct culture with its own language. Using these naturally (not forced) signals you are part of the community:</p>
+
+  <div class="two-col">
+    <div>
+      <h4>The Alpaca</h4>
+      <ul>
+        <li><strong>WSC's mascot is the alpaca.</strong> Not a llama. Not a camel. An alpaca.</li>
+        <li>Teams often adopt alpaca names ("Istanbul Spitting Alpacas," "Beijing Alpacas"). Use alpaca energy: quirky, warm, slightly ridiculous, but sincere.</li>
+        <li>A light alpaca reference in a speech ("The opposition's case is like an alpaca at a swimming pool: working hard, but in the wrong environment") shows cultural fluency without being cringe.</li>
+        <li>Do not overdo it. One light reference per debate is enough.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Key Phrases</h4>
+      <ul>
+        <li><strong>"The World Scholar's Cup"</strong> — Always use the full name in formal speech openings, not "WSC" or "Scholars Cup."</li>
+        <li><strong>"Honorable adjudicator"</strong> — The traditional opening address. Use it. It signals respect and formality.</li>
+        <li><strong>"This house"</strong> — The standard WSC motion framing. "This house believes that..." means "we, as a deliberative body, believe..."</li>
+        <li><strong>"Are We There Yet?"</strong> — The 2026 theme. Weave it in as an analytical question, not just a tagline.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <h4>Past Theme Callback Strategy</h4>
+    <p>When a motion touches on history or rebuilding, reference the 2023 theme: "Two seasons ago, WSC asked us to consider 'Reconstructing the Past.' This motion is the natural continuation of that question: now that we have reconstructed it, what do we do with it?" This shows the judge you understand WSC as an ongoing intellectual journey, not just a one-off competition. It also creates a sense of depth that most teams do not bother to build.</p>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>Do Not Force It</h4>
+    <p>If the theme connection to your motion is weak, skip it. A forced "And speaking of 'Are We There Yet,' we are not there yet on this issue either!" sounds hollow and rehearsed. The connection must be analytical, not decorative. If you cannot explain in one sentence why the theme genuinely illuminates the motion, do not use it. The judge can tell the difference.</p>
+  </div>
+
+  <!-- CROSS-CURRICULAR -->
+  <h2 class="section">Cross-Curricular Connections: Your Secret Weapon</h2>
+  <p>WSC rewards scholars who pull from all six curriculum subjects. Teams that only use History examples sound one-dimensional. Teams that connect Science data to Social Studies implications sound brilliant. Prepare 2-3 flexible examples from each subject that can be framed multiple ways:</p>
+
+  <div class="two-col">
+    <div>
+      <h4>The Six Subjects</h4>
+      <ul>
+        <li><strong>Literature</strong> — Character arcs as case studies</li>
+        <li><strong>History</strong> — Real-world precedents & consequences</li>
+        <li><strong>Science</strong> — Data, research, tech realities</li>
+        <li><strong>Social Studies</strong> — Economics, politics, social patterns</li>
+        <li><strong>Arts & Music</strong> — Cultural expression & values</li>
+        <li><strong>Special Area</strong> — Theme connections (2026: "Are We There Yet?")</li>
+      </ul>
+    </div>
+    <div>
+      <h4>How to Link Them</h4>
+      <ul>
+        <li>Connect Science facts to Social Studies implications</li>
+        <li>Use Literature themes as History examples</li>
+        <li>Tie everything to the Special Area theme</li>
+        <li>Practice adapting familiar examples to unexpected motions</li>
+        <li>Aim for at least 2 different subjects per speech</li>
+        <li>The judge's rubric rewards "originality" — cross-curricular links = originality</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MORAL POSITIONING -->
+  <h2 class="section">Moral Positioning: Own the High Ground</h2>
+  <p>Every debate motion has a moral dimension. The team that frames their side as the morally right position has a psychological edge the judge feels even if they cannot articulate why. This is not about being preachy. It is about making the judge feel that voting for your side is the right thing to do.</p>
+
+  <div class="callout callout-teal">
+    <h4>The Core Idea</h4>
+    <p>Arguments have two layers: the practical layer (what works) and the moral layer (what is right). Most teams argue only the practical layer. If you argue both, and specifically frame your side as the one defending justice, fairness, human dignity, or the greater good, the judge subconsciously weights your arguments more heavily. People want to vote for the side that feels morally right.</p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>How to Claim the Moral Ground</h4>
+      <ul>
+        <li><strong>Name the value you are defending.</strong> "Our side stands for justice." "This is about human dignity." "We are arguing for the right of every child to..."</li>
+        <li><strong>Frame the opposition as the side of harm.</strong> Not "they are wrong" but "their position causes real harm to real people."</li>
+        <li><strong>Use stakeholders, not abstractions.</strong> Do not say "the economy." Say "a single mother working two jobs who cannot feed her children." Moral weight lives in specific people, not statistics.</li>
+        <li><strong>Define the motion in moral terms.</strong> Speaker 1 should define key terms through a moral lens. If the motion is about surveillance, define privacy as a human right, not a preference.</li>
+        <li><strong>End on values, not facts.</strong> Speaker 3's closing should be about what kind of world you are arguing for, not just what policy you prefer.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Worked Example</h4>
+      <ul>
+        <li><strong>Motion:</strong> "This house would ban social media for children under 16."</li>
+        <li><strong>Weak framing (practical only):</strong> "Social media causes anxiety. Studies show a 30% increase in teen depression. Therefore we should ban it."</li>
+        <li><strong>Strong framing (moral + practical):</strong> "We are here to defend a simple principle: children deserve to grow up without corporations engineering their addiction for profit. The data confirms what we already know in our hearts: a 14-year-old cannot consent to having their psychology weaponized by algorithms designed in Silicon Valley. The opposition will talk about freedom. But freedom for whom? Freedom for Meta to profit off a child's mental health crisis is not freedom. It is exploitation. And this house has a moral obligation to stop it."</li>
+        <li><strong>Why it works:</strong> The practical evidence is still there (the 30% statistic), but it is wrapped in a moral frame that makes the judge feel that voting for your side is the right thing to do.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <h4>The Moral Trap for the Opposition</h4>
+    <p>Once you have claimed the moral ground, the opposition is forced into a difficult position. If they argue practically, they look cold and calculating. If they try to claim the moral ground too, they look like they are copying you. Your goal is to make them argue on your terrain. Every second they spend defending themselves against the implication that their side is harmful is a second they are not spending on their own arguments.</p>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>Do Not Cross the Line</h4>
+    <p>Moral positioning is not personal attacks. Do not say "the opposition is evil" or "the opposition does not care about children." Attack the <strong>position</strong>, not the <strong>people</strong>. Say "this policy harms children," not "they want to harm children." WSC scores you on behavior and respect. Moral weight comes from compassion, not aggression.</p>
+  </div>
+
+  <!-- REBUTTAL -->
+  <h2 class="section">Rebuttal Techniques: Win by Dismantling</h2>
+  <p>Debates are won by the team that engages most directly with the other side's arguments. After Speaker 1, every speaker should open with rebuttals before moving to their own material. Here are five ways to break an opponent's argument:</p>
+
+  <div class="two-col">
+    <div>
+      <h4>Five Rebuttal Moves</h4>
+      <ul>
+        <li><strong>Direct Contradiction</strong> — Challenge their facts with counter-evidence. "They claim X, but the data shows Y."</li>
+        <li><strong>Logical Flaw</strong> — Expose gaps in reasoning. "They assume correlation equals causation."</li>
+        <li><strong>Impact Calculus</strong> — Argue their impacts are smaller than yours. "Even if their benefit exists, it affects far fewer people."</li>
+        <li><strong>Counter-Example</strong> — Provide a case that disproves their general claim. "They say democracies are stable, but Weimar Germany."</li>
+        <li><strong>Mechanism Failure</strong> — Show why their solution won't work. "Their plan relies on perfect information, which markets don't have."</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Strategic Note-Taking</h4>
+      <ul>
+        <li>Split your page into two columns: their arguments | your responses</li>
+        <li>Capture key phrases <strong>verbatim</strong> — quoting opponents precisely is devastating</li>
+        <li>Mark each opposing argument: answered, partly answered, or dropped</li>
+        <li>Assign each teammate specific opposing speakers to track</li>
+        <li>Flag unsupported claims — "no evidence" is an easy rebuttal</li>
+        <li>Note concessions — opponents often give ground without realizing</li>
+        <li>Hand targeted notes to your next speaker before they stand up</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Logical Fallacies: Spot Them, Call Them Out</h3>
+  <p>When opponents commit a logical fallacy, you do not just rebut their point. You dismantle the <strong>structure</strong> of their argument. Calling out a fallacy by name is devastating because it shows the judge you understand logic at a deeper level than the other team. Memorize these. When you hear one, say: "The opposition has just committed [fallacy name], and here is why that matters..."</p>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Straw Man</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They misrepresent your argument to make it easier to attack. You said "we should regulate social media" and they respond as if you said "we should ban all technology."</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition is attacking a position we never took. We argued for regulation, not a ban. If they want to debate what we actually said, we are happy to engage."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Ad Hominem</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They attack the person, not the argument. "How can we trust their data when they are just students?"</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition has chosen to attack us rather than our argument. The data stands regardless of who presents it. If they have a problem with the evidence, they should address the evidence."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Red Herring</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They introduce an irrelevant point to distract from the real issue. You are debating education policy and they suddenly pivot to crime statistics.</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition has shifted to a completely different topic. Crime rates, while important, have nothing to do with whether this education policy works. Let us return to the actual motion."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">False Dichotomy</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They present only two options when more exist. "Either we ban social media or we accept that children will be depressed." As if regulation, age limits, or parental controls do not exist.</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition presents this as a binary choice: ban everything or do nothing. But the real world is not binary. There are at least three other options the opposition has not considered."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Slippery Slope</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They claim one action will inevitably lead to a chain reaction of extreme outcomes. "If we regulate social media, next they will ban books, then free speech, then we live in a dictatorship."</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition asks us to believe that regulating one platform leads to totalitarianism. This is a slippery slope with no evidence at any step. Each of those outcomes would require a separate decision by separate people."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Correlation vs. Causation</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They see two things happen together and assume one caused the other. "Depression rose when social media use rose, so social media causes depression." But both could be caused by a third factor.</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition confuses correlation with causation. Depression rates and social media use both rose in the same period, but so did economic insecurity, academic pressure, and pandemic isolation. The data shows a link, not a cause."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">False Analogy</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They compare two things that are not actually comparable. "Banning social media is like banning books." But books do not have algorithms designed to maximize engagement and addiction.</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition compares social media to books. But books do not track your behavior, optimize content for addiction, or use machine learning to keep you scrolling at 2 AM. The analogy breaks down at every meaningful level."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Appeal to Authority</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They cite an authority figure as proof without providing evidence. "Elon Musk said AI is dangerous, so it must be true."</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition cites a CEO's opinion as if it were evidence. Elon Musk is not a researcher. Being famous does not make someone right. Where is the peer-reviewed study?"</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Hasty Generalization</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They draw a broad conclusion from a tiny sample. "My cousin used social media and got depressed, so social media causes depression for everyone."</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition generalizes from one personal example to a universal claim. One person's experience, while valid, does not constitute evidence. We have presented data from 10,000 students. They have presented one cousin."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Begging the Question</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They assume their conclusion is true as part of their argument. "Social media should be banned because it is bad for children." They have not proved it is bad; they assumed it.</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition has not actually argued why social media is harmful. They simply asserted it as a premise. You cannot use your conclusion as your evidence. That is circular reasoning."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Bandwagon</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They argue something is true because everyone believes it. "Everyone knows social media is addictive." Popularity is not evidence.</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition says everyone knows this. But what everyone knows is not the same as what is true. For centuries everyone knew the Earth was flat. We are here to debate evidence, not popular opinion."</div>
+  </div>
+
+  <div class="fallacy-card">
+    <div class="fallacy-name">Post Hoc</div>
+    <div class="fallacy-spot"><strong>Spot it:</strong> They assume that because B happened after A, A caused B. "After we introduced smartphones, test scores dropped. Smartphones caused the drop." But many other things changed in that same period.</div>
+    <div class="fallacy-call"><strong>Say:</strong> "The opposition commits post hoc reasoning. Test scores dropped after smartphones, but they also dropped after budget cuts, curriculum changes, and a pandemic. Timing alone does not prove cause."</div>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>How to Call Out a Fallacy Without Sounding Like a Textbook</h4>
+    <p>Do not just yell "straw man!" and sit down. The judge may not know the term. Instead: <strong>name it, explain it, and show why it matters.</strong> "The opposition just set up a straw man. They claimed we want to ban all technology, but what we actually said was regulate one platform. By attacking a argument we never made, they have avoided engaging with our actual case. That should tell you something about the strength of their position."</p>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>Watch Your Own Fallacies</h4>
+    <p>The opposition can call out YOUR fallacies too. Before every debate, review your own arguments and ask: am I assuming causation from correlation? Am I presenting a false dichotomy? Am I using a weak analogy? If the opposition catches you in a fallacy, it is worse than losing a point. It makes your whole case look unreliable. Check your logic in prep.</p>
+  </div>
+
+  <h3>The Motion Mismatch: When They Are Debating the Wrong Thing</h3>
+  <p>Sometimes the opposition's arguments sound perfectly reasonable, but they are not actually responding to the motion. They have substituted an easier question for the one the motion asks. This is not always a straw man (misrepresenting YOUR argument). Sometimes it is a <strong>motivation mismatch</strong>: they are arguing about something adjacent to the motion but not the motion itself. Catching this is devastating because it tells the judge the opposition's entire case is off-target.</p>
+
+  <div class="callout callout-gold">
+    <h4>The Technique: Name the Gap, Reframe, Redirect</h4>
+    <p>Three steps:<br><br>
+    <strong>1. Name the gap:</strong> Point out that their argument does not match the motion. Be specific about which word or concept they skipped.<br>
+    <strong>2. Reframe:</strong> Restate what the motion actually asks. Show the judge the real question.<br>
+    <strong>3. Redirect:</strong> Show that when you answer the REAL question, your side wins.</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Worked Example 1: The Easier Question</h4>
+    <p><strong>Motion:</strong> "This house would ban social media for children under 16."<br><br>
+    <strong>What the opposition argues:</strong> "Social media has benefits. It connects people. It helps shy kids find communities. It is a tool for learning."<br><br>
+    <strong>The mismatch:</strong> The opposition is arguing "social media has benefits." But the motion is not asking whether social media has benefits. It is asking whether those benefits outweigh the harms for children under 16 specifically. They are answering an easier question.<br><br>
+    <strong>Your callout:</strong> "The opposition has spent four minutes telling us social media connects people. We do not disagree. But this motion does not ask whether social media is good in general. It asks whether it should be banned for children under 16. A connected teenager is still a teenager whose sleep, attention span, and mental health are being disrupted by algorithms designed by adults for profit. The opposition never addressed the under-16 part. They debated a different motion. And when we look at the actual motion, the answer is clear."</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Worked Example 2: The Stakeholder Swap</h4>
+    <p><strong>Motion:</strong> "This house believes that developing countries should prioritize climate action over economic growth."<br><br>
+    <strong>What the opposition argues:</strong> "Economic growth lifts people out of poverty. Without growth, people starve. Climate action is a luxury."<br><br>
+    <strong>The mismatch:</strong> The opposition is arguing as if the motion says "climate action instead of growth." But the motion says "prioritize." Prioritizing does not mean abandoning growth. It means when the two conflict, climate comes first. They swapped "prioritize" for "replace."<br><br>
+    <strong>Your callout:</strong> "The opposition is arguing against a motion we never debated. They are telling us growth matters, and we agree. But this motion does not say 'abandon growth.' It says 'prioritize climate action.' When a factory creates jobs but poisons the river, prioritizing climate action means the river wins. The opposition never engaged with that choice. They argued against a position nobody took. And on the question the motion actually asks, who should win when growth and climate collide, our side has the answer."</p>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>Worked Example 3: The Scope Dodge</h4>
+    <p><strong>Motion:</strong> "This house regrets the glorification of soldiers as heroes."<br><br>
+    <strong>What the opposition argues:</strong> "Soldiers sacrifice for their countries. They deserve respect. Calling them heroes honors their service."<br><br>
+    <strong>The mismatch:</strong> The opposition is arguing that soldiers deserve respect. But the motion is not about respect. It is about <em>glorification</em> -- treating soldiers as unquestionable heroes, which discourages scrutiny of military actions. "Respect" and "glorification" are different words with different implications. They dodged the actual question.<br><br>
+    <strong>Your callout:</strong> "The opposition has defended respect for soldiers. We respect soldiers too. But this motion is not about respect. It is about glorification. Glorification means treating soldiers as beyond criticism, which means we cannot question the wars they are sent to fight. Respect holds soldiers in dignity. Glorification holds them above accountability. The opposition never addressed the difference. They debated whether soldiers deserve respect when the motion asks whether we should worship them. Those are different questions, and on the real question, glorification is dangerous."</p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>How to Spot a Motion Mismatch</h4>
+      <ul>
+        <li>Listen for key motion words they never engage with ("prioritize," "under 16," "glorification")</li>
+        <li>Ask yourself: would their argument work for a broader, easier version of this motion? If yes, they are debating the easier version</li>
+        <li>Watch for stakeholder swaps: are they talking about the group the motion specifies, or a different group?</li>
+        <li>Check for "instead of" framings when the motion says "prioritize" or "prefer"</li>
+        <li>Flag it after their Speaker 1 or 2 so your rebuttal Speaker can call it out</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Callout Phrases That Work</h4>
+      <ul>
+        <li>"The opposition is debating a different motion than the one we were given."</li>
+        <li>"We agree with what the opposition said. We just disagree that it answers the question."</li>
+        <li>"Notice what the opposition did not address: [key word]. That is the whole motion."</li>
+        <li>"The opposition swapped 'prioritize' for 'abandon.' But those are different words with different debates."</li>
+        <li>"When we answer the actual motion, not the one the opposition wishes it was, our side wins."</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMMON MISTAKES -->
+  <h2 class="section">Common Mistakes That Cost Rounds</h2>
+
+  <ul class="mistake-list">
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Reading from notes too much.</strong> Use bullet points, not scripts. Eye contact with the judge is scored under Style.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Introducing new arguments in the final speech.</strong> Speaker 3 should synthesize only. New arguments will be disregarded by the judge.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Ignoring opponent arguments.</strong> Always engage with at least 2-3 of their key points directly. Silence = concession.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Speaking too fast.</strong> Clarity beats quantity. The judge cannot score what they cannot follow. 4 minutes is plenty of time.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Weak team coordination.</strong> If your speeches don't connect, your Teamwork score tanks — and it's shared across all three of you.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Generic examples only.</strong> "For example, in World War II..." is forgettable. Use specific curriculum knowledge to stand out.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Logical fallacies.</strong> Ad hominem, false analogy, correlation-causation errors. Opponents will catch these and dismantle your argument.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Being rude or aggressive.</strong> WSC rewards persuasion, not attacks. Behavior is scored under Teamwork. Don't lose points for attitude.</div>
+    </li>
+  </ul>
+
+  <!-- TEAMWORK -->
+  <h2 class="section">Team Coordination: One Brain, Three Mouths</h2>
+  <p>Teamwork is a shared score — all three speakers get the same number. It's often used as the tiebreaker. Here's how to operate as a unit:</p>
+
+  <div class="two-col">
+    <div>
+      <h4>During Prep (15 min)</h4>
+      <ul>
+        <li>First 5 minutes: discuss together, brainstorm aloud</li>
+        <li>Next 7 minutes: split up to develop individual arguments</li>
+        <li>Last 3 minutes: come back together, brief each other</li>
+        <li>Assign who rebuts which opposing speaker</li>
+        <li>Agree on your team line — one sentence that captures your case</li>
+      </ul>
+    </div>
+    <div>
+      <h4>During the Debate</h4>
+      <ul>
+        <li>Use the 60-second gaps between speakers to pass notes and adjust</li>
+        <li>Track the debate on a flow sheet — mark what's been answered</li>
+        <li>Speaker 2 should reference Speaker 1 by name: "As [name] established..."</li>
+        <li>Speaker 3 should tie everything together: "Our case has shown..."</li>
+        <li>Never contradict your own teammate. If they made a weak point, repair it don't abandon it</li>
+        <li>Listen respectfully while opponents speak — it's scored</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <h2 class="section">Peer Feedback: Free Points Most Teams Ignore</h2>
+  <p>After the debate, each team gives 90 seconds of feedback to the other team. This is scored. Most teams treat it as an afterthought. Don't.</p>
+
+  <div class="callout callout-gold">
+    <h4>Feedback Rules</h4>
+    <p><strong>Be specific.</strong> "You did great" scores nothing. "Your second speaker's use of the Copenhagen climate data was persuasive because it connected science to policy" scores points.<br>
+    <strong>Be kind.</strong> The adjudicator's script literally says: "Never use the word BUT." If you hear yourself saying "You did X well, but..." stop. You're about to give criticism, which is the judge's job, not yours.<br>
+    <strong>Be constructive.</strong> Focus on how the other team could do even better in their next debate. Frame everything positively.<br>
+    <strong>Divide the 90 seconds.</strong> One person covers content, another covers style, third covers strategy. Don't repeat each other.</p>
+  </div>
+
+  <!-- CREATIVE STYLE -->
+  <h2 class="section">Creative Style Hacks: Stand Out and Get Remembered</h2>
+  <p>Style is worth 7 points per speaker. That is 21 points total, more than any other individual category. Most teams sound the same: they stand, they read, they sit. Here is how to be the team the judge remembers when they fill out the score sheet. These ideas are WSC-legal: no rules against creativity, as long as you stay respectful and within the format.</p>
+
+  <h3>Rhetorical Devices That Sound Amazing Out Loud</h3>
+  <p>These are not fancy words for English class. They are psychological tools that make arguments stick. Use one device per section of your speech. Stacking too many sounds like noise.</p>
+
+  <div class="two-col">
+    <div>
+      <h4>Power Patterns</h4>
+      <ul>
+        <li><strong>Anaphora</strong> — Repeat your opening phrase across sentences. "We cannot wait for reform. We cannot wait for justice. We cannot wait." Builds a drumbeat the judge feels in their chest.</li>
+        <li><strong>Rule of Three</strong> — Things grouped in threes feel complete and satisfying. "It was the best of times, it was the worst of times, it was the age of wisdom."</li>
+        <li><strong>Epizeuxis</strong> — Immediate back-to-back repetition for raw emotion. "Never, never, never give up." Use once per speech, maximum.</li>
+        <li><strong>Anadiplosis</strong> — End one sentence with a word, start the next with it. "Fear leads to anger. Anger leads to hate. Hate leads to suffering." Creates a chain the judge follows naturally.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Emotional Gear Shifts</h4>
+      <ul>
+        <li><strong>Mood-tag your speech sections.</strong> Assign each section a mood: calm, pacy, deliberate, passionate, powerful, light-hearted. The shift between moods keeps the judge locked in.</li>
+        <li><strong>The strategic pause.</strong> After a key point, stop for 2 full seconds. Silence is louder than words. The judge will lean forward.</li>
+        <li><strong>Drop to a whisper.</strong> When you reach your most important point, lower your voice instead of raising it. The room will quiet to hear you. This is devastating in a debate room.</li>
+        <li><strong>The slow repeat.</strong> Say your key claim once normally. Then: "Let me say that again." Say it slowly. The judge will write it down.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Vocal Delivery Tricks</h3>
+  <div class="two-col">
+    <div>
+      <h4>Voice Control</h4>
+      <ul>
+        <li><strong>Vary your speed deliberately.</strong> Fast for urgency, slow for weight. A speech at one speed sounds like a textbook being read aloud.</li>
+        <li><strong>Slow down on evidence.</strong> When you cite a stat or a curriculum fact, drop your pace by half. The judge needs time to process the number. Speed through transitions, crawl through evidence.</li>
+        <li><strong>Use the "important word" trick.</strong> Pick the 3-4 most important words in your speech. Say them louder, slower, and with a micro-pause after. The judge's ears will auto-highlight them.</li>
+        <li><strong>Pronounce unfamiliar words correctly.</strong> If you are not 100% sure how to say a curriculum term, practice it or skip it. Mispronouncing "epistemology" in a debate is worse than not using it.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Body Language</h4>
+      <ul>
+        <li><strong>Step forward on your strongest point.</strong> Physical movement toward the judge when delivering your key argument creates a sense of commitment and confidence.</li>
+        <li><strong>Open palm gestures.</strong> Hands open and facing up signals honesty and openness. Pointing or clenched fists read as aggressive. WSC scores you down for aggression.</li>
+        <li><strong>The "lighthouse head."</strong> Slowly sweep your gaze across the room, judge to opponents to audience. Do not stare at one person. Make everyone feel addressed.</li>
+        <li><strong>Plant your feet.</strong> Stand still. No rocking, no swaying, no shifting weight. Stillness reads as confidence. Movement reads as nerves. Step deliberately, then plant again.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Team Gimmicks: Coordinated Moves That Show Unity</h3>
+  <p>Teamwork is a shared score. These coordinated moves signal to the judge that you are one unit, not three individuals who happened to show up together.</p>
+
+  <div class="role-card" style="border-top-color: var(--teal);">
+    <div class="role-header">
+      <span class="role-num" style="color: var(--teal);">A</span>
+      <span class="role-title">The Thematic Callback</span>
+    </div>
+    <ul>
+      <li>Pick a short phrase or metaphor in prep. All three speakers weave it into their speeches.</li>
+      <li>Example: If the motion is about technology and privacy, Speaker 1 introduces "the glass house." Speaker 2 says "we are still living in the glass house." Speaker 3 closes with "it is time to step out of the glass house."</li>
+      <li>The judge hears a thread pulling through three speeches. That is cohesiveness, and it scores points.</li>
+    </ul>
+  </div>
+
+  <div class="role-card" style="border-top-color: var(--teal);">
+    <div class="role-header">
+      <span class="role-num" style="color: var(--teal);">B</span>
+      <span class="role-title">The Name-Check Handoff</span>
+    </div>
+    <ul>
+      <li>Each speaker opens by referencing the previous speaker by name. "As Aria showed us..." "Building on what Marcus demonstrated..."</li>
+      <li>This is simple, takes zero prep time, and instantly signals teamwork. Most teams never do it.</li>
+      <li>Speaker 3 should name-check both teammates and tie all arguments together: "Aria established the principle, Marcus proved the mechanism, and now I will show you why we win."</li>
+    </ul>
+  </div>
+
+  <div class="role-card" style="border-top-color: var(--teal);">
+    <div class="role-header">
+      <span class="role-num" style="color: var(--teal);">C</span>
+      <span class="role-title">The Storytelling Opening</span>
+    </div>
+    <ul>
+      <li>Speaker 1 opens not with "Honorable adjudicator" but with a 15-second story. A specific scene. A person. A moment.</li>
+      <li>"In 2019, a 14-year-old girl in Sweden skipped school on a Friday. She sat outside parliament with a hand-painted sign. That girl was Greta Thunberg, and today's motion is about whether her approach works."</li>
+      <li>Stories create emotional hooks that facts cannot. The judge remembers the story, and by extension, your argument.</li>
+      <li>Speaker 3 can close by calling back to the same story, creating a narrative loop.</li>
+    </ul>
+  </div>
+
+  <div class="role-card" style="border-top-color: var(--teal);">
+    <div class="role-header">
+      <span class="role-num" style="color: var(--teal);">D</span>
+      <span class="role-title">The Alpaca Spirit</span>
+    </div>
+    <ul>
+      <li>WSC's mascot is the alpaca. The culture rewards alpaca energy: quirky, warm, a little ridiculous, but sincere.</li>
+      <li>Work in a light alpaca reference if it fits naturally. "The opposition's argument is like an alpaca trying to climb a tree: it is working very hard, but it is in the wrong environment."</li>
+      <li>Use WSC curriculum language and theme phrases ("Are We There Yet?") in your arguments. Judges reward thematic alignment.</li>
+      <li>Do not force it. One light moment per speech is enough. The judge wants smart scholars, not comedians.</li>
+    </ul>
+  </div>
+
+  <div class="role-card" style="border-top-color: var(--teal);">
+    <div class="role-header">
+      <span class="role-num" style="color: var(--teal);">E</span>
+      <span class="role-title">The Coordinated Close</span>
+    </div>
+    <ul>
+      <li>Speaker 3's final 20 seconds are the last thing the judge hears before scoring. Make them count.</li>
+      <li>The Comparative Close: "You have seen two worlds today. One where [our position], and one where [their position]. We believe the choice is clear."</li>
+      <li>The Callback Close: Return to Speaker 1's opening story or hook and complete it. If Speaker 1 opened with a question, Speaker 3 answers it.</li>
+      <li>The Mic Drop: End with one short, punchy sentence. Then sit down. Do not add "and that is why we urge you to vote affirmative." The punchy line IS the ending.</li>
+    </ul>
+  </div>
+
+  <div class="callout callout-gold">
+    <h4>The Prop Idea (Use With Caution)</h4>
+    <p>One carefully chosen physical object can make a point unforgettable. Hold up a blank sheet of paper and say "This is what the opposition's evidence looks like." Or hold up your phone: "This device is 6 inches of glass, and the opposition wants you to believe it is more dangerous than a weapon." Put the prop away immediately after using it so you do not fidget. Only use a prop if it genuinely enhances the argument. If it feels gimmicky, skip it. A bad prop is worse than no prop.</p>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>Do Not Do These</h4>
+    <p><strong>No matching costumes.</strong> WSC is not a fashion show. Dress neatly and professionally. Matching team colors or accessories (like same-color scarves or pins) is subtle and fine. Full outfits look silly.<br>
+    <strong>No catchphrases or slogans.</strong> "Team Justice wins again!" is cringe, not compelling. Let your arguments do the talking.<br>
+    <strong>No trash talk or sarcasm toward opponents.</strong> Behavior is scored. A witty quip at your own expense is charming. A sarcastic jab at the other team costs you points.<br>
+    <strong>No rehearsed "debate voice."</strong> Talk like a smart person having a conversation, not like a politician at a podium. Natural delivery beats theatrical delivery in WSC.</p>
+  </div>
+
+  <!-- PRACTICE DRILLS -->
+  <h2 class="section">Practice Drills: Do These Before Tournament Day</h2>
+  <p>Consistent practice separates good teams from great ones. Run these drills in the weeks leading up to the tournament:</p>
+
+  <div class="drill-card">
+    <div class="frequency">3x / week</div>
+    <div>
+      <div class="drill-name">5-Minute Case Building</div>
+      <div class="drill-desc">Given a motion, build a complete case with 3 arguments in 5 minutes. Practice both Affirmative and Negative.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">2x / week</div>
+    <div>
+      <div class="drill-name">Flow and Rebut</div>
+      <div class="drill-desc">One person speaks for 2 minutes on any topic. Others take two-column notes, then deliver a 60-second rebuttal built only from those notes.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">2x / week</div>
+    <div>
+      <div class="drill-name">Rebuttal Training</div>
+      <div class="drill-desc">Watch a video of a debate argument. Pause and deliver a 60-second rebuttal. Compare to what the actual opponent said.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">3x / week</div>
+    <div>
+      <div class="drill-name">Cross-Curricular Linking</div>
+      <div class="drill-desc">Pick a random motion and find one relevant example from each of the 6 WSC subjects in 3 minutes.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">1x / week</div>
+    <div>
+      <div class="drill-name">Full Practice Debate</div>
+      <div class="drill-desc">Run a complete debate with another team or coaches. Debrief immediately after while it's fresh.</div>
+    </div>
+  </div>
+
+  <!-- MOTION TYPES -->
+  <h2 class="section">Motion Types: Read the Motion Right</h2>
+  <p>Different motions need different approaches. Identify the type in the first 30 seconds of prep:</p>
+
+  <table class="scoring-table">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Phrasing</th>
+        <th>Approach</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Value</td>
+        <td>"This House Believes That..."</td>
+        <td>Define your value framework. What counts as "good" or "bad"? Argue within it.</td>
+      </tr>
+      <tr>
+        <td>Policy</td>
+        <td>"This House Would..."</td>
+        <td>Discuss the mechanism (how?), likely effects, and whether it achieves its goals.</td>
+      </tr>
+      <tr>
+        <td>Comparison</td>
+        <td>"This House Prefers..."</td>
+        <td>Define criteria for comparison. Show why one option scores better on those criteria.</td>
+      </tr>
+      <tr>
+        <td>Actor</td>
+        <td>"This House, as [X], would..."</td>
+        <td>Consider the actor's interests, constraints, and responsibilities. What would they prioritize?</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-teal">
+    <h4>Motion Analysis Questions (Ask These First)</h4>
+    <p><strong>1.</strong> What words need defining?<br>
+    <strong>2.</strong> What's the status quo? (What happens if we do nothing?)<br>
+    <strong>3.</strong> Who are the stakeholders? (Who is affected?)<br>
+    <strong>4.</strong> What's the core tension? (What values or interests are in conflict?)</p>
+  </div>
+
+  <!-- PAST MOTIONS -->
+  <h2 class="section">Past WSC Motions: Practice With the Real Thing</h2>
+  <p>WSC motions are drawn from the curriculum and always connect to the annual theme. They range from serious policy debates to quirky value judgments. Practicing with past motions is the single best way to prepare. Here is a collection organized by season, gathered from WSC community resources.</p>
+
+  <div class="callout callout-gold">
+    <h4>How to Use These</h4>
+    <p>Pick 2-3 motions per practice session. Run a full 15-minute prep and 4-minute speeches. Then debrief: did your arguments cover multiple subjects? Did you find the moral angle? Did you spot the motion type? Did everyone fulfill their speaker role?</p>
+  </div>
+
+  <h3>2026 Season: "Are We There Yet?"</h3>
+  <p>The 2026 theme centers on progress, journeys, destinations, and the question of whether "there" even exists. Motions explore technology, nostalgia, future-gazing, and what it means to arrive.</p>
+
+  <div class="two-col">
+    <div>
+      <h4>Introductory & Easy</h4>
+      <ul>
+        <li>Living forever is a curse, not a blessing.</li>
+        <li>AI should take over all laborious jobs.</li>
+        <li>We need to control the growth of human population.</li>
+        <li>Slice of life movies are better than superhero movies.</li>
+        <li>Schools should have a class for daydreaming.</li>
+        <li>Academic competitions are futile.</li>
+        <li>Limitations are more beneficial than free reign.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Progress & Technology</h4>
+      <ul>
+        <li>Developing countries should focus on megaprojects.</li>
+        <li>Social media should have a strict age limit of 12 years old.</li>
+        <li>Media should not broadcast violent news on children's channels.</li>
+        <li>Social media should have a fake news label.</li>
+        <li>The world is ready for autonomous driving.</li>
+        <li>The rate of technology development is too fast for the world, instead of being too slow.</li>
+        <li>An avatar classroom would benefit students.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>Future & Prediction</h4>
+      <ul>
+        <li>Poems about the future teach more than poems about the past.</li>
+        <li>Fortune telling should be banned.</li>
+        <li>If we had the ability to see into the future by 1 day, we should take advantage of it.</li>
+        <li>Planning more than 1 year into the future is a waste of time.</li>
+        <li>The next generation will live in a better world.</li>
+        <li>People should have the right to transfer their memories to an avatar.</li>
+        <li>We should invest in digital regeneration.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Society & Values</h4>
+      <ul>
+        <li>Public transportation should be free.</li>
+        <li>Nationalistic music is more needed than global music.</li>
+        <li>Anniversaries should not be celebrated.</li>
+        <li>All national borders should be permanent.</li>
+        <li>Space exploration should only be undertaken by the UN.</li>
+        <li>Small countries should be merged into large countries.</li>
+        <li>We should no longer honor modern kings and queens.</li>
+        <li>Afrofuturism is beneficial for racial harmony.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>Power & Politics</h4>
+      <ul>
+        <li>Hard power is more advantageous than soft power.</li>
+        <li>Elon Musk or Donald Trump: who is more powerful?</li>
+        <li>Foreign aid should stop.</li>
+        <li>Presidential debates should be eliminated.</li>
+        <li>Companies should not revive old brands, but create new ones.</li>
+        <li>We should invest to eradicate disease.</li>
+        <li>The world should set up an ecological country with zero carbon emissions.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Arts & Culture</h4>
+      <ul>
+        <li>We should keep archives on pop culture.</li>
+        <li>Escapism is healthy for children.</li>
+        <li>Creators should be remembered not for their products, but for their actions.</li>
+        <li>Odysseus was a villain, not a hero.</li>
+        <li>AI works can be considered art.</li>
+        <li>The original versions of films or shows should not change.</li>
+        <li>Reality TV is better than fictional shows.</li>
+        <li>Art that has aged with time should be left alone and not restored.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>2026 Sample Motions from WSC Prep (Social Studies Aligned)</h4>
+    <p>These are practice motions designed by WSC Prep coaches to align with the 2026 curriculum's Social Studies section:<br><br>
+    &bull; This House would impose a global wealth tax to fund sustainable development in the Global South.<br>
+    &bull; This House believes that democratic backsliding in established democracies poses a greater threat than authoritarianism in developing nations.<br>
+    &bull; This House would prioritize climate action over economic growth in the Global South.<br>
+    &bull; This House believes that the SDG framework has done more harm than good for development discourse.<br>
+    &bull; This House believes that governments should prioritize adapting to climate change over preventing it.</p>
+  </div>
+
+  <h3>2025 Season: "Reigniting the Future"</h3>
+  <p>The 2025 theme focused on renewal, innovation, and rekindling old flames in new contexts. Motions explored rebuilding, second chances, and the tension between past and future.</p>
+
+  <div class="two-col">
+    <div>
+      <h4>History & Reconstruction</h4>
+      <ul>
+        <li>Museums should invest in dioramas.</li>
+        <li>Schools should organize visits to historical living museums.</li>
+        <li>Food should be classified by their country of origin.</li>
+        <li>The past is more real than the present.</li>
+        <li>Robots should replace museum guides.</li>
+        <li>Historical reenactment should go virtual.</li>
+        <li>If historical buildings are destroyed, they should be rebuilt as they were.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>AI & Technology</h4>
+      <ul>
+        <li>AI should be used to teach class.</li>
+        <li>Video games should become part of the curriculum.</li>
+        <li>ChatGPT should be banned from the classroom.</li>
+        <li>AI should be used for counseling.</li>
+        <li>AI should be used to solve crime.</li>
+        <li>Authors can use AI to help them write and publish.</li>
+        <li>AI should help write unfinished books by dead authors.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>Heritage & Ownership</h4>
+      <ul>
+        <li>Ancient relics should be returned to their home country.</li>
+        <li>Statues of tyrants should be removed.</li>
+        <li>Historical movies should practice color-blind casting.</li>
+        <li>CGI should not be used to take the place of actors for historical roles.</li>
+        <li>Movies with racial stereotypes should be remade.</li>
+        <li>Dinosaurs in textbooks should be black and white.</li>
+        <li>Replicas of masterpieces make them more valuable.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Music & Arts</h4>
+      <ul>
+        <li>Autotuning should not be allowed for live performances.</li>
+        <li>Society should preserve ancient music.</li>
+        <li>Local musicians should go international.</li>
+        <li>Opera should be broadcasted virtually.</li>
+        <li>Classical music studies should be required for school.</li>
+        <li>Orchestras can allow AI to replace absentee musicians.</li>
+        <li>Art should be separated from charity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>Genetics & Bioethics</h4>
+      <ul>
+        <li>Genetic modification on humans should be allowed.</li>
+        <li>Countries should invest in de-extinction.</li>
+        <li>Children of political leaders are better political candidates.</li>
+        <li>Having infinite resources will benefit the world.</li>
+        <li>We should invest to eradicate disease.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Journeys & Escapism</h4>
+      <ul>
+        <li>If we had the technology, time-traveling should be allowed.</li>
+        <li>Nostalgia is healthy for a culture.</li>
+        <li>Re-creations are more creative.</li>
+        <li>Escapism is healthy for children.</li>
+        <li>The concept of hell should not be taught to children.</li>
+        <li>Historical fantasies should be taught in school.</li>
+        <li>William Shakespeare: pass or study?</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Journalism & Society</h3>
+  <div class="two-col">
+    <div>
+      <h4>Media & Justice</h4>
+      <ul>
+        <li>Presidents should not have the power to pardon criminals.</li>
+        <li>We should be able to have surveillance on government officials during work hours.</li>
+        <li>The MeToo Movement is a good thing for society.</li>
+        <li>Social media has made us more informed.</li>
+        <li>Doctor and religious confidentiality should be banned in court.</li>
+        <li>Police responsible for wrongful convictions should be penalized.</li>
+        <li>There should be a mandatory off-screen time for all citizens.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Miscellaneous Wildcard Motions</h4>
+      <ul>
+        <li>Are the Mongols the villains or the victors?</li>
+        <li>The Library of Alexandria should be restored.</li>
+        <li>We should stop making time capsules.</li>
+        <li>There should be a universal language for academic publishing.</li>
+        <li>Is Judith the villain or the hero?</li>
+        <li>Great art should not imitate life.</li>
+        <li>Singing competitions are futile.</li>
+        <li>Rhythm video games should be added to the Olympic Games.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <h4>Pattern Spotting: What WSC Motions Have in Common</h4>
+    <p>After studying 100+ past motions, patterns emerge:<br><br>
+    <strong>1. WSC motions reward cross-subject thinking.</strong> A motion about AI in the classroom pulls from Science, Social Studies, Literature, and the Special Area simultaneously. Prepare examples that bridge subjects.<br>
+    <strong>2. WSC motions have a quirky side.</strong> "Dinosaurs in textbooks should be black and white." "Are the Mongols the villains or the victors?" These are not standard debate motions. They reward creative thinking and humor. Do not treat them as purely serious policy debates.<br>
+    <strong>3. WSC motions always connect to the theme.</strong> "Are We There Yet?" means every motion has a progress/destination/journey dimension. Find it. Name it. Use it.<br>
+    <strong>4. Most motions are value judgments, not policy proposals.</strong> "X is better than Y" or "X was a villain, not a hero." This means your moral positioning (claiming the high ground) is especially important.<br>
+    <strong>5. The best arguments use curriculum facts, not general knowledge.</strong> If a motion mentions historical buildings, reference the WSC History curriculum's coverage of the Tomb of the Unknown Soldier or the Terracotta Army. Show the judge you studied.</p>
+  </div>
+
+  <!-- TEAM CHECKLIST -->
+  <h2 class="section">Tournament Day Checklist</h2>
+
+  <div class="two-col">
+    <div>
+      <h4>Pack These</h4>
+      <ul>
+        <li>Writing utensils (multiple pens/pencils)</li>
+        <li>Notebook or notecards for flow sheets</li>
+        <li>WSC nametag</li>
+        <li>Water bottle (conserve vocal energy)</li>
+        <li>Blank paper for prep notes (one sheet rule!)</li>
+        <li>Curriculum notes to study BEFORE prep (can't use during)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Before You Enter the Room</h4>
+      <ul>
+        <li>Confirm speaker order (Who is 1, 2, 3?)</li>
+        <li>Review your pre-loaded curriculum examples</li>
+        <li>Agree on default definitions for common motion terms</li>
+        <li>Decide who tracks which opposing speaker</li>
+        <li>Take a breath. Over half of WSC debaters are first-timers.</li>
+        <li>Remember: confidence is scored. Fake it if you have to.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- QUOTES -->
+  <h2 class="section">Quotes for Speaker 3: Closing Ammunition</h2>
+  <p>Speaker 3's final 20 seconds are the last thing the judge hears before scoring. A perfectly chosen quote, tied to the motion and to "Are We There Yet?", can be the line that wins the round. Pick one. Memorize it. Deliver it slowly. Then sit down.</p>
+
+  <div class="callout callout-gold">
+    <h4>How to Use a Quote in Your Close</h4>
+    <p>Do not just recite the quote and sit. Set it up with one sentence connecting it to the debate, deliver it slowly, then add one line of your own that ties it to the motion. The pattern: <strong>context, quote, landing.</strong> Example: "This debate has been about whether we have arrived. Robert Frost warned us about that question eighty years ago. He wrote: 'The woods are lovely, dark and deep, but I have promises to keep, and miles to go before I sleep.' We are not there yet. And the opposition's path does not keep that promise."</p>
+  </div>
+
+  <h3>On Journeys, Progress, and Arrival</h3>
+
+  <div class="quote-card">
+    <div class="quote-text">"The woods are lovely, dark and deep,<br>But I have promises to keep,<br>And miles to go before I sleep."</div>
+    <div class="quote-author">Robert Frost, "Stopping by Woods on a Snowy Evening" (1923)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about whether to keep going vs. stopping. The judge feels the weariness of the journey and the obligation to continue.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"Not all those who wander are lost."</div>
+    <div class="quote-author">J.R.R. Tolkien, "The Fellowship of the Ring" (1954)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about exploration, uncertainty, or whether being "on the way" has value even without a clear destination.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"A journey of a thousand miles begins with a single step."</div>
+    <div class="quote-author">Lao Tzu, "Tao Te Ching" (6th century BCE)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about small actions, incremental progress, or whether we should act now even if the problem seems overwhelming.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"We shall not cease from exploration, and the end of all our exploring will be to arrive where we started and know the place for the first time."</div>
+    <div class="quote-author">T.S. Eliot, "Four Quartets" (1943)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about circular progress, nostalgia, or whether "there" even exists. Devastating for a Negative team arguing that the destination is an illusion.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"The question is not who is going to let me; the question is who is going to stop me."</div>
+    <div class="quote-author">Ayn Rand, "The Fountainhead" (1943)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about power, autonomy, or whether barriers to progress should be removed. Pairs well with moral positioning.</div>
+  </div>
+
+  <h3>On Time, Patience, and Urgency</h3>
+
+  <div class="quote-card">
+    <div class="quote-text">"How far that little candle throws his beams! So shines a good deed in a weary world."</div>
+    <div class="quote-author">William Shakespeare, "The Merchant of Venice" (c. 1596)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about small interventions, hope, or whether incremental change matters. The "weary world" framing supports a moral high-ground close.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"The arc of the moral universe is long, but it bends toward justice."</div>
+    <div class="quote-author">Martin Luther King Jr. (adapted from Theodore Parker, 1853)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about social progress, civil rights, or whether things are getting better. The ultimate "are we there yet?" quote. We have not arrived, but the arc is bending.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"We are not makers of history. We are made by history."</div>
+    <div class="quote-author">Martin Luther King Jr., "Strength to Love" (1963)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about historical agency, whether individuals can change the world, or whether we are products of forces beyond our control.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"The future is already here &mdash; it's just not very evenly distributed."</div>
+    <div class="quote-author">William Gibson (2003)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about technology, inequality, or whether progress has "arrived." Perfect for arguing that "there" exists for some but not for others. Directly answers "are we there yet?" with "for whom?"</div>
+  </div>
+
+  <h3>On Truth, Knowledge, and Discovery</h3>
+
+  <div class="quote-card">
+    <div class="quote-text">"We shall not cease from exploration"</div>
+    <div class="quote-author">T.S. Eliot (see above &mdash; can be used as a shorter fragment)</div>
+    <div class="quote-use"><strong>Use for:</strong> When you need a shorter, punchier version of the Eliot quote for a mic-drop close.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"The real voyage of discovery consists not in seeking new landscapes, but in having new eyes."</div>
+    <div class="quote-author">Marcel Proust, "In Search of Lost Time" (1913)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about perspective, reimagining the present, or whether the problem is the world or how we see it. Pairs with the 2024 theme "Reimagining the Present."</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"Where we're going, we won't need roads."</div>
+    <div class="quote-author">Dr. Emmett Brown, "Back to the Future" (1985)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about technology, the future, or disruption. A lighter pop-culture quote that shows personality. Use only if the tone of the debate allows it. The judge will smile.</div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"It is not the destination, it is the journey."</div>
+    <div class="quote-author">Ralph Waldo Emerson (commonly attributed; likely apocryphal)</div>
+    <div class="quote-use"><strong>Use for:</strong> Motions about whether outcomes or processes matter more. Warning: this quote is a cliche. Use it only if you immediately subvert it: "Emerson said it is not the destination, it is the journey. But he was wrong. Sometimes the destination is the whole point."</div>
+  </div>
+
+  <div class="callout callout-teal">
+    <h4>The Quote Selection Rule</h4>
+    <p><strong>Match the quote to the motion, not the other way around.</strong> Do not pick a quote you like and then twist your speech to fit it. Identify the key clash of the debate, then choose a quote that crystallizes why you won that clash. The quote should feel inevitable, not forced.</p>
+    <p><strong>Memorize 3 quotes.</strong> One about journeys, one about justice, one about technology or progress. That covers 90% of WSC motions. You only need to deploy one.</p>
+    <p><strong>Never use a quote you cannot attribute correctly.</strong> "Someone once said..." scores zero. Name the author. If you are not sure who said it, do not use it.</p>
+  </div>
+
+  <h3>On Trade-offs and Policy</h3>
+
+  <div class="quote-card">
+    <div class="quote-text">"There are no solutions. There are only trade-offs."</div>
+    <div class="quote-author">Thomas Sowell, "A Conflict of Visions" (1987)</div>
+    <div class="quote-use"><strong>Use for:</strong> Any policy motion. Speaker 3 can use this to frame the entire debate: "The opposition promised you a solution. But as Thomas Sowell reminded us, there are no solutions, only trade-offs. The question is which trade-off we choose. And the trade-off the opposition is willing to make, the cost they are willing to accept, is one we cannot accept." Devastating for closing after a policy debate where the opposition over-promised.</div>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>The Anti-Cliche Warning</h4>
+    <p>If a quote is on a motivational poster in a dentist's office, do not use it. "Shoot for the moon, even if you miss you land among the stars" will make the judge groan. The quotes above are chosen because they have intellectual weight and are not overused in debate. Keep it that way.</p>
+  </div>
+
+  <!-- MASTER STRATEGY -->
+  <div class="master-strategy">
+    <div class="master-header">
+      <div class="master-tag">Printable &middot; Email-Ready</div>
+      <h2>The Master Strategy</h2>
+      <p>One page. Three speakers. Everything synthesized. Print this, fold it, bring it to prep.</p>
+    </div>
+
+    <div class="master-section">
+      <h3>The 10 Commandments (All Speakers)</h3>
+      <ol>
+        <li><strong>Claim the moral ground.</strong> Frame your side as justice, dignity, or the greater good. Make the judge feel voting for you is the right thing to do.</li>
+        <li><strong>Use AREA for every argument.</strong> Assertion, Reasoning, Evidence, Analysis. No half-built arguments. Ever.</li>
+        <li><strong>Go cross-curricular.</strong> Pull from at least 2 of the 6 subjects per speech. Science data + Literature themes + History precedents = originality points.</li>
+        <li><strong>Connect to "Are We There Yet?"</strong> Find the progress/destination/journey angle in every motion. Name it once, analytically.</li>
+        <li><strong>Use one rhetorical device per section.</strong> Anaphora, rule of three, or the strategic pause. Not all at once. Pick one.</li>
+        <li><strong>Name-check your teammates.</strong> "As [name] showed us..." Simple, zero prep, instant teamwork score.</li>
+        <li><strong>Spot fallacies and call them out.</strong> Straw man, false dichotomy, correlation-causation. Name it, explain it, show why it matters.</li>
+        <li><strong>Use pre-planned rebuttals.</strong> In prep, predict 3 opponent arguments. Assign who rebuts what. Improvised rebuttals are 10x weaker.</li>
+        <li><strong>Speak like a human, not a textbook.</strong> Vary speed. Slow on evidence. Pause after key points. Plant your feet. Open palms.</li>
+        <li><strong>Be kind in feedback.</strong> Be specific. Never say "but." You are not the judge. 90 seconds, divided three ways.</li>
+      </ol>
+    </div>
+
+    <div class="master-speaker">
+      <div class="master-speaker-num">1</div>
+      <div class="master-speaker-body">
+        <h4>Speaker 1 &mdash; The Foundation</h4>
+        <p><strong>Open:</strong> 15-second story or scene, not "Honorable adjudicator." Hook the judge emotionally.</p>
+        <p><strong>Define morally:</strong> Frame key terms through a value lens. Privacy is a human right, not a preference. Progress means equity, not just growth.</p>
+        <p><strong>Deliver:</strong> 1-2 full AREA arguments. Cite 2+ curriculum subjects. State the team line in one sentence.</p>
+        <p><strong>Preview:</strong> "Speaker 2 will extend this through [subject], and Speaker 3 will show why we win on [clash]."</p>
+        <p><strong>Theme drop:</strong> Connect the motion to "Are We There Yet?" in one analytical sentence. Not decorative. Genuine.</p>
+        <p><strong>Time check:</strong> 4 minutes. 1 knock = 1 min left. 2 knocks = finish sentence, sit.</p>
+      </div>
+    </div>
+
+    <div class="master-speaker">
+      <div class="master-speaker-num">2</div>
+      <div class="master-speaker-body">
+        <h4>Speaker 2 &mdash; The Heavy Lifter</h4>
+        <p><strong>Open:</strong> "Building on what [Speaker 1 name] established..." Name-check. Then immediately rebut the opposing Speaker 1.</p>
+        <p><strong>Rebut:</strong> Use the two-column flow sheet. Quote them verbatim. Deploy one fallacy callout if they commit one. "The opposition just set up a straw man..."</p>
+        <p><strong>Deliver:</strong> 2 new AREA arguments with the deepest evidence in the debate. This is the meatiest speech. Use a fact the other team does not have.</p>
+        <p><strong>Go cross-curricular:</strong> Pull from subjects Speaker 1 did not cover. If Speaker 1 used History, you bring Science and Social Studies.</p>
+        <p><strong>Moral reinforcement:</strong> Bring it back to the value. "This is not just about efficiency. It is about who gets left behind."</p>
+        <p><strong>Bridge:</strong> Connect back to team line. Set up Speaker 3's synthesis. "Speaker 3 will now show why, across all of this, we win."</p>
+      </div>
+    </div>
+
+    <div class="master-speaker">
+      <div class="master-speaker-num">3</div>
+      <div class="master-speaker-body">
+        <h4>Speaker 3 &mdash; The Closer</h4>
+        <p><strong>Open:</strong> "[Speaker 1 name] established the principle. [Speaker 2 name] proved the mechanism. Now I will show you why we win."</p>
+        <p><strong>Rebut:</strong> Clean up remaining opponent arguments. 60 seconds max. Then pivot to synthesis.</p>
+        <p><strong>NO new arguments.</strong> Synthesis only. New arguments will be disregarded by the judge.</p>
+        <p><strong>Identify 2-3 key clashes:</strong> "This debate comes down to three questions..." Explain why you won each one. Use comparative language: "Even if their benefit exists, ours affects more people."</p>
+        <p><strong>Theme close:</strong> "The question is: are we there yet? After hearing both sides, the answer is clear."</p>
+        <p><strong>Mic drop:</strong> End with one short, punchy sentence. Then sit. Do not add "and that is why we urge you to vote affirmative." The punchy line IS the ending.</p>
+      </div>
+    </div>
+
+    <div class="master-prep">
+      <h3>The 15-Minute Prep Protocol</h3>
+      <table class="master-prep-table">
+        <tr>
+          <td class="master-time">0-3</td>
+          <td><strong>Read motion together.</strong> Identify motion type. Define key terms (morally). Find the core clash. Confirm Aff or Neg.</td>
+        </tr>
+        <tr>
+          <td class="master-time">3-8</td>
+          <td><strong>Brainstorm 5-6 arguments.</strong> Pick best 3-4. Assign to speakers. Predict 3 opponent arguments. Assign who rebuts what.</td>
+        </tr>
+        <tr>
+          <td class="master-time">8-12</td>
+          <td><strong>Build arguments individually.</strong> AREA bullets, not full sentences. Pull curriculum examples from memory. No devices.</td>
+        </tr>
+        <tr>
+          <td class="master-time">12-15</td>
+          <td><strong>Team sync.</strong> Brief each other. Agree on team line (one sentence). Agree on theme callback. Lock speaking order. Confirm the thematic metaphor if using one.</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="master-footer">
+      <p><strong>Remember:</strong> 28 of 49 scored points are about HOW you speak, not WHAT you say. Style, Strategy, Teamwork, and Feedback outweigh Content. A team with decent arguments and excellent delivery beats a team with brilliant arguments and poor delivery. Every time.</p>
+      <p><strong>WSC rewards scholars, not politicians.</strong> Persuade, do not attack. Connect, do not isolate. Show the judge you understand the world, the theme, and each other.</p>
+      <p class="print-url">Full strategy guide: research/learning/wsc-debate-strategy.html</p>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <footer>
+    <h2 class="section" style="margin-top: 3rem;">Sources & Further Reading</h2>
+    <p>Built from the 4 WSC rubric PDFs in this folder (Debate Scoring Criteria, Debate Scoring Form, Debate Adjudicator Script, Collaborative Writing Rubric) plus online research:</p>
+    <p>&bull; <a href="https://wscprep.com/blog/team-debate-strategies" target="_blank">WSC Prep — 5 Debate Strategies That Win at Global Rounds</a> (by Shaurya Chandravanshi, 1st Champion Scholar, 2019 Hague Global Round)</p>
+    <p>&bull; <a href="https://wscprep.com/resources" target="_blank">WSC Academy — Free Resource Library</a> (scoring criteria, speaker roles, 2026 rule updates)</p>
+    <p>&bull; <a href="https://wscprep.com/scoring" target="_blank">WSC Prep — Scoring & Medals Explained</a></p>
+    <p>&bull; <a href="https://www.scholarscup.org/events/" target="_blank">WSC Official Site — Team Events</a></p>
+    <p>&bull; <a href="https://avareduplanet.com/wsc-template/" target="_blank">Avar EduPlanet — WSC Debate Guide</a></p>
+    <p>&bull; <a href="https://pdfcoffee.com/adjudicator-debate-script-and-guidelines-pdf-free.html" target="_blank">PDFCoffee — Full Adjudicator Script & Scoring Guidelines</a> (detailed point breakdowns)</p>
+    <p>&bull; <a href="http://theworldscholarscup.weebly.com/uploads/3/6/8/3/3683038/tips.pdf" target="_blank">WSC Weebly — Debate & Collaborative Writing Tips PDF</a></p>
+    <p>&bull; <a href="https://www.esu.org/wp-content/uploads/2020/05/8-Resources-Festival-of-Speaking-Debating-Guidance-for-students-secondary.pdf" target="_blank">English-Speaking Union — Debating Guidance for Students</a> (mood-tagging, rhetorical devices)</p>
+    <p>&bull; <a href="https://youth.europa.eu/sites/default/files/nnfe-inspiring-debate/Tips%20and%20Tricks%20for%20debators.pdf" target="_blank">YOUrope Youth — Tips & Tricks for Debaters</a> (props, cue cards, body language)</p>
+    <p>&bull; <a href="https://fiveable.me/hs-speech-debate/unit-3/repetition-parallelism/study-guide/YaeBWGWtAZNEn4xT" target="_blank">Fiveable — Repetition and Parallelism in Speech</a> (anaphora, epistrophe, symploce)</p>
+    <p>&bull; <a href="https://www.istanbulspittingalpacas.com/index.html" target="_blank">Istanbul Spitting Alpacas — WSC Resources</a> (alpaca language, thematic alignment tips)</p>
+    <p>&bull; <a href="https://sdcamps.cn/englishcompetition/wsc/112884/" target="_blank">SD Camps — WSC Team Debate Skills (Chinese)</a> (body language, vocal control)</p>
+    <p>&bull; <a href="https://www.wscbeijingalpacas.com/resources" target="_blank">WSC Beijing Alpacas — 2023 Practice Motions</a> (motions by curriculum section)</p>
+    <p>&bull; <a href="https://www.wscbeijingalpacas.com/copy-of-2025-debate" target="_blank">WSC Beijing Alpacas — 2025 Practice Motions</a> ("Reigniting the Future")</p>
+    <p>&bull; <a href="https://www.wscbeijingalpacas.com/copy-of-2024-debate" target="_blank">WSC Beijing Alpacas — 2026 Practice Motions</a> ("Are We There Yet?")</p>
+    <p>&bull; <a href="https://wscprep.com/blog/social-studies-guide" target="_blank">WSC Prep — Social Studies Guide 2026</a> (sample debate motions, theme connections)</p>
+    <p>&bull; <a href="https://wscprep.com/blog/special-area-2026-guide" target="_blank">WSC Prep — 2026 Special Area Guide</a> (theme analysis, debate prep)</p>
+    <br>
+    <p><em>Note: The PDF rubrics in this folder reflect an older WSC format (5-min speeches, devices during prep). The 2026 season uses 4-minute speeches and bans all devices. This page reflects current 2026 rules.</em></p>
+    <br>
+    <p>Created October 2026 &middot; Strategy page for WSC team debate preparation</p>
+  </footer>
+
+</div>
+
+<!-- ============================== -->
+<!-- SPEAKER WORKSHEETS (printable) -->
+<!-- ============================== -->
+
+<!-- SPEAKER 1 WORKSHEET -->
+<div class="worksheet-section">
+  <div class="ws-header">
+    <h2>SPEAKER 1 &mdash; The Foundation</h2>
+    <div class="ws-sub">You set the stage. Define the terms. Plant the moral flag. Build the case.</div>
+  </div>
+  <div class="ws-meta">
+    <span>Name: ____________________</span>
+    <span>Motion: ____________________</span>
+    <span>Side: Aff / Neg</span>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Opening Hook <span class="ws-note">15-second story, question, or scene (not "Honorable adjudicator, today we will...")</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Define the Motion <span class="ws-note">What does the motion mean? What key word will you define on YOUR terms?</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-reminder">MORAL CHECK: Did you claim the moral ground? What value does your side stand for?</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Moral Framing <span class="ws-note">Name the value your side defends (dignity, fairness, safety, freedom, etc.)</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+  <div class="ws-field-label">Your Team Case &mdash; 3 Arguments</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Argument 1 (your main argument)</div>
+    <div class="ws-sub-label">Assertion (your claim in one sentence):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Reasoning (why is this true?):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Evidence (specific fact, study, or WSC curriculum reference):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Analysis (why does this matter? what is the impact?):</div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Argument 2 (supporting argument)</div>
+    <div class="ws-sub-label">Assertion:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Reasoning + Evidence:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Analysis (impact):</div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Argument 3 <span class="ws-note">(optional &mdash; if time allows)</span></div>
+    <div class="ws-sub-label">Assertion + Evidence:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+
+  <div class="ws-field">
+    <div class="ws-field-label">Cross-Subject Connection <span class="ws-note">Which WSC subject can you bring in? (History, Science, Art, Music, Literature, Social Studies, Special Area)</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">WSC Theme Connection <span class="ws-note">(optional) Connect to "Are We There Yet?" &mdash; arrival, journey, progress, destination</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Transition to Speaker 2 <span class="ws-note">One sentence handing off ("My partner will now address...")</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-quote-prompt">
+    Pick 1-2 quotes you might use in your opening or transitions. (optional)
+  </div>
+  <div class="ws-lines"></div>
+  <div class="ws-lines"></div>
+</div>
+
+<!-- SPEAKER 2 WORKSHEET -->
+<div class="worksheet-section">
+  <div class="ws-header">
+    <h2>SPEAKER 2 &mdash; The Heavy Lifter</h2>
+    <div class="ws-sub">You rebut. You bring the strongest evidence. You expand the case.</div>
+  </div>
+  <div class="ws-meta">
+    <span>Name: ____________________</span>
+    <span>Motion: ____________________</span>
+    <span>Side: Aff / Neg</span>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Opening <span class="ws-note">Name-check Speaker 1 ("As [Name] argued...") then transition to rebuttal</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+  <div class="ws-field-label">Rebuttal Section &mdash; Attack the Opposition</div>
+
+  <div class="ws-reminder">Listen for: motion mismatch, logical fallacies (straw man, red herring, false dichotomy, slippery slope), missing stakeholders, unsupported claims.</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Rebuttal 1: Their argument</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Fallacy or weakness spotted (if any):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Your counter:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Rebuttal 2: Their argument</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Fallacy or weakness spotted (if any):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Your counter:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Motion Mismatch Check <span class="ws-note">(optional) Is the opposition debating a different/easier motion? What word did they skip?</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+  <div class="ws-field-label">Your Substantive Arguments &mdash; Deepest Evidence</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Argument 1 (your strongest &mdash; deepest evidence)</div>
+    <div class="ws-sub-label">Assertion:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Reasoning:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Evidence (specific study, data, historical example, WSC curriculum fact):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Analysis (why this is the most important argument in the debate):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Argument 2</div>
+    <div class="ws-sub-label">Assertion + Evidence:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Analysis:</div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+
+  <div class="ws-field">
+    <div class="ws-field-label">Cross-Subject Connection <span class="ws-note">Bring in a DIFFERENT subject than Speaker 1 used</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">WSC Theme Connection <span class="ws-note">(optional) "Are We There Yet?" callback</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Moral Reinforcement <span class="ws-note">Reminder state the value your team defends</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Bridge to Speaker 3 <span class="ws-note">"My partner will now bring this together..."</span></div>
+    <div class="ws-lines"></div>
+  </div>
+</div>
+
+<!-- SPEAKER 3 WORKSHEET -->
+<div class="worksheet-section">
+  <div class="ws-header">
+    <h2>SPEAKER 3 &mdash; The Closer</h2>
+    <div class="ws-sub">You clean up. You compare. You close with impact. No new arguments.</div>
+  </div>
+  <div class="ws-meta">
+    <span>Name: ____________________</span>
+    <span>Motion: ____________________</span>
+    <span>Side: Aff / Neg</span>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Opening <span class="ws-note">Dual name-check: "[Speaker 1] showed you... [Speaker 2] proved that..."</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+  <div class="ws-field-label">Rebuttal Cleanup &mdash; 60 Seconds Max</div>
+
+  <div class="ws-reminder">Pick the 1-2 biggest clashes still unresolved. Do NOT re-rebut everything. The judge already heard it.</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Unresolved Clash 1</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Why we win this point:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Unresolved Clash 2 <span class="ws-note">(optional)</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Why we win this point:</div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+  <div class="ws-field-label">Comparative Analysis &mdash; "Even If" Framing</div>
+
+  <div class="ws-reminder">Use comparative language: "Even if the opposition is right about X, we still win because Y." Show the judge your side wins on balance.</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">"Even if" statement</div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Why our world is better than theirs <span class="ws-note">One sentence comparing the two worlds</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+  <div class="ws-field-label">Theme Callback</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">WSC Theme Connection <span class="ws-note">Tie back to "Are We There Yet?" &mdash; arrival, journey, progress</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Thematic Callback <span class="ws-note">(optional) Reference the image/story/metaphor Speaker 1 opened with</span></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Moral Close <span class="ws-note">End on the value. "This is about [dignity/fairness/safety]. That is why we beg to propose/oppose."</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <hr class="ws-divider">
+  <div class="ws-field-label">Closing Quote</div>
+  <div class="ws-quote-prompt">Pick ONE quote from the quotes section. Context &rarr; Quote &rarr; Landing (tie back to motion). Don't just dump it.</div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Quote chosen:</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Context (one sentence setting up the quote):</div>
+    <div class="ws-lines"></div>
+    <div class="ws-sub-label">Landing (one sentence connecting quote to motion):</div>
+    <div class="ws-lines"></div>
+  </div>
+
+  <div class="ws-field">
+    <div class="ws-field-label">Final Line <span class="ws-note">The last sentence you will say. Make it count.</span></div>
+    <div class="ws-lines"></div>
+    <div class="ws-lines"></div>
+  </div>
+</div>
+
+</body>
+</html>

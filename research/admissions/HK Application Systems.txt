@@ -1,0 +1,128 @@
+=====================================================
+Hong Kong University
+=====================================================
+
+https://ug.hku.hk/hku-applicant/hku/index/login.xhtml
+
+APPLICATION: Non-JUPAS, International qualifications
+REGISTRATION: Email verification upon registration
+NEXT STEPS: You need to fill out the application first, then pay for it, then you are allowed to upload documents
+DOCUMENT UPLOAD: Documents must be named with the Application ID in the name of the file
+ACTIVITY LIST: You can upload awards and certificates, but best to make CV and upload in the doc upload section
+RECOMMENDATIONS: Upload after submission... make sure you include Application ID in name of files
+PREDICTED GRADES: Upload on document upload section
+ENGLISH SCORES: No send, enter TRF number and upload transcript
+SUBMIT: Once you upload documents, then you leave the application alone and it will be evaluated
+
+NOTES: You can upload new versions of docs when you want. 
+
+WARNING: system auto deletes files all the time, but only after 24 hours... as if it were a cron job. They have database problems. Also it deletes files that are too big, or does not fit the format. 
+
+=====================================================
+Hong Kong University of Science and Technology
+=====================================================
+
+https://w5.ab.ust.hk/util/cgi-bin/login.cgi
+
+APPLICATION: Non-JUPAS, International qualifications
+REGISTRATION: Email verification upon registration
+NEXT STEPS: Fill out, then submit, pay
+DOCUMENT UPLOAD: Upload all docs in the upload section
+ACTIVITY LIST: Fill out text boxes, upload CV
+RECOMMENDATIONS: Upload and an email will be sent to referees, need to register via link, upload and fill out evaluations
+PREDICTED GRADES: In application, cannot put predicted grades, only put exams and "pending" marker
+ENGLISH SCORES: No send, enter TRF number and upload transcript
+SUBMIT: Submit like normal
+
+NOTES: Email sent to referees to submit letters of recommendation
+
+WARNING: After you save, there is a database problem that will erase counselor referral info and replace it with the teacher's info. It will make both referees info the same. NEED TO RECHECK
+
+
+=====================================================
+Chinese U of Hong Kong
+=====================================================
+
+https://login.adm.cuhk.edu.hk/
+
+APPLICATION: Non-JUPAS, International qualifications
+REGISTRATION: Email verification upon registration, then need to get verification code via email for each login
+NEXT STEPS: Fill out, then submit, pay
+DOCUMENT UPLOAD: Upload all docs in the upload section, and in each individual section, 10M cap on all docs
+ACTIVITY LIST: Enter activities and CV in "Other Information"
+RECOMMENDATIONS: Enter referee info, it sends email to referees, need to upload and evaluate individually from email link
+PREDICTED GRADES: Enter predicted grades on application
+ENGLISH SCORES: No send, enter TRF number and upload transcript
+SUBMIT: Submit like normal
+
+NOTES: Need to get verification code via email for each login
+
+WARNING: Make sure you upload docs on each section AS WELL AS on the doc upload section
+
+
+=====================================================
+CITY U OF HK
+=====================================================
+
+https://xxxxxxxxxxxxxxxxxxxxxxx
+
+APPLICATION: Non-JUPAS, International qualifications
+REGISTRATION: Email verification upon registration
+NEXT STEPS: Fill out, then submit, pay
+DOCUMENT UPLOAD: Upload all docs in the CHECK LIST section
+ACTIVITY LIST: No activities section. Upload CV instead.  In the Awards section, only put best activities
+RECOMMENDATIONS: EMAIL sent to referees, click on "Activation Link" in email
+PREDICTED GRADES: PUT in document uploads and Recommendation System
+ENGLISH SCORES: No send, enter TRF number and upload transcript
+SUBMIT: Submit like normal
+
+NOTES:
+1) When filling out the classes in the PUBLIC EXAMINATIONS section, click "Add/Save" after you enter classes. If you don't it just deletes all of your entries.  Don't go to the next pull-down menu that says "Please indicate your highest qualification"... once you do, it deletes all the classes you just entered.  
+2) In the checklist, most likely the higher education and employment sections will remain unchecked.. you can still submit the application.  
+
+WARNING: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+
+
+=====================================================
+HONG KONG POLYTECHNIC
+=====================================================
+
+https://xxxxxxxxxxxxxxxxxxxxxxx
+
+APPLICATION: Non-JUPAS, International qualifications
+REGISTRATION: Email verification upon registration
+NEXT STEPS: Fill out, then submit, pay
+DOCUMENT UPLOAD: Upload all docs in the upload section
+ACTIVITY LIST: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+RECOMMENDATIONS: XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+PREDICTED GRADES: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+ENGLISH SCORES: No send, enter TRF number and upload transcript
+SUBMIT: Submit like normal
+
+NOTES: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+WARNING: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+
+
+=====================================================
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+=====================================================
+
+https://xxxxxxxxxxxxxxxxxxxxxxx
+
+APPLICATION: Non-JUPAS, International qualifications
+REGISTRATION: Email verification upon registration
+NEXT STEPS: Fill out, then submit, pay
+DOCUMENT UPLOAD: Upload all docs in the upload section
+ACTIVITY LIST: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+RECOMMENDATIONS: XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+PREDICTED GRADES: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+SUBMIT: Submit like normal
+
+NOTES: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+WARNING: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+

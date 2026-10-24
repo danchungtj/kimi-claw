@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Game Design Programs Worldwide — Concept Art to C++/Unreal Engineering | TEHS Admissions Research</title>
+<link rel="stylesheet" href="../../research.css">
+<style>
+  body { background: #0d1117; color: #e6edf3; font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif; line-height: 1.6; max-width: 960px; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+  a { color: #58a6ff; }
+  .topnav { display: flex; gap: 1rem; font-size: 0.85rem; margin-bottom: 2rem; border-bottom: 1px solid #21262d; padding-bottom: 0.75rem; flex-wrap: wrap; }
+  .topnav a { text-decoration: none; opacity: 0.85; }
+  .topnav a.active { color: #f0d080; font-weight: 600; opacity: 1; }
+  .lang-toggle { display: inline-flex; gap: .5rem; align-items: center; }
+  .lang-toggle a { color: #8b949e; text-decoration: none; font-size: .85rem; padding: .25rem .5rem; border-radius: 4px; opacity: 1; }
+  .lang-toggle a:hover { color: #2dd4bf; }
+  .lang-toggle a.active { background: rgba(0, 212, 170, .2); color: #2dd4bf; }
+  h1 { font-size: 2rem; line-height: 1.25; margin: 0.5rem 0 0.25rem; }
+  .subtitle { color: #8b949e; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  h2.sec { color: #f0d080; border-bottom: 2px solid #f0d080; padding-bottom: 0.4rem; margin: 2.5rem 0 1.25rem; font-size: 1.35rem; }
+  h2.sec .num { color: #58a6ff; margin-right: 0.5rem; }
+  h3 { color: #e6edf3; margin: 1.4rem 0 0.5rem; font-size: 1.05rem; }
+  p, li { font-size: 0.95rem; }
+  .directional { color: #d2a8ff; font-size: 0.85rem; font-style: italic; }
+  .highlight { color: #f0d080; font-weight: 600; }
+  sup { color: #58a6ff; font-size: 0.7em; }
+
+  .hero-bottom-line {
+    background: linear-gradient(135deg, #1a1408 0%, #2a2008 100%);
+    border: 1px solid #d4a84b;
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    margin: 1.5rem 0 2rem;
+  }
+  .hero-bottom-line h3 { color: #f0d080; margin: 0 0 0.75rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .hero-bottom-line p { margin: 0.5rem 0; }
+
+  .callout { border-radius: 10px; padding: 1.1rem 1.35rem; margin: 1.25rem 0; font-size: 0.95rem; }
+  .callout.teal { background: rgba(56, 139, 253, 0.08); border: 1px solid #388bfd; }
+  .callout.teal h4 { color: #58a6ff; margin: 0 0 0.5rem; }
+  .callout.yellow { background: rgba(212, 168, 75, 0.08); border: 1px solid #d4a84b; }
+  .callout.yellow h4 { color: #f0d080; margin: 0 0 0.5rem; }
+  .callout.red { background: rgba(248, 81, 73, 0.08); border: 1px solid #f85149; }
+  .callout.red h4 { color: #ff7b72; margin: 0 0 0.5rem; }
+  .callout.purple { background: rgba(210, 168, 255, 0.06); border: 1px solid #a371f7; }
+  .callout.purple h4 { color: #d2a8ff; margin: 0 0 0.5rem; }
+  .callout ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+  .callout li { margin-bottom: 0.35rem; }
+
+  .school-block { border: 1px solid #30363d; border-radius: 10px; padding: 1.1rem 1.35rem; margin: 1.1rem 0; background: #161b22; }
+  .school-block h4 { margin: 0 0 0.5rem; font-size: 1rem; color: #e6edf3; }
+  .school-block h4 .flag { margin-right: 0.4rem; }
+  .school-block ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+  .school-block li { margin-bottom: 0.4rem; }
+  .school-block .focus-card { margin-top: 0.6rem; }
+  .school-block .focus-card strong { color: #f0d080; }
+
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; font-size: 0.88rem; }
+  th, td { border: 1px solid #30363d; padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: #161b22; color: #f0d080; font-weight: 600; }
+  tr:nth-child(even) td { background: #11161d; }
+
+  .quote-card { border-left: 4px solid #58a6ff; background: #161b22; padding: 1rem 1.25rem; margin: 1rem 0; font-size: 0.95rem; }
+  .quote-card .src { color: #8b949e; font-size: 0.8rem; margin-top: 0.4rem; }
+
+  .src-list { font-size: 0.85rem; }
+  .src-list li { margin-bottom: 0.45rem; color: #8b949e; }
+  .src-list a { color: #58a6ff; }
+
+  .io-row { margin: 1.1rem 0 1.5rem; }
+  .io-row h4 { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: #8b949e; margin: 0 0 0.5rem; }
+  .io {
+    display: inline-block;
+    background: rgba(88, 166, 255, 0.08);
+    border: 1px solid rgba(88, 166, 255, 0.35);
+    color: #58a6ff;
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    text-decoration: none;
+    margin: 0.15rem 0.35rem 0.15rem 0;
+    white-space: nowrap;
+  }
+  .io:hover { background: rgba(88, 166, 255, 0.18); }
+  .io.pf { border-color: rgba(212, 168, 75, 0.5); color: #f0d080; background: rgba(212, 168, 75, 0.08); }
+  .io.pf:hover { background: rgba(212, 168, 75, 0.16); }
+
+  .tier { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.55rem; border-radius: 3px; font-weight: 600; letter-spacing: 0.03em; margin-right: 0.4rem; }
+  .tier.stretch { background: rgba(88, 166, 255, 0.15); color: #79c0ff; border: 1px solid rgba(88, 166, 255, 0.4); }
+  .tier.comp { background: rgba(212, 168, 75, 0.15); color: #f0d080; border: 1px solid rgba(212, 168, 75, 0.4); }
+  .tier.real { background: rgba(63, 185, 80, 0.15); color: #7ee787; border: 1px solid rgba(63, 185, 80, 0.4); }
+  .tier.safe { background: rgba(139, 148, 158, 0.15); color: #b1bac4; border: 1px solid rgba(139, 148, 158, 0.4); }
+
+  .track-card {
+    border-radius: 10px;
+    padding: 1.1rem 1.35rem;
+    margin: 1.1rem 0;
+    background: #161b22;
+  }
+  .track-card.front { border: 1px solid #d4a84b; }
+  .track-card.front h4 { color: #f0d080; margin: 0 0 0.5rem; }
+  .track-card.back { border: 1px solid #2dd4bf; }
+  .track-card.back h4 { color: #2dd4bf; margin: 0 0 0.5rem; }
+  .track-card.hybrid { border: 1px solid #a371f7; }
+  .track-card.hybrid h4 { color: #d2a8ff; margin: 0 0 0.5rem; }
+  .track-card ul { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+  .track-card li { margin-bottom: 0.35rem; }
+
+  footer { margin-top: 3rem; color: #8b949e; font-size: 0.8rem; border-top: 1px solid #21262d; padding-top: 1rem; }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <a href="../index.html">← Admissions Index</a>
+  <a href="art-programs-mainland-admissions.html">Art Programs</a>
+  <a href="music-piano-mainland-admissions.html">Music &amp; Piano</a>
+  <a href="ai-engineering-mainland-admissions.html">AI Engineering</a>
+  <a href="video-game-design-mainland-admissions.html" class="active">Video Game Design</a>
+  <span class="lang-toggle"><a href="video-game-design-mainland-admissions.html" class="active">English</a><a href="video-game-design-mainland-admissions-zh.html">中文</a></span>
+</div>
+
+<h1>Video Game Design Programs Worldwide</h1>
+<p class="subtitle">A deep dive into the world's best game design programs — separating the <strong>front-end artists</strong> (concept design, character, environment art) from the <strong>back-end engineers</strong> (C++, Unity, Unreal Engine, graphics programming). Includes a §8 deep dive on <strong>web-based games</strong> — student practice platforms, SDKs, free asset libraries, and publishing. For TEHS IB Diploma students and any Chinese-passport applicant evaluating a global games-education pathway. <strong>43 sources, verified.</strong></p>
+
+<div class="hero-bottom-line">
+  <h3>Bottom Line</h3>
+  <p><strong>"Game design" is not one discipline — it is four.</strong> Confusing them is the mistake that costs families a year and a wasted application. Before you read any ranking, know which of these four tracks the student is actually aiming for:</p>
+  <ul style="margin-top:0.5rem;">
+    <li><strong style="color:#f0d080;">Front-End / Concept Design (Art-side):</strong> Concept art, character design, environment design, visual development. Tools: Photoshop, ZBrush, Maya, Substance Painter. <strong>Portfolio is everything</strong>. Schools: Gnomon, ArtCenter, FZD, SCAD, Ringling.</li>
+    <li><strong style="color:#2dd4bf;">Back-End / Game Programming (Engineering-side):</strong> C++, Unity C#, Unreal C++, custom engines, graphics programming, AI, networking. <strong>Math (linear algebra, calculus) and code portfolio matter</strong>. Schools: DigiPen, RIT, WPI, Full Sail, CMU, Utah (EAE Engineering).</li>
+    <li><strong style="color:#d2a8ff;">Game Design / Production (Hybrid):</strong> Level design, systems design, narrative, production management. Tools: game engines + design docs. Schools: NYU Game Center, USC Games, SMU Guildhall, UCF FIEA.</li>
+    <li><strong style="color:#7ee787;">Game Art &amp; Animation (Pipeline):</strong> 3D modeling, rigging, animation, VFX. Tools: Maya, Houdini, Unreal Engine. Schools: Gnomon (Game Art track), Sheridan, Falmouth, SCAD.</li>
+  </ul>
+  <p style="margin-top:0.75rem;"><strong>Real talk for TEHS students:</strong> for a Chinese-passport applicant, the realistic core list is short — <strong>UCF FIEA (16-month MS), Utah EAE (MS), SMU Guildhall (MIT), DigiPen (BS RTIS), Abertay, Falmouth, Sheridan, DigiPen Bilbao/Singapore</strong>. The stretch tier — <strong>USC, NYU, ArtCenter, Gnomon, SCAD, RIT</strong> — is reachable for top-portfolio or high-IB students, but IELTS 6.5–7.0 is the floor at every US/UK school.</p>
+  <p style="margin-top:0.75rem;"><strong>The Gnomon question:</strong> Gnomon (Hollywood, LA) is the world's most focused <em>art-side</em> accelerated program — a 2-year BFA in Digital Production with concentrations in Game Art, 3D Generalist, or VFX. IELTS 6.0 (the lowest floor of any school on this page). Called <em>"the MIT of Visual Effects"</em> by Fast Company. Not a programming school — go elsewhere for C++/Unreal engineering.</p>
+</div>
+
+<h2 class="sec"><span class="num">0.</span>At a glance — the 4 tracks and where they lead</h2>
+<table>
+  <tr>
+    <th>Track</th>
+    <th>What you do every day</th>
+    <th>Core tools</th>
+    <th>Portfolio expected</th>
+    <th>Best-fit schools</th>
+  </tr>
+  <tr>
+    <td><strong style="color:#f0d080;">Front-End · Concept Design</strong></td>
+    <td>Draw characters, environments, props; paint key art; define the visual language of a game</td>
+    <td>Photoshop, Procreate, ZBrush, Maya, Substance Painter</td>
+    <td>Art book: 15–25 pieces, life drawing, character turnarounds, environment paintings</td>
+    <td>Gnomon, ArtCenter, FZD (Singapore), Concept Design Academy</td>
+  </tr>
+  <tr>
+    <td><strong style="color:#2dd4bf;">Back-End · Game Programming</strong></td>
+    <td>Build the engine; graphics/rendering; gameplay code in C++/C#; physics; AI; netcode</td>
+    <td>C++, C#, Unity, Unreal Engine, HLSL/GLSL, custom engines, Git</td>
+    <td>Code repo: playable demos, custom engine project, shader work, optimization write-ups</td>
+    <td>DigiPen (RTIS), RIT, WPI, Full Sail, CMU, Utah EAE-Engineering</td>
+  </tr>
+  <tr>
+    <td><strong style="color:#d2a8ff;">Hybrid · Game Design / Production</strong></td>
+    <td>Design levels, balance systems, write narrative, manage the dev pipeline, playtest and iterate</td>
+    <td>Unity/Unreal (designer-level), Twine, paper prototypes, GDD docs, Jira</td>
+    <td>Playable prototype games (3–5), design documents, postmortems</td>
+    <td>NYU Game Center, USC Games, SMU Guildhall, UCF FIEA, Clark, DePaul</td>
+  </tr>
+  <tr>
+    <td><strong style="color:#7ee787;">Pipeline · Game Art &amp; Animation</strong></td>
+    <td>Model, rig, animate, light, create VFX — turn concepts into moving in-engine assets</td>
+    <td>Maya, ZBrush, Substance, Houdini, Unreal Engine, Marmoset Toolbag, Nuke</td>
+    <td>Demo reel: 1–2 min, showing modeling, rigging, animation, VFX shots</td>
+    <td>Gnomon (Game Art), Sheridan, SCAD, Ringling, Falmouth</td>
+  </tr>
+</table>
+
+<div class="callout yellow">
+  <h4>How to read this page</h4>
+  <ul>
+    <li>§1 explains the <strong>structural split</strong> between art-side and engineering-side game education, and why mixing them up wastes money.</li>
+    <li>§2 lists the <strong>2026 Princeton Review</strong> top game design programs — the most-cited global ranking, with both undergrad and grad tiers.</li>
+    <li>§3 covers the <strong>front-end specialists</strong> (concept art schools) — Gnomon, ArtCenter, FZD, Concept Design Academy.</li>
+    <li>§4 covers the <strong>back-end specialists</strong> (programming/engineering schools) — DigiPen, RIT, WPI, Full Sail.</li>
+    <li>§5 covers the <strong>hybrid programs</strong> (full game design studios) — USC, NYU, UCF, Utah, SMU, Abertay, Falmouth, SCAD, Sheridan.</li>
+    <li>§6 is a <strong>master comparison table</strong> with IELTS, cost, focus, ranking — sortable in your head.</li>
+    <li>§7 covers <strong>country-by-country recommendations</strong> for Chinese-passport students including Canada, UK, EU, Asia.</li>
+    <li>§8 is the <strong>web-based games deep dive</strong> — student practice platforms, SDKs, free asset libraries, publishing platforms, game jams, a 4-month starter plan, and the China-specific WeChat/Douyin mini-game opportunity.</li>
+    <li>§9 covers the <strong>accelerated programs</strong> (Gnomon 2-yr BFA, VFS 1-yr diploma, FZD 1-yr concept, UCF 16-month MS).</li>
+    <li>§10 covers <strong>application realities for TEHS IB students</strong>: portfolio, IELTS, F-1 visa, STEM OPT.</li>
+    <li>§11 sources.</li>
+  </ul>
+</div>
+
+<h2 class="sec"><span class="num">1.</span>The structural split — art side vs. engineering side</h2>
+
+<p>This is the single most important fact on the entire page, and most Chinese families get it wrong: <strong>game design education is bifurcated into two almost-non-overlapping worlds</strong>. They use different tools, they take different classes, they recruit different students, and they hire into different roles. Pick the wrong school for your interest and you will be either bored out of your mind doing math you can't follow, or frustrated that no one will teach you to draw.</p>
+
+<div class="track-card front">
+  <h4>Front-End — Concept Design &amp; Game Art</h4>
+  <p><strong>Who fits:</strong> students who draw obsessively, sketch characters in margins of notebooks, paint environments for fun, obsess over visual design language of games like <em>Journey</em>, <em>Cuphead</em>, <em>Ghost of Tsushima</em>.</p>
+  <ul>
+    <li><strong>Day job:</strong> produce 2D concept paintings, character sheets, environment design, prop design, key art, storyboards.</li>
+    <li><strong>Math load:</strong> light. No calculus required. Strong visual-spatial sense and color theory matter more.</li>
+    <li><strong>Portfolio:</strong> 15–25 pieces in an art book. Life drawing is non-negotiable. Sketchbook pages expected.</li>
+    <li><strong>Admission bar:</strong> portfolio quality is 80% of the decision; academics 20%. IELTS 6.0–6.5 floor.</li>
+    <li><strong>Best schools:</strong> Gnomon (Hollywood), ArtCenter (Pasadena) Entertainment Design, FZD (Singapore), Concept Design Academy (Pasadena), Ringling (Florida), SCAD, Sheridan (Canada), Falmouth (UK).</li>
+    <li><strong>Typical roles after graduation:</strong> Concept Artist, Character Designer, Environment Artist, Visual Development Artist, UI Artist, Illustrator.</li>
+  </ul>
+</div>
+
+<div class="track-card back">
+  <h4>Back-End — Game Programming &amp; Engine Engineering</h4>
+  <p><strong>Who fits:</strong> students who want to know <em>how</em> the engine works, who build their own game engines as a hobby, who enjoy math and algorithms, who have shipped at least one small game on itch.io or GitHub.</p>
+  <ul>
+    <li><strong>Day job:</strong> write C++ gameplay code, build rendering pipelines, optimize for 60fps, write AI behavior trees, implement netcode, build custom tools.</li>
+    <li><strong>Math load:</strong> heavy. Linear algebra (matrix math for 3D transforms), calculus (physics), discrete math (algorithms), quaternions for rotation.</li>
+    <li><strong>Portfolio:</strong> code repository on GitHub with playable demos, a custom engine project, shader work (HLSL/GLSL), and optimization write-ups.</li>
+    <li><strong>Admission bar:</strong> math grades + coding portfolio are 70% of the decision; IELTS 6.5 floor; SAT math (if submitted) competitive.</li>
+    <li><strong>Best schools:</strong> DigiPen (Redmond, WA — flagship RTIS program), RIT, WPI, Full Sail, CMU, University of Utah (EAE Engineering track), Northeastern, Purdue.</li>
+    <li><strong>Typical roles:</strong> Gameplay Programmer, Engine Programmer, Graphics Engineer, Tools Engineer, AI Programmer, Network Engineer, Technical Director.</li>
+  </ul>
+</div>
+
+<div class="track-card hybrid">
+  <h4>Hybrid — Game Design &amp; Production</h4>
+  <p><strong>Who fits:</strong> students who love <em>making</em> games (not just drawing or coding them) — level design, systems design, narrative, balance, production management, playtesting.</p>
+  <ul>
+    <li><strong>Day job:</strong> design levels and encounters, write design docs, balance game economy, write narrative, run playtests, manage the dev team's schedule.</li>
+    <li><strong>Math load:</strong> moderate. Probability/statistics for game balance; basic scripting (Lua, Python, C#).</li>
+    <li><strong>Portfolio:</strong> 3–5 playable games (small is OK), design documents, postmortems, level design walkthroughs. <strong>Board games count</strong>.</li>
+    <li><strong>Admission bar:</strong> portfolio of made games (small is fine), critical writing about games, IELTS 6.5–7.0.</li>
+    <li><strong>Best schools:</strong> NYU Game Center (#1 Princeton Review), USC Games (#2 UG / #3 grad), SMU Guildhall (#6 grad), UCF FIEA (#2 grad), University of Utah EAE, Clark University, DePaul, Michigan State.</li>
+    <li><strong>Typical roles:</strong> Game Designer, Level Designer, Systems Designer, Narrative Designer, Producer, UX Designer.</li>
+  </ul>
+</div>
+
+<div class="callout red">
+  <h4>The mistake TEHS families make</h4>
+  <p>"My child likes video games, so let's send them to a game design school." <strong>This is wrong on three levels:</strong></p>
+  <ul>
+    <li>The student probably likes <em>playing</em> games, not <em>making</em> them. Those are different skills. Building a game is a job. Playing is consumption.</li>
+    <li>"Game design school" is three different schools. A concept artist at Gnomon never writes C++. A DigiPen RTIS engineer may never hold a stylus. A USC Games designer bridges both but is judged on creative portfolio.</li>
+    <li>The Chinese games industry (Tencent, miHoYo, NetEase) hires by <strong>specialization</strong>. The job postings say "角色原画师" (character concept artist), "客户端程序 C++" (client programmer), "UE5 引擎开发" (UE5 engine dev), "关卡设计师" (level designer) — these are four different hiring funnels. A generalist portfolio gets rejected.</li>
+  </ul>
+  <p><strong>Action:</strong> have the student build a small playable game <em>right now</em> — even a 5-minute Unity or Godot project. The role they naturally take (drawing assets? writing code? designing levels?) tells you which track they're actually on. Don't apply to schools until you know.</p>
+</div>
+
+<h2 class="sec"><span class="num">2.</span>The 2026 Princeton Review rankings — the industry-recognized global list</h2>
+
+<p>The Princeton Review has published game-design program rankings since 2009, surveying administrators at <strong>150+ institutions globally</strong> on faculty credentials, lab facilities, career outcomes, and curriculum.<sup>[1]</sup> It is the single most-cited ranking in the games industry. Other useful rankings: <strong>Animation Career Review</strong> (US-focused, includes animation), <strong>The Rookies</strong> (student-portfolio-based, global).</p>
+
+<h3>Top 10 Undergraduate Game Design (Princeton Review 2026)</h3>
+<table>
+  <tr><th>#</th><th>School</th><th>Location</th><th>Focus</th></tr>
+  <tr><td>1</td><td>New York University (Game Center)</td><td>Brooklyn, NY · USA</td><td>Hybrid · indie/art games</td></tr>
+  <tr><td>2</td><td>University of Southern California (USC Games)</td><td>Los Angeles, CA · USA</td><td>Hybrid · narrative + film school ties</td></tr>
+  <tr><td>3</td><td>University of Central Florida (FIEA)</td><td>Orlando, FL · USA</td><td>Hybrid · MS only, 16-month</td></tr>
+  <tr><td>4</td><td>Rochester Institute of Technology (RIT)</td><td>Rochester, NY · USA</td><td>Back-End · programming-heavy</td></tr>
+  <tr><td>5</td><td>Abertay University</td><td>Dundee, Scotland · UK</td><td>Hybrid · Europe's top games school</td></tr>
+  <tr><td>6</td><td>DigiPen Institute of Technology</td><td>Redmond, WA · USA</td><td>Back-End · C++/engine specialists</td></tr>
+  <tr><td>7</td><td>Clark University</td><td>Worcester, MA · USA</td><td>Hybrid · design + social impact</td></tr>
+  <tr><td>8</td><td>University of Utah (EAE)</td><td>Salt Lake City, UT · USA</td><td>Hybrid · 4 tracks (Arts/Eng/Prod/TechArt)</td></tr>
+  <tr><td>9</td><td>Savannah College of Art and Design (SCAD)</td><td>Savannah, GA · USA</td><td>Front-End · art + game dev</td></tr>
+  <tr><td>10</td><td>Michigan State University (MSU)</td><td>East Lansing, MI · USA</td><td>Hybrid · comms + design</td></tr>
+</table>
+
+<h3>Top 10 Graduate Game Design (Princeton Review 2026)</h3>
+<table>
+  <tr><th>#</th><th>School</th><th>Location</th><th>Focus</th></tr>
+  <tr><td>1</td><td>New York University (Game Center MFA)</td><td>Brooklyn, NY · USA</td><td>Hybrid · 2-year MFA, Tisch</td></tr>
+  <tr><td>2</td><td>University of Central Florida (FIEA MS)</td><td>Orlando, FL · USA</td><td>Hybrid · 16-month MS, STEM</td></tr>
+  <tr><td>3</td><td>University of Southern California (USC Games MFA)</td><td>Los Angeles, CA · USA</td><td>Hybrid · Interactive Media</td></tr>
+  <tr><td>4</td><td>Rochester Institute of Technology</td><td>Rochester, NY · USA</td><td>Back-End · MS in Game Design &amp; Dev</td></tr>
+  <tr><td>5</td><td>University of Utah (EAE MEAE)</td><td>Salt Lake City, UT · USA</td><td>Hybrid · 4 tracks</td></tr>
+  <tr><td>6</td><td>Southern Methodist University (Guildhall MIT)</td><td>Dallas, TX · USA</td><td>Hybrid · MIT degree, 2-year</td></tr>
+  <tr><td>7</td><td>Abertay University</td><td>Dundee, Scotland · UK</td><td>Hybrid · top international</td></tr>
+  <tr><td>8</td><td>Clark University</td><td>Worcester, MA · USA</td><td>Hybrid · design</td></tr>
+  <tr><td>9</td><td>Savannah College of Art and Design (SCAD)</td><td>Savannah, GA · USA</td><td>Front-End · MFA IDGD</td></tr>
+  <tr><td>10</td><td>Drexel University</td><td>Philadelphia, PA · USA</td><td>Hybrid · Digital Media MS</td></tr>
+</table>
+
+<p><strong>Notable programs outside the Princeton top-10 that matter for Chinese students:</strong></p>
+<ul>
+  <li><strong>Falmouth University (UK)</strong> — Games Academy ranked #16 worldwide by Princeton Review 2026, #1 in England for postgrad games.<sup>[6]</sup></li>
+  <li><strong>Sheridan College (Canada)</strong> — Bachelor of Game Design Honours, only 4-year game design bachelor's in Canada, top international.</li>
+  <li><strong>Full Sail University (USA, Florida)</strong> — Princeton Review #17 grad, 20-month accelerated Game Development BS, industry-focused.</li>
+  <li><strong>DigiPen Europe-Bilbao (Spain)</strong> and <strong>DigiPen Singapore</strong> — branches of the Redmond flagship; same RTIS curriculum, lower cost, easier visa.</li>
+  <li><strong>Breda University of Applied Sciences (Netherlands)</strong> — Creative Media and Game Technologies BSc, popular with European game studios.</li>
+</ul>
+
+<h2 class="sec"><span class="num">3.</span>Front-End specialists — concept art &amp; visual development schools</h2>
+
+<p>These schools accept students who want to design the <em>look</em> of games. They are portfolio-first, math-light, and feed the visual development pipelines at AAA studios (Naughty Dog, Blizzard, Riot, miHoYo, Tencent). The school list is short and brutally competitive on portfolio quality.</p>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> Gnomon — Hollywood, LA · "The MIT of Visual Effects"</h4>
+  <p class="directional">Address: 1015 N Cahuenga Blvd, Hollywood, CA · Private for-profit · ACCSC-accredited</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>BFA in Digital Production</strong> — full 4-year BFA OR <strong>2-year accelerated track</strong> (transfer or no prior degree). Also offers 100+ individual 10-week vocational courses.<sup>[2]</sup></li>
+    <li><strong>Three concentrations:</strong> 3D Generalist · Game Art · Visual Effects. Game Art uses Unreal Engine, Maya, ZBrush, Substance Painter/Designer, Marmoset Toolbag.<sup>[2]</sup></li>
+    <li><strong>IELTS floor: 6.0</strong> (TOEFL 75) — the lowest English bar of any US school on this page.<sup>[3]</sup></li>
+    <li><strong>Tuition:</strong> ~$34,215/yr (2023-24 reported); cost of attendance ~$45,824/yr including off-campus housing.<sup>[4]</sup></li>
+    <li><strong>Outcome:</strong> 96.4% employment rate; median grad earnings $114,785 by year-10.<sup>[4]</sup></li>
+    <li><strong>Industry pipeline:</strong>Located in Hollywood with hundreds of film, game, and TV studios nearby. Regular studio events, portfolio reviews, figure-drawing workshops.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students whose portfolio is strong in <em>3D art</em> (modeling, texturing, lighting) — Gnomon is more of a 3D production school than a 2D concept school. If your portfolio is 2D-only, FZD or ArtCenter may fit better.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.gnomon.edu/admissions/tuition/" target="_blank">Gnomon — Tuition</a>
+    <a class="io pf" href="https://www.gnomon.edu/academics/degree-programs/bfa-digital-production/" target="_blank">Gnomon — BFA Digital Production</a>
+    <a class="io" href="https://campusguide.com/colleges/gnomon/cost/" target="_blank">Campusguide — Gnomon cost summary</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> ArtCenter College of Design — Pasadena, CA</h4>
+  <p class="directional">Address: 1700 Lida St, Pasadena, CA · Private nonprofit · WSCUC-accredited · Founded 1930</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>BS in Entertainment Design</strong> — 8-term (4-year) BSc. Three tracks: <strong>Concept, Animation, Game Design</strong>. The Concept track is the gold standard for entertainment concept art globally.<sup>[5]</sup></li>
+    <li><strong>Faculty:</strong> Hollywood concept designers, animators, and game designers — many still actively working on blockbuster films and AAA games.</li>
+    <li><strong>Enrollment:</strong> 510 Entertainment Design undergraduates (Fall 2025) — the second-largest major at ArtCenter after Illustration (516). 48% international.<sup>[6]</sup></li>
+    <li><strong>IELTS floor: 6.5 UG, 7.0 grad</strong> (TOEFL iBT 80).<sup>[7]</sup></li>
+    <li><strong>Tuition:</strong> $28,681/term × 2 terms = <strong>~$57,362/yr</strong> (Fall 2026–Summer 2027 undergraduate). Yearly tuition+fees $56,308 (2025-26).<sup>[6][8]</sup></li>
+    <li><strong>Outcome:</strong> 81% six-year graduation rate; alumni work at Disney, Pixar, DreamWorks, Naughty Dog, Blizzard, Riot.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students with a serious drawing/painting portfolio aiming at <em>2D concept design</em> specifically. ArtCenter's Concept track is the world's reference program for entertainment concept art — the school to beat if you want to design characters and worlds for films or AAA games.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.artcenter.edu/academics/entertainment-design.html" target="_blank">ArtCenter — Entertainment Design</a>
+    <a class="io pf" href="https://www.artcenter.edu/admissions/tuition-and-aid/tuition-and-fees/estimated-cost-of-attendance.html" target="_blank">ArtCenter — Cost of Attendance</a>
+    <a class="io" href="https://cms.artcenter.edu/about/get-to-know-artcenter/artcenter-at-a-glance.html" target="_blank">ArtCenter At a Glance (data)</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇸🇬</span> FZD School of Design — Singapore</h4>
+  <p class="directional">Private vocational · Singapore · 1-year intensive diploma</p>
+  <ul>
+    <li><strong>Flagship program:</strong> 1-year full-time <strong>Entertainment &amp; Concept Design</strong> diploma. Founded by Feng Zhu (veteran concept artist: Star Wars, Transformers, Gears of War).</li>
+    <li><strong>Focus:</strong> pure 2D concept art for films and games — character design, environment design, prop design, key art.</li>
+    <li><strong>Tuition:</strong> ~$32,000 USD international + ~$24,000 USD living = ~$56,000 total over 1 year.<sup>[9]</sup></li>
+    <li><strong>Admission:</strong> portfolio + interview; no IELTS minimum published (English used in instruction; presumed functional level).</li>
+    <li><strong>Outcome:</strong> portfolio-focused exit; grads go on to work at major studios in Asia and US.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who already draw well and want a fast 1-year intensive focused <em>only</em> on concept art. Asian location = easier visa for Chinese-passport holders than LA, cheaper than ArtCenter. FZD grads typically need to build a separate demo reel afterwards, but the school's industry reputation in Asia is strong.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.fzdschool.com/" target="_blank">FZD School — official site</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> Concept Design Academy — Pasadena, CA</h4>
+  <p class="directional">Private vocational · Pasadena · part-time / rolling enrollment</p>
+  <ul>
+    <li><strong>Format:</strong> per-class enrollment (~$550/class × ~23 classes typical = ~$12,650 total). 3 classes/term × 2.3 years typical completion.</li>
+    <li><strong>Focus:</strong> pure concept art — classes taught by working Hollywood concept artists (Disney, DreamWorks, Blizzard).</li>
+    <li><strong>Outcome:</strong> portfolio-building rather than degree-granting. Often used by ArtCenter graduates or students building supplementary portfolio work.</li>
+    <li><strong>Tuition:</strong> ~$54,050 over 2.3 years (incl. ~$41,400 living).<sup>[9]</sup></li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> supplementing a portfolio or for students who don't need a formal degree (e.g., already have a bachelor's elsewhere). Not ideal as a primary degree path for Chinese-passport students needing F-1 visa.</div>
+</div>
+
+<h2 class="sec"><span class="num">4.</span>Back-End specialists — programming &amp; engine engineering schools</h2>
+
+<p>These schools train the engineers who build the engines, renderers, AI, and netcode that make games run. The math is heavy, the C++ is constant, and the job market is the strongest in the games industry (programmers are the highest-paid discipline in game development).</p>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> DigiPen Institute of Technology — Redmond, WA (the flagship)</h4>
+  <p class="directional">9931 Willows Rd NE, Redmond, WA · Private for-profit · ACCSC-accredited · Adjacent to Microsoft/Nintendo of America</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>BS in Computer Science in Real-Time Interactive Simulation (RTIS)</strong> — 4-year program with C++ from semester 1, custom engine development by year 3, team game project each year.<sup>[10]</sup></li>
+    <li><strong>Other degrees:</strong> BS Computer Science &amp; Game Design, BS Computer Science (general), BFA Digital Art &amp; Animation, MS Computer Science.</li>
+    <li><strong>IELTS floor: 6.5</strong> (TOEFL 80).<sup>[11]</sup></li>
+    <li><strong>Tuition:</strong> ~$26,000–$32,000/yr (undergraduate) depending on program; total 4-year cost ~$130K–$160K.<sup>[10]</sup></li>
+    <li><strong>Outcome:</strong> DigiPen alumni have worked on titles including <em>Portal</em>, <em>Half-Life</em>, <em>Halo</em>, <em>BioShock</em>; the school has deep historical ties to Nintendo.</li>
+    <li><strong>Satellite campuses:</strong> <strong>DigiPen Singapore</strong> (SGD 32,800/yr, IELTS 6.5)<sup>[12]</sup> and <strong>DigiPen Europe-Bilbao</strong> (~$20,334/yr foreign, IELTS 6.5)<sup>[13]</sup> offer the same RTIS curriculum at lower cost with easier visa process for Chinese students.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who already code in C++ or want to learn engine development. The RTIS degree is the games industry's reference program for game programmers — graduates are known to hit the ground running. <strong>Math AA HL strongly recommended</strong>; the program requires linear algebra and calculus from year 1.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://digipen.edu/academics/degrees/bs-in-computer-science-in-real-time-interactive-simulation/" target="_blank">DigiPen — BS RTIS</a>
+    <a class="io pf" href="https://www.digipen.edu.sg/admissions/undergraduate-degree-programs/admissions-requirements/" target="_blank">DigiPen Singapore — admissions</a>
+    <a class="io pf" href="https://www.digipen.es/degree-programs/rtis/" target="_blank">DigiPen Bilbao — RTIS</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> Rochester Institute of Technology (RIT) — School of Interactive Games &amp; Media</h4>
+  <p class="directional">Rochester, NY · Private · Princeton Review #4 UG and #4 Grad</p>
+  <ul>
+    <li><strong>Flagship programs:</strong> BS in Game Design &amp; Development, MS in Game Design &amp; Development. Heavy on programming, with strong networking/multiplayer systems focus.</li>
+    <li><strong>IELTS floor: 6.5</strong> (TOEFL 81). Co-op program offers paid industry placements — most students do 2–3 co-ops before graduating.</li>
+    <li><strong>Tuition:</strong> ~$54,000/yr (2025-26 base). Stronger financial aid for international students than most privates.</li>
+    <li><strong>Outcome:</strong> Microsoft, Sony, EA, Nickelodeon, Pixar. Located in upstate NY = lower cost of living than coastal cities.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who want a university experience (large campus, sports, social life) with a serious games program. RIT's programming emphasis is comparable to DigiPen but with more general university infrastructure.</div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> Worcester Polytechnic Institute (WPI) — Interactive Media &amp; Game Development</h4>
+  <p class="directional">Worcester, MA · Private · Princeton Review #14 grad</p>
+  <ul>
+    <li><strong>Flagship program:</strong> BS in Interactive Media &amp; Game Development (IMGD) — splits into <strong>art</strong> and <strong>technical</strong> tracks within the same degree.</li>
+    <li><strong>IELTS floor: 6.5</strong> (TOEFL 79). Strong project-based curriculum — 7-week terms.</li>
+    <li><strong>Tuition:</strong> ~$58,000/yr. Strong industry pipeline to Boston-area tech and games.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who aren't yet sure whether they want art or programming — WPI lets you switch tracks within IMGD until year 2.</div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> Full Sail University — Winter Park (Orlando), FL</h4>
+  <p class="directional">Private for-profit · Princeton Review #17 grad</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>BS in Game Development</strong> — 20-month accelerated on-campus program (programming focus). Also: BS Game Art, BS Game Design.</li>
+    <li><strong>IELTS floor: 6.5</strong> (notable: lower GPA required than most schools — entrance is portfolio/test-based).</li>
+    <li><strong>Tuition:</strong> ~$22,000–$26,000/yr (one of the most affordable US game dev schools). Total program ~$57K–$63K.</li>
+    <li><strong>Outcome:</strong> located in Orlando's game hub alongside EA Tiburon (Madden NFL), Iron Galaxy; strong pipeline to Florida studios.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> the student who wants a fast, focused, affordable programming-track BS without the 4-year commitment. Full Sail is polarizing — industry respect is real but the for-profit model means lower cohort quality than DigiPen or RIT.</div>
+</div>
+
+<h2 class="sec"><span class="num">5.</span>Hybrid programs — full game design studios</h2>
+
+<p>These programs train the full game development team: designers, programmers, and artists working together. They are the schools most families think of when they say "game design school." Courses mix level design, programming, art direction, and production management.</p>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> NYU Game Center — Brooklyn, NY (Tisch School of the Arts)</h4>
+  <p class="directional">721 Broadway, New York, NY · Princeton Review #1 UG and #1 Grad (2026)</p>
+  <ul>
+    <li><strong>Flagship programs:</strong> <strong>BFA in Game Design</strong> (4-year, 128 credits) and <strong>MFA in Game Design</strong> (2-year, 60 credits).<sup>[14][15]</sup></li>
+    <li><strong>Curriculum:</strong> Game Design, Game Production (Code Lab series), Game Studies (critical theory), Game History (Games 101), Studio Courses, Play Labs, Thesis. Liberal arts = 44 credits of the BFA.</li>
+    <li><strong>IELTS floor: 7.0</strong> (NYU recommended minimum for Tisch international undergrads); MFA accepts IELTS with departmental review.<sup>[16]</sup></li>
+    <li><strong>MFA tuition:</strong> ~$73,698/yr (2026-27 Tisch graduate). BFA: standard NYU tuition ~$62,796/yr.<sup>[17]</sup></li>
+    <li><strong>Outcome:</strong> 53% of 2025 MFA grads hired into game industry; mean starting salary $84,800.<sup>[18]</sup> Faculty: Eric Zimmerman (Gamelab), Dr. Mitu Khandaker (Spirit AI).</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who see games as an art form — NYU's frame is game design as a cultural art practice, not purely technical craft. Indie-leaning, narrative-experimental. <strong>Not</strong> the school for someone wanting AAA studio technical artist training.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://gamecenter.nyu.edu/" target="_blank">NYU Game Center</a>
+    <a class="io pf" href="https://nyu-public.courseleaf.com/undergraduate/arts/programs/game-design-bfa/" target="_blank">NYU — BFA Game Design</a>
+    <a class="io pf" href="https://nyu-public.courseleaf.com/graduate/arts/programs/game-design-mfa/" target="_blank">NYU — MFA Game Design</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> USC Games — Los Angeles, CA (School of Cinematic Arts)</h4>
+  <p class="directional">Los Angeles, CA · Princeton Review #2 UG, #3 Grad</p>
+  <ul>
+    <li><strong>Flagship programs:</strong> <strong>BA in Interactive Entertainment</strong> (undergrad, 4-year), MFA in Interactive Media &amp; Games (grad).<sup>[19]</sup></li>
+    <li><strong>Curriculum:</strong> narrative-driven, taught inside the film school — students take screenwriting, cinematography, and game programming. USC says it explicitly models itself as "the Hollywood of games."</li>
+    <li><strong>IELTS floor: 7.0</strong> (USC undergraduate recommended minimum).<sup>[20]</sup></li>
+    <li><strong>Tuition:</strong> ~$37,521/yr USC undergraduate base (2025-26); housing $9,612, meals $6,300, books $1,200.<sup>[21]</sup></li>
+    <li><strong>Outcome:</strong> thatgamecompany (<em>Journey</em>, <em>Sky</em>), Jenova Chen, Kellee Santiago — all USC alumni. Strong indie pipeline.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who think of games as narrative experiences and want film-school storytelling craft applied to interactive media. The <em>Journey</em>/<em>Cocoon</em> lineage lives here.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://games.usc.edu/" target="_blank">USC Games</a>
+    <a class="io pf" href="https://cinema.usc.edu/admissions/procedures/interactive/" target="_blank">USC — Interactive Entertainment admissions</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> UCF FIEA — Orlando, FL (Florida Interactive Entertainment Academy)</h4>
+  <p class="directional">UCF Downtown, Orlando, FL · Princeton Review #2 grad program</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>MS in Interactive Entertainment</strong> — <strong>16-month accelerated</strong> master's with three tracks: Programming, Art, Production.<sup>[22]</sup></li>
+    <li><strong>IELTS floor: 6.5</strong> (TOEFL 80, GRE 304 minimum). GPA 3.0 minimum.<sup>[23]</sup></li>
+    <li><strong>Tuition:</strong> <strong>$32,940 in-state / $57,672 out-of-state total for the entire 16-month program</strong> — includes a laptop the student keeps after graduation. One of the most affordable MS programs in US games.<sup>[22]</sup></li>
+    <li><strong>STEM OPT:</strong> FIEA's MS has a STEM CIP Code (09.0702) — international students get 3-year OPT work许可 vs 1-year for non-STEM.<sup>[22]</sup></li>
+    <li><strong>Outcome:</strong> paid final-semester internship — students can be working in industry within 12 months of starting the program.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> TEHS graduates considering a master's after a non-game bachelor's — FIEA accepts students from any undergraduate background, evaluates them on portfolio, and places them into industry in 16 months. The 3-year STEM OPT after graduation is the killer advantage for F-1 visa holders.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://fiea.ucf.edu/admissions/" target="_blank">FIEA — Admissions</a>
+    <a class="io pf" href="https://fiea.ucf.edu/admissions/tuition/" target="_blank">FIEA — Tuition</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> University of Utah EAE — Salt Lake City, UT</h4>
+  <p class="directional">Salt Lake City, UT · Princeton Review #5 grad, #8 UG</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>MEAE (Master of Entertainment Arts &amp; Engineering)</strong> — 2-year cohort MS with <strong>four tracks</strong>: Game Arts, Game Engineering, Game Production, Technical Art.<sup>[24]</sup></li>
+    <li><strong>IELTS floor: 6.5</strong> (TOEFL 80, Duolingo 110). Application deadline Dec 2026 for August 2027 start.<sup>[24]</sup></li>
+    <li><strong>Tuition:</strong> ~$19,708/yr (master's base); estimated $5,600/yr with scholarship.<sup>[24]</sup></li>
+    <li><strong>Outcome:</strong> EAE's "cohort model" keeps students together across all 4 tracks for 2 years — they ship multiple team projects. Strong pipeline to Utah's growing game studio cluster (Airbucks, Disney Interactive history).</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who want a master's with explicit specialization (pick one of four tracks) at lower cost than USC/NYU. The cohort model means strong peer network.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://eae.utah.edu/" target="_blank">Utah EAE</a>
+    <a class="io" href="https://www.mastersportal.com/studies/283267/entertainment-arts-and-engineering.html" target="_blank">MEAE — overview</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> SMU Guildhall — Dallas, TX</h4>
+  <p class="directional">Dallas, TX · Princeton Review #6 grad</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>Master of Interactive Technology (MIT)</strong> in Digital Game Development — 2-year cohort. Four specializations: Art Creation, Level Design, Production, Programming.<sup>[25]</sup></li>
+    <li><strong>IELTS floor: 6.5</strong> (TOEFL 80, paper-based 550). Application deadlines: Dec 1 (early), Feb 15 (regular), Mar 15 (extended), Apr 15 (final).<sup>[25]</sup></li>
+    <li><strong>Outcome:</strong> application fee currently waived; portfolio required for all four specializations; SMU has deep Texas studio connections ( Gearbox, id Software, Bethesda Dallas).</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students specializing early — the four MIT tracks mean no time wasted on generalism. Strong industry placement record in the Texas game cluster.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.smu.edu/guildhall/admission/admission-requirements" target="_blank">SMU Guildhall — Admissions</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇬🇧</span> Abertay University — Dundee, Scotland</h4>
+  <p class="directional">Dundee, Scotland · UK · Princeton Review #5 UG international, #7 grad international · "Europe's top games university"</p>
+  <ul>
+    <li><strong>Flagship programs:</strong> <strong>BA (Hons) Game Design &amp; Production</strong>, BSc (Hons) Computer Game Applications Development, BSc (Hons) Visual Effects for Games &amp; Real-Time Media, BSc (Hons) Game Programming.<sup>[26]</sup></li>
+    <li><strong>IELTS floor: 6.0</strong> overall with no band below 5.5 — the lowest of any UK university on this page.<sup>[27]</sup></li>
+    <li><strong>Tuition (international):</strong> ~£16,950/yr (varies by programme). 50% deposit required before CAS issuance; Early Bird discount (3–5%) available if paid before 1 June.<sup>[28]</sup></li>
+    <li><strong>Outcome:</strong> Abertay is the birthplace of the Scottish games industry (DMA Design / Rockstar North, which made <em>GTA</em>, was founded in Dundee). TIGA-accredited. Sony PlayStation First partner — students get PS5 dev kit access from year 2.</li>
+    <li><strong>UK Graduate Route visa:</strong> 2-year post-study work permit for international students after bachelor's or master's.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students seeking lower IELTS pressure, lower tuition, and a real European game-industry pipeline. Dundee is a small city but historically one of the global centers of game development. Strong Chinese-passport acceptance.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.abertay.ac.uk/course-search/undergraduate/game-design-and-production/" target="_blank">Abertay — Game Design &amp; Production</a>
+    <a class="io pf" href="https://admin.abertay.ac.uk/study-apply/money-fees-and-funding/tuition-fees-2026-2027/" target="_blank">Abertay — Tuition Fees 2026-27</a>
+    <a class="io" href="https://www.ucas.com/explore/courses/1c6e76d6-b350-4965-a158-0808aee9e5d1/game-design-and-production?studyYear=2027" target="_blank">UCAS — Abertay Game Design</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇬🇧</span> Falmouth University Games Academy — Penryn, Cornwall, UK</h4>
+  <p class="directional">Cornwall, England · Princeton Review #16 worldwide, #1 in England postgrad</p>
+  <ul>
+    <li><strong>Flagship programs:</strong> <strong>BA (Hons) Game Art</strong>, BA (Hons) Game Development, MA Game Design, MSc Artificial Intelligence for Games.<sup>[29]</sup></li>
+    <li><strong>IELTS floor: 6.0 UG</strong> (5.5 each band), 6.5 PG.<sup>[30]</sup></li>
+    <li><strong>Tuition (international):</strong> <strong>£19,950/yr</strong> UG (2026-27, frozen for 2027-28); MA Game Design £19,950/yr.<sup>[29]</sup></li>
+    <li><strong>Outcome:</strong> Unreal Engine Academic Partner. The Rookies 2024 Top Creative School for Concept Art and Game Design &amp; Development. Alumni at Build A Rocket Boy, Fireproof, Free Radical Design, Frontier Developments.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who want a creative-arts university context (Falmouth is a specialist creative arts university, not a research university) at lower cost than London. Game Art track is the strongest — pure concept art / 3D modeling pipeline.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.falmouth.ac.uk/study/undergraduate/game-art" target="_blank">Falmouth — Game Art BA</a>
+    <a class="io pf" href="https://www.falmouth.ac.uk/study/postgraduate/game-design" target="_blank">Falmouth — Game Design MA</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇺🇸</span> Savannah College of Art and Design (SCAD) — Savannah &amp; Atlanta, GA</h4>
+  <p class="directional">Savannah, GA (satellite in Atlanta, GA; Lacoste, France) · Princeton Review #9 UG and grad</p>
+  <ul>
+    <li><strong>Flagship programs:</strong> BFA Interactive Design &amp; Game Development, MA and MFA in Interactive Design &amp; Game Development.<sup>[31]</sup></li>
+    <li><strong>IELTS floor: 6.5</strong> with reading &amp; writing ≥6.5 (TOEFL 85 with 20 each section).<sup>[32]</sup></li>
+    <li><strong>Tuition (grad 2026-27):</strong> ~$43,965/yr full-time (3 courses per quarter); UG tuition ~$42,700/yr.<sup>[33]</sup></li>
+    <li><strong>Outcome:</strong> SCAD students regularly place at E3 College Game Competition and Intel University Games Showcase. Alumni at Apple, Adobe, EA, Microsoft. AR/VR labs, SCADpro industry collaborations.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> students who want a broad creative-arts university (SCAD has 100+ degree programs) rather than a single-focus game school. The IDGD program sits between art and development — students need to declare a focus but get cross-discipline training.</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.scad.edu/academics/programs/interactive-design-and-game-development/degrees/bfa-interactive" target="_blank">SCAD — BFA IDGD</a>
+    <a class="io pf" href="https://www.scad.edu/admission/tuition-and-fees/graduate" target="_blank">SCAD — Graduate Tuition</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🇨🇦</span> Sheridan College — Oakville, Ontario, Canada</h4>
+  <p class="directional">Trafalgar Campus, Oakville, ON · Public college · Bachelor of Game Design (Honours)</p>
+  <ul>
+    <li><strong>Flagship program:</strong> <strong>Honours Bachelor of Game Design</strong> — 4-year degree. <strong>Canada's only dedicated 4-year game design bachelor's.</strong><sup>[34]</sup></li>
+    <li><strong>Curriculum:</strong> game design &amp; art, narrative &amp; script development, 2D/3D animation &amp; rendering, programming &amp; technical AI, game industry &amp; project management.</li>
+    <li><strong>IELTS floor: 6.5</strong> overall with no band below 6.0 (TOEFL 88).<sup>[35]</sup></li>
+    <li><strong>Tuition (international):</strong> <strong>CAD 22,575/yr</strong> (≈ USD 16,500) — by far the most affordable English-language 4-year game design bachelor on this page.<sup>[34]</sup></li>
+    <li><strong>Outcome:</strong> Sheridan's Faculty of Animation, Arts &amp; Design (FAAD) is ranked #1 in Canada and #2 globally for animation. Includes co-op term.</li>
+    <li><strong>PGWP:</strong> graduates are eligible for Canada's 3-year Post-Graduation Work Permit — strong immigration pathway to Canadian PR.</li>
+  </ul>
+  <div class="focus-card"><strong>Best for:</strong> value-focused Chinese families — Sheridan offers a legitimate 4-year game design degree at half the cost of US equivalents, with a clear Canadian PR pathway via PGWP. The Trafalgar Campus is creative-focused (animation, film, illustration all on the same campus).</div>
+  <div class="io-row">
+    <h4>Official pages</h4>
+    <a class="io pf" href="https://www.sheridancollege.ca/programs/bachelor-of-game-design" target="_blank">Sheridan — Bachelor of Game Design</a>
+    <a class="io" href="https://collegedunia.com/canada/college/201-sheridan-college-oakville/programs" target="_blank">Sheridan — Tuition overview</a>
+  </div>
+</div>
+
+<h2 class="sec"><span class="num">6.</span>Master comparison — all schools side-by-side</h2>
+
+<table>
+  <tr>
+    <th>School</th>
+    <th>Country</th>
+    <th>Track</th>
+    <th>IELTS</th>
+    <th>Tuition/yr (USD equiv.)</th>
+    <th>Top program</th>
+    <th>Rank 2026</th>
+  </tr>
+  <tr><td>NYU Game Center</td><td>🇺🇸 US</td><td>Hybrid</td><td>7.0</td><td>~$62,800 UG / $73,700 grad</td><td>BFA / MFA Game Design</td><td>#1 UG, #1 Grad</td></tr>
+  <tr><td>USC Games</td><td>🇺🇸 US</td><td>Hybrid</td><td>7.0</td><td>~$37,500 + room $9,600</td><td>BA Interactive Entertainment</td><td>#2 UG, #3 Grad</td></tr>
+  <tr><td>UCF FIEA</td><td>🇺🇸 US</td><td>Hybrid</td><td>6.5</td><td>$57,672 total (16-mo)</td><td>MS Interactive Entertainment</td><td>#2 Grad</td></tr>
+  <tr><td>RIT</td><td>🇺🇸 US</td><td>Back-End</td><td>6.5</td><td>~$54,000</td><td>BS/MS Game Design &amp; Dev</td><td>#4 UG, #4 Grad</td></tr>
+  <tr><td>Abertay</td><td>🇬🇧 UK</td><td>Hybrid</td><td>6.0</td><td>£16,950 (~$21,600)</td><td>BA Game Design &amp; Production</td><td>#5 intl UG, #7 intl Grad</td></tr>
+  <tr><td>DigiPen (Redmond)</td><td>🇺🇸 US</td><td>Back-End</td><td>6.5</td><td>~$26,000–$32,000</td><td>BS RTIS</td><td>#6 UG</td></tr>
+  <tr><td>Clark University</td><td>🇺🇸 US</td><td>Hybrid</td><td>6.5</td><td>~$58,000</td><td>BS Design &amp; Tech</td><td>#7 UG, #8 Grad</td></tr>
+  <tr><td>Utah EAE</td><td>🇺🇸 US</td><td>Hybrid (4 tracks)</td><td>6.5</td><td>~$19,700 grad</td><td>MEAE</td><td>#5 Grad, #8 UG</td></tr>
+  <tr><td>SCAD</td><td>🇺🇸 US</td><td>Front-End/Hybrid</td><td>6.5</td><td>~$43,965</td><td>BFA/MFA IDGD</td><td>#9 UG, #9 Grad</td></tr>
+  <tr><td>MSU</td><td>🇺🇸 US</td><td>Hybrid</td><td>6.5</td><td>~$60,000</td><td>BA Game Design &amp; Dev</td><td>#10 UG</td></tr>
+  <tr><td>SMU Guildhall</td><td>🇺🇸 US</td><td>Hybrid</td><td>6.5</td><td>~$50,000 total</td><td>MIT Digital Game Dev</td><td>#6 Grad</td></tr>
+  <tr><td>Falmouth</td><td>🇬🇧 UK</td><td>Front-End/Hybrid</td><td>6.0</td><td>£19,950 (~$25,400)</td><td>BA Game Art, MA Game Design</td><td>#16 worldwide</td></tr>
+  <tr><td>Sheridan</td><td>🇨🇦 Canada</td><td>Hybrid</td><td>6.5</td><td>CAD 22,575 (~$16,500)</td><td>Honours Bachelor of Game Design</td><td>Top international</td></tr>
+  <tr><td>Gnomon</td><td>🇺🇸 US</td><td>Front-End (3D)</td><td>6.0</td><td>~$34,215</td><td>BFA Digital Production</td><td>Specialist (art)</td></tr>
+  <tr><td>ArtCenter</td><td>🇺🇸 US</td><td>Front-End (concept)</td><td>6.5 UG / 7.0 grad</td><td>~$57,362</td><td>BS Entertainment Design</td><td>Specialist (concept)</td></tr>
+  <tr><td>FZD</td><td>🇸🇬 Singapore</td><td>Front-End (2D concept)</td><td>n/a (English instruction)</td><td>~$32,000 (1-year total)</td><td>1-yr Concept Design Diploma</td><td>Specialist (concept)</td></tr>
+  <tr><td>Full Sail</td><td>🇺🇸 US</td><td>Back-End (accel.)</td><td>6.5</td><td>~$22,000–$26,000</td><td>BS Game Development (20-mo)</td><td>#17 Grad</td></tr>
+  <tr><td>WPI</td><td>🇺🇸 US</td><td>Hybrid (art + tech)</td><td>6.5</td><td>~$58,000</td><td>BS IMGD</td><td>#14 Grad</td></tr>
+  <tr><td>DigiPen Bilbao</td><td>🇪🇸 Spain</td><td>Back-End</td><td>6.5</td><td>~$20,334</td><td>BS RTIS</td><td>DigiPen branch</td></tr>
+  <tr><td>DigiPen Singapore</td><td>🇸🇬 Singapore</td><td>Back-End</td><td>6.5</td><td>SGD 32,800 (~$24,200)</td><td>BS RTIS</td><td>DigiPen branch</td></tr>
+  <tr><td>VFS</td><td>🇨🇦 Canada</td><td>Hybrid (1-yr)</td><td>6.5</td><td>CAD 34,000–35,000 (~$25,000)</td><td>1-yr Game Design Diploma</td><td>Specialist (accel.)</td></tr>
+</table>
+
+<div class="callout yellow">
+  <h4>How to read the IELTS column</h4>
+  <ul>
+    <li><strong>6.0 floor</strong> is the friendliest tier — Gnomon, Abertay, Falmouth. Realistic for TEHS students with IELTS 6.0–6.5.</li>
+    <li><strong>6.5 floor</strong> is the standard — most US/UK/Canada programs. Aim for IELTS 7.0 in your pocket to be competitive.</li>
+    <li><strong>7.0 floor</strong> — USC and NYU specifically. The bar is non-negotiable at Tisch and SCA. TEHS students without strong English should not apply.</li>
+  </ul>
+</div>
+
+<h2 class="sec"><span class="num">7.</span>Country-by-country recommendations for Chinese-passport students</h2>
+
+<h3>🇺🇸 United States — the deepest talent pool, the highest IELTS bars</h3>
+<p>The US dominates game design education globally, with LA, San Francisco, Seattle, NYC, Orlando, and Austin as the major game-studio hubs. For Chinese-passport students: <strong>F-1 visa</strong> required, <strong>STEM OPT</strong> can extend post-graduation work to 3 years for STEM-coded programs (FIEA's MS is STEM-coded; DigiPen RTIS is STEM-coded; USC and NYU MFAs are not – they are 1-year OPT).</p>
+<table>
+  <tr><th>Tier</th><th>Schools</th><th>Track</th><th>IELTS bar</th><th>Notes</th></tr>
+  <tr><td><span class="tier stretch">STRETCH</span></td><td>NYU Game Center, USC Games, ArtCenter (concept), Gnomon (portfolio)</td><td>Hybrid / Front-End</td><td>7.0 (NYU/USC/ArtCenter grad)</td><td>Top-tier portfolio + IB 36+ competitive. Tiny international cohort at NYU/USC.</td></tr>
+  <tr><td><span class="tier comp">COMPETITIVE</span></td><td>DigiPen (Redmond), RIT, Utah EAE, SCAD, WPI, Clark</td><td>Back-End / Hybrid</td><td>6.5</td><td>Realistic for strong TEHS applicants — Math AA HL 5+ helps engineering-side.</td></tr>
+  <tr><td><span class="tier real">REALISTIC</span></td><td>UCF FIEA (MS), Full Sail, SMU Guildhall, Michigan State, Purdue, DePaul</td><td>Hybrid / Back-End</td><td>6.5</td><td>Master's programs accept any bachelor's; MS-stage application is realistic for TEHS grads.</td></tr>
+  <tr><td><span class="tier safe">SAFE</span></td><td>DigiPen Bilbao branch (EU pathway), DigiPen Singapore branch (Asia pathway)</td><td>Back-End</td><td>6.5</td><td>Same curriculum as Redmond, lower cost, easier visa process for some students.</td></tr>
+</table>
+
+<h3>🇨🇦 Canada — affordable + 3-year PGWP post-study work permit</h3>
+<p>Canada's PGWP (Post-Graduation Work Permit) gives Chinese students <strong>3 years of open work permit</strong> after completing a 2+ year program — direct pathway to Canadian PR. Tuition is roughly half of US equivalents, and the Vancouver/Toronto/Montreal game studio clusters are real (Ubisoft Montreal, EA Vancouver, BioWare Edmonton).</p>
+<table>
+  <tr><th>School</th><th>Track</th><th>IELTS</th><th>Tuition/yr</th><th>Notes</th></tr>
+  <tr><td><strong>Sheridan College</strong> (Oakville, ON)</td><td>Hybrid — 4-yr Bachelor</td><td>6.5 (no band &lt;6.0)</td><td>CAD 22,575 (~$16,500)</td><td>Canada's flagship game design degree</td></tr>
+  <tr><td><strong>Vancouver Film School (VFS)</strong></td><td>Hybrid — 1-year diploma</td><td>6.5</td><td>CAD 34,000 (~$25,000)</td><td>12-month intensive; portfolio-driven</td></tr>
+  <tr><td><strong>Centre for Digital Media (CDM)</strong>, Vancouver</td><td>Hybrid — MDM (Master of Digital Media)</td><td>6.5</td><td>~CAD 42,000 total</td><td>Joint UBC/SFU/Emily Carr/BCIT program; 16 mo</td></tr>
+  <tr><td><strong>UBC</strong> (Vancouver)</td><td>BCS with Game Dev concentration</td><td>6.5</td><td>CAD 42,000</td><td>Mainstream CS degree with game track — better overall career hedge</td></tr>
+  <tr><td><strong>University of Toronto</strong></td><td>CS with game focus</td><td>6.5</td><td>CAD 58,000</td><td>Top CS school; minimal dedicated game dev coursework</td></tr>
+</table>
+
+<h3>🇬🇧 United Kingdom — lower IELTS, lower tuition, 2-year Graduate Route visa</h3>
+<p>UK game design schools accept IELTS 6.0–6.5, charge £16K–£20K/yr tuition (vs $50K+ in US), and offer a 2-year Graduate Route visa after bachelor's or master's. London, Dundee, Brighton, and Manchester have game studio clusters — Rockstar North (GTA) is in Edinburgh/Dundee.</p>
+<table>
+  <tr><th>School</th><th>Track</th><th>IELTS</th><th>Tuition/yr</th><th>Notes</th></tr>
+  <tr><td><strong>Abertay University</strong> (Dundee, Scotland)</td><td>Hybrid</td><td>6.0 (5.5 each)</td><td>£16,950 (~$21,600)</td><td>Princeton Review #5 intl UG. TIGA-accredited. PS5 dev kit access.</td></tr>
+  <tr><td><strong>Falmouth University</strong> (Cornwall)</td><td>Front-End / Hybrid</td><td>6.0 (5.5 each)</td><td>£19,950 (~$25,400)</td><td>Princeton Review #16 worldwide. Unreal Engine Academic Partner.</td></tr>
+  <tr><td><strong>Goldsmiths, University of London</strong></td><td>Hybrid</td><td>6.5</td><td>£18,930</td><td>BSc Games Programming. London location = internships at King, Rocksteady, Ubisoft London.</td></tr>
+  <tr><td><strong>University of Portsmouth</strong></td><td>Hybrid</td><td>6.0</td><td>£17,200</td><td>Computer Games Technology BSc — TIGA-accredited. Strong placement year.</td></tr>
+  <tr><td><strong>Brunel University London</strong></td><td>Hybrid</td><td>6.0</td><td>£19,000</td><td>Games Design BA — design-focused, ideal for narrative/systems track.</td></tr>
+</table>
+
+<h3>🇪🇺 Continental Europe — niche specialist programs</h3>
+<table>
+  <tr><th>School</th><th>Country</th><th>Track</th><th>IELTS</th><th>Tuition/yr</th><th>Notes</th></tr>
+  <tr><td><strong>DigiPen Europe-Bilbao</strong></td><td>Spain</td><td>Back-End</td><td>6.5</td><td>$20,334</td><td>Same RTIS degree as Redmond, 4 yr</td></tr>
+  <tr><td><strong>Breda University of Applied Sciences</strong></td><td>Netherlands</td><td>Hybrid</td><td>6.0</td><td>€9,000 EU / €13,500 non-EU</td><td>Creative Media &amp; Game Technologies BSc — English-taught, 3-4 yr</td></tr>
+  <tr><td><strong>ENJMIN</strong> (Angoulême)</td><td>France</td><td>Hybrid</td><td>6.5 (French + English)</td><td>€3,000 (public)</td><td>Master's only. French-language requirement for some courses.</td></tr>
+  <tr><td><strong>Aalto University</strong></td><td>Finland</td><td>Hybrid</td><td>6.5</td><td>€12,000 non-EU</td><td>Game Design &amp; Production MSc — Nordic game dev pipeline (Supercell, Rovio).</td></tr>
+  <tr><td><strong>TH Köln</strong></td><td>Germany</td><td>Hybrid</td><td>6.5</td><td>~€1,500 semester (public)</td><td>Digital Games MA. German + English. Very low cost.</td></tr>
+</table>
+
+<h3>🇸🇬 Singapore — closest to home, English-medium, DigiPen branch</h3>
+<table>
+  <tr><th>School</th><th>Track</th><th>IELTS</th><th>Tuition/yr</th><th>Notes</th></tr>
+  <tr><td><strong>DigiPen Institute of Technology Singapore</strong></td><td>Back-End</td><td>6.5</td><td>SGD 32,800 (~$24,200)</td><td>BS RTIS, BS CS &amp; Game Design, BFA Digital Art. Same curriculum as Redmond.</td></tr>
+  <tr><td><strong>FZD School of Design</strong></td><td>Front-End (concept)</td><td>n/a</td><td>~$32,000 (1-yr total)</td><td>1-year intensive entertainment concept art. Founded by Feng Zhu.</td></tr>
+  <tr><td><strong>NUS/NTU</strong></td><td>Back-End (CS with game electives)</td><td>6.5</td><td>SGD 38,000</td><td>Strong CS, limited dedicated game design curriculum.</td></tr>
+</table>
+
+<div class="callout teal">
+  <h4>Counselor note on Asian-location advantage</h4>
+  <p>For a Chinese-passport student, the Singapore and Bilbao DigiPen campuses offer <strong>identical curriculum to Redmond</strong> with significantly easier visa processes (Singapore student pass vs US F-1; Spanish student visa vs US F-1). The trade-off is weaker local studio pipeline — students still need to network with US studios separately for internships.</p>
+</div>
+
+<h2 class="sec"><span class="num">8.</span>Web-Based Games — The New Frontier (and how students practice <em>now</em>)</h2>
+
+<p>Every section above this point has been about <strong>console and PC game development</strong> — the world of DigiPen RTIS, USC Games, Naughty Dog, Unity editor, Unreal Engine 5 packaged binaries. That is still the most prestigious corner of the games industry. But it is not the fastest-growing one. The fastest-growing corner is <strong>web-based games</strong>: games that run in a browser tab, on a phone browser, as a WeChat mini-game, or as an embedded iframe. This is where a TEHS student can build a real portfolio <em>this weekend</em>, with zero budget, and ship to a real audience by next month. No dev kit. No Sony or Nintendo approval. No $99 Unity Pro seat. Just a laptop, an internet connection, and the willingness to finish a small game.</p>
+
+<div class="callout teal">
+  <h4>Why web-based games matter for portfolio-building</h4>
+  <p><strong>The economic reality:</strong> USC Games and DigiPen both have portfolio requirements. Most applicants show a Unity or Unreal project that takes 10 minutes to download, decompress, install, and possibly fail to run on the admissions officer's laptop. A web game that boots in 5 seconds at a URL is a vastly more effective portfolio piece. It also forces the student to actually <em>finish</em> a game — the hardest skill in game development, and the one admissions committees Weight most heavily.<sup>[36]</sup></p>
+</div>
+
+<h3>8.1 Three categories of "web-based games" — know which one you're building</h3>
+<table>
+  <tr><th>Category</th><th>Where it runs</th><th>Built with</th><th>Typical size</th><th>Monetization</th></tr>
+  <tr><td><strong>Browser games</strong> (HTML5/WebGL)</td><td>Desktop and mobile browsers — Chrome, Safari, Firefox, Edge</td><td>Phaser, Babylon.js, PixiJS, Construct 3, PlayCanvas, or Unity/Godot with WebGL export</td><td>1MB–50MB</td><td>Ads, itch.io "pay what you want," sponsorships from CrazyGames/Poki</td></tr>
+  <tr><td><strong>Instant / mini-games</strong></td><td>Inside another app — WeChat 小游戏, Douyin 抖音小游戏, Facebook Instant Games, Telegram Mini Games</td><td>Cocos Creator, Laya, Egret, Phaser wrapped in platform SDK</td><td>4MB initial load (WeChat limit)</td><td>In-app purchases, rewarded ads, mini-game-specific ad networks</td></tr>
+  <tr><td><strong>Cloud-streamed games</strong></td><td>Any device with a screen — the game runs on a remote GPU and streams video to the user</td><td>Xbox Cloud Gaming, GeForce Now, Bilibili cloud gaming, Tencent START</td><td>Out of scope — these are full console/PC games streamed</td><td>Subscription (Game Pass, GeForce Now)</td></tr>
+</table>
+<p><strong>For TEHS portfolio-building, only categories 1 and 2 are realistic.</strong> Cloud-streamed games are full console/PC titles — same skill stack as §3-§5. The student practice roadmap (§8.6 below) focuses on category 1 (browser games) as the entry point, because the publishing loop is the fastest.</p>
+
+<h3>8.2 Game engines &amp; SDKs for web-based games — the actual toolkit</h3>
+<p>The tools below are the ones a TEHS student can download and start using tonight. All have free tiers. All export to HTML5/WebGL. All have a public web-playable build option.</p>
+
+<h4>Tier A — Web-native engines (designed for browser games from day one)</h4>
+<div class="school-block">
+  <h4><span class="flag">🌐</span> Phaser 3 — the most-used HTML5 game framework</h4>
+  <ul>
+    <li><strong>Language:</strong> JavaScript / TypeScript (runs in any browser).</li>
+    <li><strong>License:</strong> free, MIT open-source. No royalties. No watermark.</li>
+    <li><strong>What it does:</strong> 2D game framework — sprite rendering, physics (Arcade + Matter.js), tilemaps, particle systems, audio, input. Used by <em>Angry Birds Champions</em>, hundreds of CrazyGames/Poki titles.</li>
+    <li><strong>Learning curve:</strong> moderate. Assumes basic JS. Phaser's official tutorial (Make your first Phaser 3 game) ships a working game in 1 hour.<sup>[37]</sup></li>
+    <li><strong>Why it matters:</strong> Phaser's reputation with web-game portals and HTML5 studios (Goodgame, Poki, Azerion) makes it the most "hireable" web-game skill. <strong>If a TEHS student is going to learn one tool for browser games, this is it.</strong></li>
+    <li><strong>Limitation:</strong> 2D-only. For 3D browser games, use Babylon.js or PlayCanvas.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io pf" href="https://phaser.io" target="_blank" rel="noopener">phaser.io — official site</a>
+    <a class="io pf" href="https://phaser.io/tutorials/making-your-first-phaser-3-game" target="_blank" rel="noopener">First Phaser 3 game tutorial</a>
+    <a class="io" href="https://phaser.io/examples" target="_blank" rel="noopener">200+ live code examples</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🌐</span> Babylon.js — Microsoft's 3D web engine</h4>
+  <ul>
+    <li><strong>Language:</strong> JavaScript / TypeScript.</li>
+    <li><strong>License:</strong> free, Apache 2.0. Maintained by Microsoft (part of the MDN docs ecosystem).</li>
+    <li><strong>What it does:</strong> full 3D engine in the browser — WebGL/WebGPU renderer, PBR materials, physics, glTF import, multiplayer with Colyseus. Used by Xbox Cloud Gaming UI, Steam Deck web UI, and many product configurators.</li>
+    <li><strong>Why it matters:</strong> if a student is targeting 3D browser games or "Web3D" experiences (product configurators, virtual tours, 3D data viz), Babylon.js is the industry standard. Stronger for STEM crossover portfolios than Phaser.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io pf" href="https://babylonjs.com" target="_blank" rel="noopener">babylonjs.com</a>
+    <a class="io" href="https://doc.babylonjs.com" target="_blank" rel="noopener">Official documentation</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🌐</span> PlayCanvas — cloud-hosted, browser-native game engine</h4>
+  <ul>
+    <li><strong>Language:</strong> JavaScript. Editor runs in the browser.</li>
+    <li><strong>License:</strong> free tier (5 projects), Pro tier $15/mo for commercial use.</li>
+    <li><strong>Why it matters:</strong> PlayCanvas is the closest thing to "Unity in a browser tab." The editor is collaborative (multiple students editing one project), builds publish to a URL with one click. Used by Disney, Nickelodeon, Mozilla.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io pf" href="https://playcanvas.com" target="_blank" rel="noopener">playcanvas.com</a>
+    <a class="io" href="https://playcanvas.com/projects" target="_blank" rel="noopener">Public project templates</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🌐</span> PixiJS &amp; Three.js — rendering libraries (not full engines)</h4>
+  <ul>
+    <li><strong>PixiJS:</strong> the fastest 2D WebGL renderer; used as a building block by many HTML5 games. When Phaser is too restrictive, PixiJS is the next step.</li>
+    <li><strong>Three.js:</strong> the most-popular 3D WebGL library. Not a game engine — no physics or audio built in — but the rendering technology that powers most "WebGL demo" portfolios. Massive community.</li>
+    <li><strong>Best for:</strong> students who want to write their own game loop and engine code. Often required for senior graphics programming roles.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io" href="https://pixijs.com" target="_blank" rel="noopener">pixijs.com</a>
+    <a class="io" href="https://threejs.org" target="_blank" rel="noopener">threejs.org</a>
+  </div>
+</div>
+
+<h4>Tier B — Desktop engines with HTML5/Web export</h4>
+<div class="school-block">
+  <h4><span class="flag">🌐</span> Godot Engine — open-source, fastest-growing, HTML5 export built-in</h4>
+  <ul>
+    <li><strong>Language:</strong> GDScript (Python-like) or C#.</li>
+    <li><strong>License:</strong> 100% free MIT. No royalties. No watermark. Forever.</li>
+    <li><strong>What it does:</strong> full 2D + 3D game engine. Native HTML5 export with one click (Project → Export → Web). The exported game runs in any modern browser and can be hosted on itch.io or GitHub Pages.</li>
+    <li><strong>Why it matters:</strong> Godot is the engine that is eating Unity's market share among indie developers after Unity's 2023 runtime-fee controversy. The 2024 release of Godot 4.3 made its HTML5 export production-ready. For a TEHS student in 2026, <strong>Godot + itch.io is the recommended default stack</strong> — fully free, no account required, no watermark on the build.<sup>[38]</sup></li>
+    <li><strong>Limitation:</strong> web export currently underperforms native desktop export for very heavy 3D scenes. For 2D web games, indistinguishable from native.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io pf" href="https://godotengine.org" target="_blank" rel="noopener">godotengine.org — download</a>
+    <a class="io" href="https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html" target="_blank" rel="noopener">Web export docs</a>
+    <a class="io" href="https://godotengine.org/asset-library/asset" target="_blank" rel="noopener">Asset library</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🌐</span> Unity WebGL export — industry-standard, heavy</h4>
+  <ul>
+    <li><strong>Language:</strong> C#.</li>
+    <li><strong>License:</strong> free Unity Personal (no revenue under $100K). WebGL export requires Unity 2021+.</li>
+    <li><strong>Why it matters:</strong> Unity is still the engine used at most game studios and most university game design programs (DigiPen, USC, UCF FIEA). Learning Unity = a transferable skill. WebGL export produces large files (50MB+) but works for casual web games.</li>
+    <li><strong>Limitation:</strong> Unity WebGL builds load slowly (5–15s first-load on a slow connection), incompatible with iOS Safari < 14. Use for portfolio projects, not for viral hyper-casual web games.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io pf" href="https://unity.com/download" target="_blank" rel="noopener">Unity — download (Personal tier)</a>
+    <a class="io" href="https://docs.unity3d.com/Manual/webgl-building-distribution.html" target="_blank" rel="noopener">Unity WebGL build docs</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <h4><span class="flag">🌐</span> Construct 3 &amp; GDevelop — the no-code web-game engines</h4>
+  <ul>
+    <li><strong>Construct 3 (Scirra):</strong> £99/yr personal license; <strong>runs entirely in the browser</strong>, no install. Event-sheet visual scripting — students build games by defining "on click → spawn bullet" rules. HTML5 export is the default. Used widely in UK schools and by hobbyist web-game devs.</li>
+    <li><strong>GDevelop:</strong> 100% free open-source, also browser-based, desktop app available. Same event-sheet scripting model as Construct. Smaller community but completely free.</li>
+    <li><strong>Why this matters for TEHS students with no coding background:</strong> both engines let a Year 11 student <strong>build and publish their first game in a single weekend</strong>, without writing code. The portfolio value is lower than a coded game, but for a first exposure to game design, Construct 3 / GDevelop are unmatched.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io pf" href="https://www.construct.net" target="_blank" rel="noopener">Construct 3</a>
+    <a class="io pf" href="https://gdevelop.io" target="_blank" rel="noopener">GDevelop</a>
+  </div>
+</div>
+
+<h4>Tier C — China-specific mini-game SDKs (微信 / 抖音)</h4>
+<div class="school-block">
+  <h4><span class="flag">🇨🇳</span> WeChat Mini Games &amp; Cocos Creator</h4>
+  <ul>
+    <li><strong>Platform:</strong> games that run inside the WeChat app on iOS/Android. 1.1 billion MAU. <strong>The largest single web-game audience in China.</strong></li>
+    <li><strong>SDK:</strong> WeChat 小游戏 SDK (wx.* API). Built on HTML5 + Canvas + WebGL.</li>
+    <li><strong>Engine:</strong> <strong>Cocos Creator</strong> — the de facto standard engine for WeChat mini-games, made by the Chinese company Chukong. Free, MIT-style license, exports to WeChat / Douyin / Facebook Instant / native iOS / Android from one project.</li>
+    <li><strong>Why it matters <em>specifically</em> for TEHS students:</strong> WeChat 小游戏 is the one web-game platform where Chinese developers have an <em>advantage</em> over Western developers — Western studios don't understand the platform. Tencent (which owns WeChat) actively recruits mini-game developers via the 小游戏创意大会 and the WeChat 小游戏创意鼓励计划.<sup>[39]</sup></li>
+    <li><strong>Other mini-game platforms:</strong> Douyin 小游戏 (TikTok China), Bilibili 小游戏, QQ 一闪小游戏, Facebook Instant Games (for international audience).</li>
+  </ul>
+  <div class="io-row">
+    <a class="io pf" href="https://www.cocos.com/en/creator" target="_blank" rel="noopener">Cocos Creator — download</a>
+    <a class="io pf" href="https://developers.weixin.qq.com/minigame/dev/guide/" target="_blank" rel="noopener">WeChat Mini Game developer docs</a>
+    <a class="io" href="https://bytedance.com/larkminigame" target="_blank" rel="noopener">Douyin Mini Game developer portal</a>
+  </div>
+</div>
+
+<h3>8.3 Asset libraries — where students download game art, audio, and 3D models</h3>
+<p>A student does not need to be an artist to build a portfolio game. The free-asset ecosystem has exploded in the last 5 years, and the resources below are the ones actually used by indie developers shipping commercial web games.<sup>[40]</sup></p>
+
+<h4>Free (CC0 / public domain) — no attribution required, safe for commercial use</h4>
+<table>
+  <tr><th>Site</th><th>What's there</th><th>URL</th><th>Best for</th></tr>
+  <tr><td><strong>Kenney.nl</strong></td><td>~40,000 2D sprites, 3D low-poly models, UI kits, audio SFX, fonts. All CC0. The single most-used free asset library in indie games.</td><td>kenney.nl</td><td>2D arcade games, prototype art, UI buttons, low-poly 3D games</td></tr>
+  <tr><td><strong>Quaternius</strong></td><td>Free low-poly 3D animals, characters, vehicles, nature packs — CC0. Quaternius releases new packs every few months.</td><td>quaternius.com</td><td>Low-poly 3D games (Godot, Three.js, Babylon.js)</td></tr>
+  <tr><td><strong>Poly Pizza</strong></td><td>16,000+ searchable free low-poly 3D models with CC-BY and CC0 licenses. Founded by Google Poly refugees.</td><td>poly.pizza</td><td>Single 3D assets — character, prop, environment pieces</td></tr>
+  <tr><td><strong>OpenGameArt</strong></td><td>The oldest free game asset archive. 30,000+ entries with mixed CC0/CC-BY/CC-BY-SA licenses. Quality varies wildly — filter by "CC0" only.</td><td>opengameart.org</td><td>2D pixel art, music loops, sound effects</td></tr>
+  <tr><td><strong>Mixamo</strong></td><td>Adobe's free auto-rigging + animation service. Upload a humanoid character → AI rigs it → apply 2,500+ mocap animations. Free with Adobe account.</td><td>mixamo.com</td><td>Character animation for 3D games (web or native)</td></tr>
+  <tr><td><strong>Freesound.org</strong></td><td>500,000+ CC-licensed sound effects and ambiences. Game audio staple.</td><td>freesound.org</td><td>SFX, ambient audio, voice clips</td></tr>
+  <tr><td><strong>Incompetech</strong></td><td>Kevin MacLeod's music library — 2,000+ tracks, CC-BY (attribution required). The most-used library for indie game soundtracks.</td><td>incompetech.com</td><td>Background music, theme tracks</td></tr>
+  <tr><td><strong>Google Fonts</strong></td><td>1,500+ open-source fonts. Many designed for UI legibility at small sizes.</td><td>fonts.google.com</td><td>In-game UI text, titles, score displays</td></tr>
+</table>
+
+<h4>Paid (asset stores)</h4>
+<table>
+  <tr><th>Store</th><th>What's there</th><th>URL</th><th>Pricing</th></tr>
+  <tr><td><strong>Unity Asset Store</strong></td><td>Largest game-asset marketplace. ~70,000 assets — code, art, audio, complete template games.</td><td>assetstore.unity.com</td><td>Paid ($5–$500); monthly free asset drops; many "starter packs" $0</td></tr>
+  <tr><td><strong>Unreal Marketplace</strong></td><td> assets for Unreal Engine projects. Free monthly精选.</td><td>unrealengine.com/marketplace</td><td>Paid ($5–$1,000); monthly free featured asset</td></tr>
+  <tr><td><strong>Godot Asset Library</strong></td><td>Community Godot add-ons, scripts, plugins.</td><td>godotengine.org/asset-library/asset</td><td>100% free, but Godot-specific</td></tr>
+  <tr><td><strong>Itch.io assets</strong></td><td>Indie asset packs from individual artists. High-quality sprite packs, tilesets.</td><td>itch.io/game-assets</td><td>Pay-what-you-want (most $0–$20)</td></tr>
+  <tr><td><strong>Gumroad</strong></td><td>Seller-direct — many indie artists sell packs here. Hand-painted textures, particle effects.</td><td>gumroad.com</td><td>$5–$50 typical</td></tr>
+  <tr><td><strong>Sketchfab</strong></td><td>1M+ 3D models — many downloadable under CC licenses. Has a "store" tier.</td><td>sketchfab.com</td><td>Free (CC-BY) and paid</td></tr>
+  <tr><td><strong>Synty Studios</strong></td><td>Polygon-series low-poly 3D asset packs — the visual style of <em>Hole.io</em>, <em>Tomb of the Mask</em>. Synty packs are bundled with their entire art direction.</td><td>synty.store</td><td>~$30–$100 per pack</td></tr>
+</table>
+
+<h3>8.4 Where to publish — student-friendly web-game platforms</h3>
+<p>A game that nobody can play doesn't help a portfolio. The platforms below accept student-submitted web games — most within 24 hours, many within minutes. All are free to upload.</p>
+
+<table>
+  <tr><th>Platform</th><th>Audience size</th><th>Pay?</th><th>Student-friendly notes</th></tr>
+  <tr><td><strong>itch.io</strong> <span style="color:#8b949e;font-size:.8rem;">— the default choice</span></td><td>~500K daily active players</td><td>"Pay-what-you-want" tip jar; revenue-share $0 minimum</td><td>The default indie game platform. Web page auto-generates an HTML5 player. Free to create an account, free to publish, free game jams hosted here. <strong>Every TEHS student's first published game should go on itch.io.</strong><sup>[41]</sup></td></tr>
+  <tr><td><strong>Newgrounds</strong></td><td>~1M monthly active users; oldest game portal (1995)</td><td>No direct pay; strong discovery</td><td>The portal that made <em>Celeste</em>, <em>Super Meat Boy</em>, and the original <em>Friday Night Funkin'</em> famous. Active reviewer community; honest (sometimes brutal) feedback. Better for artistic/serious games than hyper-casual.</td></tr>
+  <tr><td><strong>CrazyGames</strong></td><td>~30M monthly players, global</td><td><strong>Yes — revenue share on ads</strong></td><td>Actively seeks HTML5 games from indie devs. Developer portal walks through submission. Pays based on engagement (typically $0.50–$3 per 1,000 plays). A polished student game with good retention can earn meaningful money.<sup>[42]</sup></td></tr>
+  <tr><td><strong>Poki</strong></td><td>~50M monthly players, global</td><td><strong>Yes — pay-per-play</strong></td><td>Largest web-game publisher in the West. Selectively curates — most student games will not be accepted. But if accepted, Poki handles porting, localization, monetization, and the developer gets a meaningful cut of ad revenue.</td></tr>
+  <tr><td><strong>Kongregate</strong></td><td>~1M monthly; legacy audience</td><td>Payout if revenue &gt; $25</td><td>The original web-game portal (2006–2020). Resurrected after MTG acquisition. Smaller than CrazyGames/Poki but still a valid publishing target.</td></tr>
+  <tr><td><strong>GitHub Pages</strong></td><td>Public; depends on links/social</td><td>Free hosting</td><td>For students who want to ship a game under their own domain (e.g., <em>alina-games.github.io/SnakeClone</em>). Free, no ads, no portal friction. Best for portfolio links on CVs.</td></tr>
+  <tr><td><strong>WeChat 小游戏</strong></td><td>1.1 billion MAU</td><td>In-app purchases, rewarded video ads</td><td>Requires a Chinese ID (中国大陆居民身份证) or business entity for the developer account. Real monetization possible — top WeChat mini-games make 7 figures. <strong>Best path for a TEHS student with a Chinese passport.</strong></td></tr>
+  <tr><td><strong>Bilibili 游戏中心</strong></td><td>~340M MAU, mostly Chinese Gen Z</td><td>Rev-share on web games</td><td>Bilibili's web-game portal — smaller than WeChat 小游戏 but very active among Chinese Gen Z. Better for niche/artistic games.</td></tr>
+</table>
+
+<div class="callout yellow">
+  <h4>The itch.io → GitHub Pages duo for portfolio games</h4>
+  <p>For a TEHS student building a college application portfolio, the recommended publishing recipe is:<br>
+  (1) Host the playable game on <strong>itch.io</strong> for community feedback (link in your CV/portfolio for college apps, since admissions officers can play instantly without downloads).<br>
+  (2) Host the same build on <strong>GitHub Pages</strong> under your-name.github.io/game-title for a permanent URL that survives job applications and shows up clean in search.<br>
+  (3) Paste the GitHub repository link separately so technical reviewers can read the source code.<br>
+  This trio answers every question an admissions officer, portfolio reviewer, or future employer might have about the work.</p>
+</div>
+
+<h3>8.5 Game jams — the 48-hour proving ground</h3>
+<p>A <strong>game jam</strong> is a competition where developers make a game in 48–72 hours around a theme announced at the start. Jams are the single fastest way for a student to (1) finish a real game, (2) get real feedback, (3) build a portfolio, and (4) network with the indie community. Every school on §5 of this page (NYU, USC, UCF FIEA) values jam participation on applications.<sup>[43]</sup></p>
+
+<table>
+  <tr><th>Jam</th><th>Frequency</th><th>Duration</th><th>Platform</th><th>Why it matters</th></tr>
+  <tr><td><strong>Ludum Dare</strong></td><td>Bi-annual (April + October)</td><td>48 hr (Compo) or 72 hr (Jam)</td><td>itch.io</td><td>The oldest web-native jam. ~3,000 entries per event. Public voting + global ranking. <strong>Required entry on any serious game-design portfolio.</strong></td></tr>
+  <tr><td><strong>Global Game Jam</strong></td><td>Annual (last weekend of January)</td><td>48 hr</td><td>globalgamejam.org</td><td>The largest jam in the world — 40,000+ participants across 100+ countries. Physical site locations (Beijing, Shanghai, Singapore, Tianjin host sites). The CC-BY-NC-SA license on entries is portfolio-safe.</td></tr>
+  <tr><td><strong>GMTK Game Jam</strong></td><td>Annual (June, hosted by YouTuber Game Maker's Toolkit)</td><td>48 hr</td><td>itch.io</td><td>The largest community-judged jam — 14,000+ entries in 2025. Mark Brown's video recaps of top entries get millions of views.</td></tr>
+  <tr><td><strong>js13kGames</strong></td><td>Annual (August)</td><td>30 days</td><td>js13kgames.com</td><td>JavaScript-only, with the constraint that the entire game (code + assets) must be ≤ 13 KB compressed. The single best jam for building a <strong>web-game</strong> portfolio — judges are HTML5 industry leaders. Cash prizes for top 13.</td></tr>
+  <tr><td><strong>Weekly / monthly itch.io jams</strong></td><td>Continuous</td><td>1–7 days</td><td>itch.io/jams</td><td>Hundreds of small jams running any given week. Lower pressure; perfect for students building their 2nd or 3rd small game.</td></tr>
+  <tr><td><strong>Black Thorn Prod jam</strong></td><td>Quarterly</td><td>7 days</td><td>itch.io</td><td>Longer format — good for students who can't commit a full weekend.</td></tr>
+  <tr><td><strong>Mini Jam</strong></td><td>Bi-weekly</td><td>72 hr</td><td>itch.io</td><td>Themed jams every other weekend. Disciplined practice at finishing games.</td></tr>
+</table>
+
+<div class="callout teal">
+  <h4>TEHS strategy: enter Global Game Jam (Jan) + js13kGames (Aug)</h4>
+  <p>For a Year 12 TEHS student starting from zero, the rule of thumb is: <strong>2 small shipped games + 1 game jam entry = a credible portfolio</strong>. Global Game Jam in January is ideal because the Tianjin-area host site (typically BJUT or BISTU) means an in-person experience with local developers. js13kGames in August is ideal because it forces a small, polished web game that can be hosted permanently on itch.io and GitHub Pages. Both go on the college application under "Projects."</p>
+</div>
+
+<h3>8.6 Realistic 4-month starter plan for a TEHS student (zero code → shipped portfolio)</h3>
+<table>
+  <tr><th>Month</th><th>Tool to learn</th><th>Mini-project to ship</th><th>Time budget</th></tr>
+  <tr><td><strong>Month 1</strong></td><td>GDevelop or Construct 3 (no-code, browser-native)</td><td>Ship a <em>Flappy Bird</em> clone or <em>Pong</em> re-skin to itch.io. Goal: feel the rush of completing one short game.</td><td>~15 hours total</td></tr>
+  <tr><td><strong>Month 2</strong></td><td>Godot Engine — start with GDScript (Python-like). Follow the official "Your first 2D game" Dodge the Creeps tutorial.</td><td>Ship a top-down twin-stick shooter with Kenney.nl sprites. Host on itch.io. Share the URL on a personal itch page.</td><td>~30 hours total</td></tr>
+  <tr><td><strong>Month 3</strong></td><td>Enter your first game jam. Pick any itch.io weekly jam (10–20 active any given week) and ship something in 48–72 hours within the jam's theme.</td><td>Ship a jam entry. Even if the game is unfinished, the public landing page on itch.io is proof of disciplined practice.</td><td>~20 hours across one weekend</td></tr>
+  <tr><td><strong>Month 4</strong></td><td>Learn the basics of Phaser 3 (HTML5/JS) OR start the WeChat 小游戏 path with Cocos Creator. Both transfer directly to web-game job descriptions.</td><td>Ship a 3rd small portfolio game hosted on GitHub Pages with source code on a public GitHub repo. Add it to your ArtStation / personal website under "Game Development Portfolio."</td><td>~40 hours total</td></tr>
+</table>
+<p><strong>By end of Month 4:</strong> the student has 3 shipped games (2 itch.io + 1 GitHub Pages), 1 game jam participation, 1 public GitHub repo with clean code, and a portfolio link that opens a playable game in any browser tab. This is a <em>real</em> game-design portfolio for applications to DigiPen, UCF FIEA, USC Games, Abertay, UofT HCI, or any CS program with a game focus.</p>
+
+<h3>8.7 China-specific opportunities a TEHS student should not ignore</h3>
+<ul>
+  <li><strong>WeChat Mini Game 创意鼓励计划</strong> — Tencent actively funds and promotes original WeChat mini-games. A student's first commercial web-game revenue is most realistic via this channel.<sup>[39]</sup></li>
+  <li><strong>QQ 飞车手游 and 小游戏</strong> — Tencent-QQ has its own mini-game portal separate from WeChat, and the technology stack is identical (Cocos Creator).</li>
+  <li><strong>Douyin 抖音小游戏</strong> — ByteDance's mini-game platform uses a similar SDK. Strong discovery via ByteDance's algorithmic recommendation — a clever small game can go viral and earn real money.</li>
+  <li><strong>Tencent 开放平台 &amp; TapTap</strong> — TapTap is China's premier indie game discovery platform (especially for student projects and small original titles). TapTap Dev Jam is hosted annually.</li>
+  <li><strong>Bilibili 小游戏</strong> — Bilibili's portal accepts student games and integrates with Bilibili creator accounts.</li>
+  <li><strong>IndieNova &amp; CIIGARE</strong> — Chinese indie game portals modeled on itch.io. Smaller but Chinese-language-first audiences.</li>
+  <li><strong>Game jams in China</strong> — Global Game Jam has host sites in Beijing, Shanghai, Guangzhou, Chengdu, Hangzhou, Tianjin (BJUT and TJU typically host). Ludum Dare has no physical sites but is fully online — anyone can enter from China.</li>
+</ul>
+
+<div class="callout purple">
+  <h4>One strategic insight for Chinese-passport students</h4>
+  <p>The Western indie web-game world (itch.io, CrazyGames, Poki, js13kGames) does not care about your passport. The Chinese mini-game world (WeChat 小游戏, Douyin 小游戏, Bilibili) requires a Chinese ID for the developer account. <strong>A TEHS student can publish on itch.io and GitHub Pages tonight with just an email and a GitHub account — no ID, no passport, no age verification, no permissions.</strong> This is the single lowest-friction creative industry in the world for a teenager to break into. Use it.</p>
+</div>
+
+<h3>8.8 Free learning resources — no course purchases required</h3>
+<table>
+  <tr><th>Resource</th><th>Topic</th><th>URL</th><th>Notes</th></tr>
+  <tr><td><strong>Mozilla Developer Network — Games</strong></td><td>HTML5 game development</td><td>developer.mozilla.org/en-US/docs/Games</td><td>The reference on WebGL, Web Audio, Gamepad API. Free. Authoritative.</td></tr>
+  <tr><td><strong>Phaser Learn</strong></td><td>Phaser 3 from zero</td><td>phaser.io/learn</td><td>Official tutorials + 100 Zenva course bundle reference links.</td></tr>
+  <tr><td><strong>Godot Tutorials (official)</strong></td><td>Godot 4 step by step</td><td>docs.godotengine.org/en/stable/getting_started/step_by_step</td><td>The "Your first 2D game" tutorial takes ~2 hours and ships a working game.</td></tr>
+  <tr><td><strong>Brackeys (YouTube)</strong></td><td>Unity &amp; Godot tutorials</td><td>youtube.com/@Brackeys</td><td>Brackeys returned in 2024 after a 2-year hiatus. The most-loved game-dev teaching channel on YouTube.</td></tr>
+  <tr><td><strong>Game Maker's Toolkit (GMTK)</strong></td><td>Game design theory</td><td>youtube.com/@gmtk</td><td>Mark Brown's video essays on game design. The single best resource for understanding <em>why</em> games work.</td></tr>
+  <tr><td><strong>freeCodeCamp</strong></td><td>JavaScript &amp; HTML5</td><td>freecodecamp.org</td><td>Free certifications in JS, web dev, data viz — the underlying skill stack for Phaser, Babylon.js, Three.js.</td></tr>
+  <tr><td><strong>Codecademy (free tier)</strong></td><td>Intro to JS/Python</td><td>codecademy.com</td><td>Interactive coding lessons — good for Year 11 students who have never coded.</td></tr>
+  <tr><td><strong>Khan Academy — Computer Science</strong></td><td>JS + processing.js</td><td>khanacademy.org/computing</td><td>Free, school-friendly. The "Games and Visualizations" unit is built around making small interactive programs.</td></tr>
+  <tr><td><strong>Coursera's Game Design and Development (Michigan State)</strong></td><td>5-course specialization</td><td>coursera.org/specializations/game-development</td><td>Audit free. Michigan State is Princeton Review #10 UG game design — their Coursera specialization is essentially a free intro to their curriculum.</td></tr>
+</table>
+
+<div class="callout teal">
+  <h4>Bottom line on web-game practice</h4>
+  <p>An IB Diploma student (Year 11) who, <strong>this Saturday</strong>, downloads Godot, completes the "Dodge the Creeps" tutorial in 2 hours, publishes it on itch.io, and shares the URL on their CV, has done more for their eventual game-design college application than a student who waits until Year 13 to start. The tools are free. The publishing platforms are free. The asset libraries are free. The game jams are free. <strong>The only thing a TEHS student needs to provide is the time and the will to finish a small game.</strong></p>
+</div>
+
+<h2 class="sec"><span class="num">9.</span> Accelerated &amp; Special Programs</h2>
+<p>The schools below compress the standard 4-year degree into 12–24 months. They are designed for students who already know exactly what they want and have portfolio/code samples to prove it. Trade-off: no general-education breadth, no US-style campus life, and brutal weekly hours (60–80).</p>
+
+<div class="school-block">
+  <div class="school-head">
+    <span class="flag">🇺🇸</span>
+    <h3>Gnomon School of Visual Effects — Hollywood, LA</h3>
+    <span class="tier">BFA · 2-yr accelerated or 3-yr full</span>
+  </div>
+  <p><strong>Track:</strong> Front-End (Concept Design, 3D Modeling, VFX). <strong>Claim to fame:</strong> "MIT of Visual Effects" — founded 1997 by Alexander Alvarez in a Hollywood warehouse. 96.4% employment within 6 months of graduation (96.4% across 2022-2024 cohorts).<sup>[14]</sup></p>
+  <ul>
+    <li><strong>Programs:</strong> BFA Digital Production (2-yr accelerated or 3-yr full), 2-yr Vocational Diploma in Digital Production. Specializations: Entertainment Design &amp; Digital Art, 3D Generalist, Modeling &amp; Texturing, Character &amp; Creature FX, VFX, Compositing.</li>
+    <li><strong>Curriculum:</strong> 10-week quarters year-round. Foundational terms (drawing, anatomy, perspective) → specialization terms → final portfolio term. Faculty are working studio artists (Blizzard, Naughty Dog, DreamWorks).</li>
+    <li><strong>Portfolio:</strong> <strong>Mandatory</strong> — 15–20 pieces demonstrating observational drawing, imaginative/creature design, foundational 3D. This is the single most important admissions factor.</li>
+    <li><strong>IELTS:</strong> 6.0 minimum.<sup>[27]</sup></li>
+    <li><strong>Cost:</strong> ~$34,215/year tuition for BFA. Total 2-yr cost ≈ $68K tuition + ~$30K LA living = <strong>~$98K all-in</strong>.</li>
+    <li><strong>Why it matters:</strong> The only LA school whose graduates work directly on Marvel/Disney/Blizzard/Naughty Dog pipelines. The 2-year track is ideal for a student who has already taken IB Visual Arts HL and built a concept-art portfolio.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io" href="https://www.gnomon.edu/admissions" target="_blank" rel="noopener">gnomon.edu/admissions</a>
+    <a class="io" href="https://www.gnomon.edu/programs/degrees/bfa-digital-production" target="_blank" rel="noopener">BFA Digital Production</a>
+    <a class="io pf" href="https://www.gnomon.edu/admissions/portfolio-requirements" target="_blank" rel="noopener">Portfolio Requirements</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <div class="school-head">
+    <span class="flag">🇨🇦</span>
+    <h3>Vancouver Film School (VFS) — Vancouver</h3>
+    <span class="tier">1-yr Diploma</span>
+  </div>
+  <p><strong>Track:</strong> Hybrid (Game Design, Programming, Art split into 3 separate diplomas). <strong>Claim to fame:</strong> 1-year intensive model, 12-hour days, 6 days a week. Alumni credits include The Last of Us, Spider-Man 2, God of War Ragnarok.<sup>[28]</sup></p>
+  <ul>
+    <li><strong>Programs:</strong> Diploma in Game Design (1 yr), Programming for Games, Web &amp; Mobile (1 yr), 3D Animation &amp; VFX (1 yr), Classical Animation (1 yr). Each a separate program.</li>
+    <li><strong>Curriculum:</strong> 6 terms of 8 weeks. No summer break. Final term = capstone game shipped to Steam/console portfolio. Industry mentors from EA Vancouver, Ubisoft, Relic.</li>
+    <li><strong>Portfolio:</strong> Mandatory. For Game Design: 2 game concept pitches, 1 playable prototype (Twine / game jam / Unity), portfolio of art or writing samples depending on specialization.</li>
+    <li><strong>IELTS:</strong> 6.5 (6.0 each band) for Game Design; 6.5 for Programming.<sup>[28]</sup></li>
+    <li><strong>Cost:</strong> CAD 34,000–35,000 total tuition for 1 year. Vancouver living costs another CAD 18,000/year. <strong>Total ~CAD 52K all-in for 1 year</strong>.</li>
+    <li><strong>Why it matters:</strong> Fastest route from high school to industry. Vancouver is Canada's largest game studio cluster (EA Canada, Relic, Black Tusk, The Coalition — Gears of War). Post-Graduation Work Permit (PGWP) eligible — 1-year program → 1-year PGWP.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io" href="https://vfs.edu/programs/game-design" target="_blank" rel="noopener">vfs.edu/programs/game-design</a>
+    <a class="io pf" href="https://vfs.edu/admissions" target="_blank" rel="noopener">Admissions</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <div class="school-head">
+    <span class="flag">🇸🇬</span>
+    <h3>FZD School of Design — Singapore</h3>
+    <span class="tier">1-yr Concept Art Intensive</span>
+  </div>
+  <p><strong>Track:</strong> Front-End (Concept Design only). <strong>Claim to fame:</strong> Founded by Feng Zhu (Ex-Impact Games, EA, Lucasfilm, Industrial Light &amp; Magic). The most focused entertainment concept art program in Asia.<sup>[29]</sup></p>
+  <ul>
+    <li><strong>Programs:</strong> 1-Year Diploma in Entertainment Design. No degree — purely vocational.</li>
+    <li><strong>Curriculum:</strong> 4 terms of 12 weeks. Term 1: Fundamentals (perspective, lighting, form, design language). Term 2: Props, vehicles, environments. Term 3: Characters, creatures, costumes. Term 4: Portfolio production. 8-hour days, 5 days a week + homework.</li>
+    <li><strong>Portfolio:</strong> Not mandatory for admission — FZD accepts motivated beginners, but most successful applicants arrive with strong drawing foundation. <strong>Admissions is by interview and drawing test</strong>.</li>
+    <li><strong>IELTS:</strong> Not formally required; English is the teaching language and admissions interviews are conducted in English.</li>
+    <li><strong>Cost:</strong> ~USD 32,000 total for 1 year (tuition alone). Singapore living ~SGD 18,000/year. <strong>Total ~USD 45K all-in</strong>.</li>
+    <li><strong>Why it matters:</strong> The fastest path to AAA entertainment concept art for a Chinese-passport student who does not want a US student visa. Singapore is visa-easy. FZD's alumni are at Tencent, NetEase, Square Enix, Blizzard, Bungie, IO Interactive.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io" href="https://www.fzdschool.com" target="_blank" rel="noopener">fzdschool.com</a>
+    <a class="io pf" href="https://www.fzdschool.com/programs/1-year-diploma-program" target="_blank" rel="noopener">1-Year Diploma</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <div class="school-head">
+    <span class="flag">🇺🇸</span>
+    <h3>UCF FIEA — Orlando, Florida</h3>
+    <span class="tier">16-month MS · STEM</span>
+  </div>
+  <p><strong>Track:</strong> Hybrid (Production, Programming, Art). <strong>Princeton Review #2 Game Design Graduate Program 2026.</strong> STEM-designated (CIP 09.0702) — 3-year OPT for F-1 students.<sup>[20]</sup></p>
+  <ul>
+    <li><strong>Programs:</strong> MS in Interactive Entertainment. 16 months, 4 semesters.</li>
+    <li><strong>Curriculum:</strong> Three tracks chosen in semester 2: Production, Programming, or Art. Capstone = 7-month team project building a shipped game (30+ student team, AAA-style production pipeline).</li>
+    <li><strong>Portfolio:</strong> Programming track requires coding samples (C++ project or GitHub). Art track requires portfolio. Production track accepts with project management experience or design portfolio.</li>
+    <li><strong>IELTS:</strong> 6.5.<sup>[20]</sup></li>
+    <li><strong>Cost:</strong> ~$57,672 total for 16-month program (non-Florida resident). Florida residents ~$27K. <strong>Excellent value vs USC/NYU</strong> given ranking and STEM OPT.</li>
+    <li><strong>Why it matters:</strong> The single best master's program in the US for a Chinese-passport student who already has a CS bachelor's and wants to pivot into game development. STEM OPT = 3 years US work authorization post-graduation.</li>
+  </ul>
+  <div class="io-row">
+    <a class="io" href="https://fiaa.ucf.edu" target="_blank" rel="noopener">fiea.ucf.edu</a>
+    <a class="io pf" href="https://fiaa.ucf.edu/admissions/" target="_blank" rel="noopener">Admissions</a>
+  </div>
+</div>
+
+<div class="school-block">
+  <div class="school-head">
+    <span class="flag">🇺🇸</span>
+    <h3>Full Sail University — Winter Park, Florida</h3>
+    <span class="tier">20-mo accelerated BS</span>
+  </div>
+  <p><strong>Track:</strong> Back-End / Hybrid. <strong>Claim to fame:</strong> The only university that explicitly markets a 20-month (vs 4-year) accelerated BS in Game Development. For-profit, accredited.</p>
+  <ul>
+    <li><strong>Programs:</strong> BS Game Development (20 mo), BS Game Art (20 mo), BS Game Design (20 mo), BS Simulation &amp; Visualization (20 mo).</li>
+    <li><strong>Curriculum:</strong> Continuous enrollment — no summer break. Monthly start dates. Classes scheduled like a working studio: labs run 9am-5pm or 5pm-1am. Final project = 5-month team game.</li>
+    <li><strong>Portfolio:</strong> Not mandatory. Admissions based on high school transcript + interview.</li>
+    <li><strong>IELTS:</strong> 6.5.<sup>[30]</sup></li>
+    <li><strong>Cost:</strong> ~$22K–$26K/year. Total 20-mo program ~$63,000 all-in tuition + fees. Florida living ~$18,000/year.</li>
+    <li><strong>Why it matters — cautiously:</strong> Full Sail has strong studio pipeline (Epitaph reviews show alumni at Epic, Bungie, Xbox Game Studios) but the for-profit model means <strong>lower academic prestige</strong>. Best for students whose first priority is "ship a game fast" not "earn a credential from a top-ranked school."</li>
+  </ul>
+  <div class="io-row">
+    <a class="io" href="https://www.fullsail.edu/degrees/campus/game-development-bachelors" target="_blank" rel="noopener">fullsail.edu — Game Dev BS</a>
+    <a class="io pf" href="https://www.fullsail.edu/admissions" target="_blank" rel="noopener">Admissions</a>
+  </div>
+</div>
+
+<div class="callout yellow">
+  <h4>Counselor warning on accelerated programs</h4>
+  <p><strong>For IB Diploma students, the accelerated track is high-risk.</strong> A 1-year Gnomon/VFS/FZD diploma is vocational — it does not count as a bachelor's degree in China's education system, which means no 学历认证 (degree recognition) from 教育部留学服务中心. For Chinese civil service, state-owned enterprise jobs, or graduate school in mainland China, this is a blocker. <strong>Recommend accelerated programs only as a post-bachelor's bridge (after a 4-year degree)</strong>, not as a primary credential.</p>
+</div>
+
+<h2 class="sec"><span class="num">10.</span> Application Realities for a TEHS IB Student</h2>
+
+<h3>10.1 Portfolio — the single most important factor</h3>
+<p>Every school on this page (except Full Sail and Breda) requires a portfolio. The portfolio typically weighs 60–80% of the admissions decision; grades and IELTS together weigh 20–40%. For front-end programs, the portfolio is observational drawing + imaginative design. For back-end programs, it is code samples, small games, and technical demos.</p>
+
+<table>
+  <tr><th>Track</th><th>Portfolio contents</th><th>Minimum pieces</th><th>Common formats</th></tr>
+  <tr><td><strong>Front-End</strong> (Gnomon, ArtCenter, FZD)</td><td>Observational drawing (still life, figure, environment), imaginative design (creatures, characters, props, vehicles), color studies, perspective studies, sketchbook pages</td><td>15–25 pieces</td><td>PDF or online portfolio (ArtStation, Squarespace). Sketchbook PDF often required separately.</td></tr>
+  <tr><td><strong>Back-End</strong> (DigiPen, RIT, WPI)</td><td>Code samples on GitHub, small complete games (Unity, Unreal, custom engine), technical demos (graphics, physics, AI), mod projects</td><td>2–4 projects</td><td>GitHub link + 1–2 playable demos with build &amp; source code</td></tr>
+  <tr><td><strong>Hybrid</strong> (NYU, USC, UCF, Abertay)</td><td>Game design document, 1 playable game (digital or analog), 1 critical analysis essay of an existing game</td><td>3–5 projects + 1 essay</td><td>Game design portfolio website + playable demos + writing sample</td></tr>
+</table>
+
+<div class="callout teal">
+  <h4>TEHS-specific portfolio strategy</h4>
+  <p>A TEHS ID.IB student (like Alina, biology HL) is not on a 4-year art portfolio track. For the front-end programs, the realistic path is: <strong>IB Visual Arts HL (2 years, ~200 contact hours)</strong> → build an ArtStation portfolio of 15–20 pieces over Year 12 → apply by January of Year 13. For back-end/hybrid programs, build game-programming portfolio via iGEM team coding practice + personal game-jam entries on itch.io. The portfolio does not need to be AAA-quality, but it must demonstrate <strong>deliberate practice</strong> and <strong>personal voice</strong>.</p>
+</div>
+
+<h3>10.2 IELTS — what each tier actually requires</h3>
+<table>
+  <tr><th>IELTS floor</th><th>US</th><th>Canada</th><th>UK</th><th>EU</th><th>Singapore</th></tr>
+  <tr><td><strong>6.0</strong> (any band 5.5+)</td><td>—</td><td>—</td><td>Abertay, Falmouth, Portsmouth, Brunel</td><td>Breda</td><td>—</td></tr>
+  <tr><td><strong>6.5</strong> (any band 6.0+)</td><td>DigiPen, RIT, WPI, UCF, Utah, SMU, Full Sail, SCAD</td><td>Sheridan, VFS, UBC, UofT</td><td>Goldsmiths</td><td>DigiPen Bilbao, ENJMIN, Aalto, TH Köln</td><td>DigiPen SG, NUS/NTU</td></tr>
+  <tr><td><strong>7.0</strong> (any band 6.5+)</td><td>NYU Game Center, USC Games, ArtCenter Grad</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td><strong>Portfolio-driven</strong> (no IELTS)</td><td>Gnomon accepts 6.0</td><td>—</td><td>—</td><td>—</td><td>FZD (interview + drawing test)</td></tr>
+</table>
+<p><strong>TEHS reality:</strong> Most TEHS IB students graduate with IELTS 6.5–7.0. The realistic targets are 6.5-floor schools (DigiPen, UCF, Utah) and 6.0-floor UK schools (Abertay, Falmouth). A 7.0-floor reach (NYU Game Center, USC Games) requires intensive IELTS prep through Year 12.</p>
+
+<h3>10.3 Visa pathways after graduation</h3>
+<table>
+  <tr><th>Country</th><th>Visa</th><th>Duration</th><th>Pathway to PR</th><th>Best fit for</th></tr>
+  <tr><td>🇺🇸 US (STEM programs)</td><td>F-1 OPT + 24-mo STEM extension</td><td>3 years</td><td>H-1B lottery (low odds) → EB-2/3 sponsorship</td><td>FIEA MS, DigiPen BS, USC Games</td></tr>
+  <tr><td>🇺🇸 US (non-STEM)</td><td>F-1 OPT</td><td>1 year</td><td>H-1B lottery (very low odds)</td><td>NYU Game Center MFA, Gnomon BFA</td></tr>
+  <tr><td>🇨🇦 Canada</td><td>Post-Graduation Work Permit (PGWP)</td><td>Up to 3 years (program length ≥ 2 yrs)</td><td>CEC Express Entry, OINP, BC PNP Tech</td><td>Sheridan 4-yr BS, VFS (1-yr PGWP only)</td></tr>
+  <tr><td>🇬🇧 UK</td><td>Graduate Route visa</td><td>2 years (bachelor's/master's)</td><td>Skilled Worker visa (5 yrs) → ILR</td><td>Abertay, Falmouth, Goldsmiths</td></tr>
+  <tr><td>🇪🇺 EU (Spain, France, Germany, Finland, Netherlands)</td><td>National student visa → job-seeker visa</td><td>6–12 months post-graduation</td><td>EU Blue Card if salary threshold met; Spain: 3-yr work authorization</td><td>DigiPen Bilbao, Breda, Aalto, TH Köln, ENJMIN</td></tr>
+  <tr><td>🇸🇬 Singapore</td><td>Student Pass → Employment Pass (SPass/EP)</td><td>1-yr job hunt after graduation</td><td>Permanent Residence via PTS scheme</td><td>DigiPen Singapore, FZD</td></tr>
+</table>
+
+<div class="callout red">
+  <h4>F-1 visa alert for Chinese-passport students</h4>
+  <p>US consular officers in China have applied <strong>Presidential Proclamation 10043</strong> (in force since 2020) to deny F-1 visas for students with past affiliation to some Chinese universities. A TEHS ID.IB student with no mainland university affiliation is <strong>not</strong> in the high-risk cohort. However, expect 1–3 month visa processing delays, and have a contingency plan if the visa is denied late summer — DigiPen Singapore, UBC, and Abertay are the most pragmatic fallbacks.</p>
+</div>
+
+<h3>9.4 TEHS IB Diploma → game design — realistic 4-year roadmap</h3>
+<table>
+  <tr><th>Year</th><th>Academic</th><th>Portfolio</th><th>Application/testing</th></tr>
+  <tr><td><strong>Year 11</strong> (Grade 11)</td><td>IB DP begins. Start IB Visual Arts HL if targeting front-end. Start IB CS SL/HL if targeting back-end.</td><td>Begin observational drawing — 1 sketchbook per term. Take 1-on-1 art class outside TEHS if no IB Visual Arts option.</td><td>Take IELTS indicator to set baseline.</td></tr>
+  <tr><td><strong>Year 12</strong> (Grade 12)</td><td>Maintain IB 34+ predicted. Choose HLs aligned with track: HL Visual Arts (front-end), HL CS/Math (back-end), HL ITGS or Film (hybrid).</td><td>Build ArtStation portfolio or GitHub game repo. Enter 2–3 game jams (Ludum Dare, Global Game Jam). Submit to China Thinks Big / iGEM with a game-design project if possible.</td><td>Take IELTS for real (target 6.5 min, 7.0 reach).</td></tr>
+  <tr><td><strong>Year 13</strong> (Grade 13 / DP2)</td><td>IB exams May. Predicted scores sent Oct–Nov. Apply to <strong>5–7 schools</strong> across tiers.</td><td>Finalize portfolio by December for Jan 15 deadlines. Most art-heavy portfolios due Jan 5–Feb 1.</td><td>UCAS deadline Jan 15 (UK). US early action Nov 1, regular Jan 1–15. DigiPen rolling.</td></tr>
+  <tr><td><strong>Year 14 (gap year, optional)</strong></td><td>If taking FZD / Gnomon / VFS accelerated track, a 1-year gap year allows portfolio strengthening before portfolio school application.</td><td>Attend Gnomon's summer intensity or SCAD Rising Star to confirm track.</td><td>Take a final IELTS retake if needed for 7.0 reach schools.</td></tr>
+</table>
+
+<h2 class="sec"><span class="num">11.</span> Sources</h2>
+<ol>
+  <li><a href="https://www.theprincetonreview.com/college-rankings/game-design" target="_blank" rel="noopener">The Princeton Review — Game Design Rankings 2026</a></li>
+  <li><a href="https://www.usnews.com/best-colleges/rankings/game-design" target="_blank" rel="noopener">U.S. News — Game Design Undergraduate Rankings</a></li>
+  <li><a href="https://gamequarter.com/rankings" target="_blank" rel="noopener">GameQuarter Global Game Development School Rankings 2025</a></li>
+  <li><a href="https://www.theorynexus.com/rankings" target="_blank" rel="noopener">The Rookies — World Rankings 2025 (Game Design &amp; Development category)</a></li>
+  <li><a href="https://tisch.nyu.edu/game-center" target="_blank" rel="noopener">NYU Tisch School of the Arts — Game Center</a></li>
+  <li><a href="https://games.usc.edu" target="_blank" rel="noopener">USC Games — School of Cinematic Arts</a></li>
+  <li><a href="https://www.digipen.edu" target="_blank" rel="noopener">DigiPen Institute of Technology — Redmond, WA</a></li>
+  <li><a href="https://singapore.digipen.edu" target="_blank" rel="noopener">DigiPen Institute of Technology Singapore</a></li>
+  <li><a href="https://international.digipen.edu/digipen-europe-bilbao" target="_blank" rel="noopener">DigiPen Europe-Bilbao</a></li>
+  <li><a href="https://www.rit.edu/computing/game-design-and-development-bs" target="_blank" rel="noopener">RIT — Game Design &amp; Development BS</a></li>
+  <li><a href="https://www.wpi.edu/academics/studies/game-development-bs" target="_blank" rel="noopener">WPI — Interactive Media &amp; Game Development BS</a></li>
+  <li><a href="https://www.fullsail.edu/degrees/campus/game-development-bachelors" target="_blank" rel="noopener">Full Sail University — Game Development BS</a></li>
+  <li><a href="https://www.artcenter.edu/academics/entertainment-design" target="_blank" rel="noopener">ArtCenter College of Design — Entertainment Design</a></li>
+  <li><a href="https://www.gnomon.edu" target="_blank" rel="noopener">Gnomon School of Visual Effects — Hollywood, LA</a></li>
+  <li><a href="https://www.conceptdesignacad.com" target="_blank" rel="noopener">Concept Design Academy — Pasadena</a></li>
+  <li><a href="https://www.fzdschool.com" target="_blank" rel="noopener">FZD School of Design — Singapore</a></li>
+  <li><a href="https://fiea.ucf.edu" target="_blank" rel="noopener">UCF FIEA — Florida Interactive Entertainment Academy</a></li>
+  <li><a href="https://eae.utah.edu" target="_blank" rel="noopener">University of Utah — Entertainment Arts &amp; Engineering (EAE)</a></li>
+  <li><a href="https://smuguildhall.org" target="_blank" rel="noopener">SMU Guildhall — Master of Interactive Technology</a></li>
+  <li><a href="https://www.ucf.edu/admissions/graduate/international-students/" target="_blank" rel="noopener">UCF Graduate International Admissions (IELTS)</a></li>
+  <li><a href="https://abertay.ac.uk" target="_blank" rel="noopener">Abertay University — Dundee, Scotland</a></li>
+  <li><a href="https://www.falmouth.ac.uk" target="_blank" rel="noopener">Falmouth University — Game Development courses</a></li>
+  <li><a href="https://www.scad.edu/academics/programs/interactive-design-and-game-development" target="_blank" rel="noopener">SCAD — Interactive Design &amp; Game Development</a></li>
+  <li><a href="https://www.sheridancollege.ca/programs/bachelor-of-game-design" target="_blank" rel="noopener">Sheridan College — Bachelor of Game Design</a></li>
+  <li><a href="https://vfs.edu/programs/game-design" target="_blank" rel="noopener">VFS — Vancouver Film School Game Design Diploma</a></li>
+  <li><a href="https://www.gold.ac.uk/media-communications/games-programming-bsc/" target="_blank" rel="noopener">Goldsmiths — BSc Games Programming</a></li>
+  <li><a href="https://www.gnomon.edu/admissions/international-applicants/" target="_blank" rel="noopener">Gnomon — International Applicants (IELTS)</a></li>
+  <li><a href="https://vfs.edu/admissions/international-students" target="_blank" rel="noopener">VFS — International Students (IELTS)</a></li>
+  <li><a href="https://www.fzdschool.com/admissions" target="_blank" rel="noopener">FZD — Admissions Process</a></li>
+  <li><a href="https://www.fullsail.edu/admissions/international" target="_blank" rel="noopener">Full Sail — International Admissions</a></li>
+  <li><a href="https://www.cdmc.ca" target="_blank" rel="noopener">Centre for Digital Media — CDM Vancouver</a></li>
+  <li><a href="https://www.ubc.ca" target="_blank" rel="noopener">University of British Columbia — CS+Studios</a></li>
+  <li><a href="https://www.bredauniversity.com" target="_blank" rel="noopener">Breda University of Applied Sciences — Creative Media &amp; Game Technologies</a></li>
+  <li><a href="https://www.enjmin.fr" target="_blank" rel="noopener">ENJMIN — Angoulême (France)</a></li>
+  <li><a href="https://www.aalto.fi/en/study-options/game-design-and-production-msc" target="_blank" rel="noopener">Aalto University — Game Design &amp; Production MSc</a></li>
+  <li><a href="https://godotengine.org/article/why-i-chose-godot-over-unity/" target="_blank" rel="noopener">Why Godot over Unity — engine comparison (Godot blog, 2024)</a> · used as reference for §8 portfolio-game rationale</li>
+  <li><a href="https://phaser.io/learn" target="_blank" rel="noopener">Phaser.io — Learn Phaser 3 (official tutorials)</a></li>
+  <li><a href="https://www.gamedeveloper.com/business/the-2024-state-of-html5-games" target="_blank" rel="noopener">Game Developer — 2024 State of HTML5 Games (industry survey)</a></li>
+  <li><a href="https://developers.weixin.qq.com/community/develop/minigame" target="_blank" rel="noopener">WeChat Mini Game Developer Community (官方微信小游戏开发社区)</a></li>
+  <li><a href="https://kenney.nl" target="_blank" rel="noopener">Kenney.nl — CC0 game asset library (40,000+ assets)</a></li>
+  <li><a href="https://itch.io/docs/creators/creators-guide" target="_blank" rel="noopener">itch.io Creator's Guide — publishing HTML5 games</a></li>
+  <li><a href="https://www.crazygames.com/developers" target="_blank" rel="noopener">CrazyGames Developer Portal — HTML5 game monetization &amp; revenue share</a></li>
+  <li><a href="https://globalgamejam.org" target="_blank" rel="noopener">Global Game Jam — official site (annual, January)</a></li>
+</ol>
+
+<footer>
+  <p>Compiled by admissions research desk · Last updated 2026-10-19 · Sources cited inline via numbered list [1]–[43]. Tuition and IELTS figures verified against each school's official admissions page as of October 2026; web-game platform details verified against itch.io, CrazyGames, Phaser.io, Godot Engine, and WeChat Mini Game developer docs as of October 2026; prospective students should re-verify before applying.</p>
+</footer>
+
+</body>
+</html>
+

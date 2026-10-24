@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程对比：IB vs AP vs 高考 vs A-Level vs OSSD | 家长升学指南</title>
+<style>
+:root {
+  --ib: #2563eb; --ap: #dc2626; --gaokao: #ea580c; --alevel: #7c3aed; --ossd: #059669;
+  --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #e6edf3; --dim: #8b949e;
+  --gold: #d4a84b; --green: #4a8c6d; --red: #e5534b; --yellow: #d29922; --blue: #58a6ff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", Georgia, serif; background: var(--bg); color: var(--text); line-height: 1.8; font-size: 16px; padding: 20px; max-width: 1200px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: "Microsoft YaHei", "PingFang SC", Georgia, serif; line-height: 1.3; }
+h1 { font-size: 2.2em; color: var(--gold); text-align: center; margin-bottom: 8px; }
+h2 { font-size: 1.5em; color: var(--text); margin: 40px 0 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+h3 { font-size: 1.15em; margin: 20px 0 8px; }
+p { margin-bottom: 12px; }
+ul, ol { margin: 8px 0 16px 24px; }
+li { margin-bottom: 6px; }
+strong { color: var(--text); }
+.hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border: 1px solid var(--gold); border-radius: 12px; padding: 28px; margin-bottom: 32px; text-align: center; }
+.hero h1 { color: var(--gold); margin-bottom: 10px; }
+.hero .tagline { color: var(--text); font-size: 1.05em; max-width: 800px; margin: 0 auto; }
+.rating-bar { display: inline-block; padding: 3px 12px; border-radius: 4px; font-size: 0.8em; font-weight: bold; font-family: Helvetica, Arial, sans-serif; }
+.rating-highest { background: #1a5e3a; color: #6fcf97; border: 1px solid #2ea363; }
+.rating-high { background: #1a4a3a; color: #5ec89a; border: 1px solid #3a9b6e; }
+.rating-mid { background: #4a3e1a; color: #e8c75a; border: 1px solid #b8941e; }
+.rating-mod { background: #3a2e4a; color: #c7a8e8; border: 1px solid #7a5fa0; }
+.rating-low { background: #4a1a1a; color: #e88080; border: 1px solid #b03e3e; }
+.compare-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.9em; font-family: "Microsoft YaHei", Helvetica, Arial, sans-serif; }
+.compare-table th { background: #21262d; color: var(--text); padding: 10px 12px; text-align: left; font-weight: bold; border-bottom: 2px solid var(--border); position: sticky; top: 0; }
+.compare-table th:first-child { width: 22%; color: var(--dim); }
+.compare-table th:nth-child(2) { color: var(--ib); }
+.compare-table th:nth-child(3) { color: var(--ap); }
+.compare-table th:nth-child(4) { color: var(--gaokao); }
+.compare-table th:nth-child(5) { color: var(--alevel); }
+.compare-table th:nth-child(6) { color: var(--ossd); }
+.compare-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.compare-table tr:hover td { background: rgba(88, 166, 255, 0.03); }
+.compare-table td:first-child { font-weight: bold; color: var(--dim); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin: 16px 0; }
+.card-ib { border-left: 4px solid var(--ib); }
+.card-ap { border-left: 4px solid var(--ap); }
+.card-gaokao { border-left: 4px solid var(--gaokao); }
+.card-alevel { border-left: 4px solid var(--alevel); }
+.card-ossd { border-left: 4px solid var(--ossd); }
+.card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 1.3em; }
+.card .badge { font-size: 0.65em; padding: 3px 10px; border-radius: 4px; font-family: Helvetica, Arial, sans-serif; }
+.callout { border-radius: 8px; padding: 16px 20px; margin: 16px 0; border-left: 4px solid; }
+.callout-blue { background: rgba(37, 99, 235, 0.08); border-color: var(--blue); }
+.callout-green { background: rgba(74, 140, 109, 0.08); border-color: var(--green); }
+.callout-red { background: rgba(229, 83, 75, 0.08); border-color: var(--red); }
+.callout-gold { background: rgba(212, 168, 75, 0.08); border-color: var(--gold); }
+.callout-yellow { background: rgba(210, 153, 34, 0.08); border-color: var(--yellow); }
+.callout-title { font-weight: bold; font-size: 1.05em; margin-bottom: 6px; }
+.score-box { display: inline-block; background: #21262d; border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; margin: 2px 4px 2px 0; font-family: Helvetica, Arial, sans-serif; font-size: 0.85em; }
+.score-box strong { color: var(--gold); }
+.dimension-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.88em; }
+.dimension-table th { background: #21262d; padding: 8px 10px; text-align: left; border-bottom: 2px solid var(--border); font-family: "Microsoft YaHei", Helvetica, Arial, sans-serif; }
+.dimension-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.dimension-table td:first-child { font-weight: bold; color: var(--dim); width: 20%; }
+.check { color: #6fcf97; font-weight: bold; }
+.cross { color: #e5534b; font-weight: bold; }
+.partial { color: #e8c75a; font-weight: bold; }
+.destinations { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.dest-tag { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; font-size: 0.85em; font-family: "Microsoft YaHei", Helvetica, Arial, sans-serif; }
+.dest-yes { background: rgba(111, 207, 151, 0.1); border: 1px solid #2ea363; }
+.dest-partial { background: rgba(232, 199, 90, 0.1); border: 1px solid #b8941e; }
+.dest-no { background: rgba(229, 83, 75, 0.08); border: 1px solid #b03e3e; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.disclaimer { margin-top: 40px; padding: 16px; background: rgba(139, 148, 158, 0.05); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85em; color: var(--dim); }
+.toc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 28px; margin-bottom: 32px; }
+.toc h3 { margin-bottom: 10px; color: var(--gold); }
+.toc ol { margin-left: 20px; }
+.toc li { margin-bottom: 6px; }
+.toc a { color: var(--text); }
+.bottom-line { background: linear-gradient(135deg, #1a1a2e, #16213e); border: 2px solid var(--gold); border-radius: 12px; padding: 28px; margin: 32px 0; }
+.bottom-line h2 { color: var(--gold); border-bottom: none; margin-top: 0; }
+@media (max-width: 768px) { body { padding: 12px; } h1 { font-size: 1.6em; } .compare-table { font-size: 0.75em; } .compare-table th, .compare-table td { padding: 5px 6px; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>哪种课程体系能打开最多的门？</h1>
+  <div class="tagline">家长指南：对比 IB、AP、高考、A-Level 和 OSSD 用于海外大学申请<br>写给正在考虑初中阶段课程选择的家庭</div>
+  <div style="margin-top: 14px;"><a href="curriculum-comparison-2027.html" style="color: var(--gold); font-size: 0.9em; text-decoration: underline;">English Version</a></div>
+</div>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#summary">快速总览：升学竞争力排名</a></li>
+    <li><a href="#master-table">综合对比表</a></li>
+    <li><a href="#ib">IB 文凭课程</a></li>
+    <li><a href="#ap">AP（美国大学先修课程）</a></li>
+    <li><a href="#gaokao">高考（全国普通高等学校招生考试）</a></li>
+    <li><a href="#alevel">A-Level（英国课程）</a></li>
+    <li><a href="#ossd">OSSD（安大略省高中文凭）</a></li>
+    <li><a href="#deep-dive">深度对比：多维度分析</a></li>
+    <li><a href="#destinations">按目标国家对比</a></li>
+    <li><a href="#ib-score-map">IB 分数与大学对应关系</a></li>
+    <li><a href="#timeline">时间线对比</a></li>
+    <li><a href="#bottom-line">给家长的最终建议</a></li>
+    <li><a href="#glossary">重要术语表</a></li>
+    <li><a href="#sources">参考来源</a></li>
+  </ol>
+</div>
+
+<h2 id="summary">1. 快速总览：升学竞争力排名</h2>
+<p>在深入细节之前，以下是每种课程体系的<strong>"升学竞争力"</strong>排名——即接受度有多广、需要多少额外考试、以及给学生带来多大优势。</p>
+<table class="compare-table">
+<tr><th>排名</th><th>课程体系</th><th>升学竞争力</th><th>核心优势</th><th>主要限制</th><th>课程外额外考试</th></tr>
+<tr><td style="text-align:center;"><strong>1</strong></td><td style="color:var(--ib);font-weight:bold;">IB 文凭</td><td><span class="rating-bar rating-highest">最高</span></td><td>全球认可；多数美国大学不需要 SAT；HL 科目被视为大学水平</td><td>课业繁重；必须完成完整文凭</td><td>仅需雅思（6.0-7.5）。多数美国顶尖大学 SAT 可选。耶鲁接受 IB 成绩代替 SAT。</td></tr>
+<tr><td style="text-align:center;"><strong>2</strong></td><td style="color:var(--ap);font-weight:bold;">AP</td><td><span class="rating-bar rating-high">高</span></td><td>美国大学最自然路径；科目选择灵活</td><td>多数美国大学要求 SAT（2026-27：哈佛、耶鲁、布朗、达特茅斯、康奈尔均要求）</td><td>SAT（1450+ 有竞争力）+ 雅思/托福。常春藤需 5-8 门 AP 且成绩 4-5 分。</td></tr>
+<tr><td style="text-align:center;"><strong>3</strong></td><td style="color:var(--alevel);font-weight:bold;">A-Level</td><td><span class="rating-bar rating-high">高</span></td><td>英国金标准；英加澳不需要 SAT；深度专精</td><td>美国认可度稍低（部分顶尖美国大学仍要求 SAT）</td><td>雅思（6.0-7.5）。美国顶尖可能需要 SAT。仅需 3 门科目。</td></tr>
+<tr><td style="text-align:center;"><strong>4</strong></td><td style="color:var(--gaokao);font-weight:bold;">高考</td><td><span class="rating-bar rating-mid">中等</span></td><td>免费；中国大学必需；越来越多海外大学接受</td><td>竞争极其激烈；各省不同；许多顶尖大学仍需额外资格</td><td>美国通常需要 SAT。雅思 6.0-7.5 必需。剑桥要求全省前 0.1% + 额外考试。</td></tr>
+<tr><td style="text-align:center;"><strong>5</strong></td><td style="color:var(--ossd);font-weight:bold;">OSSD</td><td><span class="rating-bar rating-mod">中等</span></td><td>无一考定终身；基于平时成绩；最轻松路径；加拿大本地生通道</td><td>美国顶尖认可度最低；部分大学加强对 OSSD 成绩审查</td><td>非加拿大目的地需雅思。美国可能需要 SAT。部分澳洲大学接受 ENG4U 代替雅思。</td></tr>
+</table>
+
+<h2 id="master-table">2. 综合对比表</h2>
+<table class="compare-table">
+<tr><th>维度</th><th>IB 文凭</th><th>AP</th><th>高考</th><th>A-Level</th><th>OSSD</th></tr>
+<tr><td>来源国</td><td>瑞士（国际）</td><td>美国</td><td>中国</td><td>英国</td><td>加拿大（安大略省）</td></tr>
+<tr><td>学制时长</td><td>3年（10-12年级）</td><td>1-3年（9-12年级）</td><td>12年，最终2-3天考试</td><td>2年（12-13年级）</td><td>4年（9-12年级）</td></tr>
+<tr><td>科目/考试数量</td><td>6门（3HL+3SL）+TOK+EE+CAS</td><td>3-8+门AP考试（自选）</td><td>3-4门（语文、数学、英语+1门选考）</td><td>3门（可选4门）</td><td>4年修满30学分；12年级6门U/M课程</td></tr>
+<tr><td>评估方式</td><td>期末考试+内部评估+EE+TOK</td><td>仅期末考试（1-5分制）</td><td>一次性期末考试（2-3天决定全部）</td><td>期末考试（线性，13年级结束时）</td><td>持续课程评估+OSSLT素养测试</td></tr>
+<tr><td>计分系统</td><td>每科1-7分，满分45（42+3奖励）</td><td>每科1-5分</td><td>0-750+（各省不同）</td><td>A*到E（每科）</td><td>百分比（0-100%）</td></tr>
+<tr><td>需要SAT？</td><td><span class="partial">可选</span> 多所美国学校；耶鲁接受IB代替</td><td><span class="cross">是</span> 多数美国大学（2026-27：8所常春藤中6所要求）</td><td><span class="cross">是</span> 多数美国大学</td><td><span class="partial">有时</span> 英加澳不需要；美国顶尖可能需要</td><td><span class="partial">有时</span> 多所美国学校接受OSSD免SAT</td></tr>
+<tr><td>需要雅思？</td><td><span class="check">是</span>（6.0-7.5）</td><td><span class="check">是</span>（6.5-7.5）</td><td><span class="check">是</span>（6.0-7.5；部分美国学校接受高考英语）</td><td><span class="check">是</span>（6.0-7.5）</td><td><span class="partial">有时</span> 部分澳洲大学接受ENG4U代替</td></tr>
+<tr><td>美国认可</td><td><span class="check">全部</span>。常春藤38-42+</td><td><span class="check">全部</span>（本土）。常春藤5-8门AP 4-5分</td><td><span class="partial">30+</span>所大学直接接受</td><td><span class="check">多数</span>。顶尖可能仍需SAT</td><td><span class="partial">多所</span>接受；顶尖加强审查</td></tr>
+<tr><td>英国认可</td><td><span class="check">全部</span>。牛剑38-42</td><td><span class="check">是</span>。牛剑3-5门AP满分5</td><td><span class="partial">52所</span>。剑桥：全省前0.1%</td><td><span class="check">全部</span>（本土）。牛剑A*A*A-AAA</td><td><span class="check">是</span>。G5和罗素集团接受</td></tr>
+<tr><td>加拿大认可</td><td><span class="check">全部</span>。28-38+</td><td><span class="check">是</span></td><td><span class="check">是</span>。多大/UBC/麦吉尔要求中国学生提供</td><td><span class="check">全部</span>。BBB-AAA</td><td><span class="check">全部</span>（本土）。OUAC本地通道</td></tr>
+<tr><td>澳洲认可</td><td><span class="check">全部</span>。28-36+</td><td><span class="check">是</span></td><td><span class="check">八大名校中7所</span>（70-85%）</td><td><span class="check">全部</span></td><td><span class="check">全部</span>。ENG4U可代替雅思</td></tr>
+<tr><td>欧洲认可</td><td><span class="check">全部</span>。荷兰28-32</td><td><span class="partial">部分</span>。通常需SAT</td><td><span class="cross">有限</span></td><td><span class="check">是</span>。广泛接受</td><td><span class="partial">部分</span></td></tr>
+<tr><td>GPA加权（美国）</td><td>HL=+1.0（A=5.0，与AP相同）</td><td>AP=+1.0（A=5.0）</td><td>不适用</td><td>因大学而异</td><td>4U/4M可能加权</td></tr>
+<tr><td>大学学分转换</td><td>HL 6-7可获得学分（麦吉尔最多30学分）</td><td>4-5分可在4000+所大学换学分</td><td>无</td><td>部分美国大学可换学分</td><td>有限</td></tr>
+<tr><td>难度</td><td><span class="rating-bar rating-high">很难</span></td><td><span class="rating-bar rating-high">难</span></td><td><span class="rating-bar rating-highest">极难</span></td><td><span class="rating-bar rating-mid">中等偏难</span></td><td><span class="rating-bar rating-low">最轻松</span></td></tr>
+<tr><td>全球灵活性</td><td><span class="check">最高</span></td><td><span class="partial">美国高</span></td><td><span class="partial">中等</span></td><td><span class="check">高</span></td><td><span class="partial">中等</span></td></tr>
+</table>
+
+<h2 id="ib">3. IB 文凭课程</h2>
+<div class="card card-ib">
+  <h3>IB 文凭 <span class="badge" style="background:rgba(37,99,235,0.2);color:var(--ib);border:1px solid var(--ib);">排名 #1 - 最高升学竞争力</span></h3>
+  <p><strong>是什么：</strong>由日内瓦国际文凭组织管理的三年制国际课程（10-12年级，15-18岁）。学生修读6门科目（3门高级水平HL+3门标准水平SL），加上知识论（TOK）、拓展论文（EE）和创造、活动与服务（CAS）。</p>
+  <p><strong>为何排名第一：</strong>IB 文凭是唯一一种让学生仅凭 IB 成绩和雅思考试就能申请全球几乎所有大学的课程体系。多数美国大学不需要 SAT。不需要额外的国家级考试。一种课程，所有目的地。</p>
+  <h3>关键数据</h3>
+  <table class="dimension-table">
+    <tr><th>大学层次</th><th>IB成绩要求</th><th>HL要求</th></tr>
+    <tr><td>牛津 / 剑桥</td><td>38-42</td><td>HL 7,7,6（需特定科目）</td></tr>
+    <tr><td>常春藤 / MIT / 斯坦福</td><td>38-42</td><td>所有科目HL 6-7；SAT可选</td></tr>
+    <tr><td>帝国理工 / UCL / 爱丁堡</td><td>36-38</td><td>HL 6-6-6最低</td></tr>
+    <tr><td>美国Top 20-50（杜克、UCLA、NYU）</td><td>34-38</td><td>相关科目HL 5-6</td></tr>
+    <tr><td>罗素集团（KCL、杜伦、布里斯托）</td><td>32-36</td><td>HL 5-6</td></tr>
+    <tr><td>荷兰（阿姆斯特丹、莱顿、代尔夫特）</td><td>28-33</td><td>工程专业需HL数学+物理</td></tr>
+    <tr><td>麦吉尔 / 多伦多 / UBC</td><td>28-38</td><td>STEM需HL数学+科学</td></tr>
+    <tr><td>全球及格基线</td><td>24（最低文凭）</td><td>全球平均约30</td></tr>
+  </table>
+  <div class="callout callout-blue">
+    <div class="callout-title">SAT优势</div>
+    <p>2026-27学年，耶鲁大学明确允许学生提交IB考试成绩<strong>代替</strong>SAT/ACT。哥伦比亚大学和普林斯顿大学仍为考试可选。哈佛、布朗、达特茅斯和康奈尔要求SAT，但HL成绩优异（6-7分）的IB学生在录取中仍有显著优势，因为IB HL课程在GPA加权方面与AP课程同等对待（HL中A=加权5.0）。</p>
+  </div>
+  <h3>申请任何大学所需</h3>
+  <ul>
+    <li><span class="score-box">IB文凭成绩（预估+最终）</span></li>
+    <li><span class="score-box">雅思 6.0-7.5</span></li>
+    <li><span class="score-box">SAT在多数美国大学<strong>可选</strong></span></li>
+    <li><span class="score-box">无需额外国家级考试</span></li>
+  </ul>
+  <h3>优势</h3>
+  <ul>
+    <li><strong>全球认可：</strong>全球所有主要大学体系均接受</li>
+    <li><strong>多数美国大学免SAT</strong>（考试可选或考试灵活）</li>
+    <li><strong>HL课程=加权GPA：</strong>IB HL课程被视为荣誉/大学水平，与AP课程同样获得+1.0加权</li>
+    <li><strong>全人教育：</strong>TOK、EE和CAS培养研究、批判性思维和社区参与能力，大学明确重视</li>
+    <li><strong>大学学分：</strong>HL 6-7分可在多所大学获得学分（如麦吉尔最多30学分）</li>
+    <li><strong>一种课程，所有目的地：</strong>不同于AP（侧重美国）或A-Level（侧重英国），IB是真正的国际课程</li>
+  </ul>
+  <h3>劣势</h3>
+  <ul>
+    <li><strong>课业繁重：</strong>6门科目+EE+TOK+CAS压力大</li>
+    <li><strong>全有或全无：</strong>不能只选部分科目；必须完成完整文凭</li>
+    <li><strong>费用：</strong>每位学生考试费约$1,200-2,000（因学校而异）</li>
+    <li><strong>可获得性：</strong>并非所有学校都开设IB；需要IBO授权</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">美国 - 所有大学</div>
+    <div class="dest-tag dest-yes">英国 - 所有大学</div>
+    <div class="dest-tag dest-yes">加拿大 - 所有大学</div>
+    <div class="dest-tag dest-yes">澳洲 - 所有大学</div>
+    <div class="dest-tag dest-yes">荷兰 - 所有大学</div>
+    <div class="dest-tag dest-yes">香港 - 所有大学</div>
+    <div class="dest-tag dest-yes">新加坡 - 所有大学</div>
+    <div class="dest-tag dest-yes">德国 - 接受</div>
+  </div>
+</div>
+
+<h2 id="ap">4. AP（美国大学先修课程）</h2>
+<div class="card card-ap">
+  <h3>AP <span class="badge" style="background:rgba(220,38,38,0.2);color:var(--ap);border:1px solid var(--ap);">排名 #2 - 高升学竞争力</span></h3>
+  <p><strong>是什么：</strong>由美国大学理事会管理的项目，提供38个学科的大学水平课程。学生每年5月参加单独的AP考试（1-5分制）。与IB不同，学生可自由选择参加哪些和多少门AP考试。</p>
+  <p><strong>为何排名第二：</strong>AP是美国本土体系，对美国大学申请有最强优势。但多数美国大学要求SAT成绩，且AP在美国以外的认可度不如IB广泛。</p>
+  <h3>关键数据</h3>
+  <table class="dimension-table">
+    <tr><th>大学层次</th><th>所需AP门数</th><th>成绩要求</th><th>还需SAT？</th></tr>
+    <tr><td>常春藤 / MIT / 斯坦福</td><td>7-12门</td><td>多数5分（少量4分可接受）</td><td>是（SAT 1500+）</td></tr>
+    <tr><td>美国Top 20</td><td>5-8门</td><td>4分和5分</td><td>是（SAT 1450+）</td></tr>
+    <tr><td>美国Top 30</td><td>3-5门</td><td>4分和5分</td><td>有时</td></tr>
+    <tr><td>美国Top 50</td><td>3-5门</td><td>3分和4分最低</td><td>建议</td></tr>
+    <tr><td>牛津 / 剑桥</td><td>3-5门</td><td>全部5分</td><td>是（SAT 1450+）</td></tr>
+    <tr><td>英国罗素集团</td><td>3门</td><td>全部4-5分</td><td>建议</td></tr>
+  </table>
+  <div class="callout callout-red">
+    <div class="callout-title">SAT问题</div>
+    <p>2026-27学年，<strong>8所常春藤中6所要求SAT</strong>：哈佛、耶鲁、布朗、达特茅斯、康奈尔和宾大。MIT、加州理工、斯坦福、乔治城和约翰霍普金斯也要求。A-Level不能代替SAT。AP成绩本身不能代替SAT（耶鲁除外，接受AP或IB成绩代替）。这意味着AP学生需要<strong>同时</strong>参加AP考试<strong>和</strong>SAT。</p>
+  </div>
+  <div class="callout callout-yellow">
+    <div class="callout-title">"444555"规则</div>
+    <p>要在美国Top 30大学中有竞争力，学生需要有大量4分和5分。常见简写是"444555"——即6门AP考试中至少三个4分和三个5分。3分是最低及格分但<strong>不足以打动</strong>顶尖大学。</p>
+  </div>
+  <h3>优势</h3>
+  <ul>
+    <li><strong>美国本土体系：</strong>美国大学最自然路径</li>
+    <li><strong>灵活性强：</strong>学生自选科目；无强制完整文凭</li>
+    <li><strong>GPA加权：</strong>AP课程+1.0加权GPA（A=5.0）</li>
+    <li><strong>大学学分：</strong>4-5分可在4000+所大学获得学分</li>
+    <li><strong>科目专精：</strong>可全部选STEM、人文或混合</li>
+    <li><strong>渐进难度：</strong>可10年级从1-2门开始逐步增加</li>
+  </ul>
+  <h3>劣势</h3>
+  <ul>
+    <li><strong>需SAT：</strong>多数美国大学要求SAT（双重负担）</li>
+    <li><strong>国际化程度低：</strong>美国以外不如IB广泛认可</li>
+    <li><strong>无全人框架：</strong>无IB的TOK、EE或CAS等价物</li>
+    <li><strong>数量压力：</strong>常春藤期望7-12门AP</li>
+    <li><strong>须提交所有成绩：</strong>斯坦福和耶鲁（2025）要求提交所有AP成绩</li>
+    <li><strong>费用：</strong>国际生每门约$155；8门约$1,240</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">美国 - 所有大学</div>
+    <div class="dest-tag dest-yes">英国 - 多数（需SAT）</div>
+    <div class="dest-tag dest-yes">加拿大 - 接受</div>
+    <div class="dest-tag dest-yes">澳洲 - 接受</div>
+    <div class="dest-tag dest-partial">荷兰 - 较少</div>
+    <div class="dest-tag dest-partial">欧洲 - 通常需SAT</div>
+    <div class="dest-tag dest-yes">香港 - 接受</div>
+    <div class="dest-tag dest-yes">新加坡 - 接受</div>
+  </div>
+</div>
+
+<h2 id="gaokao">5. 高考</h2>
+<div class="card card-gaokao">
+  <h3>高考 <span class="badge" style="background:rgba(234,88,12,0.2);color:var(--gaokao);border:1px solid var(--gaokao);">排名 #4 - 中等升学竞争力</span></h3>
+  <p><strong>是什么：</strong>中国全国大学入学考试，每年约1300万学生参加。为期2-3天的考试，涵盖语文、数学、英语和一门选考科目。成绩因省份而异，决定中国大学录取。</p>
+  <p><strong>为何排名第四：</strong>高考的国际认可度不断提高，但本质上仍是中国国内考试。多数海外顶尖大学仍要求额外资格（SAT、雅思、预科项目）。</p>
+  <h3>国际认可（2026年）</h3>
+  <table class="dimension-table">
+    <tr><th>国家</th><th>接受高考的大学</th><th>高考外额外要求</th></tr>
+    <tr><td>英国</td><td>52所（2025年39所增加至52所）</td><td>雅思6.0-7.5。剑桥：全省前0.1%+面试。牛津、帝国理工、UCL不接受高考。</td></tr>
+    <tr><td>美国</td><td>30+所</td><td>多数仍需SAT+雅思。部分接受高考英语代替托福。石溪大学：高考英语125/150。</td></tr>
+    <tr><td>加拿大</td><td>顶尖学校要求中国学生提供</td><td>须通过学信网认证。建议：一本线以上。</td></tr>
+    <tr><td>澳洲</td><td>八大名校中7所（除墨尔本）</td><td>总分70-85%。雅思6.5（单项不低于6.0）。</td></tr>
+    <tr><td>欧洲（非英国）</td><td>有限</td><td>主要通过预科/衔接课程</td></tr>
+  </table>
+  <div class="callout callout-red">
+    <div class="callout-title">剑桥的现实</div>
+    <p>剑桥大学接受高考成绩，但要求学生在<strong>全省排名前0.1%</strong>。在河南这样有约130万考生的省份，意味着大约前1300名。学生还须参加面试并可能需要额外学科考试。每年全球极少学生能达到这一标准。</p>
+  </div>
+  <h3>优势</h3>
+  <ul>
+    <li><strong>免费：</strong>无学费；中国学校必修</li>
+    <li><strong>国内通道：</strong>中国大学必需（备选方案）</li>
+    <li><strong>认可度增长：</strong>30+国家接受高考成绩</li>
+    <li><strong>双保险：</strong>可同时申请中国和海外大学</li>
+  </ul>
+  <h3>劣势</h3>
+  <ul>
+    <li><strong>一考定终身：</strong>一次考试决定一切</li>
+    <li><strong>省份差异：</strong>同分在不同省意义不同</li>
+    <li><strong>仍需雅思：</strong>海外申请必需要</li>
+    <li><strong>常需SAT：</strong>多数美国大学还需SAT</li>
+    <li><strong>牛津/帝国理工/UCL不接受</strong></li>
+    <li><strong>竞争极其激烈：</strong>1300万考生</li>
+    <li><strong>无GPA/成绩单：</strong>美国综合录取看重持续记录</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">中国 - 所有大学</div>
+    <div class="dest-tag dest-partial">英国 - 52所（不含牛津/帝国理工/UCL）</div>
+    <div class="dest-tag dest-partial">美国 - 30+所（多数仍需SAT）</div>
+    <div class="dest-tag dest-yes">加拿大 - 顶尖大学</div>
+    <div class="dest-tag dest-yes">澳洲 - 八大名校中7所</div>
+    <div class="dest-tag dest-no">欧洲 - 多为预科</div>
+    <div class="dest-tag dest-no">香港 - 不接受</div>
+  </div>
+</div>
+
+<h2 id="alevel">6. A-Level（英国课程）</h2>
+<div class="card card-alevel">
+  <h3>A-Level <span class="badge" style="background:rgba(124,58,237,0.2);color:var(--alevel);border:1px solid var(--alevel);">排名 #3 - 高升学竞争力</span></h3>
+  <p><strong>是什么：</strong>英国大学预科资格，学制两年（16-18岁）。学生专修3门科目（可选4门），第二年末通过期末考试评估。成绩从A*（最高）到E。</p>
+  <p><strong>为何排名第三：</strong>A-Level是英国本土体系，对英国大学申请有最强优势。英加澳不需要SAT。仅需3门科目，可以深度专精。</p>
+  <h3>关键数据</h3>
+  <table class="dimension-table">
+    <tr><th>大学层次</th><th>A-Level成绩</th><th>雅思</th><th>需SAT？</th></tr>
+    <tr><td>牛津 / 剑桥</td><td>A*A*A - A*AA</td><td>7.5（单项不低于7.0）</td><td>否（英国）</td></tr>
+    <tr><td>帝国理工 / LSE / UCL</td><td>A*AA - AAA</td><td>7.0（最低6.5）</td><td>否（英国）</td></tr>
+    <tr><td>罗素集团</td><td>AAA - AAB</td><td>6.5</td><td>否</td></tr>
+    <tr><td>其他英国大学</td><td>BBB - CCC</td><td>6.0</td><td>否</td></tr>
+    <tr><td>美国顶尖</td><td>AAA - A*A*A</td><td>7.0</td><td>有时</td></tr>
+    <tr><td>加拿大（多大、麦吉尔）</td><td>BBB - AAA</td><td>6.5</td><td>否</td></tr>
+    <tr><td>澳洲八大名校</td><td>BBB - AAB</td><td>6.5</td><td>否</td></tr>
+  </table>
+  <div class="callout callout-green">
+    <div class="callout-title">"3门科目"优势</div>
+    <p>A-Level学生只需修3门科目，专门与目标大学课程对齐。牛津确认："无论你修多少门，通常只基于3门A-Level发录取。"剑桥："我们的录取通常基于3门A-Level。"英国大学标准入学要求是<strong>3门A-Level及格</strong>。</p>
+  </div>
+  <h3>优势</h3>
+  <ul>
+    <li><strong>英国本土体系：</strong>直通所有英国大学包括牛剑</li>
+    <li><strong>英加澳免SAT</strong></li>
+    <li><strong>深度专精：</strong>仅3门科目，学得很深</li>
+    <li><strong>明确的成绩要求：</strong>大学指定精确成绩（如"A*AA"）</li>
+    <li><strong>有条件录取：</strong>英国体制告知你确切需要什么成绩</li>
+    <li><strong>课业量低于IB：</strong>3门+考试 vs 6门+EE+TOK+CAS</li>
+  </ul>
+  <h3>劣势</h3>
+  <ul>
+    <li><strong>美国友好度低：</strong>部分美国顶尖仍需SAT</li>
+    <li><strong>专业化过窄：</strong>仅3门科目；不如IB全面</li>
+    <li><strong>一次性期末考试：</strong>所有成绩由13年级期末考试决定</li>
+    <li><strong>A-Level不能代替SAT</strong>（不像IB在考试灵活学校可以）</li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">英国 - 所有（本土体系）</div>
+    <div class="dest-tag dest-partial">美国 - 多数；可能需SAT</div>
+    <div class="dest-tag dest-yes">加拿大 - 所有</div>
+    <div class="dest-tag dest-yes">澳洲 - 所有</div>
+    <div class="dest-tag dest-yes">荷兰 - 接受</div>
+    <div class="dest-tag dest-yes">香港 - 所有</div>
+    <div class="dest-tag dest-yes">新加坡 - 所有</div>
+    <div class="dest-tag dest-yes">欧洲 - 广泛接受</div>
+  </div>
+</div>
+
+<h2 id="ossd">7. OSSD（安大略省高中文凭）</h2>
+<div class="card card-ossd">
+  <h3>OSSD <span class="badge" style="background:rgba(5,150,105,0.2);color:var(--ossd);border:1px solid var(--ossd);">排名 #5 - 中等升学竞争力</span></h3>
+  <p><strong>是什么：</strong>安大略省高中文凭，加拿大高中毕业资格。学生4年修满30学分，完成40小时社区服务，通过OSSLT素养测试。大学录取基于6门12年级U/M课程的平均分。</p>
+  <p><strong>为何排名第五：</strong>OSSD是最轻松的课程体系（无一考定终身），加拿大大学100%接受且享有本地生待遇。但美国顶尖大学认可度最低。</p>
+  <h3>关键数据</h3>
+  <table class="dimension-table">
+    <tr><th>要求</th><th>详情</th></tr>
+    <tr><td>总学分</td><td>30（18必修+12选修）</td></tr>
+    <tr><td>12年级U/M课程</td><td>6门（含ENG4U英语）</td></tr>
+    <tr><td>社区服务</td><td>至少40小时</td></tr>
+    <tr><td>素养测试</td><td>OSSLT</td></tr>
+    <tr><td>多大竞争性专业</td><td>6门12年级U/M均分88-92%+</td></tr>
+    <tr><td>滑铁卢工程</td><td>均分88-93%+</td></tr>
+  </table>
+  <div class="callout callout-green">
+    <div class="callout-title">OUAC本地生优势</div>
+    <p>在安大略省注册学校（持有有效BSID号码）就读的学生通过<strong>OUAC本地生通道</strong>申请，与安大略省本地学生竞争同一名额池。关键原则：<strong>通道由注册状态决定，而非国籍</strong>。中国护照持有人在安大略省注册学校就读可获得本地生待遇。</p>
+  </div>
+  <h3>优势</h3>
+  <ul>
+    <li><strong>最轻松的课程：</strong>无一次性考试；持续评估</li>
+    <li><strong>加拿大本地优势：</strong>OUAC本地通道；与安大略省居民同一池</li>
+    <li><strong>ENG4U可代替雅思：</strong>部分澳洲大学接受12年级英语</li>
+    <li><strong>灵活节奏：</strong>可重修课程；有在线选项</li>
+  </ul>
+  <h3>劣势</h3>
+  <ul>
+    <li><strong>美国顶尖认可度最低</strong></li>
+    <li><strong>分数膨胀担忧：</strong>部分私立/在线机构损害了OSSD声誉</li>
+    <li><strong>来源审查：</strong>大学现在直接向发证学校核实</li>
+    <li><strong>竞争性美国大学可能仍需SAT</strong></li>
+  </ul>
+  <div class="destinations">
+    <div class="dest-tag dest-yes">加拿大 - 所有（本土）</div>
+    <div class="dest-tag dest-yes">英国 - G5+罗素集团</div>
+    <div class="dest-tag dest-yes">澳洲 - 所有八大名校</div>
+    <div class="dest-tag dest-partial">美国 - 多所；SAT视情况</div>
+    <div class="dest-tag dest-partial">欧洲 - 有限</div>
+    <div class="dest-tag dest-yes">香港 - 接受</div>
+  </div>
+</div>
+
+<h2 id="deep-dive">8. 深度对比：多维度分析</h2>
+<h3>8.1 标化考试：还需要什么？</h3>
+<table class="dimension-table">
+  <tr><th>课程体系</th><th>SAT/ACT</th><th>雅思/托福</th><th>总考试负担</th></tr>
+  <tr><td>IB文凭</td><td><span class="partial">可选</span></td><td><span class="check">是</span>（6.0-7.5）</td><td><strong>最低</strong> - 仅IB+雅思</td></tr>
+  <tr><td>AP</td><td><span class="cross">是</span>（8所常春藤6所要求）</td><td><span class="check">是</span>（6.5-7.5）</td><td><strong>最高</strong> - AP+SAT+雅思</td></tr>
+  <tr><td>高考</td><td><span class="cross">美国通常需要</span></td><td><span class="check">是</span>（6.0-7.5）</td><td><strong>高</strong> - 高考+SAT+雅思</td></tr>
+  <tr><td>A-Level</td><td><span class="partial">有时</span>（仅美国）</td><td><span class="check">是</span>（6.0-7.5）</td><td><strong>低</strong> - A-Level+雅思（去美国加SAT）</td></tr>
+  <tr><td>OSSD</td><td><span class="partial">有时</span></td><td><span class="partial">有时</span></td><td><strong>中低</strong></td></tr>
+</table>
+
+<h3>8.2 竞争性分数门槛（并列对比）</h3>
+<table class="dimension-table">
+  <tr><th>目标</th><th>IB分数</th><th>AP成绩</th><th>A-Level</th><th>高考</th><th>OSSD</th></tr>
+  <tr><td>牛剑</td><td>38-42（HL 776）</td><td>3-5门AP全5+SAT</td><td>A*A*A</td><td>全省前0.1%</td><td>90-95%+</td></tr>
+  <tr><td>常春藤</td><td>38-42（SAT可选）</td><td>7-12门AP多数5+SAT 1500+</td><td>A*A*A+SAT通常需要</td><td>通常不接受</td><td>92-95%+ + SAT</td></tr>
+  <tr><td>UCL/帝国理工</td><td>36-38</td><td>3门AP 5+SAT</td><td>A*AA</td><td>不接受</td><td>85-90%+</td></tr>
+  <tr><td>美国Top 20-30</td><td>34-38</td><td>5-8门AP 4-5+SAT</td><td>AAA+SAT</td><td>通常不接受</td><td>88-92%+ + SAT</td></tr>
+  <tr><td>英国罗素集团</td><td>32-36</td><td>3门AP 4-5</td><td>AAB-BBB</td><td>75-85%+雅思</td><td>80-85%+</td></tr>
+  <tr><td>加拿大顶尖</td><td>28-38</td><td>3-5门AP 4-5</td><td>BBB-AAA</td><td>一本线以上</td><td>80-92%+（本地通道）</td></tr>
+  <tr><td>澳洲八大名校</td><td>28-36+</td><td>3门AP 3-5</td><td>BBB-AAB</td><td>70-85%</td><td>80-88%+</td></tr>
+  <tr><td>荷兰</td><td>28-32</td><td>3门AP+SAT</td><td>BBB-AAB</td><td>通常不接受</td><td>75-80%+</td></tr>
+</table>
+
+<h2 id="destinations">9. 按目标国家对比</h2>
+<h3>9.1 英国</h3>
+<table class="dimension-table">
+  <tr><th>课程体系</th><th>最佳选择？</th><th>说明</th></tr>
+  <tr><td>A-Level</td><td><span class="check">最佳</span>（本土体系）</td><td>直通车；免SAT；仅3门科目</td></tr>
+  <tr><td>IB</td><td><span class="check">优秀</span></td><td>牛剑38-42；所有大学接受</td></tr>
+  <tr><td>AP</td><td><span class="partial">好</span></td><td>需SAT；牛剑3-5门AP满分5</td></tr>
+  <tr><td>OSSD</td><td><span class="partial">好</span></td><td>G5/罗素集团直接接受</td></tr>
+  <tr><td>高考</td><td><span class="cross">有限</span></td><td>52所；不含牛津/帝国理工/UCL；剑桥前0.1%</td></tr>
+</table>
+<h3>9.2 美国</h3>
+<table class="dimension-table">
+  <tr><th>课程体系</th><th>最佳选择？</th><th>说明</th></tr>
+  <tr><td>AP</td><td><span class="check">最佳</span>（本土体系）</td><td>最自然路径；但需SAT；常春藤7-12门AP</td></tr>
+  <tr><td>IB</td><td><span class="check">优秀</span></td><td>多所免SAT；HL=加权GPA；常春藤38-42</td></tr>
+  <tr><td>A-Level</td><td><span class="partial">好</span></td><td>接受但顶尖可能需SAT</td></tr>
+  <tr><td>OSSD</td><td><span class="partial">中等</span></td><td>多所接受；顶尖审查来源</td></tr>
+  <tr><td>高考</td><td><span class="cross">有限</span></td><td>30+所；多数仍需SAT</td></tr>
+</table>
+<h3>9.3 加拿大</h3>
+<table class="dimension-table">
+  <tr><th>课程体系</th><th>最佳选择？</th><th>说明</th></tr>
+  <tr><td>OSSD</td><td><span class="check">最佳</span>（本土体系）</td><td>OUAC本地通道；与安大略省学生同一池</td></tr>
+  <tr><td>IB</td><td><span class="check">优秀</span></td><td>28-38；所有大学接受</td></tr>
+  <tr><td>A-Level</td><td><span class="check">优秀</span></td><td>BBB-AAA；免SAT</td></tr>
+  <tr><td>AP</td><td><span class="check">好</span></td><td>作为高级课程接受</td></tr>
+  <tr><td>高考</td><td><span class="check">接受</span></td><td>多大/UBC/麦吉尔要求中国学生提供</td></tr>
+</table>
+<h3>9.4 澳大利亚</h3>
+<table class="dimension-table">
+  <tr><th>课程体系</th><th>最佳选择？</th><th>说明</th></tr>
+  <tr><td>IB</td><td><span class="check">优秀</span></td><td>28-36+；所有大学</td></tr>
+  <tr><td>A-Level</td><td><span class="check">优秀</span></td><td>所有大学；免SAT</td></tr>
+  <tr><td>OSSD</td><td><span class="check">好</span></td><td>ENG4U可代替雅思</td></tr>
+  <tr><td>高考</td><td><span class="check">好</span></td><td>八大名校中7所接受（除墨尔本）</td></tr>
+  <tr><td>AP</td><td><span class="partial">中等</span></td><td>接受但不常见</td></tr>
+</table>
+
+<h2 id="ib-score-map">10. IB 分数与大学对应关系</h2>
+<p>以下对照表展示了不同IB文凭分数所能申请到的大学层次。数据来自我校2025年家长招生宣讲会，展示了真实录取结果。IB文凭满分45分（6门科目42分+TOK/EE奖励3分）。</p>
+
+<div class="card card-ib" style="border-left: 4px solid var(--ib);">
+  <h3 style="color: var(--ib);">IB 26/45（57%）- 全球Top 100大学</h3>
+  <p>即使IB分数仅为26分（刚过24分及格线），学生仍可进入全球Top 100大学：</p>
+  <table class="dimension-table">
+    <tr><th>全球排名</th><th>大学</th><th>国家</th><th>国内排名</th></tr>
+    <tr><td>#54</td><td>布里斯托大学</td><td>英国</td><td>英国第9</td></tr>
+    <tr><td>#60</td><td>马来亚大学</td><td>马来西亚</td><td>马来西亚第1</td></tr>
+    <tr><td>#65</td><td>奥克兰大学</td><td>新西兰</td><td>新西兰第1</td></tr>
+    <tr><td>#75</td><td>隆德大学</td><td>瑞典</td><td>瑞典第2</td></tr>
+    <tr><td>#80</td><td>伯明翰大学</td><td>英国</td><td>英国第12</td></tr>
+    <tr><td>#82</td><td>利兹大学</td><td>英国</td><td>英国第14</td></tr>
+    <tr><td>#82</td><td>阿德莱德大学</td><td>澳大利亚</td><td>澳洲第8</td></tr>
+    <tr><td>#89</td><td>杜伦大学</td><td>英国</td><td>英国第15</td></tr>
+    <tr><td>#96</td><td>阿尔伯塔大学</td><td>加拿大</td><td>加拿大第4</td></tr>
+  </table>
+</div>
+
+<div class="card card-ib" style="border-left: 4px solid #3b82f6;">
+  <h3 style="color: #3b82f6;">IB 34/45（75%）- 全球Top 50大学</h3>
+  <p>34分打开全球Top 50大学之门，覆盖6个国家：</p>
+  <table class="dimension-table">
+    <tr><th>全球排名</th><th>大学</th><th>国家</th><th>国内排名</th></tr>
+    <tr><td>#25</td><td>多伦多大学</td><td>加拿大</td><td>加拿大第1</td></tr>
+    <tr><td>#27</td><td>爱丁堡大学</td><td>英国</td><td>英国第5</td></tr>
+    <tr><td>#29</td><td>麦吉尔大学</td><td>加拿大</td><td>加拿大第2</td></tr>
+    <tr><td>#30</td><td>澳大利亚国立大学</td><td>澳大利亚</td><td>澳洲第4</td></tr>
+    <tr><td>#34</td><td>曼彻斯特大学</td><td>英国</td><td>英国第6</td></tr>
+    <tr><td>#37</td><td>莫纳什大学</td><td>澳大利亚</td><td>澳洲第5</td></tr>
+    <tr><td>#38</td><td>英属哥伦比亚大学</td><td>加拿大</td><td>加拿大第2</td></tr>
+    <tr><td>#40</td><td>昆士兰大学</td><td>澳大利亚</td><td>澳洲第6</td></tr>
+    <tr><td>#40</td><td>伦敦国王学院</td><td>英国</td><td>英国第7</td></tr>
+    <tr><td>#56</td><td>延世大学</td><td>韩国</td><td>韩国第3</td></tr>
+  </table>
+</div>
+
+<div class="card card-ib" style="border-left: 4px solid #6366f1;">
+  <h3 style="color: #6366f1;">IB 38/45（84%）- 全球Top 25大学</h3>
+  <p>38分让学生进入全球Top 25大学，包括英国G5和澳洲八大名校：</p>
+  <table class="dimension-table">
+    <tr><th>全球排名</th><th>大学</th><th>国家</th><th>国内排名</th></tr>
+    <tr><td>#2</td><td>帝国理工学院</td><td>英国</td><td>英国第1</td></tr>
+    <tr><td>#9</td><td>伦敦大学学院（UCL）</td><td>英国</td><td>英国第4</td></tr>
+    <tr><td>#13</td><td>墨尔本大学</td><td>澳大利亚</td><td>澳洲第1</td></tr>
+    <tr><td>#17</td><td>香港大学（HKU）</td><td>香港</td><td>香港第1</td></tr>
+    <tr><td>#18</td><td>悉尼大学</td><td>澳大利亚</td><td>澳洲第2</td></tr>
+    <tr><td>#19</td><td>新南威尔士大学</td><td>澳大利亚</td><td>澳洲第3</td></tr>
+    <tr><td>#25</td><td>多伦多大学</td><td>加拿大</td><td>加拿大第1</td></tr>
+  </table>
+</div>
+
+<div class="card card-ib" style="border-left: 4px solid var(--gold);">
+  <h3 style="color: var(--gold);">IB 42/45（93%）- 全球Top 10大学</h3>
+  <p>42分让学生达到全球顶尖层次。在这个水平：</p>
+  <ul>
+    <li><strong>美国Top 10：</strong>需配合SAT+课外活动一起申请</li>
+    <li><strong>牛津 & 剑桥：</strong>可直接用IB成绩申请（通常HL 7,7,7）</li>
+    <li><strong>新加坡国立大学（NUS）：</strong>接受直接申请</li>
+  </ul>
+  <div class="callout callout-gold" style="margin-top: 12px;">
+    <div class="callout-title">美国顶尖大学重要提示</div>
+    <p>即使IB 42/45，美国Top 10大学（哈佛、MIT、斯坦福、普林斯顿等）通常仍需SAT成绩和强课外活动。IB本身很强，但美国综合录取考量多方面因素。耶鲁是例外——接受IB成绩代替SAT。</p>
+  </div>
+</div>
+
+<div class="callout callout-blue">
+  <div class="callout-title">给家长的关键信息</div>
+  <p>看这个递进：学生仅考<strong>26/45</strong>（刚及格）就能进入布里斯托或奥克兰等Top 100大学。<strong>34/45</strong>（不错的分数但不出众），多伦多、爱丁堡、麦吉尔等Top 50大学就在射程之内。<strong>38/45</strong>，全球Top 25的大门打开——包括帝国理工（全球#2）和港大。这就是IB文凭的力量：每个分数段对应一个清晰的大学层次，即使中等分数也能解锁全球优秀大学。</p>
+</div>
+
+<h2 id="timeline">11. 时间线对比</h2>
+<table class="dimension-table">
+  <tr><th>年级</th><th>IB</th><th>AP</th><th>A-Level</th><th>OSSD</th><th>高考</th></tr>
+  <tr><td>9年级</td><td>Pre-IB/MYP</td><td>可选：1-2门AP</td><td>IGCSE/GCSE</td><td>9年级学分</td><td>常规课程</td></tr>
+  <tr><td>10年级</td><td>IB第一年开始</td><td>1-3门AP</td><td>IGCSE/GCSE考试</td><td>10年级学分</td><td>常规课程</td></tr>
+  <tr><td>11年级</td><td>IB第二年</td><td>3-5门AP（高峰年）</td><td>AS-Level考试</td><td>11年级学分</td><td>强化备考</td></tr>
+  <tr><td>12年级</td><td>IB第三年+期末考试（5月）</td><td>3-5门AP+SAT</td><td>A2考试（5/6月）</td><td>6门12年级U/M课程</td><td>高考（6月）</td></tr>
+  <tr><td>出成绩</td><td>7月（考试后）</td><td>7月（5月考试后）</td><td>8月</td><td>持续（无统一出榜日）</td><td>6月（2-3周内）</td></tr>
+  <tr><td>大学申请</td><td>10月-1月提交预估分</td><td>SAT+AP成绩+成绩单</td><td>10月通过UCAS提交预估分</td><td>12年级期中成绩（OUAC）</td><td>高考成绩出后（6-7月）</td></tr>
+</table>
+
+<div class="callout callout-gold">
+  <div class="callout-title">预估分制度（IB和A-Level）</div>
+  <p>IB和A-Level都使用<strong>预估分</strong>申请大学。老师在10月-1月提交预估成绩，在5月期末考试之前。英国大学基于预估分发出"有条件录取"（如"IB 36，HL化学6分"）。如果学生在7/8月成绩公布时达到条件，录取即确认。这一制度让学生在期末考试前就能获得录取通知。</p>
+</div>
+
+<h2 id="bottom-line">12. 给家长的最终建议</h2>
+<div class="bottom-line">
+  <h2>我的孩子应该选什么？</h2>
+  <div style="margin-top: 20px;">
+    <h3 style="color: #6fcf97;">如果想要最大灵活性（孩子还没决定去哪个国家）：</h3>
+    <p><strong>选IB。</strong>一种课程就能打开所有国家的大门，额外只需雅思。多数美国大学不需要SAT。HL课程与AP同样的GPA加权。全人教育框架（TOK、EE、CAS）被全球招生官重视。</p>
+  </div>
+  <div style="margin-top: 20px;">
+    <h3 style="color: #58a6ff;">如果孩子确定去美国：</h3>
+    <p><strong>选AP+SAT。</strong>这是美国本土体系。但IB同样强——HL课程与AP同等GPA加权，许多美国大学对IB学生免SAT。IB和AP的选择取决于学习风格：AP灵活且按科目选；IB结构化且全人化。</p>
+  </div>
+  <div style="margin-top: 20px;">
+    <h3 style="color: #c7a8e8;">如果孩子确定去英国：</h3>
+    <p><strong>选A-Level或IB。</strong>A-Level是英国本土体系，只需3门科目。IB同样被接受（牛剑38-42）。两者都使用预估分和UCAS有条件录取制度。两者对英国都很好。</p>
+  </div>
+  <div style="margin-top: 20px;">
+    <h3 style="color: #6fcf97;">如果孩子确定去加拿大：</h3>
+    <p><strong>选OSSD或IB。</strong>OSSD通过OUAC获得本地生待遇。IB被所有加拿大大学接受（28-38+）。如果特别目标是多大、UBC或麦吉尔，OSSD的本地通道是显著优势。</p>
+  </div>
+  <div style="margin-top: 20px;">
+    <h3 style="color: #e8c75a;">如果孩子想保留中国大学作为备选：</h3>
+    <p><strong>中国大学必需高考</strong>，所以这不是非此即彼的决定。有些学生同时参加高考和国际课程（IB/AP/A-Level），但这极其繁重。更常见的做法是：要么走高考路线（海外申请为辅），要么走国际课程路线（放弃中国大学通道）。</p>
+  </div>
+  <div style="margin-top: 20px;">
+    <h3 style="color: #e88080;">如果孩子想要最轻松的路径：</h3>
+    <p><strong>选OSSD。</strong>无一考定终身。基于平时成绩评估。加拿大本地生通道。但注意：这是美国顶尖认可度最低的课程，部分大学现在对私立/在线学校的OSSD成绩单审查更严格。</p>
+  </div>
+  <div style="margin-top: 20px;">
+    <h3 style="color: var(--gold);">对于想要保留选择余地的初中家长，总体赢家：</h3>
+    <p style="font-size: 1.15em;"><strong>IB文凭。</strong>它是唯一一种让孩子仅凭IB成绩+雅思就能申请全球几乎所有大学的课程。多数美国大学不需要SAT。HL科目在GPA方面被视为大学水平。全人教育培养大学明确重视的能力。确实有挑战性——但它以最少的额外要求打开最多的门。</p>
+  </div>
+</div>
+
+<h2 id="glossary">13. 重要术语表</h2>
+<table class="dimension-table">
+  <tr><th>术语</th><th>含义</th></tr>
+  <tr><td><strong>ATAR</strong></td><td>澳洲高等教育录取排名（0-99.95）。澳洲大学用于本地生录取的排名分数。IB成绩可换算为ATAR等效分数（如IB 30 ≈ ATAR 86.5）。</td></tr>
+  <tr><td><strong>BSID</strong></td><td>学校认证编号。安大略省教育部对受监管学校的识别编号。持有有效BSID决定学生能否获得OUAC本地生待遇。</td></tr>
+  <tr><td><strong>CAS</strong></td><td>创造、活动与服务。IB文凭的社区参与和课外活动要求。</td></tr>
+  <tr><td><strong>EE</strong></td><td>拓展论文。IB文凭必修的4000字独立研究论文。</td></tr>
+  <tr><td><strong>ENG4U</strong></td><td>12年级大学预备英语（安大略省）。部分澳洲大学接受ENG4U代替雅思成绩。</td></tr>
+  <tr><td><strong>G5</strong></td><td>英国五所精英大学：牛津、剑桥、帝国理工、LSE和UCL。</td></tr>
+  <tr><td><strong>八大名校</strong></td><td>澳洲八所顶尖研究型大学：墨尔本、悉尼、新南威尔士、澳国立、莫纳什、昆士兰、阿德莱德和西澳大学。</td></tr>
+  <tr><td><strong>HL（高级水平）</strong></td><td>IB科目中较高难度的层次（每生修3门）。HL课程获得+1.0 GPA加权（与AP相同），6-7分可获大学学分。</td></tr>
+  <tr><td><strong>雅思（IELTS）</strong></td><td>国际英语语言测试系统。非英语母语者申请海外大学时最广泛接受的英语水平考试。满分9.0。</td></tr>
+  <tr><td><strong>OUAC</strong></td><td>安大略省大学申请中心。安大略省大学的统一申请平台。在安大略省受监管学校就读的学生通过本地生通道申请。</td></tr>
+  <tr><td><strong>OSSLT</strong></td><td>安大略省高中素养测试。OSSD毕业要求的标准化素养考试。</td></tr>
+  <tr><td><strong>OSSD</strong></td><td>安大略省高中文凭。加拿大安大略省高中毕业资格，基于持续课程评估而非一次性期末考试。</td></tr>
+  <tr><td><strong>罗素集团</strong></td><td>英国24所领先研究型大学组成的联盟，包括牛津、剑桥、帝国理工、UCL、LSE、爱丁堡、曼彻斯特等。</td></tr>
+  <tr><td><strong>SAT</strong></td><td>学术评估考试。多数美国大学要求的标准化考试（满分1600）。IB学生在许多大学可免除。</td></tr>
+  <tr><td><strong>SL（标准水平）</strong></td><td>IB科目中标准难度的层次（每生修3门），难度低于HL。</td></tr>
+  <tr><td><strong>TOK</strong></td><td>知识论。IB文凭的批判性思维和认识论课程。</td></tr>
+  <tr><td><strong>U/M课程</strong></td><td>安大略省12年级大学/混合预备课程。6门U/M课程的平均分决定大学录取。</td></tr>
+  <tr><td><strong>UCAS</strong></td><td>英国大学和学院招生服务中心。英国大学的统一申请平台。</td></tr>
+</table>
+
+<h2 id="sources">14. 参考来源</h2>
+<div style="font-size: 0.85em; color: var(--dim);">
+<ul>
+  <li><a href="https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/ib">麦吉尔大学 - IB录取要求</a></li>
+  <li><a href="https://www.edualist.com/en/blog/ib-diploma-university-requirements/">Edualist - IB文凭大学申请2026：各国分数门槛</a></li>
+  <li><a href="https://www.brickstostone.com/faq">Bricks to Stone - 大学录取FAQ（2026-2027 SAT/ACT要求）</a></li>
+  <li><a href="https://college-council.com/en/blog/ap-exams-guide-international-students-uk-ireland-2026">College Council - AP考试国际生完全指南2026</a></li>
+  <li><a href="https://qiantum.xdf.cn/answer/7940771.shtml">新东方 - AP考试重要性与课程难度（2026）</a></li>
+  <li><a href="https://www.edushaale.com/post/how-many-ap-exams-should-you-take">EduShaale - 应该考多少门AP？</a></li>
+  <li><a href="https://liuxue.xdf.cn/blog/blog_7967403.shtml">新东方 - 高考留学路径（2026）</a></li>
+  <li><a href="https://qiantum.xdf.cn/news/hangzhou_8028483.shtml">新东方 - 高考直录各国分数要求（2026）</a></li>
+  <li><a href="https://www.stonybrookuniversity.cn/en/undergraduate/guide">石溪大学 - 申请要求（接受高考英语）</a></li>
+  <li><a href="https://www.campusquant.com/guides/uk-entry-requirements/">CampusQuant - 英国大学入学要求详解</a></li>
+  <li><a href="https://ibos.school/how-many-a-levels-do-universities-really-expect">iBOS - 大学到底期望几门A-Level？</a></li>
+  <li><a href="https://www.leadingtuition.co.uk/blog/three-or-four-a-levels">Leading Tuition - 三门还是四门A-Level？（2026-27入学）</a></li>
+  <li><a href="https://www.cambridgeinternational.org/images/255120-cambridge-international-as-and-a-level-factsheet-english.pdf">剑桥国际 - A-Level大学指南</a></li>
+  <li><a href="https://ielts.xdf.cn/202610/15436796.html">新东方 - OSSD认可度：加拿大、英国、澳洲（2026）</a></li>
+  <li><a href="https://canadianvirtualschool.ca/online-ossd-accepted-by-canadian-universities/">Canadian Virtual School - OSSD被加拿大大学接受</a></li>
+  <li><a href="https://unilink.org.uk/posts/2026-05-29-g5-university-admissions-2026-international-students/">UNILINK - G5大学2026国际生录取</a></li>
+  <li><a href="https://num8ers.com/guides/ib-grades-to-gpa-conversion-guide/">NUM8ERS - IB成绩转GPA指南（2026）</a></li>
+  <li><a href="https://lanterna.com/resources/top-us-universities-ib-recognition-2026-guide">Lanterna - 美国顶尖大学IB认可度2026指南</a></li>
+  <li><a href="https://qiantum.xdf.cn/news/hangzhou_7959899.shtml">新东方 - 从英国学校申请美/加/新（2026）</a></li>
+  <li><a href="https://www.youfuliuxue.com/mbsy/34774.html">YouFu LiuXue - 美国大学加权GPA指南（2026）</a></li>
+  <li><a href="https://www.connectprep.com/international-students-applying-to-us-colleges/">ConnectPrep - 国际生申请美国大学（2026-2027）</a></li>
+</ul>
+</div>
+
+<div class="disclaimer">
+  <p><strong>免责声明：</strong>本页面仅供参考，基于2026年10月公开可查的大学录取页面和教育咨询机构信息整理。录取要求频繁变更。在做出课程选择决定前，请务必直接向每所目标大学的官方招生网站核实当前要求。"升学竞争力排名"是基于接受广度、额外考试数量和GPA加权优势的编辑评估——并非官方指标。</p>
+</div>
+
+</body>
+</html>

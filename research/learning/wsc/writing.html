@@ -1,0 +1,684 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WSC Collaborative Writing Strategy — TLDR for Teams</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg:          #0a1628;
+      --bg-elev:     #11233d;
+      --bg-card:     #14273f;
+      --border:      #1f3553;
+      --border-soft: #1a2c47;
+      --text:        #e6edf3;
+      --text-muted:  #8b9bb4;
+      --text-dim:    #5e7290;
+      --gold:        #d4a84b;
+      --gold-soft:   rgba(212, 168, 75, 0.12);
+      --gold-border: rgba(212, 168, 75, 0.35);
+      --teal:        #00d4aa;
+      --teal-soft:   rgba(0, 212, 170, 0.1);
+      --red:         #f85149;
+      --red-soft:    rgba(248, 81, 73, 0.1);
+      --purple:      #a371f7;
+      --purple-soft: rgba(163, 113, 247, 0.1);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .back-link {
+      display: inline-block; color: var(--text-muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 2rem;
+      border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .hero {
+      background: linear-gradient(135deg, #0d1f3a 0%, #14273f 100%);
+      border: 1px solid var(--gold-border); border-radius: 10px;
+      padding: 2.5rem; margin-bottom: 2.5rem; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--teal));
+    }
+    .hero-tag { color: var(--gold); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { font-size: 2.4rem; font-weight: 800; color: var(--text); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 65ch; }
+
+    .tldr {
+      background: var(--bg-elev); border-left: 4px solid var(--gold);
+      border-radius: 0 8px 8px 0; padding: 1.5rem 2rem; margin-bottom: 3rem;
+    }
+    .tldr h2 { font-size: 0.8rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1rem; }
+    .tldr ul { list-style: none; }
+    .tldr li { position: relative; padding-left: 1.5rem; margin-bottom: 0.6rem; color: var(--text); font-size: 0.95rem; }
+    .tldr li::before { content: '\2192'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+
+    h2.section { font-size: 1.5rem; font-weight: 700; color: var(--gold); margin-top: 3rem; margin-bottom: 1.25rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 1.1rem; font-weight: 600; color: var(--text); margin-top: 1.75rem; margin-bottom: 0.75rem; }
+    p { margin-bottom: 1rem; color: var(--text-muted); }
+    strong { color: var(--text); }
+    a { color: var(--gold); text-decoration: none; border-bottom: 1px dotted var(--gold-border); }
+    a:hover { border-bottom-style: solid; }
+
+    .format-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0; }
+    .format-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; }
+    .format-item .label { font-size: 0.7rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+    .format-item .value { font-size: 1.15rem; font-weight: 700; color: var(--gold); }
+    .format-item .detail { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .scoring-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+    .scoring-table th { background: var(--bg-elev); color: var(--gold); font-weight: 600; text-align: left; padding: 0.75rem 1rem; border-bottom: 2px solid var(--gold-border); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .scoring-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border-soft); color: var(--text-muted); }
+    .scoring-table td:first-child { color: var(--text); font-weight: 600; }
+    .scoring-table td .scale { display: inline-block; background: var(--gold-soft); color: var(--gold); padding: 0.15rem 0.5rem; border-radius: 3px; font-size: 0.78rem; font-weight: 600; font-family: 'SF Mono', Monaco, monospace; }
+
+    .callout { border-radius: 8px; padding: 1.25rem 1.75rem; margin: 1.5rem 0; }
+    .callout-teal { background: var(--teal-soft); border-left: 3px solid var(--teal); }
+    .callout-red { background: var(--red-soft); border-left: 3px solid var(--red); }
+    .callout-gold { background: var(--gold-soft); border-left: 3px solid var(--gold); }
+    .callout-purple { background: var(--purple-soft); border-left: 3px solid var(--purple); }
+    .callout h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .callout-teal h4 { color: var(--teal); }
+    .callout-red h4 { color: var(--red); }
+    .callout-gold h4 { color: var(--gold); }
+    .callout-purple h4 { color: var(--purple); }
+    .callout p { color: var(--text); font-size: 0.92rem; margin-bottom: 0; }
+    .callout p + p { margin-top: 0.5rem; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem 0; }
+    .two-col > div { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .two-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--gold); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .two-col ul { list-style: none; }
+    .two-col li { position: relative; padding-left: 1rem; margin-bottom: 0.35rem; font-size: 0.88rem; color: var(--text-muted); }
+    .two-col li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+
+    .role-card { background: var(--bg-card); border: 1px solid var(--border); border-top: 2px solid var(--gold); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    .role-card .role-header { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .role-card .role-num { font-size: 1.8rem; font-weight: 800; color: var(--gold); line-height: 1; }
+    .role-card .role-title { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .role-card .role-tag { display: inline-block; background: var(--teal-soft); color: var(--teal); padding: 0.2rem 0.6rem; border-radius: 3px; font-size: 0.72rem; font-weight: 600; margin-left: 0.5rem; }
+    .role-card ul { list-style: none; margin-top: 0.5rem; }
+    .role-card li { position: relative; padding-left: 1.2rem; margin-bottom: 0.4rem; color: var(--text-muted); font-size: 0.92rem; }
+    .role-card li::before { content: '\2022'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+
+    .timeline { position: relative; padding-left: 2rem; margin: 1.5rem 0; }
+    .timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-item { position: relative; margin-bottom: 1.5rem; }
+    .timeline-item::before { content: ''; position: absolute; left: -1.65rem; top: 0.35rem; width: 12px; height: 12px; background: var(--gold); border-radius: 50%; border: 2px solid var(--bg); }
+    .timeline-time { font-size: 0.78rem; font-weight: 700; color: var(--gold); font-family: 'SF Mono', Monaco, monospace; letter-spacing: 0.05em; }
+    .timeline-title { font-size: 1rem; font-weight: 600; color: var(--text); margin: 0.2rem 0 0.3rem; }
+    .timeline-desc { font-size: 0.88rem; color: var(--text-muted); }
+
+    .mistake-list { list-style: none; margin: 1rem 0; }
+    .mistake-list li { display: flex; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border-soft); font-size: 0.92rem; }
+    .mistake-list li:last-child { border-bottom: none; }
+    .mistake-list .x { color: var(--red); font-weight: 700; flex-shrink: 0; }
+
+    .drill-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 1rem; }
+    .drill-card .frequency { flex-shrink: 0; background: var(--teal-soft); color: var(--teal); padding: 0.3rem 0.65rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+    .drill-card .drill-name { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+    .drill-card .drill-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+    footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-soft); color: var(--text-dim); font-size: 0.8rem; }
+    footer a { color: var(--text-muted); border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    footer p { margin-bottom: 0.4rem; color: var(--text-dim); }
+
+    @media (max-width: 768px) {
+      .container { padding: 2rem 1.25rem 3rem; }
+      .hero { padding: 1.5rem; }
+      .hero h1 { font-size: 1.7rem; }
+      .format-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav class="topnav" style="background: var(--bg-elev); border-bottom: 1px solid var(--border); padding: 0.6rem 2rem; display: flex; align-items: center; gap: 1.5rem; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 100;">
+  <a href="index.html" class="nav-home" style="color: var(--gold); font-weight: 800; font-size: 0.9rem; margin-right: auto; text-decoration: none; border-bottom: none;">&#129432; WSC Strategy</a>
+  <a href="format.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Format</a>
+  <a href="speakers.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Speakers</a>
+  <a href="arguments.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Arguments</a>
+  <a href="rebuttal.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Rebuttal</a>
+  <a href="style.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Style</a>
+  <a href="motions.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Motions</a>
+  <a href="themes.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Themes</a>
+  <a href="quotes.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Quotes</a>
+  <a href="master-strategy.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Master</a>
+  <a href="worksheets.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid transparent; padding-bottom: 0.3rem;">Worksheets</a>
+  <a href="writing.html" style="color: var(--gold); text-decoration: none; font-size: 0.82rem; font-weight: 600; border-bottom: 2px solid var(--gold); padding-bottom: 0.3rem;">Writing</a>
+
+  <div class="lang-toggle"><a href="writing-zh.html" title="中文">&#20013;&#25991;</a></div>
+</nav>
+<div class="container">
+
+  <a href="index.html" class="back-link">&larr; Strategy Hub</a>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">World Scholar's Cup &middot; Collaborative Writing &middot; 2026 Season</div>
+    <h1>Writing Strategy TLDR</h1>
+    <p>The name says "collaborative" but you write alone. Here's how to plan together, write individually, and score high across all four rubric criteria. Covers prompt types, creative format ideas, the 90-minute timeline, handwriting tips, and the secret weapon most teams miss: pre-buttals.</p>
+  </div>
+
+  <!-- TLDR -->
+  <div class="tldr">
+    <h2>The 30-Second TLDR</h2>
+    <ul>
+      <li><strong>You write alone, but you plan together.</strong> The collaboration is in the 20-minute brainstorm and 15-minute peer review, not in the writing itself.</li>
+      <li><strong>Do NOT write a standard 5-paragraph essay.</strong> Judges read hundreds of those. Use letters, dialogues, manifestos, diary entries, or unconventional formats to stand out.</li>
+      <li><strong>Four criteria, each scored 1-7:</strong> Clarity, Content, Style, and Originality. Originality is where most teams lose points because they play it safe.</li>
+      <li><strong>Use pre-buttals.</strong> There is no opponent arguing against you, but the judge is thinking it. Address counterarguments before the judge can.</li>
+      <li><strong>Ground creativity in facts.</strong> Even a creative story needs curriculum knowledge. Facts make fiction believable.</li>
+      <li><strong>Handwrite slowly and neatly.</strong> If the judge cannot read your handwriting, you get a zero. Speed is not worth illegibility.</li>
+      <li><strong>Anchor everything to the theme.</strong> "Are We There Yet?" Find the connection and make it explicit. Show you see the bigger picture.</li>
+    </ul>
+  </div>
+
+  <!-- FORMAT -->
+  <h2 class="section">Event Format at a Glance</h2>
+  <p>The name "Collaborative Writing" is misleading. Here is what actually happens:</p>
+
+  <div class="format-grid">
+    <div class="format-item">
+      <div class="label">Prompts</div>
+      <div class="value">6 prompts</div>
+      <div class="detail">One per subject area. Team picks 3. Each member writes a DIFFERENT prompt.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Phase 1: Brainstorm</div>
+      <div class="value">20 min together</div>
+      <div class="detail">Plan arguments, share evidence, discuss angles. No devices allowed.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Phase 2: Writing</div>
+      <div class="value">40 min solo</div>
+      <div class="detail">No talking, no internet, no devices. Just you, paper, and a pen.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Phase 3: Peer Review</div>
+      <div class="value">15 min together</div>
+      <div class="detail">Read each other's work. Suggest fixes. No major rewrites allowed.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Format</div>
+      <div class="value">Handwritten</div>
+      <div class="detail">No laptops, no phones. Practice writing by hand before competition day.</div>
+    </div>
+    <div class="format-item">
+      <div class="label">Scoring Weight</div>
+      <div class="value">18.75% of team total</div>
+      <div class="detail">Lowest-weighted event, but strong scores can boost your overall standing significantly.</div>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <h4>2026 Rule Note</h4>
+    <p>Some older guides say devices are allowed during the brainstorm phase. The 2026 season prohibits devices at ALL stages of Collaborative Writing. Everything must come from your pre-loaded curriculum knowledge. Prepare accordingly.</p>
+  </div>
+
+  <!-- SCORING -->
+  <h2 class="section">How You're Scored (4 Criteria, 1-7 Each)</h2>
+  <p>Each criterion is scored 1-7, for a maximum of 28 points per essay. Three essays contribute to the team total. understanding the rubric tells you where to focus.</p>
+
+  <table class="scoring-table">
+    <thead>
+      <tr>
+        <th>Criterion</th>
+        <th>Scale</th>
+        <th>What Judges Ask</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Clarity <span class="scale">1-7</span></td>
+        <td>Per essay</td>
+        <td>Is the writing easy to read and understand? Can the reader follow where they are (beginning, middle, end)? Are there distracting grammar/spelling errors? Does the writer understand the prompt?</td>
+      </tr>
+      <tr>
+        <td>Content <span class="scale">1-7</span></td>
+        <td>Per essay</td>
+        <td>Are ideas relevant and thought-provoking? Do conclusions make sense? Does the writer draw on WSC subject knowledge? At least 3 specific examples?</td>
+      </tr>
+      <tr>
+        <td>Style <span class="scale">1-7</span></td>
+        <td>Per essay</td>
+        <td>Does the language make it more engaging? Is vocabulary varied and vibrant? Does the writer seem excited to be writing? Is it enjoyable to read?</td>
+      </tr>
+      <tr>
+        <td>Originality <span class="scale">1-7</span></td>
+        <td>Per essay</td>
+        <td>Does the piece provide a unique perspective? Does the writer have a memorable voice or approach? Is it the kind of paper you'd tell someone about afterward?</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-teal">
+    <h4>The Originality Gap</h4>
+    <p>Most teams score 5-6 on Clarity and Content because those are skills you can practice. But Originality is where teams either score 3 or 7, with nothing in between. The difference? Teams that score 7 took a creative risk. They wrote a letter from a historical figure instead of an essay. They used a dialogue format. They opened with a scene instead of a thesis statement.</p>
+    <p><strong>Judges read hundreds of essays.</strong> If yours is the 47th standard 5-paragraph essay about the same prompt, you will get a 4. If yours is the only one written as a series of postcards from different points on a journey, you will get a 7.</p>
+  </div>
+
+  <!-- PROMPT TYPES -->
+  <h2 class="section">Prompt Types: Know What You're Looking At</h2>
+  <p>WSC writing prompts fall into four categories. Recognizing the type in the first 60 seconds of brainstorm helps you choose the right approach.</p>
+
+  <table class="scoring-table">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>What It Asks</th>
+        <th>Focus On</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Narrative / Creative</td>
+        <td>Tell a story with specific constraints or elements</td>
+        <td>Character, plot, imagery, literary devices</td>
+      </tr>
+      <tr>
+        <td>Persuasive / Argumentative</td>
+        <td>Argue a position, convince the reader</td>
+        <td>Clear thesis, structured arguments, evidence, pre-buttals</td>
+      </tr>
+      <tr>
+        <td>Analytical / Expository</td>
+        <td>Explain, analyze, or explore a concept</td>
+        <td>Deep thinking, multiple perspectives, curriculum connections</td>
+      </tr>
+      <tr>
+        <td>Hybrid / Unconventional</td>
+        <td>Creative formats blending approaches</td>
+        <td>Creativity, voice, format mastery</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-purple">
+    <h4>Example Prompts (from past seasons)</h4>
+    <p><strong>Narrative:</strong> "Write a story about someone who discovers their map has been leading them in the wrong direction."<br>
+    <strong>Persuasive:</strong> "Argue why arriving at the destination matters more than the journey itself."<br>
+    <strong>Analytical:</strong> "Explore what it means to be 'there' in the context of human progress."<br>
+    <strong>Hybrid:</strong> "Write a series of postcards from different points on a journey." or "Create a dialogue between Progress and Patience."</p>
+  </div>
+
+  <!-- CREATIVE FORMATS -->
+  <h2 class="section">Creative Formats That Score High on Originality</h2>
+  <p>The rubric rewards "unique perspective" and "memorable voice." Standard essays are forgettable. These formats are not:</p>
+
+  <div class="two-col">
+    <div>
+      <h4>Format Ideas</h4>
+      <ul>
+        <li>A letter from a historical figure reflecting on their legacy</li>
+        <li>A dialogue between two opposing concepts (Progress vs. Patience)</li>
+        <li>A diary entry from someone living in the world the prompt describes</li>
+        <li>A series of postcards, telegrams, or text messages</li>
+        <li>A manifesto or declaration</li>
+        <li>A news article from the future</li>
+        <li>A courtroom closing argument</li>
+        <li>A bedtime story that teaches a curriculum concept</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Why These Work</h4>
+      <ul>
+        <li>They force a unique voice (you cannot write a diary entry in textbook voice)</li>
+        <li>They make curriculum facts feel natural, not forced</li>
+        <li>They are memorable. The judge will remember the dialogue between Progress and Patience long after they forget Essay #47</li>
+        <li>They demonstrate you understood the prompt creatively, not just analytically</li>
+        <li>They are WSC-legal. The rules say "write the most compelling piece possible." They do not say "write an essay."</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-red">
+    <h4>The Line Between Creative and Confusing</h4>
+    <p>Creative formats must still be <strong>clear</strong> (Clarity is 25% of your score). If the judge cannot figure out what you are arguing because the format is too abstract, you lose points on both Clarity and Content. The format should enhance your argument, not obscure it. When in doubt, err on the side of making your thesis obvious.</p>
+  </div>
+
+  <!-- TIMELINE -->
+  <h2 class="section">The 75-Minute Timeline</h2>
+  <p>Total time is roughly 75 minutes across three phases. Here is how to slice it:</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 0-5</div>
+      <div class="timeline-title">Prompt Selection (Together)</div>
+      <div class="timeline-desc">Read all 6 prompts. Each person states which 3 they feel strongest about. Assign quickly. Do not spend more than 5 minutes here. The clock is running.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 5-15</div>
+      <div class="timeline-title">Angle Development (Together)</div>
+      <div class="timeline-desc">Each person states their angle in one sentence. Teammates push: "What is your strongest example? What format will you use?" Flag anyone reading the prompt too literally.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 15-20</div>
+      <div class="timeline-title">Evidence Sharing (Together)</div>
+      <div class="timeline-desc">Share curriculum facts, examples, and sources that might help each other. One person's Science knowledge might support another's History essay. Write down key facts before the solo phase.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 20-25</div>
+      <div class="timeline-title">Drafting: Opening (Solo)</div>
+      <div class="timeline-desc">Write your hook and thesis. This is the hardest part. If you get stuck, start with your strongest example and work backwards to the opening.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 25-45</div>
+      <div class="timeline-title">Drafting: Body (Solo)</div>
+      <div class="timeline-desc">Write your 3 main points with evidence. Use pre-buttals. Cite sources briefly (no MLA/APA needed: just "according to..." or "the WSC curriculum notes...").</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 45-55</div>
+      <div class="timeline-title">Drafting: Conclusion (Solo)</div>
+      <div class="timeline-desc">End with a clincher statement. If you opened with a story, close it. If you opened with a question, answer it. Leave the judge with something to remember.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 55-60</div>
+      <div class="timeline-title">Review Your Own Work (Solo)</div>
+      <div class="timeline-desc">Read your own essay once. Fix obvious grammar/spelling errors. Check that your handwriting is readable. You still have a few minutes before peer review.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-time">MIN 60-75</div>
+      <div class="timeline-title">Peer Review (Together)</div>
+      <div class="timeline-desc">Swap papers. Read each other's essays. Suggest improvements. Look for: unclear arguments, missing evidence, weak openings, and illegible handwriting. You cannot rewrite, but you can point out problems.</div>
+    </div>
+  </div>
+
+  <!-- TEAM ROLES -->
+  <h2 class="section">Team Roles During the Writing Event</h2>
+  <p>You each write your own piece, so the teamwork happens around the writing. These three roles cover the collaboration phases:</p>
+
+  <div class="role-card">
+    <div class="role-header">
+      <span class="role-num">A</span>
+      <span class="role-title">The Matchmaker</span>
+      <span class="role-tag">Prompt Assignment</span>
+    </div>
+    <ul>
+      <li>Runs the 60-second prompt draft: who takes which prompt</li>
+      <li>Matches each prompt to the teammate with the strongest subject knowledge for it</li>
+      <li>Breaks ties fast. Arguing over prompts burns the planning clock</li>
+      <li>Makes sure nobody is stuck with a prompt they have no angle on</li>
+    </ul>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim);"><strong>Ideal for:</strong> Knows each teammate's subject strengths and decides quickly.</p>
+  </div>
+
+  <div class="role-card">
+    <div class="role-header">
+      <span class="role-num">B</span>
+      <span class="role-title">The Sounding Board</span>
+      <span class="role-tag">Brainstorm Phase</span>
+    </div>
+    <ul>
+      <li>Pushes each writer to state their angle in one sentence</li>
+      <li>Asks "What is your strongest example?" before anyone starts drafting</li>
+      <li>Flags prompts being read too literally while there is still time to change course</li>
+      <li>Keeps planning conversational and moving. No devices are allowed, so talking is the only tool</li>
+    </ul>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim);"><strong>Ideal for:</strong> Good listener, asks sharp questions, resists writing the piece for others.</p>
+  </div>
+
+  <div class="role-card">
+    <div class="role-header">
+      <span class="role-num">C</span>
+      <span class="role-title">The Reviewer</span>
+      <span class="role-tag">Peer Review Phase</span>
+    </div>
+    <ul>
+      <li>Leads the final 15-minute review phase</li>
+      <li>Reads each essay for clarity, evidence, and flow</li>
+      <li>Flags missing pre-buttals: "What would the judge argue against here?"</li>
+      <li>Checks handwriting legibility before time is up</li>
+      <li>Does NOT rewrite. Only points out where improvement is possible</li>
+    </ul>
+    <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-dim);"><strong>Ideal for:</strong> Strong editor, gives constructive feedback without taking over.</p>
+  </div>
+
+  <!-- PRE-BUTTALS -->
+  <h2 class="section">Pre-buttals: The Secret Weapon</h2>
+  <p>In debate, the other team argues against you. In writing, there is no opponent. But the judge is <strong>thinking</strong> counterarguments as they read. If you do not address them, the judge will mark you down for being one-sided.</p>
+
+  <div class="callout callout-teal">
+    <h4>How to Write a Pre-buttal</h4>
+    <p>Insert a sentence that acknowledges the counterargument, then defeats it:<br><br>
+    <strong>Template:</strong> "Though one might argue that [counterargument], it should be noted that [your rebuttal]."<br><br>
+    <strong>Example:</strong> "Though one might argue that space exploration is a waste of money that could feed the hungry, it should be noted that satellite technology developed for space has directly improved agricultural yields in developing nations, feeding more people than direct aid alone."</p>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>Where to Place Pre-buttals</h4>
+      <ul>
+        <li>After your strongest argument, to inoculate against the obvious counter</li>
+        <li>In your conclusion, to preempt the judge's final doubt</li>
+        <li>Once per major point (not more, or you sound defensive)</li>
+        <li>Always with a fact, not just an opinion</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Pre-buttal Phrases That Sound Natural</h4>
+      <ul>
+        <li>"While it is true that..., the deeper issue is..."</li>
+        <li>"Some might point to [X] as evidence against this. But..."</li>
+        <li>"A critic might argue... However, this overlooks..."</li>
+        <li>"Though [counterargument] has merit, it fails to account for..."</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- WRITING TIPS -->
+  <h2 class="section">Writing Tips That Actually Move the Needle</h2>
+
+  <div class="two-col">
+    <div>
+      <h4>Content Tips</h4>
+      <ul>
+        <li><strong>Use at least 3 specific examples.</strong> The rubric explicitly rewards this. Each point should have at least 1 fact backing it; 2 is better.</li>
+        <li><strong>Cite sources briefly.</strong> "According to the WHO..." or "As the WSC history curriculum notes..." is enough. No MLA or APA needed.</li>
+        <li><strong>Draw from multiple subjects.</strong> A Science essay that references Literature is more impressive than one that stays in one lane.</li>
+        <li><strong>Connect to the theme.</strong> "Are We There Yet?" Find the link. Make it explicit. Show the judge you see the big picture.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Style Tips</h4>
+      <ul>
+        <li><strong>Write like you mean it.</strong> The rubric asks if the writer "seemed excited to be writing." If you sound bored, the judge will be bored.</li>
+        <li><strong>Vary sentence length.</strong> Mix short punchy sentences with longer complex ones. A speech at one rhythm is a lullaby.</li>
+        <li><strong>Use concrete details.</strong> Instead of "she was sad," write "she traced the crack in the window, following it like a river on a map she'd never asked for."</li>
+        <li><strong>Have a memorable voice.</strong> If your essay could have been written by anyone, it was not written by you. Put yourself in it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h4>Structure Tips</h4>
+      <ul>
+        <li><strong>Have a clear thesis.</strong> One sentence at the end of your intro that states your position. If you cannot find it, your essay is not focused.</li>
+        <li><strong>Use transitions.</strong> "Furthermore," "In contrast," "More importantly." Help the judge follow your logic.</li>
+        <li><strong>Strong opening, stronger closing.</strong> The first sentence hooks. The last sentence sticks. Most judges remember both.</li>
+        <li><strong>Keep paragraphs focused.</strong> One idea per paragraph. If a paragraph has two ideas, split it.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Handwriting Tips</h4>
+      <ul>
+        <li><strong>Write slowly and neatly.</strong> If the judge cannot read a word, they cannot score it. Legibility is part of the Clarity rubric.</li>
+        <li><strong>Leave margins.</strong> The judge may want to annotate. Give them space.</li>
+        <li><strong>Number your pages.</strong> If pages get separated, the judge needs to reassemble them.</li>
+        <li><strong>Practice by hand before competition.</strong> Most students type faster than they write. Your hand will cramp if you have not practiced. Write 3-4 practice essays by hand.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DOs AND DON'Ts -->
+  <h2 class="section">Do's and Don'ts</h2>
+
+  <div class="two-col">
+    <div>
+      <h4>Do</h4>
+      <ul>
+        <li>Have a clear thesis in your introduction</li>
+        <li>Use at least 3 specific examples</li>
+        <li>Write a catchy title (no colons in titles)</li>
+        <li>End with a clincher statement</li>
+        <li>Use pre-buttals to address counterarguments</li>
+        <li>Take creative risks with format</li>
+        <li>Draw on WSC curriculum knowledge</li>
+        <li>Connect to the "Are We There Yet?" theme</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Don't</h4>
+      <ul>
+        <li>Start with "Hello, my name is..."</li>
+        <li>Be wishy-washy. Pick a side and commit.</li>
+        <li>Write a standard 5-paragraph essay (too forgettable)</li>
+        <li>Remove the word "I" entirely. It is persuasive writing, not a lab report.</li>
+        <li>Use a colon in your title (e.g., "Ender's Game: Children and Lies")</li>
+        <li>Force curriculum facts into a creative piece unnaturally</li>
+        <li>Rush. Slow and neat beats fast and illegible.</li>
+        <li>Ignore the theme connection</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- COMMON MISTAKES -->
+  <h2 class="section">Common Mistakes That Cost Points</h2>
+
+  <ul class="mistake-list">
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Writing a standard essay when a creative format would score higher.</strong> If the prompt allows for narrative or hybrid, take the risk. Originality is 25% of your score.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>No pre-buttals.</strong> The judge mentally argues against you. If you do not address their counterarguments, you sound one-sided.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>No curriculum connections.</strong> The rubric explicitly rewards drawing on WSC subject knowledge. An essay with generic examples scores lower than one with specific curriculum facts.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Illegible handwriting.</strong> The judge reads hundreds of essays. If yours is hard to read, they will skim it. You lose points on Clarity, and the judge may miss your best arguments.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Spending too long on prompt selection.</strong> You have 20 minutes to brainstorm. If you spend 10 arguing over who takes which prompt, you lose half your planning time. Decide in 5 minutes.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Not using the peer review phase.</strong> The 15-minute review is where you catch mistakes you cannot see in your own writing. Do not just skim and say "looks good." Read carefully.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Forcing curriculum facts into creative writing.</strong> If your story has a character suddenly reciting the WSC Science curriculum, it breaks immersion. Weave facts in naturally.</div>
+    </li>
+    <li>
+      <span class="x">&#x2715;</span>
+      <div><strong>Ignoring the theme.</strong> "Are We There Yet?" is not just decoration. Find the connection to your prompt and make it explicit.</div>
+    </li>
+  </ul>
+
+  <!-- ESSAY STRUCTURE -->
+  <h2 class="section">Essay Structure: If You Do Write a Persuasive Piece</h2>
+  <p>If you choose to write a persuasive/argumentative piece (not a creative format), use this structure. It maps to what the rubric rewards:</p>
+
+  <div class="two-col">
+    <div>
+      <h4>The Introduction</h4>
+      <ul>
+        <li><strong>Hook (H)</strong> — A quotation, question, or vivid statement</li>
+        <li><strong>Transition (TR)</strong> — Move from hook to your main idea</li>
+        <li><strong>Thesis (Th)</strong> — One sentence stating your position</li>
+        <li><strong>Supporting Details (SD)</strong> — Preview your 3 main points</li>
+      </ul>
+    </div>
+    <div>
+      <h4>The Body Paragraphs</h4>
+      <ul>
+        <li><strong>Topic Sentence (TS)</strong> — What is this paragraph about?</li>
+        <li><strong>Context (CXT)</strong> — Where is your example from?</li>
+        <li><strong>Textual Evidence (TE)</strong> — The specific fact or quote</li>
+        <li><strong>Explanation (EXP)</strong> — What does it mean? Why does it matter?</li>
+        <li><strong>Tieback (TB)</strong> — Connect back to your thesis</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <h4>The Conclusion</h4>
+    <p>Do not just summarize. End with a <strong>clincher statement</strong>: a final line that makes the judge think. If you opened with a question, answer it. If you opened with a story, complete it. If you opened with a statistic, reframe it in human terms. The last sentence is the one the judge remembers when they pick up the next essay.</p>
+  </div>
+
+  <!-- PRACTICE -->
+  <h2 class="section">Practice Exercises</h2>
+
+  <div class="drill-card">
+    <div class="frequency">3x / week</div>
+    <div>
+      <div class="drill-name">Timed Writing by Hand</div>
+      <div class="drill-desc">Write a 400-word response to a random WSC prompt in 40 minutes. By hand. No keyboard. Build hand endurance and writing speed.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">2x / week</div>
+    <div>
+      <div class="drill-name">Format Experimentation</div>
+      <div class="drill-desc">Take the same prompt and write it in 3 different formats: standard essay, letter, and dialogue. Compare which scores highest on Originality.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">2x / week</div>
+    <div>
+      <div class="drill-name">Pre-buttal Practice</div>
+      <div class="drill-desc">Pick any argument. Write 3 counterarguments a judge might think of. Write a pre-buttal for each. Train the habit of anticipating objections.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">1x / week</div>
+    <div>
+      <div class="drill-name">Full Team Practice</div>
+      <div class="drill-desc">Run the full 75-minute event: 20 min brainstorm, 40 min writing, 15 min peer review. Debrief: what worked, what did not, what to fix.</div>
+    </div>
+  </div>
+  <div class="drill-card">
+    <div class="frequency">1x / week</div>
+    <div>
+      <div class="drill-name">Curriculum Fact Collection</div>
+      <div class="drill-desc">Pick one subject per week. Collect 10 specific facts, dates, names, or examples that could support multiple prompts. Build a mental database before competition day.</div>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <footer>
+    <h2 class="section" style="margin-top: 3rem;">Sources & Further Reading</h2>
+    <p>Built from the WSC Collaborative Writing Rubric PDF in this folder plus online research:</p>
+    <p>&bull; <a href="https://wscprep.com/blog/collaborative-writing-tips" target="_blank">WSC Prep — Mastering Collaborative Writing: A Complete Guide</a> (by Shaurya Chandravanshi, 1st Champion Scholar)</p>
+    <p>&bull; <a href="https://wscprep.com/resources" target="_blank">WSC Academy — Free Resource Library</a> (scoring rubric, prompt types, writing tips)</p>
+    <p>&bull; <a href="https://www.scholarscup.org/events/" target="_blank">WSC Official Site — Team Events</a></p>
+    <p>&bull; <a href="https://sdcamps.cn/englishcompetition/wsc/112886/" target="_blank">SD Camps — WSC Collaborative Writing Skills (Chinese)</a> (pre-buttals, fact citation, handwriting)</p>
+    <p>&bull; <a href="http://theworldscholarscup.weebly.com/uploads/3/6/8/3/3683038/tips.pdf" target="_blank">WSC Weebly — Debate & Collaborative Writing Tips PDF</a></p>
+    <p>&bull; <a href="https://wscprep.com/scoring" target="_blank">WSC Prep — Scoring & Medals Explained</a></p>
+    <br>
+    <p><em>Note: The PDF rubric in this folder reflects an older WSC format (devices during brainstorm, 25-min planning). The 2026 season bans all devices at all stages and uses 20-min planning + 40-min writing + 15-min review. This page reflects current 2026 rules.</em></p>
+    <br>
+    <p>Created October 2026 &middot; Strategy page for WSC collaborative writing preparation &middot; <a href="index.html">View Debate Strategy &rarr;</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

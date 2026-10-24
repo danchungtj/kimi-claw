@@ -249,6 +249,40 @@ Also updates `students-index.html` with a new student card.
 
 ---
 
+### 9. cv-builder
+
+**Location:** `skills/cv-builder/SKILL.md`
+**Workflow:** `skills/cv-builder/workflow.md`
+
+**What it does:** Creates professional student CVs in HTML and Word (.docx) formats. Two-phase workflow: first a review page with numbered items for the user to select and fact-check, then the formatted CV with a dark sidebar and accent color. Exports to .docx via `scripts/generate_docx.py` (python-docx, table-based layout).
+
+**When to invoke:**
+- User says "create a CV" or "make a CV for [student]"
+- User says "build a resume" for a student
+- User says "create a Word CV" or "export CV to docx"
+- User says "fact-check" a student's activities before building a CV
+- User provides student documents (activities list, awards, cover letter) and wants a CV
+
+**Output structure:**
+```
+research/admissions/CVs/
+  {student-name}-cv-review-{year}.html     ← review page with numbered items
+  {student-name}-cv-{year}.html            ← final HTML CV (plain-text + formatted)
+  {student-name}-cv-{year}.docx            ← Word document
+```
+
+**ALL CVs go in `research/admissions/CVs/`, NOT in `students/`.**
+
+**Dependency:** `pip install python-docx`
+
+**Existing CVs:**
+- `research/admissions/CVs/wangzihuan-cv-2027.html` + `.docx` — subdued green, fact-checked, toned-down language
+- `research/admissions/CVs/alina-cv-2027.html` + `.docx` — gold accent, reference template
+
+**Script:** `scripts/generate_docx.py` — reusable Word generation script (table-based layout, inline cell padding, no CSS grid dependency).
+
+---
+
 ## Utility Scripts
 
 ### PDF Reading Workflow

@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Bible</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f0f2f5;color:#1a1a2e;line-height:1.6;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.hidden{display:none!important}
+
+/* TOP BAR (thin) */
+.top-bar{background:linear-gradient(135deg,#0f0f1e 0%,#1a1a2e 50%,#16213e 100%);padding:7px 20px;flex-shrink:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3);border-bottom:2px solid #f59e0b;display:flex;align-items:center;gap:10px}
+.top-bar-title{font-size:15px;font-weight:800;color:#f59e0b;letter-spacing:-.3px}
+.top-bar-sep{color:#475569;font-size:14px}
+.top-bar-country{font-size:15px;font-weight:600;color:#e2e8f0}
+
+/* MAIN WRAPPER */
+.main-wrapper{flex:1;overflow:hidden;display:flex}
+
+/* SIDEBAR */
+.sidebar{width:168px;background:#1a1a2e;flex-shrink:0;padding:10px 8px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;border-right:1px solid #334155}
+.sidebar .btn{width:100%;text-align:center;font-size:12px;padding:7px 8px}
+.sidebar-sep{border:none;border-top:1px solid #334155;margin:4px 0}
+.sidebar-info{font-size:11px;color:#64748b;padding:4px 2px;line-height:1.5}
+.sidebar-info #last-saved{display:block;color:#64748b;margin-bottom:6px}
+.dirty-indicator{display:block;color:#fbbf24;font-size:11px;font-weight:600;padding:2px 0}
+
+/* CONTENT AREA */
+.content-area{flex:1;overflow-y:auto}
+.country-layout{display:flex;flex:1;overflow:hidden}
+.country-header{padding:20px 24px 8px;max-width:1000px;margin:0 auto}
+.country-header h2{font-size:22px;font-weight:800;color:#1a1a2e}
+.subtitle{font-size:13px;color:#64748b;margin-top:2px}
+
+/* BUTTONS */
+.btn{padding:8px 14px;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn-primary{background:#14b8a6;color:#fff}.btn-primary:hover{background:#0d9488}
+.btn-secondary{background:#334155;color:#fff}.btn-secondary:hover{background:#475569}
+.btn-accent{background:#f59e0b;color:#1a1a2e}.btn-accent:hover{background:#d97706}
+.btn-link{background:none;border:none;color:#3b82f6;font-size:13px;font-weight:600;cursor:pointer;padding:8px 4px;margin-top:8px;font-family:inherit}
+.btn-link:hover{color:#2563eb;text-decoration:underline}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-icon{background:none;border:none;cursor:pointer;padding:6px;border-radius:4px;color:#64748b;display:flex;align-items:center;transition:all .15s}
+.btn-icon:hover{background:#e2e8f0;color:#334155}
+.btn-danger-icon:hover{background:#fee2e2;color:#dc2626}
+
+/* LANDING PAGE */
+.landing-main{max-width:1100px;margin:0 auto;padding:32px 24px}
+.landing-intro{text-align:center;margin-bottom:32px}
+.landing-intro h2{font-size:28px;font-weight:800;color:#1a1a2e;margin-bottom:8px}
+.landing-intro p{font-size:15px;color:#64748b}
+.country-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.country-card{background:#fff;border-radius:10px;padding:20px 24px;cursor:pointer;border-left:5px solid #ccc;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:all .2s;position:relative;overflow:hidden}
+.country-card:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.country-card-name{font-size:20px;font-weight:700;color:#1a1a2e;margin-bottom:4px}
+.country-card-desc{font-size:13px;color:#64748b}
+.country-card-count{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600}
+.country-card-count.has-data{background:#dcfce7;color:#166534}
+.country-card-count.empty{background:#f1f5f9;color:#94a3b8}
+.country-card-arrow{position:absolute;top:50%;right:20px;transform:translateY(-50%);color:#cbd5e1;font-size:20px;transition:color .2s}
+.country-card:hover .country-card-arrow{color:#64748b}
+.landing-footer{text-align:center;margin-top:40px;padding:20px;font-size:12px;color:#94a3b8}
+
+/* CONTENT */
+.bible-content{max-width:1000px;margin:0 auto;padding:8px 24px 24px}
+
+/* UNIVERSITY CARD */
+.uni-card{background:#fff;border-radius:10px;margin-bottom:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:4px solid #3b82f6}
+.uni-header{padding:14px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:12px;transition:background .15s}
+.uni-header:hover{background:#f8fafc}
+.uni-info{flex:1;min-width:0}
+.uni-name{font-size:18px;font-weight:700;color:#1a1a2e}
+.uni-short{color:#64748b;font-weight:400;margin-left:6px;font-size:15px}
+.uni-header-actions{display:flex;gap:4px;align-items:center}
+.uni-url-link{color:#3b82f6;text-decoration:none;font-size:12px;font-weight:600;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.uni-url-link:hover{background:#eff6ff}
+.uni-url-link.no-url{color:#94a3b8}
+.collapse-icon{color:#94a3b8;font-size:11px;margin-left:4px}
+.uni-body{padding:0 20px 16px}
+.uni-body.collapsed{display:none}
+
+/* CATEGORY ITEM */
+.cat-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #e2e8f0;align-items:flex-start;transition:background .15s;border-radius:6px;margin:0 -4px;padding-left:4px;padding-right:4px}
+.cat-item:last-of-type{border-bottom:none}
+.cat-item:hover{background:#f8fafc}
+.cat-item.cat-warning{background:#fef2f2;border-radius:6px;padding:10px 8px;margin:4px -4px;border-bottom:1px solid #fecaca}
+.cat-item.cat-warning:hover{background:#fee2e2}
+.cat-item.drag-over{border-top:3px solid #14b8a6;margin-top:-3px}
+.cat-item.dragging{opacity:.4}
+.cat-drag-handle{cursor:grab;flex-shrink:0;width:20px;display:flex;align-items:center;justify-content:center;color:#64748b;padding-top:4px}
+.cat-drag-handle:hover{color:#1a1a2e}
+.cat-drag-handle:active{cursor:grabbing}
+.cat-badge{display:inline-block;padding:4px 10px;border-radius:4px;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;width:130px;text-align:center;letter-spacing:.3px;text-transform:uppercase;margin-top:2px;line-height:1.3;word-break:break-word}
+.cat-note-wrapper{flex:1;min-width:0}
+.cat-note{font-size:14px;color:#334155;cursor:pointer;padding:6px 8px;border-radius:4px;min-height:32px;word-wrap:break-word;line-height:1.5;transition:background .15s}
+.cat-note:hover{background:#f1f5f9}
+.cat-note.placeholder{color:#94a3b8;font-style:italic}
+.cat-note ul,.cat-note ol{margin:4px 0 4px 20px;padding:0}
+.cat-note li{margin:2px 0}
+.cat-note p{margin:4px 0}
+.cat-actions{flex-shrink:0;display:flex;gap:2px;margin-top:2px}
+
+/* NOTE EDITOR (rich text) */
+.note-editor-container{border:2px solid #14b8a6;border-radius:6px;overflow:hidden;margin:2px 0}
+.note-toolbar{display:flex;gap:3px;padding:5px 6px;background:#f0fdfa;border-bottom:1px solid #99f6e4}
+.toolbar-btn{background:#fff;border:1px solid #cbd5e1;border-radius:4px;padding:4px 8px;cursor:pointer;font-size:13px;font-family:inherit;color:#334155;display:flex;align-items:center;justify-content:center;min-width:28px;min-height:24px;transition:all .15s}
+.toolbar-btn:hover{background:#f1f5f9;border-color:#94a3b8}
+.toolbar-btn:active{background:#e0f2fe}
+.note-editor{width:100%;min-height:80px;padding:8px 10px;font-size:14px;font-family:inherit;line-height:1.5;color:#334155;background:#fff;outline:none;overflow-y:auto;max-height:400px}
+.note-editor:focus{box-shadow:inset 0 0 0 1px rgba(20,184,166,.2)}
+.note-editor ul,.note-editor ol{margin:4px 0 4px 20px;padding:0}
+.note-editor li{margin:2px 0}
+.note-editor p{margin:4px 0}
+
+/* FORMS */
+.form-input{width:100%;padding:8px 12px;border:1px solid #cbd5e1;border-radius:4px;font-size:14px;font-family:inherit;margin-bottom:8px}
+.form-input:focus{outline:none;border-color:#14b8a6;box-shadow:0 0 0 2px rgba(20,184,166,.15)}
+.form-actions{display:flex;gap:8px;margin-top:8px}
+.add-cat-form{margin-top:8px;padding:12px;background:#f8fafc;border-radius:6px;border:1px solid #e2e8f0}
+.add-cat-form .form-input{margin-bottom:4px}
+.add-uni-section{margin-top:24px;text-align:center}
+.add-uni-form{margin-top:12px;padding:16px;background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:left;max-width:500px;margin-left:auto;margin-right:auto}
+.add-uni-form h3{font-size:16px;margin-bottom:12px;color:#1a1a2e}
+.edit-uni-form{width:100%;max-width:450px}
+.edit-uni-form .form-input{margin-bottom:6px}
+
+/* ATTACHMENTS */
+.att-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:flex-start}
+.att-thumb{position:relative;width:28px;height:28px;border-radius:4px;border:1px solid #e2e8f0;overflow:hidden;cursor:pointer;transition:all .15s;flex-shrink:0}
+.att-thumb:hover{border-color:#14b8a6;transform:scale(1.1)}
+.att-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.att-thumb.att-doc{background:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px}
+.att-thumb.att-doc .doc-icon{font-size:10px;line-height:1}
+.att-thumb.att-doc .doc-name{font-size:6px;color:#64748b;text-align:center;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1}
+.att-remove{position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;border-radius:50%;width:12px;height:12px;border:none;cursor:pointer;font-size:8px;font-weight:bold;display:none;align-items:center;justify-content:center;line-height:1}
+.att-thumb:hover .att-remove{display:flex}
+.att-remove:hover{background:#b91c1c}
+.att-drop-zone{width:28px;height:28px;border:1px dashed #cbd5e1;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#94a3b8;flex-direction:column;transition:all .15s;flex-shrink:0;background:#f8fafc}
+.att-drop-zone:hover{border-color:#14b8a6;color:#14b8a6;background:#f0fdfa}
+.att-drop-zone.drag-over{border-color:#14b8a6;background:#ccfbf1;transform:scale(1.1)}
+.att-drop-zone .att-add-icon{font-size:14px;line-height:1}
+.uni-att-count{font-size:11px;color:#64748b;padding:2px 6px;background:#f1f5f9;border-radius:4px;white-space:nowrap}
+.cat-item.drag-files-over{background:#f0fdfa;border:2px dashed #14b8a6;border-radius:6px}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:2000;display:flex;align-items:center;justify-content:center;cursor:default;padding:20px}
+#lightbox img{max-width:90vw;max-height:90vh;border-radius:8px;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+#lightbox iframe{width:85vw;height:85vh;border:none;border-radius:8px;background:#fff}
+#lightbox-close{position:absolute;top:16px;right:24px;color:#fff;font-size:36px;cursor:pointer;line-height:1;opacity:.7;z-index:10}
+#lightbox-close:hover{opacity:1}
+#lightbox-filename{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lightbox-counter{position:absolute;top:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:13px;font-weight:600;opacity:.8}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;z-index:10}
+.lb-nav:hover{background:rgba(255,255,255,.25)}
+.lb-nav:disabled{opacity:.2;cursor:default}
+.lb-nav.lb-prev{left:20px}
+.lb-nav.lb-next{right:20px}
+.lb-doc-placeholder{background:#fff;border-radius:12px;padding:40px 60px;text-align:center;max-width:400px;box-shadow:0 4px 30px rgba(0,0,0,.5)}
+.lb-doc-placeholder .lb-doc-icon{font-size:64px;line-height:1;margin-bottom:16px}
+.lb-doc-placeholder .lb-doc-name{font-size:16px;font-weight:700;color:#1a1a2e;margin-bottom:4px;word-break:break-word}
+.lb-doc-placeholder .lb-doc-type{font-size:13px;color:#64748b;margin-bottom:20px}
+.lb-doc-placeholder .lb-doc-download{display:inline-block;padding:10px 24px;background:#14b8a6;color:#fff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s}
+.lb-doc-placeholder .lb-doc-download:hover{background:#0d9488}
+
+/* TOAST */
+#toast-container{position:fixed;bottom:20px;right:20px;z-index:1000}
+.toast{padding:12px 20px;border-radius:8px;color:#fff;font-size:14px;font-weight:600;margin-bottom:8px;opacity:0;transform:translateY(10px);transition:all .25s;box-shadow:0 4px 12px rgba(0,0,0,.15);max-width:350px}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast-success{background:#14b8a6}
+.toast-error{background:#dc2626}
+.toast-info{background:#3b82f6}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:#f0f2f5}
+::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#94a3b8}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+ .top-bar{padding:6px 14px}
+ .top-bar-title{font-size:13px}
+ .top-bar-country{font-size:13px}
+ .sidebar{width:auto;flex-direction:row;overflow-x:auto;border-right:none;border-bottom:1px solid #334155;padding:6px 8px;gap:4px}
+ .sidebar .btn{width:auto;white-space:nowrap;font-size:11px;padding:5px 8px}
+ .sidebar-sep{border-top:none;border-left:1px solid #334155;margin:0 4px;height:auto}
+ .sidebar-info{display:none}
+ .country-layout{flex-direction:column}
+ .country-header{padding:14px 16px 6px}
+ .bible-content{padding:8px 16px 16px}
+ .uni-header{padding:12px 16px}
+ .uni-body{padding:0 16px 12px}
+ .cat-item{flex-direction:column;gap:6px}
+ .cat-badge{min-width:auto;align-self:flex-start}
+ .cat-actions{margin-top:0}
+ .uni-url-link{display:none}
+ .country-grid{grid-template-columns:1fr}
+ .landing-main{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- THIN TOP BAR -->
+<div class="top-bar">
+    <span class="top-bar-title">Application Bible</span>
+    <span id="top-bar-sep" class="top-bar-sep hidden">/</span>
+    <span id="top-bar-country" class="top-bar-country hidden"></span>
+</div>
+
+<!-- MAIN WRAPPER -->
+<div class="main-wrapper">
+
+<!-- LANDING VIEW -->
+<div id="landing-view" class="content-area">
+    <div class="landing-main">
+        <div class="landing-intro">
+            <h2>Select a Country or Application System</h2>
+            <p>Click a card below to view and edit application notes for that system.</p>
+        </div>
+        <div id="country-grid" class="country-grid"></div>
+        <div class="landing-footer">
+            All data is stored locally in your browser. Use Export JSON to back up.
+        </div>
+    </div>
+</div>
+
+<!-- COUNTRY CRUD VIEW -->
+<div id="country-view" class="hidden country-layout">
+    <aside class="sidebar">
+        <button class="btn btn-secondary" onclick="goBack()">&larr; Back</button>
+        <div class="sidebar-sep"></div>
+        <span id="dirty-indicator" class="dirty-indicator hidden">&#9679; Unsaved</span>
+        <button id="btn-save" class="btn btn-primary">Save</button>
+        <button id="btn-add-uni" class="btn btn-accent">+ University</button>
+        <div class="sidebar-sep"></div>
+        <button id="btn-expand" class="btn btn-secondary">Expand All</button>
+        <button id="btn-collapse" class="btn btn-secondary">Collapse All</button>
+        <div class="sidebar-sep"></div>
+        <button id="btn-import" class="btn btn-secondary">Open JSON</button>
+        <button id="btn-export" class="btn btn-secondary">Export JSON</button>
+        <div class="sidebar-sep"></div>
+        <div class="sidebar-info">
+            <span id="last-saved">Last saved: &mdash;</span>
+            Ctrl+S to save<br>Click note to edit<br>Esc to cancel
+        </div>
+    </aside>
+    <div class="content-area">
+        <div class="country-header">
+            <h2 id="country-title">Application Bible</h2>
+            <div class="subtitle" id="country-subtitle"></div>
+        </div>
+        <div id="bible-content" class="bible-content"></div>
+    </div>
+</div>
+
+</div><!-- /main-wrapper -->
+
+<input type="file" id="file-input" accept=".json" class="hidden">
+<input type="file" id="att-input" multiple class="hidden">
+<div id="lightbox" class="hidden">
+    <div id="lightbox-close" onclick="closeLightbox()">&times;</div>
+    <div id="lightbox-counter"></div>
+    <button class="lb-nav lb-prev" id="lb-prev" onclick="event.stopPropagation();lbNavigate(-1)">&#8249;</button>
+    <button class="lb-nav lb-next" id="lb-next" onclick="event.stopPropagation();lbNavigate(1)">&#8250;</button>
+    <div id="lightbox-content" onclick="closeLightbox()"></div>
+    <div id="lightbox-filename"></div>
+</div>
+<div id="toast-container"></div>
+
+<script>
+// ============ CONFIG ============
+var DEFAULT_CATEGORIES = [
+    {id:'application',label:'Application'},
+    {id:'registration',label:'Registration'},
+    {id:'next-steps',label:'Next Steps'},
+    {id:'document-upload',label:'Document Upload'},
+    {id:'activity-list',label:'Activity List'},
+    {id:'recommendations',label:'Recommendations'},
+    {id:'predicted-grades',label:'Predicted Grades'},
+    {id:'english-scores',label:'English Scores'},
+    {id:'submit',label:'Submit'},
+    {id:'notes',label:'Notes'},
+    {id:'warning',label:'Warning'},
+    {id:'visa',label:'Visa Application'},
+    {id:'mail-documents',label:'Send Documents by Mail'},
+    {id:'interview-request',label:'Interview Request'},
+    {id:'interview-questions',label:'Interview Questions'},
+    {id:'interview-notes',label:'Interview Notes'}
+];
+
+var CATEGORY_COLORS = {
+    'application':'#3b82f6','registration':'#6366f1','next-steps':'#06b6d4',
+    'document-upload':'#14b8a6','activity-list':'#22c55e','recommendations':'#f59e0b',
+    'predicted-grades':'#f97316','english-scores':'#f43f5e','submit':'#8b5cf6',
+    'notes':'#64748b','warning':'#dc2626','visa':'#10b981',
+    'mail-documents':'#0ea5e9','interview-request':'#d946ef',
+    'interview-questions':'#ec4899','interview-notes':'#a855f7'
+};
+
+function makeCategories(notes){
+    return DEFAULT_CATEGORIES.map(function(cat){
+        return {id:cat.id,label:cat.label,notes:(notes&&notes[cat.id])||'',custom:false};
+    });
+}
+
+// ============ HK SEED DATA ============
+var HK_DEFAULT_DATA = {
+    title:"Hong Kong University Application Bible",
+    country:"Hong Kong",
+    lastModified:null,
+    universities:[
+        {id:'hku',name:'Hong Kong University',shortName:'HKU',url:'https://ug.hku.hk/hku-applicant/hku/index/login.xhtml',color:'#b91c1c',categories:makeCategories({
+            application:'Non-JUPAS, International qualifications',
+            registration:'Email verification upon registration',
+            'next-steps':'You need to fill out the application first, then pay for it, then you are allowed to upload documents',
+            'document-upload':'Documents must be named with the Application ID in the name of the file',
+            'activity-list':'You can upload awards and certificates, but best to make CV and upload in the doc upload section',
+            recommendations:'Upload after submission... make sure you include Application ID in name of files',
+            'predicted-grades':'Upload on document upload section',
+            'english-scores':'No send, enter TRF number and upload transcript',
+            submit:'Once you upload documents, then you leave the application alone and it will be evaluated',
+            notes:'You can upload new versions of docs when you want.',
+            warning:'System auto deletes files all the time, but only after 24 hours... as if it were a cron job. They have database problems. Also it deletes files that are too big, or does not fit the format.'
+        })},
+        {id:'hkust',name:'Hong Kong University of Science and Technology',shortName:'HKUST',url:'https://w5.ab.ust.hk/util/cgi-bin/login.cgi',color:'#1e40af',categories:makeCategories({
+            application:'Non-JUPAS, International qualifications',
+            registration:'Email verification upon registration',
+            'next-steps':'Fill out, then submit, pay',
+            'document-upload':'Upload all docs in the upload section',
+            'activity-list':'Fill out text boxes, upload CV',
+            recommendations:'Upload and an email will be sent to referees, need to register via link, upload and fill out evaluations',
+            'predicted-grades':'In application, cannot put predicted grades, only put exams and "pending" marker',
+            'english-scores':'No send, enter TRF number and upload transcript',
+            submit:'Submit like normal',
+            notes:'Email sent to referees to submit letters of recommendation',
+            warning:'After you save, there is a database problem that will erase counselor referral info and replace it with the teacher\'s info. It will make both referees info the same. NEED TO RECHECK'
+        })},
+        {id:'cuhk',name:'Chinese University of Hong Kong',shortName:'CUHK',url:'https://login.adm.cuhk.edu.hk/',color:'#6d28d9',categories:makeCategories({
+            application:'Non-JUPAS, International qualifications',
+            registration:'Email verification upon registration, then need to get verification code via email for each login',
+            'next-steps':'Fill out, then submit, pay',
+            'document-upload':'Upload all docs in the upload section, and in each individual section, 10M cap on all docs',
+            'activity-list':'Enter activities and CV in "Other Information"',
+            recommendations:'Enter referee info, it sends email to referees, need to upload and evaluate individually from email link',
+            'predicted-grades':'Enter predicted grades on application',
+            'english-scores':'No send, enter TRF number and upload transcript',
+            submit:'Submit like normal',
+            notes:'Need to get verification code via email for each login',
+            warning:'Make sure you upload docs on each section AS WELL AS on the doc upload section'
+        })},
+        {id:'cityu',name:'City University of Hong Kong',shortName:'CityU',url:'',color:'#c2410c',categories:makeCategories({
+            application:'Non-JUPAS, International qualifications',
+            registration:'Email verification upon registration',
+            'next-steps':'Fill out, then submit, pay',
+            'document-upload':'Upload all docs in the CHECK LIST section',
+            'activity-list':'No activities section. Upload CV instead. In the Awards section, only put best activities',
+            recommendations:'EMAIL sent to referees, click on "Activation Link" in email',
+            'predicted-grades':'PUT in document uploads and Recommendation System',
+            'english-scores':'No send, enter TRF number and upload transcript',
+            submit:'Submit like normal',
+            notes:'1) When filling out the classes in the PUBLIC EXAMINATIONS section, click "Add/Save" after you enter classes. If you don\'t it just deletes all of your entries. Don\'t go to the next pull-down menu that says "Please indicate your highest qualification"... once you do, it deletes all the classes you just entered.\n2) In the checklist, most likely the higher education and employment sections will remain unchecked.. you can still submit the application.',
+            warning:''
+        })},
+        {id:'polyu',name:'Hong Kong Polytechnic University',shortName:'PolyU',url:'',color:'#047857',categories:makeCategories({
+            application:'Non-JUPAS, International qualifications',
+            registration:'Email verification upon registration',
+            'next-steps':'Fill out, then submit, pay',
+            'document-upload':'Upload all docs in the upload section',
+            'activity-list':'',
+            recommendations:'',
+            'predicted-grades':'',
+            'english-scores':'No send, enter TRF number and upload transcript',
+            submit:'Submit like normal',
+            notes:'',
+            warning:''
+        })}
+    ]
+};
+
+// ============ COUNTRIES ============
+var COUNTRIES = [
+    {id:'hk',name:'Hong Kong',desc:'Non-JUPAS · International qualifications',color:'#dc2626',storageKey:'bible-hk',exportName:'hk-bible.json',defaultData:HK_DEFAULT_DATA},
+    {id:'uk-ucas',name:'UK (UCAS)',desc:'UCAS centralized application system',color:'#1e40af',storageKey:'bible-uk-ucas',exportName:'uk-ucas-bible.json',defaultData:null},
+    {id:'canada',name:'Canada',desc:'OUAC & individual applications',color:'#0d9488',storageKey:'bible-canada',exportName:'canada-bible.json',defaultData:null},
+    {id:'australia',name:'Australia',desc:'Individual university applications',color:'#ca8a04',storageKey:'bible-australia',exportName:'australia-bible.json',defaultData:null},
+    {id:'new-zealand',name:'New Zealand',desc:'Individual university applications',color:'#059669',storageKey:'bible-new-zealand',exportName:'new-zealand-bible.json',defaultData:null},
+    {id:'malaysia',name:'Malaysia',desc:'Individual university applications',color:'#7c3aed',storageKey:'bible-malaysia',exportName:'malaysia-bible.json',defaultData:null},
+    {id:'us-commonapp',name:'US Common App',desc:'Common Application system',color:'#1e3a8a',storageKey:'bible-us-commonapp',exportName:'us-commonapp-bible.json',defaultData:null},
+    {id:'us-texas',name:'US Texas',desc:'ApplyTexas system',color:'#b45309',storageKey:'bible-us-texas',exportName:'us-texas-bible.json',defaultData:null},
+    {id:'us-other',name:'US Other',desc:'Other US application systems',color:'#475569',storageKey:'bible-us-other',exportName:'us-other-bible.json',defaultData:null}
+];
+
+// ============ STATE ============
+var currentCountry = null;
+var data = null;
+var fileHandle = null;
+var isDirty = false;
+var expandedUnis = new Set();
+
+// ============ UTILITIES ============
+function escapeHtml(text){
+    if(!text) return '';
+    return String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function generateId(prefix){
+    return prefix+'-'+Date.now()+'-'+Math.random().toString(36).substr(2,5);
+}
+
+function showToast(message,type){
+    type=type||'success';
+    var toast=document.createElement('div');
+    toast.className='toast toast-'+type;
+    toast.textContent=message;
+    document.getElementById('toast-container').appendChild(toast);
+    requestAnimationFrame(function(){toast.classList.add('show')});
+    setTimeout(function(){toast.classList.remove('show');setTimeout(function(){toast.remove()},300)},2500);
+}
+
+function formatTimestamp(date){
+    return new Date(date).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+}
+
+function getDefaultData(country){
+    if(country.defaultData) return JSON.parse(JSON.stringify(country.defaultData));
+    return {
+        title:country.name+' University Application Bible',
+        country:country.name,
+        lastModified:null,
+        universities:[]
+    };
+}
+
+// ============ INDEXEDDB (attachments storage) ============
+var fileDB=null;
+function initFileDB(){
+    return new Promise(function(resolve,reject){
+        var request=indexedDB.open('BibleFileDB',1);
+        request.onupgradeneeded=function(e){
+            var db=e.target.result;
+            if(!db.objectStoreNames.contains('files')){
+                db.createObjectStore('files',{keyPath:'id'});
+            }
+        };
+        request.onsuccess=function(){fileDB=request.result;resolve(fileDB)};
+        request.onerror=function(){reject(request.error)};
+    });
+}
+
+function saveFile(blob,name){
+    return new Promise(function(resolve,reject){
+        if(!fileDB){reject('DB not ready');return}
+        var id=generateId('file');
+        var record={id:id,name:name,type:blob.type,data:blob,createdAt:Date.now()};
+        var tx=fileDB.transaction(['files'],'readwrite');
+        var store=tx.objectStore('files');
+        var req=store.add(record);
+        req.onsuccess=function(){resolve(id)};
+        req.onerror=function(){reject(req.error)};
+    });
+}
+
+function getFile(id){
+    return new Promise(function(resolve,reject){
+        if(!fileDB){reject('DB not ready');return}
+        var tx=fileDB.transaction(['files'],'readonly');
+        var store=tx.objectStore('files');
+        var req=store.get(id);
+        req.onsuccess=function(){resolve(req.result)};
+        req.onerror=function(){reject(req.error)};
+    });
+}
+
+function deleteFile(id){
+    return new Promise(function(resolve,reject){
+        if(!fileDB){reject('DB not ready');return}
+        var tx=fileDB.transaction(['files'],'readwrite');
+        var store=tx.objectStore('files');
+        var req=store.delete(id);
+        req.onsuccess=function(){resolve()};
+        req.onerror=function(){reject(req.error)};
+    });
+}
+
+function resizeImage(file,maxW,maxH){
+    maxW=maxW||400;maxH=maxH||400;
+    return new Promise(function(resolve,reject){
+        var reader=new FileReader();
+        reader.readAsDataURL(file);
+        reader.onerror=function(){reject(new Error('Failed to read file'))};
+        reader.onload=function(e){
+            var img=new Image();
+            img.onerror=function(){reject(new Error('Failed to load image — file may be corrupted'))};
+            img.onload=function(){
+                var canvas=document.createElement('canvas');
+                var w=img.width,h=img.height;
+                if(w>h){if(w>maxW){h*=maxW/w;w=maxW}}
+                else{if(h>maxH){w*=maxH/h;h=maxH}}
+                canvas.width=w;canvas.height=h;
+                var ctx=canvas.getContext('2d');
+                ctx.drawImage(img,0,0,w,h);
+                resolve(canvas.toDataURL('image/jpeg',0.6));
+            };
+            img.src=e.target.result;
+        };
+    });
+}
+
+// ============ STORAGE ============
+function loadData(country){
+    var stored=localStorage.getItem(country.storageKey);
+    if(stored){
+        try{return JSON.parse(stored)}catch(e){console.error('Failed to parse stored data:',e)}
+    }
+    // Migration: old HK key
+    if(country.id==='hk'){
+        var old=localStorage.getItem('hk-bible-data');
+        if(old){
+            try{
+                var oldData=JSON.parse(old);
+                localStorage.setItem(country.storageKey,JSON.stringify(oldData));
+                return oldData;
+            }catch(e){}
+        }
+    }
+    return getDefaultData(country);
+}
+
+function saveToLocalStorage(){
+    if(!currentCountry||!data) return;
+    data.lastModified=new Date().toISOString();
+    try{
+        localStorage.setItem(currentCountry.storageKey,JSON.stringify(data));
+        updateLastSaved();
+    }catch(err){
+        console.error('localStorage save failed:',err);
+        showToast('STORAGE FULL — could not save. Click Export JSON to back up to a file NOW.','error');
+    }
+}
+
+function setDirty(value){
+    isDirty=value;
+    var ind=document.getElementById('dirty-indicator');
+    if(ind) ind.classList.toggle('hidden',!isDirty);
+}
+
+function updateLastSaved(){
+    var el=document.getElementById('last-saved');
+    if(el&&data&&data.lastModified){el.textContent='Last saved: '+formatTimestamp(data.lastModified)}
+    else if(el){el.textContent='Last saved: —'}
+}
+
+// ============ SAVE / EXPORT / IMPORT ============
+async function saveAll(){
+    if(!currentCountry) return;
+    saveToLocalStorage();
+    if(fileHandle){
+        try{
+            var json=JSON.stringify(data,null,2);
+            var writable=await fileHandle.createWritable();
+            await writable.write(json);
+            await writable.close();
+            showToast('Saved to file: '+fileHandle.name);
+        }catch(err){
+            console.error(err);
+            showToast('Saved to browser storage','info');
+        }
+    }else{
+        showToast('All changes saved');
+    }
+    setDirty(false);
+}
+
+async function exportJSON(){
+    if(!currentCountry) return;
+    var json=JSON.stringify(data,null,2);
+    if('showSaveFilePicker' in window){
+        try{
+            fileHandle=await window.showSaveFilePicker({
+                suggestedName:currentCountry.exportName,
+                types:[{description:'JSON Files',accept:{'application/json':['.json']}}]
+            });
+            var writable=await fileHandle.createWritable();
+            await writable.write(json);
+            await writable.close();
+            showToast('Exported to: '+fileHandle.name);
+            setDirty(false);
+        }catch(err){
+            if(err.name!=='AbortError'){console.error(err);downloadJSON(json)}
+        }
+    }else{
+        downloadJSON(json);
+    }
+}
+
+function downloadJSON(json){
+    var blob=new Blob([json],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download=currentCountry.exportName;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('JSON file downloaded');
+    setDirty(false);
+}
+
+function validateBibleData(obj){
+    if(!obj||typeof obj!=='object') return 'Invalid file: not a JSON object';
+    if(!Array.isArray(obj.universities)) return 'Invalid file: missing universities array';
+    for(var i=0;i<obj.universities.length;i++){
+        var u=obj.universities[i];
+        if(!u.id||!u.name) return 'Invalid: university #'+(i+1)+' missing id or name';
+        if(!Array.isArray(u.categories)) return 'Invalid: university "'+(u.name||i)+'" missing categories array';
+    }
+    return null;
+}
+
+async function importJSON(){
+    if(!currentCountry) return;
+    if('showOpenFilePicker' in window){
+        try{
+            var picks=await window.showOpenFilePicker({
+                types:[{description:'JSON Files',accept:{'application/json':['.json']}}]
+            });
+            fileHandle=picks[0];
+            var file=await fileHandle.getFile();
+            var text=await file.text();
+            var parsed=JSON.parse(text);
+            var err=validateBibleData(parsed);
+            if(err){showToast(err,'error');fileHandle=null;return}
+            data=parsed;
+            saveToLocalStorage();render();
+            showToast('Loaded: '+fileHandle.name);
+            setDirty(false);
+        }catch(err){
+            if(err.name!=='AbortError'){console.error(err);showToast('Failed to load file','error')}
+        }
+    }else{
+        document.getElementById('file-input').click();
+    }
+}
+
+function handleFileInput(e){
+    var file=e.target.files[0];
+    if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(ev){
+        try{
+            var parsed=JSON.parse(ev.target.result);
+            var err=validateBibleData(parsed);
+            if(err){showToast(err,'error');return}
+            data=parsed;
+            saveToLocalStorage();render();
+            showToast('Loaded: '+file.name);
+            setDirty(false);
+        }catch(err){showToast('Failed to parse JSON — file is not valid JSON','error')}
+    };
+    reader.readAsText(file);
+    e.target.value='';
+}
+
+// ============ ROUTING ============
+function handleHashChange(){
+    var hash=location.hash.slice(1);
+    var country=COUNTRIES.find(function(c){return c.id===hash});
+    if(country){
+        showCountry(country);
+    }else{
+        showLanding();
+    }
+}
+
+function showLanding(){
+    currentCountry=null;
+    data=null;
+    fileHandle=null;
+    isDirty=false;
+    document.getElementById('country-view').classList.add('hidden');
+    document.getElementById('landing-view').classList.remove('hidden');
+    document.getElementById('top-bar-sep').classList.add('hidden');
+    document.getElementById('top-bar-country').classList.add('hidden');
+    renderLanding();
+}
+
+function showCountry(country){
+    currentCountry=country;
+    data=loadData(country);
+    fileHandle=null;
+    isDirty=false;
+    expandedUnis.clear();
+    document.getElementById('landing-view').classList.add('hidden');
+    document.getElementById('country-view').classList.remove('hidden');
+    document.getElementById('top-bar-sep').classList.remove('hidden');
+    document.getElementById('top-bar-country').classList.remove('hidden');
+    document.getElementById('top-bar-country').textContent=country.name;
+    document.getElementById('country-title').textContent=country.name;
+    document.getElementById('country-subtitle').textContent=country.desc;
+    updateLastSaved();
+    render();
+}
+
+function goBack(){
+    location.hash='';
+}
+
+// ============ LANDING RENDER ============
+function renderLanding(){
+    var grid=document.getElementById('country-grid');
+    grid.innerHTML='';
+    COUNTRIES.forEach(function(country){
+        var stored=localStorage.getItem(country.storageKey);
+        var count=0;
+        if(stored){
+            try{count=JSON.parse(stored).universities.length}catch(e){}
+        }
+        // Also check old HK key for migration display
+        if(country.id==='hk'&&count===0){
+            var old=localStorage.getItem('hk-bible-data');
+            if(old){try{count=JSON.parse(old).universities.length}catch(e){}}
+        }
+        // If no stored data but has defaultData, show that count
+        if(count===0&&country.defaultData){
+            count=country.defaultData.universities.length;
+        }
+
+        var card=document.createElement('div');
+        card.className='country-card';
+        card.style.borderLeftColor=country.color;
+        card.onclick=function(){location.hash=country.id};
+        var countClass=count>0?'has-data':'empty';
+        var countText=count>0?(count+' universit'+(count===1?'y':'ies')+' tracked'):'Not started';
+        card.innerHTML=
+            '<div class="country-card-name">'+escapeHtml(country.name)+'</div>'+
+            '<div class="country-card-desc">'+escapeHtml(country.desc)+'</div>'+
+            '<div class="country-card-count '+countClass+'">'+countText+'</div>'+
+            '<div class="country-card-arrow">&#8250;</div>';
+        grid.appendChild(card);
+    });
+}
+
+// ============ NOTE HTML RENDERING ============
+function renderNoteHtml(notes){
+    if(!notes) return '';
+    // If already contains HTML tags, return as-is
+    if(/<[a-z][\s\S]*>/i.test(notes)) return notes;
+    // Plain text: escape and convert \n to <br>
+    return escapeHtml(notes).replace(/\n/g,'<br>');
+}
+
+// ============ CRUD RENDER ============
+function getCategoryColor(catId,isCustom){
+    if(isCustom) return '#64748b';
+    return CATEGORY_COLORS[catId]||'#64748b';
+}
+
+function render(){
+    if(!data) return;
+    var container=document.getElementById('bible-content');
+    container.innerHTML='';
+    data.universities.forEach(function(uni){container.appendChild(renderUniversity(uni))});
+
+    var addSection=document.createElement('div');
+    addSection.className='add-uni-section';
+    addSection.innerHTML=
+        '<button class="btn btn-accent" onclick="showAddUniversityForm()">+ Add University</button>'+
+        '<div id="add-uni-form" class="add-uni-form hidden">'+
+            '<h3>Add New University</h3>'+
+            '<input type="text" id="new-uni-name" placeholder="University Name" class="form-input">'+
+            '<input type="text" id="new-uni-short" placeholder="Short Name (e.g., HKU)" class="form-input">'+
+            '<input type="text" id="new-uni-url" placeholder="Application URL (https://...)" class="form-input">'+
+            '<div class="form-actions">'+
+                '<button class="btn btn-primary" onclick="confirmAddUniversity()">Add</button>'+
+                '<button class="btn btn-secondary" onclick="hideAddUniversityForm()">Cancel</button>'+
+            '</div>'+
+        '</div>';
+    container.appendChild(addSection);
+}
+
+function renderUniversity(uni){
+    var card=document.createElement('div');
+    card.className='uni-card';
+    card.dataset.uniId=uni.id;
+    card.style.borderLeftColor=uni.color||'#3b82f6';
+
+    var urlHtml=uni.url?
+        '<a href="'+escapeHtml(uni.url)+'" target="_blank" class="uni-url-link" onclick="event.stopPropagation()">Application Link</a>':
+        '<span class="uni-url-link no-url" onclick="event.stopPropagation()">No URL</span>';
+
+    var isExpanded=expandedUnis.has(uni.id);
+    var uniAttCount=renderUniAttCount(uni);
+
+    var headerHtml=
+        '<div class="uni-header" onclick="toggleUniversity(this)">'+
+            '<div class="uni-info">'+
+                '<span class="uni-name">'+escapeHtml(uni.name)+'</span>'+
+                '<span class="uni-short">('+escapeHtml(uni.shortName)+')</span>'+
+            '</div>'+
+            '<div class="uni-header-actions">'+
+                uniAttCount+
+                '<button class="btn-icon" onclick="event.stopPropagation();uploadUniAttachment(\''+uni.id+'\')" title="Attach files to university">'+
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>'+
+                '</button>'+
+                urlHtml+
+                '<button class="btn-icon" onclick="event.stopPropagation();editUniversity(\''+uni.id+'\')" title="Edit University">'+
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>'+
+                '</button>'+
+                '<button class="btn-icon btn-danger-icon" onclick="event.stopPropagation();deleteUniversity(\''+uni.id+'\')" title="Delete University">'+
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>'+
+                '</button>'+
+                '<span class="collapse-icon">'+(isExpanded?'&#9660;':'&#9654;')+'</span>'+
+            '</div>'+
+        '</div>';
+
+    var bodyHtml='<div class="uni-body '+(isExpanded?'':'collapsed')+'">';
+    bodyHtml+=renderUniAttachments(uni);
+    bodyHtml+=uni.categories.map(function(cat){return renderCategory(cat,uni.id)}).join('');
+    bodyHtml+='<button class="btn-link" onclick="showAddCategory(\''+uni.id+'\',this)">+ Add Custom Category</button>';
+    bodyHtml+='</div>';
+
+    card.innerHTML=headerHtml+bodyHtml;
+    return card;
+}
+
+function renderCategory(cat,uniId){
+    var color=getCategoryColor(cat.id,cat.custom);
+    var isWarning=cat.id==='warning';
+    var hasNotes=cat.notes&&cat.notes.trim();
+
+    var actions='';
+    if(cat.custom){
+        actions+='<button class="btn-icon btn-danger-icon" onclick="deleteCategory(\''+uniId+'\',\''+cat.id+'\')" title="Delete Category">'+
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>';
+    }
+    if(hasNotes){
+        actions+='<button class="btn-icon" onclick="clearNote(\''+uniId+'\',\''+cat.id+'\')" title="Clear Note">'+
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
+    }
+
+    var noteDisplay=hasNotes?
+        '<div class="cat-note" onclick="editNote(this,\''+uniId+'\',\''+cat.id+'\')">'+renderNoteHtml(cat.notes)+'</div>':
+        '<div class="cat-note placeholder" onclick="editNote(this,\''+uniId+'\',\''+cat.id+'\')">Click to add notes...</div>';
+
+    var attsHtml=renderCatAttachments(cat,uniId);
+
+    return '<div class="cat-item '+(isWarning?'cat-warning':'')+'" data-uni-id="'+uniId+'" data-cat-id="'+cat.id+'" ondragover="catDragOver(event)" ondrop="catDrop(event)">'+
+        '<div class="cat-drag-handle" draggable="true" ondragstart="catDragStart(event)" ondragend="catDragEnd(event)" title="Drag to reorder">'+
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>'+
+        '</div>'+
+        '<div class="cat-badge" style="background:'+color+'">'+escapeHtml(cat.label)+'</div>'+
+        '<div class="cat-note-wrapper">'+noteDisplay+attsHtml+'</div>'+
+        '<div class="cat-actions">'+actions+'</div>'+
+    '</div>';
+}
+
+// ============ DRAG & DROP REORDER ============
+function catDragStart(e){
+    var item=e.target.closest('.cat-item');
+    if(!item) return;
+    e.dataTransfer.effectAllowed='move';
+    e.dataTransfer.setData('text/plain','');
+    item.classList.add('dragging');
+    // Use the whole cat-item as the drag image
+    e.dataTransfer.setDragImage(item,item.offsetWidth/2,e.target.offsetTop+10);
+}
+
+function catDragEnd(e){
+    document.querySelectorAll('.cat-item.dragging').forEach(function(el){el.classList.remove('dragging')});
+    document.querySelectorAll('.cat-item.drag-over').forEach(function(el){el.classList.remove('drag-over')});
+}
+
+function catDragOver(e){
+    var item=e.target.closest('.cat-item');
+    if(!item||item.classList.contains('dragging')) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect='move';
+    // Clean previous indicators
+    document.querySelectorAll('.cat-item.drag-over').forEach(function(el){el.classList.remove('drag-over')});
+    item.classList.add('drag-over');
+}
+
+function catDrop(e){
+    e.preventDefault();
+    e.stopPropagation();
+    var target=e.target.closest('.cat-item');
+    if(!target) return;
+    target.classList.remove('drag-over');
+
+    var source=document.querySelector('.cat-item.dragging');
+    if(!source||source===target) return;
+
+    var uniId=target.dataset.uniId;
+    var sourceCatId=source.dataset.catId;
+    var targetCatId=target.dataset.catId;
+
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    if(!uni) return;
+    var fromIdx=uni.categories.findIndex(function(c){return c.id===sourceCatId});
+    var toIdx=uni.categories.findIndex(function(c){return c.id===targetCatId});
+    if(fromIdx<0||toIdx<0||fromIdx===toIdx) return;
+
+    var moved=uni.categories.splice(fromIdx,1)[0];
+    uni.categories.splice(toIdx,0,moved);
+    saveToLocalStorage();
+    setDirty(true);
+    render();
+    showToast('Category reordered');
+}
+
+// ============ NOTE EDITING ============
+function editNote(element,uniId,catId){
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    if(!uni) return;
+    var cat=uni.categories.find(function(c){return c.id===catId});
+    if(!cat) return;
+
+    var container=document.createElement('div');
+    container.className='note-editor-container';
+
+    var toolbar=document.createElement('div');
+    toolbar.className='note-toolbar';
+    toolbar.innerHTML=
+        '<button type="button" class="toolbar-btn" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>'+
+        '<button type="button" class="toolbar-btn" data-cmd="insertUnorderedList" title="Bullet List">'+
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.5" fill="currentColor" stroke="none"/></svg>'+
+        '</button>'+
+        '<button type="button" class="toolbar-btn" data-cmd="insertOrderedList" title="Numbered List">'+
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>'+
+        '</button>';
+    container.appendChild(toolbar);
+
+    var editor=document.createElement('div');
+    editor.className='note-editor';
+    editor.contentEditable=true;
+    editor.innerHTML=renderNoteHtml(cat.notes)||'';
+    container.appendChild(editor);
+
+    element.replaceWith(container);
+    editor.focus();
+    // Place cursor at end
+    var sel=window.getSelection();
+    var range=document.createRange();
+    range.selectNodeContents(editor);
+    range.collapse(false);
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    toolbar.querySelectorAll('.toolbar-btn').forEach(function(btn){
+        btn.addEventListener('mousedown',function(e){e.preventDefault()});
+        btn.addEventListener('click',function(e){
+            e.preventDefault();
+            document.execCommand(btn.dataset.cmd,false,null);
+            editor.focus();
+        });
+    });
+
+    var saved=false;
+    function save(){
+        if(saved) return;
+        saved=true;
+        cat.notes=editor.innerHTML;
+        saveToLocalStorage();
+        setDirty(true);
+        render();
+    }
+    function discard(){
+        if(saved) return;
+        saved=true;
+        render();
+    }
+
+    editor.addEventListener('blur',save);
+    editor.addEventListener('keydown',function(e){
+        if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();save()}
+        if(e.key==='Escape'){e.preventDefault();discard()}
+    });
+}
+
+function clearNote(uniId,catId){
+    if(!confirm('Clear the note content for this category?')) return;
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    var cat=uni.categories.find(function(c){return c.id===catId});
+    cat.notes='';
+    saveToLocalStorage();setDirty(true);render();
+    showToast('Note cleared');
+}
+
+// ============ CATEGORY MANAGEMENT ============
+function showAddCategory(uniId,btn){
+    var existing=document.querySelector('.add-cat-form');
+    if(existing) existing.remove();
+
+    var form=document.createElement('div');
+    form.className='add-cat-form';
+    form.innerHTML=
+        '<input type="text" class="form-input cat-label-input" placeholder="Category name (e.g., Scholarship Info)">'+
+        '<div class="form-actions">'+
+            '<button class="btn btn-primary btn-sm" onclick="confirmAddCategory(\''+uniId+'\',this)">Add</button>'+
+            '<button class="btn btn-secondary btn-sm" onclick="this.closest(\'.add-cat-form\').remove()">Cancel</button>'+
+        '</div>';
+    btn.insertAdjacentElement('afterend',form);
+    var input=form.querySelector('.cat-label-input');
+    input.focus();
+
+    input.addEventListener('keydown',function(e){
+        if(e.key==='Enter'){e.preventDefault();confirmAddCategory(uniId,form.querySelector('.btn-primary'))}
+        if(e.key==='Escape'){form.remove()}
+    });
+}
+
+function confirmAddCategory(uniId,btn){
+    var form=btn.closest('.add-cat-form');
+    var label=form.querySelector('.cat-label-input').value.trim();
+    if(!label) return;
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    uni.categories.push({id:generateId('custom'),label:label,notes:'',custom:true});
+    saveToLocalStorage();setDirty(true);render();
+    showToast('Category added: '+label);
+}
+
+function deleteCategory(uniId,catId){
+    if(!confirm('Delete this custom category and its notes?')) return;
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    uni.categories=uni.categories.filter(function(c){return c.id!==catId});
+    saveToLocalStorage();setDirty(true);render();
+    showToast('Category deleted');
+}
+
+// ============ UNIVERSITY MANAGEMENT ============
+function showAddUniversityForm(){
+    document.getElementById('add-uni-form').classList.remove('hidden');
+    document.getElementById('new-uni-name').focus();
+}
+
+function hideAddUniversityForm(){
+    document.getElementById('add-uni-form').classList.add('hidden');
+    document.getElementById('new-uni-name').value='';
+    document.getElementById('new-uni-short').value='';
+    document.getElementById('new-uni-url').value='';
+}
+
+function confirmAddUniversity(){
+    var name=document.getElementById('new-uni-name').value.trim();
+    var shortName=document.getElementById('new-uni-short').value.trim();
+    var url=document.getElementById('new-uni-url').value.trim();
+    if(!name){showToast('Please enter a university name','error');return}
+
+    var colors=['#b91c1c','#1e40af','#6d28d9','#c2410c','#047857','#be185d','#0369a1','#7c2d12'];
+    data.universities.push({
+        id:generateId('uni'),
+        name:name,
+        shortName:shortName||name.substring(0,4).toUpperCase(),
+        url:url,
+        color:colors[data.universities.length%colors.length],
+        categories:makeCategories({})
+    });
+    saveToLocalStorage();setDirty(true);
+    hideAddUniversityForm();render();
+    showToast('University added: '+name);
+}
+
+function deleteUniversity(uniId){
+    if(!confirm('Delete this university and ALL its notes? This cannot be undone.')) return;
+    data.universities=data.universities.filter(function(u){return u.id!==uniId});
+    saveToLocalStorage();setDirty(true);render();
+    showToast('University deleted');
+}
+
+function editUniversity(uniId){
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    if(!uni) return;
+    var card=document.querySelector('[data-uni-id="'+uniId+'"]');
+    if(!card) return;
+    var header=card.querySelector('.uni-header');
+    header.onclick=null;
+    header.innerHTML=
+        '<div class="edit-uni-form">'+
+            '<input type="text" id="edit-name-'+uniId+'" value="'+escapeHtml(uni.name)+'" placeholder="University Name" class="form-input">'+
+            '<input type="text" id="edit-short-'+uniId+'" value="'+escapeHtml(uni.shortName)+'" placeholder="Short Name" class="form-input">'+
+            '<input type="text" id="edit-url-'+uniId+'" value="'+escapeHtml(uni.url)+'" placeholder="Application URL" class="form-input">'+
+            '<div class="form-actions">'+
+                '<button class="btn btn-primary btn-sm" onclick="confirmEditUniversity(\''+uniId+'\')">Save</button>'+
+                '<button class="btn btn-secondary btn-sm" onclick="render()">Cancel</button>'+
+            '</div>'+
+        '</div>';
+    document.getElementById('edit-name-'+uniId).focus();
+}
+
+function confirmEditUniversity(uniId){
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    var name=document.getElementById('edit-name-'+uniId).value.trim();
+    if(!name){showToast('Name cannot be empty','error');return}
+    uni.name=name;
+    uni.shortName=document.getElementById('edit-short-'+uniId).value.trim()||name.substring(0,4).toUpperCase();
+    uni.url=document.getElementById('edit-url-'+uniId).value.trim();
+    saveToLocalStorage();setDirty(true);render();
+    showToast('University updated');
+}
+
+// ============ ATTACHMENTS ============
+var pendingAttTarget=null; // {type:'cat'|'uni', uniId, catId?}
+
+function renderCatAttachments(cat,uniId){
+    var atts=cat.attachments||[];
+    var html='<div class="att-row">';
+    atts.forEach(function(att){
+        html+=renderAttThumb(att,uniId,cat.id,'cat');
+    });
+    var ck="'cat','"+uniId+"','"+cat.id+"'";
+    html+='<div class="att-drop-zone" onclick="event.stopPropagation();triggerAttUpload('+ck+')" '+
+        'ondragover="event.preventDefault();event.stopPropagation();this.classList.add(\'drag-over\')" '+
+        'ondragleave="event.stopPropagation();this.classList.remove(\'drag-over\')" '+
+        'ondrop="event.preventDefault();event.stopPropagation();this.classList.remove(\'drag-over\');handleFileDrop(event,'+ck+')" '+
+        'title="Click to attach or drag & drop files">'+
+        '<span class="att-add-icon">+</span>'+
+    '</div>';
+    html+='</div>';
+    return html;
+}
+
+function renderUniAttachments(uni){
+    var atts=uni.attachments||[];
+    var ck="'uni','"+uni.id+"',null";
+    var html='<div class="att-row" style="margin-bottom:8px">';
+    atts.forEach(function(att){
+        html+=renderAttThumb(att,uni.id,null,'uni');
+    });
+    html+='<div class="att-drop-zone" onclick="event.stopPropagation();triggerAttUpload('+ck+')" '+
+        'ondragover="event.preventDefault();event.stopPropagation();this.classList.add(\'drag-over\')" '+
+        'ondragleave="event.stopPropagation();this.classList.remove(\'drag-over\')" '+
+        'ondrop="event.preventDefault();event.stopPropagation();this.classList.remove(\'drag-over\');handleFileDrop(event,'+ck+')" '+
+        'title="Click to attach or drag & drop files">'+
+        '<span class="att-add-icon">+</span>'+
+    '</div>';
+    html+='</div>';
+    return html;
+}
+
+function renderUniAttCount(uni){
+    var count=(uni.attachments||[]).length;
+    if(count===0) return '';
+    return '<span class="uni-att-count">'+count+' file'+(count===1?'':'s')+'</span>';
+}
+
+function renderAttThumb(att,uniId,catId,scope){
+    var isImage=att.type&&att.type.startsWith('image/');
+    var icon=att.type.includes('pdf')?'📄':att.type.includes('sheet')||att.type.includes('excel')?'📊':att.type.includes('word')||att.type.includes('document')?'📝':'📁';
+    var inner='';
+    if(isImage&&att.thumb){
+        inner='<img src="'+att.thumb+'" alt="'+escapeHtml(att.name)+'">';
+    }else{
+        inner='<div class="att-thumb att-doc"><span class="doc-icon">'+icon+'</span><span class="doc-name">'+escapeHtml(att.name)+'</span></div>';
+        // Fix: inner should not include the wrapper div since att-thumb is already applied
+        inner='<span class="doc-icon">'+icon+'</span><span class="doc-name">'+escapeHtml(att.name)+'</span>';
+    }
+    var idStr=scope==='uni'?'uni-\''+uniId+'\'':'cat-\''+uniId+'\'-\''+catId+'\'';
+    var scopeInfo=scope==='uni'?
+        '{scope:\'uni\',uniId:\''+uniId+'\'}':
+        '{scope:\'cat\',uniId:\''+uniId+'\',catId:\''+catId+'\'}';
+    var clickFn='viewAttachment(\''+att.id+'\','+scopeInfo+')';
+    var removeFn=scope==='uni'?
+        'removeUniAttachment(\''+uniId+'\',\''+att.id+'\')':
+        'removeCatAttachment(\''+uniId+'\',\''+catId+'\',\''+att.id+'\')';
+    return '<div class="att-thumb '+(isImage?'':'att-doc')+'" onclick="event.stopPropagation();'+clickFn+'" title="'+escapeHtml(att.name)+'">'+
+        inner+
+        '<button class="att-remove" onclick="event.stopPropagation();event.preventDefault();'+removeFn+'" title="Remove">&times;</button>'+
+    '</div>';
+}
+
+function triggerAttUpload(scope,uniId,catId){
+    pendingAttTarget={scope:scope,uniId:uniId,catId:catId};
+    var input=document.getElementById('att-input');
+    input.value='';
+    input.click();
+}
+
+function handleFileDrop(e,scope,uniId,catId){
+    var files=Array.from(e.dataTransfer.files);
+    if(files.length===0) return;
+    pendingAttTarget={scope:scope,uniId:uniId,catId:catId};
+    // Reuse handleAttInput logic with a fake event
+    processFiles(files);
+}
+
+async function processFiles(files){
+    if(!pendingAttTarget) return;
+    if(files.length===0) return;
+    var target=pendingAttTarget;
+    pendingAttTarget=null;
+
+    for(var i=0;i<files.length;i++){
+        var file=files[i];
+        var isImage=file.type.startsWith('image/');
+        var thumb=null;
+        if(isImage){
+            try{thumb=await resizeImage(file,100,100)}catch(err){console.error(err)}
+        }
+        var fileId=await saveFile(file,file.name);
+        var att={id:fileId,name:file.name,type:file.type,thumb:thumb};
+
+        if(target.scope==='uni'){
+            var uni=data.universities.find(function(u){return u.id===target.uniId});
+            if(!uni.attachments) uni.attachments=[];
+            uni.attachments.push(att);
+        }else{
+            var uni2=data.universities.find(function(u){return u.id===target.uniId});
+            var cat=uni2.categories.find(function(c){return c.id===target.catId});
+            if(!cat.attachments) cat.attachments=[];
+            cat.attachments.push(att);
+        }
+    }
+    saveToLocalStorage();
+    setDirty(true);
+    render();
+    showToast(files.length+' file'+(files.length===1?'':'s')+' attached');
+}
+
+async function handleAttInput(e){
+    if(!pendingAttTarget) return;
+    var files=Array.from(e.target.files);
+    processFiles(files);
+}
+
+// Lightbox state
+var lbState={atts:[],index:0,objUrl:null};
+
+async function viewAttachment(fileId,scopeInfo){
+    // Gather all attachments in the same scope for navigation
+    var atts=[];
+    if(scopeInfo&&scopeInfo.scope==='uni'){
+        var uni=data.universities.find(function(u){return u.id===scopeInfo.uniId});
+        atts=(uni.attachments||[]).slice();
+    }else if(scopeInfo&&scopeInfo.scope==='cat'){
+        var uni2=data.universities.find(function(u){return u.id===scopeInfo.uniId});
+        var cat=uni2.categories.find(function(c){return c.id===scopeInfo.catId});
+        atts=(cat.attachments||[]).slice();
+    }else{
+        atts=[{id:fileId,name:scopeInfo?scopeInfo.name:'',type:''}];
+    }
+    if(atts.length===0) return;
+    var idx=Math.max(0,atts.findIndex(function(a){return a.id===fileId}));
+    lbState.atts=atts;
+    lbState.index=idx;
+    await renderLightbox();
+}
+
+async function renderLightbox(){
+    var att=lbState.atts[lbState.index];
+    if(!att) return;
+    var lb=document.getElementById('lightbox');
+    var content=document.getElementById('lightbox-content');
+    var counter=document.getElementById('lightbox-counter');
+    var fname=document.getElementById('lightbox-filename');
+
+    // Clean up previous object URL
+    if(lbState.objUrl){URL.revokeObjectURL(lbState.objUrl);lbState.objUrl=null}
+
+    try{
+        var record=await getFile(att.id);
+        if(!record){showToast('File not found','error');return}
+        lbState.objUrl=URL.createObjectURL(record.data);
+        var type=record.type||att.type||'';
+        var isImage=type.startsWith('image/');
+        var isPdf=type.includes('pdf');
+
+        if(isImage){
+            content.innerHTML='<img src="'+lbState.objUrl+'" alt="'+escapeHtml(record.name)+'">';
+        }else if(isPdf){
+            content.innerHTML='<iframe src="'+lbState.objUrl+'" title="'+escapeHtml(record.name)+'"></iframe>';
+        }else{
+            var icon=type.includes('word')||type.includes('document')?'📝':type.includes('sheet')||type.includes('excel')?'📊':'📁';
+            content.innerHTML='<div class="lb-doc-placeholder" onclick="event.stopPropagation()">'+
+                '<div class="lb-doc-icon">'+icon+'</div>'+
+                '<div class="lb-doc-name">'+escapeHtml(record.name)+'</div>'+
+                '<div class="lb-doc-type">'+(type||'Unknown type')+' — cannot preview in browser</div>'+
+                '<a class="lb-doc-download" href="'+lbState.objUrl+'" download="'+escapeHtml(record.name)+'">Download to view</a>'+
+            '</div>';
+        }
+    }catch(err){
+        showToast('Failed to open file','error');
+        content.innerHTML='<div class="lb-doc-placeholder" onclick="event.stopPropagation()"><div class="lb-doc-icon">⚠️</div><div class="lb-doc-name">Failed to load file</div></div>';
+    }
+
+    fname.textContent=att.name;
+    counter.textContent=(lbState.index+1)+' of '+lbState.atts.length;
+
+    document.getElementById('lb-prev').disabled=(lbState.index<=0);
+    document.getElementById('lb-next').disabled=(lbState.index>=lbState.atts.length-1);
+
+    lb.classList.remove('hidden');
+}
+
+function lbNavigate(dir){
+    var newIdx=lbState.index+dir;
+    if(newIdx<0||newIdx>=lbState.atts.length) return;
+    lbState.index=newIdx;
+    renderLightbox();
+}
+
+function closeLightbox(){
+    var lb=document.getElementById('lightbox');
+    lb.classList.add('hidden');
+    if(lbState.objUrl){URL.revokeObjectURL(lbState.objUrl);lbState.objUrl=null}
+    document.getElementById('lightbox-content').innerHTML='';
+    lbState.atts=[];
+    lbState.index=0;
+}
+
+async function downloadAttachment(fileId,fileName){
+    try{
+        var record=await getFile(fileId);
+        if(!record){showToast('File not found','error');return}
+        var url=URL.createObjectURL(record.data);
+        var a=document.createElement('a');
+        a.href=url;
+        a.download=record.name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }catch(err){showToast('Failed to download file','error')}
+}
+
+function removeCatAttachment(uniId,catId,attId){
+    if(!confirm('Remove this attachment?')) return;
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    var cat=uni.categories.find(function(c){return c.id===catId});
+    cat.attachments=(cat.attachments||[]).filter(function(a){return a.id!==attId});
+    deleteFile(attId).catch(function(){});
+    saveToLocalStorage();
+    setDirty(true);
+    render();
+    showToast('Attachment removed');
+}
+
+function removeUniAttachment(uniId,attId){
+    if(!confirm('Remove this attachment?')) return;
+    var uni=data.universities.find(function(u){return u.id===uniId});
+    uni.attachments=(uni.attachments||[]).filter(function(a){return a.id!==attId});
+    deleteFile(attId).catch(function(){});
+    saveToLocalStorage();
+    setDirty(true);
+    render();
+    showToast('Attachment removed');
+}
+
+function uploadUniAttachment(uniId){
+    triggerAttUpload('uni',uniId,null);
+}
+
+// ============ COLLAPSE ============
+function toggleUniversity(header){
+    var body=header.nextElementSibling;
+    var icon=header.querySelector('.collapse-icon');
+    if(!body) return;
+    body.classList.toggle('collapsed');
+    var isCollapsed=body.classList.contains('collapsed');
+    if(icon) icon.innerHTML=isCollapsed?'&#9654;':'&#9660;';
+    var card=header.closest('.uni-card');
+    if(card){
+        var uniId=card.dataset.uniId;
+        if(isCollapsed) expandedUnis.delete(uniId);
+        else expandedUnis.add(uniId);
+    }
+}
+
+function expandAll(){
+    document.querySelectorAll('.uni-body').forEach(function(b){b.classList.remove('collapsed')});
+    document.querySelectorAll('.collapse-icon').forEach(function(i){i.innerHTML='&#9660;'});
+    data.universities.forEach(function(u){expandedUnis.add(u.id)});
+}
+
+function collapseAll(){
+    document.querySelectorAll('.uni-body').forEach(function(b){b.classList.add('collapsed')});
+    document.querySelectorAll('.collapse-icon').forEach(function(i){i.innerHTML='&#9654;'});
+    expandedUnis.clear();
+}
+
+// ============ KEYBOARD & SAFETY ============
+document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){
+        if(currentCountry){e.preventDefault();saveAll()}
+    }
+});
+
+window.addEventListener('beforeunload',function(e){
+    if(currentCountry&&(isDirty||document.querySelector('.note-editor'))){
+        e.preventDefault();e.returnValue='';
+    }
+});
+
+window.addEventListener('hashchange',handleHashChange);
+
+// ============ INIT ============
+function init(){
+    renderLanding();
+    handleHashChange();
+    document.getElementById('btn-save').addEventListener('click',saveAll);
+    document.getElementById('btn-export').addEventListener('click',exportJSON);
+    document.getElementById('btn-import').addEventListener('click',importJSON);
+    document.getElementById('btn-add-uni').addEventListener('click',showAddUniversityForm);
+    document.getElementById('btn-expand').addEventListener('click',expandAll);
+    document.getElementById('btn-collapse').addEventListener('click',collapseAll);
+    document.getElementById('file-input').addEventListener('change',handleFileInput);
+    document.getElementById('att-input').addEventListener('change',handleAttInput);
+    initFileDB().catch(function(err){console.error('IndexedDB init failed:',err)});
+    document.addEventListener('keydown',function(e){
+        var lb=document.getElementById('lightbox');
+        if(lb.classList.contains('hidden')) return;
+        if(e.key==='ArrowLeft'){e.preventDefault();lbNavigate(-1)}
+        else if(e.key==='ArrowRight'){e.preventDefault();lbNavigate(1)}
+        else if(e.key==='Escape'){e.preventDefault();closeLightbox()}
+    });
+}
+
+init();
+</script>
+</body>
+</html>
