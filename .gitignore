@@ -44,6 +44,9 @@ quiz/
 # Located at research/admissions/essays/
 research/admissions/essays/
 
+# Student CVs — contain contact info (local only)
+research/admissions/CVs/
+
 # Local tool config & scratch
 .obsidian/
 .trae/
