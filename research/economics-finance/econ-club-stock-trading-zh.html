@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>经济社 · A股交易挑战</title>
+  <style>
+    /* ── 基础样式（独立浅色主题） ─────────────────── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'KaiTi', '楷体', 'STKaiti', 'Microsoft YaHei', '微软雅黑', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #1e293b;
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .container { max-width: 940px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .back-link {
+      display: inline-block;
+      color: #64748b;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: #0c4a6e; border-bottom-color: #0c4a6e; }
+    a { color: #2563eb; }
+
+    /* 语言切换 */
+    .lang-switch {
+      display: inline-block;
+      float: right;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 0.4rem;
+    }
+    .lang-switch a {
+      color: #0c4a6e;
+      text-decoration: none;
+      border-bottom: 1px dotted #0c4a6e;
+      padding-bottom: 2px;
+    }
+    .lang-switch a:hover { border-bottom-style: solid; }
+
+    /* ── 页面专属样式 ──────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0c4a6e 100%);
+      color: #f8fafc;
+      padding: 48px 32px;
+      border-radius: 16px;
+      margin: 24px 0 40px;
+      border-left: 4px solid #f59e0b;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+    }
+    .hero h1 { margin: 0 0 12px; font-size: 2.4em; color: #fbbf24; }
+    .hero .lede { font-size: 1.1em; line-height: 1.7; max-width: 760px; color: #e2e8f0; }
+    .hero .meta { margin-top: 18px; font-size: 0.9em; color: #94a3b8; }
+
+    section { margin: 48px 0; }
+    h2 {
+      font-size: 1.7em;
+      border-bottom: 2px solid #0c4a6e;
+      padding-bottom: 8px;
+      margin-top: 0;
+      color: #0c4a6e;
+    }
+    h3 { font-size: 1.2em; color: #1e3a5f; margin-top: 28px; }
+    p, li { line-height: 1.75; }
+
+    .callout {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 18px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+    .callout-blue {
+      background: #dbeafe;
+      border-left: 4px solid #2563eb;
+      padding: 18px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+    .callout-red {
+      background: #fee2e2;
+      border-left: 4px solid #dc2626;
+      padding: 18px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+
+    /* 平台卡片 */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 24px 0;
+    }
+    .platform-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      border-top: 4px solid #0c4a6e;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .platform-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .platform-card.recommended { border-top-color: #f59e0b; background: #fffbeb; }
+    .platform-card h4 { margin: 0 0 8px; font-size: 1.15em; color: #0c4a6e; }
+    .platform-card .tag-rec {
+      display: inline-block; background: #f59e0b; color: #fff;
+      font-size: 0.75em; padding: 2px 8px; border-radius: 4px;
+      margin-left: 8px; vertical-align: middle;
+    }
+    .platform-card .ch { color: #64748b; font-size: 0.92em; }
+    .platform-card ul { padding-left: 18px; margin: 12px 0; }
+    .platform-card li { margin-bottom: 6px; font-size: 0.93em; }
+
+    /* 策略卡片 */
+    .strategy {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin: 28px 0;
+      overflow: hidden;
+    }
+    .strategy-header {
+      padding: 20px 28px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .strategy-header .num { font-size: 2em; font-weight: 700; opacity: 0.85; }
+    .strategy-header h3 { color: #fff; margin: 0; font-size: 1.3em; }
+    .strategy-header .subtitle { font-size: 0.88em; opacity: 0.9; margin-top: 2px; }
+    .strategy-body { padding: 24px 28px; }
+    .strategy-body p { margin-top: 0; }
+
+    .s-a .strategy-header { background: linear-gradient(135deg, #1e40af, #1d4ed8); }
+    .s-b .strategy-header { background: linear-gradient(135deg, #047857, #059669); }
+    .s-c .strategy-header { background: linear-gradient(135deg, #b45309, #d97706); }
+    .s-d .strategy-header { background: linear-gradient(135deg, #7c2d12, #c2410c); }
+    .s-e .strategy-header { background: linear-gradient(135deg, #6b21a8, #9333ea); }
+    .s-f .strategy-header { background: linear-gradient(135deg, #475569, #64748b); }
+
+    /* 股票表格 */
+    table.stocks {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.93em;
+    }
+    table.stocks th {
+      background: #f1f5f9;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    table.stocks td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    table.stocks tr:hover { background: #f8fafc; }
+    table.stocks .ticker { font-family: 'Courier New', monospace; color: #2563eb; font-weight: 600; }
+    table.stocks .en { color: #475569; font-size: 0.86em; }
+    table.stocks .pe { font-weight: 600; }
+    table.stocks .pe-low { color: #047857; }
+    table.stocks .pe-high { color: #dc2626; }
+
+    .legend { font-size: 0.85em; color: #64748b; margin-top: 8px; }
+
+    /* 步骤 */
+    ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+    ol.steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 48px;
+      margin-bottom: 18px;
+      min-height: 32px;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0;
+      width: 32px; height: 32px;
+      background: #0c4a6e; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9em;
+    }
+
+    /* 交易日志模板 */
+    .journal-template {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      font-family: 'Courier New', 'Consolas', monospace;
+      font-size: 0.9em;
+      line-height: 1.7;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+
+    /* 评分表 */
+    table.rubric { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    table.rubric th { background: #0c4a6e; color: #fff; padding: 12px; text-align: left; }
+    table.rubric td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+    table.rubric td.weight { font-weight: 700; color: #0c4a6e; text-align: center; width: 80px; }
+
+    .data-note {
+      font-size: 0.82em; color: #94a3b8; font-style: italic;
+      margin-top: 6px;
+    }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', 'Consolas', monospace;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 32px 20px; }
+      .hero h1 { font-size: 1.8em; }
+      .platform-grid { grid-template-columns: 1fr; }
+      table.stocks { font-size: 0.82em; }
+      table.stocks th, table.stocks td { padding: 8px 6px; }
+      .lang-switch { float: none; display: block; margin-bottom: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="econ-club-stock-trading.html" class="lang-switch">English &rarr;</a>
+    <a href="index-zh.html" class="back-link">&larr; 经济与金融研究</a>
+
+    <div class="hero">
+      <h1>A股交易挑战</h1>
+      <p class="lede">经济社的学期模拟交易活动。学生在同花顺平台上以虚拟资金交易真实的中国A股，将各自的回报率与六种固定投资组合策略进行对比，并为每一笔交易撰写书面理由。评分依据是推理过程，而非收益率。</p>
+      <p class="meta">受众：经济社社长（16岁） &middot; 数据截至 2026 年 10 月 &middot; 市场：沪市 + 深市 A 股</p>
+    </div>
+
+    <section>
+      <h2>1. 为什么要交易 A 股？</h2>
+      <p>上海和深圳证券交易所挂牌公司超过 5,400 家，总市值超过 80 万亿元。学生其实已经熟悉其中很多公司——茅台、比亚迪、宁德时代（CATL）。通过模拟交易，学生可以学习<strong>真实的市场机制</strong>：T+1 交割规则（今天买入的股票今天不能卖出）、涨跌停限制（主板 ±10%，科创板/创业板 ±20%），以及主导股指的国有银行和能源公司的角色。</p>
+      <div class="callout">
+        <strong>为什么不用美国的模拟平台？</strong> A 股规则不同（T+1、涨跌停、散户主导），行业权重也不同（以银行和能源巨头为主，而非美国以科技股为主）。中国学生应该学习自己未来真正能投资的市场。
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 选择模拟交易平台</h2>
+      <p>以下四个平台均免费、使用真实 A 股数据、每位学生获得 ¥1,000,000 虚拟资金。推荐社团使用第一个。</p>
+
+      <div class="platform-grid">
+        <div class="platform-card recommended">
+          <h4>同花顺模拟炒股 <span class="tag-rec">推荐</span></h4>
+          <p class="ch">同花顺 · <a href="http://moni.10jqka.com.cn" target="_blank">moni.10jqka.com.cn</a></p>
+          <ul>
+            <li>网页 + 手机 APP，免费</li>
+            <li>¥1,000,000 虚拟资金</li>
+            <li>实时 A 股、ETF、可转债数据</li>
+            <li><strong>学校比赛平台：</strong><a href="http://moni.10jqka.com.cn/hezuo" target="_blank">moni.10jqka.com.cn/hezuo</a> ——老师可创建社团专属比赛</li>
+            <li>内置教程：K 线、仓位管理、止损</li>
+            <li>遵循真实 T+1 与涨跌停规则</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#b45309;"><strong>适用场景：</strong>老师主导的社团比赛，最接近 HowTheMarketWorks 的班级管理模式。</p>
+        </div>
+
+        <div class="platform-card">
+          <h4>东方财富模拟交易</h4>
+          <p class="ch">East Money · 东方财富 APP · <a href="https://young.eastmoney.com/xyds" target="_blank">young.eastmoney.com/xyds</a></p>
+          <ul>
+            <li>以手机端为主，免费</li>
+            <li>主办<strong>"东方财富杯"全国大学生金融挑战赛</strong></li>
+            <li>校赛 → 省赛 → 国赛</li>
+            <li>交易逻辑与真实券商完全一致</li>
+            <li>与股吧社区 + 研报紧密结合</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#64748b;"><strong>适用场景：</strong>想在全国范围内与其他中国高校学生竞赛的学生。</p>
+        </div>
+
+        <div class="platform-card">
+          <h4>叩富炒股</h4>
+          <p class="ch">KouFu · <a href="https://www.cofool.com/" target="_blank">cofool.com</a> · 叩富炒股 APP</p>
+          <ul>
+            <li>手机端，免费，<strong>无广告</strong></li>
+            <li>闯关式教学</li>
+            <li>每周模拟炒股比赛，有奖品</li>
+            <li>对零基础学生最友好</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#64748b;"><strong>适用场景：</strong>从未接触过股票的学生。</p>
+        </div>
+
+        <div class="platform-card">
+          <h4>上证杯</h4>
+          <p class="ch"><a href="https://edu.cnstock.com" target="_blank">edu.cnstock.com</a> · 上海证券交易所主办</p>
+          <ul>
+            <li>官方交易所认可的赛事</li>
+            <li>ETF 模拟投资 + 理财规划</li>
+            <li>技术平台：同花顺</li>
+            <li>每年 4 月至 10 月开放</li>
+            <li>对升学简历很有帮助</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#64748b;"><strong>适用场景：</strong>为升学简历添砖加瓦。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 设置社团比赛</h2>
+      <ol class="steps">
+        <li><strong>注册教师账号</strong>：在 moni.10jqka.com.cn/hezuo 点击"创建比赛"。</li>
+        <li><strong>命名比赛</strong>（如"本校经济社 2026 秋季赛"），设置与学期匹配的起止日期，选择 ¥1,000,000 起始资金。</li>
+        <li><strong>分享加入链接</strong>给社团成员。每位学生用手机号注册并加入比赛。</li>
+        <li><strong>设置规则</strong>：交易时段与开盘时间一致（北京时间 9:30–11:30、13:00–15:00），启用 T+1，启用涨跌停，禁止融资融券。</li>
+        <li><strong>要求交易日志</strong>（见第 6 节）。每笔买入或卖出前，必须先在共享表格中填写书面理由。</li>
+        <li><strong>每次例会打印排行榜</strong>。按总收益率排名——但评分依据是日志质量（见第 7 节）。</li>
+      </ol>
+      <div class="callout-blue">
+        <strong>交易时段：</strong>主板 9:30–11:30 及 13:00–15:00（北京时间）。无法在课中交易的学生可在开盘前下限价单（集合竞价 9:15–9:25）。模拟器支持此功能。
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 六种基准策略</h2>
+      <p>每位学生从以下固定投资组合中<strong>选择一种</strong>作为自己的基准。他们的目标是通过主动交易<em>超越</em>该基准——或者更常见地，发现这有多难。学期末，学生将自己的主动回报率与所选基准进行对比，并解释差距。</p>
+      <p class="data-note">以下股票数据截至 2026 年 10 月下旬（来源：上交所官方排名 + 东方财富 + 雪球）。PE 为 TTM（滚动市盈率）。市值单位为万亿元。</p>
+
+      <!-- 策略 A -->
+      <div class="strategy s-a">
+        <div class="strategy-header">
+          <div class="num">A</div>
+          <div>
+            <h3>大盘龙头——A 股市值前十大</h3>
+            <div class="subtitle">买入最大的公司，持有，每月再平衡</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>等权重配置市值最大的十家公司。这相当于"买入中国大盘"。如果学生跑不赢这个基准，说明主动交易没有创造价值。注意银行和能源权重很高——这是 A 股指数的特点，很多学生预期科技股占主导，会感到意外。</p>
+          <table class="stocks">
+            <thead>
+              <tr><th>#</th><th>代码</th><th>公司</th><th>行业</th><th>市值</th><th>PE (TTM)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="ticker">688825</td><td>长鑫科技 <span class="en">Changxin Tech</span></td><td>半导体</td><td>3.72万亿</td><td class="pe pe-high">45.5</td></tr>
+              <tr><td>2</td><td class="ticker">601398</td><td>工商银行 <span class="en">ICBC</span></td><td>银行</td><td>3.06万亿</td><td class="pe pe-low">7.9</td></tr>
+              <tr><td>3</td><td class="ticker">601939</td><td>建设银行 <span class="en">CCB</span></td><td>银行</td><td>3.01万亿</td><td class="pe pe-low">~7.5</td></tr>
+              <tr><td>4</td><td class="ticker">601288</td><td>农业银行 <span class="en">ABC</span></td><td>银行</td><td>2.59万亿</td><td class="pe pe-low">8.2</td></tr>
+              <tr><td>5</td><td class="ticker">601857</td><td>中国石油 <span class="en">PetroChina</span></td><td>石油石化</td><td>2.35万亿</td><td class="pe">11.6</td></tr>
+              <tr><td>6</td><td class="ticker">601988</td><td>中国银行 <span class="en">Bank of China</span></td><td>银行</td><td>2.31万亿</td><td class="pe pe-low">8.7</td></tr>
+              <tr><td>7</td><td class="ticker">600941</td><td>中国移动 <span class="en">China Mobile</span></td><td>电信</td><td>2.21万亿</td><td class="pe">15.8</td></tr>
+              <tr><td>8</td><td class="ticker">600938</td><td>中国海油 <span class="en">CNOOC</span></td><td>石油石化</td><td>1.69万亿</td><td class="pe">~10</td></tr>
+              <tr><td>9</td><td class="ticker">600519</td><td>贵州茅台 <span class="en">Kweichow Moutai</span></td><td>白酒</td><td>1.65万亿</td><td class="pe">19.3</td></tr>
+              <tr><td>10</td><td class="ticker">300750</td><td>宁德时代 <span class="en">CATL</span></td><td>电池</td><td>1.20万亿</td><td class="pe">15.9</td></tr>
+            </tbody>
+          </table>
+          <p class="legend">PE 低于 10 标绿色，高于 30 标红色。注：前十大中有 5 家是银行。<strong>教学要点：</strong>请学生思考为什么国有银行主导中国股指，这对市场结构意味着什么。</p>
+        </div>
+      </div>
+
+      <!-- 策略 B -->
+      <div class="strategy s-b">
+        <div class="strategy-header">
+          <div class="num">B</div>
+          <div>
+            <h3>深度价值——PE 低于 10 的十只大盘股</h3>
+            <div class="subtitle">低估值蓝筹 ·"便宜巨头"组合</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>在市值 &gt; 5,000 亿的大盘股中，选取 PE（TTM）最低的 10 只。这是经典的<em>价值投资</em>筛选方法——买入看起来便宜的公司。传统金融理论认为，价值股长期会跑赢大盘，但在成长股行情中可能明显落后。选择该基准的学生赌的是"便宜"胜过"热门"。</p>
+          <table class="stocks">
+            <thead>
+              <tr><th>#</th><th>代码</th><th>公司</th><th>行业</th><th>市值</th><th>PE (TTM)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="ticker">601628</td><td>中国人寿 <span class="en">China Life</span></td><td>保险</td><td>0.96万亿</td><td class="pe pe-low">4.2</td></tr>
+              <tr><td>2</td><td class="ticker">601318</td><td>中国平安 <span class="en">Ping An</span></td><td>保险</td><td>1.30万亿</td><td class="pe pe-low">~6</td></tr>
+              <tr><td>3</td><td class="ticker">601398</td><td>工商银行 <span class="en">ICBC</span></td><td>银行</td><td>3.06万亿</td><td class="pe pe-low">7.9</td></tr>
+              <tr><td>4</td><td class="ticker">601939</td><td>建设银行 <span class="en">CCB</span></td><td>银行</td><td>3.01万亿</td><td class="pe pe-low">~7.5</td></tr>
+              <tr><td>5</td><td class="ticker">601288</td><td>农业银行 <span class="en">ABC</span></td><td>银行</td><td>2.59万亿</td><td class="pe pe-low">8.2</td></tr>
+              <tr><td>6</td><td class="ticker">601988</td><td>中国银行 <span class="en">Bank of China</span></td><td>银行</td><td>2.31万亿</td><td class="pe pe-low">8.7</td></tr>
+              <tr><td>7</td><td class="ticker">601088</td><td>中国神华 <span class="en">China Shenhua</span></td><td>煤炭</td><td>1.11万亿</td><td class="pe pe-low">~9</td></tr>
+              <tr><td>8</td><td class="ticker">600036</td><td>招商银行 <span class="en">CMB</span></td><td>银行</td><td>1.07万亿</td><td class="pe pe-low">~7</td></tr>
+              <tr><td>9</td><td class="ticker">601857</td><td>中国石油 <span class="en">PetroChina</span></td><td>石油石化</td><td>2.35万亿</td><td class="pe pe-low">~9.5</td></tr>
+              <tr><td>10</td><td class="ticker">600938</td><td>中国海油 <span class="en">CNOOC</span></td><td>石油石化</td><td>1.69万亿</td><td class="pe pe-low">~10</td></tr>
+            </tbody>
+          </table>
+          <p class="legend"><strong>教学要点：</strong>低 PE 既可能意味着"便宜"，也可能意味着"市场预期盈利会崩塌"。2026 年的中国银行股属于哪一种？要求学生从正反两方面论证。</p>
+        </div>
+      </div>
+
+      <!-- 策略 C -->
+      <div class="strategy s-c">
+        <div class="strategy-header">
+          <div class="num">C</div>
+          <div>
+            <h3>动量——接近 52 周新高的十只大盘股</h3>
+            <div class="subtitle">强势动量 · 买已经赢了的</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>在市值 &gt; 5,000 亿的大盘股中，选取股价最接近 52 周新高（差距在 5% 以内）的 10 只。这是<em>动量因子</em>：已经上涨的股票短期内往往会继续上涨。它与价值投资（策略 B）直接对立。选择该基准的学生信奉"趋势是朋友"。</p>
+          <p style="font-style:italic;color:#64748b;">该榜单无法预先列出——接近 52 周新高的股票每周都在变。学生需在同花顺或东方财富上用筛选条件 <code>现价/52周最高 &gt;= 95%</code> 实时筛选，并每月重新等权重配置。</p>
+          <div class="callout-blue" style="margin-top:12px;">
+            <strong>同花顺筛选方法：</strong>问财搜索 → 输入"市值大于5000亿 现价接近52周高点" → 按"接近度"降序排列 → 取前 10 只。每月例会时重新筛选一次。
+          </div>
+          <p class="legend"><strong>教学要点：</strong>动量在崩盘前一直有效。请学生判断"买赢家"何时变成"追顶"。</p>
+        </div>
+      </div>
+
+      <!-- 策略 D -->
+      <div class="strategy s-d">
+        <div class="strategy-header">
+          <div class="num">D</div>
+          <div>
+            <h3>高股息——股息率高于 5% 的十只大盘股</h3>
+            <div class="subtitle">高股息 ·"收息"组合</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>在市值 &gt; 5,000 亿的大盘股中，选取<strong>过去 12 个月股息率</strong>最高的 10 只。这是收入型投资的筛选法——买入"付钱让你等待"的公司。在低利率环境下，高股息股票往往跑赢；在成长行情中则落后。A 股主要的高股息标的包括银行、煤炭和电信。</p>
+          <table class="stocks">
+            <thead>
+              <tr><th>#</th><th>代码</th><th>公司</th><th>行业</th><th>约股息率</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="ticker">601088</td><td>中国神华 <span class="en">China Shenhua</span></td><td>煤炭</td><td>~6.5%</td></tr>
+              <tr><td>2</td><td class="ticker">601288</td><td>农业银行 <span class="en">ABC</span></td><td>银行</td><td>~5.5%</td></tr>
+              <tr><td>3</td><td class="ticker">601398</td><td>工商银行 <span class="en">ICBC</span></td><td>银行</td><td>~5.5%</td></tr>
+              <tr><td>4</td><td class="ticker">601939</td><td>建设银行 <span class="en">CCB</span></td><td>银行</td><td>~5.5%</td></tr>
+              <tr><td>5</td><td class="ticker">601988</td><td>中国银行 <span class="en">Bank of China</span></td><td>银行</td><td>~5.5%</td></tr>
+              <tr><td>6</td><td class="ticker">601857</td><td>中国石油 <span class="en">PetroChina</span></td><td>石油石化</td><td>~5.0%</td></tr>
+              <tr><td>7</td><td class="ticker">600941</td><td>中国移动 <span class="en">China Mobile</span></td><td>电信</td><td>~4.9%</td></tr>
+              <tr><td>8</td><td class="ticker">600900</td><td>长江电力 <span class="en">Yangtze Power</span></td><td>水电</td><td>~4.0%</td></tr>
+              <tr><td>9</td><td class="ticker">600028</td><td>中国石化 <span class="en">Sinopec</span></td><td>石油石化</td><td>~5.5%</td></tr>
+              <tr><td>10</td><td class="ticker">601006</td><td>大秦铁路 <span class="en">Daqin Rail</span></td><td>铁路</td><td>~5.0%</td></tr>
+            </tbody>
+          </table>
+          <p class="legend">股息率为约值，基于过去 12 个月分红。<strong>教学要点：</strong>股息以现金形式发放，不会自动加到股价上——学生必须记得在模拟器中"再投资"股息，才能与策略 A–C 进行公平比较。</p>
+        </div>
+      </div>
+
+      <!-- 策略 E -->
+      <div class="strategy s-e">
+        <div class="strategy-header">
+          <div class="num">E</div>
+          <div>
+            <h3>行业押注——选一个行业，持有 10 只股票</h3>
+            <div class="subtitle">集中下注 · 强信念</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>每位学生选择<strong>一个行业</strong>，认为该行业本学期会跑赢（如新能源、AI/半导体、银行、消费必需品、煤炭能源、医药），并在该行业内等权重持有前 10 只股票。这是最集中的基准——高方差、高学习量。迫使学生明确表达论点：<em>为什么</em>选这个行业？</p>
+          <h3>行业选项（含示例）</h3>
+          <table class="stocks">
+            <thead><tr><th>行业</th><th>示例代码</th><th>学生可能选择的理由</th></tr></thead>
+            <tbody>
+              <tr><td>新能源 / 电池</td><td class="ticker">300750 宁德时代, 002594 比亚迪, 601012 隆基绿能</td><td>电动车转型是多年结构性行情</td></tr>
+              <tr><td>AI / 半导体</td><td class="ticker">688825 长鑫科技, 688041 海光信息, 300308 中际旭创</td><td>出口管制后的国产芯片替代</td></tr>
+              <tr><td>银行</td><td class="ticker">601398 工商银行, 601939 建设银行, 600036 招商银行</td><td>低估值 + 高股息 + 盈利稳定</td></tr>
+              <tr><td>煤炭 / 能源</td><td class="ticker">601088 中国神华, 601857 中国石油, 600938 中国海油</td><td>能源安全 + 现金流 + 分红</td></tr>
+              <tr><td>消费（白酒）</td><td class="ticker">600519 贵州茅台, 000858 五粮液, 002304 洋河股份</td><td>高端消费品牌的定价权</td></tr>
+              <tr><td>电信</td><td class="ticker">600941 中国移动, 601728 中国电信, 600050 中国联通</td><td>股息率 + AI 数据中心需求</td></tr>
+            </tbody>
+          </table>
+          <p class="legend"><strong>教学要点：</strong>集中度风险。如果学生选了半导体，行业跌 30%，这就是教训。分散投资不是免费的。</p>
+        </div>
+      </div>
+
+      <!-- 策略 F -->
+      <div class="strategy s-f">
+        <div class="strategy-header">
+          <div class="num">F</div>
+          <div>
+            <h3>随机猴子——对照组</h3>
+            <div class="subtitle">随机对照 · 向股指掷飞镖</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>用随机数生成器从市值前 500 名 A 股中随机抽出 10 只代码。持有整个学期。这是 Burton Malkiel《漫步华尔街》中著名的<em>猴子掷飞镖</em>基准。它的存在是为了让学生清醒：如果一只猴子跑赢了一半的学生，那大家到底学到了什么？</p>
+          <div class="callout-red">
+            <strong>每届必做：</strong>至少指派一位学生使用该基准（或作为并行模拟运行）。学期末，将所有主动策略与随机组合对比绘图。如果随机组合赢了，那就是整个活动最重要的一课。
+          </div>
+          <p style="margin-bottom:0;">随机代码生成方法：用 Python <code>random.sample(range(1, 500))</code> 从前 500 名中抽取，或第一次例会时直接抽签决定。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. 策略对比</h2>
+      <table class="stocks">
+        <thead>
+          <tr><th>策略</th><th>风格</th><th>换手率</th><th>风险</th><th>何时表现好</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A · 大盘龙头</td><td>被动指数型</td><td>低（月度再平衡）</td><td>中</td><td>市场整体上涨</td></tr>
+          <tr><td>B · 深度价值</td><td>价值</td><td>低</td><td>中</td><td>价值行情、低利率</td></tr>
+          <tr><td>C · 动量</td><td>动量</td><td>中（月度再筛选）</td><td>高</td><td>趋势性牛市</td></tr>
+          <tr><td>D · 高股息</td><td>收入</td><td>低</td><td>中低</td><td>低利率环境</td></tr>
+          <tr><td>E · 行业押注</td><td>集中下注</td><td>不定</td><td>高</td><td>学生的论点成立</td></tr>
+          <tr><td>F · 随机猴子</td><td>无（对照组）</td><td>无</td><td>不定</td><td>——</td></tr>
+        </tbody>
+      </table>
+      <p class="legend">每位学生在学期初选择一个基准，不可更换。重点是认准一个论点并承担其后果。</p>
+    </section>
+
+    <section>
+      <h2>6. 交易日志——必做</h2>
+      <p>每笔买入或卖出都<strong>必须</strong>先在共享表格中填写日志，<em>然后</em>才能在模拟器上下单。没有日志，不能交易。日志才是作业；交易只是产生日志的活动。</p>
+
+      <h3>表格模板</h3>
+      <div class="journal-template">日期：       2026-11-12 14:32
+操作：       买入
+代码：       600519  贵州茅台
+数量：       20 股
+价格：       ¥1,632.00
+金额：       ¥32,640
+
+买入理由：
+  三季报 EPS 49.21，超出分析师预期 47.5。
+  TTM PE 19.3，接近五年低位。春节前白酒需求回暖。
+  我的基准是策略 A（大盘龙头）——茅台本已在其中，
+  我在此超配，因为认为消费复苏被低估了。
+
+什么情况下我会错：
+  政府反腐重新收紧酒类管控。
+  下月消费者信心数据不及预期。
+
+我会持续观察：
+  国家统计局月度销售数据。
+  茅台一批价——若跌破 ¥2,700，卖出。</div>
+
+      <div class="callout">
+        <strong>为什么强制写日志：</strong>模拟器本身不要求任何理由。学生可以一分钟内点 50 次"买入"。日志把<em>点击</em>变成<em>推理</em>，这才是整个活动的意义所在。
+      </div>
+    </section>
+
+    <section>
+      <h2>7. 评分标准</h2>
+      <p>评推理，不评收益。一个亏了 20% 但写出精彩日志的学生应得 A。一个靠运气赚了 50% 但什么都没写的学生只配 C。</p>
+      <table class="rubric">
+        <thead>
+          <tr><th>项目</th><th>权重</th><th>考察点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>交易日志完整性</td><td class="weight">30%</td><td>每笔交易都有前置日志，含论点、风险、观察指标。</td></tr>
+          <tr><td>推理质量</td><td class="weight">30%</td><td>具体、有依据的论证——不是"我觉得会涨"。引用财报、估值、新闻、数据。</td></tr>
+          <tr><td>基准对比</td><td class="weight">20%</td><td>期末报告将主动回报率与所选基准对比，并诚实分析差异原因。</td></tr>
+          <tr><td>术语与概念</td><td class="weight">10%</td><td>正确使用：PE、市值、股息率、T+1、涨跌停、行业轮动、机会成本。</td></tr>
+          <tr><td>期末展示</td><td class="weight">10%</td><td>学期末例会上 5 分钟发言：论点、发生了什么、学到了什么。</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-red">
+        <strong>绝对收益不评分。</strong>模拟器排行榜仅用于娱乐和激励。第一天就必须明确告诉学生——否则他们会为冲排行榜而冒险，结果什么都没学到。
+      </div>
+    </section>
+
+    <section>
+      <h2>8. 每周例会节奏</h2>
+      <table class="stocks">
+        <thead><tr><th>周次</th><th>活动（30 分钟）</th><th>产出</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>注册、选基准、下第一笔单</td><td>交易日志 #1</td></tr>
+          <tr><td>2</td><td>市场概述：本周指数为何涨/跌？</td><td>带一篇新闻 + 两句话总结</td></tr>
+          <tr><td>3</td><td>概念学习：PE 及其含义</td><td>重算自己持仓的 PE</td></tr>
+          <tr><td>4</td><td>月中检查：排行榜 + 日志回顾</td><td>反思：我最好/最差的一笔交易及原因</td></tr>
+          <tr><td>5-12</td><td>持续交易，每周轮流 5 分钟组合汇报</td><td>持续日志</td></tr>
+          <tr><td>13</td><td>概念学习：股息与总回报</td><td>含股息重算组合总回报</td></tr>
+          <tr><td>14</td><td>基准对比工作坊</td><td>起草期末报告</td></tr>
+          <tr><td>15</td><td>期末展示</td><td>5 分钟发言 + 书面报告</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>9. 常见误区</h2>
+      <ul>
+        <li><strong>追排行榜</strong>——学生为冲榜首而疯狂冒险。反复提醒：收益不评分。</li>
+        <li><strong>忘记 T+1</strong>——今天买入今天就想卖。模拟器会拦截，但学生会困惑。讨论 T+1 存在的原因。</li>
+        <li><strong>忽略股息</strong>——高股息股票看似"无聊"但会复利。比较总回报与价格回报。</li>
+        <li><strong>押单一股票</strong>——把 ¥100 万全压一只代码。讨论仓位管理与分散投资。</li>
+        <li><strong>"这次不一样"</strong>——亏钱的学生怪市场，不怪自己的论点。强制他们写下下次会怎么做。</li>
+        <li><strong>把运气当能力</strong>——随机猴子基准正是为了暴露这一点。如果猴子跑赢了你，就写下来为什么。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. 资料来源与延伸阅读</h2>
+      <ul>
+        <li>上海证券交易所，官方市值排名：<a href="https://www.sse.com.cn/market/stockdata/marketvalue/main/" target="_blank">sse.com.cn</a></li>
+        <li>同花顺模拟平台（学校赛事）：<a href="http://moni.10jqka.com.cn/hezuo" target="_blank">moni.10jqka.com.cn/hezuo</a></li>
+        <li>东方财富高校挑战赛：<a href="https://young.eastmoney.com/xyds" target="_blank">young.eastmoney.com/xyds</a></li>
+        <li>上证杯官网：<a href="https://edu.cnstock.com" target="_blank">edu.cnstock.com</a></li>
+        <li>东方财富估值数据（PE、市值）：<a href="https://data.eastmoney.com/gzfx/" target="_blank">data.eastmoney.com/gzfx</a></li>
+        <li>雪球 PE 数据与分析：<a href="https://xueqiu.com" target="_blank">xueqiu.com</a></li>
+        <li>Burton Malkiel《漫步华尔街》（<em>A Random Walk Down Wall Street</em>）——"猴子"基准的出处</li>
+        <li>本杰明·格雷厄姆《聪明的投资者》（<em>The Intelligent Investor</em>）——价值投资（策略 B）的基础</li>
+      </ul>
+      <p class="data-note">本页所有股票数据截至 2026 年 10 月下旬。PE、市值、股息率每日变动——学期开始时学生应使用上述来源重新拉取数据。</p>
+    </section>
+
+  </div>
+</body>
+</html>

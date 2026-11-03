@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Ivy (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.6; }
+    a { color:#c084fc; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    h1 { color:#c084fc; font-size:1.8rem; border-bottom:2px solid #c084fc; padding-bottom:.5rem; margin-bottom:.25rem; }
+    h2 { color:#e6edf3; margin-top:2.5rem; font-size:1.3rem; border-bottom:1px solid #30363d; padding-bottom:.4rem; }
+    h3 { color:#c084fc; font-size:1.05rem; margin-top:1.5rem; }
+    h4 { color:#e6edf3; font-size:0.95rem; margin-top:1rem; }
+    .top-nav { margin-bottom:1.5rem; }
+    .top-nav a { color:#8b949e; font-size:0.875rem; }
+    .top-nav a:hover { color:#c084fc; }
+    .subtitle { color:#8b949e; font-size:0.9rem; }
+    .info-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:0.75rem; margin:1rem 0 2rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { display:block; color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { display:block; color:#e6edf3; font-size:0.95rem; }
+    .value.good { color:#00d4aa; }
+    .value.warn { color:#fbbf24; }
+    .value.bad { color:#f87171; }
+    .callout { border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; }
+    .callout-purple { background:rgba(192,132,252,0.06); border-left:4px solid #c084fc; }
+    .hero { background:linear-gradient(135deg,rgba(192,132,252,0.12),rgba(192,132,252,0.04)); border:1px solid #c084fc; border-left:6px solid #c084fc; border-radius:10px; padding:1.5rem 1.75rem; margin:1.5rem 0 2rem; }
+    .hero p { margin:0.5rem 0; }
+    .hero strong { color:#d8b4fe; }
+    table { width:100%; border-collapse:collapse; margin:1rem 0 2rem; font-size:0.82rem; }
+    th { background:#161b22; color:#c084fc; padding:0.6rem 0.5rem; text-align:left; border-bottom:2px solid #30363d; font-size:0.75rem; text-transform:uppercase; }
+    td { padding:0.5rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    td.good { color:#00d4aa; }
+    td.bad { color:#f87171; }
+    td.warn { color:#fbbf24; }
+    td.dir-media { color:#f87171; font-weight:600; }
+    td.dir-sport { color:#00d4aa; font-weight:600; }
+    td.dir-biz { color:#58a6ff; font-weight:600; }
+    .uni-card { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.25rem 1.5rem; margin:1rem 0; }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; }
+    .badge { font-size:0.7rem; padding:0.15rem 0.5rem; border-radius:3px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .badge.media { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.sport { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.biz { background:rgba(88,166,255,0.12); color:#58a6ff; }
+    .reqs { display:flex; gap:2rem; margin:0.75rem 0 1rem; flex-wrap:wrap; }
+    .reqs .label-sm { font-size:0.72rem; color:#8b949e; text-transform:uppercase; display:block; }
+    .reqs .val { font-size:0.9rem; }
+    .reqs .val.good { color:#00d4aa; }
+    .reqs .val.warn { color:#fbbf24; }
+    .reqs .val.bad { color:#f87171; }
+    .fit { font-size:0.88rem; margin:0.4rem 0; color:#c9d1d9; }
+    .summary-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0 2rem; }
+    .summary-box pre { white-space:pre-wrap; font-family:'Segoe UI',-apple-system,sans-serif; font-size:0.92rem; line-height:1.7; color:#c9d1d9; margin:0; }
+    .action-list { counter-reset:item; list-style:none; padding-left:0; }
+    .action-list li { counter-increment:item; margin-bottom:0.6rem; padding-left:2rem; position:relative; font-size:0.9rem; }
+    .action-list li:before { content:counter(item); position:absolute; left:0; top:0; background:#c084fc; color:#0d1117; width:1.5rem; height:1.5rem; border-radius:50%; text-align:center; line-height:1.5rem; font-size:0.75rem; font-weight:700; }
+    .sources ul { padding-left:1.1rem; font-size:0.82rem; }
+    .sources li { margin-bottom:0.4rem; }
+    @media(max-width:700px) { .reqs{flex-direction:column;gap:0.5rem;} }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan &mdash; Ivy Wang</h1>
+  <p class="subtitle">WANG Yixuan (王贻宣) &middot; TEHS ID.IB &middot; 2027 Entry &middot; Hong Kong (Non-JUPAS)</p>
+
+  <!-- ── 1. STUDENT PROFILE ───────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Ivy Wang (WANG Yixuan 王贻宣)</span></div>
+    <div class="info-item"><span class="label">School</span><span class="value">TEHS ID.IB</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">June 30, 2027</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value warn">[TBD &mdash; estimated 30&ndash;34]</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">[TBD &mdash; Biology, Economics, one more]</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">[TBD]</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value good">6.5 overall &mdash; meets all 8 HK university requirements</span></div>
+    <div class="info-item"><span class="label">Nationality</span><span class="value">Chinese passport (international applicant)</span></div>
+    <div class="info-item"><span class="label">Target Directions</span><span class="value">Sport Science, Business/BBA, Media/Journalism</span></div>
+    <div class="info-item"><span class="label">Key Background</span><span class="value">National Level II Athlete (volleyball, 4 years); ASDAN Business Bronze Award; theatre co-writer/lead; Best Public Speaker</span></div>
+    <div class="info-item"><span class="label">Target Destination</span><span class="value">Hong Kong (Non-JUPAS / International Qualifications route)</span></div>
+  </div>
+
+  <!-- ── 2. CRITICAL CALLOUTS ───────────────────────── -->
+  <h2>Critical Callouts</h2>
+
+  <div class="callout-teal">
+    <strong>IELTS 6.5 clears every HK university.</strong><br>
+    Ivy's IELTS 6.5 meets the requirement at all 8 UGC universities, including CityU (which requires 6.5, not 6.0 as some agency tables suggest). No IELTS retake needed. All 15 programmes on this list are fully open to her.
+  </div>
+
+  <div class="callout-yellow">
+    <strong>HKUST Biotechnology &amp; Business is a high reach.</strong><br>
+    HKUST's 2026 IB mid-50% range is 35&ndash;41. Third-party data for 2027 suggests 37. Offer reports mention 38 + HL6 in Biology/Chemistry. Ivy's predicted score is likely in the 30&ndash;34 range. This programme also requires HL science subjects &mdash; her HL subjects must be confirmed. It is worth applying to as a stretch, but should not be counted on.
+  </div>
+
+  <div class="callout-teal">
+    <strong>Three directions, one application season.</strong><br>
+    Ivy is applying to three different directions: <span style="color:#f87171;font-weight:600;">Media</span> (CUHK Journalism, HKBU Communication), <span style="color:#00d4aa;font-weight:600;">Sport Science</span> (HKBU PE, EdUHK Sports Science), and <span style="color:#58a6ff;font-weight:600;">Business</span> (CityU BBA, HKUST Biotech+Business, PolyU BBA, Lingnan x3, HKMU x2). Each university application allows multiple programme choices, so she does not need to pick one direction before applying &mdash; but the PS strategy differs by university (see PS &amp; References section).
+  </div>
+
+  <div class="callout-red">
+    <strong>CUHK Journalism PS is 6,000 characters and shared across all CUHK choices.</strong><br>
+    If Ivy lists both Journalism and a second CUHK programme, the same 6,000-character PS goes to both. She should write a PS that bridges her interests or commit to Journalism as her sole CUHK choice. Lingnan requires a separate, shorter PS (1,400 characters) &mdash; do not reuse the CUHK essay there.
+  </div>
+
+  <!-- ── 3. BOTTOM LINE ──────────────────────────────── -->
+  <div class="hero">
+    <h2 style="border:none;margin-top:0;">Bottom Line</h2>
+    <p>Ivy has <strong>15 programme choices across 8 HK universities</strong>, spanning three career directions. Her strongest matches are in <strong>Sport Science</strong> (EdUHK, HKBU PE) where her National Level II Athlete status and 4-year training background give her a genuine edge, and <strong>Business</strong> (PolyU, Lingnan, HKMU) where her ASDAN Bronze Award and economics IA support her application. Media/Journalism (CUHK, HKBU Communication) is a reach but viable given her theatre and public speaking background.</p>
+    <p>Her <strong>IELTS 6.5</strong> clears the English requirement at all 8 universities &mdash; no retake needed. The binding constraint now is her <strong>predicted IB score</strong>: HKUST Biotech &amp; Business requires 37+ (a stretch), CUHK Journalism needs 30 minimum, and PolyU BBA typically wants 32+.</p>
+    <p>The <strong>earliest deadlines are November 2026</strong> (CUHK advance 12 Nov, HKBU early 16 Nov, EdUHK early 16 Nov). All deadlines are Non-JUPAS / International Qualifications route &mdash; <strong>do not use JUPAS deadlines</strong>.</p>
+  </div>
+
+  <!-- ── 4. UNIVERSITY APPLICATION LIST ──────────────── -->
+  <h2>University Application List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>University</th>
+        <th>Programme</th>
+        <th>Direction</th>
+        <th>IB Req.</th>
+        <th>IELTS</th>
+        <th>Deadline (Intl)</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><a href="https://admission.cuhk.edu.hk/programme/commn/" target="_blank" rel="noopener">CUHK</a></td>
+        <td>Journalism &amp; Communication</td>
+        <td class="dir-media">Media</td>
+        <td>30 minimum</td>
+        <td>6.0</td>
+        <td><strong>Advance: 12 Nov 2026</strong><br>Regular: 7 Jan 2027</td>
+        <td><span class="badge reach">Reach</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><a href="https://admissions.hkbu.edu.hk/programmes/school-of-communication/bachelor-of-communication-hons-journalism-and-digital-media-public-relations-and-advertising-year1.html" target="_blank" rel="noopener">HKBU</a></td>
+        <td>Bachelor of Communication</td>
+        <td class="dir-media">Media</td>
+        <td>IB Diploma</td>
+        <td>6.0</td>
+        <td><strong>Early: 16 Nov 2026</strong><br>Main: 1 Feb 2027<br>Extended: 31 May 2027</td>
+        <td><span class="badge match">Match</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><a href="https://shs.hkbu.edu.hk/en/programs_and_courses/detail/17/" target="_blank" rel="noopener">HKBU</a></td>
+        <td>PE &amp; Recreation Management</td>
+        <td class="dir-sport">Sport</td>
+        <td>IB Diploma</td>
+        <td>6.0</td>
+        <td><strong>Early: 16 Nov 2026</strong><br>Main: 1 Feb 2027</td>
+        <td><span class="badge match">Match</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><a href="https://www.apply.eduhk.hk/ug/programmes/spsc_pe" target="_blank" rel="noopener">EdUHK</a></td>
+        <td>BSc Sports Science &amp; Coaching + BEd PE (5-year double degree)</td>
+        <td class="dir-sport">Sport</td>
+        <td>IB Diploma</td>
+        <td>6.0 (or English B SL5)</td>
+        <td><strong>Early: 16 Nov 2026</strong><br>Main: 6 Jan 2027<br>Late: 7 May 2027</td>
+        <td><span class="badge safety">Safety</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><a href="https://www.apply.eduhk.hk/ug/programmes/spsc" target="_blank" rel="noopener">EdUHK</a></td>
+        <td>BSc Sports Science &amp; Coaching (4-year single degree)</td>
+        <td class="dir-sport">Sport</td>
+        <td>IB Diploma</td>
+        <td>6.0 (or English B SL5)</td>
+        <td><strong>Early: 16 Nov 2026</strong><br>Main: 6 Jan 2027<br>Late: 7 May 2027</td>
+        <td><span class="badge safety">Safety</span></td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><a href="https://www.cityu.edu.hk/admo/programmes/economics-and-finance-majors-bba-business-economics-bba-finance" target="_blank" rel="noopener">CityU</a></td>
+        <td>BBA Economics &amp; Finance</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.5</td>
+        <td>TBC (portal confirmation needed)</td>
+        <td><span class="badge match">Match</span></td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><a href="https://www.cityu.edu.hk/admo/programmes/bba-management" target="_blank" rel="noopener">CityU</a></td>
+        <td>BBA Management</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.5</td>
+        <td>TBC (portal confirmation needed)</td>
+        <td><span class="badge match">Match</span></td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><a href="https://www.cityu.edu.hk/admo/programmes/bba-global-operations-management" target="_blank" rel="noopener">CityU</a></td>
+        <td>BBA Global Operations Management</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.5</td>
+        <td>TBC (portal confirmation needed)</td>
+        <td><span class="badge match">Match</span></td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><a href="https://join.hkust.edu.hk/our-programs/joint-school-program/biotechnology-and-business" target="_blank" rel="noopener">HKUST</a></td>
+        <td>BSc Biotechnology &amp; Business</td>
+        <td class="dir-biz">Business</td>
+        <td class="bad">37&ndash;38 (mid-50%: 35&ndash;41)</td>
+        <td>6.0</td>
+        <td>IB Priority: <strong>25 Nov 2026</strong></td>
+        <td><span class="badge reach">Reach</span></td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><a href="https://www.polyu.edu.hk/study/ug/international/2027/js3003" target="_blank" rel="noopener">PolyU</a></td>
+        <td>Business Administration Scheme</td>
+        <td class="dir-biz">Business</td>
+        <td>32+ typical (30 may get interview)</td>
+        <td>6.0</td>
+        <td>TBC (early closure risk &mdash; apply early)</td>
+        <td><span class="badge match">Match</span></td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/finance" target="_blank" rel="noopener">Lingnan</a></td>
+        <td>BBA (Hons) Finance</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.0</td>
+        <td>Early: 30 Nov 2026<br>Main: 28 Feb 2027<br>Final: 30 Jun 2027</td>
+        <td><span class="badge safety">Safety</span></td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td><a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/economics" target="_blank" rel="noopener">Lingnan</a></td>
+        <td>BSocSc (Hons) Economics</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.0</td>
+        <td>Early: 30 Nov 2026<br>Main: 28 Feb 2027<br>Final: 30 Jun 2027</td>
+        <td><span class="badge safety">Safety</span></td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td><a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/global-economics-and-banking" target="_blank" rel="noopener">Lingnan</a></td>
+        <td>BSocSc (Hons) Global Economics &amp; Banking</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.0</td>
+        <td>Early: 30 Nov 2026<br>Main: 28 Feb 2027<br>Final: 30 Jun 2027</td>
+        <td><span class="badge safety">Safety</span></td>
+      </tr>
+      <tr>
+        <td>14</td>
+        <td><a href="https://www.hkmu.edu.hk/ba/bbahfftj1/" target="_blank" rel="noopener">HKMU</a></td>
+        <td>BBA (Hons) Finance &amp; Financial Technology</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.0</td>
+        <td>Round 1: 31 Mar 2027<br>Round 2: 31 May 2027</td>
+        <td><span class="badge safety">Safety</span></td>
+      </tr>
+      <tr>
+        <td>15</td>
+        <td><a href="https://www.hkmu.edu.hk/ba/bbahasmj1/" target="_blank" rel="noopener">HKMU</a></td>
+        <td>BBA (Hons) Aviation Services Management</td>
+        <td class="dir-biz">Business</td>
+        <td>IB Diploma</td>
+        <td>6.0</td>
+        <td>Round 1: 31 Mar 2027<br>Round 2: 31 May 2027</td>
+        <td><span class="badge safety">Safety</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── 5. PROGRAMME DEEP DIVE ──────────────────────── -->
+  <h2>Programme Deep Dive</h2>
+
+  <h3>Media / Journalism</h3>
+
+  <div class="uni-card reach">
+    <h3>1. CUHK &mdash; Journalism &amp; Communication <span class="badge reach">Reach</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val warn">30 minimum</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Advance: 12 Nov 2026 &middot; Regular: 7 Jan 2027</span></div>
+      <div><span class="label-sm">PS</span><span class="val">6,000 characters (shared across CUHK choices)</span></div>
+      <div><span class="label-sm">References</span><span class="val">Up to 3 referees</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Selective interview</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> CUHK's Journalism programme is ranked in the world's top 20 for communication (QS #16). Three tracks: Journalism, Digital Media, Advertising &amp; PR. Ivy's theatre background (co-writer, lead in two productions), public speaking (1st place), and admissions representative experience (2 years, bilingual) give her material for a strong PS. The challenge is that IB 30 is the minimum, and the programme is competitive.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://admission.cuhk.edu.hk/programme/commn/" target="_blank" rel="noopener">CUHK Programme Page</a> &middot; <a href="https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/important-dates/" target="_blank" rel="noopener">Important Dates</a> &middot; <a href="https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/" target="_blank" rel="noopener">Requirements / FAQ</a></p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>2. HKBU &mdash; Bachelor of Communication <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val">IB Diploma (no published minimum)</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Early: 16 Nov 2026 &middot; Main: 1 Feb 2027 &middot; Extended: 31 May 2027</span></div>
+      <div><span class="label-sm">PS</span><span class="val">Optional, max 600 words (English or Chinese)</span></div>
+      <div><span class="label-sm">References</span><span class="val">Optional, max 2</span></div>
+      <div><span class="label-sm">Interview</span><span class="val">Not published</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> HKBU's School of Communication is one of the strongest in Asia. The Bachelor of Communication is a broad-based 4-year degree with majors in Journalism &amp; Digital Media, and Public Relations &amp; Advertising. Intake is ~70. Ivy's bilingual theatre and public speaking background fit well. PS is optional but recommended given competition.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://admissions.hkbu.edu.hk/programmes/school-of-communication/bachelor-of-communication-hons-journalism-and-digital-media-public-relations-and-advertising-year1.html" target="_blank" rel="noopener">HKBU BComm Programme</a> &middot; <a href="https://admissions.hkbu.edu.hk/content/dam/ao-assets/document/download-area/international-qualifications-2026.pdf" target="_blank" rel="noopener">International Qualifications 2026 PDF</a></p>
+  </div>
+
+  <h3>Sport Science</h3>
+
+  <div class="uni-card match">
+    <h3>3. HKBU &mdash; PE &amp; Recreation Management <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val">IB Diploma</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Early: 16 Nov 2026 &middot; Main: 1 Feb 2027</span></div>
+      <div><span class="label-sm">PS</span><span class="val">Same HKBU PS (optional, 600w)</span></div>
+      <div><span class="label-sm">Sports Achievement</span><span class="val warn">Required section in application</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Possible interview / skills test</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> This is one of Ivy's strongest matches. She has 4 years of structured strength and conditioning training, plays competitive volleyball (middle blocker), holds a National Level II Athlete certificate, and competed in the 2024 Tianjin Youth Championship. The Sports Achievement section in the HKBU application is where her athletic record shines. <strong>Note:</strong> HKBU PE no longer offers PGDE &mdash; teaching requires a separate qualification.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://shs.hkbu.edu.hk/en/programs_and_courses/detail/17/" target="_blank" rel="noopener">HKBU PE &amp; Recreation Management</a></p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>4. EdUHK &mdash; BSc Sports Science &amp; Coaching + BEd PE (5-year double degree) <span class="badge safety">Safety</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val">IB Diploma (no published minimum)</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0 (or IB English B SL5)</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Early: 16 Nov 2026 &middot; Main: 6 Jan 2027 &middot; Late: 7 May 2027</span></div>
+      <div><span class="label-sm">Assessment</span><span class="val warn">Online assessment report required (5-year programme)</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Shortlisted interview; sports background checked</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> EdUHK is the natural home for sport science in HK. The 5-year double degree leads to <strong>registered teacher eligibility</strong> in Hong Kong &mdash; a significant career advantage. Ivy's National Level II Athlete status, competitive volleyball record, and her own kinesiology-themed essay work (sodium citrate IA, ankle injury assessment during a match) give her a compelling narrative. The online assessment report requires a referee to complete a form &mdash; plan ahead for this.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://www.apply.eduhk.hk/ug/programmes/spsc_pe" target="_blank" rel="noopener">EdUHK Double Degree</a> &middot; <a href="https://www.apply.eduhk.hk/ug/nonlocal" target="_blank" rel="noopener">International Entrance Requirements</a></p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>5. EdUHK &mdash; BSc Sports Science &amp; Coaching (4-year single degree) <span class="badge safety">Safety</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val">IB Diploma</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0 (or English B SL5)</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Early: 16 Nov 2026 &middot; Main: 6 Jan 2027 &middot; Late: 7 May 2027</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Shortlisted interview; sports background</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> The 4-year single degree focuses on sport science and coaching without the teaching qualification. Simpler application (no online assessment report). A good fallback if the 5-year double degree is too long or if Ivy decides teaching is not her path.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://www.apply.eduhk.hk/ug/programmes/spsc" target="_blank" rel="noopener">EdUHK Single Degree</a></p>
+  </div>
+
+  <h3>Business / BBA / Economics</h3>
+
+  <div class="uni-card reach">
+    <h3>9. HKUST &mdash; BSc Biotechnology &amp; Business <span class="badge reach">Reach</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val bad">37&ndash;38 (mid-50%: 35&ndash;41)</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">IB Priority: 25 Nov 2026</span></div>
+      <div><span class="label-sm">PS</span><span class="val">Upload required; no official word limit</span></div>
+      <div><span class="label-sm">References</span><span class="val">At least 1 academic referee</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Possible</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> This is a joint-school programme combining biotechnology with business &mdash; a unique offering that bridges Ivy's two SOP directions. However, the IB bar is extremely high (37&ndash;38, with HL6 in Biology/Chemistry reportedly required). Ivy's predicted 30&ndash;34 falls well below this. <strong>Apply as a stretch, but do not count on it.</strong> Confirm her HL subjects include the required science.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://join.hkust.edu.hk/our-programs/joint-school-program/biotechnology-and-business" target="_blank" rel="noopener">HKUST BIBU Programme</a> &middot; <a href="https://join.hkust.edu.hk/admissions/international-qualifications" target="_blank" rel="noopener">International Qualifications</a> (2026 IB mid-50%: 35&ndash;41)</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>6&ndash;8. CityU &mdash; BBA (Economics &amp; Finance / Management / Global Operations Management) <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val">IB Diploma</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.5 &mdash; Ivy meets this</span></div>
+      <div><span class="label-sm">PS</span><span class="val">Applicant Statement, max 12,000 English characters (shared)</span></div>
+      <div><span class="label-sm">References</span><span class="val">1 High School Counsellor</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Selective</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> CityU's BBA offers three directions: Economics &amp; Finance (most quantitative), Management, and Global Operations Management. The applicant statement at 12,000 characters is the most generous PS allowance on this list. <strong>However, CityU's verified IELTS requirement is 6.5</strong> (per our HK admissions page), not 6.0 as some agency tables suggest. Ivy must retake IELTS to 6.5 for CityU, or drop these three choices.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://www.cityu.edu.hk/admo/programmes/economics-and-finance-majors-bba-business-economics-bba-finance" target="_blank" rel="noopener">CityU Economics &amp; Finance</a> &middot; <a href="https://www.cityu.edu.hk/admo/admissions/non-jupas-year-1-admission" target="_blank" rel="noopener">CityU Non-JUPAS Admission</a> (official page: IELTS 6.5)</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>10. PolyU &mdash; Business Administration Scheme <span class="badge match">Match</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val warn">32+ typical (predicted 30 may get interview)</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0</span></div>
+      <div><span class="label-sm">PS</span><span class="val">No special PS; programme-specific requirements may apply</span></div>
+      <div><span class="label-sm">References</span><span class="val">1 teacher reference</span></div>
+      <div><span class="label-sm">Interview</span><span class="val warn">Possible (predicted 30 may be interviewed)</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> PolyU's BBA is a solid match &mdash; typical IB 32+, but predicted 30 may still get an interview. Ivy's ASDAN Business Bronze Award and economics IA work support this application. <strong>Warning:</strong> PolyU closed non-gaokao mainland applications 4 months early in Feb 2026 due to system overload. Apply as early as possible &mdash; do not wait for the final deadline. Application fee HK$500, tuition HK$240,000/year.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://www.polyu.edu.hk/study/ug/international/2027/js3003" target="_blank" rel="noopener">PolyU BBA Programme</a> &middot; <a href="https://www.polyu.edu.hk/study/ug/admissions/international-other-qualifications/international-other-qualifications-general" target="_blank" rel="noopener">General Entrance Requirements</a></p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>11&ndash;13. Lingnan &mdash; Finance / Economics / Global Economics &amp; Banking <span class="badge safety">Safety</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val good">IB Diploma (no published minimum)</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0 (One Skill Retake accepted)</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Early: 30 Nov 2026 &middot; Main: 28 Feb 2027 &middot; Final: 30 Jun 2027</span></div>
+      <div><span class="label-sm">PS</span><span class="val">Reasons for Programme Choice, max 1,400 characters (~200 words)</span></div>
+      <div><span class="label-sm">References</span><span class="val">Not mandatory</span></div>
+      <div><span class="label-sm">Interview</span><span class="val good">Usually none</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> Lingnan is Ivy's strongest safety net &mdash; three BBA/economics programmes, no interview, no mandatory references, and a short 1,400-character PS. The final deadline of 30 June 2027 means she can apply even after IB results are released. <strong>Note:</strong> Lingnan's PS is separate and short &mdash; do not reuse the 6,000-character CUHK PS here. Write a focused 200-word statement for each programme.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/finance" target="_blank" rel="noopener">Lingnan Finance</a> &middot; <a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/economics" target="_blank" rel="noopener">Economics</a> &middot; <a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/global-economics-and-banking" target="_blank" rel="noopener">Global Economics &amp; Banking</a></p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>14&ndash;15. HKMU &mdash; Finance &amp; FinTech / Aviation Services Management <span class="badge safety">Safety</span></h3>
+    <div class="reqs">
+      <div><span class="label-sm">IB</span><span class="val good">IB Diploma</span></div>
+      <div><span class="label-sm">IELTS</span><span class="val good">6.0</span></div>
+      <div><span class="label-sm">Deadline</span><span class="val">Round 1: 31 Mar 2027 &middot; Round 2: 31 May 2027</span></div>
+      <div><span class="label-sm">PS</span><span class="val good">Not required</span></div>
+      <div><span class="label-sm">References</span><span class="val good">Not required</span></div>
+      <div><span class="label-sm">Interview</span><span class="val">TBC</span></div>
+    </div>
+    <p class="fit"><strong>Fit:</strong> The simplest applications on this list &mdash; no PS, no references, latest deadlines. HKMU (formerly Open University of Hong Kong) is a recognised public university. Finance &amp; FinTech aligns with Ivy's ASDAN IQ Bar experience. Aviation Services Management is an interesting niche if she wants something distinct. These are the ultimate fallback options.</p>
+    <p class="fit"><strong>Source:</strong> <a href="https://www.hkmu.edu.hk/ba/bbahfftj1/" target="_blank" rel="noopener">HKMU Finance &amp; FinTech</a> &middot; <a href="https://www.hkmu.edu.hk/ba/bbahasmj1/" target="_blank" rel="noopener">HKMU Aviation Services Management</a></p>
+  </div>
+
+  <!-- ── 6. PS & REFERENCES STRATEGY ─────────────────── -->
+  <h2>PS &amp; References Strategy</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>University</th>
+        <th>PS Requirement</th>
+        <th>References</th>
+        <th>Interview</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CUHK</td>
+        <td>1 PS, max 6,000 characters; shared across all CUHK choices</td>
+        <td>Up to 3 referees (each submits confidential form)</td>
+        <td>Selective interview</td>
+        <td>Media plan: Dan + Yue Laoshi; Cristian optional 3rd academic</td>
+      </tr>
+      <tr>
+        <td>HKBU</td>
+        <td>Optional, max 600 words (English or Chinese)</td>
+        <td>Optional, max 2</td>
+        <td>Not published (PE: possible skills test)</td>
+        <td>PE requires Sports Achievement section. Recommendation is application-level, not programme-level</td>
+      </tr>
+      <tr>
+        <td>CityU</td>
+        <td>Applicant Statement, max 12,000 English characters; shared</td>
+        <td>1 High School Counsellor</td>
+        <td>Selective interview</td>
+        <td>12,000 chars is very generous &mdash; use the space well</td>
+      </tr>
+      <tr>
+        <td>HKUST</td>
+        <td>Personal statement upload; no official word limit</td>
+        <td>At least 1 academic referee</td>
+        <td>Possible</td>
+        <td>Emphasise biotech+business intersection</td>
+      </tr>
+      <tr>
+        <td>PolyU</td>
+        <td>No special PS; programme-specific may apply</td>
+        <td>1 teacher reference</td>
+        <td>Possible (predicted 30 may be interviewed)</td>
+        <td>Apply early &mdash; PolyU closed early in 2026</td>
+      </tr>
+      <tr>
+        <td>Lingnan</td>
+        <td>Reasons for Programme Choice, max 1,400 characters</td>
+        <td>Not mandatory</td>
+        <td>Usually none</td>
+        <td>Short statement; do NOT reuse CUHK's 6,000-char PS</td>
+      </tr>
+      <tr>
+        <td>HKMU</td>
+        <td>Not required</td>
+        <td>Not required</td>
+        <td>TBC</td>
+        <td>Simplest application</td>
+      </tr>
+      <tr>
+        <td>EdUHK</td>
+        <td>No special PS</td>
+        <td>5-year double: online assessment report required &middot; 4-year single: TBC</td>
+        <td>Shortlisted interview; sports background checked</td>
+        <td>Double degree leads to registered teacher eligibility</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-purple">
+    <h4>PS Writing Strategy</h4>
+    <p>Ivy already has two SOP drafts ready (see <a href="../essays/ivy-sop-2027.html">Sport Science essay</a> and <a href="../essays/ivy-sop-business-2027.html">Business essay</a>). These can be adapted for the HK university PS requirements:</p>
+    <ul>
+      <li><strong>CUHK Journalism (6,000 chars):</strong> Write a new PS bridging Media + her theatre/public speaking background. This is the most demanding PS on the list.</li>
+      <li><strong>CityU BBA (12,000 chars):</strong> Adapt the Business SOP. The 12,000-character limit allows for a comprehensive statement covering both the ASDAN IQ Bar experience and the economics IA.</li>
+      <li><strong>HKUST BIBU:</strong> Write a hybrid essay bridging biotech and business &mdash; her sodium citrate IA + ASDAN experience.</li>
+      <li><strong>Lingnan (1,400 chars):</strong> Write a short, focused 200-word statement for each of the three programmes. Each should be specific to that programme.</li>
+      <li><strong>HKBU (600w, optional):</strong> A concise PS covering both Communication and PE directions, since they share the same HKBU application.</li>
+    </ul>
+  </div>
+
+  <!-- ── 7. APPLICATION LOGISTICS ────────────────────── -->
+  <h2>Application Logistics</h2>
+
+  <h3>Timeline &amp; Deadlines (by date)</h3>
+  <table>
+    <thead>
+      <tr><th>Date</th><th>University</th><th>Round</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>12 Nov 2026</strong></td><td>CUHK</td><td>Advance</td><td>Submit application + 6,000-char PS + 3 referees</td></tr>
+      <tr><td><strong>16 Nov 2026</strong></td><td>HKBU</td><td>Early</td><td>Submit application + optional PS + Sports Achievement section</td></tr>
+      <tr><td><strong>16 Nov 2026</strong></td><td>EdUHK</td><td>Early</td><td>Submit application + arrange online assessment report (5-yr)</td></tr>
+      <tr><td><strong>25 Nov 2026</strong></td><td>HKUST</td><td>IB Priority</td><td>Submit application + PS + academic referee</td></tr>
+      <tr><td><strong>30 Nov 2026</strong></td><td>Lingnan</td><td>Early</td><td>Submit application + 1,400-char statements (x3)</td></tr>
+      <tr><td>6 Jan 2027</td><td>EdUHK</td><td>Main</td><td>Main round deadline</td></tr>
+      <tr><td>7 Jan 2027</td><td>CUHK</td><td>Regular</td><td>Regular deadline</td></tr>
+      <tr><td>1 Feb 2027</td><td>HKBU</td><td>Main</td><td>Main round deadline</td></tr>
+      <tr><td>28 Feb 2027</td><td>Lingnan</td><td>Main</td><td>Main round deadline</td></tr>
+      <tr><td>31 Mar 2027</td><td>HKMU</td><td>Round 1</td><td>Submit application (no PS, no references)</td></tr>
+      <tr><td>31 May 2027</td><td>HKMU</td><td>Round 2</td><td>Final round</td></tr>
+      <tr><td>7 May 2027</td><td>EdUHK</td><td>Late</td><td>Late round (if places remain)</td></tr>
+      <tr><td>30 Jun 2027</td><td>Lingnan</td><td>Final</td><td>Final deadline (post-IB results)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Application Fees</h3>
+  <table>
+    <thead><tr><th>University</th><th>Fee</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>CUHK</td><td>HK$450</td><td>Non-local applicants</td></tr>
+      <tr><td>HKBU</td><td>HK$450</td><td>Non-local; applies to all programme choices within HKBU</td></tr>
+      <tr><td>CityU</td><td>HK$500*</td><td>*Agency/secondary &mdash; verify in portal</td></tr>
+      <tr><td>HKUST</td><td>HK$450</td><td>Non-local</td></tr>
+      <tr><td>PolyU</td><td>HK$500</td><td>Deposit HK$20,000 (lowest of big-4)</td></tr>
+      <tr><td>Lingnan</td><td>HK$200*</td><td>*Agency/secondary &mdash; verify</td></tr>
+      <tr><td>HKMU</td><td>HK$515*</td><td>*Agency/secondary &mdash; verify</td></tr>
+      <tr><td>EdUHK</td><td>HK$300*</td><td>*Agency/secondary &mdash; verify</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Tuition (Non-Local UGC-Funded Rate, 2026/27)</h3>
+  <table>
+    <thead><tr><th>University</th><th>Annual Tuition (HKD)</th><th>Approx. RMB</th></tr></thead>
+    <tbody>
+      <tr><td>CUHK / HKUST / PolyU / CityU / HKBU</td><td>HK$198,000 (Arts/Business) &ndash; HK$218,000 (Science/Engineering)</td><td>~¥180,000 &ndash; ¥198,000</td></tr>
+      <tr><td>Lingnan</td><td>HK$200*</td><td>TBC</td></tr>
+      <tr><td>EdUHK</td><td>HK$210,000*</td><td>~¥190,000</td></tr>
+      <tr><td>HKMU (self-financing)</td><td>TBC</td><td>Lower than UGC rate</td></tr>
+    </tbody>
+  </table>
+
+  <h3>IELTS Requirements (Verified)</h3>
+  <div class="callout-teal">
+    <p>Per our <a href="../countries/hk-mainland-admissions.html">verified HK admissions data page</a>, the IELTS requirements for Non-JUPAS / International Qualifications applicants are:</p>
+    <table style="margin-top:0.5rem;">
+      <thead><tr><th>University</th><th>IELTS Overall</th><th>One Skill Retake?</th><th>Ivy's Status</th></tr></thead>
+      <tbody>
+        <tr><td>CUHK</td><td>6.0</td><td>No</td><td class="good">Meets</td></tr>
+        <tr><td>HKUST</td><td>6.0</td><td>Not stated</td><td class="good">Meets</td></tr>
+        <tr><td>PolyU</td><td>6.0</td><td>Not stated</td><td class="good">Meets</td></tr>
+        <tr><td>HKBU</td><td>6.0</td><td>No</td><td class="good">Meets</td></tr>
+        <tr><td>Lingnan</td><td>6.0</td><td>Yes (accepted)</td><td class="good">Meets</td></tr>
+        <tr><td>EdUHK</td><td>6.0 (or English B SL5)</td><td>No</td><td class="good">Meets</td></tr>
+        <tr><td>HKMU</td><td>6.0</td><td>TBC</td><td class="good">Meets</td></tr>
+        <tr><td><strong>CityU</strong></td><td><strong>6.5</strong></td><td>Not stated</td><td class="good">Meets</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.5rem;"><strong>Key:</strong> Ivy's IELTS 6.5 meets the requirement at all 8 universities. No retake needed.</p>
+  </div>
+
+  <h3>Visa</h3>
+  <p>Chinese mainland students need a Student Visa / Entry Permit. All 8 universities assist with the application once admission is confirmed. HK ImmD processing takes 6&ndash;10 weeks. Apply for the visa as soon as a conditional offer is accepted &mdash; do not wait for the firm offer. See our <a href="../countries/hk-mainland-admissions.html">HK Mainland Admissions page</a> for detailed visa timelines by university.</p>
+
+  <!-- ── 8. ACTION PLAN ──────────────────────────────── -->
+  <h2>Action Plan</h2>
+  <ol class="action-list">
+    <li><strong>Confirm Ivy's HL/SL subjects and predicted IB score.</strong> This determines HKUST BIBU eligibility (needs HL Biology/Chemistry) and whether her predicted score is competitive for CUHK (min 30) and PolyU (typical 32+).</li>
+    <li><strong>Write the CUHK Journalism PS (6,000 chars).</strong> This is the most demanding PS and the earliest deadline (12 Nov). Start now.</li>
+    <li><strong>Write the CityU Applicant Statement (12,000 chars).</strong> Adapt the Business SOP draft. Submit before CityU's deadline (TBC &mdash; confirm in portal).</li>
+    <li><strong>Prepare EdUHK online assessment report.</strong> The 5-year double degree requires a referee to complete an online form. Identify the referee and brief them early.</li>
+    <li><strong>Write Lingnan's 1,400-char statements (x3).</strong> Short, programme-specific pieces. Each ~200 words. Do not reuse the CUHK PS.</li>
+    <li><strong>Submit all November-round applications by 16 Nov 2026.</strong> CUHK (12 Nov), HKBU + EdUHK (16 Nov), HKUST (25 Nov), Lingnan (30 Nov).</li>
+    <li><strong>Apply to PolyU early.</strong> PolyU closed non-gaokao applications 4 months early in Feb 2026. Do not wait for the deadline.</li>
+    <li><strong>Confirm HKBU's programme choice limit.</strong> Secondary sources say max 2 choices. If true, Ivy needs to decide: Communication + PE, or one of them plus a BBA.</li>
+    <li><strong>Verify CityU and HKMU details in the application portal.</strong> Both universities' official programme pages returned anti-bot blocks during research. Deadlines, fees, and IELTS must be confirmed directly in the portal.</li>
+  </ol>
+
+  <!-- ── 9. SOURCES ──────────────────────────────────── -->
+  <h2>Sources</h2>
+  <div class="sources">
+    <h3>Official Programme Pages</h3>
+    <ul>
+      <li><a href="https://admission.cuhk.edu.hk/programme/commn/" target="_blank" rel="noopener">CUHK &mdash; Journalism &amp; Communication</a> (official) &mdash; programme structure, QS #16</li>
+      <li><a href="https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/important-dates/" target="_blank" rel="noopener">CUHK &mdash; Important Dates 2027</a> (official) &mdash; Advance 12 Nov 2026, Regular 7 Jan 2027</li>
+      <li><a href="https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/" target="_blank" rel="noopener">CUHK &mdash; Requirements / FAQ</a> (official) &mdash; IB 30 min, IELTS 6.0, PS 6,000 chars, 3 referees</li>
+      <li><a href="https://admissions.hkbu.edu.hk/programmes/school-of-communication/bachelor-of-communication-hons-journalism-and-digital-media-public-relations-and-advertising-year1.html" target="_blank" rel="noopener">HKBU &mdash; Bachelor of Communication</a> (official) &mdash; 4 years, 70 intake</li>
+      <li><a href="https://admissions.hkbu.edu.hk/content/dam/ao-assets/document/download-area/international-qualifications-2026.pdf" target="_blank" rel="noopener">HKBU &mdash; International Qualifications 2026 PDF</a> (official) &mdash; Early 16 Nov, Main 1 Feb, Extended 31 May; IB Diploma; IELTS 6.0</li>
+      <li><a href="https://shs.hkbu.edu.hk/en/programs_and_courses/detail/17/" target="_blank" rel="noopener">HKBU &mdash; PE &amp; Recreation Management</a> (official) &mdash; 4 years; sports achievement required</li>
+      <li><a href="https://www.apply.eduhk.hk/ug/programmes/spsc_pe" target="_blank" rel="noopener">EdUHK &mdash; Sports Science &amp; Coaching + BEd PE (double degree)</a> (official)</li>
+      <li><a href="https://www.apply.eduhk.hk/ug/programmes/spsc" target="_blank" rel="noopener">EdUHK &mdash; Sports Science &amp; Coaching (single degree)</a> (official)</li>
+      <li><a href="https://www.apply.eduhk.hk/ug/nonlocal" target="_blank" rel="noopener">EdUHK &mdash; International Entrance Requirements</a> (official) &mdash; IELTS 6.0 or English B SL5; deadlines 16 Nov / 6 Jan / 7 May</li>
+      <li><a href="https://www.cityu.edu.hk/admo/programmes/economics-and-finance-majors-bba-business-economics-bba-finance" target="_blank" rel="noopener">CityU &mdash; BBA Economics &amp; Finance</a> (official; anti-bot blocked &mdash; verify in portal)</li>
+      <li><a href="https://www.cityu.edu.hk/admo/admissions/non-jupas-year-1-admission" target="_blank" rel="noopener">CityU &mdash; Non-JUPAS Year 1 Admission</a> (official) &mdash; IELTS 6.5 confirmed</li>
+      <li><a href="https://join.hkust.edu.hk/our-programs/joint-school-program/biotechnology-and-business" target="_blank" rel="noopener">HKUST &mdash; Biotechnology &amp; Business</a> (official programme page)</li>
+      <li><a href="https://join.hkust.edu.hk/admissions/international-qualifications" target="_blank" rel="noopener">HKUST &mdash; International Qualifications</a> (official) &mdash; 2026 IB mid-50% 35&ndash;41; IELTS 6.0; IB priority 25 Nov</li>
+      <li><a href="https://www.polyu.edu.hk/study/ug/international/2027/js3003" target="_blank" rel="noopener">PolyU &mdash; Business Administration Scheme</a> (official) &mdash; IB 32+ typical; predicted 30 may interview</li>
+      <li><a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/finance" target="_blank" rel="noopener">Lingnan &mdash; Finance</a> (official)</li>
+      <li><a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/economics" target="_blank" rel="noopener">Lingnan &mdash; Economics</a> (official)</li>
+      <li><a href="https://www.ln.edu.hk/admissions/ug/programme/jupas-applicants/global-economics-and-banking" target="_blank" rel="noopener">Lingnan &mdash; Global Economics &amp; Banking</a> (official)</li>
+      <li><a href="https://www.hkmu.edu.hk/ba/bbahfftj1/" target="_blank" rel="noopener">HKMU &mdash; Finance &amp; FinTech</a> (official; anti-bot blocked &mdash; verify in portal)</li>
+      <li><a href="https://www.hkmu.edu.hk/ba/bbahasmj1/" target="_blank" rel="noopener">HKMU &mdash; Aviation Services Management</a> (official; anti-bot blocked)</li>
+    </ul>
+    <h3>Cross-Reference &mdash; Verified HK Admissions Data</h3>
+    <ul>
+      <li><a href="../countries/hk-mainland-admissions.html" target="_blank" rel="noopener">HK Mainland Admissions &mdash; English Requirements by University</a> (our verified page) &mdash; IELTS by university, IB English thresholds, visa timelines, dorm policies</li>
+    </ul>
+    <h3>Student Source Document</h3>
+    <ul>
+      <li><em>香港选校方案最终版 School Selection Plan.xlsx</em> &mdash; Ivy's HK school selection spreadsheet (3 sheets: Main programme list, PS &amp; References, Sources &amp; Notes). Information current as of 2026-10-29. Items marked * are from agency/secondary sources and pending portal verification.</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:1.5rem; padding-top:1rem; border-top:1px solid #30363d; font-size:0.78rem; color:#8b949e;">
+    College plan for Ivy Wang (WANG Yixuan) &middot; 2027 HK Non-JUPAS entry &middot; 15 programmes across 8 universities &middot; 3 directions (Sport Science, Business, Media/Journalism) &middot; Built from student-provided Excel sheet + verified HK admissions data page &middot; All deadlines are Non-JUMPAS / International Qualifications route &mdash; do not use JUPAS deadlines.<br>
+    Items marked * are from agency/secondary sources. Always confirm deadlines, scores and fees in the application portal before submission.
+  </div>
+
+</div>
+</body>
+</html>

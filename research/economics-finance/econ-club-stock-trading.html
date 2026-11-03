@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Econ Club · A-Share Trading Challenge</title>
+  <style>
+    /* ── Base (self-contained light theme) ─────────────────────── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #ffffff;
+      color: #1e293b;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .container { max-width: 940px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+    .back-link {
+      display: inline-block;
+      color: #64748b;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .back-link:hover { color: #0c4a6e; border-bottom-color: #0c4a6e; }
+    a { color: #2563eb; }
+
+    /* ── Page-specific styles ──────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0c4a6e 100%);
+      color: #f8fafc;
+      padding: 48px 32px;
+      border-radius: 16px;
+      margin: 24px 0 40px;
+      border-left: 4px solid #f59e0b;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+    }
+    .hero h1 { margin: 0 0 12px; font-size: 2.4em; color: #fbbf24; }
+    .hero .lede { font-size: 1.15em; line-height: 1.6; max-width: 760px; color: #e2e8f0; }
+    .hero .meta { margin-top: 18px; font-size: 0.9em; color: #94a3b8; }
+
+    section { margin: 48px 0; }
+    h2 {
+      font-size: 1.7em;
+      border-bottom: 2px solid #0c4a6e;
+      padding-bottom: 8px;
+      margin-top: 0;
+      color: #0c4a6e;
+    }
+    h3 { font-size: 1.25em; color: #1e3a5f; margin-top: 28px; }
+    p, li { line-height: 1.65; }
+
+    .callout {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 18px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+    .callout-blue {
+      background: #dbeafe;
+      border-left: 4px solid #2563eb;
+      padding: 18px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+    .callout-red {
+      background: #fee2e2;
+      border-left: 4px solid #dc2626;
+      padding: 18px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+
+    /* Platform cards */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 24px 0;
+    }
+    .platform-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      border-top: 4px solid #0c4a6e;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .platform-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .platform-card.recommended { border-top-color: #f59e0b; background: #fffbeb; }
+    .platform-card h4 { margin: 0 0 8px; font-size: 1.2em; color: #0c4a6e; }
+    .platform-card .tag-rec {
+      display: inline-block; background: #f59e0b; color: #fff;
+      font-size: 0.75em; padding: 2px 8px; border-radius: 4px;
+      margin-left: 8px; vertical-align: middle;
+    }
+    .platform-card .ch { color: #64748b; font-size: 0.95em; }
+    .platform-card ul { padding-left: 18px; margin: 12px 0; }
+    .platform-card li { margin-bottom: 6px; font-size: 0.95em; }
+
+    /* Strategy cards */
+    .strategy {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin: 28px 0;
+      overflow: hidden;
+    }
+    .strategy-header {
+      padding: 20px 28px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .strategy-header .num {
+      font-size: 2em; font-weight: 700; opacity: 0.85;
+    }
+    .strategy-header h3 { color: #fff; margin: 0; font-size: 1.4em; }
+    .strategy-header .subtitle { font-size: 0.9em; opacity: 0.9; margin-top: 2px; }
+    .strategy-body { padding: 24px 28px; }
+    .strategy-body p { margin-top: 0; }
+
+    .s-a .strategy-header { background: linear-gradient(135deg, #1e40af, #1d4ed8); }
+    .s-b .strategy-header { background: linear-gradient(135deg, #047857, #059669); }
+    .s-c .strategy-header { background: linear-gradient(135deg, #b45309, #d97706); }
+    .s-d .strategy-header { background: linear-gradient(135deg, #7c2d12, #c2410c); }
+    .s-e .strategy-header { background: linear-gradient(135deg, #6b21a8, #9333ea); }
+    .s-f .strategy-header { background: linear-gradient(135deg, #475569, #64748b); }
+
+    /* Stock tables */
+    table.stocks {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.93em;
+    }
+    table.stocks th {
+      background: #f1f5f9;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid #cbd5e1;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    table.stocks td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    table.stocks tr:hover { background: #f8fafc; }
+    table.stocks .ticker { font-family: 'Courier New', monospace; color: #2563eb; font-weight: 600; }
+    table.stocks .cn { color: #475569; font-size: 0.88em; }
+    table.stocks .pe { font-weight: 600; }
+    table.stocks .pe-low { color: #047857; }
+    table.stocks .pe-high { color: #dc2626; }
+
+    .legend { font-size: 0.85em; color: #64748b; margin-top: 8px; }
+
+    /* Steps */
+    ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+    ol.steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 48px;
+      margin-bottom: 18px;
+      min-height: 32px;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 0;
+      width: 32px; height: 32px;
+      background: #0c4a6e; color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9em;
+    }
+
+    /* Journal */
+    .journal-template {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      line-height: 1.7;
+      color: #334155;
+      white-space: pre-wrap;
+    }
+
+    /* Rubric */
+    table.rubric { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    table.rubric th { background: #0c4a6e; color: #fff; padding: 12px; text-align: left; }
+    table.rubric td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+    table.rubric td.weight { font-weight: 700; color: #0c4a6e; text-align: center; width: 80px; }
+
+    .data-note {
+      font-size: 0.82em; color: #94a3b8; font-style: italic;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 32px 20px; }
+      .hero h1 { font-size: 1.8em; }
+      .platform-grid { grid-template-columns: 1fr; }
+      table.stocks { font-size: 0.82em; }
+      table.stocks th, table.stocks td { padding: 8px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="econ-club-stock-trading-zh.html" class="lang-switch">中文 &rarr;</a>
+    <a href="index.html" class="back-link">&larr; Economics &amp; Finance Research</a>
+
+    <div class="hero">
+      <h1>A-Share Trading Challenge</h1>
+      <p class="lede">A semester-long simulation activity for the Economics Club. Students trade real Chinese A-shares with virtual money on 同花顺 (Tonghuashun), benchmark their returns against six fixed portfolio strategies, and keep a written journal justifying every trade. Grades reward reasoning, not returns.</p>
+      <p class="meta">Audience: Economics Club president (age 16) &middot; Data current as of October 2026 &middot; Markets: Shanghai + Shenzhen A-shares</p>
+    </div>
+
+    <section>
+      <h2>1. Why trade A-shares?</h2>
+      <p>The Shanghai and Shenzhen exchanges list over 5,400 companies with a total market capitalisation above 80 trillion yuan. Students already know many of these companies — 茅台 (Moutai), 比亚迪 (BYD), 腾讯 (Tencent, listed HK but tracked via ETFs), 宁德时代 (CATL). Trading them in simulation teaches <strong>real market mechanics</strong>: T+1 settlement (you cannot sell what you bought today), 涨跌停 daily price limits (±10% on the main board, ±20% on 科创板/创业板), and the role of state-owned banks and energy firms that dominate the index.</p>
+      <div class="callout">
+        <strong>Why not just use a US simulator?</strong> A-shares have different rules (T+1, price limits, retail-dominated trading) and different sector weights (banks and energy giants vs. tech in the US). Chinese students should learn the market they can actually invest in.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Pick a simulation platform</h2>
+      <p>All four platforms below are free, use real A-share data, and give each student ¥1,000,000 in virtual capital. The first one is recommended for the club.</p>
+
+      <div class="platform-grid">
+        <div class="platform-card recommended">
+          <h4>同花顺模拟炒股 <span class="tag-rec">Recommended</span></h4>
+          <p class="ch">Tonghuashun · <a href="http://moni.10jqka.com.cn" target="_blank">moni.10jqka.com.cn</a></p>
+          <ul>
+            <li>Web + mobile app, free</li>
+            <li>¥1,000,000 virtual capital</li>
+            <li>Real-time A-share, ETF, convertible bond data</li>
+            <li><strong>School contest platform:</strong> <a href="http://moni.10jqka.com.cn/hezuo" target="_blank">moni.10jqka.com.cn/hezuo</a> — teachers create a private contest for the club</li>
+            <li>Built-in tutorials: K-line, position sizing, stop-loss</li>
+            <li>Follows real T+1 and 涨跌停 rules</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#b45309;"><strong>Best for:</strong> A teacher-run club contest, closest to HowTheMarketWorks' class-management model.</p>
+        </div>
+
+        <div class="platform-card">
+          <h4>东方财富模拟交易</h4>
+          <p class="ch">East Money · 东方财富 APP · <a href="https://young.eastmoney.com/xyds" target="_blank">young.eastmoney.com/xyds</a></p>
+          <ul>
+            <li>Mobile-first, free</li>
+            <li>Runs the <strong>"东方财富杯" 全国大学生金融挑战赛</strong></li>
+            <li>School → provincial → national rounds</li>
+            <li>Trading logic identical to real brokerage</li>
+            <li>Tight integration with 股吧 community + research reports</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#64748b;"><strong>Best for:</strong> Students who want to compete nationally against other Chinese universities.</p>
+        </div>
+
+        <div class="platform-card">
+          <h4>叩富炒股</h4>
+          <p class="ch">KouFu · <a href="https://www.cofool.com/" target="_blank">cofool.com</a> · 叩富炒股 APP</p>
+          <ul>
+            <li>Mobile, free, <strong>no ads</strong></li>
+            <li>Level-based teaching (闯关教学)</li>
+            <li>Weekly simulation contests with prizes</li>
+            <li>Gentlest onboarding for total beginners</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#64748b;"><strong>Best for:</strong> Students who have never touched stocks.</p>
+        </div>
+
+        <div class="platform-card">
+          <h4>上证杯 (SSE Cup)</h4>
+          <p class="ch"><a href="https://edu.cnstock.com" target="_blank">edu.cnstock.com</a> · hosted by Shanghai Stock Exchange</p>
+          <ul>
+            <li>Official exchange-recognised competition</li>
+            <li>ETF simulation + financial planning</li>
+            <li>Tech platform: 同花顺</li>
+            <li>Open April–October each year</li>
+            <li>Great for CVs / university applications</li>
+          </ul>
+          <p style="margin:0;font-size:0.9em;color:#64748b;"><strong>Best for:</strong> Building a student's extracurricular record.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Set up the club contest</h2>
+      <ol class="steps">
+        <li><strong>Register a teacher account</strong> on moni.10jqka.com.cn/hezuo and click "创建比赛" (Create Contest).</li>
+        <li><strong>Name the contest</strong> (e.g. "TEHSIB Econ Club Fall 2026"), set the start and end dates around the semester, and choose ¥1,000,000 starting capital.</li>
+        <li><strong>Share the join link</strong> with club members. Each student registers with their phone number and joins the contest.</li>
+        <li><strong>Set the rules</strong>: trading window aligned to market hours (9:30–11:30, 13:00–15:00 Beijing time), T+1 enabled, 涨跌停 enabled, no margin/short selling.</li>
+        <li><strong>Require a trade journal</strong> (see §6). Every buy or sell must be accompanied by a written justification in a shared spreadsheet before the trade is executed.</li>
+        <li><strong>Print the leaderboard</strong> each meeting. Rank by total return — but grade by journal quality (see §7).</li>
+      </ol>
+      <div class="callout-blue">
+        <strong>Trading window:</strong> Main board 9:30–11:30 &amp; 13:00–15:00 Beijing time. Students who cannot trade during class can place limit orders before market open (集合竞价 9:15–9:25). The simulator supports this.
+      </div>
+    </section>
+
+    <section>
+      <h2>4. The six benchmark strategies</h2>
+      <p>Each student picks <strong>one</strong> of these fixed portfolios as their benchmark. Their job is to <em>beat</em> it by active trading — or, more often, to discover how hard that is. At the end of the semester, students compare their active return against their chosen benchmark and explain the gap.</p>
+      <p class="data-note">Stock data below is current as of late October 2026 (SSE official rankings + Eastmoney + Xueqiu). PE values are TTM (trailing twelve months). Market cap in万亿元 (trillion yuan).</p>
+
+      <!-- Strategy A -->
+      <div class="strategy s-a">
+        <div class="strategy-header">
+          <div class="num">A</div>
+          <div>
+            <h3>The Giants — 10 Largest Cap A-Shares</h3>
+            <div class="subtitle">大盘龙头 · Buy the biggest companies, hold, rebalance monthly</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>Equal-weight the ten largest companies by market cap. This is the closest thing to "buying the Chinese market." If a student cannot beat this, they have not added value through active trading. Note the heavy weighting to state-owned banks and energy — a feature of the A-share index that surprises students who expect tech to dominate.</p>
+          <table class="stocks">
+            <thead>
+              <tr><th>#</th><th>Ticker</th><th>Company</th><th>Sector</th><th>Market Cap</th><th>PE (TTM)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="ticker">688825</td><td>长鑫科技 <span class="cn">Changxin Tech</span></td><td>Semiconductor</td><td>3.72万亿</td><td class="pe pe-high">45.5</td></tr>
+              <tr><td>2</td><td class="ticker">601398</td><td>工商银行 <span class="cn">ICBC</span></td><td>Bank</td><td>3.06万亿</td><td class="pe pe-low">7.9</td></tr>
+              <tr><td>3</td><td class="ticker">601939</td><td>建设银行 <span class="cn">CCB</span></td><td>Bank</td><td>3.01万亿</td><td class="pe pe-low">~7.5</td></tr>
+              <tr><td>4</td><td class="ticker">601288</td><td>农业银行 <span class="cn">ABC</span></td><td>Bank</td><td>2.59万亿</td><td class="pe pe-low">8.2</td></tr>
+              <tr><td>5</td><td class="ticker">601857</td><td>中国石油 <span class="cn">PetroChina</span></td><td>Oil &amp; Gas</td><td>2.35万亿</td><td class="pe">11.6</td></tr>
+              <tr><td>6</td><td class="ticker">601988</td><td>中国银行 <span class="cn">Bank of China</span></td><td>Bank</td><td>2.31万亿</td><td class="pe pe-low">8.7</td></tr>
+              <tr><td>7</td><td class="ticker">600941</td><td>中国移动 <span class="cn">China Mobile</span></td><td>Telecom</td><td>2.21万亿</td><td class="pe">15.8</td></tr>
+              <tr><td>8</td><td class="ticker">600938</td><td>中国海油 <span class="cn">CNOOC</span></td><td>Oil &amp; Gas</td><td>1.69万亿</td><td class="pe">~10</td></tr>
+              <tr><td>9</td><td class="ticker">600519</td><td>贵州茅台 <span class="cn">Kweichow Moutai</span></td><td>Baijiu (liquor)</td><td>1.65万亿</td><td class="pe">19.3</td></tr>
+              <tr><td>10</td><td class="ticker">300750</td><td>宁德时代 <span class="cn">CATL</span></td><td>Battery</td><td>1.20万亿</td><td class="pe">15.9</td></tr>
+            </tbody>
+          </table>
+          <p class="legend">PE below 10 in green, above 30 in red. Note: 5 of the top 10 are banks. <strong>Teaching moment:</strong> ask students why state-owned banks dominate the Chinese index, and what that implies about market structure.</p>
+        </div>
+      </div>
+
+      <!-- Strategy B -->
+      <div class="strategy s-b">
+        <div class="strategy-header">
+          <div class="num">B</div>
+          <div>
+            <h3>Deep Value — 10 Large Caps with PE &lt; 10</h3>
+            <div class="subtitle">低估值蓝筹 · The "cheap giants" portfolio</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>Among large-cap stocks (市场值 &gt; 5,000亿), select the 10 with the lowest PE (TTM). This is the classic <em>value investing</em> screen — buy what looks cheap. Conventional finance theory says value stocks outperform over long horizons, but they can lag badly during growth-led rallies. Students picking this benchmark are betting that "cheap" beats "popular."</p>
+          <table class="stocks">
+            <thead>
+              <tr><th>#</th><th>Ticker</th><th>Company</th><th>Sector</th><th>Market Cap</th><th>PE (TTM)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="ticker">601628</td><td>中国人寿 <span class="cn">China Life</span></td><td>Insurance</td><td>0.96万亿</td><td class="pe pe-low">4.2</td></tr>
+              <tr><td>2</td><td class="ticker">601318</td><td>中国平安 <span class="cn">Ping An</span></td><td>Insurance</td><td>1.30万亿</td><td class="pe pe-low">~6</td></tr>
+              <tr><td>3</td><td class="ticker">601398</td><td>工商银行 <span class="cn">ICBC</span></td><td>Bank</td><td>3.06万亿</td><td class="pe pe-low">7.9</td></tr>
+              <tr><td>4</td><td class="ticker">601939</td><td>建设银行 <span class="cn">CCB</span></td><td>Bank</td><td>3.01万亿</td><td class="pe pe-low">~7.5</td></tr>
+              <tr><td>5</td><td class="ticker">601288</td><td>农业银行 <span class="cn">ABC</span></td><td>Bank</td><td>2.59万亿</td><td class="pe pe-low">8.2</td></tr>
+              <tr><td>6</td><td class="ticker">601988</td><td>中国银行 <span class="cn">Bank of China</span></td><td>Bank</td><td>2.31万亿</td><td class="pe pe-low">8.7</td></tr>
+              <tr><td>7</td><td class="ticker">601088</td><td>中国神华 <span class="cn">China Shenhua</span></td><td>Coal</td><td>1.11万亿</td><td class="pe pe-low">~9</td></tr>
+              <tr><td>8</td><td class="ticker">600036</td><td>招商银行 <span class="cn">CMB</span></td><td>Bank</td><td>1.07万亿</td><td class="pe pe-low">~7</td></tr>
+              <tr><td>9</td><td class="ticker">601857</td><td>中国石油 <span class="cn">PetroChina</span></td><td>Oil &amp; Gas</td><td>2.35万亿</td><td class="pe pe-low">~9.5</td></tr>
+              <tr><td>10</td><td class="ticker">600938</td><td>中国海油 <span class="cn">CNOOC</span></td><td>Oil &amp; Gas</td><td>1.69万亿</td><td class="pe pe-low">~10</td></tr>
+            </tbody>
+          </table>
+          <p class="legend"><strong>Teaching moment:</strong> low PE can mean "cheap" or "the market expects earnings to collapse." Which is it for Chinese banks in 2026? Students must argue both sides.</p>
+        </div>
+      </div>
+
+      <!-- Strategy C -->
+      <div class="strategy s-c">
+        <div class="strategy-header">
+          <div class="num">C</div>
+          <div>
+            <h3>Momentum — 10 Large Caps Near 52-Week High</h3>
+            <div class="subtitle">强势动量 · Buy what is already winning</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>Select the 10 large-cap stocks (市值 &gt; 5,000亿) trading closest to their 52-week high — specifically, within 5% of it. This is the <em>momentum factor</em>: stocks that have risen tend to keep rising in the short term. It contradicts value investing (Strategy B) directly. Students who pick this benchmark believe "the trend is your friend."</p>
+          <p style="font-style:italic;color:#64748b;">Cannot be pre-listed with specific tickers — the near-52-week-high list changes weekly. Students must screen live on 同花顺 or 东方财富 using the filter <code>现价/52周最高 &gt;= 95%</code> and re-equal-weight each month.</p>
+          <div class="callout-blue" style="margin-top:12px;">
+            <strong>How to screen on 同花顺:</strong> 问财 search → type "市值大于5000亿 现价接近52周高点" → sort by 接近度 descending → take top 10. Re-screen once per month at the club meeting.
+          </div>
+          <p class="legend"><strong>Teaching moment:</strong> momentum works until it crashes. Ask students to identify the moment when "buy the winners" becomes "buy the top."</p>
+        </div>
+      </div>
+
+      <!-- Strategy D -->
+      <div class="strategy s-d">
+        <div class="strategy-header">
+          <div class="num">D</div>
+          <div>
+            <h3>High Dividend — 10 Large Caps Yield &gt; 5%</h3>
+            <div class="subtitle">高股息 · The "income" portfolio</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>Select the 10 large-cap stocks (市值 &gt; 5,000亿) with the highest <strong>trailing dividend yield</strong> (股息率). This is the income-investing screen — buy companies that pay you to wait. In low-rate environments, high-dividend stocks often outperform; in growth rallies, they lag. Key A-share dividend payers include banks, coal, and telecom.</p>
+          <table class="stocks">
+            <thead>
+              <tr><th>#</th><th>Ticker</th><th>Company</th><th>Sector</th><th>Approx. Yield</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="ticker">601088</td><td>中国神华 <span class="cn">China Shenhua</span></td><td>Coal</td><td>~6.5%</td></tr>
+              <tr><td>2</td><td class="ticker">601288</td><td>农业银行 <span class="cn">ABC</span></td><td>Bank</td><td>~5.5%</td></tr>
+              <tr><td>3</td><td class="ticker">601398</td><td>工商银行 <span class="cn">ICBC</span></td><td>Bank</td><td>~5.5%</td></tr>
+              <tr><td>4</td><td class="ticker">601939</td><td>建设银行 <span class="cn">CCB</span></td><td>Bank</td><td>~5.5%</td></tr>
+              <tr><td>5</td><td class="ticker">601988</td><td>中国银行 <span class="cn">Bank of China</span></td><td>Bank</td><td>~5.5%</td></tr>
+              <tr><td>6</td><td class="ticker">601857</td><td>中国石油 <span class="cn">PetroChina</span></td><td>Oil &amp; Gas</td><td>~5.0%</td></tr>
+              <tr><td>7</td><td class="ticker">600941</td><td>中国移动 <span class="cn">China Mobile</span></td><td>Telecom</td><td>~4.9%</td></tr>
+              <tr><td>8</td><td class="ticker">600900</td><td>长江电力 <span class="cn">Yangtze Power</span></td><td>Hydropower</td><td>~4.0%</td></tr>
+              <tr><td>9</td><td class="ticker">600028</td><td>中国石化 <span class="cn">Sinopec</span></td><td>Oil &amp; Gas</td><td>~5.5%</td></tr>
+              <tr><td>10</td><td class="ticker">601006</td><td>大秦铁路 <span class="cn">Daqin Rail</span></td><td>Railway</td><td>~5.0%</td></tr>
+            </tbody>
+          </table>
+          <p class="legend">Yields approximate, based on trailing 12-month dividends. <strong>Teaching moment:</strong> dividends are paid in cash, not added to the share price — students must remember to "reinvest" them in the simulator to keep the comparison fair with Strategies A–C.</p>
+        </div>
+      </div>
+
+      <!-- Strategy E -->
+      <div class="strategy s-e">
+        <div class="strategy-header">
+          <div class="num">E</div>
+          <div>
+            <h3>Sector Bet — Pick One Sector, Hold 10 Stocks</h3>
+            <div class="subtitle">行业押注 · Concentrated conviction</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>Each student picks <strong>one sector</strong> they believe will outperform over the semester (e.g. New Energy, AI/Semiconductors, Banks, Consumer Staples, Coal/Energy, Pharmaceuticals) and holds equal-weighted top-10 stocks within that sector. This is the most concentrated benchmark — high variance, high learning. Forces students to articulate a thesis: <em>why</em> this sector?</p>
+          <h3>Sector options (with examples)</h3>
+          <table class="stocks">
+            <thead><tr><th>Sector</th><th>Example Tickers</th><th>Why a student might pick it</th></tr></thead>
+            <tbody>
+              <tr><td>New Energy / Battery</td><td class="ticker">300750 宁德时代, 002594 比亚迪, 601012 隆基绿能</td><td>EV transition is a multi-year structural trend</td></tr>
+              <tr><td>AI / Semiconductor</td><td class="ticker">688825 长鑫科技, 688041 海光信息, 300308 中际旭创</td><td>Domestic chip substitution post-export controls</td></tr>
+              <tr><td>Banks</td><td class="ticker">601398 工商银行, 601939 建设银行, 600036 招商银行</td><td>Low valuation + high dividend + stable earnings</td></tr>
+              <tr><td>Coal / Energy</td><td class="ticker">601088 中国神华, 601857 中国石油, 600938 中国海油</td><td>Energy security + cash flow + dividend</td></tr>
+              <tr><td>Consumer (Baijiu)</td><td class="ticker">600519 贵州茅台, 000858 五粮液, 002304 洋河股份</td><td>Premium consumer brand pricing power</td></tr>
+              <tr><td>Telecom</td><td class="ticker">600941 中国移动, 601728 中国电信, 600050 中国联通</td><td>Dividend yield + AI data-center tailwind</td></tr>
+            </tbody>
+          </table>
+          <p class="legend"><strong>Teaching moment:</strong> concentration risk. If a student picks semiconductors and the sector drops 30%, that is the lesson. Diversification is not free.</p>
+        </div>
+      </div>
+
+      <!-- Strategy F -->
+      <div class="strategy s-f">
+        <div class="strategy-header">
+          <div class="num">F</div>
+          <div>
+            <h3>Random Monkey — The Control Group</h3>
+            <div class="subtitle">随机对照 · Throw darts at the index</div>
+          </div>
+        </div>
+        <div class="strategy-body">
+          <p>Generate 10 random A-share tickers (from the top 500 by market cap) using a random number generator. Hold for the semester. This is the famous <em>monkey-with-a-dartboard</em> benchmark from Burton Malkiel's <em>A Random Walk Down Wall Street</em>. It exists to humble students: if a monkey beats half the class, what was the class actually learning?</p>
+          <div class="callout-red">
+            <strong>Required for every cohort:</strong> assign this benchmark to at least one student (or run it as a parallel simulation). At the end of the semester, plot all active strategies against the random portfolio. If the random portfolio wins, that is the most important lesson of the whole activity.
+          </div>
+          <p style="margin-bottom:0;">Random ticker generator: use Python <code>random.sample(range(1, 500))</code> on the top-500 list, or just draw names from a hat at the first meeting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. How the strategies compare</h2>
+      <table class="stocks">
+        <thead>
+          <tr><th>Strategy</th><th>Style</th><th>Turnover</th><th>Risk</th><th>Best when…</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A · Giants</td><td>Passive index-like</td><td>Low (monthly rebalance)</td><td>Medium</td><td>Market goes up broadly</td></tr>
+          <tr><td>B · Deep Value</td><td>Value</td><td>Low</td><td>Medium</td><td>Value rally, low rates</td></tr>
+          <tr><td>C · Momentum</td><td>Momentum</td><td>Medium (monthly re-screen)</td><td>High</td><td>Trending bull market</td></tr>
+          <tr><td>D · High Dividend</td><td>Income</td><td>Low</td><td>Low-Medium</td><td>Low-rate environment</td></tr>
+          <tr><td>E · Sector Bet</td><td>Concentrated conviction</td><td>Varies</td><td>High</td><td>Student's thesis is right</td></tr>
+          <tr><td>F · Random Monkey</td><td>None (control)</td><td>None</td><td>Varies</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="legend">Each student picks one benchmark at the start of the semester. They cannot switch. The point is to commit to a thesis and live with it.</p>
+    </section>
+
+    <section>
+      <h2>6. The trade journal — required</h2>
+      <p>Every buy or sell must be entered in a shared spreadsheet <strong>before</strong> the trade is placed on the simulator. No journal entry, no trade. The journal is the assignment; the trading is just the activity that generates the journal.</p>
+
+      <h3>Spreadsheet template</h3>
+      <div class="journal-template">Date:        2026-11-12 14:32
+Action:      BUY
+Ticker:      600519  贵州茅台
+Quantity:    20 shares
+Price:       ¥1,632.00
+Cost:        ¥32,640
+
+Why I am buying:
+  Q3 earnings beat analyst estimates ( EPS 49.21 vs. forecast 47.5 ).
+  TTM PE is 19.3, near 5-year low. Baijiu demand recovering into CNY.
+  My benchmark is Strategy A (Giants) — Moutai is already in it; I am
+  adding overweight because I believe consumer recovery is under-priced.
+
+What would make me wrong:
+  Government anti-corruption campaign reignites liquor restrictions.
+  Consumer confidence data next month disappoints.
+
+What I will watch:
+  Monthly sales data from 国家统计局.
+  茅台 wholesale price (一批价) — if it drops below ¥2,700, exit.</div>
+
+      <div class="callout">
+        <strong>Why enforce the journal:</strong> the simulator already requires no justification. A student can press BUY 50 times in a minute. The journal converts <em>clicking</em> into <em>reasoning</em>, which is the entire point of the activity.
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Grading rubric</h2>
+      <p>Grade the reasoning, not the returns. A student who lost 20% but wrote a brilliant journal deserves an A. A student who made 50% by luck and wrote nothing deserves a C.</p>
+      <table class="rubric">
+        <thead>
+          <tr><th>Component</th><th>Weight</th><th>What we look for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Trade journal completeness</td><td class="weight">30%</td><td>Every trade has a pre-trade entry with thesis, risk, and watch-list.</td></tr>
+          <tr><td>Quality of reasoning</td><td class="weight">30%</td><td>Specific, evidence-based arguments — not "I think it'll go up." Cites earnings, valuations, news, data.</td></tr>
+          <tr><td>Benchmark comparison</td><td class="weight">20%</td><td>Final report compares active return vs. chosen benchmark, with honest analysis of why they differed.</td></tr>
+          <tr><td>Vocabulary &amp; concepts</td><td class="weight">10%</td><td>Correct use of: PE, market cap, dividend yield, T+1, 涨跌停, sector rotation, opportunity cost.</td></tr>
+          <tr><td>Final presentation</td><td class="weight">10%</td><td>5-minute talk at end-of-semester meeting: thesis, what happened, what they learned.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout-red">
+        <strong>Absolute return is NOT graded.</strong> The simulator leaderboard is for fun and motivation only. Students are explicitly told this on day one — otherwise they chase risk to win the leaderboard and learn nothing.
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Weekly meeting rhythm</h2>
+      <table class="stocks">
+        <thead><tr><th>Week</th><th>Activity (30 min)</th><th>Deliverable</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Register, pick benchmark, place first trade</td><td>Trade journal entry #1</td></tr>
+          <tr><td>2</td><td>Market overview: what moved the index this week?</td><td>Bring one news article + 2-sentence summary</td></tr>
+          <tr><td>3</td><td>Concept workshop: PE ratios and what they mean</td><td>Recompute PE of own holdings</td></tr>
+          <tr><td>4</td><td>Mid-month check-in: leaderboard + journal review</td><td>Write reflection: what was my best/worst trade and why</td></tr>
+          <tr><td>5-12</td><td>Continue trading, weekly 5-min portfolio update rotation</td><td>Ongoing journal entries</td></tr>
+          <tr><td>13</td><td>Concept workshop: dividends and total return</td><td>Recompute portfolio total return incl. dividends</td></tr>
+          <tr><td>14</td><td>Benchmark comparison workshop</td><td>Draft final report</td></tr>
+          <tr><td>15</td><td>Final presentations</td><td>5-min talk + written report</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>9. Common mistakes to flag</h2>
+      <ul>
+        <li><strong>Chasing the leaderboard</strong> — students take wild risks to top the rankings. Repeatedly remind them: returns are not graded.</li>
+        <li><strong>Forgetting T+1</strong> — buying today and trying to sell today. The simulator blocks it but students get confused. Discuss why T+1 exists.</li>
+        <li><strong>Ignoring dividends</strong> — dividend-paying stocks look "boring" but compound. Compare total return vs. price return.</li>
+        <li><strong>Concentration in one stock</strong> — putting all ¥1M into one ticker. Discuss position sizing and diversification.</li>
+        <li><strong>"This time is different"</strong> — students who lose money blame the market, not their thesis. Force them to write what they would do differently.</li>
+        <li><strong>Confusing luck with skill</strong> — the random monkey benchmark exists precisely to expose this. If the monkey beats you, write about why.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10. Sources &amp; further reading</h2>
+      <ul>
+        <li>Shanghai Stock Exchange, official market-value rankings: <a href="https://www.sse.com.cn/market/stockdata/marketvalue/main/" target="_blank">sse.com.cn</a></li>
+        <li>同花顺 simulation platform (school contest): <a href="http://moni.10jqka.com.cn/hezuo" target="_blank">moni.10jqka.com.cn/hezuo</a></li>
+        <li>东方财富 university challenge: <a href="https://young.eastmoney.com/xyds" target="_blank">young.eastmoney.com/xyds</a></li>
+        <li>上证杯 official site: <a href="https://edu.cnstock.com" target="_blank">edu.cnstock.com</a></li>
+        <li>Eastmoney valuation data (PE, market cap): <a href="https://data.eastmoney.com/gzfx/" target="_blank">data.eastmoney.com/gzfx</a></li>
+        <li>Xueqiu (雪球) PE data and analysis: <a href="https://xueqiu.com" target="_blank">xueqiu.com</a></li>
+        <li>Burton Malkiel, <em>A Random Walk Down Wall Street</em> — origin of the "monkey" benchmark</li>
+        <li>Benjamin Graham, <em>The Intelligent Investor</em> — foundation of value investing (Strategy B)</li>
+      </ul>
+      <p class="data-note">All stock data on this page is current as of late October 2026. PE, market cap, and dividend yields change daily — students should re-pull data at the start of the semester using the sources above.</p>
+    </section>
+
+  </div>
+</body>
+</html>
