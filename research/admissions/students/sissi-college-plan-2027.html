@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Sissi (2027 Entry) — Canada Veterinary Pathways</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; display:flex; justify-content:space-between; align-items:center; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+    h4 { color:#c9d1d9; font-size:1rem; margin-top:1.4rem; font-weight:600; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { display:block; color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { display:block; color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    table a { color:#58a6ff; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+
+    @media print {
+      body, .container { background:#fff !important; color:#000 !important; }
+      h1, h2, h3, h4, h5, h6, p, li, td, th, span, strong, a, div, .subtitle, .info-item .label, .info-item .value,
+      .hero h2, .hero p, .hero strong, .hero li,
+      .callout-teal p, .callout-teal li, .callout-teal h3,
+      .callout-yellow p, .callout-yellow li, .callout-yellow h3,
+      .callout-red p, .callout-red li, .callout-red h3,
+      thead th, tbody td, .back-link,
+      td.good, td.bad, td.warn {
+        color:#000 !important;
+        -webkit-text-fill-color:#000 !important;
+      }
+      a { text-decoration:underline; }
+      .callout-teal, .callout-yellow, .callout-red, .hero {
+        background:#fff !important; border:1px solid #999 !important;
+      }
+      thead th, tbody tr:nth-child(even) { background:#f5f5f5 !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>Sissi &mdash; Canada Veterinary Science Pathways (2027 Entry)</h1>
+  <p class="subtitle">Updated 4 November 2026 &middot; Focus: Canada only &middot; Veterinary Medicine pathway planning</p>
+
+  <!-- ── 1. STUDENT PROFILE ── -->
+  <h2>1. Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value">36</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">Biology, Chemistry, Chinese</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">English, Mathematics, Economics</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value bad">6.0 (needs 6.5+ for most programs)</span></div>
+    <div class="info-item"><span class="label">Target Country</span><span class="value">Canada only</span></div>
+    <div class="info-item"><span class="label">Career Goal</span><span class="value">Veterinary Medicine / working with animals</span></div>
+    <div class="info-item"><span class="label">Key Strength</span><span class="value good">HL Biology + HL Chemistry (exact DVM prerequisites)</span></div>
+    <div class="info-item"><span class="label">Key Barrier</span><span class="value bad">IELTS 6.0 (below all Canadian vet program minimums)</span></div>
+  </div>
+
+  <!-- ── 2. CRITICAL CALLOUTS ── -->
+  <h2>2. Critical Callouts</h2>
+
+  <div class="callout-red">
+    <h3>#1 Barrier: IELTS 6.0</h3>
+    <p>Sissi's IELTS 6.0 is below the minimum for <strong>every</strong> Canadian university's direct-entry undergraduate programs (most require 6.5). She has two options:</p>
+    <ol>
+      <li><strong>Retake IELTS and achieve 6.5+</strong> &mdash; opens direct entry to most Canadian BSc programs.</li>
+      <li><strong>Enter a foundation/pathway program</strong> &mdash; several Canadian universities accept IELTS 5.5-6.0 for foundation programs that lead directly into BSc degrees. See Section 6.</li>
+    </ol>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>#2 Reality: Only 2 of 5 Canadian Vet Schools Accept International Students</h3>
+    <p>Canada has 5 veterinary schools. After verifying each school's official admissions page, here is the eligibility for Sissi as an international student:</p>
+    <table>
+      <thead>
+        <tr><th>Vet School</th><th>University</th><th>QS Vet Rank 2026</th><th>International Students?</th><th>Source / Direct Quote</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>OVC</strong></td>
+          <td>University of Guelph</td>
+          <td>QS #1 in Canada, Top 10 globally</td>
+          <td class="good">YES &mdash; dedicated international student page, VMCAS participation, Chinese students currently enrolled (e.g., Christina Qian Gao, DVM Class of 2027, from Zhengzhou, China)</td>
+          <td><a href="https://www.uoguelph.ca/ovc/doctor-veterinary-medicine-program-dvm-international-students" target="_blank">OVC International Students page</a></td>
+        </tr>
+        <tr>
+          <td><strong>AVC</strong></td>
+          <td>UPEI</td>
+          <td>#46</td>
+          <td class="warn">YES but LIMITED &mdash; ~19 non-sponsored seats out of 70 total. AAVMC VMCAS chart confirms "Accepts International Applicants: Full." Atlantic province residents get priority for ~51 subsidized seats.</td>
+          <td><a href="https://www.upei.ca/programs/doctor-veterinary-medicine" target="_blank">UPEI DVM program</a> &middot; <a href="https://admin.applytovetschool.org/wp-content/uploads/2025/01/General-Information-Chart-VMCAS-2026.pdf" target="_blank">AAVMC VMCAS 2026 chart (PDF)</a></td>
+        </tr>
+        <tr>
+          <td>UCVM</td>
+          <td>University of Calgary</td>
+          <td>Not Top 25</td>
+          <td class="bad">NO &mdash; Alberta residents only</td>
+          <td><a href="https://vet.ucalgary.ca/future-students/dvm-students-undergraduate-program/admission-requirements" target="_blank">UCVM Admission Requirements</a> &mdash; direct quote: <em>"To be eligible for admission, you must be an Alberta resident... you must be a Canadian citizen, permanent resident or have protected person status under Canada's Immigration and Refugee Protection Act."</em></td>
+        </tr>
+        <tr>
+          <td>WCVM</td>
+          <td>University of Saskatchewan</td>
+          <td>ARWU #4</td>
+          <td class="bad">NO &mdash; western Canadian residents only</td>
+          <td><a href="https://admissions.usask.ca/veterinary-medicine.php" target="_blank">USask WCVM Admissions</a> &mdash; direct quote: <em>"The following website is applicable to western Canadians and individuals from the Canadian territories who meet the WCVM residency guidelines. Through the Interprovincial Agreement (IPA), the western Canadian provinces (B.C., Saskatchewan and Manitoba) provide funding for a minimum of 88 first-year seats."</em> International students not mentioned.</td>
+        </tr>
+        <tr>
+          <td>FMV</td>
+          <td>Universit&eacute; de Montr&eacute;al</td>
+          <td>Not ranked</td>
+          <td class="bad">NO &mdash; Canadian citizens/PR only, plus French language required</td>
+          <td><a href="https://registraire.umontreal.ca/fileadmin/registrariat/documents/Annuaires/2025-2026/MVT_annuaire2025-2026_1C.pdf" target="_blank">UdeM FMV Calendar 2025-2026 (PDF, French)</a> &mdash; requirement: <em>"avoir la citoyennet&eacute; canadienne ou le statut de r&eacute;sident permanent &agrave; la date limite fix&eacute;e pour le d&eacute;p&ocirc;t de la demande d'admission"</em> (must have Canadian citizenship or permanent resident status by the application deadline). <a href="https://brightdoctor.com/article/ai-1b157700-d19a-4ee9-9633-ddc191c08e56" target="_blank">Bright Doctor guide</a> confirms: <em>"the program is not open to applicants applying with a study permit."</em></td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>Bottom line: 2 of 5 schools accept international students.</strong> OVC (Guelph) is the primary option with a dedicated international student program and confirmed Chinese international students currently enrolled. UPEI (AVC) is a secondary option with ~19 non-sponsored seats, though Atlantic province residents get priority. The other 3 (Calgary, Saskatchewan, Montr&eacute;al) are closed to international applicants &mdash; all require Canadian citizenship or permanent residency.</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>#3 Strength: HL Biology + HL Chemistry</h3>
+    <p>Sissi has the exact subject prerequisites for veterinary medicine. Guelph DVM requires 8 prerequisite courses at university level, but her HL Bio + HL Chem background means she is well-prepared to excel in these courses. Her IB 36 also meets Guelph's undergraduate admission requirements.</p>
+  </div>
+
+  <!-- ── 3. THE PATHWAY ── -->
+  <h2>3. The Pathway: How Sissi Becomes a Veterinarian in Canada</h2>
+
+  <div class="hero">
+    <h2>The 3-Phase Journey</h2>
+    <p><strong>Phase 1: Foundation / English (1-2 semesters)</strong> &mdash; Sissi enters a foundation or English pathway program at a Canadian university. IELTS 6.0 is accepted at most foundation programs. She improves her English and earns the Certificate of English Proficiency.</p>
+    <p><strong>Phase 2: BSc with DVM Prerequisites (2 years)</strong> &mdash; Sissi transitions into a full-time Bachelor of Science program. She completes the 8 Guelph DVM prerequisite courses: Biological Sciences, Cell Biology, Genetics, Biochemistry, Statistics, Humanities/Social Sciences. She maintains GPA 3.2+ (75%+) and accumulates animal/veterinary work experience.</p>
+    <p><strong>Phase 3: DVM Program (4 years)</strong> &mdash; Sissi applies to Guelph OVC DVM via VMCAS (or directly). If accepted, she completes the 4-year Doctor of Veterinary Medicine at the Ontario Veterinary College, the #4 ranked vet school in the world.</p>
+    <p><strong>Total timeline: 7-8 years</strong> (1 semester foundation + 2 years BSc + 4 years DVM + application cycle)</p>
+  </div>
+
+  <div class="callout-red">
+    <h3>DVM Admission is NOT Guaranteed</h3>
+    <p>Completing a BSc at any university does NOT guarantee acceptance to Guelph DVM. Sissi must compete for one of ~15 international seats out of ~140 total. She needs: GPA 3.2+ (competitive applicants higher), Casper test score, animal/veterinary experience, personal essays, references, and a virtual interview. The 99.9% NAVLE pass rate at Guelph shows the quality of the program she would be entering.</p>
+  </div>
+
+  <!-- ── 4. GUELPH DVM ── -->
+  <h2>4. University of Guelph (Ontario Veterinary College) &mdash; The Target</h2>
+
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td><strong>QS Vet Ranking 2026</strong></td><td>#4 in the world (#1 in Canada)</td></tr>
+    <tr><td><strong>Program</strong></td><td>Doctor of Veterinary Medicine (DVM), 4 years</td></tr>
+    <tr><td><strong>Accreditation</strong></td><td>AVMA-CVMA (American &amp; Canadian Veterinary Medical Associations), RCVS (UK). 99.9% NAVLE pass rate in 2024.</td></tr>
+    <tr><td><strong>International Seats</strong></td><td>~15 out of ~140 total (highly competitive)</td></tr>
+    <tr><td><strong>Who can apply?</strong></td><td>Anyone who has completed at least 2 years of full-time undergraduate study at a recognized university + 8 prerequisite courses. Sissi is eligible after completing a BSc.</td></tr>
+    <tr><td><strong>Prerequisite Courses (8 total)</strong></td><td>Biological Sciences (1.0 credit, animal biology recommended), Cell Biology (0.5), Genetics (0.5), Biochemistry (0.5), Statistics (0.5), Humanities/Social Sciences (1.0). Minimum 75% (3.2 GPA) average across prerequisites and last 4 full-time semesters. All prerequisites must be completed in full-time semesters with letter grades (pass/fail not accepted). One course cannot count toward two prerequisites.</td></tr>
+    <tr><td><strong>Casper Test</strong></td><td><strong>Required.</strong> Casper 2 (CSP-10211). International cohort: score received by November 1. Register at <a href="https://acuityinsights.app/" target="_blank">acuityinsights.app</a>.</td></tr>
+    <tr><td><strong>Application Deadline (International)</strong></td><td><strong>VMCAS: September 15</strong> (for Fall entry the following year). Supporting documents and Casper by November 1. Interviews in January.</td></tr>
+    <tr><td><strong>Application System</strong></td><td><a href="https://www.aavmc.org/vmcas" target="_blank">VMCAS</a> (Veterinary Medical College Application Service)</td></tr>
+    <tr><td><strong>Selection Process</strong></td><td>3 stages: (1) Academic Average 75% + Casper 25%, (2) File review (essays, references, animal experience), (3) Virtual interview (May).</td></tr>
+    <tr><td><strong>AI Policy</strong></td><td><strong>AI tools are explicitly prohibited.</strong> "The use of artificial intelligence tools or any other external assistance to generate, revise or refine any application content is not permitted and will result in disqualification."</td></tr>
+    <tr><td><strong>Tuition (International DVM)</strong></td><td>~CAD$60,000+/year (professional program)</td></tr>
+    <tr><td><strong>Contact</strong></td><td><a href="mailto:admdvm@uoguelph.ca">admdvm@uoguelph.ca</a></td></tr>
+    <tr><td><strong>Website</strong></td><td><a href="https://www.uoguelph.ca/ovc/dvm-program-application" target="_blank">uoguelph.ca/ovc/dvm-program-application</a></td></tr>
+    <tr><td><strong>International Student Page</strong></td><td><a href="https://www.uoguelph.ca/ovc/doctor-veterinary-medicine-program-dvm-international-students" target="_blank">OVC DVM for International Students</a></td></tr>
+  </table>
+
+  <div class="callout-teal">
+    <h3>Key Contacts for Guelph DVM</h3>
+    <table>
+      <tr><th>Purpose</th><th>Contact</th></tr>
+      <tr><td>DVM Admissions (international)</td><td><a href="mailto:admdvm@uoguelph.ca">admdvm@uoguelph.ca</a></td></tr>
+      <tr><td>DVM Program Page</td><td><a href="https://www.uoguelph.ca/ovc/dvm-program-application" target="_blank">uoguelph.ca/ovc/dvm-program-application</a></td></tr>
+      <tr><td>OVC International Students</td><td><a href="https://www.uoguelph.ca/ovc/doctor-veterinary-medicine-program-dvm-international-students" target="_blank">OVC DVM International page</a></td></tr>
+      <tr><td>VMCAS Application</td><td><a href="https://www.aavmc.org/vmcas" target="_blank">aavmc.org/vmcas</a></td></tr>
+      <tr><td>Casper Test Registration</td><td><a href="https://acuityinsights.app/" target="_blank">acuityinsights.app</a></td></tr>
+    </table>
+    <p><strong>Questions to email admdvm@uoguelph.ca:</strong> (1) What is the typical GPA of successful international DVM applicants? (2) Does the ELCP Certificate of English Proficiency satisfy the DVM English requirement? (3) Can prerequisite courses be completed at any accredited Canadian university?</p>
+  </div>
+
+  <!-- ── 5. UPEI AVC ── -->
+  <h2>5. UPEI Atlantic Veterinary College &mdash; Backup Option</h2>
+
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td><strong>QS Vet Ranking 2026</strong></td><td>#46 globally</td></tr>
+    <tr><td><strong>Program</strong></td><td>Doctor of Veterinary Medicine (DVM), 4 years</td></tr>
+    <tr><td><strong>Pre-Vet Stream</strong></td><td>UPEI offers a <strong>Pre-Veterinary Medicine Stream</strong> within the BSc Biology (Life Sciences Specialization). This is an advising structure that guides students toward DVM prerequisites while completing a BSc. Can start in September or January.</td></tr>
+    <tr><td><strong>IB for Pre-Vet Stream</strong></td><td>IB 27 typical for UPEI general admission. Sissi's IB 36 is well above this.</td></tr>
+    <tr><td><strong>IELTS</strong></td><td><strong>7.0 overall</strong> (or TOEFL iBT 100). Sissi has 6.0 &mdash; must retake.</td></tr>
+    <tr><td><strong>International DVM Seats</strong></td><td>Very limited. AVC primarily serves Atlantic Canadian provinces (PEI, NB, NS, NL). International places are "highly competitive" and "limited."</td></tr>
+    <tr><td><strong>Tuition (International)</strong></td><td>~CAD$15,868/year for BSc (one of Canada's lowest). DVM tuition higher.</td></tr>
+    <tr><td><strong>Location</strong></td><td>Charlottetown, Prince Edward Island &mdash; small island province, low cost of living, quiet lifestyle.</td></tr>
+    <tr><td><strong>Website</strong></td><td><a href="https://www.upei.ca/science/programs/pre-veterinary-medicine" target="_blank">upei.ca/science/programs/pre-veterinary-medicine</a></td></tr>
+    <tr><td><strong>Assessment for Sissi</strong></td><td><strong>Secondary option.</strong> The Pre-Vet stream is accessible (IB 27 minimum, Sissi exceeds), and UPEI tuition is among Canada's lowest. However, international DVM seats are extremely limited, and IELTS 7.0 is required. Sissi could attend UPEI for her BSc (Pre-Vet stream) and then apply to <strong>both</strong> Guelph DVM and UPEI AVC DVM.</td></tr>
+  </table>
+
+  <!-- ── 6. FOUNDATION PROGRAMS ── -->
+  <h2>6. Foundation &amp; Pathway Programs</h2>
+
+  <div class="callout-teal">
+    <h3>Why Foundation Programs Matter for Sissi</h3>
+    <p>Sissi's IELTS 6.0 blocks her from direct entry to most Canadian BSc programs (which require 6.5). Foundation/pathway programs allow her to start studying in Canada at her current English level, improve her academic English, earn university credit, and transition smoothly into a BSc where she can complete DVM prerequisites. Since only <strong>Guelph (OVC)</strong> and <strong>UPEI (AVC)</strong> accept international students for DVM, we focus exclusively on these two universities.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>University</th><th>Program</th><th>IELTS Entry</th><th>Leads To</th><th>Vet School On Campus?</th><th>Best For DVM?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Guelph</strong></td><td>ELCP (English Language Certificate Program)</td><td class="good">No minimum (placement test)</td><td>BSc (all majors)</td><td class="good">YES &mdash; OVC DVM on campus</td><td class="good">BEST &mdash; same campus as DVM</td></tr>
+      <tr><td><strong>UPEI</strong></td><td>EAP (English Academic Preparation)</td><td class="warn">Conditional admission to BSc only (NOT DVM)</td><td>BSc (Science)</td><td class="good">YES &mdash; AVC DVM on campus</td><td class="warn">Good backup &mdash; DVM requires IELTS 7.0 separately</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── 6a. GUELPH ELCP ── -->
+  <h3>6a. University of Guelph &mdash; English Language Certificate Program (ELCP)</h3>
+
+  <div class="callout-red">
+    <h3>IAP CLOSED: Effective May 1, 2026, the Integrated Admission Pathway (IAP) is no longer accepting new applications.</h3>
+    <p>Guelph's official page confirms: <em>"Effective May 1, 2026, the Integrated Admission Pathway (IAP) is no longer accepting new applications. You can still progress to your degree studies at the University of Guelph through our recommended pathway below."</em> The new pathway is <strong>apply to your degree &rarr; select ELCP for language proficiency &rarr; receive conditional offer &rarr; study ELCP on campus &rarr; start degree</strong>.</p>
+    <p><a href="https://www.uoguelph.ca/continuing-studies/integrated-admission-pathway" target="_blank">Source: Guelph IAP Page (official closure notice)</a></p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>NEW PATHWAY: ELCP (English Language Certificate Program) &mdash; Still the best option for Sissi</h3>
+    <p>The good news: ELCP is still running and still leads to a BSc at Guelph. The difference is that <strong>you apply to your degree program FIRST, then select ELCP as your language proficiency method</strong>. If Sissi meets academic requirements (IB 36 is well above minimum) but not English, she receives a <strong>conditional offer of admission</strong> &mdash; complete ELCP, and the condition is cleared.</p>
+  </div>
+
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td><strong>Program</strong></td><td>English Language Certificate Program (ELCP). An intensive academic English program at Guelph's School of Continuing Studies. 10 levels (high beginner &rarr; advanced). Complete Levels 9 &amp; 10 (Advanced) to earn the <strong>Certificate of English Proficiency</strong>, which meets Guelph's English requirement for all undergraduate programs including BSc.</td></tr>
+    <tr><td><strong>Is ELCP on campus or online?</strong></td><td><strong>ON CAMPUS in Guelph, Ontario.</strong> The program is 20 hours/week: <strong>16 in-person hours + 4 remote hours</strong> (for online assessments, lectures, readings, group work). Students must be physically present in Guelph. <strong>This is NOT an online program you can do from China.</strong> Sissi would need a study permit and travel to Canada.</td></tr>
+    <tr><td><strong>How to apply</strong></td><td><strong>Step 1:</strong> Apply to BSc program via <a href="https://admission.uoguelph.ca/" target="_blank">Guelph Admissions</a> and <strong>select ELCP as your English proficiency method</strong>. If you meet academic requirements but not English, you receive a <strong>conditional offer of admission</strong>. <strong>Step 2:</strong> Apply to ELCP separately via <a href="https://www.uoguelph.ca/continuing-studies/english-language-certificate-program" target="_blank">School of Continuing Studies</a>. <strong>Two applications = two fees</strong> (degree app ~CAD$90 + ELCP app CAD$200 = ~CAD$290 total). <strong>Step 3:</strong> Study ELCP on campus &rarr; complete advanced level &rarr; Certificate of English Proficiency &rarr; condition cleared &rarr; start BSc.</td></tr>
+    <tr><td><strong>When to apply</strong></td><td>ELCP has <strong>6 intakes per year</strong> (every ~7 weeks): Fall A (Sep), Fall B (Nov), Winter A (Jan), Winter B (Mar), Summer A (May), Summer B (Jul). Application deadlines are ~5 weeks before each intake. For Sissi graduating June 2027: apply for <strong>Summer B 2027 (deadline June 11, 2027, classes July 5-Aug 20)</strong> or <strong>Fall A 2027 (deadline August 6, 2027, classes Sep 9-Oct 22)</strong>.</td></tr>
+    <tr><td><strong>IELTS Entry</strong></td><td>No minimum IELTS to enter ELCP &mdash; just a placement test. Students with IELTS 6.0 typically place at <strong>Level 5-6 (Intermediate)</strong> or higher. Sissi would likely need Levels 5-10 (6 levels &times; 7 weeks = 42 weeks / ~10 months). If she places higher (Level 7-8), she could finish in 14-28 weeks.</td></tr>
+    <tr><td><strong>IMPORTANT: IB English Exemption?</strong></td><td>Guelph's calendar states: <em>"Students who have completed the International Baccalaureate diploma where English was the language of instruction will be considered as having met the English Proficiency Requirement."</em> If TEHS teaches the IB in English (which it does), Sissi may be <strong>EXEMPT from the English requirement entirely</strong> for undergraduate BSc admission &mdash; no ELCP needed! She would still need IELTS 6.5 for DVM admission, but ELCP may not be necessary for BSc entry. <strong>ACTION: Confirm with Guelph Admissions whether IB Diploma (English-instructed) exempts Sissi from English proficiency.</strong> <a href="https://calendar.uoguelph.ca/undergraduate-calendar/admission-information/english-proficiency/english-proficiency.pdf" target="_blank">Guelph English Proficiency Policy (PDF)</a></td></tr>
+    <tr><td><strong>IB Requirement</strong></td><td>Must meet Guelph's undergraduate admission requirements (IB Diploma). Sissi's predicted IB 36 is well above the minimum.</td></tr>
+    <tr><td><strong>Available BSc streams</strong></td><td>BSc (all majors), BSc in Agriculture, BBRM &mdash; all can accommodate DVM prerequisite courses.</td></tr>
+    <tr><td><strong>ELCP Fees (2027)</strong></td><td>Per 7-week term: Tuition CAD$3,150 + Student Services CAD$610 + Medical Insurance CAD$110 + Textbooks ~CAD$250 = <strong>~CAD$4,120 per 7-week term</strong>. Application fee: CAD$200 (one-time). If Sissi needs 4 levels (28 weeks): ~CAD$16,480. If 6 levels (42 weeks): ~CAD$24,720.</td></tr>
+    <tr><td><strong>ELCP Contact</strong></td><td><a href="mailto:scs-english@uoguelph.ca">scs-english@uoguelph.ca</a></td></tr>
+    <tr><td><strong>ELCP Page</strong></td><td><a href="https://www.uoguelph.ca/continuing-studies/english-language-certificate-program" target="_blank">uoguelph.ca/continuing-studies/english-language-certificate-program</a></td></tr>
+    <tr><td><strong>IAP Closure Notice</strong></td><td><a href="https://www.uoguelph.ca/continuing-studies/integrated-admission-pathway" target="_blank">uoguelph.ca/continuing-studies/integrated-admission-pathway</a> (official closure + new pathway)</td></tr>
+    <tr><td><strong>Note on GAP</strong></td><td>The "Guaranteed Admission Pathway" (GAP) only guarantees entry to <strong>BA and BComm</strong>, NOT BSc. Sissi needs BSc for DVM prerequisites, so GAP is not applicable. She must apply to BSc directly via the conditional offer + ELCP route.</td></tr>
+  </table>
+
+  <h4>Guelph ELCP &rarr; DVM Timeline for Sissi</h4>
+  <table>
+    <thead><tr><th>Year</th><th>Phase</th><th>What Sissi Does</th><th>Duration</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Year 0</strong></td><td>ELCP on campus</td><td>Travel to Guelph, Canada. Study academic English on campus (16 in-person hrs/week + 4 remote). Complete Levels 5-10 (or wherever she places). Earn Certificate of English Proficiency. <em>Or: if IB English exemption applies, skip this entirely and go straight to BSc.</em></td><td>14-42 weeks (2-6 terms of 7 weeks each)</td></tr>
+      <tr><td><strong>Years 1-2</strong></td><td>Full-time BSc at Guelph</td><td>Complete DVM prerequisites: Biological Sciences, Cell Biology, Genetics, Biochemistry, Statistics, Humanities/Social Sciences. Maintain GPA 3.2+ (75%+). Accumulate animal/veterinary work experience at OVC facilities.</td><td>2 years (4 full-time semesters)</td></tr>
+      <tr><td><strong>Summer Year 2</strong></td><td>VMCAS Application</td><td>Apply to DVM via VMCAS by September 15. Submit Casper score, transcripts, essays, references. Must have IELTS 6.5 by this point (or IB English exemption if Guelph accepts it for DVM too).</td><td>~2 months</td></tr>
+      <tr><td><strong>Years 3-6</strong></td><td>DVM Program</td><td>4-year Doctor of Veterinary Medicine at Ontario Veterinary College (#1 in Canada, Top 10 globally). 99.9% NAVLE pass rate.</td><td>4 years</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── 6b. UPEI EAP FOUNDATION ── -->
+  <h3>6b. UPEI &mdash; English Academic Preparation (EAP)</h3>
+  <div class="callout-yellow">
+    <h3>BACKUP OPTION: DVM on campus, but EAP cannot be used for DVM admission</h3>
+    <p>UPEI has the Atlantic Veterinary College (AVC) on campus &mdash; one of only 2 Canadian vet schools that accept international students. However, <strong>EAP conditional admission is NOT available for DVM</strong>. Sissi can use EAP to enter a BSc (Science), complete pre-vet prerequisites, then apply to AVC DVM separately &mdash; but she will still need IELTS 7.0 (W/S 7.0, R/L 6.5) at that point.</p>
+  </div>
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td><strong>Program</strong></td><td>English Academic Preparation (EAP). An intensive language program for students who do not meet UPEI language requirements but have conditional admission to a degree program. Two streams: <strong>EAP Full Time</strong> (high-beginner to low intermediate, 21 hrs/week of English) and <strong>EAP Bridging</strong> (high intermediate to low advanced, mix of EAP courses + academic credit courses in major).</td></tr>
+    <tr><td><strong>IELTS Entry</strong></td><td>Students below the minimum (6.5 for BSc) may be admitted conditionally and placed in EAP. They then clear the condition by re-testing or completing EAP. <strong>Sissi's IELTS 6.0 would likely place her in EAP Bridging</strong> (high intermediate level), allowing her to take some academic credit courses alongside English.</td></tr>
+    <tr><td><strong>CRITICAL LIMITATION</strong></td><td>UPEI's official English requirements page states: <em>"Applicants with scores below the minimum, may be admitted conditionally (NOT available to applicants seeking admission to Nursing, Radiography, Education or Doctor of Veterinary Medicine)."</em> This means <strong>EAP can only be used for BSc (Science/Arts/Business/Engineering), NOT for DVM directly</strong>. Sissi would need to: EAP &rarr; BSc Science (2 years, pre-vet prereqs) &rarr; apply to DVM with IELTS 7.0 separately. <a href="https://www.upei.ca/admission-requirements/english-language-proficiency-requirements/undergraduate-programs" target="_blank">UPEI English Requirements</a></td></tr>
+    <tr><td><strong>UPEI BSc IELTS (direct)</strong></td><td>6.5 overall, no band below 6.0. Sissi's 6.0 does NOT meet this &mdash; she would enter via EAP conditional admission.</td></tr>
+    <tr><td><strong>UPEI DVM IELTS</strong></td><td><strong>7.0 overall</strong>, with Writing 7.0, Speaking 7.0, Reading 6.5, Listening 6.5. <strong>Sissi's IELTS 6.0 does NOT qualify for DVM.</strong> She must retake IELTS before applying to DVM (no EAP pathway for DVM).</td></tr>
+    <tr><td><strong>How it works</strong></td><td>Sissi enters UPEI with conditional admission to BSc (Science). She takes EAP Bridging courses + some BSc credit courses simultaneously. Once she clears the English condition (by completing EAP or re-testing IELTS at 6.5+), she transitions to full-time BSc. After 2 years of BSc with DVM prerequisites, she applies to AVC DVM via VMCAS &mdash; but must have IELTS 7.0 by then.</td></tr>
+    <tr><td><strong>EAP Tuition</strong></td><td>~CAD$16,048 (EAP program fee)</td></tr>
+    <tr><td><strong>BSc Tuition (International)</strong></td><td>~CAD$18,000-22,000/year (UPEI is among Canada's most affordable universities)</td></tr>
+    <tr><td><strong>DVM Tuition (International)</strong></td><td>~CAD$60,000+/year (4 years) &mdash; but ~19 non-sponsored international seats available</td></tr>
+    <tr><td><strong>AVC DVM International Seats</strong></td><td>~19 non-sponsored seats out of ~70 total. Atlantic province residents get priority for ~51 subsidized seats. AAVMC VMCAS chart confirms "Accepts International Applicants: Full."</td></tr>
+    <tr><td><strong>AVC World Ranking</strong></td><td>QS Veterinary Science #46 globally</td></tr>
+    <tr><td><strong>UPEI EAP Page</strong></td><td><a href="https://www.upei.ca/eap" target="_blank">upei.ca/eap</a></td></tr>
+    <tr><td><strong>UPEI English Requirements</strong></td><td><a href="https://www.upei.ca/admission-requirements/english-language-proficiency-requirements/undergraduate-programs" target="_blank">UPEI Undergraduate English Requirements</a></td></tr>
+    <tr><td><strong>UPEI DVM Program</strong></td><td><a href="https://www.upei.ca/programs/doctor-veterinary-medicine" target="_blank">UPEI DVM Program Page</a></td></tr>
+    <tr><td><strong>AAVMC VMCAS Chart (PDF)</strong></td><td><a href="https://admin.applytovetschool.org/wp-content/uploads/2025/01/General-Information-Chart-VMCAS-2026.pdf" target="_blank">VMCAS 2026 General Information Chart</a></td></tr>
+    <tr><td><strong>Assessment for Sissi</strong></td><td><strong>Good backup option.</strong> UPEI has a vet school on campus (AVC), is affordable, and accepts international students. The EAP can get her into a BSc with IELTS 6.0. However, she will eventually need IELTS 7.0 (with W/S at 7.0, R/L at 6.5) to apply to DVM &mdash; there is no EAP pathway to bypass the DVM English requirement. The advantage over Guelph is that UPEI is cheaper; the disadvantage is the higher DVM IELTS requirement (7.0 vs. Guelph's 6.5).</td></tr>
+  </table>
+
+  <!-- ── 7. COMPARISON ── -->
+  <h2>7. Foundation Program Comparison</h2>
+
+  <table>
+    <thead>
+      <tr><th>Factor</th><th>Guelph (ELCP)</th><th>UPEI (EAP)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>IELTS to enter</strong></td><td class="good">No minimum (placement test)</td><td class="warn">Conditional admission to BSc (not DVM)</td></tr>
+      <tr><td><strong>Sissi qualifies?</strong></td><td class="good">YES</td><td class="warn">YES (BSc only, NOT DVM directly)</td></tr>
+      <tr><td><strong>Leads to BSc?</strong></td><td class="good">Yes</td><td class="good">Yes</td></tr>
+      <tr><td><strong>Vet school on campus?</strong></td><td class="good">YES &mdash; OVC (#1 Canada, Top 10 world)</td><td class="good">YES &mdash; AVC (#46 world)</td></tr>
+      <tr><td><strong>DVM IELTS requirement</strong></td><td>6.5 overall, no band below 6.0</td><td class="warn">7.0 overall, W/S 7.0, R/L 6.5</td></tr>
+      <tr><td><strong>EAP/foundation for DVM?</strong></td><td class="good">ELCP can lead to BSc &rarr; DVM (same campus)</td><td class="bad">EAP NOT available for DVM &mdash; must retake IELTS to 7.0</td></tr>
+      <tr><td><strong>DVM international seats</strong></td><td>~15 out of ~140</td><td>~19 out of ~70</td></tr>
+      <tr><td><strong>Foundation cost</strong></td><td>~CAD$4,000-7,000</td><td>~CAD$16,048</td></tr>
+      <tr><td><strong>BSc tuition/yr</strong></td><td>~CAD$30,000-40,000</td><td>~CAD$18,000-22,000</td></tr>
+      <tr><td><strong>DVM tuition/yr (intl)</strong></td><td>~CAD$60,000+</td><td>~CAD$60,000+</td></tr>
+      <tr><td><strong>Location</strong></td><td>Guelph, Ontario (1 hr from Toronto)</td><td>Charlottetown, Prince Edward Island</td></tr>
+      <tr><td><strong>DVM prereqs available?</strong></td><td class="good">Yes (all 8)</td><td class="good">Yes</td></tr>
+      <tr><td><strong>Animal experience opportunities</strong></td><td class="good">OVC facilities on campus</td><td class="good">AVC facilities on campus</td></tr>
+      <tr><td><strong>Overall assessment</strong></td><td class="good">BEST &mdash; lower IELTS for DVM, same campus</td><td class="warn">BACKUP &mdash; cheaper BSc, but higher DVM IELTS</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── 8. VET LICENSING IELTS ── -->
+  <h2>8. Canadian Vet Licensing: IELTS Requirements to Work</h2>
+
+  <div class="callout-teal">
+    <h3>GOOD NEWS: If Sissi graduates from OVC or AVC, the licensing language test is EXEMPT</h3>
+    <p>Canada's veterinary licensing bodies require English proficiency, but <strong>graduates of Canadian English-taught DVM programs are exempt</strong> from taking an additional language test. Both OVC (Guelph) and AVC (UPEI) teach entirely in English, so Sissi would NOT need to take the NEB language test or provincial college language test after graduation.</p>
+  </div>
+
+  <h3>The 3 Levels of English Requirements</h3>
+
+  <table>
+    <thead>
+      <tr><th>Stage</th><th>Who Sets It</th><th>IELTS Required</th><th>Exempt for Canadian DVM Grads?</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. DVM Admission</strong></td>
+        <td>University</td>
+        <td>Guelph: 6.5 overall, no band below 6.0<br>UPEI: 7.0 overall, W/S 7.0, R/L 6.5</td>
+        <td class="bad">NO &mdash; must meet before entering DVM</td>
+        <td><a href="https://www.uoguelph.ca/admission/undergraduate/international/english-proficiency/" target="_blank">Guelph English</a> &middot; <a href="https://www.upei.ca/admission-requirements/english-language-proficiency-requirements/undergraduate-programs" target="_blank">UPEI English</a></td>
+      </tr>
+      <tr>
+        <td><strong>2. National Licensing (NEB)</strong></td>
+        <td>CVMA National Examining Board</td>
+        <td>IELTS Academic: overall 6.5, Listening 6.5, Writing 6.0, Speaking 7.0</td>
+        <td class="good">YES &mdash; <em>"Submit proof of graduation... confirming that the entire program is taught in English."</em></td>
+        <td><a href="https://www.canadianveterinarians.net/accreditation-and-national-examining-board/national-examining-board/application-process-and-document-evaluation/language-proficiency-requirement/" target="_blank">CVMA NEB Language Proficiency</a></td>
+      </tr>
+      <tr>
+        <td><strong>3. Provincial Licensing (e.g., CVO Ontario)</strong></td>
+        <td>Provincial veterinary college</td>
+        <td>CVO (eff. Jan 1, 2027): IELTS Academic R 7, W 7, L 6.5, S 7</td>
+        <td class="good">YES &mdash; <em>"their undergraduate veterinary education was conducted in English or French"</em></td>
+        <td><a href="https://www.cvo.org/applicants/registration-committee/licensure-policies/english-french-language-proficiency" target="_blank">CVO Language Proficiency Policy</a></td>
+      </tr>
+      <tr>
+        <td><strong>4. Immigration (Express Entry)</strong></td>
+        <td>IRCC</td>
+        <td>CLB 7 = IELTS General 6.0 in each skill</td>
+        <td class="warn">Separate test (IELTS General, not Academic) &mdash; take after DVM</td>
+        <td><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html" target="_blank">IRCC CEC Requirements</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-yellow">
+    <h3>What This Means for Sissi</h3>
+    <p><strong>The critical IELTS hurdle is DVM admission</strong> &mdash; not licensing. If Sissi gets into Guelph DVM (IELTS 6.5) or UPEI DVM (IELTS 7.0) and graduates, she does NOT need to take another English test for vet licensing in Canada. The NEB and provincial colleges accept the DVM degree itself as proof of English proficiency.</p>
+    <p>For immigration (PR via Express Entry), she will need <strong>IELTS General Training</strong> (not Academic) at CLB 7 (6.0 in each skill) &mdash; but this is a lower bar than the DVM admission requirement, and she can take it years later after graduating.</p>
+    <p><strong>So the IELTS target is clear:</strong></p>
+    <ul>
+      <li><strong>If targeting Guelph DVM:</strong> IELTS 6.5 overall, no band below 6.0 (the minimum university requirement)</li>
+      <li><strong>If targeting UPEI DVM:</strong> IELTS 7.0 overall, with W/S 7.0 and R/L 6.5 (higher bar)</li>
+      <li><strong>After graduation:</strong> Language test EXEMPT for licensing. Only IELTS General 6.0/skill needed for immigration.</li>
+    </ul>
+  </div>
+
+  <!-- ── 9. AUSTRALASIA OPTIONS ── -->
+  <h2>9. Australasia Options: Massey (NZ), Murdoch (AU), UQ (AU)</h2>
+
+  <div class="callout-yellow">
+    <h3>Why Expand Beyond Canada?</h3>
+    <p>Canada only has 2 vet schools accepting international students (Guelph ~15 seats, UPEI ~19 seats = ~34 total). Australasia adds <strong>3 more AVMA + AVBC-accredited options</strong> that all accept international students — significantly expanding Sissi's chances. All 3 schools produce graduates eligible to work in Australia, NZ, UK, and (with NAVLE) North America.</p>
+  </div>
+
+  <!-- ── 9a. MASSEY ── -->
+  <h3>9a. Massey University (New Zealand) &mdash; Bachelor of Veterinary Science (BVSc)</h3>
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td><strong>Program</strong></td><td>Bachelor of Veterinary Science (BVSc). 5-year degree (1 semester pre-selection + 9 semesters professional phase). NZQF Level 7. The only veterinary school in New Zealand.</td></tr>
+    <tr><td><strong>QS World Ranking</strong></td><td>#14 globally for Veterinary Science</td></tr>
+    <tr><td><strong>Location</strong></td><td>Manawat&umacr; campus, Palmerston North, New Zealand</td></tr>
+    <tr><td><strong>International students?</strong></td><td class="good">YES &mdash; Massey accepts international students. Competitive selection: pre-selection semester open to all who meet university admission, then separate competitive selection for professional phase based on academics + experience. <a href="https://www.massey.ac.nz/study/entry-requirements-to-study-at-massey/entry-requirements-for-international-students/" target="_blank">Massey International Entry Requirements</a></td></tr>
+    <tr><td><strong>IB requirement</strong></td><td>Standard undergraduate admission (IB Diploma accepted). Expected preparation: Biology + Chemistry at higher level, Physics + Math at standard level. Sissi: HL Bio 6 &check;, SL Chem 5 &check;, SL Math 6 &check;.</td></tr>
+    <tr><td><strong>IELTS (university admission)</strong></td><td><strong>6.0 overall, minimum 5.5 in each band</strong> (standard undergraduate). Sissi's IELTS 6.0 <strong class="good">QUALIFIES</strong> for pre-selection semester entry. <a href="https://www.massey.ac.nz/study/entry-requirements-to-study-at-massey/entry-requirements-for-international-students/" target="_blank">Massey English Requirements</a></td></tr>
+    <tr><td><strong>IELTS (NZ Vet Council licensing)</strong></td><td><strong>7.0 in ALL components</strong> (L 7, R 7, W 7, S 7) at one sitting. <strong>BUT EXEMPT</strong> if: degree taught in English in an English-first country (NZ qualifies) AND studied/worked in English-first country for 4 of previous 5 years. Since Massey BVSc is 5 years in NZ, graduates <strong class="good">SHOULD BE EXEMPT</strong>. <a href="https://www.vetcouncil.org.nz/common/Uploaded%20files/Web/Publications/Policies%20and%20Statements/EnglishCompetence.pdf" target="_blank">NZ Vet Council English Policy (PDF)</a></td></tr>
+    <tr><td><strong>Selection process</strong></td><td>Two-stage: (1) Pre-selection semester (open admission), (2) Competitive selection into professional phase based on academic results, relevant animal experience, and group-specific assessment. Maximum 3 selection attempts. 40 hours clinical experience required before pre-selection.</td></tr>
+    <tr><td><strong>Accreditation</strong></td><td>AVBC (Australasian Veterinary Boards Council), AVMA (American Veterinary Medical Association), RCVS (Royal College of Veterinary Surgeons). Graduates can practise in Australia, NZ, UK, USA, Canada (after NAVLE).</td></tr>
+    <tr><td><strong>Tuition (international)</strong></td><td>~NZD$84,220/year &times; 5 years = ~NZD$421,100 total (&sim;CAD$355,000). Selection fee: NZD$455.30. Pre-selection semester alone: NZD$33,625.</td></tr>
+    <tr><td><strong>Application deadline</strong></td><td>Semester 1 (February): <strong>1 November</strong> (annual). Semester 2 (July): 1 May. <a href="https://www.massey.ac.nz/study/apply-to-study/" target="_blank">Massey Apply</a></td></tr>
+    <tr><td><strong>Foundation program?</strong></td><td>Massey offers <strong>Foundation Certificate (International)</strong> &mdash; IELTS 5.5 overall, 5.0 each band. Also English for Academic Purposes (EAP) courses. If Sissi's IELTS 6.0 is insufficient for direct BVSc pre-selection, she can start with Foundation or EAP. <a href="https://www.massey.ac.nz/study/international-students/qualifications-and-courses-for-international-students/english-language-courses/" target="_blank">Massey English Language Courses</a></td></tr>
+    <tr><td><strong>Assessment for Sissi</strong></td><td><strong>STRONG OPTION.</strong> Massey is QS #14 globally, accepts international students, and has the lowest university IELTS entry (6.0 &mdash; Sissi qualifies). The professional phase selection is competitive but achievable. NZ licensing English test should be EXEMPT after 5 years of study in NZ. Key risk: selection into professional phase is not guaranteed.</td></tr>
+  </table>
+
+  <!-- ── 9b. MURDOCH ── -->
+  <h3>9b. Murdoch University (Australia) &mdash; BSc / Doctor of Veterinary Medicine (B1402)</h3>
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td><strong>Program</strong></td><td>Bachelor of Science / Doctor of Veterinary Medicine (B1402). Integrated 5-year program combining BSc (Veterinary Biology) + DVM. Graduate with Doctor of Veterinary Medicine (AQF Level 9).</td></tr>
+    <tr><td><strong>QS World Ranking</strong></td><td>Top 30-40 globally for Veterinary Science</td></tr>
+    <tr><td><strong>Location</strong></td><td>Perth, Western Australia. The only veterinary school in WA.</td></tr>
+    <tr><td><strong>International students?</strong></td><td class="good">YES &mdash; CRICOS code 108256A. International students welcome. Direct application via <a href="https://www.murdoch.edu.au/study/how-to-apply" target="_blank">Murdoch MyAdmission portal</a>. <a href="https://www.murdoch.edu.au/course/undergraduate/b1402?studentType=international" target="_blank">Murdoch B1402 International Page</a></td></tr>
+    <tr><td><strong>IB requirement</strong></td><td><strong>IB Diploma: 36 or higher</strong>. Sissi's predicted IB 36 <strong class="good">MEETS THE MINIMUM</strong>. ATAR equivalent: 94.</td></tr>
+    <tr><td><strong>IB English requirement</strong></td><td><strong>HL: 7 or better</strong>. Sissi has English B HL 6 &mdash; does <strong class="bad">NOT</strong> meet this. She must submit IELTS instead.</td></tr>
+    <tr><td><strong>IELTS (Veterinary Medicine)</strong></td><td><strong>7.0 overall, 7.0 in ALL components</strong> (R 7, W 7, S 7, L 7). This is a "higher requirement" specific to Veterinary Medicine &mdash; not the standard Murdoch undergraduate minimum of 6.0. Sissi's IELTS 6.0 does <strong class="bad">NOT</strong> qualify. She must retake to 7.0 in every band. <a href="https://www.murdoch.edu.au/study/how-to-apply/entry-requirements/english-proficiency-tests" target="_blank">Murdoch English Proficiency Tests</a></td></tr>
+    <tr><td><strong>Australia vet licensing (AVBC)</strong></td><td><strong>EXEMPT</strong> for Murdoch graduates. Murdoch is AVBC-accredited &mdash; graduates register directly with any Australian state veterinary board without further examination or English test. "Veterinarians holding these qualifications may register without further examination." <a href="https://www.vsb.qld.gov.au/registrations/qualifications" target="_blank">VSQ Qualifications</a> &middot; <a href="https://avbc.asn.au/veterinary-education/avbc-qualifications-generally-recognised/" target="_blank">AVBC Recognised Qualifications</a></td></tr>
+    <tr><td><strong>Additional requirements</strong></td><td>Casper test (situational judgement test). Personal statement and evidence of recent relevant work experience (for non-recent-secondary applicants). Some sources mention interview.</td></tr>
+    <tr><td><strong>Accreditation</strong></td><td>AVBC, AVMA, RCVS. Graduates can practise in Australia, NZ, UK, USA, Canada (after NAVLE).</td></tr>
+    <tr><td><strong>Tuition (international 2027)</strong></td><td>AUD$71,880/year &times; 5 years = <strong>AUD$431,280</strong> total (&sim;CAD$385,000). Full course fee: AUD$431,280.</td></tr>
+    <tr><td><strong>Application deadline</strong></td><td>Semester 1 (February): <strong>30 November</strong>. Semester 2 (July): 31 May. No application fee.</td></tr>
+    <tr><td><strong>Immigration pathway</strong></td><td>Veterinarian = ANZSCO 234711, on MLTSSL (Skilled Occupation List). Visa options: 189 (Skilled Independent), 190 (State Nominated), 491 (Regional). Perth/WA = designated regional area (extra visa points). Post-Study Work visa (485) available: 2-4 years.</td></tr>
+    <tr><td><strong>Assessment for Sissi</strong></td><td><strong>VIABLE IF she retakes IELTS to 7.0.</strong> IB 36 meets the minimum. Murdoch is AVBC + AVMA accredited (can work anywhere). Perth is a regional area for visa purposes (extra immigration points). Key barrier: IELTS 7.0 in ALL components is a hard requirement &mdash; no foundation or pathway program for Vet Med at Murdoch.</td></tr>
+  </table>
+
+  <!-- ── 9c. UQ ── -->
+  <h3>9c. University of Queensland (Australia) &mdash; Bachelor of Veterinary Science (Honours)</h3>
+  <table>
+    <tr><th>Item</th><th>Details</th></tr>
+    <tr><td><strong>Program</strong></td><td>Bachelor of Veterinary Science (Honours). 5-year program. AQF Level 8. Australia's only internationally accredited undergraduate Veterinary Science program.</td></tr>
+    <tr><td><strong>QS World Ranking</strong></td><td>#34 globally for Veterinary Science. #1 in Australia for Agriculture &amp; Forestry.</td></tr>
+    <tr><td><strong>Location</strong></td><td>Gatton campus, Queensland (rural campus, 1 hour from Brisbane)</td></tr>
+    <tr><td><strong>International students?</strong></td><td class="good">YES &mdash; CRICOS code 082631A. ~120 international students per year. <a href="https://study.uq.edu.au/study-options/programs/bachelor-veterinary-science-honours-2378?studentType=international" target="_blank">UQ BVSc International Page</a></td></tr>
+    <tr><td><strong>IB requirement</strong></td><td><strong>IB: 41.75</strong> (entry score threshold). Sissi's predicted IB 36 does <strong class="bad">NOT MEET</strong> this threshold. She would need IB ~42+ to be competitive.</td></tr>
+    <tr><td><strong>IELTS (Veterinary Science)</strong></td><td><strong>7.0 overall, 7.0 in ALL components</strong> (R 7, W 7, S 7, L 7). Sissi's IELTS 6.0 does <strong class="bad">NOT</strong> qualify. <a href="https://study.uq.edu.au/study-options/programs/bachelor-veterinary-science-honours-2378?studentType=international" target="_blank">UQ BVSc Entry Requirements</a></td></tr>
+    <tr><td><strong>Australia vet licensing (AVBC)</strong></td><td><strong>EXEMPT</strong> for UQ graduates. UQ is AVBC-accredited &mdash; register directly without further examination or English test.</td></tr>
+    <tr><td><strong>Prerequisites</strong></td><td>Chemistry + Mathematical Methods + Physics or Biology (at Year 12 equivalent). Sissi has Bio HL + Chem SL + Math SL &mdash; meets subject requirements if grade thresholds are met.</td></tr>
+    <tr><td><strong>Additional requirements</strong></td><td>Casper test (situational judgement test). Personal statement. Some sources mention interview (behavioural interview for ~40% of applicants after initial screening).</td></tr>
+    <tr><td><strong>Accreditation</strong></td><td>AVBC, AVMA, RCVS. Graduates can practise in Australia, NZ, UK, USA, Canada (after NAVLE).</td></tr>
+    <tr><td><strong>Tuition (international 2027)</strong></td><td>AUD$89,712/year &times; 5 years = <strong>AUD$448,560</strong> total (&sim;CAD$400,000). The most expensive of the three.</td></tr>
+    <tr><td><strong>Application deadline</strong></td><td>Semester 1 (February): applications open via <a href="https://study.uq.edu.au/admissions" target="_blank">UQ Online Application</a>. Deadline typically November 30.</td></tr>
+    <tr><td><strong>Assessment for Sissi</strong></td><td><strong class="bad">NOT VIABLE</strong> due to IB score. UQ's IB threshold of 41.75 is far above Sissi's predicted 36. Even with retake, reaching 42 is unrealistic. Listed here for completeness only.</td></tr>
+  </table>
+
+  <!-- ── 9d. COMPARISON ── -->
+  <h3>9d. Australasia Comparison Summary</h3>
+  <table>
+    <thead>
+      <tr><th>Factor</th><th>Massey (NZ)</th><th>Murdoch (AU)</th><th>UQ (AU)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>QS Vet Rank</strong></td><td>#14</td><td>Top 30-40</td><td>#34</td></tr>
+      <tr><td><strong>International students?</strong></td><td class="good">YES</td><td class="good">YES</td><td class="good">YES (~120/yr)</td></tr>
+      <tr><td><strong>IB requirement</strong></td><td>Standard entry</td><td class="good">36 (Sissi meets)</td><td class="bad">41.75 (Sissi below)</td></tr>
+      <tr><td><strong>IELTS (admission)</strong></td><td class="good">6.0 / 5.5 band (Sissi qualifies)</td><td class="bad">7.0 all components</td><td class="bad">7.0 all components</td></tr>
+      <tr><td><strong>IELTS (licensing)</strong></td><td class="good">7.0 all (EXEMPT after 5yr study in NZ)</td><td class="good">7.0 all (EXEMPT for AVBC graduates)</td><td class="good">7.0 all (EXEMPT for AVBC graduates)</td></tr>
+      <tr><td><strong>Foundation pathway?</strong></td><td class="good">YES (Foundation Cert + EAP)</td><td class="bad">NO (IELTS 7.0 required)</td><td class="bad">NO (IELTS 7.0 required)</td></tr>
+      <tr><td><strong>Duration</strong></td><td>5 years</td><td>5 years</td><td>5 years</td></tr>
+      <tr><td><strong>Tuition (5yr total)</strong></td><td>~NZD$421,100 (&sim;CAD$355K)</td><td>AUD$431,280 (&sim;CAD$385K)</td><td>AUD$448,560 (&sim;CAD$400K)</td></tr>
+      <tr><td><strong>Accreditation</strong></td><td>AVBC + AVMA + RCVS</td><td>AVBC + AVMA + RCVS</td><td>AVBC + AVMA + RCVS</td></tr>
+      <tr><td><strong>Work in Canada after?</strong></td><td class="good">YES (NAVLE + NEB)</td><td class="good">YES (NAVLE + NEB)</td><td class="good">YES (NAVLE + NEB)</td></tr>
+      <tr><td><strong>Immigration pathway</strong></td><td>NZ Post-Study Work Visa</td><td>AU 485/189/190/491 (WA regional)</td><td>AU 485/189/190/491 (QLD regional)</td></tr>
+      <tr><td><strong>Sissi qualifies?</strong></td><td class="good">YES (IELTS 6.0 meets entry)</td><td class="warn">IB yes, IELTS NO (needs 7.0)</td><td class="bad">NO (IB 36 &lt; 41.75)</td></tr>
+      <tr><td><strong>Overall assessment</strong></td><td class="good">BEST Australasia option</td><td class="warn">Good if IELTS improves</td><td class="bad">Not viable</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout-teal">
+    <h3>Key Finding: Massey is the Best Australasia Option for Sissi</h3>
+    <p><strong>Massey University</strong> is the only Australasian vet school where Sissi can enter with her current IELTS 6.0. Murdoch requires IELTS 7.0 (all components) and UQ requires IB 41.75 (far above Sissi's 36). Massey also has the highest QS rank (#14), a foundation/EAP pathway if needed, and the NZ Veterinary Council English test is EXEMPT after 5 years of study in New Zealand (an English-first country).</p>
+    <p><strong>Cross-recognition:</strong> All 3 schools are AVBC + AVMA + RCVS accredited. A Massey BVSc graduate can practise in Australia, NZ, UK, and (after passing NAVLE) Canada and USA. This means Sissi could study in NZ and then move to Canada for work &mdash; she would just need to pass the NAVLE and complete the NEB document evaluation, but no additional English test.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Can Sissi Work in Canada with an Australasia Veterinary Degree?</h3>
+    <p><strong>YES.</strong> All 3 Australasian vet schools are AVMA-accredited. The Canadian National Examining Board (NEB) accepts AVMA-accredited degrees. The pathway is:</p>
+    <ol>
+      <li>Graduate with BVSc/DVM from Massey, Murdoch, or UQ</li>
+      <li>Complete NEB document evaluation (no English test needed &mdash; degree taught in English)</li>
+      <li>Pass the NAVLE (North American Veterinary Licensing Examination)</li>
+      <li>Register with the provincial veterinary college (e.g., CVO in Ontario, CVBC in BC)</li>
+    </ol>
+    <p><strong>No additional English test is required</strong> for the NEB or provincial colleges if the degree was taught in English at an AVMA-accredited institution. This is the same exemption that applies to Canadian DVM graduates.</p>
+  </div>
+
+  <!-- ── 10. RECOMMENDED STRATEGY ── -->
+  <h2>10. Recommended Strategy</h2>
+
+  <div class="callout-teal">
+    <h3>Plan A (Recommended): Guelph ELCP &rarr; BSc &rarr; Guelph DVM</h3>
+    <ol>
+      <li><strong>Apply to Guelph BSc</strong> via <a href="https://admission.uoguelph.ca/" target="_blank">Guelph Admissions</a> and select ELCP as English proficiency method. If IB English exemption applies (ITEHS teaches IB in English), Sissi may not need ELCP at all &mdash; confirm with Admissions.</li>
+      <li><strong>If no IB exemption:</strong> Apply to ELCP separately via <a href="https://www.uoguelph.ca/continuing-studies/english-language-certificate-program" target="_blank">School of Continuing Studies</a>. Travel to Guelph, Canada. Study on campus (16 in-person hrs/week). Complete Levels 5-10 (or wherever she places via placement test). Earn Certificate of English Proficiency.</li>
+      <li><strong>Transition to full-time BSc at Guelph</strong>. Complete 8 DVM prerequisite courses over 2 years. Maintain GPA 3.2+ (aim higher for competitiveness).</li>
+      <li><strong>Accumulate animal/veterinary work experience</strong> at OVC facilities, animal shelters, vet clinics, or farms throughout the BSc.</li>
+      <li><strong>Register for Casper test</strong> at <a href="https://acuityinsights.app/" target="_blank">acuityinsights.app</a>. Take it during Year 2.</li>
+      <li><strong>Retake IELTS to 6.5</strong> before DVM application (unless Guelph accepts IB English exemption for DVM too &mdash; confirm with admdvm@uoguelph.ca).</li>
+      <li><strong>Apply to Guelph DVM via VMCAS</strong> by September 15 of Year 2. Submit transcripts, essays, Casper score, references.</li>
+      <li><strong>If accepted</strong>: Complete 4-year DVM at OVC (#1 in Canada, Top 10 globally). 99.9% NAVLE pass rate.</li>
+    </ol>
+    <p><strong>Why Guelph is best:</strong> ELCP accepts any English level (placement test, no IELTS minimum), DVM requires only 6.5 (vs UPEI's 7.0), OVC is #1 in Canada, and the vet school is on the same campus &mdash; Sissi can access OVC facilities, faculty, and animal experience from day one. The IB English exemption could make this even faster if confirmed.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Plan B (Backup): UPEI EAP &rarr; BSc &rarr; UPEI AVC DVM</h3>
+    <ol>
+      <li><strong>Apply to UPEI with conditional admission to BSc (Science)</strong> &mdash; Sissi's IELTS 6.0 enters via EAP Bridging.</li>
+      <li><strong>Complete EAP + BSc credit courses</strong>. Clear English condition and transition to full-time BSc.</li>
+      <li><strong>Complete DVM prerequisites over 2 years</strong>. Maintain competitive GPA.</li>
+      <li><strong>Retake IELTS to 7.0</strong> (W/S 7.0, R/L 6.5) before applying to DVM &mdash; no EAP waiver for DVM.</li>
+      <li><strong>Apply to UPEI AVC DVM via VMCAS</strong>. ~19 international seats available.</li>
+    </ol>
+    <p><strong>Advantage:</strong> UPEI is Canada's most affordable university (BSc tuition ~CAD$18,000-22,000/year vs Guelph ~CAD$30,000-40,000). Small campus, 30% international students, strong support services. <strong>Disadvantage:</strong> DVM requires IELTS 7.0 (vs Guelph's 6.5), and PEI is a small province (limited off-campus animal experience compared to Guelph's proximity to Toronto).</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Plan C: Apply to BOTH Guelph and UPEI DVM</h3>
+    <p>After completing 2 years of BSc (at either Guelph or UPEI), Sissi should apply to <strong>both</strong> OVC and AVC via VMCAS. Applying to both doubles her chances &mdash; ~15 intl seats at Guelph + ~19 at UPEI = ~34 total international DVM seats in Canada. She should also confirm whether Guelph accepts the IB Diploma (English as language of instruction) as meeting the English proficiency requirement &mdash; if so, her IB English HL 6 might exempt her from IELTS entirely at Guelph.</p>
+  </div>
+
+  <!-- ── 11. LOGISTICS ── -->
+  <h2>11. Application Logistics</h2>
+
+  <h3>Key Deadlines</h3>
+  <table>
+    <thead>
+      <tr><th>What</th><th>When</th><th>Where</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Guelph ELCP application</td><td>6 intakes/year (deadlines ~5 weeks before)</td><td><a href="https://www.uoguelph.ca/continuing-studies/english-language-certificate-program" target="_blank">ELCP Page</a></td></tr>
+      <tr><td>Guelph BSc application</td><td>Apply via OUAC (Jan intake)</td><td><a href="https://admission.uoguelph.ca/" target="_blank">Guelph Admissions</a></td></tr>
+      <tr><td>UPEI EAP / BSc application</td><td>Rolling (Jan, May, Sep intakes)</td><td><a href="https://www.upei.ca/admission-requirements" target="_blank">UPEI Admissions</a></td></tr>
+      <tr><td>Guelph DVM (VMCAS)</td><td><strong>September 15</strong> (annual)</td><td><a href="https://www.aavmc.org/vmcas" target="_blank">VMCAS</a></td></tr>
+      <tr><td>UPEI AVC DVM (VMCAS)</td><td><strong>September 15</strong> (annual)</td><td><a href="https://www.aavmc.org/vmcas" target="_blank">VMCAS</a></td></tr>
+      <tr><td>Casper test</td><td>Multiple dates, Mar-Nov</td><td><a href="https://acuityinsights.app/" target="_blank">acuityinsights.app</a></td></tr>
+      <tr><td>Massey BVSc (Sem 1)</td><td><strong>1 November</strong> (annual)</td><td><a href="https://www.massey.ac.nz/study/apply-to-study/" target="_blank">Massey Apply</a></td></tr>
+      <tr><td>Murdoch BSc/DVM (Sem 1)</td><td><strong>30 November</strong> (annual)</td><td><a href="https://www.murdoch.edu.au/study/how-to-apply" target="_blank">Murdoch MyAdmission</a></td></tr>
+      <tr><td>UQ BVSc (Sem 1)</td><td>~30 November (annual)</td><td><a href="https://study.uq.edu.au/admissions" target="_blank">UQ Online Application</a></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Sissi's IELTS Status</h3>
+  <table>
+    <tr><th>Program</th><th>IELTS Required</th><th>Sissi's Score</th><th>Status</th></tr>
+    <tr><td>Guelph ELCP entry</td><td>No minimum (placement test)</td><td>6.0</td><td class="good">QUALIFIES (places at Level 5-6)</td></tr>
+    <tr><td>Guelph undergraduate (direct)</td><td>6.5 (no band &lt;6.0) OR IB English exemption?</td><td>6.0</td><td class="warn">IB exemption may apply &mdash; confirm with Admissions</td></tr>
+    <tr><td>Guelph DVM</td><td>6.5 (no band &lt;6.0)</td><td>6.0</td><td class="warn">Must reach 6.5 before DVM application</td></tr>
+    <tr><td>UPEI BSc (via EAP)</td><td>Conditional admission possible below 6.5</td><td>6.0</td><td class="warn">EAP Bridging &mdash; conditional admission</td></tr>
+    <tr><td>UPEI DVM</td><td>7.0 (W/S 7.0, R/L 6.5)</td><td>6.0</td><td class="bad">Must retake to 7.0 before DVM application</td></tr>
+    <tr><td>NEB Licensing (after DVM)</td><td>6.5 overall, L 6.5, W 6.0, S 7.0</td><td>&mdash;</td><td class="good">EXEMPT (DVM taught in English)</td></tr>
+    <tr><td>CVO Ontario Licensing</td><td>R 7, W 7, L 6.5, S 7</td><td>&mdash;</td><td class="good">EXEMPT (DVM taught in English)</td></tr>
+    <tr><td>Express Entry (immigration)</td><td>CLB 7 = IELTS General 6.0/skill</td><td>&mdash;</td><td class="good">Take IELTS General after DVM graduation</td></tr>
+    <tr><td><strong>Massey BVSc (NZ)</strong></td><td>6.0 overall, 5.5 band</td><td>6.0</td><td class="good">QUALIFIES for university admission</td></tr>
+    <tr><td>NZ Vet Council (licensing)</td><td>7.0 in ALL components</td><td>&mdash;</td><td class="good">EXEMPT (5yr study in NZ, English-first country)</td></tr>
+    <tr><td><strong>Murdoch BSc/DVM (AU)</strong></td><td>7.0 in ALL components</td><td>6.0</td><td class="bad">Must retake to 7.0 in every band</td></tr>
+    <tr><td>AVBC (Australian licensing)</td><td>7.0 in ALL components</td><td>&mdash;</td><td class="good">EXEMPT (AVBC-accredited graduate)</td></tr>
+  </table>
+
+  <h3>Predicted vs Final Grades Mechanism</h3>
+  <p>Foundation program applications can use predicted IB grades. Final IB transcript must be submitted when results are released in July 2027. For DVM application (VMCAS), university transcripts are used rather than IB scores.</p>
+
+  <!-- ── 12. SOURCES ── -->
+  <h2>12. Sources &amp; Links</h2>
+  <table>
+    <thead><tr><th>Source</th><th>URL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Guelph</strong></td><td>&nbsp;</td></tr>
+      <tr><td>Guelph DVM Application</td><td><a href="https://www.uoguelph.ca/ovc/dvm-program-application" target="_blank">uoguelph.ca/ovc/dvm-program-application</a></td></tr>
+      <tr><td>Guelph DVM International Students</td><td><a href="https://www.uoguelph.ca/ovc/doctor-veterinary-medicine-program-dvm-international-students" target="_blank">OVC DVM International page</a></td></tr>
+      <tr><td>Guelph English Proficiency</td><td><a href="https://www.uoguelph.ca/admission/undergraduate/international/english-proficiency/" target="_blank">Guelph English Requirements</a></td></tr>
+      <tr><td>Guelph English Proficiency (Calendar PDF)</td><td><a href="https://calendar.uoguelph.ca/undergraduate-calendar/admission-information/english-proficiency/english-proficiency.pdf" target="_blank">English Proficiency Requirements (PDF)</a></td></tr>
+      <tr><td>Guelph IAP / ELCP</td><td><a href="https://www.uoguelph.ca/continuing-studies/integrated-admission-pathway" target="_blank">IAP Closure Notice &amp; New Pathway</a></td></tr>
+      <tr><td>Guelph ELCP Program Page</td><td><a href="https://www.uoguelph.ca/continuing-studies/english-language-certificate-program" target="_blank">ELCP Program (dates, fees, apply)</a></td></tr>
+      <tr><td>Guelph Admissions</td><td><a href="https://admission.uoguelph.ca/" target="_blank">Guelph Undergraduate Admissions</a></td></tr>
+      <tr><td><strong>UPEI</strong></td><td>&nbsp;</td></tr>
+      <tr><td>UPEI DVM Program</td><td><a href="https://www.upei.ca/programs/doctor-veterinary-medicine" target="_blank">UPEI DVM Program Page</a></td></tr>
+      <tr><td>UPEI English Requirements</td><td><a href="https://www.upei.ca/admission-requirements/english-language-proficiency-requirements/undergraduate-programs" target="_blank">UPEI Undergraduate English Requirements</a></td></tr>
+      <tr><td>UPEI EAP Program</td><td><a href="https://www.upei.ca/eap" target="_blank">upei.ca/eap</a></td></tr>
+      <tr><td>AAVMC VMCAS 2026 Chart (PDF)</td><td><a href="https://admin.applytovetschool.org/wp-content/uploads/2025/01/General-Information-Chart-VMCAS-2026.pdf" target="_blank">VMCAS General Information Chart</a></td></tr>
+      <tr><td><strong>Other Vet Schools (Research)</strong></td><td>&nbsp;</td></tr>
+      <tr><td>UCVM (Calgary) DVM Admissions</td><td><a href="https://vet.ucalgary.ca/future-students/dvm-students-undergraduate-program/admission-requirements" target="_blank">vet.ucalgary.ca DVM Admission</a></td></tr>
+      <tr><td>USask WCVM Admissions</td><td><a href="https://admissions.usask.ca/veterinary-medicine.php" target="_blank">admissions.usask.ca/veterinary-medicine</a></td></tr>
+      <tr><td>UdeM FMV Calendar (PDF)</td><td><a href="https://registraire.umontreal.ca/fileadmin/registrariat/documents/Annuaires/2025-2026/MVT_annuaire2025-2026_1C.pdf" target="_blank">UdeM FMV Calendar 2025-2026</a></td></tr>
+      <tr><td><strong>Licensing &amp; Immigration</strong></td><td>&nbsp;</td></tr>
+      <tr><td>CVMA NEB Language Proficiency</td><td><a href="https://www.canadianveterinarians.net/accreditation-and-national-examining-board/national-examining-board/application-process-and-document-evaluation/language-proficiency-requirement/" target="_blank">NEB Language Proficiency Requirement</a></td></tr>
+      <tr><td>CVO Language Proficiency Policy</td><td><a href="https://www.cvo.org/applicants/registration-committee/licensure-policies/english-french-language-proficiency" target="_blank">CVO English/French Language Proficiency</a></td></tr>
+      <tr><td>IRCC Express Entry CEC</td><td><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html" target="_blank">IRCC CEC Requirements</a></td></tr>
+      <tr><td><strong>Application Tools</strong></td><td>&nbsp;</td></tr>
+      <tr><td>VMCAS Application</td><td><a href="https://www.aavmc.org/vmcas" target="_blank">aavmc.org/vmcas</a></td></tr>
+      <tr><td>Casper Test Registration</td><td><a href="https://acuityinsights.app/" target="_blank">acuityinsights.app</a></td></tr>
+      <tr><td>QS Veterinary Science Rankings 2026</td><td><a href="https://www.topuniversities.com/university-subject-rankings/veterinary-science?page=1" target="_blank">QS Vet Science 2026</a></td></tr>
+      <tr><td><strong>Australasia Options</strong></td><td>&nbsp;</td></tr>
+      <tr><td>Massey International Entry Requirements</td><td><a href="https://www.massey.ac.nz/study/entry-requirements-to-study-at-massey/entry-requirements-for-international-students/" target="_blank">Massey Entry Requirements</a></td></tr>
+      <tr><td>Massey English Language Courses</td><td><a href="https://www.massey.ac.nz/study/international-students/qualifications-and-courses-for-international-students/english-language-courses/" target="_blank">Massey English Courses</a></td></tr>
+      <tr><td>Massey Apply</td><td><a href="https://www.massey.ac.nz/study/apply-to-study/" target="_blank">massey.ac.nz/apply</a></td></tr>
+      <tr><td>NZ Vet Council English Policy (PDF)</td><td><a href="https://www.vetcouncil.org.nz/common/Uploaded%20files/Web/Publications/Policies%20and%20Statements/EnglishCompetence.pdf" target="_blank">NZ Vet Council English Competence</a></td></tr>
+      <tr><td>Murdoch B1402 International Page</td><td><a href="https://www.murdoch.edu.au/course/undergraduate/b1402?studentType=international" target="_blank">Murdoch BSc/DVM International</a></td></tr>
+      <tr><td>Murdoch English Proficiency Tests</td><td><a href="https://www.murdoch.edu.au/study/how-to-apply/entry-requirements/english-proficiency-tests" target="_blank">Murdoch English Requirements</a></td></tr>
+      <tr><td>UQ BVSc (Honours) International</td><td><a href="https://study.uq.edu.au/study-options/programs/bachelor-veterinary-science-honours-2378?studentType=international" target="_blank">UQ Veterinary Science International</a></td></tr>
+      <tr><td>AVBC Recognised Qualifications</td><td><a href="https://avbc.asn.au/veterinary-education/avbc-qualifications-generally-recognised/" target="_blank">AVBC Accredited Schools</a></td></tr>
+      <tr><td>VSQ Required Qualifications</td><td><a href="https://www.vsb.qld.gov.au/registrations/qualifications" target="_blank">VSQ Registration</a></td></tr>
+      <tr><td>Veterinarian ANZSCO 234711 (Visa)</td><td><a href="https://visaenvoy.com/sol/veterinarian/" target="_blank">Australian Visa Pathways for Vets</a></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── EMAIL-READY SUMMARY ── -->
+  <h2>Email-Ready Summary</h2>
+  <div class="email-box">SISSI COLLEGE PLAN &mdash; CANADA VETERINARY PATHWAYS (2027 Entry)
+Updated 5 Nov 2026
+
+PROFILE:
+- Predicted IB: 36 (HL Biology, Chemistry, Chinese; SL English, Math, Econ)
+- IELTS: 6.0 (below 6.5 minimum for most Canadian universities)
+- Target: Canada only, Veterinary Medicine
+- Key strength: HL Bio + HL Chem (exact DVM prerequisites)
+- Key barrier: IELTS 6.0
+
+CANADA HAS 5 VET SCHOOLS &mdash; ONLY 2 ACCEPT INTERNATIONAL STUDENTS:
+1. University of Guelph (OVC) &mdash; QS #1 Canada, Top 10 world &mdash; YES, ~15 intl seats
+2. UPEI (AVC) &mdash; QS #46 &mdash; YES, ~19 non-sponsored intl seats
+3. University of Calgary (UCVM) &mdash; Alberta residents only, NO
+4. Universite de Montreal (FMV) &mdash; Canadian/PR only + French, NO
+5. University of Saskatchewan (WCVM) &mdash; Canadian/PR only, NO
+
+PATHWAY: Foundation &rarr; BSc (2yr, DVM prereqs) &rarr; Apply to DVM (4yr)
+Total: ~7-8 years
+
+FOUNDATION PROGRAMS (focused on Guelph + UPEI only):
+
+PLAN A (RECOMMENDED): Guelph IAP &rarr; BSc &rarr; Guelph DVM
+- IAP accepts IELTS 5.5+ (Sissi's 6.0 QUALIFIES)
+- DVM requires IELTS 6.5 (no band below 6.0)
+- OVC #1 in Canada, 99.9% NAVLE pass rate
+- Same campus = OVC animal facilities from day one
+- Apply: courses.scs.uoguelph.ca/portal | Contact: scs-english@uoguelph.ca
+
+PLAN B (BACKUP): UPEI EAP &rarr; BSc &rarr; UPEI AVC DVM
+- EAP conditional admission to BSc (NOT DVM) with IELTS 6.0
+- DVM requires IELTS 7.0 (W/S 7.0, R/L 6.5) &mdash; no EAP waiver
+- ~19 international seats, cheaper BSc tuition (~CAD$18,000-22,000/yr)
+- Apply: upei.ca/admission-requirements
+
+PLAN C: Apply to BOTH Guelph + UPEI DVM via VMCAS
+- ~15 + ~19 = ~34 total international DVM seats in Canada
+
+VET LICENSING IELTS &mdash; KEY FINDING:
+- NEB (national licensing): IELTS 6.5 overall, L 6.5, W 6.0, S 7.0
+  BUT EXEMPT if DVM degree taught in English (both OVC + AVC are)
+- CVO (Ontario provincial licensing): IELTS R 7, W 7, L 6.5, S 7
+  BUT EXEMPT if DVM degree taught in English
+- Immigration (Express Entry): IELTS General CLB 7 (6.0/skill) &mdash; take after DVM
+- CRITICAL: The IELTS hurdle is DVM ADMISSION, not licensing.
+  Once Sissi graduates from OVC or AVC, no language test needed to practice.
+
+IELTS TARGETS:
+- Guelph DVM: 6.5 overall, no band below 6.0
+- UPEI DVM: 7.0 overall, W/S 7.0, R/L 6.5
+- After graduation: EXEMPT for licensing | IELTS General 6.0/skill for immigration
+
+GUELPH DVM KEY FACTS:
+- VMCAS deadline: September 15 (annual)
+- Prerequisites: 8 courses (Biology, Cell Bio, Genetics, Biochem, Statistics, Humanities)
+- GPA minimum: 3.2/4.0 (75%) &mdash; competitive applicants higher
+- Casper test required: acuityinsights.app
+- Contact: admdvm@uoguelph.ca
+
+NEXT STEPS:
+1. Apply to Guelph IAP (Plan A) via courses.scs.uoguelph.ca/portal
+2. Also consider UPEI EAP (Plan B) for cheaper BSc option
+3. Register for Casper test at acuityinsights.app
+4. Begin accumulating animal/veterinary work experience
+5. Plan IELTS retake to 6.5+ before DVM application (Year 2 of BSc)</div>
+
+</div>
+</body>
+</html>

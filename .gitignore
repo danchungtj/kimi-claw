@@ -47,6 +47,9 @@ research/admissions/essays/
 # Student CVs — contain contact info (local only)
 research/admissions/CVs/
 
+# Student asset folders — contain transcripts, recommendation letters, personal statements (local only)
+research/admissions/students/*-assets/
+
 # Local tool config & scratch
 .obsidian/
 .trae/

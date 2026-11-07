@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Elsy (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { display:block; color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { display:block; color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero { background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04)); border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px; padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem; }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    .uni-card { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.25rem 1.5rem; margin:1rem 0; }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .uni-card .reqs { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:0.5rem; margin:0.75rem 0; }
+    .uni-card .reqs div { background:#0d1117; border:1px solid #21262d; padding:0.5rem 0.75rem; border-radius:5px; font-size:0.88rem; }
+    .uni-card .reqs .label { color:#8b949e; font-size:0.75rem; display:block; margin-bottom:0.15rem; }
+    .uni-card .reqs .val { font-weight:600; }
+    .uni-card .reqs .val.good { color:#00d4aa; }
+    .uni-card .reqs .val.bad { color:#f87171; }
+    .uni-card .reqs .val.warn { color:#fbbf24; }
+    .uni-card .fit { margin-top:0.75rem; font-size:0.9rem; color:#b0c4de; }
+    .uni-card .fit strong { color:#e6edf3; }
+    .uni-card .code-note { display:inline-block; font-family:Consolas,monospace; font-size:0.78rem; color:#8b949e; background:#0d1117; border:1px solid #21262d; padding:0.1rem 0.5rem; border-radius:4px; margin-left:0.4rem; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+    td.region-ca { color:#00d4aa; font-size:0.78rem; font-weight:600; }
+    td.region-hk { color:#d4a84b; font-size:0.78rem; font-weight:600; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .uni-card h3 a { color:#58a6ff; }
+    .uni-card h3 a:hover { text-decoration:underline; }
+    table a { color:#58a6ff; }
+    table a:hover { text-decoration:underline; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+
+    .pp-question { background:#0d1117; border:1px solid #21262d; border-left:3px solid #58a6ff; border-radius:6px; padding:0.75rem 1rem; margin:0.75rem 0; }
+    .pp-question .q-label { color:#58a6ff; font-size:0.78rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; }
+
+    @media print {
+      body, .container { background:#fff !important; color:#000 !important; }
+      h1, h2, h3, h4, h5, h6, p, li, td, th, span, strong, a, div, .subtitle,
+      .info-item .label, .info-item .value, .hero h2, .hero p, .hero strong,
+      .callout-teal p, .callout-teal li, .callout-teal h3,
+      .callout-yellow p, .callout-yellow li, .callout-yellow h3,
+      .callout-red p, .callout-red li, .callout-red h3,
+      thead th, tbody td, .back-link, td.good, td.bad, td.warn,
+      .pp-question .q-label, .email-box {
+        color:#000 !important; -webkit-text-fill-color:#000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+  </div>
+
+  <h1>College Plan — Elsy</h1>
+  <p class="subtitle">2027 Entry | Target: Canada (Kinesiology) | HK Backup</p>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 1. STUDENT PROFILE                                        -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Elsy</span></div>
+    <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma — TEHS.ID.IB</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">38 / 45</span></div>
+    <div class="info-item"><span class="label">Subject Points (out of 42)</span><span class="value good">36 / 42</span></div>
+    <div class="info-item"><span class="label">HL Subjects</span><span class="value">English B HL — 6<br>Biology HL — 6<br>Economics HL — 7</span></div>
+    <div class="info-item"><span class="label">SL Subjects</span><span class="value">Math AA SL — 6<br>Chinese A Lit SL — 6<br>Chemistry SL — 5</span></div>
+    <div class="info-item"><span class="label">IELTS Overall</span><span class="value good">7.0</span></div>
+    <div class="info-item"><span class="label">IELTS Breakdown</span><span class="value">Listening: <strong style="color:#00d4aa">8.5</strong><br>Reading: <strong style="color:#fbbf24">6.5</strong><br>Writing: <strong style="color:#fbbf24">6.5</strong><br>Speaking: <strong style="color:#fbbf24">6.5</strong></span></div>
+    <div class="info-item"><span class="label">Career Interest</span><span class="value">Kinesiology / Human Movement Science</span></div>
+    <div class="info-item"><span class="label">Target Destination</span><span class="value">Canada (primary) — immigration goal<br>Hong Kong (secondary backup)</span></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 2. CRITICAL CALLOUTS                                      -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Critical Callouts</h2>
+
+  <div class="callout-teal">
+    <h3>STRONG MATCH: McGill Kinesiology — Grades-Only Admission</h3>
+    <p>McGill's BSc Kinesiology (Faculty of Education) has <strong>no supplementary essay or personal statement</strong>. Admission is strictly grades-based on predicted/final IB scores. The typical minimum is <strong>30-31 out of 42 subject points</strong> with at least 5 in each math/science prerequisite. Elsy has <strong>36/42</strong> with 6 in Math, 6 in Bio, 5 in Chem — well above the minimum. This is her strongest Canadian option.</p>
+    <p><strong>Source:</strong> <a href="https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/ib" target="_blank">McGill IB Admission Requirements</a></p>
+  </div>
+
+  <div class="callout-red">
+    <h3>ACTION REQUIRED: UBC Personal Profile — Make-or-Break Supplementary Essay</h3>
+    <p>UBC uses <strong>Broad-Based Admission</strong> for the BKIN program. The <strong>Personal Profile is mandatory</strong> and carries significant weight in admission decisions. It consists of <strong>5-8 short essay questions</strong> (character-limited, not word-limited) plus <strong>two referees</strong>. UBC evaluates on: engagement &amp; achievement, leadership, depth of thought, and personal voice. This is the single biggest differentiator for UBC Kinesiology admission and requires substantial preparation.</p>
+    <p>Full question list and preparation guide in Section 5 below.</p>
+    <p><strong>Source:</strong> <a href="https://you.ubc.ca/applying-ubc/how-to-apply/" target="_blank">UBC How to Apply</a> | <a href="https://kin.educ.ubc.ca/undergraduate/admissions/" target="_blank">UBC Kinesiology Admissions</a></p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>STRONG IMMIGRATION PATHWAY: Kinesiology = TEER 1 + BC PNP Healthcare Priority</h3>
+    <p>Kinesiologist is classified as <strong>NOC 31204, TEER 1</strong> in Canada's National Occupational Classification. This means:</p>
+    <ul>
+      <li>Qualifies for <strong>Express Entry Canadian Experience Class (CEC)</strong> after 1 year of Canadian work experience — TEER 0, 1, 2, or 3 is eligible (<a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html" target="_blank">IRCC CEC page</a>)</li>
+      <li><strong>BC PNP (Provincial Nominee Program)</strong> includes NOC 31204 in its <strong>31 priority healthcare occupations</strong> for targeted draws — nomination adds <strong>+600 CRS points</strong> (<a href="https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/about-the-bc-provincial-nominee-program" target="_blank">WelcomeBC</a>)</li>
+      <li><strong>Important:</strong> NOC 31204 was <strong>removed from the federal healthcare category-based Express Entry draws</strong> in the February 2025 IRCC update. Kinesiologists can still receive ITAs through general Express Entry draws, but at higher CRS cut-offs (~500+), not the lower healthcare-specific thresholds. The <strong>strongest pathway is BC PNP</strong> — if Elsy secures a job with a BC healthcare employer, the provincial nomination (+600 CRS) virtually guarantees an ITA.</li>
+      <li><strong>PGWP eligible</strong>: 4-year degree = up to <strong>3-year open work permit</strong> after graduation</li>
+    </ul>
+    <p><strong>In BC, kinesiology is NOT a regulated health profession</strong> — no mandatory registration or licensing exam required to practice. The BC Association of Kinesiologists (BCAK) offers voluntary professional membership. (Ontario regulates kinesiology via the College of Kinesiologists of Ontario, R.Kin designation, but BC does not.)</p>
+    <p><strong>Sources:</strong> <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html" target="_blank">IRCC — Canadian Experience Class</a> | <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html" target="_blank">IRCC — Category-based Selection (31204 NOT listed)</a> | <a href="https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/about-the-bc-provincial-nominee-program" target="_blank">WelcomeBC — BC PNP (31204 IS listed)</a> | <a href="https://www.workbc.ca/career-profiles/kinesiologists-and-other-professional-occupations-therapy-and-assessment" target="_blank">WorkBC — Kinesiologist Profile</a> | <a href="https://bcak.bc.ca/" target="_blank">BCAK</a></p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>IELTS SUBSCORES: All Minimums Met, But Room to Improve</h3>
+    <p>Elsy's IELTS meets every university's minimum requirement (UBC: 6.5 overall, no band below 6.0; McGill: proof of English via IB English B HL grade 5+). However, for future <strong>Express Entry PR application</strong>, the CRS system rewards CLB 9+ (IELTS 8.0 in each band) with significant bonus points. Elsy's Listening 8.5 is excellent, but Reading/Writing/Speaking at 6.5 (CLB 7) leave room for improvement. Consider retaking IELTS in Year 2 of university if PR is the goal.</p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 3. BOTTOM LINE                                            -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>The Bottom Line</h2>
+  <div class="hero">
+    <h2>Strategy Summary</h2>
+    <p>Elsy is a <strong>strong academic candidate</strong> for Kinesiology programs in Canada. Her IB 38 (36/42) places her well above McGill's typical minimum (30-31/42) and competitively for UBC's Broad-Based Admission. Her HL Biology (6) is a direct match for Kinesiology prerequisites, and her Math AA SL (6) + Chemistry SL (5) satisfy all science prerequisites at both universities.</p>
+    <p>The <strong>primary target is UBC</strong> because: (1) BC has no kinesiology regulation (easier to work), (2) UBC is in Vancouver — a major hub for health and sport science, (3) the 4-year BKIN degree qualifies for a 3-year PGWP, and (4) healthcare workers are prioritized in Express Entry and BC PNP. The <strong>key challenge is the Personal Profile</strong> — Elsy must prepare compelling, authentic answers to 5-8 essay questions to differentiate herself.</p>
+    <p><strong>McGill is the safety among Canadian choices</strong> — grades-only admission with no supplementary essay, and Elsy's 36/42 is +5 to +6 above the typical minimum. <strong>HK universities (PolyU, CityU) are secondary backups</strong> with January 2027 deadlines, giving Elsy time to see Canadian results first.</p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 4. UNIVERSITY APPLICATION LIST                            -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>University Application List</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Region</th><th>University</th><th>Program</th><th>Code</th>
+        <th>IB Competitive</th><th>IELTS</th><th>Elsy's Gap</th><th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="region-ca">Canada</td>
+        <td><strong>UBC</strong></td>
+        <td><a href="https://you.ubc.ca/programs/kinesiology-neuromechanical-physiological-sciences/" target="_blank">Bachelor of Kinesiology (BKIN)</a></td>
+        <td>—</td>
+        <td class="warn">Not published</td>
+        <td>6.5 (6.0 min)</td>
+        <td class="good">Meets all</td>
+        <td class="bad">Reach</td>
+      </tr>
+      <tr>
+        <td class="region-ca">Canada</td>
+        <td><strong>McGill</strong></td>
+        <td><a href="https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/ib" target="_blank">BSc Kinesiology (Faculty of Education)</a></td>
+        <td>—</td>
+        <td class="good">30-31 / 42</td>
+        <td>6.5</td>
+        <td class="good">+5 to +6</td>
+        <td class="good">Match</td>
+      </tr>
+      <tr>
+        <td class="region-ca">Canada</td>
+        <td><strong>U of T</strong></td>
+        <td><a href="https://kpe.utoronto.ca/academics-research/bachelor-kinesiology-bkin" target="_blank">Bachelor of Kinesiology (BKin) — St. George</a></td>
+        <td>—</td>
+        <td class="warn">Competitive (37-40+)</td>
+        <td>6.5 (6.0 min)</td>
+        <td class="good">Meets</td>
+        <td class="bad">Reach</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td><strong>PolyU</strong></td>
+        <td><a href="https://www.polyu.edu.hk/study/ug/jupas/2026/js3160" target="_blank">BSc (Hons) Sports Science &amp; Technology</a></td>
+        <td>JS3160</td>
+        <td class="good">~33-34</td>
+        <td>6.5</td>
+        <td class="good">+4 to +5</td>
+        <td class="good">Safety</td>
+      </tr>
+      <tr>
+        <td class="region-hk">HK</td>
+        <td><strong>CityU</strong></td>
+        <td><a href="https://www.cityu.edu.hk/admo/admissions/international-admissions" target="_blank">BSc (Hons) Sports Science &amp; Coaching</a></td>
+        <td>JS8726</td>
+        <td class="good">~30+</td>
+        <td>6.5</td>
+        <td class="good">+6 to +8</td>
+        <td class="good">Safety</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 5. PROGRAM DEEP DIVE                                      -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Program Deep Dive</h2>
+
+  <!-- ── UBC ──────────────────────────────────────────────── -->
+  <h3>Canada — Primary Target</h3>
+
+  <div class="uni-card reach">
+    <h3><a href="https://you.ubc.ca/programs/kinesiology-neuromechanical-physiological-sciences/" target="_blank">UBC — Bachelor of Kinesiology (BKIN)</a> <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val warn">Not published</span></div>
+      <div><span class="label">IB Prerequisite</span><span class="val good">Math AA SL/HL + one of Bio/Chem/Physics</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.5 (min 6.0 each)</span></div>
+      <div><span class="label">Supplementary</span><span class="val bad">Personal Profile (mandatory)</span></div>
+    </div>
+
+    <p class="fit"><strong>Program:</strong> 4-year BKIN degree on UBC's Vancouver campus. School of Kinesiology, Faculty of Education. Three specialization streams: <strong>Neuromechanical &amp; Physiological Sciences (NPSC)</strong>, <strong>Social &amp; Behavioural Sciences (SBSC)</strong>, and <strong>Multidisciplinary Science (MDSC)</strong>. Core curriculum covers active health, biomechanics, anatomy, physiology, motor learning, psychology, and sociology. Serves as a stepping stone to medicine, rehabilitation sciences, education, and dentistry.</p>
+
+    <p class="fit"><strong>UBC does not publish a competitive IB grade range for Kinesiology.</strong> Admission is competitive and comparative — evaluated against all applicants that year. The Broad-Based Admission process weighs academics + Personal Profile. A strong Profile can compensate for a borderline academic standing, and vice versa.</p>
+
+    <p class="fit"><strong>Elsy's prerequisites check:</strong></p>
+    <ul>
+      <li>Math AA SL — 6 ✓ (UBC accepts Math AA SL or HL; Math AI SL is NOT accepted)</li>
+      <li>Biology HL — 6 ✓ (satisfies the one-science requirement)</li>
+      <li>Chemistry SL — 5 ✓ (additional science, strengthens application)</li>
+      <li>English: IB English B HL grade 5+ meets UBC's English Language Admission Standard ✓ (Elsy has 6)</li>
+      <li>IELTS 7.0 (min 6.0 each band) — exceeds requirement ✓</li>
+    </ul>
+
+    <p class="fit"><strong>Application portal:</strong> <a href="https://apply.educationplannerbc.ca/" target="_blank">EducationPlannerBC</a></p>
+
+    <p class="fit"><strong>Key deadlines (2027 entry):</strong></p>
+    <ul>
+      <li><strong>October 2026:</strong> Application opens on EducationPlannerBC</li>
+      <li><strong>November 15, 2026:</strong> International Scholars application deadline</li>
+      <li><strong>December 1, 2026:</strong> Presidential Scholars / Centennial / Beyond Tomorrow scholarship deadline (application must be complete)</li>
+      <li><strong>January 15, 2027 (11:59 PM Pacific):</strong> Application deadline (includes Personal Profile)</li>
+      <li><strong>February 15, 2027:</strong> English Language Admission Standard proof deadline</li>
+      <li><strong>March 15, 2027:</strong> IB students submit predicted scores + interim transcripts</li>
+      <li><strong>November 2026 - June 2027:</strong> Rolling decisions</li>
+      <li><strong>May 1, 2027:</strong> Residence application deadline (First Year Guarantee)</li>
+      <li><strong>July 15, 2027:</strong> Submit final IB results</li>
+    </ul>
+
+    <p class="fit"><strong>Tuition (international):</strong> ~CAD 44,000-48,000/year (subject to confirmation for 2027-28). Domestic rate: ~CAD 6,200/year.</p>
+
+    <p class="fit"><strong>Information sessions:</strong> Nov 5, Nov 19, Dec 3 2026 (3:30-4:30 PM). <a href="https://kin.educ.ubc.ca/undergraduate/admissions/" target="_blank">Register at UBC Kinesiology Admissions</a></p>
+  </div>
+
+  <div class="callout-red">
+    <h3>UBC Personal Profile — Full Question Guide</h3>
+    <p>The Personal Profile is <strong>mandatory for all high school applicants</strong> to UBC. It consists of up to 8 short written responses (character-limited). Elsy should draft answers <strong>before</strong> starting the online application so she can edit and polish before pasting into EducationPlannerBC.</p>
+
+    <div class="pp-question">
+      <span class="q-label">Question 1 — About You (~500 words)</span>
+      <p>Tell us about who you are. How would your family, friends, and/or members of your community describe you? If possible, please include something about yourself that you are most proud of and why.</p>
+    </div>
+
+    <div class="pp-question">
+      <span class="q-label">Question 2 — Values (~500 words)</span>
+      <p>What is important to you? And why?</p>
+    </div>
+
+    <div class="pp-question">
+      <span class="q-label">Question 3 — Activities &amp; Accomplishments (list)</span>
+      <p>Describe up to five activities that you have pursued or accomplishments achieved in one or more of the following areas. Please outline the nature of your responsibilities within these activities: Club; Family/community responsibilities; Creative or performing arts; Work/volunteer; Athletics; Other.</p>
+    </div>
+
+    <div class="pp-question">
+      <span class="q-label">Question 4 — Activity Deep Dive (~500 words)</span>
+      <p>Choose one or two of the activities from Question 3. Describe your role, what you did, what you learned, and how it shaped you.</p>
+    </div>
+
+    <div class="pp-question">
+      <span class="q-label">Question 5 — Academic Supplementary (optional)</span>
+      <p>Is there anything else you would like to share? This could include reasons for course selection, personal circumstances that affected your studies, or preparation for your intended major.</p>
+    </div>
+
+    <p><strong>Evaluation criteria (4 dimensions):</strong></p>
+    <ul>
+      <li><strong>Engagement &amp; Achievement:</strong> depth of involvement, impact, recognition</li>
+      <li><strong>Leadership:</strong> initiative, influence, mentoring, taking responsibility</li>
+      <li><strong>Depth of Thought:</strong> self-awareness, critical reflection, insight gained</li>
+      <li><strong>Personal Voice:</strong> authenticity, writing style, ability to convey personality</li>
+    </ul>
+
+    <p><strong>Referees:</strong> Two referees required. At least one must be a school official (teacher, counselor). The other can verify activities described in the Profile. <strong>Ask permission before listing.</strong></p>
+
+    <p><strong>Sources:</strong> <a href="https://you.ubc.ca/applying-ubc/how-to-apply/" target="_blank">UBC How to Apply</a> | <a href="https://you.ubc.ca/applying-ubc/dates-deadlines/" target="_blank">UBC Dates &amp; Deadlines</a> | <a href="https://you.ubc.ca/applying-ubc/requirements/international-baccalaureate/" target="_blank">UBC IB Requirements</a></p>
+  </div>
+
+  <!-- ── McGill ───────────────────────────────────────────── -->
+  <div class="uni-card match">
+    <h3><a href="https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/ib" target="_blank">McGill — BSc Kinesiology (Faculty of Education)</a> <span class="badge match">MATCH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">30-31 / 42</span></div>
+      <div><span class="label">IB Prerequisite</span><span class="val good">Math + two of Bio/Chem/Physics</span></div>
+      <div><span class="label">IELTS</span><span class="val good">Not required (IB English B HL 5+)</span></div>
+      <div><span class="label">Supplementary</span><span class="val good">None</span></div>
+    </div>
+
+    <p class="fit"><strong>Program:</strong> BSc Kinesiology offered by the Department of Kinesiology and Physical Education, Faculty of Education. Located on McGill's downtown Montreal campus. Covers biomechanics, exercise physiology, motor control, psychology of physical activity, and sociocultural aspects of sport. 4-year program (120 credits). Max 30 credits of advanced standing for IB Diploma.</p>
+
+    <p class="fit"><strong>Admission is strictly grades-based</strong> — no Personal Profile, no supplementary essay, no interview. McGill reviews predicted IB scores (or final results if already completed). The Diploma with grades of 5+ on each HL/SL subject is the minimum expected; many programs are more competitive.</p>
+
+    <p class="fit"><strong>Elsy's prerequisites check:</strong></p>
+    <ul>
+      <li>Math AA SL — 6 ✓ (McGill accepts Math AA SL/HL; Math AI SL is NOT accepted)</li>
+      <li>Biology HL — 6 ✓</li>
+      <li>Chemistry SL — 5 ✓ (meets the "5 in each math &amp; science" minimum)</li>
+      <li>IB English B HL — 6 ✓ (exempts from English proficiency requirement at grade 5+)</li>
+      <li>All subjects at 5+: Math 6, English 6, Chinese 6, Bio 6, Chem 5, Econ 7 — all meet minimum ✓</li>
+      <li>Subject points: 36/42 vs typical minimum 30-31 — <strong>+5 to +6 above cutoff</strong></li>
+    </ul>
+
+    <p class="fit"><strong>Key deadlines (2027 entry):</strong></p>
+    <ul>
+      <li><strong>January 15, 2027:</strong> Application for admission deadline</li>
+      <li><strong>January 21, 2027:</strong> Major Entrance Scholarship application &amp; documents deadline</li>
+      <li><strong>March 1, 2027:</strong> Supporting documents deadline (predicted IB scores, transcripts)</li>
+      <li><strong>McGill Financial Aid:</strong> 30 days from acceptance date</li>
+    </ul>
+
+    <p class="fit"><strong>Application portal:</strong> <a href="https://www.mcgill.ca/undergraduate-admissions/apply" target="_blank">McGill Online Application</a> (direct, not via a provincial system)</p>
+
+    <p class="fit"><strong>Tuition (international):</strong> ~CAD 22,000-35,000/year depending on program (confirm on McGill's fee calculator). Quebec has lower international tuition than BC for some programs.</p>
+
+    <p class="fit"><strong>Important note on French:</strong> French proficiency is NOT required for admission to Kinesiology. However, McGill is in Montreal (French-speaking city). Some clinical placements may occur in French-speaking environments. Basic French is helpful for daily life and future employment in Quebec.</p>
+
+    <p class="fit"><strong>Immigration note:</strong> Quebec has its own immigration system (CSQ / Arrima) separate from federal Express Entry. Kinesiology is not a regulated profession in Quebec. Students considering PR via Quebec should consult the <a href="https://www.immigration-quebec.gouv.qc.ca/en/" target="_blank">Quebec Immigration website</a>. If Elsy's goal is federal PR via Express Entry, working in BC after graduation is the more straightforward path.</p>
+  </div>
+
+  <!-- ── U of T ─────────────────────────────────────────── -->
+  <div class="uni-card reach">
+    <h3><a href="https://kpe.utoronto.ca/academics-research/bachelor-kinesiology-bkin" target="_blank">U of T — Bachelor of Kinesiology (BKin)</a> <span class="badge reach">REACH</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val warn">37-40+ recommended</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.5 (6.0 min)</span></div>
+      <div><span class="label">Duration</span><span class="val">4 years</span></div>
+      <div><span class="label">Supplementary</span><span class="val bad">Statement of Interest (required)</span></div>
+    </div>
+    <p>The Faculty of Kinesiology &amp; Physical Education (KPE) at U of T's St. George campus offers a multidisciplinary BKin combining biophysical, psychological, and physical cultural areas of study. The program is CCUPEKA-accredited and offers 7 for-credit certificates (Clinical Movement Science, Sport Sciences, Mental Health &amp; Physical Activity, etc.). Students get hands-on in-field learning placements with 100+ partner organizations (Toronto Western Hospital, SickKids, Holland Bloorview, CAMH, TFC, and more).</p>
+
+    <h4>Admission Requirements (IB)</h4>
+    <ul>
+      <li><strong>IB Diploma</strong> required (complete diploma, English HL or SL)</li>
+      <li><strong>Prerequisites</strong>: English + Math (AA SL/HL or AI HL) + One of Biology/Physics/Chemistry (SL or HL acceptable)</li>
+      <li>Elsy meets the math prerequisite (Math AA SL 6) and science prerequisites (Bio HL 6, Chem SL 5)</li>
+      <li><strong>IB score</strong>: U of T does not publish a fixed minimum. Competitive programs typically see IB 37-40+. Elsy's 38 is in the competitive range but on the lower end.</li>
+    </ul>
+
+    <h4>English Proficiency</h4>
+    <ul>
+      <li>IB English A HL/SL: minimum 4 — meets requirement</li>
+      <li>IB English B HL: minimum 7 required. Elsy has English B HL 6 — does NOT meet this threshold. She will submit IELTS scores instead (6.5 overall, no band below 6.0 — Elsy meets this with 7.0 overall, all bands 6.5+).</li>
+      <li><strong>Action item</strong>: Submit IELTS scores electronically to U of T via the IELTS test centre (U of T does not accept paper TRFs or IELTS One Skill Retake).</li>
+    </ul>
+
+    <h4>Statement of Interest (Supplemental Application)</h4>
+    <p>U of T Kinesiology requires a <strong>Statement of Interest</strong> as a supplemental application, accessed via the Join U of T applicant portal after applying through OUAC. This is a written submission where Elsy explains her interest in kinesiology, relevant experiences, and career goals. It is evaluated alongside academic grades in the admission decision.</p>
+    <p class="fit"><strong>Deadline</strong>: February 1, 2027 (supplemental due date)</p>
+    <p class="fit"><strong>Portal</strong>: <a href="https://join.utoronto.ca/" target="_blank">Join U of T Applicant Portal</a></p>
+
+    <h4>Key Program Features</h4>
+    <ul>
+      <li>Located in downtown Toronto — unrivaled access to hospitals, sport institutions, and research opportunities</li>
+      <li>7 for-credit certificates available (Clinical Movement Science, Fundamental Sciences &amp; Research, Global Kinesiology &amp; Education, etc.)</li>
+      <li>In-field learning placements in 3rd/4th year with 100+ partner organizations</li>
+      <li>International exchange and Summer Abroad opportunities</li>
+      <li>Access to U of T's Sport &amp; Rec facilities (Athletic Centre, Varsity Centre, Goldring Centre for High Performance Sport)</li>
+    </ul>
+
+    <h4>Regulation &amp; Employment (Ontario)</h4>
+    <p><strong>Ontario regulates kinesiology.</strong> Graduates must register with the <a href="https://www.coko.ca/" target="_blank">College of Kinesiologists of Ontario</a> to use the R.Kin designation. This requires completing a CCUPEKA-accredited degree (U of T's BKin is accredited) and passing the entry-to-practice exam. The R.Kin designation is mandatory for certain clinical and insurance-funded positions in Ontario.</p>
+    <p class="fit"><strong>Immigration note</strong>: Ontario has its own immigration pathways (Ontario Immigrant Nominee Program — OINP). Kinesiologists (NOC 31204, TEER 1) qualify for Express Entry CEC through general draws. Note: NOC 31204 was removed from federal healthcare category-based draws in Feb 2025. The PGWP pathway is the same as for UBC. Ontario's R.Kin designation may actually help — regulated professions can have stronger employment outcomes for immigration.</p>
+
+    <p class="fit"><strong>Application portal</strong>: <a href="https://www.ouac.on.ca/" target="_blank">OUAC (Ontario Universities' Application Centre)</a></p>
+    <p class="fit"><strong>Tuition (international)</strong>: ~CAD 152,000/year — significantly higher than UBC (~CAD 47,000) and McGill (~CAD 31,000)</p>
+    <p class="fit"><strong>Information sessions</strong>: Check <a href="https://kpe.utoronto.ca/academics-research/bachelor-kinesiology-bkin" target="_blank">KPE Future Students</a> for tour and session dates</p>
+
+    <p><strong>Sources:</strong> <a href="https://kpe.utoronto.ca/academics-research/bachelor-kinesiology-bkin" target="_blank">U of T BKin Program</a> | <a href="https://future.utoronto.ca/applying/" target="_blank">U of T How to Apply</a> | <a href="https://future.utoronto.ca/deadlines" target="_blank">U of T Deadlines</a> | <a href="https://future.utoronto.ca/supplemental-applications" target="_blank">U of T Supplemental Applications</a> | <a href="https://future.utoronto.ca/english-language-requirements" target="_blank">U of T English Language Requirements</a></p>
+  </div>
+
+  <h3>Hong Kong — Secondary Backup</h3>
+
+  <!-- ── PolyU ────────────────────────────────────────────── -->
+  <div class="uni-card safety">
+    <h3><a href="https://www.polyu.edu.hk/study/ug/jupas/2026/js3160" target="_blank">PolyU — BSc (Hons) Sports Science &amp; Technology</a> <span class="code-note">JS3160</span> <span class="badge safety">SAFETY</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">~33-34</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.5</span></div>
+      <div><span class="label">Duration</span><span class="val">4 years (120+9 credits)</span></div>
+      <div><span class="label">Supplementary</span><span class="val good">None</span></div>
+    </div>
+
+    <p class="fit"><strong>Program:</strong> Offered by the Department of Biomedical Engineering, Faculty of Engineering. Interdisciplinary: integrates sports science with engineering and technology. Covers biomechanics, functional anatomy, biomedical electronics, materials in sports, AI &amp; digital technology for sports, sports product design, and performance analysis. Includes 280-hour industrial internship and study tours. This is an <strong>engineering-focused sports science degree</strong>, not a clinical kinesiology program.</p>
+
+    <p class="fit"><strong>Competitiveness:</strong> PolyU competitive ~33-34. At 38, Elsy is +4 to +5 above. <strong>Safety.</strong> However, note this program is in the Faculty of Engineering and may not align with Canadian kinesiology licensing requirements if Elsy returns to Canada. Best used as a backup only.</p>
+
+    <p class="fit"><strong>Application route for IB students:</strong> Non-JUPAS / International application (not JUPAS, which is for HKDSE students).</p>
+
+    <p class="fit"><strong>Key deadlines (2027 entry, estimated based on 2026 cycle):</strong></p>
+    <ul>
+      <li><strong>~February 2027:</strong> Non-JUPAS Year 1 application deadline</li>
+      <li><strong>~May 2027:</strong> International / Other Qualification deadline</li>
+    </ul>
+
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HKD 180,000-220,000/year. Deposit: HKD 20,000.</p>
+  </div>
+
+  <!-- ── CityU ────────────────────────────────────────────── -->
+  <div class="uni-card safety">
+    <h3><a href="https://www.cityu.edu.hk/admo/admissions/international-admissions" target="_blank">CityU — BSc (Hons) Sports Science &amp; Coaching</a> <span class="code-note">JS8726</span> <span class="badge safety">SAFETY</span></h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">~30+</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.5</span></div>
+      <div><span class="label">Duration</span><span class="val">4 years</span></div>
+      <div><span class="label">Supplementary</span><span class="val good">None</span></div>
+    </div>
+
+    <p class="fit"><strong>Program:</strong> BSc (Hons) in Sports Science and Coaching. Listed in the 2026/27 SNDAS designated programmes. Covers sports science foundations, coaching methodology, exercise physiology, and sports psychology. More coaching-oriented than PolyU's technology-focused program.</p>
+
+    <p class="fit"><strong>Competitiveness:</strong> IB Diploma minimum 30 points for first-year entry. At 38, Elsy is +6 to +8 above. <strong>Strong safety.</strong></p>
+
+    <p class="fit"><strong>Application route for IB students:</strong> Direct (Non-JUPAS) application to CityU. IB Diploma accepted for first-year entry. Up to 3 programme choices per application.</p>
+
+    <p class="fit"><strong>Key deadlines (2027 entry, estimated):</strong></p>
+    <ul>
+      <li><strong>~January 15, 2027:</strong> Non-JUPAS / International application deadline</li>
+    </ul>
+
+    <p class="fit"><strong>Tuition (non-local):</strong> ~HKD 190,000/year. Application fee: HKD 450. Acceptance fee: HKD 15,000 (credited to tuition).</p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 6. EMPLOYMENT & IMMIGRATION PATHWAY                      -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Employment &amp; Immigration Pathway (Canada)</h2>
+
+  <p>This section addresses the critical question: <strong>Can Elsy get a job in Canada after graduating with a Kinesiology degree, and what government restrictions apply?</strong></p>
+
+  <h3>The PGWP Bridge: Study &rarr; Work &rarr; PR</h3>
+  <p>The <strong>Post-Graduation Work Permit (PGWP)</strong> is the primary bridge from studying in Canada to permanent residence:</p>
+  <ul>
+    <li><strong>Duration:</strong> Up to <strong>3 years</strong> for a 4-year degree program (UBC BKIN or McGill BSc)</li>
+    <li><strong>Type:</strong> Open work permit — work for any employer, anywhere in Canada, no job offer needed</li>
+    <li><strong>Apply within:</strong> 180 days of receiving final marks</li>
+    <li><strong>Language requirement:</strong> CLB 7 (IELTS 6.0 each band) for university degree graduates — Elsy already meets this ✓</li>
+    <li><strong>Lifetime use:</strong> Once only</li>
+    <li><strong>University degrees are automatically PGWP-eligible</strong> — no field-of-study restrictions apply to bachelor's degrees</li>
+  </ul>
+  <p><strong>Source:</strong> <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html" target="_blank">IRCC — Post-Graduation Work Permit</a></p>
+
+  <h3>Express Entry: Canadian Experience Class (CEC)</h3>
+  <p>After 1 year of Canadian skilled work experience, Elsy can apply for permanent residence through the <strong>Canadian Experience Class (CEC)</strong> under Express Entry:</p>
+  <ul>
+    <li><strong>Work experience required:</strong> 1 year (1,560 hours) of skilled work in Canada at TEER 0, 1, 2, or 3</li>
+    <li><strong>Kinesiologist classification:</strong> <strong>NOC 31204, TEER 1</strong> — qualifies for CEC ✓</li>
+    <li><strong>Language requirement:</strong> CLB 7 (TEER 0/1 jobs) — IELTS 6.0 each band. Elsy meets this ✓</li>
+    <li><strong>CRS cutoff (2026):</strong> ~500-520 for general draws. Kinesiologists are <strong>NOT</strong> eligible for healthcare category-based draws (NOC 31204 was removed in Feb 2025 — see <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html" target="_blank">IRCC category-based selection page</a> for the official list).</li>
+    <li>Must intend to live outside Quebec</li>
+  </ul>
+  <p><strong>Reality check:</strong> Without a provincial nomination, Elsy would need a CRS score of ~500+ to receive an ITA through general draws. This is achievable but competitive. The <strong>strongest pathway is BC PNP</strong> (below), which adds +600 CRS points.</p>
+  <p><strong>Sources:</strong> <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html" target="_blank">IRCC — Canadian Experience Class</a> (direct quote: "be in 1 or more of these NOC categories: TEER 0, 1, 2, or 3") | <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html" target="_blank">IRCC — Category-based Selection</a> (31204 NOT in healthcare list)</p>
+
+  <h3>BC Provincial Nominee Program (PNP) — Strongest Pathway</h3>
+  <p>If Elsy studies at UBC and works in BC after graduation, the <strong>BC PNP</strong> offers the strongest PR pathway:</p>
+  <ul>
+    <li>BC PNP includes NOC 31204 in its <strong>31 priority healthcare occupations</strong> for targeted Care draws — confirmed on the <a href="https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/about-the-bc-provincial-nominee-program" target="_blank">official WelcomeBC page</a></li>
+    <li>A provincial nomination adds <strong>600 CRS points</strong> to Express Entry profile — virtually guaranteeing an Invitation to Apply (ITA) for PR</li>
+    <li>BC PNP also has a <strong>Health Authority stream</strong> — if employed by a BC public health authority (Vancouver Coastal Health, Fraser Health, etc.), Elsy can apply directly without needing a general draw invitation</li>
+    <li>Targeted healthcare draws typically have cut-offs around 90-100 SIRS points (vs. 120+ for general skilled workers)</li>
+    <li>2026 BC PNP allocation: 6,254 nominations, with 1,620-2,015 reserved for healthcare workers</li>
+  </ul>
+  <p><strong>Direct quote from WelcomeBC:</strong> "31204 Kinesiologists and other professional occupations in therapy and assessment" — listed under Care > Health care priority occupations.</p>
+  <p><strong>Sources:</strong> <a href="https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/about-the-bc-provincial-nominee-program" target="_blank">WelcomeBC — BC PNP Program (official occupation list)</a> | <a href="https://www.welcomebc.ca/Immigrate-to-B-C/Skills-Immigration" target="_blank">WelcomeBC — Skills Immigration</a></p>
+
+  <h3>Kinesiology Regulation by Province</h3>
+  <table>
+    <thead>
+      <tr><th>Province</th><th>Regulated?</th><th>Regulatory Body</th><th>Requirement to Practice</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>British Columbia</strong></td>
+        <td class="good">NO</td>
+        <td>BCAK (voluntary membership)</td>
+        <td>No license required. BCAK membership is voluntary but recommended for credibility and insurance.</td>
+      </tr>
+      <tr>
+        <td><strong>Ontario</strong></td>
+        <td class="bad">YES</td>
+        <td>College of Kinesiologists of Ontario</td>
+        <td>Must register as R.Kin (Registered Kinesiologist) to use the title and practice clinically.</td>
+      </tr>
+      <tr>
+        <td><strong>Quebec</strong></td>
+        <td class="good">NO</td>
+        <td>None</td>
+        <td>Not a regulated profession. No registration required.</td>
+      </tr>
+      <tr>
+        <td><strong>Alberta</strong></td>
+        <td class="good">NO</td>
+        <td>AKA (voluntary)</td>
+        <td>No license required. Employers (e.g., Alberta Health Services) often require CSEP-CEP certification.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Bottom line for Elsy:</strong> If she studies at UBC and stays in BC, there are <strong>no government restrictions</strong> on working as a kinesiologist. She can work immediately after graduation on her PGWP without any licensing exam. If she moves to Ontario, she would need to register with the College of Kinesiologists of Ontario.</p>
+  <p><strong>Sources:</strong> <a href="https://bcak.bc.ca/" target="_blank">BCAK</a> | <a href="https://www.coko.ca/" target="_blank">College of Kinesiologists of Ontario</a> | <a href="https://bchealthregulators.ca/health-regulation-in-bc/regulated-health-professions/" target="_blank">BC Health Regulators — Regulated Professions List</a> (kinesiology is NOT on BC's regulated list)</p>
+
+  <h3>Salary &amp; Job Market</h3>
+  <table>
+    <thead>
+      <tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Average salary (Canada)</td><td class="good">CAD 63,375 - 107,223/year</td><td><a href="https://ca.talent.com/salary?job=registered+kinesiologist" target="_blank">Talent.ca</a></td></tr>
+      <tr><td>BC median hourly wage</td><td>CAD 30/hour (range: 23 - 45.92)</td><td><a href="https://www.workbc.ca/career-profiles/kinesiologists-and-other-professional-occupations-therapy-and-assessment" target="_blank">WorkBC (NOC 31204)</a></td></tr>
+      <tr><td>BC job openings (2025-2035)</td><td class="good">820 openings — High opportunity occupation</td><td><a href="https://www.workbc.ca/career-profiles/kinesiologists-and-other-professional-occupations-therapy-and-assessment" target="_blank">WorkBC</a></td></tr>
+      <tr><td>Alberta Health Services range</td><td>CAD 42.51 - 56.60/hour</td><td><a href="https://albertahs.referrals.selectminds.com/jobs/kinesiologist-597371" target="_blank">AHS Job Posting</a></td></tr>
+      <tr><td>Employment growth</td><td class="good">10% through 2030 (faster than average)</td><td>US BLS / Research.com</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Career Paths with a Kinesiology Degree</h3>
+  <ul>
+    <li><strong>Registered Kinesiologist</strong> (BC: no registration needed; Ontario: R.Kin required)</li>
+    <li><strong>Exercise Physiologist</strong> — CSEP-CEP certification recommended for clinical roles</li>
+    <li><strong>Sports Performance Analyst</strong> — working with professional/elite sports teams</li>
+    <li><strong>Wellness Coordinator</strong> — corporate wellness programs, community health</li>
+    <li><strong>Rehabilitation Assistant</strong> — hospitals, physiotherapy clinics</li>
+    <li><strong>Stepping stone to:</strong> Physiotherapy (Master's), Occupational Therapy, Medicine, Chiropractic, Education (PE teacher)</li>
+  </ul>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 7. APPLICATION STRATEGY                                   -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Application Strategy</h2>
+
+  <div class="callout-teal">
+    <h3>Plan A — UBC BKIN (Primary)</h3>
+    <p><strong>Why UBC first:</strong> Vancouver campus, no provincial kinesiology regulation, 3-year PGWP eligibility, BC PNP healthcare priority stream (NOC 31204 is on BC's list of 31 priority healthcare occupations). The BKIN is a well-recognized degree with 3 specialization streams.</p>
+    <p><strong>Action items:</strong></p>
+    <ul>
+      <li>Draft Personal Profile essays <strong>now</strong> (October-November 2026) — do NOT wait until January</li>
+      <li>Identify 2 referees (1 school official + 1 activity supervisor)</li>
+      <li>Apply by <strong>December 1, 2026</strong> for scholarship consideration (Presidential/Centennial/Beyond Tomorrow)</li>
+      <li>Complete full application by <strong>January 15, 2027</strong></li>
+      <li>Attend UBC Kinesiology information session (Nov 5, 19, or Dec 3, 2026)</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Plan B — McGill BSc Kinesiology (Strong Backup)</h3>
+    <p><strong>Why McGill:</strong> Grades-only admission with no supplementary essay. Elsy's 36/42 is +5 to +6 above the typical minimum (30-31). McGill is a top-ranked Canadian university with international recognition.</p>
+    <p><strong>Action items:</strong></p>
+    <ul>
+      <li>Submit application by <strong>January 15, 2027</strong></li>
+      <li>Submit predicted IB scores by <strong>March 1, 2027</strong></li>
+      <li>Apply for Major Entrance Scholarship by <strong>January 21, 2027</strong></li>
+      <li>Note: Quebec has different PR pathway (CSQ/Arrima) — if Elsy's immigration goal is federal PR, plan to work in BC/Ontario after graduation</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Plan B2 — U of T BKin (Competitive Reach, High Reward)</h3>
+    <p><strong>Why U of T:</strong> Canada's #1-ranked university (QS 32 globally). The KPE faculty offers a CCUPEKA-accredited BKin with 7 certificate options, 100+ placement partners, and downtown Toronto access to hospitals and sport institutions. Ontario regulates kinesiology (R.Kin), so graduates get a licensed professional designation.</p>
+    <p><strong>Challenges:</strong> IB 38 is at the lower end of the competitive range (37-40+). The Statement of Interest supplemental must be strong. International tuition is ~CAD 152,000/year — far higher than UBC or McGill. Elsy has English B HL 6 (U of T requires English B HL 7) — she must submit IELTS scores (she meets the 6.5/6.0 minimum).</p>
+    <p><strong>Action items:</strong></p>
+    <ul>
+      <li>Apply via <strong>OUAC</strong> by <strong>November 7, 2026</strong> for early consideration (final deadline January 15, 2027)</li>
+      <li><strong>Statement of Interest</strong> due <strong>February 1, 2027</strong> — accessed via Join U of T portal after applying</li>
+      <li>Confirm English HL is English A or B. If English B, submit IELTS scores electronically</li>
+      <li>Submit supporting documents by <strong>February 1, 2027</strong></li>
+    </ul>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Plan C — HK Universities (Secondary Backup, January 2027)</h3>
+    <p>If Canadian results are not available or not satisfactory by January 2027, Elsy can apply to HK universities as a backup. IB students apply via the Non-JUPAS direct route, not JUPAS.</p>
+    <ul>
+      <li><strong>PolyU JS3160</strong> — Sports Science &amp; Technology (engineering-focused). Non-JUPAS deadline ~Feb 2027. At IB 38, Elsy is +4 to +5 above competitive.</li>
+      <li><strong>CityU JS8726</strong> — Sports Science &amp; Coaching. Non-JUPAS deadline ~Jan 15, 2027. At IB 38, Elsy is +6 to +8 above minimum.</li>
+    </ul>
+    <p><strong>Caveat:</strong> HK sports science degrees are <strong>not equivalent to Canadian kinesiology degrees</strong> for Canadian licensing/employment purposes. If Elsy studies in HK and later wants to work in Canada as a kinesiologist, she may need to have her credentials assessed (WES credential evaluation) and potentially take additional coursework. The HK option is best used only as a backup, not a primary plan.</p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 8. APPLICATION LOGISTICS                                  -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Application Logistics</h2>
+
+  <h3>Deadlines Summary</h3>
+  <table>
+    <thead>
+      <tr><th>University</th><th>Application Deadline</th><th>Documents Deadline</th><th>Scholarship Deadline</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>UBC</strong></td>
+        <td>Jan 15, 2027 (11:59 PM Pacific)</td>
+        <td>Mar 15, 2027 (IB predicted scores)</td>
+        <td>Dec 1, 2026 (awards) / Nov 15, 2026 (Intl Scholars)</td>
+      </tr>
+      <tr>
+        <td><strong>McGill</strong></td>
+        <td>Jan 15, 2027</td>
+        <td>Mar 1, 2027</td>
+        <td>Jan 21, 2027 (Major Entrance Scholarship)</td>
+      </tr>
+      <tr>
+        <td><strong>U of T</strong></td>
+        <td>Nov 7, 2026 (early) / Jan 15, 2027 (final) — via OUAC</td>
+        <td>Feb 1, 2027</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td colspan="4" style="font-size:0.8rem; color:#8b949e;"><strong>U of T Supplemental:</strong> Statement of Interest due Feb 1, 2027 (via Join U of T portal)</td>
+      </tr>
+      <tr>
+        <td><strong>PolyU</strong></td>
+        <td>~Feb 2027 (Non-JUPAS)</td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>CityU</strong></td>
+        <td>~Jan 15, 2027 (Non-JUPAS)</td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>IELTS Status</h3>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Elsy's Score</th><th>UBC Minimum</th><th>McGill Minimum</th><th>U of T Minimum</th><th>PGWP Minimum</th><th>Express Entry CLB 7</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Overall</td><td class="good">7.0</td><td>6.5</td><td>Exempt (IB Eng B HL 6)</td><td>6.5</td><td>—</td><td>—</td></tr>
+      <tr><td>Listening</td><td class="good">8.5</td><td>6.0</td><td>—</td><td>6.0</td><td>6.0</td><td>6.0</td></tr>
+      <tr><td>Reading</td><td class="warn">6.5</td><td>6.0</td><td>—</td><td>6.0</td><td>6.0</td><td>6.0</td></tr>
+      <tr><td>Writing</td><td class="warn">6.5</td><td>6.0</td><td>—</td><td>6.0</td><td>6.0</td><td>6.0</td></tr>
+      <tr><td>Speaking</td><td class="warn">6.5</td><td>6.0</td><td>—</td><td>6.0</td><td>6.0</td><td>6.0</td></tr>
+    </tbody>
+  </table>
+  <p><strong>All minimums met.</strong> For future Express Entry CRS optimization, consider retaking IELTS during university Year 2-3 to push all bands to 8.0+ (CLB 10) for maximum CRS points.</p>
+
+  <h3>Documents Checklist</h3>
+  <ul>
+    <li><strong>UBC:</strong> EducationPlannerBC application + Personal Profile (5-8 essays) + 2 referees + predicted IB scores (by Mar 15) + final IB results (by Jul 15)</li>
+    <li><strong>McGill:</strong> McGill online application + predicted IB scores (by Mar 1) + IB transcript</li>
+    <li><strong>PolyU:</strong> Non-JUPAS application + IB predicted scores + transcript + IELTS certificate</li>
+    <li><strong>CityU:</strong> Non-JUPAS application + IB predicted scores + transcript + IELTS certificate</li>
+    <li><strong>All:</strong> Passport copy, application fee payment</li>
+  </ul>
+
+  <h3>Visa / Study Permit (Canada)</h3>
+  <ul>
+    <li><strong>Type:</strong> Study Permit (Canada)</li>
+    <li><strong>Apply:</strong> After receiving offer of admission and acceptance letter</li>
+    <li><strong>Requirements:</strong> Letter of acceptance from UBC/McGill, proof of funds (tuition + CAD 10,000/year living expenses), medical exam, police certificate</li>
+    <li><strong>Processing time:</strong> 8-12 weeks (apply as soon as offer is accepted)</li>
+    <li><strong>Cost:</strong> CAD 150 application fee + CAD 85 biometrics</li>
+  </ul>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 9. ACTION PLAN                                            -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Action Plan</h2>
+  <table>
+    <thead>
+      <tr><th>Timeframe</th><th>Action</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Nov 2026</strong></td><td>Attend UBC Kinesiology info session (Nov 5, 19, or Dec 3). Start drafting Personal Profile essays.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Nov 2026</strong></td><td>Identify and ask 2 referees for UBC Personal Profile (1 school official, 1 activity supervisor).</td><td>&#9744;</td></tr>
+      <tr><td><strong>Nov 7, 2026</strong></td><td><strong>U of T</strong> OUAC application — recommended early application date for early consideration.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Nov 15, 2026</strong></td><td>UBC International Scholars deadline (if applying for scholarship).</td><td>&#9744;</td></tr>
+      <tr><td><strong>Dec 1, 2026</strong></td><td>UBC scholarship deadline — complete application + Personal Profile by this date for Presidential/Centennial/Beyond Tomorrow awards.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Dec 2026</strong></td><td>Finalize Personal Profile essays. Review with counselor. Polish and proofread.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Jan 15, 2027</strong></td><td>Submit UBC application (including Personal Profile) on EducationPlannerBC. Submit McGill application online. <strong>U of T final OUAC deadline.</strong> Submit CityU Non-JUPAS application.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Jan 21, 2027</strong></td><td>McGill Major Entrance Scholarship application deadline.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Feb 1, 2027</strong></td><td><strong>U of T</strong> Statement of Interest (supplemental) due via Join U of T portal. U of T supporting documents deadline.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Feb 15, 2027</strong></td><td>UBC English Language Admission Standard proof deadline.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Feb 2027</strong></td><td>PolyU Non-JUPAS application deadline (estimated).</td><td>&#9744;</td></tr>
+      <tr><td><strong>Mar 1, 2027</strong></td><td>McGill supporting documents deadline (predicted IB scores, transcripts).</td><td>&#9744;</td></tr>
+      <tr><td><strong>Mar 15, 2027</strong></td><td>UBC deadline for IB predicted scores + interim transcripts.</td><td>&#9744;</td></tr>
+      <tr><td><strong>May-Jun 2027</strong></td><td>Receive admission decisions. Accept offer + pay deposit. Apply for study permit.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Jul 15, 2027</strong></td><td>Submit final IB results to UBC.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Aug 2027</strong></td><td>Apply for study permit (if not already done). Arrange accommodation.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Sep 2027</strong></td><td>Begin studies at UBC, McGill, or U of T.</td><td>&#9744;</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 10. SOURCES                                               -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Sources &amp; Links</h2>
+  <h3>UBC</h3>
+  <ul>
+    <li><a href="https://you.ubc.ca/programs/kinesiology-neuromechanical-physiological-sciences/" target="_blank">UBC BKIN Program Page</a></li>
+    <li><a href="https://you.ubc.ca/applying-ubc/requirements/international-baccalaureate/" target="_blank">UBC IB Admission Requirements</a></li>
+    <li><a href="https://you.ubc.ca/applying-ubc/how-to-apply/" target="_blank">UBC How to Apply</a></li>
+    <li><a href="https://you.ubc.ca/applying-ubc/dates-deadlines/" target="_blank">UBC Dates &amp; Deadlines</a></li>
+    <li><a href="https://kin.educ.ubc.ca/undergraduate/admissions/" target="_blank">UBC Kinesiology Admissions</a></li>
+    <li><a href="https://you.ubc.ca/applying-ubc/requirements/english-language-competency/" target="_blank">UBC English Language Admission Standard</a></li>
+    <li><a href="https://apply.educationplannerbc.ca/" target="_blank">EducationPlannerBC (Application Portal)</a></li>
+  </ul>
+  <h3>McGill</h3>
+  <ul>
+    <li><a href="https://www.mcgill.ca/undergraduate-admissions/apply/requirements/international/ib" target="_blank">McGill IB Admission Requirements</a></li>
+    <li><a href="https://www.mcgill.ca/undergraduate-admissions/apply/requirements/quebec" target="_blank">McGill Quebec Requirements (Kinesiology details)</a></li>
+    <li><a href="https://www.mcgill.ca/undergraduate-admissions/apply/submit-documents#additional" target="_blank">McGill Additional Supporting Documents</a></li>
+    <li><a href="https://www.mcgill.ca/transfercredit/prospective/ib" target="_blank">McGill IB Advanced Standing Credits</a></li>
+    <li><a href="https://www.mcgill.ca/undergraduate-admissions/apply/english-proficiency" target="_blank">McGill English Proficiency Requirements</a></li>
+  </ul>
+  <h3>University of Toronto</h3>
+  <ul>
+    <li><a href="https://kpe.utoronto.ca/academics-research/bachelor-kinesiology-bkin" target="_blank">U of T BKin Program Page</a></li>
+    <li><a href="https://kpe.utoronto.ca/academics-research/bachelor-kinesiology-bkin/future-students/how-apply" target="_blank">U of T BKin Application &amp; Requirements</a></li>
+    <li><a href="https://future.utoronto.ca/applying/" target="_blank">U of T How to Apply</a></li>
+    <li><a href="https://future.utoronto.ca/deadlines" target="_blank">U of T Dates &amp; Deadlines</a></li>
+    <li><a href="https://future.utoronto.ca/supplemental-applications" target="_blank">U of T Supplemental Applications (Statement of Interest)</a></li>
+    <li><a href="https://future.utoronto.ca/requirements-international-high-schools" target="_blank">U of T International High School Requirements</a></li>
+    <li><a href="https://future.utoronto.ca/english-language-requirements" target="_blank">U of T English Language Requirements</a></li>
+    <li><a href="https://www.ouac.on.ca/" target="_blank">OUAC (Application Portal)</a></li>
+    <li><a href="https://join.utoronto.ca/" target="_blank">Join U of T Applicant Portal</a></li>
+  </ul>
+  <h3>PolyU</h3>
+  <ul>
+    <li><a href="https://www.polyu.edu.hk/study/ug/jupas/2026/js3160" target="_blank">PolyU JS3160 Sports Science &amp; Technology</a></li>
+    <li><a href="https://www.polyu.edu.hk/study/ug/international/2026/js3160" target="_blank">PolyU International Application (JS3160)</a></li>
+  </ul>
+  <h3>CityU</h3>
+  <ul>
+    <li><a href="https://www.cityu.edu.hk/admo/admissions/international-admissions" target="_blank">CityU International Admissions</a></li>
+    <li><a href="https://www.cityu.edu.hk/admo/faq" target="_blank">CityU Admissions FAQ</a></li>
+    <li><a href="https://www.edb.gov.hk/en/edu-system/postsecondary/policy-doc/SNDAS/designatedprogrammes_2026-27.html" target="_blank">SNDAS Designated Programmes (JS8726 listing)</a></li>
+  </ul>
+  <h3>Immigration &amp; Employment</h3>
+  <ul>
+    <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html" target="_blank">IRCC — Post-Graduation Work Permit</a></li>
+    <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html" target="_blank">IRCC — Canadian Experience Class (CEC) Eligibility</a></li>
+    <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html" target="_blank">IRCC — Express Entry Category-based Selection (healthcare occupation list — 31204 NOT listed)</a></li>
+    <li><a href="https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/about-the-bc-provincial-nominee-program" target="_blank">WelcomeBC — BC PNP Program (official occupation list — 31204 IS listed)</a></li>
+    <li><a href="https://www.welcomebc.ca/Immigrate-to-B-C/Skills-Immigration" target="_blank">WelcomeBC — Skills Immigration</a></li>
+    <li><a href="https://www.workbc.ca/career-profiles/kinesiologists-and-other-professional-occupations-therapy-and-assessment" target="_blank">WorkBC — Kinesiologist Career Profile (NOC 31204)</a></li>
+    <li><a href="https://bcak.bc.ca/" target="_blank">BC Association of Kinesiologists (BCAK)</a></li>
+    <li><a href="https://bchealthregulators.ca/health-regulation-in-bc/regulated-health-professions/" target="_blank">BC Health Regulators — Regulated Professions</a></li>
+    <li><a href="https://ca.talent.com/salary?job=registered+kinesiologist" target="_blank">Talent.ca — Kinesiologist Salary Canada</a></li>
+    <li><a href="https://www.coko.ca/" target="_blank">College of Kinesiologists of Ontario</a></li>
+  </ul>
+
+  <!-- ════════════════════════════════════════════════════════ -->
+  <!-- 11. EMAIL-READY SUMMARY                                   -->
+  <!-- ════════════════════════════════════════════════════════ -->
+  <h2>Email-Ready Summary</h2>
+  <div class="email-box">COLLEGE PLAN — ELSY (2027 Entry)
+═══════════════════════════════════════════════════════════════
+
+STUDENT: Elsy | IB 38 (36/42) | IELTS 7.0 (L:8.5 R:6.5 W:6.5 S:6.5)
+HL: English B 6, Biology 6, Economics 7
+SL: Math AA 6, Chinese A 6, Chemistry 5
+TARGET: Canada — Kinesiology (immigration goal)
+
+═══════════════════════════════════════════════════════════════
+APPLICATION LIST — CANADA (PRIMARY)
+═══════════════════════════════════════════════════════════════
+
+REACH:
+  UBC — Bachelor of Kinesiology (BKIN), Vancouver campus
+  - IB prereq: Math AA SL/HL + one of Bio/Chem/Physics. Elsy: ALL MET.
+  - IELTS: 6.5 (min 6.0 each). Elsy: 7.0 — MET.
+  - SUPPLEMENTARY: Personal Profile (MANDATORY — 5-8 short essays + 2 referees)
+  - Deadline: Jan 15, 2027 (awards: Dec 1, 2026). Portal: EducationPlannerBC
+  - Tuition (intl): ~CAD 44,000-48,000/year. 4-year program.
+  - WHY UBC: BC has no kinesiology regulation. PGWP 3 years.
+    Healthcare Express Entry draws (lower CRS). BC PNP healthcare stream.
+
+MATCH (grades-only, no supplementary essay):
+  McGill — BSc Kinesiology (Faculty of Education), Montreal
+  - IB prereq: Math + two of Bio/Chem/Physics (SL Math AI NOT accepted).
+    Elsy: Math AA 6, Bio HL 6, Chem SL 5 — ALL MET.
+  - IB competitive: 30-31/42. Elsy: 36/42 — +5 to +6 ABOVE.
+  - English: IB English B HL grade 5+ exempts. Elsy: 6 — EXEMPT.
+  - Deadline: Jan 15, 2027 (docs: Mar 1). Portal: McGill online.
+  - Tuition (intl): ~CAD 22,000-35,000/year. 4-year program.
+
+REACH (competitive, supplemental required):
+  U of T — Bachelor of Kinesiology (BKin), St. George campus
+  - IB prereq: Math AA SL/HL + one of Bio/Chem/Physics. Elsy: ALL MET.
+  - IB competitive: 37-40+. Elsy: 38 (lower end of competitive range).
+  - English: IB English A HL/SL min 4, OR English B HL min 7.
+    Elsy has English B HL 6. U of T requires English B HL 7.
+    She will submit IELTS scores (6.5/6.0 min — MET at 7.0).
+  - SUPPLEMENTARY: Statement of Interest (MANDATORY — due Feb 1, 2027)
+  - Deadline: Nov 7, 2026 (early) / Jan 15, 2027 (final). Portal: OUAC.
+  - Tuition (intl): ~CAD 152,000/year. 4-year program. CCUPEKA-accredited.
+  - WHY U of T: Canada #1 university. 7 certificate options. 100+
+    placement partners. Ontario regulates kinesiology (R.Kin designation).
+
+═══════════════════════════════════════════════════════════════
+APPLICATION LIST — HONG KONG (SECONDARY BACKUP, Jan-Feb 2027)
+═══════════════════════════════════════════════════════════════
+
+SAFETY:
+  PolyU — BSc (Hons) Sports Science & Technology (JS3160)
+  - IB competitive: ~33-34. Elsy: +4 to +5 above.
+  - Faculty of Engineering, not clinical kinesiology.
+  - Deadline: ~Feb 2027 (Non-JUPAS). IELTS 6.5.
+
+  CityU — BSc (Hons) Sports Science & Coaching (JS8726)
+  - IB minimum: 30+. Elsy: +6 to +8 above.
+  - Non-JUPAS deadline: ~Jan 15, 2027. IELTS 6.5.
+  - NOTE: HK degrees are NOT equivalent to Canadian kinesiology
+    degrees for Canadian licensing/employment. Backup only.
+
+═══════════════════════════════════════════════════════════════
+EMPLOYMENT & IMMIGRATION — CAN SHE GET A JOB?
+═══════════════════════════════════════════════════════════════
+
+YES. Here is the pathway:
+
+1. GRADUATE from UBC (4-year BKIN) -> PGWP (up to 3 years, open work permit)
+2. WORK 1 year as Kinesiologist (NOC 31204, TEER 1) in Canada
+3. APPLY for PR via Express Entry CEC:
+   - General draws: CRS ~500-520 (competitive but achievable)
+   - NOC 31204 was REMOVED from federal healthcare category draws (Feb 2025)
+   - BC PNP healthcare stream: NOC 31204 IS on BC's priority list -> +600 CRS
+   - BC PNP nomination virtually guarantees an ITA for PR
+
+GOVERNMENT RESTRICTIONS:
+  - BC: NO regulation. No license needed to practice. CAN WORK IMMEDIATELY.
+  - Ontario: Regulated (R.Kin, College of Kinesiologists of Ontario).
+  - Quebec: Not regulated (but different PR system — CSQ/Arrima).
+
+SALARY: CAD 63,375–107,223/year (median ~$103,381)
+
+═══════════════════════════════════════════════════════════════
+KEY DEADLINES
+═══════════════════════════════════════════════════════════════
+
+  Nov 7, 2026   U of T OUAC early application (recommended)
+  Nov 15, 2026  UBC International Scholars deadline
+  Dec 1, 2026   UBC scholarship deadline (complete app + Profile)
+  Jan 15, 2027  UBC + McGill + U of T + CityU application deadline
+  Jan 21, 2027  McGill Major Entrance Scholarship
+  Feb 1, 2027   U of T Statement of Interest + documents deadline
+  Feb 2027      PolyU Non-JUPAS deadline (est.)
+  Mar 1, 2027   McGill supporting documents
+  Mar 15, 2027  UBC IB predicted scores
+
+═══════════════════════════════════════════════════════════════
+CRITICAL ACTION: UBC PERSONAL PROFILE
+═══════════════════════════════════════════════════════════════
+
+The Personal Profile is the MAKE-OR-BREAK for UBC admission.
+5-8 essay questions about: who you are, what matters to you,
+your activities, and what you learned. 2 referees required.
+
+START DRAFTING NOW (Nov 2026). Do not wait until January.
+
+Plan A: UBC BKIN (with strong Personal Profile)
+Plan B: McGill BSc Kinesiology (grades-only, no essay)
+Plan C: HK PolyU/CityU (backup, Jan-Feb 2027)
+
+═══════════════════════════════════════════════════════════════
+</div>
+
+  <p style="text-align:center; color:#8b949e; margin-top:2rem; font-size:0.85rem;">
+    Page last updated: November 4, 2026 | Research by college-plan-builder skill
+  </p>
+
+</div>
+</body>
+</html>

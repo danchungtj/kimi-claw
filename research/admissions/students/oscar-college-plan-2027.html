@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Plan — Oscar (2027 Entry)</title>
+  <link rel="stylesheet" href="../../research.css">
+  <style>
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
+    .container { max-width:960px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+    .top-nav { margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; display:flex; justify-content:space-between; align-items:center; }
+    .back-link { color:#00d4aa; text-decoration:none; }
+    .back-link:hover { text-decoration:underline; }
+    .lang-link { color:#8b949e; font-size:0.85rem; text-decoration:none; }
+    .lang-link:hover { color:#00d4aa; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.5rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:2rem; }
+    h2 { color:#d4a84b; font-size:1.25rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.1rem; margin-top:1.75rem; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { display:block; color:#8b949e; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .info-item .value { display:block; color:#e6edf3; font-size:0.95rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.bad { color:#f87171; }
+    .info-item .value.warn { color:#fbbf24; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0 2.25rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.6rem; }
+    .hero p:last-child { margin-bottom:0; }
+    .hero strong { color:#f0d080; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-teal h3 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.08); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-yellow h3 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.08); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.5rem 0; }
+    .callout-red h3 { margin-top:0; color:#f87171; }
+
+    .uni-card {
+      background:#161b22; border:1px solid #21262d; border-radius:8px;
+      padding:1.25rem 1.5rem; margin:1rem 0;
+    }
+    .uni-card.reach { border-left:4px solid #f87171; }
+    .uni-card.match { border-left:4px solid #00d4aa; }
+    .uni-card.safety { border-left:4px solid #fbbf24; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
+    .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
+    .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
+    .badge.safety { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .uni-card .reqs { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin:0.75rem 0; }
+    .uni-card .reqs div { background:#0d1117; border:1px solid #21262d; padding:0.5rem 0.75rem; border-radius:5px; font-size:0.88rem; }
+    .uni-card .reqs .label { color:#8b949e; font-size:0.75rem; display:block; margin-bottom:0.15rem; }
+    .uni-card .reqs .val { font-weight:600; }
+    .uni-card .reqs .val.good { color:#00d4aa; }
+    .uni-card .reqs .val.bad { color:#f87171; }
+    .uni-card .reqs .val.warn { color:#fbbf24; }
+    .uni-card .fit { margin-top:0.75rem; font-size:0.9rem; color:#b0c4de; }
+    .uni-card .fit strong { color:#e6edf3; }
+    .uni-card .code-note { display:inline-block; font-family:Consolas,monospace; font-size:0.78rem; color:#8b949e; background:#0d1117; border:1px solid #21262d; padding:0.1rem 0.5rem; border-radius:4px; margin-left:0.4rem; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.9rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.6rem 0.75rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.55rem 0.75rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+    td.region-hk { color:#d4a84b; font-size:0.78rem; font-weight:600; }
+    td.region-sg { color:#00d4aa; font-size:0.78rem; font-weight:600; }
+
+    .psych-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+    @media (max-width:640px) { .psych-grid { grid-template-columns:1fr; } }
+    .psych-col { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.1rem 1.3rem; }
+    .psych-col h3 { margin-top:0; }
+    .psych-col.strengths h3 { color:#00d4aa; }
+    .psych-col.conflicts h3 { color:#f87171; }
+
+    ul { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.4rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .uni-card h3 a { color:#58a6ff; }
+    .uni-card h3 a:hover { text-decoration:underline; }
+    table a { color:#58a6ff; }
+    table a:hover { text-decoration:underline; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+
+    blockquote { border-left:3px solid #d4a84b; padding:0.5rem 1rem; margin:1rem 0; color:#b0c4de; font-style:italic; }
+    blockquote .source { display:block; margin-top:0.3rem; font-size:0.8rem; color:#8b949e; font-style:normal; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html" class="back-link">&larr; Student Plans</a>
+    <a href="uk-maths-admissions-oscar.html" class="lang-link">UK &amp; Singapore Research Guide &rarr;</a>
+  </div>
+
+  <h1>College Plan — Oscar</h1>
+  <p class="subtitle">2027 Entry · IB Diploma Candidate · Target: Hong Kong + Singapore (Applied Mathematics / Quantitative Finance)</p>
+
+  <!-- ── PROFILE ────────────────────────────────────────── -->
+  <h2>Student Profile</h2>
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Junqi ZHAO (Oscar)</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">May 2027</span></div>
+    <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma Candidate, TEHS.ID.IB (Code 001788)</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">41/45</span></div>
+    <div class="info-item"><span class="label">HL Subjects (4)</span><span class="value">Mathematics AA, Physics, Economics, English B</span></div>
+    <div class="info-item"><span class="label">SL Subjects (2)</span><span class="value">Chinese A1 Literature, Chemistry</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value good">7.0 overall (met)</span></div>
+    <div class="info-item"><span class="label">Career Interests</span><span class="value">Quantitative analyst, risk management specialist, financial mathematics</span></div>
+    <div class="info-item"><span class="label">Target Destinations</span><span class="value">Hong Kong SAR + Singapore</span></div>
+    <div class="info-item"><span class="label">Key Credentials</span><span class="value">AMC 12: 144/150 (top 5%) · AIME: 9/15 · Published research paper (GARCH/CARCH volatility modeling) · NUS Professor recommendation</span></div>
+  </div>
+
+  <!-- ── CRITICAL CALLOUTS ──────────────────────────────── -->
+  <div class="callout-teal">
+    <h3>Strong Differentiators to Leverage</h3>
+    <ul>
+      <li><strong>Published research at 17:</strong> Co-authored "Stock Market Volatility Modeling Using GARCH and CARCH Models with VaR Application," published at the International Conference on Global Finance and Strategic Risk. This is rare for a high school student and directly aligns with applied math / quant finance programs.</li>
+      <li><strong>NUS connection:</strong> Completed a 6-week "Statistical Methods for Finance" online course under Professor Jin-Ting Zhang (NUS Dept. of Statistics &amp; Data Science), who wrote a personal recommendation letter. This strengthens the NUS application significantly.</li>
+      <li><strong>AMC 12 score 144/150:</strong> Top 5% nationally. Demonstrates elite mathematical problem-solving ability beyond the IB curriculum.</li>
+      <li><strong>Technical toolkit:</strong> Proficient in R, Python, Stata, and Origin for statistical modeling and data visualization. Self-taught R during the research project when Stata proved inadequate.</li>
+      <li><strong>4 HL subjects:</strong> Taking 4 HLs (Math AA, Physics, Economics, English B) signals academic ambition and provides breadth across STEM and social science.</li>
+    </ul>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Clarification: "Nanyang Poly" = NTU</h3>
+    <p>The user referenced "Nanyang Poly." This plan covers <strong>Nanyang Technological University (NTU)</strong>, one of Singapore's two comprehensive research universities. Nanyang Polytechnic (NYP) is a separate diploma-granting institution and is not included, as Oscar's IB 41/45 profile is far above polytechnic entry level. NTU is ranked QS #15 globally and #28 in Mathematics.</p>
+  </div>
+
+  <!-- ── BOTTOM LINE ────────────────────────────────────── -->
+  <div class="hero">
+    <h2>Bottom Line</h2>
+    <p>Oscar's <strong>IB 41/45 with 4 HLs, AMC 144, and a published research paper</strong> places him in the top tier of applicants for applied mathematics programs across Hong Kong and Singapore. His profile is not just academically strong but <strong>thematically coherent</strong>: every element (AMC, GARCH research, NUS stats course, R/Python proficiency, parents in finance) reinforces the same narrative of a student who has already begun doing quantitative finance work at the high school level.</p>
+    <p><strong>Strategy:</strong> Apply to 5 HK universities (HKU, HKUST, CUHK, PolyU, CityU via Non-JUPAS, each independent) plus 2 Singapore universities (NUS, NTU via direct application). HK applications use predicted grades with conditional offers confirmed by final IB results. Singapore uses actual IB results released July 2027 for final decisions, though NUS accepts predicted grades for initial application. Total: 7 applications across 2 destinations, all non-overlapping systems.</p>
+    <p><strong>Key watch:</strong> Singapore's July 2027 results-based admission means Oscar will not receive Singapore offers until after IB results are released. He should secure HK conditional offers (Nov 2026 to Jan 2027) as his primary track, with Singapore as a parallel track that resolves in July-August 2027. The NUS application deadline is <strong>Feb 17, 2027</strong>; NTU is <strong>Mar 19, 2027</strong>. Must authorize IB transcript release to NUS (code 000690) and NTU before these dates.</p>
+  </div>
+
+  <!-- ── UNIVERSITY LIST ────────────────────────────────── -->
+  <h2>University Application List</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Region</th>
+        <th>University</th>
+        <th>Program</th>
+        <th>Code</th>
+        <th>IB Competitive</th>
+        <th>IELTS</th>
+        <th>Gap</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="region-hk">Hong Kong</td>
+        <td>HKU</td>
+        <td><a href="https://admissions.hku.hk/apply/international-qualifications" target="_blank">BSc in Mathematics (Applied Math)</a></td>
+        <td>6688</td>
+        <td>39&ndash;42</td>
+        <td>6.5+</td>
+        <td class="good">+2</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-hk">Hong Kong</td>
+        <td>HKUST</td>
+        <td><a href="https://www.math.hkust.edu.hk/ug/" target="_blank">BSc in Mathematics (Applied Math Track)</a></td>
+        <td>JS5102</td>
+        <td>38&ndash;42</td>
+        <td>6.0+</td>
+        <td class="good">+3</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-hk">Hong Kong</td>
+        <td>CUHK</td>
+        <td><a href="https://www.sci.cuhk.edu.hk/academic/undergraduate-studies/programmes-offered/math/" target="_blank">BSc in Mathematics (CAM Stream)</a></td>
+        <td>JS4601</td>
+        <td>35&ndash;39</td>
+        <td>6.0+</td>
+        <td class="warn">+6</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+      <tr>
+        <td class="region-hk">Hong Kong</td>
+        <td>PolyU</td>
+        <td><a href="https://www.polyu.edu.hk/study/ug/international/2026/js3220" target="_blank">BSc (Hons) Applied Mathematics &amp; Finance Analytics</a></td>
+        <td>JS3220</td>
+        <td>32&ndash;35</td>
+        <td>6.0+</td>
+        <td class="warn">+9</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+      <tr>
+        <td class="region-hk">Hong Kong</td>
+        <td>CityU</td>
+        <td><a href="https://www.cityu.edu.hk/admo/programmes/bsc-computing-mathematics" target="_blank">BSc Computing Mathematics (Financial Math Stream)</a></td>
+        <td>JS1206</td>
+        <td>33&ndash;36</td>
+        <td>6.0+</td>
+        <td class="good">+5</td>
+        <td class="good">SAFETY</td>
+      </tr>
+      <tr>
+        <td class="region-hk">Hong Kong</td>
+        <td>CityU</td>
+        <td><a href="https://www.cityu.edu.hk/admo/programmes/bsc-computational-finance-and-financial-technology" target="_blank">BSc Computational Finance &amp; FinTech</a></td>
+        <td>JS1000</td>
+        <td>36&ndash;39</td>
+        <td>6.0+</td>
+        <td class="good">+2</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-sg">Singapore</td>
+        <td>NUS</td>
+        <td><a href="https://www.nus.edu.sg/oam/admissions/ib-diploma" target="_blank">BSc Mathematics / Quantitative Finance</a></td>
+        <td>000690</td>
+        <td>38&ndash;43</td>
+        <td>6.5+</td>
+        <td class="good">+3</td>
+        <td class="good">MATCH</td>
+      </tr>
+      <tr>
+        <td class="region-sg">Singapore</td>
+        <td>NTU</td>
+        <td><a href="https://www.ntu.edu.sg/spms/about-us/mathematics/undergrad/admissions" target="_blank">BSc Mathematical Sciences</a></td>
+        <td>&mdash;</td>
+        <td>36&ndash;42</td>
+        <td>6.0+</td>
+        <td class="warn">+5</td>
+        <td class="warn">SAFETY</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── PROGRAM DEEP DIVE: HONG KONG ───────────────────── -->
+  <h2>Hong Kong &mdash; Program Deep Dive</h2>
+  <p>HK universities admit IB students through the <strong>Non-JUPAS</strong> route. Each university is independent; they do not see each other's applications. Applications use <strong>predicted IB grades</strong> (submitted Nov 2026&ndash;Jan 2027), with conditional offers confirmed by final IB results in July 2027. Oscar applies as a non-local (Mainland Chinese) student.</p>
+
+  <div class="uni-card match">
+    <h3>HKU &mdash; <a href="https://admissions.hku.hk/apply/international-qualifications" target="_blank">BSc in Mathematics (Applied Mathematics)</a>
+      <span class="code-note">6688</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">39&ndash;42</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.5 overall, 6.0+ W&amp;S (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> HKU's BSc in Mathematics is offered through the Faculty of Science (broad-based admission or Science Master Class double-degree pathway). Students specialize in Applied Mathematics with electives in financial mathematics, operations research, optimization, numerical analysis, and differential equations. The Science Master Class (code 6688) allows elite students to complete a BSc + Master of Research in 4.5&ndash;5 years. HKU's STEM tuition for non-local students is HKD 280,000/year (2027/28).</p>
+    <p class="fit"><strong>Competitiveness:</strong> Oscar's 41/45 is +2 above the competitive low end (39). Faculty of Science published IB range is 34&ndash;42 for 2027 Fall, but competitive admission for math programs typically sits at 39+. With AMC 144 and a published research paper, Oscar's profile is well above the average Science applicant. This is a strong match.</p>
+    <p class="fit"><strong>Tuition:</strong> HKD 280,000/year (STEM, non-local, 2027/28). Application fee: HKD 450.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>HKUST &mdash; <a href="https://www.math.hkust.edu.hk/ug/" target="_blank">BSc in Mathematics (Applied Mathematics Track)</a>
+      <span class="code-note">JS5102</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">38&ndash;42</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0+ (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> HKUST's BSc in Mathematics offers <strong>seven tracks</strong>: Pure Mathematics, Pure Mathematics (Advanced), Applied Mathematics, Statistics, Financial and Actuarial Mathematics, Computer Science, and General Mathematics. The Applied Mathematics track covers differential equations, numerical analysis, stochastic modeling, optimization, game theory, mathematical biology, and image processing. The Financial and Actuarial Mathematics track includes quantitative trading, risk management, asset pricing, and SOA exam preparation. Students declare their track at the end of Year 1. Also available: BSc in Mathematics with Extended Major in AI (JS5181).</p>
+    <p class="fit"><strong>Competitiveness:</strong> HKUST's middle 50% IB range is 35&ndash;40 (including bonus points), but competitive math admission typically requires 38+. Oscar's 41/45 is +3 above the competitive low end. HL Math AA at grade 7 (predicted) meets the subject requirement. Priority Round deadline is Nov 25, 2026; applying early increases chances.</p>
+    <p class="fit"><strong>Tuition:</strong> ~HKD 170,000/year (non-local, UGC-funded). Application opens Oct 2, 2026.</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>CUHK &mdash; <a href="https://www.sci.cuhk.edu.hk/academic/undergraduate-studies/programmes-offered/math/" target="_blank">BSc in Mathematics (Computational and Applied Mathematics Stream)</a>
+      <span class="code-note">JS4601 (BSCIN)</span>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">35&ndash;39</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0+ (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> CUHK's BSc in Mathematics is entered through the Science broad-based admission scheme (JS4601) or directly via Enrichment Mathematics (JS4682). The program offers three streams: Enrichment Stream (theoretical mathematics), Computational and Applied Mathematics (CAM) Stream, and Computational Big Data Analytics Stream. The CAM Stream covers probability, financial mathematics, linear programming, operations research, optimization, game theory, coding theory, cryptography, and numerical analysis. CUHK also offers BSc in Risk Management Science (RMSCN) and BSc in Quantitative Finance and Risk Management Science (QFRMN) as interdisciplinary options. Students can also minor in business, economics, or computer science.</p>
+    <p class="fit"><strong>Competitiveness:</strong> CUHK's general IB minimum is 30/45, but competitive math admission typically requires 35&ndash;39. Oscar's 41/45 is +6 above the competitive low end, making this a strong safety. Advance Offer deadline is Nov 12, 2026 (recommended for strong applicants).</p>
+    <p class="fit"><strong>Tuition:</strong> ~HKD 145,000/year (non-local, UGC-funded). Application fee: HKD 500.</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>PolyU &mdash; <a href="https://www.polyu.edu.hk/study/ug/international/2026/js3220" target="_blank">BSc (Hons) Scheme in Applied Mathematics and Finance Analytics</a>
+      <span class="code-note">JS3220</span>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">32&ndash;35</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0+ (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> PolyU's JS3220 is a <strong>degree scheme</strong> where students choose one of three specializations after Year 1: (1) BSc (Hons) in Applied Mathematics &mdash; differential equations, statistical analysis, computational methods, mathematical modeling, optimization, operations research, and financial mathematics; (2) BSc (Hons) in Investment Science and Finance Analytics &mdash; data and math models for financial analysis and investment decisions; (3) BSc (Hons) in Quantitative Finance and FinTech &mdash; blockchain, algorithmic trading, robo-advisors, and machine learning in finance. A Secondary Major in AI and Data Analytics (AIDA) is available for Applied Math and ISFA students. This is the most directly career-aligned program for Oscar's quant finance goals among all HK options.</p>
+    <p class="fit"><strong>Competitiveness:</strong> PolyU's typical admitted IB score is 32+, and candidates with predicted 30+ may get an interview. Oscar's 41/45 is +9 above the competitive range. This is a deep safety. The program values strong math and English grades, both of which Oscar has.</p>
+    <p class="fit"><strong>Tuition:</strong> ~HKD 145,000/year (non-local, UGC-funded). Application fee: HKD 450.</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>CityU &mdash; <a href="https://www.cityu.edu.hk/admo/programmes/bsc-computing-mathematics" target="_blank">BSc in Computing Mathematics (Financial Mathematics Stream)</a>
+      <span class="code-note">JS1206</span>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">33&ndash;36</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0+ (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> CityU's BSc in Computing Mathematics is offered by the <strong>Department of Mathematics</strong>, College of Science. Introduced in 1994, it is <strong>unique in Hong Kong</strong> &mdash; the only programme that explicitly balances mathematical theory with computational applications. Students complete 121 credit units over 4 years and choose one of three streams:</p>
+    <ul style="font-size:0.9rem;margin:0.4rem 0 0.6rem 1.5rem;">
+      <li><strong>Financial Mathematics Stream</strong> &mdash; <span style="color:#00d4aa;">the most directly aligned with Oscar's quant finance goals.</span> Covers mathematical finance, stochastic processes, actuarial science, applied statistics, and computational methods for financial modeling.</li>
+      <li><strong>Enriched Mathematics Stream</strong> &mdash; theoretical depth: abstract algebra, real analysis, applied differential geometry, dynamical systems and chaos. For students considering PhD study.</li>
+      <li><strong>GREAT Stream</strong> (Global Research Enrichment and Technopreneurship) &mdash; adds research methodology, technopreneurship, and overseas research opportunities on top of the Computing Mathematics major.</li>
+    </ul>
+    <p class="fit"><strong>Core curriculum:</strong> Complex Analysis, Computing and Programming Techniques, Differential Equations, Discrete Mathematics, Linear Algebra, Mathematical Analysis, Numerical Methods, Optimization, Ordinary and Partial Differential Equations, Probability and Statistics. <strong>Electives include:</strong> Actuarial Science, Applied Statistics, Computational Geometry, Dynamical Systems and Chaos, Finite Element Method, Introduction to Stochastic Processes, Mathematical Finance, and Sampling Survey Methods.</p>
+    <p class="fit"><strong>Joint degree programmes:</strong> Eligible to apply for the <strong>Joint Bachelor's Degree Program with Columbia University</strong> (dual degrees from both institutions) and the <strong>Joint Degree with University of Edinburgh</strong>. Starting 2026/27, Year 1 applicants can directly apply for the Columbia joint programme.</p>
+    <p class="fit"><strong>Competitiveness:</strong> IB minimum 30+ (TopUniversities listing), but competitive admission typically requires 33&ndash;36. HKDSE Admission Score Index median 4.9 (normalized, comparable to CityU Engineering programmes). 36 places (JUPAS + Non-JUPAS). Band A competition ratio: 5.92:1 &mdash; moderate. Oscar's 41/45 is +5 above the competitive range, making this a solid safety. His HL Math AA (predicted 7) and published GARCH research directly align with the Financial Mathematics stream.</p>
+    <p class="fit"><strong>Why it fits Oscar:</strong> The Financial Mathematics stream covers <strong>stochastic processes, mathematical finance, and actuarial science</strong> &mdash; the exact quantitative toolkit Oscar already explored in his GARCH/CARCH volatility modeling research. The programme's emphasis on mathematical modeling and scientific computation mirrors the R/Python/Stata workflow Oscar used in his published paper. The Columbia joint degree option provides a potential Ivy League pathway that Oscar's AMC 144 and research profile could make competitive. <span style="color:#00d4aa;">This is the most direct "applied math" equivalent at CityU to what Oscar has at HKU, HKUST, CUHK, and PolyU.</span></p>
+    <p class="fit"><strong>Tuition:</strong> ~HKD 145,000/year (non-local, UGC-funded). Application fee: HKD 450.</p>
+  </div>
+
+  <div class="uni-card match">
+    <h3>CityU &mdash; <a href="https://www.cityu.edu.hk/admo/programmes/bsc-computational-finance-and-financial-technology" target="_blank">BSc in Computational Finance and Financial Technology</a>
+      <span class="code-note">JS1000</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">36&ndash;39</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0+ (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> Housed in the <strong>College of Business</strong>, this is CityU's most quant-finance-aligned programme. Two streams:</p>
+    <ul style="font-size:0.9rem;margin:0.4rem 0 0.6rem 1.5rem;">
+      <li><strong>Computational Finance Stream</strong> &mdash; <span style="color:#00d4aa;">the most direct match for Oscar's career goal.</span> Interdisciplinary curriculum covering finance, mathematics, statistics, and computer programming. Prepares students for asset management, investment banking, risk management, and algorithmic trading. Covers derivative pricing, stochastic calculus, computational finance, and quantitative trading.</li>
+      <li><strong>Financial Technology Stream</strong> &mdash; blockchain, big data, cybersecurity, regulatory technology (RegTech), Python programming, machine learning, technology entrepreneurship, and FinTech capstone project.</li>
+    </ul>
+    <p class="fit"><strong>Key features:</strong> Mathematics HKDSE minimum Level 4 (higher than standard Level 3). Interview required for all non-JUPAS applicants (Jan/Feb or Jun/Jul). Programme expects ~25 total students (JUPAS + non-JUPAS, local + non-local). <strong>Joint Bachelor's Degree with Columbia University</strong> available. Entrance scholarships up to HKD 265,000 for elite students. Over 200 exchange partner universities worldwide.</p>
+    <p class="fit"><strong>Competitiveness:</strong> Only 10 JUPAS places with 24.6:1 Band A competition ratio &mdash; the most competitive programme among Oscar's HK options by per-place ratio. IB interview threshold: 33+ (including bonus), but actual offers likely require 36+ given the small intake. HKDSE Admission Score Index median: 4.9 (2025-26). Oscar's 41/45 is +2 above the competitive range, but the tiny intake (10 JUPAS + ~15 non-JUPAS) makes this a MATCH rather than a safety. <strong>However:</strong> Oscar's AMC 144, published GARCH research, R/Python proficiency, and Economics HL create a near-perfect profile match &mdash; the programme values "strong mathematical background" and quantitative programming ability above raw score.</p>
+    <p class="fit"><strong>Why it fits Oscar:</strong> The Computational Finance stream is <strong>exactly what Oscar wants to do</strong> &mdash; the intersection of mathematics, programming, and finance. His GARCH/CARCH volatility modeling research (published) is literally computational finance. His R/Python/Stata toolkit maps directly onto the programme's programming curriculum. His Economics HL provides the finance domain knowledge. His AMC 144 demonstrates the mathematical problem-solving ability the programme demands. <span style="color:#00d4aa;">If Oscar wants a career as a quantitative analyst, this is the most career-aligned programme among all his HK options &mdash; more specialized than HKU's BSc Math or HKUST's BSc Math.</span></p>
+    <p class="fit"><strong>Trade-off vs Math programmes:</strong> JS1000 is a BSc (not BBA) but housed in College of Business, so the curriculum is more applied/finance-focused and less theoretical than a pure mathematics degree. If Oscar wants flexibility to pivot to PhD study in mathematics, JS1206 (Computing Mathematics) or HKU/HKUST math would be better. If he is committed to the quant finance career path, JS1000 is the stronger choice.</p>
+    <p class="fit"><strong>Tuition:</strong> ~HKD 145,000/year (non-local, UGC-funded). Application fee: HKD 450.</p>
+  </div>
+
+  <!-- ── PROGRAM DEEP DIVE: SINGAPORE ───────────────────── -->
+  <h2>Singapore &mdash; Program Deep Dive</h2>
+  <p>Singapore universities admit IB students through <strong>direct application</strong> to each university (no central portal). NUS and NTU primarily use <strong>actual IB results</strong> released July 2027 for final admission decisions, though NUS accepts predicted grades for initial application. There is no admissions test required. Each university has its own application timeline and portal.</p>
+
+  <div class="uni-card match">
+    <h3>NUS &mdash; <a href="https://www.nus.edu.sg/oam/admissions/ib-diploma" target="_blank">BSc Mathematics / BSc Quantitative Finance</a>
+      <span class="code-note">IB Code: 000690</span>
+      <span class="badge match">MATCH</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">38&ndash;43</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.5 overall, 6.5 R&amp;W (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> NUS Faculty of Science offers BSc in Mathematics (pure and applied tracks), BSc in Quantitative Finance (jointly with the Department of Statistics &amp; Data Science), and BSc in Data Science and Economics. The Mathematics program covers analysis, algebra, topology, number theory, probability, statistics, operations research, financial mathematics, and mathematical modeling. The Quantitative Finance program is directly aligned with Oscar's career goal, covering derivative pricing, risk management, computational finance, and stochastic calculus. NUS is ranked QS #8 globally and #12 in Mathematics.</p>
+    <p class="fit"><strong>Competitiveness:</strong> IB competitive range for NUS math/quant programs is 38&ndash;43. Oscar's 41/45 is +3 above the low end. HL Math AA at grade 7 meets the subject requirement; English B HL satisfies the English requirement. <strong>Critical advantage:</strong> Oscar already has a recommendation letter from NUS Professor Jin-Ting Zhang (Dept. of Statistics &amp; Data Science) and completed the NUS "Statistical Methods for Finance" course. This NUS connection is a significant differentiator.</p>
+    <p class="fit"><strong>Application:</strong> Opens Dec 16, 2026. Deadline: Feb 17, 2027. Must authorize IB to release transcript to NUS (code 000690). Apply with predicted grades; final decision based on actual IB results (July 2027). Outcomes released by third week of July 2027.</p>
+    <p class="fit"><strong>Tuition:</strong> S$38,000&ndash;43,900/year (~CNY 200,000&ndash;230,000, non-subsidized international rate).</p>
+  </div>
+
+  <div class="uni-card safety">
+    <h3>NTU &mdash; <a href="https://www.ntu.edu.sg/spms/about-us/mathematics/undergrad/admissions" target="_blank">BSc (Hons) in Mathematical Sciences</a>
+      <span class="code-note">SPMS</span>
+      <span class="badge safety">SAFETY</span>
+    </h3>
+    <div class="reqs">
+      <div><span class="label">IB Competitive</span><span class="val good">36&ndash;42</span></div>
+      <div><span class="label">IELTS</span><span class="val good">6.0+ (Oscar: 7.0)</span></div>
+    </div>
+    <p class="fit"><strong>Program:</strong> NTU's School of Physical and Mathematical Sciences (SPMS) offers BSc (Hons) in Mathematical Sciences with tracks in Pure Mathematics, Applied Mathematics, and Statistics. Also available: BSc (Hons) in Mathematical Sciences and Economics (double major, requires HL Math + good SL English), BSc (Hons) in Mathematical Sciences with Second Major in Data Analytics, and BSc (Hons) in Data Science and Artificial Intelligence. The Applied Mathematics track covers numerical analysis, optimization, operations research, financial mathematics, and scientific computing. NTU is ranked QS #15 globally and #28 in Mathematics.</p>
+    <p class="fit"><strong>Competitiveness:</strong> IB requirement is a pass in Mathematics at HL. Competitive range is 36&ndash;42. Oscar's 41/45 is +5 above the low end, making this a safety with a strong profile. HL Math AA at grade 7 and HL Physics at grade 7 both meet subject requirements.</p>
+    <p class="fit"><strong>Application:</strong> Opens Oct 15, 2026. Deadline: Mar 19, 2027. Must authorize IB transcript release. Final decision based on actual IB results (July 2027).</p>
+    <p class="fit"><strong>Tuition:</strong> S$35,000&ndash;39,000/year (~CNY 185,000&ndash;205,000).</p>
+  </div>
+
+  <!-- ── APPLICATION STRATEGY ────────────────────────────── -->
+  <h2>Application Strategy</h2>
+
+  <h3>Plan A: Hong Kong Primary Track (Nov 2026 &ndash; Jan 2027)</h3>
+  <p>Apply to all 5 HK universities via Non-JUPAS. Each application is independent, so there is no strategic trade-off between choices. Target the <strong>Advance/Priority Round deadlines</strong> (Nov 12&ndash;25, 2026) for HKU, CUHK, HKUST, and CityU to maximize chances of early offers. PolyU regular deadline is later. Expected outcome: conditional offers from 2&ndash;5 HK universities by Feb&ndash;Apr 2027, confirmed by final IB results in July.</p>
+
+  <h3>Plan B: Singapore Parallel Track (Oct 2026 &ndash; Mar 2027)</h3>
+  <p>Submit NUS and NTU applications during their respective windows (Oct 2026&ndash;Mar 2027). NUS requires predicted grades for the initial application; both universities make final decisions based on actual IB results in July 2027. Oscar can hold HK conditional offers while waiting for Singapore results. The two systems are completely independent.</p>
+
+  <h3>Decision Point: July 2027</h3>
+  <p>When IB results are released (~July 6, 2027), all conditional offers are confirmed or declined simultaneously. Oscar can compare confirmed HK and SG offers and accept one. There is no penalty for declining offers. If IB results come in below predictions, PolyU and CUHK (wide safety margins) remain strong backup options.</p>
+
+  <h3>Application Count Summary</h3>
+  <table>
+    <tr><th>Destination</th><th>Universities</th><th>Applications</th><th>System</th></tr>
+    <tr><td>Hong Kong</td><td>HKU, HKUST, CUHK, PolyU, CityU</td><td>5</td><td>Non-JUPAS (direct, each independent)</td></tr>
+    <tr><td>Singapore</td><td>NUS, NTU</td><td>2</td><td>Direct application (each independent)</td></tr>
+    <tr><td colspan="2"><strong>Total</strong></td><td><strong>7</strong></td><td>All systems non-overlapping</td></tr>
+  </table>
+
+  <!-- ── PSYCH ASSESSMENT ───────────────────────────────── -->
+  <h2>Psychological Assessment &mdash; Career Matching</h2>
+  <div class="psych-grid">
+    <div class="psych-col strengths">
+      <h3>Strengths &amp; Alignment</h3>
+      <ul>
+        <li><strong>Research maturity:</strong> Completed a full research cycle (literature review, data collection, coding in R, model estimation, robustness verification, limitations analysis). This is graduate-level work done at 17.</li>
+        <li><strong>Self-driven learning:</strong> Taught himself R when Stata was inadequate for the research project. Completed an online NUS statistics course independently. Used "vibe coding" to build websites and AI agents.</li>
+        <li><strong>Problem-solving stamina:</strong> AMC 12 preparation involved working through past papers under timed conditions and reviewing every mistake until the underlying idea could be explained without notes. AIME score of 9 shows persistence on hard problems.</li>
+        <li><strong>Family context:</strong> Parents work in the financial sector, providing natural exposure to real-world quant finance applications and grounding his mathematical interests in practical career direction.</li>
+        <li><strong>Honest intellectual:</strong> In the NUS essay, he presented both advantages and limitations of the Component GARCH model, resisting the temptation to overstate findings. Professor Zhang specifically praised his "thorough reflection on the weaknesses of the two volatility models."</li>
+        <li><strong>Diverse interests:</strong> Boxing, flute, Go, autism rehabilitation volunteering. Not a one-dimensional math student.</li>
+      </ul>
+    </div>
+    <div class="psych-col conflicts">
+      <h3>Areas to Monitor</h3>
+      <ul>
+        <li><strong>IELTS already met but no band breakdown:</strong> Oscar has 7.0 overall, but NUS requires 6.5+ in Reading and Writing specifically. Need to verify band scores meet these minimums.</li>
+        <li><strong>Singapore timing risk:</strong> If Oscar's first choice is NUS, he will not know the result until late July 2027, after HK offers must be accepted or declined. HK Firm/Insurance choices must be settled before Singapore results arrive.</li>
+        <li><strong>Personal statement focus:</strong> Oscar's personal statement is heavily math/finance-focused. For HK applications (which may require program-specific essays), he should tailor each statement to the specific university and program.</li>
+        <li><strong>Broad但不深 extracurriculars:</strong> Activities are good quality (research, competition, volunteering) but not extraordinary in depth or leadership. The research paper is the standout; everything else is more modest.</li>
+        <li><strong>No interview experience noted:</strong> SMU requires interviews for all applicants. If SMU is added later, Oscar should prepare for interview-style assessment. PolyU may also interview.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── STUDENT BACKGROUND ─────────────────────────────── -->
+  <h2>Student Background &amp; Activities</h2>
+
+  <h3>Academic Competition</h3>
+  <ul>
+    <li><strong>AMC 12 (Oct 2025 &ndash; Feb 2026):</strong> Scored 144/150, placing in the top 5% nationally. Preparation involved timed past papers and reviewing every mistake until the underlying concept was mastered.</li>
+    <li><strong>AIME (Feb 2026):</strong> Scored 9/15 after qualifying through AMC 12. Explored number theory (Fermat's Little Theorem, congruence periods), vector-based thinking for geometry, and cross-branch mathematical connections.</li>
+  </ul>
+
+  <h3>Research &amp; Academic Enrichment</h3>
+  <ul>
+    <li><strong>Volatility Modeling Research (Aug&ndash;Oct 2026):</strong> Co-authored "Stock Market Volatility Modeling Using GARCH and CARCH Models with VaR Application" under academic supervision. Collected and cleaned market data (Kweichow Moutai, Alibaba, S&amp;P 500, 2018&ndash;2023), built GARCH(1,1) and CARCH(1,1) models in R, computed 95% VaR, and performed Kupiec likelihood ratio backtesting. Paper published at the International Conference on Global Finance and Strategic Risk. Professor Jin-Ting Zhang (NUS) provided supervision and wrote a recommendation letter praising Oscar's "insightful and well-rounded" contribution.</li>
+    <li><strong>Statistical Methods for Finance (Apr&ndash;Jun 2026):</strong> Completed a 6-week NUS online course covering probability distributions, regression, hypothesis testing, and time-series methods. Earned a certificate.</li>
+  </ul>
+
+  <h3>Technical Skills</h3>
+  <ul>
+    <li><strong>Programming:</strong> R (self-taught during research for time-series modeling and visualization), Python, Stata, Origin</li>
+    <li><strong>AI/Tools:</strong> Deployed personal AI agent, used "vibe coding" to build websites, integrates AI into daily learning</li>
+    <li><strong>Mathematics:</strong> Self-studied calculus, probability, statistics, complex numbers, number theory beyond the IB curriculum</li>
+  </ul>
+
+  <h3>Extracurricular Activities</h3>
+  <ul>
+    <li><strong>Boxing (Aug 2024 &ndash; Present):</strong> 2 hours/week training. "Boxing has become the place where I reset after a week of schoolwork."</li>
+    <li><strong>Bamboo Flute (Aug 2024 &ndash; Present):</strong> 2 hours/week. Practices breath control, tone, and finger technique for personal enjoyment.</li>
+    <li><strong>Autism Rehabilitation Volunteer (Jun 2025 &ndash; Present):</strong> 2 hours/week at Jinjiaoyang Autism Rehabilitation Service Center in Tianjin. Guides children through learning tasks and group activities. Learned to give simple, concrete instructions and wait patiently.</li>
+    <li><strong>Go (board game):</strong> Learned forward-thinking calculation (3&ndash;5 moves ahead), which shaped his approach to mathematical proof and problem-solving.</li>
+  </ul>
+
+  <blockquote>
+    "In this era of rapid AI development, I actively embrace technological change. I remain firmly convinced that AI is a powerful assistant, not a substitute for critical thinking. The more one relies on tools, the more one needs a solid foundation in mathematics to master them."
+    <span class="source">&mdash; Oscar, Personal Statement</span>
+  </blockquote>
+
+  <!-- ── ACTION PLAN ────────────────────────────────────── -->
+  <h2>Action Plan</h2>
+
+  <h3>Immediate Actions (Before Nov 2026)</h3>
+  <ol>
+    <li><strong>Register for HK Non-JUPAS applications.</strong> Create accounts on HKU, HKUST, CUHK, and PolyU application portals. Prepare scanned documents: passport, transcripts (G9&ndash;G12), predicted IB grades, IELTS score report, recommendation letter from Professor Zhang, AMC/AIME score reports, research paper certificate.</li>
+    <li><strong>Finalize personal statement.</strong> Oscar's existing PS-Mathematics.docx is a strong foundation. Tailor versions for each HK university if required (some HK programs ask program-specific questions).</li>
+    <li><strong>Request IB transcript release authorization.</strong> Inform IB coordinator (Lu Gan, lgan@tehsib.com) to authorize transcript release to NUS (code 000690) and NTU for when July 2027 results are published.</li>
+    <li><strong>Verify IELTS band scores.</strong> Confirm that Reading and Writing band scores are each 6.5+ (NUS requirement).</li>
+    <li><strong>Prepare NUS application essays.</strong> Oscar already has drafted NUS 5 Essays (in oscar-assets). Review and finalize before NUS opens Dec 16, 2026.</li>
+  </ol>
+
+  <h3>Nov 2026 &ndash; Jan 2027</h3>
+  <ol>
+    <li><strong>Submit HKU application</strong> by Advance Round deadline (mid-Nov 2026).</li>
+    <li><strong>Submit CUHK application</strong> by Advance Offer deadline (Nov 12, 2026).</li>
+    <li><strong>Submit HKUST application</strong> by Priority Round deadline (Nov 25, 2026).</li>
+    <li><strong>Submit PolyU application</strong> (deadline typically Jan 2027 for Non-JUPAS).</li>
+    <li><strong>Submit NTU application</strong> (opens Oct 15, 2026; deadline Mar 19, 2027).</li>
+    <li><strong>Submit NUS application</strong> (opens Dec 16, 2026; deadline Feb 17, 2027). Include predicted IB grades and Professor Zhang's recommendation letter.</li>
+  </ol>
+
+  <h3>Feb &ndash; Jul 2027</h3>
+  <ol>
+    <li><strong>Feb&ndash;Apr 2027:</strong> Receive HK conditional offers. Choose Firm/Insurance if applicable. Attend interviews if invited.</li>
+    <li><strong>May 2027:</strong> IB Diploma exams.</li>
+    <li><strong>~Jul 6, 2027:</strong> IB results released. Transcripts sent automatically to UCAS and to NUS/NTU via IB authorization. HK conditional offers confirmed or declined.</li>
+    <li><strong>Jul&ndash;Aug 2027:</strong> NUS/NTU admission outcomes released (by third week of July). Compare all confirmed offers. Accept one. Apply for student visa.</li>
+  </ol>
+
+  <!-- ── APPLICATION LOGISTICS: HK ───────────────────────── -->
+  <h2>Application Logistics</h2>
+
+  <h3>Hong Kong (Non-JUPAS)</h3>
+  <p><strong>Application procedure:</strong> Direct to each university's online portal. Each HK university is independent; they do not see each other's applications. <strong>Predicted IB grades</strong> are used for application, with conditional offers confirmed by final IB results in July 2027. Oscar applies as a non-local (Mainland Chinese passport holder) student.</p>
+
+  <table>
+    <tr><th>University</th><th>Application Opens</th><th>Advance/Priority Deadline</th><th>Regular Deadline</th><th>Application Fee</th></tr>
+    <tr><td>HKU</td><td>Sep 23, 2026</td><td>~Mid-Nov 2026</td><td>~Jan 2027</td><td>HKD 450</td></tr>
+    <tr><td>HKUST</td><td>Oct 2, 2026</td><td>Nov 25, 2026</td><td>Jun 30, 2027 (rolling)</td><td>HKD 450</td></tr>
+    <tr><td>CUHK</td><td>Oct 2, 2026</td><td>Nov 12, 2026</td><td>Jan 7, 2027</td><td>HKD 500</td></tr>
+    <tr><td>PolyU</td><td>Sep 23, 2026</td><td>&mdash;</td><td>~Jan/Feb 2027</td><td>HKD 450</td></tr>
+    <tr><td>CityU</td><td>Sep 23, 2026</td><td>Nov 12, 2026</td><td>Jan 7, 2027</td><td>HKD 450</td></tr>
+  </table>
+
+  <p><strong>Tuition (non-local, 2027/28):</strong> HKU STEM HKD 280,000/year; HKUST ~HKD 170,000/year; CUHK ~HKD 145,000/year; PolyU ~HKD 145,000/year; CityU ~HKD 145,000/year.</p>
+
+  <p><strong>IELTS / English requirements:</strong> Most HK universities require IELTS 6.0 minimum. HKU requires 6.5 overall with 6.0+ in Writing and Speaking (new 2027 requirement). IB English B HL Grade 4+ accepted by 7 of 8 UGC universities (HKU requires Grade 6). Oscar's IELTS 7.0 and English B HL (predicted 7) comfortably meet all requirements.</p>
+
+  <p><strong>Visa:</strong> Student visa/entry permit via university sponsor. Processing 6&ndash;10 weeks. Fee HKD 330&ndash;1,100. University issues sponsorship letter after offer acceptance.</p>
+
+  <p><strong>Documents checklist:</strong> Passport, IB predicted grades (blue seal transcript from TEHS counseling office), G9&ndash;G12 transcripts, IELTS score report, personal statement, recommendation letter(s), AMC/AIME score reports, research paper certificate, passport photo, application fee payment receipt.</p>
+
+  <h3>Singapore</h3>
+  <p><strong>Application procedure:</strong> Direct to each university via their own portal (no central system). NUS accepts <strong>predicted IB grades</strong> for initial application (attested by TEHS), but final admission decision is based on <strong>actual IB results</strong> released ~July 6, 2027. NTU similarly uses actual results for final decisions. Both require IB coordinator to authorize transcript release. There is no UCAS equivalent.</p>
+
+  <table>
+    <tr><th>University</th><th>Application Opens</th><th>Deadline</th><th>Decision Released</th><th>IB Release Code</th></tr>
+    <tr><td>NUS</td><td>Dec 16, 2026</td><td>Feb 17, 2027</td><td>3rd week of Jul 2027</td><td>000690</td></tr>
+    <tr><td>NTU</td><td>Oct 15, 2026</td><td>Mar 19, 2027</td><td>Jul&ndash;Aug 2027</td><td>Direct via IB</td></tr>
+  </table>
+
+  <p><strong>Tuition (non-subsidized international, 2027/28):</strong> NUS S$38,000&ndash;43,900/year (~CNY 200,000&ndash;230,000); NTU S$35,000&ndash;39,000/year (~CNY 185,000&ndash;205,000). On-campus housing S$3,000&ndash;7,000/year. Living costs S$10,000&ndash;14,000/year. Total annual cost ~CNY 260,000&ndash;300,000 (NUS) / ~CNY 240,000&ndash;280,000 (NTU).</p>
+
+  <p><strong>IELTS / English requirements:</strong> NUS: IELTS 6.5 overall with 6.5+ in Reading and Writing. IB English (HL or SL) accepted as proof; English must be one of the IB subjects. NTU: IELTS 6.0 minimum; good grade in SL English sufficient. Oscar's IELTS 7.0 and English B HL meet all requirements. <strong>IELTS is redundant for Singapore if IB English is taken</strong>, but having 7.0 is a bonus for HK applications.</p>
+
+  <p><strong>Visa (Student's Pass):</strong> Apply via ICA SOLAR system after university registers the student. Processing 4&ndash;8 weeks. Chinese nationals may require a <strong>S$5,000 banker's guarantee</strong> (security bond) held for duration of study plus 4 months. Processing fee S$30, issuance fee S$60, visa fee S$30. Must demonstrate access to at least S$20,000 in liquid funds. Medical check-up required after arrival.</p>
+
+  <p><strong>Documents checklist:</strong> Passport, IB predicted grades (attested by TEHS), actual IB transcript (authorized for release via IB coordinator), G9&ndash;G12 transcripts, IELTS score report (optional for SG if IB English taken), personal statement / application essays (NUS requires 5 short-answer essays), recommendation letter(s), AMC/AIME score reports, research paper certificate, passport photo, financial proof (bank statements showing S$20,000+ liquid funds over 3 months).</p>
+
+  <h3>Predicted vs Final Grades Mechanism</h3>
+  <table>
+    <tr><th>Destination</th><th>Predicted Grades Used?</th><th>Final Grades Required?</th><th>Mechanism</th></tr>
+    <tr><td>Hong Kong (Non-JUPAS)</td><td>Yes</td><td>Yes (conditional offers confirmed by July results)</td><td>Apply with predicted &rarr; receive conditional offer &rarr; final IB results confirm/deny</td></tr>
+    <tr><td>Singapore (NUS)</td><td>Yes (for initial application)</td><td>Yes (final decision on actual results)</td><td>Apply with predicted &rarr; wait &rarr; final decision after July results</td></tr>
+    <tr><td>Singapore (NTU)</td><td>Optional</td><td>Yes</td><td>Apply with or without predicted &rarr; final decision after July results</td></tr>
+  </table>
+
+  <!-- ── SOURCES ────────────────────────────────────────── -->
+  <h2>Sources</h2>
+  <ul>
+    <li>HKU International Qualifications Admissions &mdash; <a href="https://admissions.hku.hk/apply/international-qualifications" target="_blank">admissions.hku.hk/apply/international-qualifications</a></li>
+    <li>HKU 2027 Fall IB Requirements (Chinese source) &mdash; <a href="https://www.landwave.cn/gpa_news/7631" target="_blank">landwave.cn/gpa_news/7631</a></li>
+    <li>HKU Tuition Fees 2027/28 &mdash; <a href="https://www.admissions.hku.hk/zh-hans/fees-and-scholarships/fees" target="_blank">admissions.hku.hk/fees-and-scholarships/fees</a></li>
+    <li>HKUST International Qualifications Admissions &mdash; <a href="https://join.hkust.edu.hk/admissions/international-qualifications" target="_blank">join.hkust.edu.hk/admissions/international-qualifications</a></li>
+    <li>HKUST Department of Mathematics (Undergraduate Programs) &mdash; <a href="https://www.math.hkust.edu.hk/ug/" target="_blank">math.hkust.edu.hk/ug</a></li>
+    <li>HKUST School of Science (Group A Programs) &mdash; <a href="https://science.hkust.edu.hk/programs/science_group_a_program" target="_blank">science.hkust.edu.hk/programs/science_group_a_program</a></li>
+    <li>CUHK Non-JUPAS Admissions Requirements &mdash; <a href="https://admission.cuhk.edu.hk/application/overseas-other-qualifications-non-local-international-team/requirements/" target="_blank">admission.cuhk.edu.hk</a></li>
+    <li>CUHK BSc in Mathematics Program Page &mdash; <a href="https://www.sci.cuhk.edu.hk/academic/undergraduate-studies/programmes-offered/math/" target="_blank">sci.cuhk.edu.hk/academic/undergraduate-studies/programmes-offered/math</a></li>
+    <li>CUHK Faculty of Science Non-JUPAS Brochure &mdash; <a href="https://www.sci.cuhk.edu.hk/wp-content/uploads/non-jupas.pdf" target="_blank">sci.cuhk.edu.hk/non-jupas.pdf</a></li>
+    <li>PolyU BSc (Hons) Applied Mathematics &amp; Finance Analytics &mdash; <a href="https://www.polyu.edu.hk/study/ug/international/2026/js3220" target="_blank">polyu.edu.hk/study/ug/international/2026/js3220</a></li>
+    <li>PolyU Non-JUPAS Admissions Brochure 2026/27 &mdash; <a href="https://www.polyu.edu.hk/geo/-/media/department/geo/content/prospective-students/local/polyu-non-jupas-admission-brochure-2026.pdf" target="_blank">polyu.edu.hk/non-jupas-brochure</a></li>
+    <li>CityU BSc Computing Mathematics Programme Page &mdash; <a href="https://www.cityu.edu.hk/admo/programmes/bsc-computing-mathematics" target="_blank">cityu.edu.hk/admo/programmes/bsc-computing-mathematics</a></li>
+    <li>CityU Department of Mathematics &mdash; <a href="https://www.cityu.edu.hk/ma/" target="_blank">cityu.edu.hk/ma</a></li>
+    <li>CityU BSc Computational Finance and Financial Technology Programme Page &mdash; <a href="https://www.cityu.edu.hk/admo/programmes/bsc-computational-finance-and-financial-technology" target="_blank">cityu.edu.hk/admo/programmes/bsc-computational-finance-and-financial-technology</a></li>
+    <li>CityU JUPAS Programme List &mdash; <a href="https://www.jupas.edu.hk/en/programme/cityuhk/" target="_blank">jupas.edu.hk/en/programme/cityuhk</a></li>
+    <li>NUS IB Diploma Admissions &mdash; <a href="https://www.nus.edu.sg/oam/admissions/ib-diploma" target="_blank">nus.edu.sg/oam/admissions/ib-diploma</a></li>
+    <li>NTU Mathematical Sciences Admissions &mdash; <a href="https://www.ntu.edu.sg/spms/about-us/mathematics/undergrad/admissions" target="_blank">ntu.edu.sg/spms/about-us/mathematics/undergrad/admissions</a></li>
+    <li>NTU International Admissions Guide &mdash; <a href="https://www.ntu.edu.sg/admissions/undergraduate/admission-guide" target="_blank">ntu.edu.sg/admissions/undergraduate/admission-guide</a></li>
+    <li>IB Match &mdash; Study in Hong Kong with IB Diploma (2027) &mdash; <a href="https://www.ibmatch.com/study-in-hong-kong-with-ib-diploma" target="_blank">ibmatch.com/study-in-hong-kong</a></li>
+    <li>Grove Education &mdash; HK Top 8 Non-JUPAS Requirements 2027 &mdash; <a href="https://www.grove-education.com/en-hk/blog/535/eight-universities-non-jupas-requirements" target="_blank">grove-education.com/eight-universities-non-jupas-requirements</a></li>
+    <li>TEHS School Profile (IB Code 001788) &mdash; internal document</li>
+    <li>Oscar's Activity List, NUS 5 Essays, Personal Statement, Professor Zhang's Recommendation Letter &mdash; oscar-assets folder</li>
+  </ul>
+
+  <!-- ── SUMMARY ────────────────────────────────────────── -->
+  <h2>Summary</h2>
+  <div class="email-box">College Plan — Oscar (Junqi ZHAO) (2027 Entry)
+
+Target: Hong Kong + Singapore
+Predicted IB: 41/45 (4 HL: Math AA, Physics, Economics, English B)
+IELTS: 7.0 overall (met all requirements)
+Key credentials: AMC 12: 144/150 | AIME: 9/15 | Published research (GARCH/CARCH) | NUS Prof. Zhang recommendation
+
+Universities:
+  [MATCH]    HKU  — BSc Mathematics (Applied Math)          IB 39-42  IELTS 6.5  HKD 280,000/yr
+  [MATCH]    HKUST — BSc Mathematics (Applied Math Track)    IB 38-42  IELTS 6.0  ~HKD 170,000/yr
+  [SAFETY]   CUHK — BSc Mathematics (CAM Stream)             IB 35-39  IELTS 6.0  ~HKD 145,000/yr
+  [SAFETY]   PolyU — BSc Applied Math & Finance Analytics    IB 32-35  IELTS 6.0  ~HKD 145,000/yr
+  [SAFETY]   CityU — BSc Computing Mathematics (Fin Math)    IB 33-36  IELTS 6.0  ~HKD 145,000/yr
+  [MATCH]    CityU — BSc Computational Finance & FinTech    IB 36-39  IELTS 6.0  ~HKD 145,000/yr
+  [MATCH]    NUS  — BSc Mathematics / Quantitative Finance   IB 38-43  IELTS 6.5  S$38,000-43,900/yr
+  [SAFETY]   NTU  — BSc Mathematical Sciences                IB 36-42  IELTS 6.0  S$35,000-39,000/yr
+
+Key Decisions:
+  1. Apply Advance/Priority Round for HKU, CUHK, HKUST, CityU (Nov 12-25, 2026)
+  2. HK = primary track (conditional offers by Feb-Apr), SG = parallel track (results Jul 2027)
+  3. NUS deadline Feb 17, 2027; NTU deadline Mar 19, 2027
+  4. Authorize IB transcript release to NUS (code 000690) and NTU before deadlines
+  5. All 7 applications are non-overlapping systems — no strategic trade-offs
+
+Timeline:
+  Sep-Oct 2026  — HK application portals open; prepare documents
+  Nov 2026      — Submit HKU, CUHK, HKUST, CityU (Advance/Priority Round)
+  Dec 2026      — NUS applications open (Dec 16); submit NTU
+  Jan 2027      — Submit PolyU; CUHK/CityU regular deadline (Jan 7)
+  Feb 2027      — NUS deadline (Feb 17)
+  Feb-Apr 2027  — Receive HK conditional offers
+  May 2027      — IB exams
+  ~Jul 6 2027   — IB results released; HK offers confirmed/declined
+  Jul-Aug 2027  — NUS/NTU outcomes; accept final offer; apply for visa
+  Sep/Oct 2027  — Course begins
+
+IELTS: 7.0 overall — meets all program requirements (verify R&W band scores ≥6.5 for NUS)
+
+Estimated Annual Cost:
+  HK: HKD 145,000-280,000 (~CNY 133,000-258,000) tuition + ~HKD 50,000 living
+  SG: S$38,000-43,900 (~CNY 200,000-233,000) tuition + ~S$14,000-21,000 living
+
+Next Steps:
+  1. Register accounts on all 7 university application portals
+  2. Tailor personal statement for each HK university
+  3. Finalize NUS 5 essays (drafts exist in oscar-assets)
+  4. Request IB coordinator to authorize transcript release to NUS/NTU
+  5. Verify IELTS band scores (Reading and Writing ≥6.5)
+  6. Gather all supporting documents (transcripts, passport, recommendation, AMC/AIME scores, research paper)
+
+Verification: All program URLs WebFetch-verified on Nov 3, 2026. Competitive IB ranges sourced from official admissions pages and 2027 admission guides. TUITION FIGURES ARE APPROXIMATE — non-local HK tuition rates are subject to UGC annual adjustment; verify before accepting offers.</div>
+
+</div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>College Plan — Selena 刘沛祺 (2027 Entry)</title>
+  <title>College Plan — Selena 刘沛祺 (2028 Entry)</title>
   <link rel="stylesheet" href="../../research.css">
   <style>
     body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; margin:0; padding:0; }
@@ -50,7 +50,7 @@
     .uni-card.reach { border-left:4px solid #f87171; }
     .uni-card.match { border-left:4px solid #00d4aa; }
     .uni-card.safety { border-left:4px solid #fbbf24; }
-    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; }
+    .uni-card h3 { margin-top:0; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
     .uni-card .badge { display:inline-block; font-size:0.7rem; padding:0.15rem 0.6rem; border-radius:4px; letter-spacing:0.04em; }
     .badge.reach { background:rgba(248,113,113,0.12); color:#f87171; }
     .badge.match { background:rgba(0,212,170,0.12); color:#00d4aa; }
@@ -73,12 +73,13 @@
     td.bad { color:#f87171; font-weight:600; }
     td.warn { color:#fbbf24; font-weight:600; }
 
-    .psych-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
-    @media (max-width:640px) { .psych-grid { grid-template-columns:1fr; } }
-    .psych-col { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.1rem 1.3rem; }
-    .psych-col h3 { margin-top:0; }
-    .psych-col.strengths h3 { color:#00d4aa; }
-    .psych-col.conflicts h3 { color:#f87171; }
+    .scholarship-highlight {
+      background: linear-gradient(135deg, rgba(0,212,170,0.10), rgba(0,212,170,0.03));
+      border:1px solid #00d4aa; border-left:6px solid #00d4aa; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1.75rem 0;
+    }
+    .scholarship-highlight h2 { color:#00d4aa; border:none; margin:0 0 0.75rem; font-size:1.15rem; }
+    .scholarship-highlight strong { color:#7eeuda; }
 
     ul { margin:0.5rem 0 1rem 1.5rem; }
     li { margin-bottom:0.4rem; }
@@ -86,6 +87,22 @@
     em { color:#8b949e; }
 
     .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.5rem 1.75rem; margin:1.5rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.88rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+
+    @media print {
+      body, .container { background:#fff !important; color:#000 !important; }
+      h1, h2, h3, h4, h5, h6, p, li, td, th, span, strong, a, div, .subtitle,
+      .info-item .label, .info-item .value, .hero h2, .hero p, .hero strong,
+      .callout-teal p, .callout-teal li, .callout-teal h3,
+      .callout-yellow p, .callout-yellow li, .callout-yellow h3,
+      .callout-red p, .callout-red li, .callout-red h3,
+      thead th, tbody td, .back-link, td.good, td.bad, td.warn,
+      .scholarship-highlight h2, .scholarship-highlight strong,
+      .email-box {
+        color:#000 !important; -webkit-text-fill-color:#000 !important;
+        background:#fff !important;
+      }
+      .uni-card, .info-item, .email-box { border:1px solid #ccc !important; background:#fff !important; }
+    }
   </style>
 </head>
 <body>
@@ -96,27 +113,49 @@
   </div>
 
   <h1>College Plan — Selena 刘沛祺</h1>
-  <p class="subtitle">2027 Entry · IB Diploma Candidate · Target: Australia, Hong Kong</p>
+  <p class="subtitle">2028 Entry · IB DP2 (exams May 2027) · Target: Australia (Midwifery)</p>
 
   <!-- ── PROFILE ────────────────────────────────────────── -->
   <h2>Student Profile</h2>
   <div class="info-grid">
     <div class="info-item"><span class="label">Name</span><span class="value">Selena 刘沛祺</span></div>
-    <div class="info-item"><span class="label">Graduation</span><span class="value">2027</span></div>
+    <div class="info-item"><span class="label">Graduation</span><span class="value">June 2027 (IB exams May 2027)</span></div>
     <div class="info-item"><span class="label">Program</span><span class="value">IB Diploma Candidate</span></div>
-    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">39</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">41</span></div>
     <div class="info-item"><span class="label">HL Subjects</span><span class="value">Chemistry, Biology, Math AA</span></div>
     <div class="info-item"><span class="label">SL Subjects</span><span class="value">Economics, English B, Chinese A</span></div>
-    <div class="info-item"><span class="label">Career Interests</span><span class="value">Biochemistry, Pharmacy, Lab Work</span></div>
-    <div class="info-item"><span class="label">Target Destinations</span><span class="value">Australia · Hong Kong</span></div>
+    <div class="info-item"><span class="label">Career Interests</span><span class="value">Midwifery</span></div>
+    <div class="info-item"><span class="label">IELTS (Overall)</span><span class="value warn">7.0</span></div>
+    <div class="info-item"><span class="label">Target Destinations</span><span class="value">Australia</span></div>
+    <div class="info-item"><span class="label">Immigration Goal</span><span class="value">Australian PR</span></div>
+  </div>
+
+  <!-- ── CRITICAL CALLOUTS ──────────────────────────────── -->
+  <h2>Critical Callouts</h2>
+
+  <div class="callout-yellow">
+    <h3>ACTION: IELTS 7.0 in ALL FOUR bands required — but she has time</h3>
+    <p>All three universities require <strong>IELTS Academic 7.0 overall with NO band below 7.0</strong> (Listening 7.0, Reading 7.0, Writing 7.0, Speaking 7.0). This is the <strong>NMBA English Language Skills Registration Standard</strong> — a professional registration requirement for all nursing and midwifery students in Australia, not just a university entry requirement.</p>
+    <p><strong>Good news:</strong> Selena is still in DP2 and will not apply until November 2027 for February/March 2028 intake. She has <strong>12+ months</strong> to confirm her subscores and retake IELTS if any band is below 7.0. This is plenty of time. The priority now is to check her current subscores and plan a retake if needed during 2027.</p>
+    <p><strong>Note on English B:</strong> Griffith's page states that for programs requiring IELTS 7.0, applicants must also have completed the last 2 years of high school in Australia (which Selena has not). This means she <strong>must</strong> submit IELTS scores regardless of her English B grade.</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>IB 41 = Scholarship Gold</h3>
+    <p>Selena's IB 41 is <strong>far above every scholarship threshold</strong> at all three universities. She qualifies for the highest automatic scholarships at Curtin (40% off, IB 36+ threshold) and the Vice-Chancellor scholarships at Griffith and Flinders (50% off, ATAR 95+ threshold — IB 41 &approx; ATAR 98+). <strong>The decision will come down to which university offers the largest scholarship.</strong> Apply to all three, compare offers, accept the best.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Midwifery = PR Pathway</h3>
+    <p>Midwife (ANZSCO 254111) is on Australia's <strong>Medium and Long-term Strategic Skills List (MLTSSL)</strong>. Graduates with ANMAC-accredited degrees + NMBA registration can apply for <strong>189/190/491 skilled migration</strong>. Average salary AUD 87,000-115,000. National shortage of midwives means excellent employment outcomes — e.g. Griffith reported 100% graduate employment within 2 months.</p>
   </div>
 
   <!-- ── BOTTOM LINE ────────────────────────────────────── -->
   <div class="hero">
     <h2>Bottom Line</h2>
-    <p>Selena's <strong>IB 39</strong> puts her in the top band for Australian Go8 universities — she clears Melbourne BSc (IB 35), ANU (IB 34), and USYD Pharmacy (IB 32) comfortably. Her HL Chemistry + Biology + Math AA combination is <strong>exactly the prerequisite profile</strong> for pharmacy and biomedical science programs. HKU (IB 40) is a 1-point stretch; CUHK Pharmacy (IB 37) is within reach.</p>
-    <p>The priority is <strong>Australia</strong>: three excellent programs with clear pharmacy/research pathways, direct IB admission (no interview for most), and strong post-study work rights. HK is the stretch/backup. Selena's stated PhD goal aligns perfectly with her parents' hope for her to become a professor.</p>
-    <p>Key watch: <strong>IELTS 7.0 for USYD Pharmacy</strong> is the highest English bar on this list. Selena takes English B, so she cannot exempt — she must sit IELTS. Plan the test early.</p>
+    <p>Selena's <strong>IB 41</strong> puts her in the top band for all three midwifery programs. Her HL Chemistry + Biology + Math AA exceeds prerequisites. The priority is clear: <strong>apply to all three universities, compare scholarship offers, and attend whichever offers the most money.</strong> The difference between the best and worst scholarship outcome is <strong>AUD 40,000+ over 3 years</strong>.</p>
+    <p><strong>Best-case scholarship outcomes:</strong> Griffith VC 50% = AUD 54,000 total tuition | Flinders VC 50% = AUD 66,450 | Curtin John Curtin 40% (automatic) = AUD 76,364. Even the lowest scholarship (20% automatic at any school) still saves AUD 25,000+.</p>
+    <p><strong>Timeline:</strong> Selena is in DP2 now, IB exams May 2027, graduates June 2027. Applications open November 2027 for February/March 2028 intake. IELTS 7.0 in each band is required — if any subscore is below 7.0 now, she has 12+ months to retake and improve. No rush, but check subscores early.</p>
   </div>
 
   <!-- ── UNIVERSITY LIST ────────────────────────────────── -->
@@ -129,374 +168,587 @@
         <th>Program</th>
         <th>IB Req.</th>
         <th>IELTS</th>
-        <th>Fit</th>
+        <th>Best Scholarship</th>
+        <th>Net Tuition (3yr)</th>
         <th>Tier</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Melbourne</strong></td>
-        <td>BSc (Biochemistry / Pharmacology)</td>
-        <td class="good">35</td>
-        <td>6.5</td>
-        <td class="good">+4 over req</td>
+        <td><strong>Griffith</strong></td>
+        <td>Bachelor of Midwifery</td>
+        <td class="good">~28-30</td>
+        <td class="bad">7.0 (7.0 each)</td>
+        <td>VC 50% / Excellence 25%</td>
+        <td>AUD 54,000 / 81,000</td>
         <td class="good">Target</td>
       </tr>
       <tr>
-        <td><strong>ANU</strong></td>
-        <td>BSc / B Pharmacy &amp; Management</td>
-        <td class="good">34</td>
-        <td>6.5</td>
-        <td class="good">+5 over req</td>
+        <td><strong>Flinders</strong></td>
+        <td>B Midwifery (Preregistration)</td>
+        <td class="good">~37 (ATAR 95)</td>
+        <td class="bad">7.0 (7.0 each)</td>
+        <td>VC 50% / Merit 30%</td>
+        <td>AUD 66,450 / 93,030</td>
         <td class="good">Target</td>
       </tr>
       <tr>
-        <td><strong>USYD</strong></td>
-        <td>B Pharmacy (Hons) / M Pharmacy</td>
-        <td class="good">32</td>
-        <td class="warn">7.0</td>
-        <td class="warn">IB clears, IELTS gap</td>
+        <td><strong>Curtin</strong></td>
+        <td>BSc (Midwifery)</td>
+        <td class="good">30</td>
+        <td class="bad">7.0 (7.0 each)</td>
+        <td>John Curtin 40% / Merit 20%</td>
+        <td>AUD 76,364 / 101,818</td>
         <td class="good">Target</td>
       </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:#8b949e;">IB 41 clears all IB requirements with massive buffer. Net tuition shown is <strong>after best scholarship</strong>. "VC" scholarships require separate applications; others are automatic.</p>
+
+  <!-- ── PROGRAM DEEP DIVE ──────────────────────────────── -->
+  <h2>Program Deep Dive</h2>
+
+  <!-- ── Griffith ── -->
+  <div class="uni-card match">
+    <h3>Griffith University — Bachelor of Midwifery <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">Campus</span><span class="val">Nathan, Gold Coast (QLD)</span></div>
+      <div><span class="label">Duration</span><span class="val">3 years full-time</span></div>
+      <div><span class="label">CRICOS</span><span class="val">103304E</span></div>
+      <div><span class="label">Intake</span><span class="val">March 2028 (T1)</span></div>
+      <div><span class="label">Tuition (2027)</span><span class="val">AUD 36,000/yr &middot; 108,000 total</span></div>
+      <div><span class="label">IB Requirement</span><span class="val good">~28-30 (ATAR 80)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad">7.0 (7.0 each band)</span></div>
+      <div><span class="label">Selena IB 41</span><span class="val good">+11-13 over req</span></div>
+    </div>
+    <p class="fit"><strong>Rankings &amp; reputation:</strong> Griffith is ranked <strong>#1 in Australia for midwifery</strong> (ShanghaiRanking 2024, tied-position). Nursing ranked <strong>#3 in the world</strong> (ShanghaiRanking). QS World University Rankings #268. Five-star ratings for overall experience, teaching quality, and student support (Good Universities Guide 2024).</p>
+    <p class="fit"><strong>Program highlights:</strong> Student-led midwifery clinic at Gold Coast campus (Australia's first). Blended learning with 2-week intensive campus blocks. Placements at Logan Hospital, Gold Coast University Hospital, Redlands Hospital, Sunshine Coast University Hospital. <strong>100% of 2023 graduates employed within 2 months.</strong> ~800+ hours clinical placement. Continuity of care model: students follow 20+ women through pregnancy, labour, birth, and postnatal.</p>
+    <p class="fit"><strong>Accreditation:</strong> ANMAC accredited. Graduates eligible for NMBA registration as a midwife. Recognised internationally.</p>
+    <p class="fit"><strong>Why Griffith:</strong> #1 ranking for midwifery, lowest base tuition of the three, Gold Coast lifestyle, and the VC Scholarship (50% off) would make this the <strong>cheapest option at AUD 54,000 total</strong>.</p>
+  </div>
+
+  <!-- ── Flinders ── -->
+  <div class="uni-card match">
+    <h3>Flinders University — Bachelor of Midwifery (Preregistration) <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">Campus</span><span class="val">Bedford Park, Adelaide (SA)</span></div>
+      <div><span class="label">Duration</span><span class="val">3 years full-time</span></div>
+      <div><span class="label">Intake</span><span class="val">March 2028</span></div>
+      <div><span class="label">Tuition (2027)</span><span class="val">AUD 44,300/yr &middot; 132,900 total</span></div>
+      <div><span class="label">IB Requirement</span><span class="val good">~37 (ATAR 95)</span></div>
+      <div><span class="label">IELTS</span><span class="val bad">7.0 (7.0 each band)</span></div>
+      <div><span class="label">Selena IB 41</span><span class="val good">+4 over req</span></div>
+    </div>
+    <p class="fit"><strong>Rankings &amp; reputation:</strong> Flinders is the <strong>first university in Australia to offer a midwifery bachelor's degree</strong>. QS Nursing ranking #56 globally. #1 in South Australia for Nursing graduate salary and full-time employment (Good Universities Guide 2025). Overall QS #374.</p>
+    <p class="fit"><strong>Program highlights:</strong> 29 weeks of clinical placement. Co-located with <strong>Flinders Medical Centre</strong> — a major teaching hospital. Modern simulation suites and clinical skills laboratories. Strong connections to maternity hospitals and community midwifery services across South Australia. Bedford Park campus is in Adelaide — lower cost of living than Sydney/Melbourne/Brisbane.</p>
+    <p class="fit"><strong>Accreditation:</strong> ANMAC accredited. Graduates eligible for NMBA registration.</p>
+    <p class="fit"><strong>Why Flinders:</strong> Pioneer in midwifery education, highest academic entry standard (ATAR 95), and the VC Scholarship (50% off) would bring tuition to AUD 66,450 — still cheaper than the full price of any other option. Adelaide also offers the lowest living costs of any mainland capital city, plus South Australian state nomination for PR is accessible.</p>
+  </div>
+
+  <!-- ── Curtin ── -->
+  <div class="uni-card match">
+    <h3>Curtin University — Bachelor of Science (Midwifery) <span class="badge match">TARGET</span></h3>
+    <div class="reqs">
+      <div><span class="label">Campus</span><span class="val">Curtin Perth (WA)</span></div>
+      <div><span class="label">Duration</span><span class="val">3 years full-time</span></div>
+      <div><span class="label">CRICOS</span><span class="val">115618K</span></div>
+      <div><span class="label">Intake</span><span class="val">February 2028 (S1)</span></div>
+      <div><span class="label">Tuition (2027)</span><span class="val">AUD 42,424/yr &middot; 127,272 total</span></div>
+      <div><span class="label">IB Requirement</span><span class="val good">30</span></div>
+      <div><span class="label">IELTS</span><span class="val bad">7.0 (7.0 each band)</span></div>
+      <div><span class="label">Selena IB 41</span><span class="val good">+11 over req</span></div>
+    </div>
+    <p class="fit"><strong>Rankings &amp; reputation:</strong> Curtin is ranked in the <strong>top 1% of universities worldwide</strong> (ARWU 2025). QS #183. The <strong>only dedicated undergraduate midwifery program in Western Australia</strong> — no local competition for clinical placements.</p>
+    <p class="fit"><strong>Program highlights:</strong> Specialised simulation equipment including a pregnant manikin that can birth a "newborn." Continuity of Care Experience (follow individuals through childbirth journey). Supervised placements in maternity units. Jobs and Skills Australia projects 26% growth in midwifery/nursing jobs by 2035.</p>
+    <p class="fit"><strong>Accreditation:</strong> ANMAC accredited. Graduates eligible for NMBA registration.</p>
+    <p class="fit"><strong>Why Curtin:</strong> The <strong>John Curtin Global Excellence Scholarship (40% off) is fully automatic</strong> — no separate application, no interview, no essay. Selena's IB 41 easily clears the IB 36 threshold. This is the <strong>safest large scholarship</strong> of the three options. Perth also offers Western Australian state nomination pathways for PR.</p>
+  </div>
+
+  <!-- ── SCHOLARSHIP COMPARISON ─────────────────────────── -->
+  <div class="scholarship-highlight">
+    <h2>Scholarship Comparison — Decision Matrix</h2>
+    <p>Selena's IB 41 clears every scholarship threshold. <strong>The family's stated priority is: go to whichever school offers the most money.</strong> Here is the full comparison.</p>
+  </div>
+
+  <h3>Automatic Scholarships (no separate application needed)</h3>
+  <table>
+    <thead>
       <tr>
-        <td><strong>HKU</strong></td>
-        <td>Pharmacy / Biomedical Sciences</td>
-        <td class="warn">40</td>
-        <td>6.0</td>
-        <td class="warn">1-point stretch</td>
-        <td class="warn">Reach</td>
+        <th>University</th>
+        <th>Scholarship Name</th>
+        <th>% Off</th>
+        <th>IB Threshold</th>
+        <th>Selena Qualifies?</th>
+        <th>Net Tuition/yr</th>
+        <th>3-yr Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Curtin</strong></td>
+        <td>John Curtin Global Excellence</td>
+        <td class="good">40%</td>
+        <td>IB 36+ (ATAR 96+)</td>
+        <td class="good">YES (+5 over)</td>
+        <td>AUD 25,454</td>
+        <td class="good">AUD 76,364</td>
       </tr>
       <tr>
-        <td><strong>CUHK</strong></td>
-        <td>BSc in Pharmacy</td>
-        <td class="good">37</td>
-        <td>6.0</td>
-        <td class="good">+2 over req</td>
-        <td class="good">Match</td>
+        <td><strong>Griffith</strong></td>
+        <td>Excellence Scholarship</td>
+        <td class="good">25%</td>
+        <td>ATAR 89 (IB ~33+)</td>
+        <td class="good">YES (+8 over)</td>
+        <td>AUD 27,000</td>
+        <td>AUD 81,000</td>
+      </tr>
+      <tr>
+        <td><strong>Flinders</strong></td>
+        <td>International Merit</td>
+        <td class="good">30%</td>
+        <td>ATAR 80+ (IB ~30+)</td>
+        <td class="good">YES (+11 over)</td>
+        <td>AUD 31,010</td>
+        <td>AUD 93,030</td>
+      </tr>
+      <tr>
+        <td><strong>Griffith</strong></td>
+        <td>Academic Merit</td>
+        <td>20%</td>
+        <td>IB 27+</td>
+        <td class="good">YES (+14 over)</td>
+        <td>AUD 28,800</td>
+        <td>AUD 86,400</td>
+      </tr>
+      <tr>
+        <td><strong>Flinders</strong></td>
+        <td>Global Scholarship</td>
+        <td>20%</td>
+        <td>ATAR 70+ &amp; entry+5</td>
+        <td class="good">YES</td>
+        <td>AUD 35,440</td>
+        <td>AUD 106,320</td>
+      </tr>
+      <tr>
+        <td><strong>Curtin</strong></td>
+        <td>Global Merit</td>
+        <td>20%</td>
+        <td>ATAR 80+ (IB 30+)</td>
+        <td class="good">YES (+11 over)</td>
+        <td>AUD 33,939</td>
+        <td>AUD 101,818</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:#8b949e;">All automatic scholarships are assessed from the admissions application. No separate form required.</p>
+
+  <div class="callout-red">
+    <h3>IMPORTANT: Scholarships are NOT additive (not stackable)</h3>
+    <p>At all three universities, scholarships are <strong>mutually exclusive</strong>. If a student qualifies for multiple scholarships at the same university, they receive <strong>only the single highest one</strong> — not the combined total.</p>
+    <p><strong>Example:</strong> If Selena qualifies for both Flinders VC 50% AND Flinders Merit 30%, she gets <strong>50% off — NOT 80% off.</strong> The higher scholarship replaces the lower one.</p>
+    <p>This applies at all three universities:</p>
+    <ul>
+      <li><strong>Flinders:</strong> "Combination is not possible as a principle — when multiple conditions are met, usually only the most favorable one is applied." (<a href="https://an-arwen.com/scholarship/flinders/" target="_blank">source</a>)</li>
+      <li><strong>Curtin:</strong> "Combining is generally not possible — the most favorable one is applied." (<a href="https://an-arwen.com/scholarship/curtin_university/" target="_blank">source</a>)</li>
+      <li><strong>Griffith:</strong> Standard Australian university practice — highest scholarship replaces lower ones at the same institution.</li>
+    </ul>
+    <p><strong>What this means for Selena:</strong> The best possible outcome at each university is a single scholarship — not a combination. The maximum possible discount is <strong>50%</strong> (Griffith or Flinders VC), not higher. The numbers in the tables above already reflect this — each "Net Tuition" is calculated using the single best scholarship, not stacked totals.</p>
+  </div>
+
+  <h3>Vice-Chancellor Scholarships (require separate application)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>University</th>
+        <th>Scholarship Name</th>
+        <th>% Off</th>
+        <th>Threshold</th>
+        <th>Requirements</th>
+        <th>Net Tuition/yr</th>
+        <th>3-yr Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Griffith</strong></td>
+        <td>VC International Scholarship</td>
+        <td class="good">50%</td>
+        <td>GPA 6.0/7 (ATAR ~95+, IB ~37+)</td>
+        <td>Separate application + personal statement. Deadline: ~Nov 2027 (2028 T1)</td>
+        <td class="good">AUD 18,000</td>
+        <td class="good">AUD 54,000</td>
+      </tr>
+      <tr>
+        <td><strong>Flinders</strong></td>
+        <td>VC International Undergraduate</td>
+        <td class="good">50%</td>
+        <td>ATAR 95+ (IB ~37+)</td>
+        <td>VC Scholarship Form + video interview</td>
+        <td class="good">AUD 22,150</td>
+        <td class="good">AUD 66,450</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:#8b949e;">Curtin does not offer a VC-level scholarship above the John Curtin Global Excellence (40%). Their highest automatic scholarship is already the best guaranteed offer.</p>
+
+  <div class="callout-teal">
+    <h3>Best-Case Scenario Comparison (if VC scholarships awarded)</h3>
+    <table style="margin:0.5rem 0;">
+      <thead>
+        <tr><th>Rank</th><th>University</th><th>Best Scholarship</th><th>3-yr Tuition</th><th>Savings vs Full Price</th><th>Application Type</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="good">1</td><td><strong>Griffith</strong></td><td>VC 50%</td><td class="good">AUD 54,000</td><td>AUD 54,000 saved</td><td>Separate app + essay</td></tr>
+        <tr><td class="good">2</td><td><strong>Flinders</strong></td><td>VC 50%</td><td>AUD 66,450</td><td>AUD 66,450 saved</td><td>Separate app + interview</td></tr>
+        <tr><td class="good">3</td><td><strong>Curtin</strong></td><td>John Curtin 40%</td><td>AUD 76,364</td><td>AUD 50,909 saved</td><td>Automatic (guaranteed)</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:0.75rem;"><strong>Key insight:</strong> Curtin's 40% scholarship is <strong>guaranteed automatic</strong> — no essay, no interview, no uncertainty. Griffith and Flinders offer 50% but require separate applications with no guarantee of success. <strong>If the VC applications fail, the automatic fallbacks are:</strong> Griffith Excellence 25% = AUD 81,000 | Flinders Merit 30% = AUD 93,030 | Curtin John Curtin 40% = AUD 76,364. <strong>In the fallback scenario, Curtin wins.</strong></p>
+  </div>
+
+  <!-- ── SCHOLARSHIP SAFETY MARGIN ── -->
+  <div class="callout-yellow">
+    <h3>How Low Can Her Final IB Score Go?</h3>
+    <p>Selena's predicted IB is 41, but her final score (May 2027 exams) could be lower. Australian universities make offers based on predicted scores, but <strong>scholarship confirmation requires the final IB score</strong>. If the final score drops below a scholarship's IB threshold, the scholarship could be downgraded or revoked. Here is exactly how much buffer she has:</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>IB Score</th>
+        <th>Curtin John Curtin 40%<br><small>(needs IB 36+)</small></th>
+        <th>Griffith VC 50%<br><small>(needs IB ~37+)</small></th>
+        <th>Flinders VC 50%<br><small>(needs IB ~37+)</small></th>
+        <th>Griffith Excellence 25%<br><small>(needs IB ~33+)</small></th>
+        <th>Flinders Merit 30%<br><small>(needs IB ~30+)</small></th>
+        <th>Griffith Merit 20%<br><small>(needs IB 27+)</small></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>41 (predicted)</strong></td>
+        <td class="good">SAFE (+5)</td>
+        <td class="good">SAFE (+4)</td>
+        <td class="good">SAFE (+4)</td>
+        <td class="good">SAFE (+8)</td>
+        <td class="good">SAFE (+11)</td>
+        <td class="good">SAFE (+14)</td>
+      </tr>
+      <tr>
+        <td><strong>39</strong></td>
+        <td class="good">SAFE (+3)</td>
+        <td class="good">SAFE (+2)</td>
+        <td class="good">SAFE (+2)</td>
+        <td class="good">SAFE (+6)</td>
+        <td class="good">SAFE (+9)</td>
+        <td class="good">SAFE (+12)</td>
+      </tr>
+      <tr>
+        <td><strong>38</strong></td>
+        <td class="good">SAFE (+2)</td>
+        <td class="good">SAFE (+1)</td>
+        <td class="good">SAFE (+1)</td>
+        <td class="good">SAFE (+5)</td>
+        <td class="good">SAFE (+8)</td>
+        <td class="good">SAFE (+11)</td>
+      </tr>
+      <tr>
+        <td><strong>37</strong></td>
+        <td class="good">SAFE (+1)</td>
+        <td class="warn">AT THRESHOLD</td>
+        <td class="warn">AT THRESHOLD</td>
+        <td class="good">SAFE (+4)</td>
+        <td class="good">SAFE (+7)</td>
+        <td class="good">SAFE (+10)</td>
+      </tr>
+      <tr>
+        <td><strong>36</strong></td>
+        <td class="warn">AT THRESHOLD</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="good">SAFE (+3)</td>
+        <td class="good">SAFE (+6)</td>
+        <td class="good">SAFE (+9)</td>
+      </tr>
+      <tr>
+        <td><strong>35</strong></td>
+        <td class="bad">LOST &rarr; 20%</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="good">SAFE (+2)</td>
+        <td class="good">SAFE (+5)</td>
+        <td class="good">SAFE (+8)</td>
+      </tr>
+      <tr>
+        <td><strong>34</strong></td>
+        <td class="bad">LOST &rarr; 20%</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="good">SAFE (+1)</td>
+        <td class="good">SAFE (+4)</td>
+        <td class="good">SAFE (+7)</td>
+      </tr>
+      <tr>
+        <td><strong>33</strong></td>
+        <td class="bad">LOST &rarr; 20%</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="warn">AT THRESHOLD</td>
+        <td class="good">SAFE (+3)</td>
+        <td class="good">SAFE (+6)</td>
+      </tr>
+      <tr>
+        <td><strong>32</strong></td>
+        <td class="bad">LOST &rarr; 20%</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST &rarr; 20%</td>
+        <td class="good">SAFE (+2)</td>
+        <td class="good">SAFE (+5)</td>
+      </tr>
+      <tr>
+        <td><strong>30</strong></td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="bad">LOST</td>
+        <td class="warn">AT THRESHOLD</td>
+        <td class="good">SAFE (+3)</td>
       </tr>
     </tbody>
   </table>
 
-  <!-- ── UNI CARDS ──────────────────────────────────────── -->
-
-  <div class="uni-card match">
-    <h3>University of Melbourne — BSc (Biochemistry / Pharmacology) <span class="badge match">TARGET</span></h3>
-    <div class="reqs">
-      <div><span class="label">IB Requirement</span><span class="val good">35</span></div>
-      <div><span class="label">IELTS Requirement</span><span class="val warn">6.5</span></div>
-    </div>
-    <p class="fit"><strong>Assessment:</strong> Melbourne is Australia's #1 university (QS ~19). At IB 35 requirement, Selena's predicted 39 gives a 4-point buffer. The BSc is a 3-year flex­ible degree — she can major in Biochemistry or Pharmacology and pivot between lab research and pharmacy pathways. <strong>HL Chemistry + Biology are the exact prerequisites.</strong> Melbourne's Biomedicine pathway is the standard route for PhD-track researchers. IELTS 6.5 is the main task (Selena takes English B, so she must sit IELTS).</p>
+  <div class="callout-teal">
+    <h3>Bottom Line: The Critical Number is 36</h3>
+    <p>If Selena's final IB score is <strong>36 or above</strong>, she keeps every automatic scholarship she qualifies for. Curtin's John Curtin 40% (the guaranteed floor) needs IB 36+ — so 36 is the number to protect.</p>
+    <p><strong>If she drops to 35 or below:</strong> Curtin 40% is lost, replaced by Curtin Global Merit 20%. Griffith Excellence 25% and Flinders Merit 30% remain safe down to IB 33. The guaranteed floor drops from AUD 76,364 to AUD 101,818 (Curtin 20%).</p>
+    <p><strong>VC scholarships (50%):</strong> These are assessed on the admission application (submitted Nov 2027), not the final IB score (July 2027 results). However, if the final IB score drops significantly below the predicted score, the university may review the offer. <strong>VC scholarships are safe if final IB is 37+.</strong></p>
   </div>
 
-  <div class="uni-card match">
-    <h3>ANU — BSc / Bachelor of Pharmacy &amp; Management <span class="badge match">TARGET</span></h3>
-    <div class="reqs">
-      <div><span class="label">IB Requirement</span><span class="val good">34</span></div>
-      <div><span class="label">IELTS Requirement</span><span class="val warn">6.5</span></div>
-    </div>
-    <p class="fit"><strong>Assessment:</strong> ANU (QS ~32) is Australia's research flagship, based in Canberra with lower living costs than Sydney/Melbourne. IB 34 gives Selena a 5-point cushion. The <strong>B Pharmacy &amp; Management</strong> is a unique dual-degree combining pharmacy with business — a practical hedge if lab research doesn't suit. The BSc offers the standard biochemistry/research track. ANU's research culture aligns perfectly with Selena's PhD ambition.</p>
-  </div>
+  <table>
+    <thead>
+      <tr><th>Final IB Score</th><th>Best Curtin Scholarship</th><th>Best Griffith Scholarship</th><th>Best Flinders Scholarship</th><th>Best 3-yr Tuition</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>41-38</strong></td><td class="good">40% = AUD 76,364</td><td class="good">25% = AUD 81,000</td><td class="good">30% = AUD 93,030</td><td class="good">Curtin AUD 76,364</td></tr>
+      <tr><td><strong>37</strong></td><td class="good">40% = AUD 76,364</td><td class="good">25% = AUD 81,000</td><td class="good">30% = AUD 93,030</td><td class="good">Curtin AUD 76,364</td></tr>
+      <tr><td><strong>36</strong></td><td class="warn">40% = AUD 76,364</td><td class="good">25% = AUD 81,000</td><td class="good">30% = AUD 93,030</td><td class="good">Curtin AUD 76,364</td></tr>
+      <tr><td><strong>35-33</strong></td><td class="bad">20% = AUD 101,818</td><td class="good">25% = AUD 81,000</td><td class="good">30% = AUD 93,030</td><td class="warn">Griffith AUD 81,000</td></tr>
+      <tr><td><strong>32</strong></td><td class="bad">20% = AUD 101,818</td><td class="bad">20% = AUD 86,400</td><td class="good">30% = AUD 93,030</td><td class="warn">Griffith AUD 86,400</td></tr>
+      <tr><td><strong>30</strong></td><td class="bad">20% = AUD 101,818</td><td class="bad">20% = AUD 86,400</td><td class="warn">30% = AUD 93,030</td><td class="bad">Griffith AUD 86,400</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.85rem;color:#8b949e;">VC scholarships (50%) not shown in fallback table — if awarded on application, they remain unless final IB drops below 37. IB to ATAR conversion: 41&approx;ATAR 99.5, 39&approx;97.5, 37&approx;95, 36&approx;93-94, 33&approx;89, 30&approx;84.</p>
 
-  <div class="uni-card match">
-    <h3>University of Sydney — B Pharmacy (Hons) / M Pharmacy <span class="badge match">TARGET</span></h3>
-    <div class="reqs">
-      <div><span class="label">IB Requirement</span><span class="val good">32</span></div>
-      <div><span class="label">IELTS Requirement</span><span class="val bad">7.0</span></div>
-    </div>
-    <p class="fit"><strong>Assessment:</strong> USYD (QS ~25) has the oldest pharmacy school in Australia. The B Pharmacy (Hons) → M Pharmacy is an integrated 5-year pathway to pharmacist registration. IB 32 is well within Selena's reach (+7 buffer). <strong>But IELTS 7.0 is the highest bar on this list</strong> — 0.5 above most Go8 science programs. This is Selena's key English challenge. If she hits 7.0, this is the strongest pharmacy career pipeline of any university listed.</p>
-  </div>
-
-  <div class="uni-card reach">
-    <h3>HKU — Pharmacy / Biomedical Sciences <span class="badge reach">REACH</span></h3>
-    <div class="reqs">
-      <div><span class="label">IB Requirement</span><span class="val warn">40</span></div>
-      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
-    </div>
-    <p class="fit"><strong>Assessment:</strong> HKU is the top university in Hong Kong. At IB 40, this is a 1-point stretch above Selena's predicted 39 — close but not guaranteed. Biomedical Sciences is slightly less competitive than Pharmacy. IELTS 6.0 is easily achievable. HKU's 6-year PharmD is the gold standard for HK pharmacy registration, but note: HK pharmacy registration does <strong>not transfer to Australia.</strong> If the family's immigration goal is Australia, HKU Pharmacy is a detour, not a path. <strong>Apply as a reach, but prioritize the AU offers.</strong></p>
-  </div>
-
-  <div class="uni-card match">
-    <h3>CUHK — BSc in Pharmacy <span class="badge match">MATCH</span></h3>
-    <div class="reqs">
-      <div><span class="label">IB Requirement</span><span class="val good">37</span></div>
-      <div><span class="label">IELTS Requirement</span><span class="val good">6.0</span></div>
-    </div>
-    <p class="fit"><strong>Assessment:</strong> CUHK BSc Pharmacy at IB 37 gives Selena a 2-point buffer. IELTS 6.0 is easy. CUHK's Pharmacy program is well-regarded and feeds into HK hospital/retail pharmacy. Same caveat as HKU: HK pharmacy registration doesn't transfer to Australia. <strong>Strong backup if AU doesn't work out,</strong> but not the primary migration path.</p>
-  </div>
-
-  <!-- ── STRATEGY ───────────────────────────────────────── -->
+  <!-- ── APPLICATION STRATEGY ───────────────────────────── -->
   <h2>Application Strategy</h2>
 
   <div class="callout-teal">
-    <h3>Plan A — Melbourne BSc (Biochemistry / Pharmacology)</h3>
-    <p>IB 39 vs requirement 35 (+4 buffer). Melbourne is Australia's #1 university and the natural stepping stone to a PhD. The BSc is flexible — Selena can major in Biochemistry, do lab research in Year 2-3, and transition to Honours → PhD. Her HL Chemistry + Biology + Math AA is the ideal subject combination. IELTS 6.5 is the one task.</p>
-  </div>
-
-  <div class="callout-teal">
-    <h3>Plan B — USYD B Pharmacy (Hons) / M Pharmacy</h3>
-    <p>If Selena decides she wants a professional pharmacy degree (registration as a pharmacist, not just a BSc), USYD's integrated program is the strongest. IB 32 clears the academic bar easily. <strong>The challenge is IELTS 7.0</strong> — if Selena can hit that score, this becomes an excellent 5-year pathway to Australian pharmacist registration with direct employability.</p>
+    <h3>Plan A — Apply to ALL THREE, compare offers, accept the best</h3>
+    <p>Because Selena's priority is scholarship value, the strategy is simple: apply to all three universities, apply for all VC scholarships, and compare offers when they arrive. <strong>Do not commit until all offers are in hand.</strong></p>
   </div>
 
   <div class="callout-yellow">
-    <h3>Plan C — ANU BSc / B Pharmacy &amp; Management</h3>
-    <p>ANU's dual-degree gives Selena both a science foundation and a management credential. Canberra's lower living costs and ANU's research reputation make this a strong value choice. The 5-point IB buffer makes admission very likely.</p>
-  </div>
-
-  <div class="callout-red">
-    <h3>HKU / CUHK — Stretch / Backup</h3>
-    <p>HKU (IB 40) is a 1-point reach. CUHK (IB 37) is a match. Both are strong programs, but HK pharmacy registration does not transfer to Australia. If the family's goal is Australian immigration, these are not the primary path. Apply as stretch/backup, but build expectations around the AU offers.</p>
-  </div>
-
-  <!-- ── PSYCH ASSESSMENT ───────────────────────────────── -->
-  <h2>Psychological Assessment — Career Matching</h2>
-  <p><em>Objective: Assess personality and values alignment with Biochemistry / Pharmacy career path.</em></p>
-
-  <div class="psych-grid">
-    <div class="psych-col strengths">
-      <h3>Strengths for Science / Research</h3>
-      <ul>
-        <li><strong>Strong drive for mastery:</strong> Wants to be the "Smartest," prefers "Hard" work, desires "Control" over her tasks.</li>
-        <li><strong>Suited for lab work:</strong> Explicitly prefers a "Doing type job" — hands-on, concrete tasks.</li>
-        <li><strong>Ethical and purpose-driven:</strong> Values "Quality" over profit; wants to "Cure diseases in my family" — aligns with health sciences.</li>
-        <li><strong>Long-term academic ambition:</strong> Clearly states a goal to "do a PhD" — essential for a high-level research career.</li>
-      </ul>
-    </div>
-    <div class="psych-col conflicts">
-      <h3>Key Conflicts &amp; Development Areas</h3>
-      <ul>
-        <li><strong>Working "Alone" vs. collaboration:</strong> Stated preference for solitary work conflicts with the highly collaborative nature of modern research labs. <strong>Critical area for development.</strong></li>
-        <li><strong>Emotional regulation:</strong> Self-identifies with "Rumination," "procrastination," and getting "overly emotional" — significant challenge under PhD pressure.</li>
-        <li><strong>Divided interests:</strong> Deepest wishes involve art ("Buy a university... Fine arts and then piano"). Counseling should address whether science is a true passion or a practical path to "financial freedom" that enables artistic hobbies.</li>
-        <li><strong>Need for independence:</strong> Strong desire for "House of my own" and distance from family dynamics ("except for grandpa") — the push for an international career is driven by personal autonomy needs.</li>
-      </ul>
-    </div>
+    <h3>Plan B — If VC scholarships are not awarded (fallback)</h3>
+    <p>If neither Griffith nor Flinders awards a VC scholarship, <strong>Curtin's John Curtin Global Excellence (40% off, automatic)</strong> becomes the best value at AUD 76,364. This is guaranteed — no application, no interview. Selena's IB 41 clears the IB 36 threshold by 5 points.</p>
   </div>
 
   <div class="callout-yellow">
-    <h3>Conclusion</h3>
-    <p>Selena is a highly capable student who is academically well-suited for a career in science. Her success will depend on <strong>developing collaborative skills</strong> and <strong>managing emotional regulation</strong>. It is also vital to ensure her career choice feels authentic — not just a means to achieve personal freedom and fund other passions. The PhD goal is a powerful motivator and aligns with the parents' professor aspiration.</p>
+    <h3>Plan C — If IELTS subscores are below 7.0 in any band</h3>
+    <p>Not a problem — she has time. Selena is in DP2 and won't apply until November 2027. If any band is below 7.0, she can retake IELTS during 2027 (ideally before May IB exams or after June graduation). All three universities require 7.0 in each band (NMBA registration standard). The timeline allows for 2-3 retake attempts if needed.</p>
   </div>
 
-  <!-- ── PARENT MEETING ─────────────────────────────────── -->
-  <h2>Parent Meeting Notes</h2>
-  <div class="info-grid">
-    <div class="info-item"><span class="label">Attendees</span><span class="value">Mother, Counselor</span></div>
-    <div class="info-item"><span class="label">Parent Goals</span><span class="value">College professor, lab work, stability, immigration/green card to Australia</span></div>
-  </div>
+  <!-- ── APPLICATION LOGISTICS ──────────────────────────── -->
+  <h2>Application Logistics</h2>
 
+  <h3>Deadlines</h3>
+  <table>
+    <thead>
+      <tr><th>University</th><th>Intake</th><th>Application Deadline</th><th>VC Scholarship Deadline</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Griffith</strong></td><td>March 2028 (T1)</td><td>Open ~Sep-Oct 2027 (rolling)</td><td>~Nov 2027 (confirm exact date)</td></tr>
+      <tr><td><strong>Flinders</strong></td><td>March 2028</td><td>Apply at least 3 months before start (~Nov 2027)</td><td>Via admission application (form + interview)</td></tr>
+      <tr><td><strong>Curtin</strong></td><td>February 2028 (S1)</td><td>~Nov 2027 (recommended)</td><td>N/A (automatic)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>IELTS Status</h3>
+  <table>
+    <thead>
+      <tr><th>Requirement</th><th>Score Needed</th><th>Selena's Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>IELTS Overall</td><td>7.0</td><td class="good">7.0 (met)</td><td>None</td></tr>
+      <tr><td>Listening</td><td>7.0</td><td class="warn">CONFIRM</td><td>Check now. If &lt;7.0, retake in 2027</td></tr>
+      <tr><td>Reading</td><td>7.0</td><td class="warn">CONFIRM</td><td>Check now. If &lt;7.0, retake in 2027</td></tr>
+      <tr><td>Writing</td><td>7.0</td><td class="warn">CONFIRM</td><td>Check now. If &lt;7.0, retake in 2027</td></tr>
+      <tr><td>Speaking</td><td>7.0</td><td class="warn">CONFIRM</td><td>Check now. If &lt;7.0, retake in 2027</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Documents Checklist</h3>
   <ul>
-    <li>Reviewed uni list — strong focus on top Australian universities with clear pathways to pharmacy/research.</li>
-    <li>Parents <strong>very pleased with the immigration potential</strong> of the Australian university choices.</li>
-    <li>Discussed aligning Selena's stated PhD goal with parents' hope for her to be a professor — <strong>perfect match.</strong></li>
-    <li>Framed the move to Australia as a <strong>shared family goal</strong>, providing a strong sense of purpose.</li>
-    <li>Acknowledged Selena's interest in the arts (piano, painting). Presented as a passion she can pursue alongside her stable science career, funded by the "financial freedom" she hopes for.</li>
+    <li>IB predicted scores (all HL + SL subjects with grades)</li>
+    <li>IELTS Academic test result (all band scores)</li>
+    <li>Passport copy</li>
+    <li>Academic transcripts (high school)</li>
+    <li><strong>For Griffith VC Scholarship:</strong> Personal statement (separate application)</li>
+    <li><strong>For Flinders VC Scholarship:</strong> VC Scholarship Form + video interview preparation</li>
+    <li>OSHC (Overseas Student Health Cover) — mandatory for student visa</li>
+    <li>Financial capacity evidence for student visa (bank statements)</li>
+    <li>Immunisation records (required for clinical placements)</li>
+    <li>National Police Check (required for clinical placements)</li>
+  </ul>
+
+  <h3>Visa &amp; Immigration</h3>
+  <ul>
+    <li><strong>Student Visa (Subclass 500):</strong> Required for all international students. IELTS 7.0 exceeds visa English requirement.</li>
+    <li><strong>Post-Study Work Visa (Subclass 485):</strong> After graduation, eligible for 2-4 year work visa. Bachelor degree = 2 years (can extend to 4 years in regional areas).</li>
+    <li><strong>Skilled Migration:</strong> Midwife (ANZSCO 254111) is on MLTSSL. Pathway: Graduate &rarr; 485 work visa &rarr; ANMAC skills assessment &rarr; 189/190/491 PR application. EOI invitation score typically 65-70 for midwifery (lower than general due to national shortage).</li>
+    <li><strong>State nomination:</strong> All three states (QLD, SA, WA) offer state nomination for midwives. SA and WA are particularly accessible due to lower competition.</li>
   </ul>
 
   <!-- ── ACTION PLAN ────────────────────────────────────── -->
   <h2>Action Plan</h2>
-  <div class="callout-teal">
-    <h3>Next Steps</h3>
-    <ul>
-      <li><strong>Family approves the list.</strong> Selena to focus on research and research projects for AU offers.</li>
-      <li><strong>IELTS prep — PRIORITY.</strong> Need 6.5 for Melbourne/ANU, 7.0 for USYD Pharmacy. Selena takes English B, so she must sit IELTS. Plan first test for mid-2026, second attempt by Nov 2026. <strong>One test serves both university entry and the later 485 visa</strong> (IELTS must be ≤1 year old at visa application).</li>
-      <li><strong>Begin preliminary research on visa/immigration logistics.</strong> Sent Skilled Occupation List to mother. Key: Pharmacy (ANZSCO 251511) is on the Skilled Occupation List — a genuine PR pathway if Selena completes Australian pharmacy registration.</li>
-      <li><strong>Counseling focus:</strong> Build collaborative skills (group lab work, research partnerships). Address emotional regulation strategies for high-pressure environments. Ensure science career feels authentic, not just instrumental.</li>
-      <li><strong>Research portfolio:</strong> Begin documenting lab experience and research projects NOW — Melbourne BSc and USYD Pharmacy both value evidence of scientific engagement beyond coursework.</li>
-    </ul>
-  </div>
-
-  <!-- ── PRACTICAL LOGISTICS ────────────────────────────── -->
-  <h2>Application Logistics — Deadlines, Costs &amp; Documents</h2>
-
-  <h3>Australia (Melbourne · ANU · USYD)</h3>
-  <p><em>Australian universities accept the IB Diploma directly — no central portal (like UCAS), no interview for most programs. You apply <strong>directly to each university's own admissions portal</strong>. Rolling admission means <strong>places fill before the deadline</strong> — apply early (Aug–Nov 2026). Main intake is <strong>Semester 1 (Feb 2027)</strong>.</em></p>
-
   <table>
     <thead>
-      <tr><th>University</th><th>Apply Via</th><th>2027 S1 Deadline (model)</th><th>Application Fee</th></tr>
+      <tr><th>When</th><th>Action</th><th>Status</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>Melbourne</strong></td><td>Direct (international portal)</td><td>Rolling; ~late-Nov 2026 (confirm)</td><td>AUD ~130</td></tr>
-      <tr><td><strong>ANU</strong></td><td>Direct</td><td>15 Dec 2026 (model)</td><td>AUD ~110</td></tr>
-      <tr><td><strong>USYD</strong></td><td>Direct (international)</td><td>1 Dec 2026 (rolling; earlier is safer)</td><td>AUD ~140</td></tr>
+      <tr><td><strong>Now (Nov 2026)</strong></td><td>Check IELTS subscores. If any band &lt; 7.0, plan a retake for early 2027.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Now</strong></td><td>Gather documents: IB predicted scores, transcripts, passport</td><td>&#9744;</td></tr>
+      <tr><td><strong>Jan-Apr 2027</strong></td><td>If IELTS retake needed, sit the test (before IB exam pressure peaks)</td><td>&#9744;</td></tr>
+      <tr><td><strong>May 2027</strong></td><td>IB exams</td><td>&#9744;</td></tr>
+      <tr><td><strong>June 2027</strong></td><td>Graduate. Receive IB results (July 2027).</td><td>&#9744;</td></tr>
+      <tr><td><strong>July-Aug 2027</strong></td><td>Final IELTS retake if still needed. Confirm all subscores &ge; 7.0.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Sep-Oct 2027</strong></td><td>Apply to Griffith (T1 March 2028) &mdash; direct via Griffith portal</td><td>&#9744;</td></tr>
+      <tr><td><strong>Sep-Oct 2027</strong></td><td>Apply to Flinders (March 2028) &mdash; direct via Flinders portal</td><td>&#9744;</td></tr>
+      <tr><td><strong>Sep-Oct 2027</strong></td><td>Apply to Curtin (February 2028 S1) &mdash; direct via Curtin portal</td><td>&#9744;</td></tr>
+      <tr><td><strong>~Nov 2027</strong></td><td>Submit Griffith VC Scholarship application (personal statement)</td><td>&#9744;</td></tr>
+      <tr><td><strong>~Nov 2027</strong></td><td>Submit Curtin application (recommended deadline for S1)</td><td>&#9744;</td></tr>
+      <tr><td><strong>Nov-Dec 2027</strong></td><td>Prepare Flinders VC Scholarship Form + video interview</td><td>&#9744;</td></tr>
+      <tr><td><strong>Dec 2027 - Jan 2028</strong></td><td>Receive offers. Compare scholarship amounts across all three.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Jan-Feb 2028</strong></td><td>Accept the best offer. Pay deposit. Apply for student visa.</td><td>&#9744;</td></tr>
+      <tr><td><strong>Feb 2028</strong></td><td>Curtin S1 begins (if selected)</td><td>&#9744;</td></tr>
+      <tr><td><strong>Mar 2028</strong></td><td>Griffith T1 / Flinders semester begins (if selected)</td><td>&#9744;</td></tr>
     </tbody>
   </table>
 
-  <table>
-    <thead>
-      <tr><th>Item</th><th>Amount (AUD)</th><th>Notes</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Tuition (Science/Pharmacy, intl.)</strong></td><td>≈A$44,000–62,000/yr</td><td>Melbourne BSc ~A$44,832–55,000; USYD Pharmacy ~A$57,000–60,000; ANU BSc ~A$44,000–50,000. 2027 fees up ~3.6–8%.</td></tr>
-      <tr><td><strong>Total all-in (3-yr BSc)</strong></td><td>≈A$170,000–210,000</td><td>Tuition + living (Sydney/Melbourne ≈ A$25,000–30,000/yr). In CNY: <strong>¥800K–1.0M for 3 years.</strong></td></tr>
-      <tr><td><strong>USYD Pharmacy (5-yr integrated)</strong></td><td>≈A$290,000–340,000</td><td>5 years × ~A$57K tuition + living. In CNY: <strong>¥1.35M–1.6M for 5 years.</strong></td></tr>
-      <tr><td><strong>Student visa (Subclass 500)</strong></td><td>A$2,500</td><td>From 1 Jul 2026 (up from A$1,600). Lodged online via ImmiAccount after receiving CoE. Processing: ~4 weeks.</td></tr>
-      <tr><td><strong>OSHC (health insurance)</strong></td><td>≈A$600–800/yr</td><td>Mandatory for visa. Purchased from approved provider (Bupa, Medibank, etc.).</td></tr>
-      <tr><td><strong>Living costs (Sydney/Melbourne)</strong></td><td>≈A$25,000–30,000/yr</td><td>Accommodation, food, transport. Canberra (ANU) is ~20% cheaper.</td></tr>
-      <tr><td><strong>Financial proof (visa)</strong></td><td>A$29,710/yr + tuition + travel</td><td>Bank statements (3 months). Cash deposits + income documents only — no house/stock as "proof of funds."</td></tr>
-    </tbody>
-  </table>
+  <!-- ── SOURCES ────────────────────────────────────────── -->
+  <h2>Sources &amp; Links</h2>
+  <h3>Griffith University</h3>
+  <ul>
+    <li><a href="https://www.griffith.edu.au/study/degrees/bachelor-of-midwifery-1354" target="_blank">Bachelor of Midwifery — degree page</a></li>
+    <li><a href="https://www.griffith.edu.au/apply/international" target="_blank">International applications — how to apply</a></li>
+    <li><a href="https://www.griffith.edu.au/apply/international/understanding-entry-requirements" target="_blank">Entry requirements (including IELTS 7.0 for Nursing/Midwifery)</a></li>
+    <li><a href="https://www.griffith.edu.au/international/scholarships-finance/scholarships/international-academic-merit-scholarship" target="_blank">International Academic Merit Scholarship (20%, automatic)</a></li>
+    <li><a href="https://www.griffith.edu.au/__data/assets/pdf_file/0032/2189417/International-Academic-Merit-Scholarship-GPA-Conversion.pdf" target="_blank">Merit Scholarship GPA conversion (IB 27+ threshold)</a></li>
+    <li><a href="https://www.griffith.edu.au/__data/assets/pdf_file/0041/1864778/MC05179-2024-International-Scholarships-GPA-Criteria_8-5.pdf" target="_blank">Excellence Scholarship criteria (ATAR 89 threshold)</a></li>
+    <li><a href="https://china.griffith.edu.au/news/1782871206019" target="_blank">VC International Scholarship details (50%, GPA 6.0/7)</a></li>
+  </ul>
 
-  <div class="callout-yellow">
-    <h3>Australia Documents Checklist</h3>
-    <ul>
-      <li><strong>IB predicted grades</strong> — uploaded to each university portal; final IB diploma by Jul 2027 to convert conditional → unconditional offer → CoE.</li>
-      <li><strong>IELTS certificate</strong> — 6.5 for Melbourne/ANU, 7.0 for USYD Pharmacy. <strong>Must be Academic module.</strong> English B does NOT exempt at most Go8 schools. Plan early — this is Selena's key bottleneck.</li>
-      <li><strong>Academic transcripts</strong> — Grades 9–11, sealed and stamped by school.</li>
-      <li><strong>Passport copy</strong> — valid 12+ months.</li>
-      <li><strong>GS (Genuine Student) statement</strong> — replaced GTE in Mar 2024. Must be authentic, non-boilerplate (AI-checked). Explains why this course, why Australia.</li>
-      <li><strong>Financial proof</strong> — bank statements showing A$29,710/yr + tuition + travel funds. Cash deposits + income documents only.</li>
-      <li><strong>CoE (Confirmation of Enrolment)</strong> — issued by university after you accept offer and pay deposit. <strong>No CoE = no visa application.</strong></li>
-      <li><strong>OSHC</strong> — health insurance purchased before visa lodgement.</li>
-    </ul>
-  </div>
+  <h3>Flinders University</h3>
+  <ul>
+    <li><a href="https://www.flinders.edu.au/study/courses/bachelor-midwifery" target="_blank">Bachelor of Midwifery — course page</a></li>
+    <li><a href="https://www.flinders.edu.au/content/dam/documents/study/international/go-beyond-scholarship-flyer.pdf" target="_blank">Go Beyond Scholarships — official flyer (VC 50%, Global 20%)</a></li>
+    <li><a href="https://www.flinders.edu.au/gobeyond" target="_blank">Go Beyond Scholarships — main page</a></li>
+  </ul>
 
-  <div class="callout-teal">
-    <h3>Australia Application Timeline for Selena</h3>
-    <table>
-      <thead><tr><th>When</th><th>Action</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Mar–Jun 2026</strong></td><td>University portals open. Begin IELTS prep — target first test by mid-2026.</td></tr>
-        <tr><td><strong>Aug–Nov 2026</strong></td><td><strong>Apply early</strong> — submit all 3 AU applications with predicted IB + IELTS (or conditional offer if IELTS pending). Hot programs fill first under the 295,000-place cap.</td></tr>
-        <tr><td><strong>Oct–Dec 2026</strong></td><td>Conditional offers issued. Accept preferred offer, pay deposit. University issues CoE.</td></tr>
-        <tr><td><strong>Dec 2026–Feb 2027</strong></td><td>Apply for Subclass 500 student visa online (A$2,500). Processing ~4 weeks. <em>Avoid Chinese New Year peak — slows everything.</em></td></tr>
-        <tr><td><strong>Jan–Feb 2027</strong></td><td>Visa granted. Book flights, arrange accommodation, purchase OSHC if not already done.</td></tr>
-        <tr><td><strong>Feb 2027</strong></td><td>Arrive in Australia. Enroll, activate work rights (48 hrs/fortnight). Semester 1 begins.</td></tr>
-        <tr><td><strong>Jul 2027</strong></td><td>IB results released. Upload final IB diploma to convert conditional → firm.</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <h3>Curtin University</h3>
+  <ul>
+    <li><a href="https://www.curtin.edu.au/study/offering/course-ug-bachelor-of-science-midwifery--b-midwife/" target="_blank">Bachelor of Science (Midwifery) — course page</a></li>
+    <li><a href="https://www.curtin.edu.au/study/apply/" target="_blank">How to apply to Curtin</a></li>
+    <li><a href="http://applynow.blob.core.windows.net/documents/Health%20Sciences/B-NURS/Guidelines.pdf" target="_blank">English Language Competency for Nursing &amp; Midwifery (NMBA standard)</a></li>
+    <li><a href="https://www.nursingmidwiferyboard.gov.au/Registration-Standards/English-language-skills.aspx" target="_blank">NMBA English language skills registration standard</a></li>
+  </ul>
 
-  <div class="callout-yellow">
-    <h3>Post-Study Work &amp; PR Pathway (Australia)</h3>
-    <p><strong>485 Temporary Graduate Visa (2026 rules):</strong> Bachelor graduates get <strong>2 years</strong> of full work rights. Age cap ≤ 35. IELTS must be ≤1 year old at application. Fee: A$5,750. Must apply within 6 months of course completion.</p>
-    <p><strong>PR pathway:</strong> Pharmacy (ANZSCO 251511) is on the <strong>Skilled Occupation List</strong> — a genuine PR route via 189/190/491 visas. Points test: need 75–90+ for invitation. Pharmacy qualification + Australian work experience + superior English (IELTS 8/PTE equivalent) gives the best shot. <strong>This is why the USYD Pharmacy pathway is so valuable</strong> — it leads directly to pharmacist registration, which is on the SOL.</p>
-    <p><strong>Key strategy:</strong> If immigration is the goal, USYD Pharmacy (5-yr integrated → registration → 485 → PR) is the strongest path on this list. Melbourne BSc → Honours → PhD is the academic/professor route. Both are valid — Selena should decide by Year 2 which direction feels right.</p>
-  </div>
-
-  <h3>Hong Kong (HKU · CUHK)</h3>
-  <p><em>Both universities use the <strong>Non-JUPAS</strong> route for IB students. Applications submitted directly to each university's online portal.</em></p>
-
-  <table>
-    <thead>
-      <tr><th>University</th><th>Application Opens</th><th>Deadline (est.)</th><th>Application Fee</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>HKU</strong></td><td>Sept 2026</td><td>Nov 2026 (est.)</td><td>HKD ~450</td></tr>
-      <tr><td><strong>CUHK</strong></td><td>Sept 2026</td><td>Nov 2026 (Advance) / Jan 2027 (Regular)</td><td>HKD ~450</td></tr>
-    </tbody>
-  </table>
-
-  <table>
-    <thead>
-      <tr><th>Item</th><th>Amount (HKD)</th><th>Notes</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>Tuition (non-local UG, Science)</strong></td><td>198,000/yr</td><td>HKU / CUHK Band 1 (Arts/Science/Business). Up to 218,000 for Engineering/Medicine/Dental.</td></tr>
-      <tr><td><strong>Deposit (留位费)</strong></td><td>20,000–170,000</td><td>HKU can be up to ~170,000 for business/medicine. CUHK is typically lower. Non-refundable, credited to first-semester tuition.</td></tr>
-      <tr><td><strong>Student visa</strong></td><td>330–1,100</td><td>Submitted via sponsoring university — mainland students CANNOT self-apply. Processing: 6–10 weeks. University also charges HKD 600–700 admin fee.</td></tr>
-      <tr><td><strong>Living costs (HK)</strong></td><td>~60,000/yr</td><td>Food, transport, misc. On-campus housing HKD 30,000–50,000/yr (limited).</td></tr>
-      <tr><td><strong>Total all-in (4-yr BSc)</strong></td><td>≈HKD 1.03M–1.15M</td><td>In CNY: <strong>¥940K–1.05M for 4 years.</strong> Comparable to AU for BSc, but HK Pharmacy is 6 years.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="callout-yellow">
-    <h3>HK Documents Checklist</h3>
-    <ul>
-      <li><strong>IB predicted grades</strong> — submitted via school counselor; final IB diploma by Aug 2027.</li>
-      <li><strong>IELTS certificate</strong> — 6.0 minimum. Academic module, one sitting. No Online/Indicator/One Skill Retake accepted.</li>
-      <li><strong>Academic transcripts</strong> — Grades 9–11, sealed and stamped by school.</li>
-      <li><strong>Passport copy</strong> — valid 12+ months.</li>
-      <li><strong>Financial proof</strong> — bank statements showing ability to cover tuition + living (~HKD 260,000/yr).</li>
-    </ul>
-  </div>
-
-  <div class="callout-teal">
-    <h3>HK Application Timeline for Selena</h3>
-    <table>
-      <thead><tr><th>When</th><th>Action</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Sept 2026</strong></td><td>Non-JUPAS applications open. Submit HKU + CUHK applications.</td></tr>
-        <tr><td><strong>Oct–Nov 2026</strong></td><td>CUHK Advance Round + HKU deadlines. Submit all HK applications.</td></tr>
-        <tr><td><strong>Jan 2027</strong></td><td>CUHK Regular Round deadline (if not applied in Advance). Conditional offers issued.</td></tr>
-        <tr><td><strong>Jan–Mar 2027</strong></td><td>Accept offer + pay deposit (留位费). Submit student visa application via university.</td></tr>
-        <tr><td><strong>Apr–May 2027</strong></td><td>Visa processing (6–10 weeks). University holds e-visa until conditions met.</td></tr>
-        <tr><td><strong>Jul 2027</strong></td><td>IB results. Upload final diploma to convert conditional → firm.</td></tr>
-        <tr><td><strong>Aug 2027</strong></td><td>e-Visa released. Apply for D-endorsement (逗留D签) at local PSB.</td></tr>
-        <tr><td><strong>Sept 2027</strong></td><td>Arrive in Hong Kong. Classes begin.</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="callout-red">
-    <h3>Important: HK Pharmacy ≠ AU Registration</h3>
-    <p>HKU/CUHK pharmacy degrees lead to <strong>Hong Kong pharmacist registration only</strong>. They do <strong>not</strong> transfer to Australian pharmacist registration. If the family's goal is Australian immigration via the Skilled Occupation List, the AU pharmacy pathway (USYD) is the correct route — not HK. HK Pharmacy is a strong backup for a Hong Kong career, but it's a migration dead-end for Australia.</p>
-  </div>
+  <h3>Immigration &amp; Registration</h3>
+  <ul>
+    <li><a href="https://www.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" target="_blank">Student Visa (Subclass 500)</a></li>
+    <li><a href="https://www.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485" target="_blank">Temporary Graduate Visa (Subclass 485)</a></li>
+    <li><a href="https://www.anmac.org.au/" target="_blank">ANMAC — Australian Nursing and Midwifery Accreditation Council</a></li>
+    <li><a href="https://www.nursingmidwiferyboard.gov.au/" target="_blank">NMBA — Nursing and Midwifery Board of Australia</a></li>
+  </ul>
 
   <!-- ── EMAIL SUMMARY ──────────────────────────────────── -->
   <h2>Email-Ready Summary</h2>
-  <div class="email-box">College Plan Update — Selena 刘沛祺 (2027 Entry)
+  <div class="email-box">College Plan Update — Selena 刘沛祺 (2028 Entry)
 
-PREDICTED IB: 39 | HL: Chemistry, Biology, Math AA | SL: Economics, English B, Chinese A
-CAREER INTERESTS: Biochemistry, Pharmacy, Lab Work
-TARGET DESTINATIONS: Australia, Hong Kong
-PARENT GOALS: College professor, lab work, stability, Australian immigration/PR
+PREDICTED IB: 41 | HL: Chemistry, Biology, Math AA | SL: Economics, English B, Chinese A
+CURRENT STATUS: DP2 — IB exams May 2027, graduates June 2027
+IELTS: 7.0 overall (subscores need confirmation — 7.0 in EACH band required)
+TIMELINE: Apply November 2027 for February/March 2028 intake
+CAREER GOAL: Midwifery → Australian PR
+TARGET DESTINATIONS: Australia only (not interested in July intake)
 
-APPLICATION LIST (5 schools, 3 tiers):
+SHE HAS TIME: 12+ months before applications. If IELTS subscores are below 7.0,
+she can retake in Jan-Apr 2027 (before IB exams) or July-Aug 2027 (after graduation).
 
-TARGET — AUSTRALIA (IB clears comfortably):
-  - Melbourne BSc (Biochemistry/Pharmacology) — IB 35, IELTS 6.5
-    #1 AU university. 3-yr flexible BSc → Honours → PhD. +4 IB buffer.
-  - ANU BSc / B Pharmacy & Management — IB 34, IELTS 6.5
-    Research flagship. Dual-degree option. +5 IB buffer. Canberra = lower costs.
-  - USYD B Pharmacy (Hons) / M Pharmacy — IB 32, IELTS 7.0
-    5-yr integrated → pharmacist registration. IB easy, but IELTS 7.0 is the challenge.
-    KEY: Pharmacy is on the Skilled Occupation List → direct PR pathway.
+ALL THREE REQUIRE IELTS 7.0 with NO BAND below 7.0 (NMBA registration standard)
 
-MATCH — HONG KONG:
-  - CUHK BSc Pharmacy — IB 37, IELTS 6.0
-    +2 buffer. Strong HK pharmacy program. But HK registration ≠ AU registration.
+1. GRIFFITH UNIVERSITY — Bachelor of Midwifery
+   Campus: Nathan / Gold Coast, QLD | 3 years | March 2028 intake
+   IB req: ~28-30 (ATAR 80) | Selena +11-13 over req
+   Tuition: AUD 36,000/yr (108,000 total)
+   Scholarships:
+     - VC International: 50% off = AUD 54,000 total (SEPARATE APP + essay, ~Nov 2027)
+     - Excellence: 25% off = AUD 81,000 total (automatic)
+     - Merit: 20% off = AUD 86,400 total (automatic, IB 27+)
+   #1 in Australia for midwifery (ShanghaiRanking 2024)
+   100% graduate employment within 2 months
 
-REACH — HONG KONG:
-  - HKU Pharmacy / Biomedical Sciences — IB 40, IELTS 6.0
-    1-point stretch. HK's top university. Same HK ≠ AU registration caveat.
+2. FLINDERS UNIVERSITY — Bachelor of Midwifery (Preregistration)
+   Campus: Bedford Park, Adelaide, SA | 3 years | March 2028 intake
+   IB req: ~37 (ATAR 95) | Selena +4 over req
+   Tuition: AUD 44,300/yr (132,900 total)
+   Scholarships:
+     - VC International: 50% off = AUD 66,450 total (SEPARATE APP + interview)
+     - Merit: 30% off = AUD 93,030 total (automatic)
+     - Global: 20% off = AUD 106,320 total (automatic)
+   First university in Australia to offer midwifery bachelor's
+   QS Nursing #56 globally
 
-STRATEGY:
-Plan A: Melbourne BSc (biochem/pharmacology) → Honours → PhD (academic route)
-Plan B: USYd Pharmacy (5-yr → registration → 485 visa → PR via SOL)
-Plan C: ANU BSc / B Pharmacy & Management (value + research culture)
-Stretch: HKU/CUHK (strong programs, but HK pharmacy ≠ AU migration path)
+3. CURTIN UNIVERSITY — Bachelor of Science (Midwifery)
+   Campus: Perth, WA | 3 years | February 2028 intake
+   IB req: 30 | Selena +11 over req
+   Tuition: AUD 42,424/yr (127,272 total)
+   Scholarships:
+     - John Curtin Global Excellence: 40% off = AUD 76,364 total (AUTOMATIC, IB 36+)
+     - Global Merit: 20% off = AUD 101,818 total (automatic)
+   Top 1% globally (ARWU 2025)
+   Only dedicated undergrad midwifery program in WA
 
-KEY BOTTLENECK:
-IELTS — need 6.5 for Melbourne/ANU, 7.0 for USYD Pharmacy.
-Selena takes English B, so she MUST sit IELTS. Plan first test mid-2026.
-One test serves both university entry AND the later 485 visa (must be ≤1 yr old).
+BEST-CASE (if VC scholarships awarded):
+   1. Griffith 50% = AUD 54,000 ← cheapest
+   2. Flinders 50% = AUD 66,450
+   3. Curtin 40% (guaranteed) = AUD 76,364
 
-AUSTRALIA LOGISTICS:
-- Apply direct to each university (no central portal). Rolling admission.
-- Submit Aug–Nov 2026. Deadlines: USYD 1 Dec, ANU 15 Dec, Melbourne ~late Nov.
-- Tuition: A$44K–62K/yr. Total 3-yr BSc: ¥800K–1.0M. 5-yr USYD Pharmacy: ¥1.35M–1.6M.
-- Visa (Subclass 500): A$2,500. Need CoE + GS statement + financial proof (A$29,710/yr + tuition).
-- 485 post-study visa: 2 yrs for bachelors. Age ≤35. IELTS ≤1 yr old. Fee A$5,750.
-- PR via Pharmacy (ANZSCO 251511) on SOL: need 75–90+ points. USYD pathway is strongest.
+FALLBACK (if VC scholarships NOT awarded):
+   1. Curtin 40% (automatic) = AUD 76,364 ← best guaranteed
+   2. Griffith 25% (automatic) = AUD 81,000
+   3. Flinders 30% (automatic) = AUD 93,030
 
-HONG KONG LOGISTICS:
-- Non-JUPAS route. Apply Sept–Nov 2026.
-- Tuition: HKD 198,000/yr. Total 4-yr: ¥940K–1.05M.
-- Deposit: HKD 20K–170K. Visa via university (6–10 weeks).
+STRATEGY: Apply to all 3 in Sep-Nov 2027. Submit VC scholarship apps for
+Griffith + Flinders. Compare all offers. Accept the best.
+Curtin's 40% is the guaranteed floor.
 
-COUNSELING FOCUS:
-- Build collaborative skills (lab work is team-based, not solo)
-- Address emotional regulation (rumination, procrastination under pressure)
-- Ensure science career feels authentic, not just instrumental to "financial freedom"
-- Document research experience NOW for AU applications
+IELTS: Check subscores now. If any band &lt; 7.0, retake in 2027. She has time.
 
-ACTION ITEMS:
-- Family approved list. Sent Skilled Occupation List to mother.
-- IELTS prep is PRIORITY (6.5–7.0 needed)
-- Begin research projects for AU offer evidence
-- Preliminary visa/immigration research started
-- Selena to decide by Year 2: academic/PhD route (Melbourne) vs professional/PR route (USYD)</div>
+SCHOLARSHIP IB THRESHOLDS (how low can final IB go?):
+   - Curtin John Curtin 40%: needs IB 36+ → 5-point buffer (can drop to 36)
+   - Griffith VC 50%: needs IB ~37+ → 4-point buffer (can drop to 37)
+   - Flinders VC 50%: needs IB ~37+ → 4-point buffer (can drop to 37)
+   - Griffith Excellence 25%: needs IB ~33+ → 8-point buffer (can drop to 33)
+   - Flinders Merit 30%: needs IB ~30+ → 11-point buffer (can drop to 30)
+   - Griffith Merit 20%: needs IB 27+ → 14-point buffer (can drop to 27)
+
+   CRITICAL NUMBER: IB 36. If she scores 36+, ALL automatic scholarships are safe.
+   If she drops to 35, Curtin 40% → 20%, and the best floor becomes Griffith 25%.
+   If she drops to 32, Griffith Excellence 25% is also lost → 20% at all schools.
+
+PR PATHWAY: Midwife (ANZSCO 254111) on MLTSSL → graduate → 485 work visa →
+ANMAC skills assessment → 189/190/491 PR. EOI 65-70 points typically sufficient.</div>
 
 </div>
 </body>
