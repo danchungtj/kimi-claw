@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Prep — Vivian · PolyU BA(Hons) Applied Social Sciences · Dec 2026</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background:#0d1117; color:#c9d1d9; font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.65; padding:0; }
+    .container { max-width:1000px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+
+    .top-nav { margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid #21262d; font-size:0.9rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; }
+    .top-nav a { color:#00d4aa; text-decoration:none; }
+    .top-nav a:hover { text-decoration:underline; }
+    .top-nav .nav-right a { color:#8b949e; margin-left:1rem; }
+
+    h1 { color:#d4a84b; font-size:1.8rem; border-bottom:2px solid #d4a84b; padding-bottom:0.6rem; margin-bottom:0.3rem; }
+    .subtitle { color:#8b949e; font-size:0.95rem; margin-bottom:0.5rem; }
+    h2 { color:#d4a84b; font-size:1.3rem; margin-top:2.75rem; border-bottom:1px solid #30363d; padding-bottom:0.4rem; }
+    h3 { color:#e6edf3; font-size:1.08rem; margin-top:1.75rem; }
+    h4 { color:#58a6ff; font-size:0.98rem; margin-top:1.25rem; margin-bottom:0.5rem; }
+    p { margin-bottom:0.75rem; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; margin:1rem 0 1.5rem; }
+    .info-item { background:#161b22; border:1px solid #21262d; border-radius:6px; padding:0.75rem 1rem; }
+    .info-item .label { display:block; color:#8b949e; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.2rem; }
+    .info-item .value { display:block; color:#e6edf3; font-size:0.92rem; }
+    .info-item .value.good { color:#00d4aa; }
+    .info-item .value.warn { color:#fbbf24; }
+    .info-item .value.bad { color:#f87171; }
+    @media (max-width:640px) { .info-grid { grid-template-columns:1fr; } }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(212,168,75,0.12), rgba(212,168,75,0.04));
+      border:1px solid #d4a84b; border-left:6px solid #d4a84b; border-radius:10px;
+      padding:1.5rem 1.75rem; margin:1rem 0 2rem;
+    }
+    .hero h2 { color:#d4a84b; border:none; margin:0 0 0.5rem; font-size:1.15rem; }
+    .hero p { margin:0 0 0.4rem; }
+    .hero strong { color:#f0d080; }
+
+    .urgent-banner {
+      background:linear-gradient(135deg, rgba(248,113,113,0.15), rgba(248,113,113,0.05));
+      border:1px solid #f87171; border-left:6px solid #f87171; border-radius:10px;
+      padding:1.2rem 1.5rem; margin:1rem 0 1.75rem;
+    }
+    .urgent-banner h2 { color:#f87171; border:none; margin:0 0 0.5rem; font-size:1.15rem; }
+    .urgent-banner strong { color:#ff9999; }
+
+    .callout-teal { background:rgba(0,212,170,0.06); border-left:4px solid #00d4aa; border-radius:8px; padding:1.1rem 1.3rem; margin:1.25rem 0; }
+    .callout-teal h3, .callout-teal h4 { margin-top:0; color:#00d4aa; }
+    .callout-yellow { background:rgba(251,191,36,0.07); border-left:4px solid #fbbf24; border-radius:8px; padding:1.1rem 1.3rem; margin:1.25rem 0; }
+    .callout-yellow h3, .callout-yellow h4 { margin-top:0; color:#fbbf24; }
+    .callout-red { background:rgba(248,113,113,0.07); border-left:4px solid #f87171; border-radius:8px; padding:1.1rem 1.3rem; margin:1.25rem 0; }
+    .callout-red h3, .callout-red h4 { margin-top:0; color:#f87171; }
+    .callout-blue { background:rgba(88,166,255,0.06); border-left:4px solid #58a6ff; border-radius:8px; padding:1.1rem 1.3rem; margin:1.25rem 0; }
+    .callout-blue h3, .callout-blue h4 { margin-top:0; color:#58a6ff; }
+
+    table { width:100%; border-collapse:collapse; margin:1.25rem 0; font-size:0.88rem; }
+    thead th { background:#161b22; color:#d4a84b; text-align:left; padding:0.55rem 0.7rem; border-bottom:2px solid #d4a84b; font-weight:600; }
+    tbody td { padding:0.5rem 0.7rem; border-bottom:1px solid #21262d; color:#c9d1d9; vertical-align:top; }
+    tbody tr:hover td { background:rgba(212,168,75,0.04); }
+    td.good { color:#00d4aa; font-weight:600; }
+    td.warn { color:#fbbf24; font-weight:600; }
+    td.bad { color:#f87171; font-weight:600; }
+    td.role { color:#58a6ff; }
+
+    ul, ol { margin:0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom:0.35rem; }
+    strong { color:#e6edf3; }
+    em { color:#8b949e; }
+    code { background:#161b22; padding:0.1rem 0.35rem; border-radius:4px; font-size:0.85rem; color:#f0883e; }
+
+    .qa-block { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.25rem 1.5rem; margin:1rem 0; }
+    .qa-block .question { color:#fbbf24; font-weight:600; font-size:1rem; margin-bottom:0.6rem; }
+    .qa-block .answer { color:#c9d1d9; margin-bottom:0.5rem; }
+    .qa-block .tip { color:#00d4aa; font-size:0.88rem; margin-top:0.5rem; padding-top:0.5rem; border-top:1px solid #21262d; }
+    .qa-block .script { background:#0d1117; border:1px solid #21262d; border-radius:6px; padding:0.8rem 1rem; margin:0.6rem 0; font-family:Consolas,'Courier New',monospace; font-size:0.85rem; line-height:1.7; color:#b0c4de; white-space:pre-wrap; }
+
+    .faculty-card { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1rem 1.25rem; margin:0.6rem 0; }
+    .faculty-card .fname { color:#d4a84b; font-weight:700; font-size:0.95rem; }
+    .faculty-card .ftitle { color:#8b949e; font-size:0.82rem; margin-left:0.5rem; }
+    .faculty-card .farea { color:#58a6ff; font-size:0.85rem; margin-top:0.2rem; }
+    .faculty-card .fcontact { color:#8b949e; font-size:0.8rem; margin-top:0.2rem; }
+    .faculty-card .fnote { color:#c9d1d9; font-size:0.85rem; margin-top:0.4rem; line-height:1.5; }
+
+    .checklist { list-style:none; margin-left:0; }
+    .checklist li { padding-left:1.75rem; position:relative; margin-bottom:0.5rem; }
+    .checklist li:before { content:"\2610"; position:absolute; left:0; color:#d4a84b; font-size:1.1rem; }
+
+    .email-box { background:#161b22; border:1px solid #21262d; border-radius:8px; padding:1.25rem 1.5rem; margin:1.25rem 0; font-size:0.85rem; line-height:1.8; color:#c9d1d9; white-space:pre-wrap; }
+
+    .tag { display:inline-block; font-size:0.72rem; padding:0.15rem 0.55rem; border-radius:4px; letter-spacing:0.04em; font-weight:600; margin-left:0.4rem; vertical-align:middle; }
+    .tag.likely { background:rgba(248,113,113,0.15); color:#f87171; }
+    .tag.possible { background:rgba(251,191,36,0.12); color:#fbbf24; }
+    .tag.verified { background:rgba(0,212,170,0.12); color:#00d4aa; }
+
+    .countdown { font-size:1.3rem; font-weight:700; color:#f87171; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-nav">
+    <a href="../students-index.html">&larr; Student Plans</a>
+    <div class="nav-right">
+      <a href="../students/vivian-college-plan-2027.html">Vivian's College Plan</a>
+      <a href="vivian-eduhk-interview-2027.html">EdUHK Interview Prep</a>
+    </div>
+  </div>
+
+  <h1>Interview Prep — Vivian (Yue Yuan)</h1>
+  <p class="subtitle">PolyU BA(Hons) Scheme in Applied Social Sciences (JS3250) &middot; 18 December 2026</p>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            URGENT BANNER                                -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <div class="urgent-banner">
+    <h2>URGENT: Interview on 18 December 2026, 09:30 AM HKT</h2>
+    <p><strong>Date:</strong> 18 December 2026 (Friday)</p>
+    <p><strong>Time:</strong> 09:30 AM (Hong Kong Time, UTC+08:00)</p>
+    <p><strong>Format:</strong> Online via Zoom</p>
+    <p><strong>Programme:</strong> BA(Hons) Scheme in Applied Social Sciences (Social Work / Social Policy and Social Entrepreneurship) — JS3250</p>
+    <p><strong>Department:</strong> Applied Social Sciences (APSS), Faculty of Health and Social Sciences</p>
+    <p style="margin-top:0.8rem; font-size:0.88rem;"><em>The interview invitation only provided date, time, and Zoom format. No confirmation deadline was stated in the info received. Vivian should check her email for the full invitation with Zoom link and reply promptly to confirm attendance.</em></p>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 1: STUDENT PROFILE                   -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 1: Student Profile</h2>
+
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Name</span><span class="value">Vivian (Yue Yuan)</span></div>
+    <div class="info-item"><span class="label">School</span><span class="value">Tianjin Experimental High School, IB International Department</span></div>
+    <div class="info-item"><span class="label">Predicted IB Score</span><span class="value good">~36</span></div>
+    <div class="info-item"><span class="label">IELTS</span><span class="value good">6.0 (meets PolyU requirement)</span></div>
+    <div class="info-item"><span class="label">Application Route</span><span class="value">Non-JUPAS (International/IB Qualifications)</span></div>
+    <div class="info-item"><span class="label">Original Direction</span><span class="value">Teacher education (EdUHK dream school)</span></div>
+    <div class="info-item"><span class="label">Why This Programme</span><span class="value">Education and social work share the same root: helping people</span></div>
+    <div class="info-item"><span class="label">Language Note</span><span class="value warn">Mandarin speaker. Interview medium: English and Cantonese.</span></div>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Vivian's Three Killer Assets for This Interview</h3>
+    <p><strong>1. She already works with people, not just textbooks.</strong> She interned at WithMe Learning Centers as an English Teaching Assistant serving 100+ students. She graded papers, tutored individually, organized classroom activities, and was invited back by the General Manager. In social work terms: she has direct human service experience with diverse clients (students), under real workload, in a professional setting. Most applicants have zero people-facing work experience.</p>
+    <p><strong>2. She builds tools that increase access to knowledge.</strong> She created yueyuan.org — an independent website covering all IB Biology and Chemistry modules with weekly teaching videos. In social work terms: she identified an equity gap (not every student can afford tutoring) and built a solution that anyone can access for free. This is the mindset of social entrepreneurship: see a need, build something, make it available.</p>
+    <p><strong>3. She communicates across cultures.</strong> She represented Chinese IB students across three exchange programs — hosting Thai students, communicating with international peers at New Circle Friends, and visiting Hong Kong for cross-cultural dialogue. Social work in Hong Kong requires working with people from different backgrounds. Vivian has already done this in practice, not just in theory.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Challenges to Address</h3>
+    <p><strong>1. Cantonese.</strong> The interview medium is "English and Cantonese." Vivian speaks Mandarin and English, not Cantonese. She must handle this gracefully — see Section 2 for the strategy. Do NOT panic. The department knows Non-JUPAS applicants include mainland students. They are assessing communication skills, not language purity.</p>
+    <p><strong>2. Shifting from education to social work.</strong> Vivian's original dream was EdUHK teacher education. Interviewers may ask: "Why social work, not teaching?" The key: social work and education are not separate fields. They are two branches of the same tree — human service. Teaching is one way to help people. Social work is another. Vivian discovered through her teaching experience that some students' problems were not academic but social — family stress, peer pressure, confidence. That realization is the bridge.</p>
+    <p><strong>3. Limited knowledge of Hong Kong's social welfare system.</strong> Vivian is from Tianjin. She needs a basic understanding of HK social issues (housing, aging population, youth mental health, ethnic minorities) so she can discuss them if asked. See Section 3b.</p>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 1b: CENTRAL THESIS                   -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 1b: Central Thesis — The Interview's North Star</h2>
+
+  <div class="hero">
+    <h2>Two Principles That Guide Everything Vivian Says</h2>
+    <p>Vivian should have <strong>two core principles</strong> that she returns to throughout the group interview — in her self-introduction, in group discussion, and in any individual response. These principles connect her actual experience (teaching, building tools, cultural exchange) to what the programme trains and what the professors research.</p>
+    <p style="margin-top:0.6rem;"><strong>Every answer Vivian gives should anchor to one of these two principles.</strong> If a question doesn't naturally fit, she bridges back to one of them. This is what makes her sound like a person with a social work philosophy, not a candidate reciting prepared answers.</p>
+  </div>
+
+  <!-- THESIS 1 -->
+  <h3 style="color:#d4a84b; font-size:1.25rem; border-bottom:2px solid #d4a84b; padding-bottom:0.4rem; margin-top:2.5rem;">
+    Principle 1: "Read the Person, Not the Problem"
+  </h3>
+  <p style="font-size:1.1rem; font-style:italic; color:#e6edf3; margin:1rem 0 1.25rem;">
+    "When I was teaching, I learned that two students can have the same low score for completely different reasons. One didn't understand the material. One understood it but was dealing with something at home. If you only look at the score, you help neither. You have to read the person first."
+  </p>
+
+  <p>This principle comes directly from Vivian's experience. At WithMe, she tutored students individually and saw that academic performance was often a symptom, not the root cause. Some students lacked confidence. Some were distracted. Some were clearly intelligent but couldn't focus because of external stress. This is the core of social work practice: <strong>person-in-environment</strong>. You don't treat the symptom. You understand the whole person in their context.</p>
+
+  <div class="callout-teal">
+    <h4>The Killer Example: Teaching Protein Synthesis Through NewJeans</h4>
+    <p>Vivian noticed her students were obsessed with the Kpop group NewJeans. So she reframed DNA transcription and translation as a story about how a NewJeans song gets made — DNA as the master song sheet, mRNA as the photocopy, ribosome as the producer reading three notes at a time, each amino acid a different member walking in with their part.</p>
+    <p style="margin-bottom:0.4rem;"><strong>Why this matters for social work:</strong> She didn't just teach the material. She <em>read her students</em> — what they cared about, what language they spoke, what already existed in their minds — and she attached new knowledge to that hook. This is exactly what social workers do: meet clients where they are, use their existing strengths, and build from there. The technical term is "strengths-based practice." Vivian has been doing it without knowing the name.</p>
+    <p style="font-size:0.88rem; color:#8b949e;">Note: Vivian used this example in her EdUHK interview. For PolyU, use it differently — frame it around <strong>reading people and adapting to them</strong>, not around teaching technique. The principle is the same; the emphasis shifts.</p>
+  </div>
+
+  <!-- THESIS 2 -->
+  <h3 style="color:#d4a84b; font-size:1.25rem; border-bottom:2px solid #d4a84b; padding-bottom:0.4rem; margin-top:2.5rem;">
+    Principle 2: "Access Should Not Depend on Where You Start"
+  </h3>
+  <p style="font-size:1.1rem; font-style:italic; color:#e6edf3; margin:1rem 0 1.25rem;">
+    "I built yueyuan.org because I noticed something unfair. Some of my classmates could afford tutors, extra classes, and study materials. Others couldn't. But the IB exam doesn't care about your family income. So I put my own teaching notes and videos online, free, for anyone. I didn't want to just help one student at a time. I wanted to make the help itself accessible."
+  </p>
+
+  <p>This principle connects directly to the programme's mission: <strong>social justice and community betterment</strong>. The department's stated aim is to cultivate "humanistic values" and prepare "competent human service professionals." Vivian built a tool that addresses educational inequality — not by arguing about it, but by doing something about it. That is social entrepreneurship in action.</p>
+
+  <p>The connection to Social Policy and Social Entrepreneurship track is obvious: she already thinks like a social entrepreneur. The connection to Social Work track is deeper: she understands that systemic barriers (income, geography, language) prevent people from accessing help, and she believes in building structures that remove those barriers.</p>
+
+  <div class="callout-blue">
+    <h4>Academic Concept Mapping</h4>
+    <table>
+      <thead>
+        <tr><th>Vivian's Lived Experience</th><th>Social Work / Social Policy Concept</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Reading students as individuals, not scores</td><td>Person-in-environment perspective</td></tr>
+        <tr><td>Adapting teaching method to what students care about (NewJeans)</td><td>Strengths-based practice / client-centred approach</td></tr>
+        <tr><td>Building yueyuan.org to make knowledge free</td><td>Social entrepreneurship / community resource building</td></tr>
+        <tr><td>Seeing that some students' problems aren't academic</td><td>Biopsychosocial model / ecological systems theory</td></tr>
+        <tr><td>Cultural exchange with Thai and international students</td><td>Cross-cultural practice / cultural competence</td></tr>
+        <tr><td>WithMe internship serving 100+ diverse students</td><td>Direct human service / field practice</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout-yellow" style="border-color:#d4a84b; background:rgba(212,168,75,0.06);">
+    <h3 style="color:#d4a84b;">If Vivian Says Only One Thing</h3>
+    <p style="font-size:1.18rem; color:#f0d080; font-weight:600; line-height:1.7; margin-top:0.8rem; border-left:3px solid #d4a84b; padding-left:1rem;">
+      "I started in education because I wanted to help people learn. But teaching showed me that the problems in front of me weren't always academic. Sometimes a student can't focus because of something happening at home, or because they can't afford the same resources as others. That's when I realized: I want to understand the whole person, not just the student. And I want to build things that make help accessible to people who don't currently have it. That's social work to me."
+    </p>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 2: LOGISTICS & RULES                 -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 2: Interview Logistics &amp; Rules</h2>
+
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Date</span><span class="value">18 December 2026 (Friday)</span></div>
+    <div class="info-item"><span class="label">Time</span><span class="value">09:30 AM HKT</span></div>
+    <div class="info-item"><span class="label">Format</span><span class="value">Online via Zoom</span></div>
+    <div class="info-item"><span class="label">Duration</span><span class="value warn">About 1 hour (official PolyU Non-JUPAS page)</span></div>
+    <div class="info-item"><span class="label">Mode</span><span class="value">Group interview (face-to-face or online)</span></div>
+    <div class="info-item"><span class="label">Medium</span><span class="value warn">English AND Cantonese</span></div>
+    <div class="info-item"><span class="label">Aims (official)</span><span class="value">Assess potentials and interest in the programme; gauge understanding of public issues and interpersonal communication skills</span></div>
+    <div class="info-item"><span class="label">Source</span><span class="value"><a href="https://www.polyu.edu.hk/study/ug/admissions/non-jupas-year-1/non-jupas-year-1-interview-arrangement?page=2" target="_blank">PolyU Non-JUPAS Interview Arrangement</a></span></div>
+  </div>
+
+  <div class="callout-red">
+    <h3>Critical: The Cantonese Issue</h3>
+    <p>The official interview medium is <strong>"English and Cantonese."</strong> Vivian speaks Mandarin and English. She does NOT speak Cantonese. This is the single biggest risk in this interview.</p>
+    <p><strong>Strategy:</strong></p>
+    <ol>
+      <li><strong>Speak English with confidence.</strong> English is listed first. The professors will speak English. Use it well. This is where Vivian can shine.</li>
+      <li><strong>If Cantonese comes up, don't freeze.</strong> Say simply: "I'm more comfortable in English and Mandarin. I'm planning to learn Cantonese at PolyU." Then continue in English. Do not apologize excessively. Move on.</li>
+      <li><strong>Frame it proactively.</strong> "I see learning Cantonese as part of my professional development. Social workers need to speak the language of the people they serve. I've already shown I can adapt to new communication environments — I hosted Thai students, I worked with international peers. Cantonese is my next challenge." This shows self-awareness and growth mindset.</li>
+      <li><strong>Do NOT pretend to understand Cantonese.</strong> If a professor asks something in Cantonese and Vivian doesn't understand, she should say: "I'm sorry, I didn't catch that. Could you repeat in English?" This is better than guessing wrong.</li>
+      <li><strong>Know that mainland students ARE admitted.</strong> The programme lists both JEE (gaokao) and International Qualifications routes. Mainland students who don't speak Cantonese are admitted every year. The department expects this. The interview is about communication skills and social awareness, not Cantonese fluency.</li>
+    </ol>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Group Interview Dynamics</h3>
+    <p>This is a <strong>group interview</strong>, not individual. That means Vivian will be in a Zoom room with multiple applicants — possibly 5-10 people. The professors will observe how she interacts with others, not just how she answers alone.</p>
+    <p><strong>What they're watching for:</strong></p>
+    <ul>
+      <li><strong>Self-introduction:</strong> Can she present herself concisely and memorably? (30-60 seconds typically)</li>
+      <li><strong>Group discussion:</strong> Does she listen to others? Build on their points? Or just wait for her turn to talk?</li>
+      <li><strong>Public issue awareness:</strong> Can she discuss a social issue with nuance, not just slogans?</li>
+      <li><strong>Interpersonal communication:</strong> Is she warm? Respectful? Does she make eye contact (look at camera)?</li>
+      <li><strong>Leadership without dominance:</strong> Does she help the group move forward, or does she dominate/remain silent?</li>
+    </ul>
+    <p><strong>Group interview golden rules:</strong></p>
+    <ul>
+      <li>When responding to another applicant, <strong>reference what they said first</strong>: "Building on what [name] just mentioned about..." This shows listening.</li>
+      <li>Don't be the first to speak on every topic. <strong>Be strategic.</strong> Speak 2-3 times, each time with substance.</li>
+      <li>If someone is struggling, <strong>invite them in</strong>: "I'd be interested to hear what [name] thinks." This is social work behaviour in action.</li>
+      <li>Smile. Nod when others speak. Look at the camera. <strong>Body language matters in group interviews.</strong></li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Tech Checklist</h3>
+    <ul class="checklist">
+      <li>Zoom installed and tested (audio + video) the day before</li>
+      <li>Stable internet connection (use ethernet if possible, not just wifi)</li>
+      <li>Quiet, well-lit room (light on face, not behind)</li>
+      <li>Professional but comfortable appearance (smart casual)</li>
+      <li>ID document ready (passport or ID card with English name and photo)</li>
+      <li>Water within reach</li>
+      <li>Pen and paper for notes during group discussion</li>
+      <li>Phone fully charged as backup hotspot</li>
+    </ul>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 3: PROGRAMME DEEP DIVE               -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 3: Programme Deep Dive — JS3250</h2>
+
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Programme Code</span><span class="value">JS3250</span></div>
+    <div class="info-item"><span class="label">Faculty</span><span class="value">Health and Social Sciences</span></div>
+    <div class="info-item"><span class="label">Department</span><span class="value">Applied Social Sciences (APSS)</span></div>
+    <div class="info-item"><span class="label">Duration</span><span class="value">4 years full-time</span></div>
+    <div class="info-item"><span class="label">Intake</span><span class="value">64 (JUPAS + Non-JUPAS combined)</span></div>
+    <div class="info-item"><span class="label">Funding</span><span class="value">Government-funded (UGC)</span></div>
+    <div class="info-item"><span class="label">Co-Programme Leaders</span><span class="value">Dr Yam Kong (BSW, MSW, DSW) &amp; Dr Tam Kin Yuen Raymond (BASW, MASW, PhD)</span></div>
+    <div class="info-item"><span class="label">Official Page</span><span class="value"><a href="https://www.polyu.edu.hk/apss/study/undergraduate-programmes/bachelor-of-arts-honours-scheme-in-applied-social-sciences/" target="_blank">APSS Programme Page</a></span></div>
+  </div>
+
+  <h3>The Two Tracks</h3>
+  <table>
+    <thead>
+      <tr><th>Track</th><th>Credits</th><th>Field Credits</th><th>Professional Qualification</th><th>Career Path</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>BA(Hons) in Social Work</strong></td>
+        <td>115</td>
+        <td>15</td>
+        <td class="good">Registered Social Worker (RSW) with SWRB</td>
+        <td>Assistant Social Work Officer &rarr; Senior &rarr; Chief</td>
+      </tr>
+      <tr>
+        <td><strong>BA(Hons) in Social Policy &amp; Social Entrepreneurship</strong></td>
+        <td>112</td>
+        <td>9</td>
+        <td>No RSW registration</td>
+        <td>NGOs, think-tanks, government, social enterprises, HR, marketing</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-blue">
+    <h3>Key Programme Structure</h3>
+    <ul>
+      <li><strong>Common Year One:</strong> All students share the same first-year curriculum. Core subjects: Introduction to Psychology, Introduction to Sociology, Self Understanding &amp; Communication Skills, Introduction to Social Services in Hong Kong, The Art of Reasoning, Hong Kong Society. Students choose their track at the end of Year 1 based on: own choice + GPA + interview performance + quota.</li>
+      <li><strong>Social Work Professional Core (Year 2-4):</strong> Introduction to Social Work, Community Field Study, Generic Social Work Practice with Individuals/Families, Groups/Organizations/Communities, Social Work Practice in Mental Health, Integrative Seminar, Social Work Theory &amp; Practice (Individuals, Families, Communities).</li>
+      <li><strong>Social Science Core:</strong> Human Behaviour &amp; Social Environment, Social Structure &amp; Social Theory, Management in Human Services, Philosophy of Welfare, Social Research Methods, Social Policy, Legal Aspects of Human Services.</li>
+      <li><strong>Clinical/Field Work:</strong> Fieldwork I &amp; II (major placement in real social work settings). This is the backbone of the Social Work track.</li>
+      <li><strong>Service-Learning:</strong> 3 credits of university-required service-learning.</li>
+      <li><strong>Electives (Social Work):</strong> Family, Youth, Aging, Child Maltreatment &amp; Protection, Social Work in School Settings, Diversity &amp; Inclusion, Sustainability, Gender, Offender/Victim/Crime Prevention, Vulnerable Populations.</li>
+      <li><strong>Dual Degree (Social Policy track):</strong> Years 2-3 at University of Warsaw, Poland. Two degrees on graduation.</li>
+      <li><strong>Fast-track (Social Policy track):</strong> Combined BA + MSc in ESG and Sustainability.</li>
+      <li><strong>Secondary Major:</strong> Innovation and Entrepreneurship available for Social Policy students.</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>Career Prospects</h3>
+    <p><strong>Social Work track:</strong> Graduates register as Registered Social Workers (RSW) with the Social Workers Registration Board. Employable as Assistant Social Work Officers in NGOs, government departments (Social Welfare Department), hospitals, schools. Career progression to Social Work Officer, Senior, Chief.</p>
+    <p><strong>Social Policy track:</strong> Mid-level administrative and managerial posts in think-tanks, NGOs, government departments, social enterprises. Also human resources management, marketing, decision support in various organizations.</p>
+    <p><strong>HSBC Social Work Scholarship:</strong> 10 students from the Social Work programme receive this each year (announced Nov 2026). Shows industry recognition and financial support available.</p>
+  </div>
+
+  <!--  -->
+  <!--            SECTION 3b: HK SOCIAL ISSUES (moved)         -->
+  <!--  -->
+  <h2>Section 3b: Hong Kong Social Issues &mdash; Deep Research Briefing</h2>
+  <div class="callout-blue">
+    <h3><a href="vivian-hk-social-issues-briefing.html" style="color:#58a6ff;">Full HK Social Issues Briefing &rarr;</a></h3>
+    <p>8 major issues (housing, aging, youth mental health, child welfare, poverty, ethnic minorities, educational inequality, youth crime/fraud) with sourced facts, government agencies, politicians and their promises, 10-year policy timelines, outcomes, 24 interview Q&amp;As with plain-English explanations, and further reading links.</p>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 3c: WHAT MAKES POLYU APSS UNIQUE     -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 3c: What Makes PolyU APSS Different &mdash; Deep Research</h2>
+
+  <div class="hero">
+    <h2>PolyU APSS is ranked #1 in China and #4 in Asia for Social Work research</h2>
+    <p>According to EduRank's 2026 analysis of 10,400+ citations across 817 academic papers, PolyU's Department of Applied Social Sciences ranks <strong>#1 in China</strong> and <strong>#4 in Asia</strong> for Social Work research output (<a href="https://edurank.org/psychology/social-work/hong-kong/" target="_blank">EduRank</a>). The department also ranks <strong>#52 globally</strong> for Social Sciences in the Times Higher Education (THE) World University Rankings by Subject 2026, up from #68 in 2025 (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/polyu-apsss-social-sciences-is-ranked-no-52-in-the-world-times-higher-education/" target="_blank">PolyU announcement</a>).</p>
+    <p style="margin-bottom:0;"><strong>10 APSS scholars</strong> were named in the World's Top 2% Most-Cited Scientists 2026 list compiled by Stanford University. The department secured <strong>17 Research Grants Council (RGC) General Research Fund awards</strong> in the latest round.</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>1. The Only HK Social Work Program with a Social Entrepreneurship Track</h3>
+    <p>No other Hong Kong university offers a named <strong>Social Policy and Social Entrepreneurship</strong> track alongside Social Work. CUHK, HKU, CityU, and HKBU all offer a single BSW (Bachelor of Social Work) degree. PolyU's dual-track BA(Hons) Scheme in Applied Social Sciences is structurally unique:</p>
+    <ul>
+      <li><strong>BA(Hons) in Social Work</strong> &mdash; RSW registration, clinical practice focus</li>
+      <li><strong>BA(Hons) in Social Policy &amp; Social Entrepreneurship</strong> &mdash; social innovation, NGOs, think-tanks, policy analysis</li>
+    </ul>
+    <p>Students share a Common Year One curriculum and choose their track at the end of Year 1 based on their own preference, GPA, interview performance, and quota. <strong>No other HK university gives social work students this built-in exploration period.</strong></p>
+  </div>
+
+  <div class="callout-blue">
+    <h3>2. Dual Degree with University of Warsaw &mdash; Only One in HK Social Work</h3>
+    <p>Students in the Social Policy &amp; Social Entrepreneurship track can enroll in a <strong>4-year Dual Degree Programme</strong>: Years 1 and 4 at PolyU, Years 2 and 3 at the <strong>University of Warsaw, Poland</strong>. Graduates receive two degrees: a BA(Hons) from PolyU and a First Study Cycle (equivalent to BA) in Social and Public Policy from Warsaw. <strong>No other social work program in Hong Kong offers a dual degree with a European university.</strong> (<a href="https://www.polyu.edu.hk/study/ug/jupas/2026/js3250" target="_blank">PolyU JS3250 page</a>)</p>
+  </div>
+
+  <div class="callout-blue">
+    <h3>3. Fast-Track BA + MSc in ESG and Sustainability</h3>
+    <p>Social Policy students can apply for a <strong>combined fast-track programme</strong> earning a BA plus an MSc in ESG (Environmental, Social, and Governance) and Sustainability. This directly connects social work to the corporate sustainability world &mdash; a career path no other HK social work program offers. (<a href="https://www.polyu.edu.hk/study/ug/jupas/2026/js3250" target="_blank">PolyU JS3250 page</a>)</p>
+  </div>
+
+  <div class="callout-blue">
+    <h3>4. Secondary Major in Innovation and Entrepreneurship</h3>
+    <p>Social Policy students can add a <strong>Secondary Major in Innovation and Entrepreneurship</strong>, again connecting social science to business and startup thinking. No other HK social work program integrates entrepreneurship as a formal secondary major.</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>5. Service-Learning as a Graduation Requirement &mdash; PolyU Pioneered This in HK</h3>
+    <p>PolyU is the <strong>first university in Hong Kong</strong> to make academic Service-Learning a mandatory graduation requirement for all undergraduate students, since 2012/13. To date, <strong>37,900+ PolyU students</strong> have logged over <strong>1.51 million hours</strong> of community service. In 2024/25, over <strong>40% of PolyU undergraduates</strong> received support to undertake Service-Learning <strong>outside Hong Kong</strong> &mdash; in Rwanda (installing solar power systems for 500+ rural households), Yunnan (vision screening for children, metaverse projects for elderly), and elsewhere. (<a href="https://www.polyu.edu.hk/publications/pulse-polyu/issue/202508/spotlight-on/service-learning-empowers-students-with-social-responsibility-across-disciplines" target="_blank">PolyU Pulse article</a>; <a href="https://www.polyu.edu.hk/recent-focus/service-learning-nurtures-civically-engaged-global-talent/" target="_blank">PolyU recent focus</a>)</p>
+    <p style="margin-bottom:0;"><strong>For APSS students:</strong> Service-Learning means you don't just study social issues &mdash; you work on real community projects for academic credit, applying social work knowledge to real needs. CUHK, HKU, CityU, and HKBU do <strong>not</strong> have this as a universal graduation requirement.</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>6. Igniting Social Innovation Competition &mdash; Annual Tech + Social Science Event</h3>
+    <p>APSS runs the <strong>Igniting Social Innovation Competition</strong> annually for secondary school students, integrating <strong>AI, 360-degree cameras, and the HiVE (Hybrid Immersive Virtual Environment) facility</strong> with social science knowledge. The 2026 competition, co-organized with the Urban Renewal Authority (URA), attracted <strong>nearly 400 students from 64+ schools</strong>. The Secretary for Education of the HKSAR Government officiated at the 2025 ceremony. (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/kicking-off-the-ura-x-polyu-igniting-social-innovation-competition-2026/" target="_blank">2026 competition</a>; <a href="https://www.polyu.edu.hk/media/media-releases/2025/0830_polyu-igniting-social-innovation-competition-2025/" target="_blank">2025 media release</a>)</p>
+    <p style="margin-bottom:0;">No other HK social work department runs anything comparable. This demonstrates APSS's unique commitment to integrating <strong>technology with social science</strong> &mdash; exactly the intersection where Vivian's yueyuan.org lives.</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>7. Five Research Centres &mdash; Undergraduates Can Engage</h3>
+    <p>APSS houses five dedicated research centres, offering undergraduates exposure to active research projects (<a href="https://www.polyu.edu.hk/apss/research/research-centres/" target="_blank">APSS Research Centres page</a>):</p>
+    <table>
+      <thead>
+        <tr><th>Centre</th><th>Director</th><th>Focus</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Centre for Social Policy and Social Entrepreneurship (CSPSE)</strong></td>
+          <td>Prof. Grace SEO</td>
+          <td>Social policy analysis, social entrepreneurship, welfare system innovation</td>
+        </tr>
+        <tr>
+          <td><strong>China and Global Development Network (CGDN)</strong></td>
+          <td>Prof. Hok Bun KU</td>
+          <td>Rural development in China, migration, cross-border social issues</td>
+        </tr>
+        <tr>
+          <td><strong>Mental Health Research Centre (MHRC)</strong></td>
+          <td>Prof. Anqi QIU / Prof. Juan CHEN</td>
+          <td>Mental health, neuroimaging, community mental health services</td>
+        </tr>
+        <tr>
+          <td><strong>Professional Practice and Assessment Centre</strong></td>
+          <td>Prof. Herman LO &amp; <strong>Dr Kong YAM</strong> (Co-Programme Leader!)</td>
+          <td>Professional social work practice, fieldwork assessment, clinical training</td>
+        </tr>
+        <tr>
+          <td><strong>Yan Oi Tong Au Suet Ming Child Development Centre</strong></td>
+          <td>Prof. Sylvia CHEN</td>
+          <td>Child development, positive psychology, family welfare</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-bottom:0;"><strong>Note:</strong> Dr Yam Kong (Co-Programme Leader of JS3250) is Co-Director of the Professional Practice and Assessment Centre. This means the programme leader is directly connected to practice assessment research &mdash; the fieldwork experience is not just taught, it's researched and improved.</p>
+  </div>
+
+  <div class="callout-blue">
+    <h3>8. PReCIT &mdash; Policy Research Centre for Innovation and Technology</h3>
+    <p>Prof. Eric Chui (Head of APSS) is <strong>Co-Director of PReCIT</strong>, PolyU's Policy Research Centre for Innovation and Technology. This is a university-level research centre that bridges <strong>technology innovation with social policy</strong>. APSS is not a traditional social work department stuck in textbooks &mdash; it is actively shaping how technology intersects with social welfare, urban renewal, and community development. (<a href="https://www.polyu.edu.hk/apss/news-and-events/newsletter/" target="_blank">APSS Newsletter</a>)</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>9. Project P.A.T.H.S. &mdash; The Largest Positive Youth Development Program in HK</h3>
+    <p>Prof. Daniel T.L. Shek (Associate Vice President for Undergraduate Education at PolyU) created <strong>Project P.A.T.H.S.</strong> &mdash; a massive positive youth development program implemented in <strong>hundreds of HK secondary schools</strong>. The project builds resilience, competence, confidence, connection, character, and caring in young people. This is not a small academic study; it is a city-wide social intervention that shapes how the department thinks about youth development. The program's research fingerprint accounts for <strong>16% of APSS's total publication output</strong>.</p>
+  </div>
+
+  <div class="callout-teal">
+    <h3>10. Project Bonfire &mdash; 5-Year, JC-Funded Child Welfare Research</h3>
+    <p>Prof. Chui (Head of APSS) leads <strong>Project Bonfire</strong> (<a href="https://jcbonfire.hk/en/" target="_blank">jcbonfire.hk</a>) &mdash; a 5-year (2023&ndash;2028), JC-funded project helping children living in small group homes (residential care). This is one of the largest active child welfare research projects in Hong Kong. Undergraduates in the Social Work track may encounter this project through fieldwork placements, electives, or research assistant opportunities.</p>
+  </div>
+
+  <div class="callout-blue">
+    <h3>11. PolyU-Peking University China Social Work Research Centre</h3>
+    <p>APSS co-founded the <strong>PolyU-Peking University China Social Work Research Centre</strong> and the <strong>Lam Woo China Social Work Training and Development Fund</strong> (since 2009, supported by the Lam Woo Foundation). This partnership nurtures social work talent and advances social work education and practice across mainland China. The 13th Lam Woo Distinguished Social Work Awards were co-organized by PolyU and Peking University in March 2025. (<a href="https://www.polyu.edu.hk/apss/others/latest-news-and-achievements-of-apss-mar-2025-issue/" target="_blank">APSS Newsletter Mar 2025</a>)</p>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>12. International Collaboration Network &mdash; Expanding Rapidly</h3>
+    <p>APSS's worldwide collaborative network includes <strong>UC Berkeley, Washington University at St. Louis, University of Queensland, Griffith University, Peking University, Sun Yat-sen University, University of Chicago, Rutgers University</strong>, and as of October 2026, <strong>Yonsei University (South Korea)</strong> (new MoU signed for student exchange and joint research). Recent delegation visits and partnerships include:</p>
+    <ul>
+      <li><strong>Yonsei University MoU</strong> (Oct 2026) &mdash; student exchange, joint research (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/" target="_blank">APSS News</a>)</li>
+      <li><strong>Harbin Institute of Technology</strong> delegation (Oct 2026) &mdash; academic exchange after MoU signing</li>
+      <li><strong>Nanjing University</strong> delegation (Nov 2026) &mdash; academic and student exchange</li>
+      <li><strong>Southeast University</strong> joint symposium (Nov 2026) &mdash; Digital Transformation and Well-being</li>
+      <li><strong>CIFA Regional Symposium</strong> (Nov 2026) &mdash; APSS scholars received honours</li>
+      <li><strong>China Association for Social Work Education Annual Conference</strong> (Dec 2026, Shanghai)</li>
+      <li><strong>University of Edinburgh</strong> seminar (Oct 2026) &mdash; Scotland's "Child's House" approach to child abuse</li>
+    </ul>
+    <p style="margin-bottom:0;">The department also hosts the <strong>APSS Mid-Autumn Festival Gathering for Exchange Students</strong>, the <strong>APSS Alumni and Employers Luncheon</strong>, and <strong>Social Work Day</strong> &mdash; an active community beyond the classroom.</p>
+  </div>
+
+  <div class="callout-red">
+    <h3>13. "Strive and Rise Programme" &mdash; Government-Commissioned Research</h3>
+    <p>Prof. Chui and co-investigators (including <strong>Dr Raymond Tam</strong> and <strong>Dr Yam Kong</strong>, the two Co-Programme Leaders of JS3250) secured a <strong>HK$1.55 million government grant</strong> to evaluate the HKSAR Government's "Strive and Rise Programme" &mdash; a poverty alleviation intervention for disadvantaged youth. This means the programme leaders are not just teachers; they are <strong>actively evaluating government social policy</strong> and their research directly informs policy decisions. (<a href="https://www.polyu.edu.hk/apss/others/latest-news-and-achievements-of-apss-mar-2025-issue/" target="_blank">APSS Newsletter Mar 2025</a>)</p>
+  </div>
+
+  <h3>Comparison: PolyU vs Other HK University Social Work Programs</h3>
+  <p>Based on official programme pages, EduRank research rankings, and SWRB recognized qualifications list (<a href="https://www.swrb.org.hk/en/hk.asp" target="_blank">SWRB</a>; <a href="https://edurank.org/psychology/social-work/hong-kong/" target="_blank">EduRank</a>):</p>
+  <table>
+    <thead>
+      <tr><th>Feature</th><th>PolyU APSS</th><th>CUHK</th><th>HKU</th><th>CityU</th><th>HKBU</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Degree</strong></td>
+        <td>BA(Hons) Scheme in Applied Social Sciences</td>
+        <td>BSW</td>
+        <td>BSW</td>
+        <td>BSocSc Social Work</td>
+        <td>BSW (Hons)</td>
+      </tr>
+      <tr>
+        <td><strong>Tracks/Majors</strong></td>
+        <td class="good">2: Social Work + Social Policy &amp; Social Entrepreneurship</td>
+        <td>1: Social Work only</td>
+        <td>1: Social Work only</td>
+        <td>1: Social Work only</td>
+        <td>1: Social Work only</td>
+      </tr>
+      <tr>
+        <td><strong>Social Entrepreneurship option</strong></td>
+        <td class="good">Yes (unique in HK)</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+      </tr>
+      <tr>
+        <td><strong>Dual Degree (overseas)</strong></td>
+        <td class="good">Yes (University of Warsaw, Poland)</td>
+        <td class="bad">No (but overseas placement allowed)</td>
+        <td class="bad">No (but overseas placement allowed)</td>
+        <td class="bad">No (but overseas placement allowed)</td>
+        <td class="bad">No</td>
+      </tr>
+      <tr>
+        <td><strong>Fast-track BA+MSc</strong></td>
+        <td class="good">Yes (ESG &amp; Sustainability)</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+      </tr>
+      <tr>
+        <td><strong>Secondary Major option</strong></td>
+        <td class="good">Yes (Innovation &amp; Entrepreneurship)</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+      </tr>
+      <tr>
+        <td><strong>Common Year 1 (explore before choosing)</strong></td>
+        <td class="good">Yes (choose track at end of Year 1)</td>
+        <td>Direct admission to BSW</td>
+        <td>Direct admission to BSW from Year 1</td>
+        <td>Gateway Education in Year 1</td>
+        <td>Direct admission</td>
+      </tr>
+      <tr>
+        <td><strong>Service-Learning mandatory</strong></td>
+        <td class="good">Yes (university-wide, since 2012; 40%+ overseas)</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+      </tr>
+      <tr>
+        <td><strong>HiVE / VR / AI tech integration</strong></td>
+        <td class="good">Yes (HiVE facility, Igniting Social Innovation Competition, PReCIT)</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+        <td class="bad">No</td>
+      </tr>
+      <tr>
+        <td><strong>Fieldwork placements</strong></td>
+        <td>2 placements (15 credits)</td>
+        <td>2 placements (one-to-one supervision, overseas allowed)</td>
+        <td>2 placements (10-week summer block + final year, overseas allowed)</td>
+        <td>2 placements (overseas allowed)</td>
+        <td>2 placements</td>
+      </tr>
+      <tr>
+        <td><strong>RSW registration</strong></td>
+        <td class="good">Yes (Social Work track)</td>
+        <td class="good">Yes</td>
+        <td class="good">Yes</td>
+        <td class="good">Yes</td>
+        <td class="good">Yes</td>
+      </tr>
+      <tr>
+        <td><strong>Research rank (EduRank 2026)</strong></td>
+        <td class="good">#1 in China, #4 in Asia</td>
+        <td class="warn">#2 in China, #5 in Asia</td>
+        <td class="warn">#3 in China, #8 in Asia</td>
+        <td class="warn">#4 in China, #9 in Asia</td>
+        <td>#7 in China, #14 in Asia</td>
+      </tr>
+      <tr>
+        <td><strong>Top 2% cited scientists</strong></td>
+        <td class="good">10 scholars</td>
+        <td>Not reported</td>
+        <td>Not reported</td>
+        <td>Not reported</td>
+        <td>Not reported</td>
+      </tr>
+      <tr>
+        <td><strong>THE Social Sciences rank 2026</strong></td>
+        <td class="good">#52 globally (up from #68)</td>
+        <td>Varies</td>
+        <td>Varies</td>
+        <td>Varies</td>
+        <td>Not ranked separately</td>
+      </tr>
+      <tr>
+        <td><strong>HSBC Social Work Scholarship</strong></td>
+        <td class="good">Yes (10 students/year)</td>
+        <td>Not reported</td>
+        <td>Not reported</td>
+        <td>Not reported</td>
+        <td>Not reported</td>
+      </tr>
+      <tr>
+        <td><strong>Intake (approx.)</strong></td>
+        <td>64</td>
+        <td>~similar</td>
+        <td>35</td>
+        <td>54</td>
+        <td>Smaller</td>
+      </tr>
+      <tr>
+        <td><strong>Interview medium</strong></td>
+        <td class="warn">English AND Cantonese</td>
+        <td>Cantonese/English</td>
+        <td>English</td>
+        <td>English/Cantonese</td>
+        <td>Cantonese/English</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout-blue">
+    <h3>Sources for Comparison</h3>
+    <ul>
+      <li><a href="https://www.polyu.edu.hk/study/ug/jupas/2026/js3250" target="_blank">PolyU JS3250 Programme Page</a></li>
+      <li><a href="https://admission.cuhk.edu.hk/programme/sowkn/" target="_blank">CUHK Social Work Admissions</a></li>
+      <li><a href="https://www.socialwork.hku.hk/bsw/" target="_blank">HKU BSW Programme</a> &middot; <a href="https://admissions.hku.hk/programmes/undergraduate-programmes/bachelor-of-social-work" target="_blank">HKU BSW Admissions</a></li>
+      <li><a href="https://www.cityu.edu.hk/admo/programmes/bsocsc-social-work" target="_blank">CityU BSocSc Social Work</a> &middot; <a href="https://ssweb.cityu.edu.hk/en/bachelor-social-sciences-social-work-bsssw-programme" target="_blank">CityU Department Page</a></li>
+      <li><a href="https://www.swrb.org.hk/en/hk.asp" target="_blank">HK Social Workers Registration Board &mdash; Recognized Qualifications</a></li>
+      <li><a href="https://edurank.org/psychology/social-work/hong-kong/" target="_blank">EduRank: Best Universities for Social Work in Hong Kong</a></li>
+    </ul>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Recent APSS News &amp; Press Releases (2025-2026)</h3>
+    <p>These are verifiable recent achievements that show the department is rising fast. Vivian can reference 1-2 of these if asked "Why PolyU?" or "How do you know this programme is good?"</p>
+    <ul>
+      <li><strong>Dec 2026:</strong> APSS scholars received honours at the CIFA Regional Symposium (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/apss-scholars-share-insights-and-receive-honours-at-the-cifa-regional-symposium-2026/" target="_blank">link</a>)</li>
+      <li><strong>Dec 2026:</strong> APSS scholars and alumni convened at the China Association for Social Work Education Annual Conference in Shanghai (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/apss-scholars-and-alumni-convene-in-shanghai-for-the-2026-china-association/" target="_blank">link</a>)</li>
+      <li><strong>Nov 2026:</strong> 10 APSS students awarded HSBC Social Work Scholarship (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/ten-apss-students-awarded-the-202526-hsbc-social-work-scholarship/" target="_blank">link</a>)</li>
+      <li><strong>Nov 2026:</strong> APSS co-hosted PolyU-SEU Joint Symposium on Digital Transformation and Well-being (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/apss-co-hosts-polyu-seu-joint-exchange-and-research-symposium/" target="_blank">link</a>)</li>
+      <li><strong>Nov 2026:</strong> Welcomed Nanjing University delegation for academic and student exchange (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/apss-welcomes-delegation-from-nanjing-university-to-strengthen-academic-and-student-exchange/" target="_blank">link</a>)</li>
+      <li><strong>Oct 2026:</strong> Signed MoU with Yonsei University (South Korea) for student exchange and joint research</li>
+      <li><strong>Oct 2026:</strong> Welcomed Harbin Institute of Technology delegation</li>
+      <li><strong>Oct 2026:</strong> Hosted University of Edinburgh seminar on child abuse response</li>
+      <li><strong>Sep 2026:</strong> Prof. Eric Chui awarded Medal of Honour by HKSAR Government (<a href="https://www.polyu.edu.hk/apss/news-and-events/newsletter/" target="_blank">APSS Newsletter Sep 2026</a>)</li>
+      <li><strong>Jan 2026:</strong> APSS Social Sciences ranked #52 globally by THE (up from #68) (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/polyu-apsss-social-sciences-is-ranked-no-52-in-the-world-times-higher-education/" target="_blank">link</a>)</li>
+      <li><strong>2026:</strong> 10 APSS scholars named in World's Top 2% Most-Cited Scientists (Stanford)</li>
+      <li><strong>2026:</strong> 17 RGC General Research Fund awards secured</li>
+      <li><strong>2026:</strong> Social Work Fieldwork Coordinating Team won Faculty Teaching Award</li>
+      <li><strong>May 2026:</strong> URA x PolyU Igniting Social Innovation Competition 2026 launched (nearly 400 students, 64+ schools) (<a href="https://www.polyu.edu.hk/apss/news-and-events/news/2026/kicking-off-the-ura-x-polyu-igniting-social-innovation-competition-2026/" target="_blank">link</a>)</li>
+      <li><strong>Aug 2025:</strong> Igniting Social Innovation Competition 2025 (180+ students, 22 schools; Secretary for Education officiated) (<a href="https://www.polyu.edu.hk/media/media-releases/2025/0830_polyu-igniting-social-innovation-competition-2025/" target="_blank">link</a>)</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>What an Undergraduate Can Actually Do at PolyU APSS That's Different</h3>
+    <p>These are concrete, verifiable things a PolyU social work/social policy student can do that students at other HK universities generally cannot:</p>
+    <ol>
+      <li><strong>Choose between Social Work and Social Policy &amp; Social Entrepreneurship after a full year of exploration</strong> &mdash; no other HK university gives you this flexibility within a social work scheme.</li>
+      <li><strong>Study for two years at the University of Warsaw</strong> and graduate with two degrees (Social Policy track only).</li>
+      <li><strong>Fast-track to an MSc in ESG and Sustainability</strong> &mdash; connecting social work to the corporate sustainability world.</li>
+      <li><strong>Add a Secondary Major in Innovation and Entrepreneurship</strong> while completing the social policy degree.</li>
+      <li><strong>Participate in mandatory Service-Learning for academic credit</strong>, potentially overseas (Rwanda, Yunnan, etc.) &mdash; applying social work knowledge to community development in a structured, university-supported way.</li>
+      <li><strong>Use the HiVE (Hybrid Immersive Virtual Environment) facility</strong> &mdash; immersive VR technology for understanding social issues, used in the Igniting Social Innovation Competition and in coursework.</li>
+      <li><strong>Compete in or help organize the annual Igniting Social Innovation Competition</strong> &mdash; APSS students serve as mentors to secondary school teams, gaining leadership and facilitation experience.</li>
+      <li><strong>Be taught by professors who are actively evaluating government policy</strong> &mdash; the two Co-Programme Leaders (Dr Tam and Dr Yam) are co-investigators on the HK$1.55M "Strive and Rise Programme" evaluation. Their teaching is informed by real, current policy research.</li>
+      <li><strong>Benefit from the Social Work Fieldwork Coordinating Team</strong> that won the Faculty Teaching Award &mdash; fieldwork is not just a requirement, it's a researched and award-winning part of the programme.</li>
+      <li><strong>Apply for the HSBC Social Work Scholarship</strong> &mdash; 10 awards per year specifically for PolyU Social Work students.</li>
+      <li><strong>Access exchange opportunities through APSS's expanding network</strong> &mdash; Yonsei University (Korea), Peking University, Nanjing University, Southeast University, Harbin Institute of Technology, plus university-wide exchange partners.</li>
+      <li><strong>Participate in research centre activities</strong> &mdash; the five APSS research centres host seminars, workshops, and may offer research assistant opportunities for undergraduates. The department states: "Research is integral to our Department and students are offered to engage in numerous hands-on research exposures." (<a href="https://research.polyu.edu.hk/en/organisations/department-of-applied-social-sciences/" target="_blank">PolyU Scholars Hub</a>)</li>
+    </ol>
+  </div>
+
+  <div class="callout-red">
+    <h3>How Vivian Can Use This in the Interview</h3>
+    <p style="color:#ff9999;"><strong>IMPORTANT &mdash; Idea Mirroring Rule Still Applies:</strong> Vivian should NOT recite these facts like a brochure. She should reference 1-2 features naturally, connecting them to her own experience. The professors know their own programme. What impresses them is when a student has done genuine research and connects it to who they are.</p>
+    <p><strong>If asked "Why PolyU?":</strong> "I noticed that PolyU gives students a full year to explore before choosing between Social Work and Social Policy. That matters to me because I'm coming from education and I want to make sure I find the right fit. I also saw that the department integrates technology with social science &mdash; the Igniting Social Innovation Competition uses AI and immersive VR to help students understand social issues. That's exactly the kind of thing I've been doing with yueyuan.org, using technology to make help accessible."</p>
+    <p><strong>If asked "What makes this programme different?":</strong> "I think it's the combination of practice and innovation. The Service-Learning requirement means every student has to apply what they learn in real communities. And the Social Policy track's dual degree with Warsaw or the fast-track to ESG &mdash; those aren't things I've seen at other universities. It shows the department thinks about social work as something that connects to policy, to business, to technology, not just clinical practice."</p>
+    <p><strong>If asked about research:</strong> "I read that Dr. Tam and Dr. Yam are evaluating the government's Strive and Rise Programme &mdash; that's real policy research, not just textbook learning. It means the people teaching me are actually shaping how Hong Kong thinks about poverty and youth development. That's the kind of environment I want to be in."</p>
+  </div>
+
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 4: ADMISSION CONTEXT                 -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 4: Admission Context</h2>
+
+  <div class="info-grid">
+    <div class="info-item"><span class="label">Vivian's IB Score</span><span class="value good">~36</span></div>
+    <div class="info-item"><span class="label">PolyU Competitive IB Range</span><span class="value good">~33-34 (general)</span></div>
+    <div class="info-item"><span class="label">Buffer</span><span class="value good">+2 to +3 above competitive</span></div>
+    <div class="info-item"><span class="label">Band A Competition (JUPAS)</span><span class="value warn">10.3:1 (524 applicants, 51 offers, 2026)</span></div>
+    <div class="info-item"><span class="label">Intake</span><span class="value">64 total (JUPAS + Non-JUPAS)</span></div>
+    <div class="info-item"><span class="label">Selection Criterion</span><span class="value">Best 5 subjects. Interview weighted significantly.</span></div>
+  </div>
+
+  <p>Vivian's IB ~36 puts her comfortably above the PolyU competitive range. For Non-JUPAS/International applicants, the interview is a <strong>major deciding factor</strong> — the programme explicitly lists "interview performance" as one of the criteria for admission and for track selection. This means Vivian's performance on Dec 18 can make or break the offer, regardless of her IB score.</p>
+
+  <p><strong>Key insight:</strong> Social work programmes weigh character, warmth, communication, and social awareness more heavily than pure academics. A perfect-score applicant who shows no empathy will be rejected. An applicant with a slightly lower score who demonstrates genuine understanding of people and social issues will be preferred. <strong>Vivian's real human service experience is her biggest advantage.</strong></p>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 5: FACULTY INTELLIGENCE              -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 5: Faculty Intelligence</h2>
+  <p>The interview is a group format, so the panel will likely include 1-3 professors or instructors. Based on the department structure, the most likely interviewers are the co-programme leaders and possibly instructors who teach the common Year 1 subjects.</p>
+
+  <!-- Faculty 1: Dr Raymond TAM -->
+  <div class="faculty-card">
+    <div class="fname">Dr Raymond TAM (Tam Kin Yuen) <span class="ftitle">Associate Head &amp; Senior Lecturer</span> <span class="tag likely">Most likely interviewer</span></div>
+    <div class="farea"><strong>Role:</strong> Co-Programme Leader of JS3250 (Social Policy &amp; Social Entrepreneurship focus)</div>
+    <div class="fcontact">Email: kin.yuen.tam@polyu.edu.hk &middot; Room: EF717 &middot; <a href="https://www.polyu.edu.hk/apss/people/academic-staff/dr-tam-kin-yuen/" target="_blank">Profile</a></div>
+    <div class="fnote">
+      <strong>Background:</strong> PhD, MASW, and BASW — all from Hong Kong universities (PolyU and CityU). Hong Kong local. Senior Lecturer (teaching-focused, not research-focused). This means he spends more time with students and is deeply involved in undergraduate education.
+    </div>
+    <div class="fnote">
+      <strong>Research:</strong> Men and masculinities, sexual violence, social innovation. Teaches: Men and Masculinity in Hong Kong, Understanding Diversity, Social Policy Analysis and Social Accountability, Gender/Social Policy/Social Development.
+    </div>
+    <div class="fnote">
+      <strong>Community roles:</strong> Member of Association Concerning Sexual Violence Against Women, Caritas Tsuen Wan Community Centre Advisory Committee, Policy Research and Advocacy Standing Committee of HKCSS.
+    </div>
+    <div class="fnote" style="border-left:3px solid #00d4aa; padding-left:0.8rem; background:rgba(0,212,170,0.06);">
+      <strong>WHY HE WILL LOVE VIVIAN:</strong> He teaches "Understanding Diversity" and "Social Innovation." Vivian's yueyuan.org is literally social innovation — she used technology to solve an educational access problem. Her cultural exchange experience (three programs across different countries) shows she understands diversity firsthand. If Vivian mentions building a free teaching platform because some students couldn't afford help, Dr. Tam will hear social innovation + addressing inequality. That is his field.
+    </div>
+  </div>
+
+  <!-- Faculty 2: Dr Yam Kong -->
+  <div class="faculty-card">
+    <div class="fname">Dr Yam Kong <span class="ftitle">Co-Programme Leader</span> <span class="tag likely">Likely interviewer</span></div>
+    <div class="farea"><strong>Role:</strong> Co-Programme Leader of JS3250 (Social Work focus, given DSW qualification)</div>
+    <div class="fcontact">Qualifications: BSW, MSW, DSW (Doctor of Social Work — professional doctorate, practice-focused)</div>
+    <div class="fnote">
+      <strong>Background:</strong> Doctor of Social Work (DSW) — this is a professional practice doctorate, not a PhD. This signals a practitioner-scholar: someone who has extensive field experience as a social worker and now teaches. Likely deeply connected to the social work profession in Hong Kong.
+    </div>
+    <div class="fnote">
+      <strong>Note:</strong> Dr Yam Kong's profile was not individually listed on the APSS academic staff page (may be recently appointed or listed under a different name format). His name in Chinese is <strong>任刚</strong> (Ren Gang in Mandarin, Yam Kong in Cantonese). The DSW qualification suggests extensive clinical social work experience.
+    </div>
+    <div class="fnote" style="border-left:3px solid #00d4aa; padding-left:0.8rem; background:rgba(0,212,170,0.06);">
+      <strong>WHY HE WILL LOVE VIVIAN:</strong> As a DSW (practice doctorate), Dr. Yam values <strong>real practice experience</strong> over theoretical knowledge. Vivian's WithMe internship — actually working with 100+ students in a real education business — is exactly the kind of hands-on experience he would respect. Vivian should emphasize that she has worked directly with people, not just studied about them.
+    </div>
+  </div>
+
+  <!-- Faculty 3: Prof. Eric CHUI -->
+  <div class="faculty-card">
+    <div class="fname">Prof. Eric CHUI (Chui Wing Hong) <span class="ftitle">Head of APSS, Chair Professor of Social Work and Criminology</span> <span class="tag possible">Possible (may not attend group interviews)</span></div>
+    <div class="farea"><strong>Research:</strong> Youth studies, social work, criminology and criminal justice</div>
+    <div class="fcontact">Email: wing-hong.chui@polyu.edu.hk &middot; Room: HJ403 &middot; <a href="https://www.polyu.edu.hk/apss/people/academic-staff/prof-chui-wing-hong-eric/" target="_blank">Profile</a></div>
+    <div class="fnote">
+      <strong>Background:</strong> BSW from HKU, MPhil and PhD from University of Cambridge. Former Dean of Students at CityU, former Associate Dean (Undergraduate Education) at HKU Faculty of Social Sciences. Head of Department since joining PolyU. Co-Director of PReCIT (Policy Research Centre for Innovation and Technology). Associate Director of RCESGA (Research Centre for ESG Advancement).
+    </div>
+    <div class="fnote">
+      <strong>Research focus:</strong> Youth studies, young offenders, child protection, gambling behaviour. Principal Investigator of <strong>Project Bonfire</strong> (JC-funded, 5-year, 2023-2028) — helping children living in small group homes (residential care). Member of Commission on Children (HKSAR), Release under Supervision Board, Mental Health Review Tribunal.
+    </div>
+    <div class="fnote">
+      <strong>Community engagement:</strong> Highly active in public service. Editorial board of SSCI journals (Child &amp; Family Social Work, International Journal of Offender Therapy, Children and Youth Services Review). Series Editor of Routledge Studies in Crime and Justice in Asia and the Global South.
+    </div>
+    <div class="fnote" style="border-left:3px solid #00d4aa; padding-left:0.8rem; background:rgba(0,212,170,0.06);">
+      <strong>WHY HE WILL LOVE VIVIAN:</strong> Prof. Chui's research focuses on youth — particularly vulnerable youth in institutions. Vivian's experience at WithMe (working with students from different backgrounds, some of whom clearly faced non-academic challenges) connects to his interests. If Vivian mentions noticing that some students' academic problems had deeper social roots, she is touching on his research territory. Also, Prof. Chui served on the HK Social Workers Registration Board for nearly a decade — he cares deeply about who becomes a registered social worker.
+    </div>
+  </div>
+
+  <!-- Faculty 4: Prof. Daniel SHEK -->
+  <div class="faculty-card">
+    <div class="fname">Prof. Daniel T.L. SHEK <span class="ftitle">AVP(Undergraduate PolyU), Dean(CUS) &amp; Chair Professor</span> <span class="tag possible">Possible (senior, may not attend)</span></div>
+    <div class="farea"><strong>Research:</strong> Positive youth development, adolescent development, family processes, Project P.A.T.H.S.</div>
+    <div class="fcontact">Email: daniel.shek@polyu.edu.hk &middot; Room: HJ407</div>
+    <div class="fnote">
+      <strong>Background:</strong> Associate Vice President for Undergraduate Education (poly-wide) and Dean of the College of Undergraduate Studies. Profoundly influential in HK youth development research. Creator of Project P.A.T.H.S. — a massive positive youth development program implemented in hundreds of HK secondary schools.
+    </div>
+    <div class="fnote">
+      <strong>Why he matters:</strong> Even if he doesn't attend the interview, his philosophy shapes the department. Project P.A.T.H.S. focuses on building resilience, competence, confidence, connection, character, and caring in young people. If Vivian can reflect these values, she aligns with the department's DNA.
+    </div>
+  </div>
+
+  <div class="callout-teal">
+    <h4>Summary: Who's Most Likely on the Panel</h4>
+    <p>For a Non-JUPAS group interview in December, the most likely panel includes:</p>
+    <ul>
+      <li><strong>Dr Raymond TAM</strong> — Co-Programme Leader, teaches Social Policy track. Most likely to lead the interview.</li>
+      <li><strong>Dr Yam Kong</strong> — Co-Programme Leader, Social Work focus. Likely if Social Work applicants are being assessed.</li>
+      <li><strong>Possibly an instructor</strong> — Several instructors (Dr Chak Yammy, Miss Cheng Mabel, Dr Ho Wynants, Dr Wan Jinhan) teach Year 1 common subjects and may assist with group interviews.</li>
+    </ul>
+    <p>Prof. Chui (Head) and Prof. Shek (AVP) are less likely to attend group interviews personally, but their research areas shape the questions.</p>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 5b: IDEA MIRRORING                   -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 5b: Idea Mirroring — Speak Their Language Without Using Their Words</h2>
+
+  <div class="callout-red">
+    <h3>The Golden Rule: NEVER quote a professor's terminology back at them.</h3>
+    <p>If Dr. Tam researches "social innovation," Vivian should NOT say "I'm interested in social innovation." She should describe what she did (built a free teaching platform) in her own words. Dr. Tam will hear the alignment because that's how his brain works. Vivian sounds like a person with lived experience, not a coached candidate.</p>
+    <p><strong>Test:</strong> Would Vivian use this phrase in normal conversation with her friends? If not, don't use it.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Professor's Concept</th><th>Vivian's Own Words (USE THESE)</th><th>What NOT to Say</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Dr. Tam:</strong> Social innovation</td>
+        <td>"I built yueyuan.org because I saw a gap — some students couldn't afford tutoring, so I put my teaching online for free."</td>
+        <td>"I'm interested in social innovation and social entrepreneurship."</td>
+      </tr>
+      <tr>
+        <td><strong>Dr. Tam:</strong> Understanding diversity</td>
+        <td>"When I hosted Thai students and worked with international peers, I learned that communication isn't just about language. It's about understanding what the other person values."</td>
+        <td>"I have cross-cultural competence and understand diversity issues."</td>
+      </tr>
+      <tr>
+        <td><strong>Dr. Yam:</strong> Clinical social work practice</td>
+        <td>"At WithMe, I had one student who kept failing. I sat with him and realized he wasn't struggling with English — he was scared of getting things wrong. I started praising his effort, not his answers. He improved."</td>
+        <td>"I have experience in direct social work practice with vulnerable populations."</td>
+      </tr>
+      <tr>
+        <td><strong>Prof. Chui:</strong> Youth at risk / child protection</td>
+        <td>"Some of the students I tutored were clearly bright, but they couldn't focus. I started wondering what was happening outside the classroom. That's actually what made me think beyond teaching."</td>
+        <td>"I'm concerned about youth at risk and child welfare issues in Hong Kong."</td>
+      </tr>
+      <tr>
+        <td><strong>Prof. Shek:</strong> Positive youth development / resilience</td>
+        <td>"The teaching method I used with NewJeans — it worked because it gave students confidence. They felt smart because they understood something through something they already loved. Confidence came first, then the grades followed."</td>
+        <td>"I believe in strength-based positive youth development approaches."</td>
+      </tr>
+      <tr>
+        <td><strong>Department:</strong> Humanistic values</td>
+        <td>"I think the best way to help someone is to first understand them as a person, not as a case."</td>
+        <td>"I hold strong humanistic values and am committed to the betterment of society."</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 5c: DIGITAL TOOLS                    -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 5c: Department Resources to Reference</h2>
+  <div class="callout-yellow">
+    <h3>Visit, Don't Memorize</h3>
+    <p>Vivian should look at these resources before the interview so she can reference them naturally. She should NOT memorize specific details or quote them verbatim.</p>
+    <ul>
+      <li><strong><a href="https://www.polyu.edu.hk/apss/" target="_blank">APSS Department Homepage</a></strong> — Read the "What's New" section. Note the recent news: PolyU-SEU Joint Symposium on Digital Transformation and Well-being (Nov 2026), HSBC Social Work Scholarship (Nov 2026), Nanjing University delegation (Nov 2026).</li>
+      <li><strong><a href="https://www.polyu.edu.hk/apss/study/undergraduate-programmes/bachelor-of-arts-honours-scheme-in-applied-social-sciences/" target="_blank">Programme Introduction Page</a></strong> — Understand the two tracks, curriculum structure, and what makes this programme distinctive.</li>
+      <li><strong><a href="https://www.polyu.edu.hk/apss/study/undergraduate-programmes/bachelor-of-arts-honours-scheme-in-applied-social-sciences/curriculum/" target="_blank">Curriculum Page</a></strong> — Know the Year 1 common subjects (Psychology, Sociology, Social Services in HK, Art of Reasoning, Hong Kong Society). These are what she'll actually study first.</li>
+      <li><strong><a href="https://www.youtube.com/watch?v=ZPLBA_ZGdZo" target="_blank">APSS Programme Video</a></strong> — Official YouTube video about the undergraduate programmes. Watch for tone and messaging.</li>
+      <li><strong><a href="https://jcbonfire.hk/en/" target="_blank">Project Bonfire</a></strong> &mdash; Prof. Chui's major project. Helps children in small group homes. Don't memorize details, but know it exists and what it does at a high level.</li>
+      <li><strong><a href="https://www.polyu.edu.hk/apss/research/research-centres/" target="_blank">APSS Research Centres</a></strong> &mdash; Know the five centres, especially the Centre for Social Policy and Social Entrepreneurship (unique to PolyU) and the Professional Practice and Assessment Centre (co-directed by Dr Yam Kong, the Co-Programme Leader).</li>
+      <li><strong><a href="https://www.polyu.edu.hk/apss/news-and-events/news/" target="_blank">APSS News Page</a></strong> &mdash; Scan the latest 5-6 news items. Note: THE ranking #52 (Jan 2026), HSBC Scholarships (Nov 2026), Yonsei MoU (Oct 2026), Igniting Social Innovation Competition (May 2026).</li>
+      <li><strong><a href="https://research.polyu.edu.hk/en/organisations/department-of-applied-social-sciences/" target="_blank">PolyU Scholars Hub &mdash; APSS</a></strong> &mdash; The department's research profile. Note: 72 researchers, 4,174 publications, 10 scholars in World's Top 2% Most-Cited Scientists. Shows the department's research strength.</li>
+      <li><strong><a href="https://edurank.org/psychology/social-work/hong-kong/" target="_blank">EduRank: Social Work in Hong Kong</a></strong> &mdash; PolyU is ranked #1 in China, #4 in Asia for Social Work research. Don't quote the ranking, but know it exists for your own confidence.</li>
+    </ul>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 6: INTERVIEW FORMAT                   -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 6: Interview Format &amp; Assessment Dimensions</h2>
+
+  <div class="callout-blue">
+    <h3>Official Format (from PolyU Non-JUPAS Interview Arrangement Page)</h3>
+    <table>
+      <tbody>
+        <tr><td><strong>Aims</strong></td><td>To assess applicants' potentials and interest in the programme and to gauge their understanding of public issues and interpersonal communication skills.</td></tr>
+        <tr><td><strong>Date</strong></td><td>In early December 2026 and mid-March 2027 (Tentatively)</td></tr>
+        <tr><td><strong>Duration</strong></td><td>About 1 hour</td></tr>
+        <tr><td><strong>Medium</strong></td><td>English and Cantonese</td></tr>
+        <tr><td><strong>Mode</strong></td><td>Group interview (face-to-face or online)</td></tr>
+        <tr><td><strong>Remarks</strong></td><td>Suitable applicants may be invited to attend an interview.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout-teal">
+    <h3>What a Group Interview Looks Like</h3>
+    <p>Based on PolyU's group interview format for applied social sciences and Chinese student reports:</p>
+    <ol>
+      <li><strong>Self-introduction round (5-10 min):</strong> Each applicant introduces themselves — name, school, why interested in the programme. Keep it short and memorable. Vivian should include one specific thing that makes her different.</li>
+      <li><strong>Group discussion of a social issue (20-30 min):</strong> Professors present a topic or question. Applicants discuss as a group while professors observe. Topics may include: aging population, youth mental health, housing, educational inequality, or a scenario (e.g., "If you were a social worker and a client refused help, what would you do?").</li>
+      <li><strong>Follow-up questions (10-15 min):</strong> Professors may ask individual applicants direct questions based on what they said or didn't say during the discussion.</li>
+      <li><strong>Applicant questions (5 min):</strong> Brief opportunity to ask about the programme. Have one question ready.</li>
+    </ol>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>Assessment Dimensions (inferred from interview aims)</h3>
+    <table>
+      <thead><tr><th>Dimension</th><th>What They're Looking For</th><th>How Vivian Shows It</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Interest in the programme</strong></td><td>Genuine understanding of what social work / social policy is, not just "I want to help people"</td><td>Connect her teaching experience to social work. Show she understands the difference between the two tracks.</td></tr>
+        <tr><td><strong>Potential for the field</strong></td><td>Warmth, empathy, self-awareness, ability to handle ambiguity</td><td>Share the story of reading a student's real problem behind low scores. Show she notices people, not just tasks.</td></tr>
+        <tr><td><strong>Understanding of public issues</strong></td><td>Awareness of HK social issues. Nuanced thinking, not ideological.</td><td>Reference specific issues (educational inequality, youth mental health) with personal connection. Avoid sweeping statements.</td></tr>
+        <tr><td><strong>Interpersonal communication</strong></td><td>Listening, responding to others, contributing without dominating</td><td>In group discussion: reference other applicants' points, invite quiet members in, disagree respectfully if needed.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 7: KNOWN QUESTIONS                   -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 7: Known &amp; Anticipated Questions</h2>
+
+  <div class="callout-red">
+    <h3>Undergraduate vs Postgraduate Caveat</h3>
+    <p>Most online interview question banks are for <strong>postgraduate</strong> social work admissions (MSW). Undergraduate interviews are simpler and more about character, motivation, and communication. Do NOT prepare for MSW-level questions about clinical practice models or advanced theory. Focus on: who you are, why social work, what you've done, and how you think about social issues.</p>
+  </div>
+
+  <h3>Question Bank by Category</h3>
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Typical Questions</th><th>Vivian's Key</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Self-introduction</strong></td>
+        <td>"Tell us about yourself." / "Why do you want to study Applied Social Sciences?"</td>
+        <td>Bridge from teaching to social work. One specific story.</td>
+      </tr>
+      <tr>
+        <td><strong>Motivation</strong></td>
+        <td>"Why social work, not teaching?" / "Why PolyU?" / "Social Work or Social Policy track?"</td>
+        <td>Realization that some problems aren't academic. PolyU's practical focus + HK social services context.</td>
+      </tr>
+      <tr>
+        <td><strong>Experience</strong></td>
+        <td>"Tell us about a time you helped someone." / "What did you learn from your internship?"</td>
+        <td>WithMe story: student whose problem wasn't academic. yueyuan.org: building accessible help.</td>
+      </tr>
+      <tr>
+        <td><strong>Social issue discussion</strong></td>
+        <td>"What do you think about HK's aging population?" / "Discuss a social issue you care about." / "Should the government do more about housing?"</td>
+        <td>Pick educational inequality — it's her lived experience. Or youth mental health from WithMe observation.</td>
+      </tr>
+      <tr>
+        <td><strong>Scenario / ethics</strong></td>
+        <td>"If a client refused your help, what would you do?" / "What would you do if you saw a child being mistreated?"</td>
+        <td>Client-centred: respect their autonomy, understand why they refuse, build trust first. Don't force.</td>
+      </tr>
+      <tr>
+        <td><strong>Self-awareness</strong></td>
+        <td>"What are your weaknesses?" / "How do you handle stress?" / "How do you work in a team?"</td>
+        <td>Cantonese is a real weakness — own it. Stress: she runs yueyuan.org while studying. Team: cultural exchange programs.</td>
+      </tr>
+      <tr>
+        <td><strong>Future vision</strong></td>
+        <td>"What do you want to do after graduation?" / "Where do you see yourself in 10 years?"</td>
+        <td>Work in the field first (RSW if Social Work track). Understand real problems before trying to solve them at scale.</td>
+      </tr>
+      <tr>
+        <td><strong>Language/cultural</strong></td>
+        <td>"You don't speak Cantonese — how will you manage?" / "How will you adapt to Hong Kong?"</td>
+        <td>Frame as professional development, not a barrier. She's already adapted to cross-cultural settings.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 8: SUGGESTED ANSWERS                 -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 8: Suggested Answers</h2>
+  <p style="color:#f87171; font-weight:600;">ADAPT NATURALLY, DO NOT MEMORIZE. These are guides to structure, not scripts to recite. In a group interview, your answers may be shorter and more conversational than these scripts suggest.</p>
+
+  <!-- Q1 -->
+  <div class="qa-block">
+    <div class="question">Q1. "Tell us about yourself" / Self-introduction (30-60 seconds)</div>
+    <div class="answer"><strong>Goal:</strong Be memorable. One identity + one story + one bridge to social work.</div>
+    <div class="script">My name is Yue Yuan, and I go by Vivian. I'm from Tianjin, studying the IB Diploma. I've spent the last year building a free teaching website called yueyuan.org, where I put my IB Biology and Chemistry notes and weekly videos online for anyone to access. I started it because I noticed some of my classmates couldn't afford tutoring, and I wanted to make knowledge more equal. I also interned at an English learning center where I worked with over a hundred students. That experience actually changed my direction. I realized that when a student is struggling, the problem isn't always academic. Sometimes it's something else — stress, confidence, something at home. That's when I started looking into social work, because I want to understand the whole person, not just the student. That's why I'm here today.</div>
+    <div class="tip">This is 45 seconds. It hits: what she did (yueyuan.org + WithMe), why it matters (equity + reading people), and the bridge to social work (problems aren't always academic). It's specific and memorable. Don't rush it.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="qa-block">
+    <div class="question">Q2. "Why social work, not teaching?"</div>
+    <div class="answer"><strong>Time:</strong 45-60 seconds. <strong>Goal:</strong Show the evolution was natural, not forced.</div>
+    <div class="script">I still love teaching, and I think education and social work are connected. Both are about helping people grow. But when I was tutoring at WithMe, I had a student who kept failing his English tests. I was helping him with grammar and vocabulary, and it wasn't working. Then one day I just sat and talked with him, and I realized he wasn't struggling with English at all. He was terrified of getting things wrong. He'd freeze up every time I asked him a question. So I changed my approach — I started telling him it was okay to make mistakes, I praised him for trying, not for getting the right answer. And he started improving. That was the moment I thought: what if I had only looked at his test scores? I would have given him more grammar exercises. But what he actually needed was someone to see him as a person, not as a score. That's what drew me to social work — the idea of reading the person first, not just the problem.</div>
+    <div class="tip">This answer uses a real story from WithMe. If the student detail isn't exactly right, adapt it — the principle is what matters. The bridge: teaching looks at academic performance, social work looks at the whole person. Vivian discovered the whole person through teaching.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="qa-block">
+    <div class="question">Q3. "Why PolyU? Why this programme?"</div>
+    <div class="answer"><strong>Time:</strong 30-45 seconds. <strong>Goal:</strong Show genuine research, not generic praise.</div>
+    <div class="script">I chose PolyU because this programme gives me a year to explore before committing. In Year One, everyone studies psychology, sociology, social services in Hong Kong, and I get to understand the field before choosing between Social Work and Social Policy. That's important to me because I'm coming from education — I want to make sure I find the right fit. I also noticed that the department is very practice-oriented. Social Work students do two fieldwork placements. The programme has connections with real social service organizations through WIE and service-learning. And the social policy track has a dual degree with the University of Warsaw, which tells me the department thinks internationally. I also saw that the department integrates technology with social science — things like the Igniting Social Innovation Competition using AI and immersive VR. That stood out to me because I built yueyuan.org using technology to make education accessible. I want to learn by doing, not just by reading textbooks. PolyU feels like a place where I can do that.</div>
+    <div class="tip">Shows she researched the curriculum (Common Year One, fieldwork, dual degree). Now includes the tech integration angle (Igniting Social Innovation, HiVE) — connects to her yueyuan.org experience. Doesn't flatter — states specific features that match her needs. Notice she does NOT say "PolyU is ranked highly." She says what's true about the programme structure.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="qa-block">
+    <div class="question">Q4. "What social issue do you care about, and why?"</div>
+    <div class="answer"><strong>Time:</strong 45-60 seconds. <strong>Goal:</strong Personal connection beats encyclopedic knowledge.</div>
+    <div class="script">The issue I care most about is educational inequality. I saw it in my own school. Some of my classmates had private tutors for every subject, extra classes on weekends, and families who could support them. Others didn't have any of that. And the exam doesn't care — everyone gets the same paper. I built yueyuan.org because I wanted to make at least one small dent in that gap. But I also know that putting videos online isn't enough. The deeper problem is systemic — it's about family income, about how much time parents can spend, about whether students have a quiet place to study. That's why I want to study social policy alongside social work. I want to understand both how to help one person and how to change the conditions that make help necessary.</div>
+    <div class="tip">This is the strongest answer Vivian has because it's completely authentic. She's not reciting HK statistics — she's sharing what she lived. The last sentence shows she thinks at two levels: individual help (social work) and systemic change (social policy). This mirrors the two-track structure of the programme.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="qa-block">
+    <div class="question">Q5. "You don't speak Cantonese. How will you manage?"</div>
+    <div class="answer"><strong>Time:</strong 30-45 seconds. <strong>Goal:</strong Own it. Show growth mindset. Don't over-apologize.</div>
+    <div class="script">That's true — I speak Mandarin and English, and I'm honest about the fact that I don't speak Cantonese yet. I see learning Cantonese as part of my professional development. If I'm going to work with people in Hong Kong, I need to speak their language. I've already shown I can adapt to new communication environments — I hosted Thai students during an exchange program and communicated with international peers through activities and shared projects. I'm planning to take Cantonese courses at PolyU and practice with local students. I know it won't be easy, but I think social work itself is about learning to communicate across differences. Cantonese is my first challenge, but it won't be my last.</div>
+    <div class="tip">This is honest, proactive, and frames the weakness as professional development. The connection to social work (communication across differences) is genuine. Do NOT say "I'll learn quickly" — that's vague. Say "I'm planning to take Cantonese courses at PolyU" — that's specific.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="qa-block">
+    <div class="question">Q6. Group discussion scenario: "If you were a social worker and a client refused your help, what would you do?"</div>
+    <div class="answer"><strong>Time:</strong 60-90 seconds in group context. <strong>Goal:</strong Show respect for autonomy + understanding of trust-building.</div>
+    <div class="script">I think the first thing is to respect their decision. If someone doesn't want help, forcing it would damage any chance of a relationship. I'd want to understand why they're refusing — is it fear? Mistrust of institutions? A previous bad experience? Maybe they don't think they need help, or maybe they're embarrassed. I learned something about this from teaching. When a student didn't want to do a problem, I learned not to push. I'd sit next to them and just start doing the problem myself, out loud, making mistakes on purpose. Eventually they'd start joining in. I think social work might be similar — you don't start by offering solutions. You start by being present, building trust, and letting the person see that you're not a threat. Then, when they're ready, you can explore options together. The help has to come from their side, not just yours.</div>
+    <div class="tip">This answer uses a teaching analogy (doing the problem out loud, making mistakes on purpose) to illustrate a social work principle: building trust through presence, not pushiness. It's Vivian's own experience mapped onto a new context. Very effective in group interviews because it shows lateral thinking.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="qa-block">
+    <div class="question">Q7. "What do you want to do after graduation?"</div>
+    <div class="answer"><strong>Time:</strong 30-45 seconds. <strong>Goal:</strong Show vision grounded in reality.</div>
+    <div class="script">If I choose the Social Work track, I want to become a Registered Social Worker and work in the field first, probably in school settings or youth services, because that's where my experience is. I want to understand real problems before I try to solve them at a larger scale. Eventually, I'd like to combine social work with the digital skills I've been building — maybe creating platforms that make social services more accessible to people who can't currently find them. Like what I did with yueyuan.org for education, but for social support. I don't have all the answers yet. That's why I want four years to learn properly first.</div>
+    <div class="tip">Grounded: RSW + field work first. Forward-looking: digital tools for social services (connects to the department's interest in digital transformation). Honest: "I don't have all the answers yet." Avoids grand claims.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="qa-block">
+    <div class="question">Q8. "Do you have any questions for us?"</div>
+    <div class="answer"><strong>Time:</strong 15-20 seconds to ask, then listen carefully. <strong>Goal:</strong Show genuine curiosity.</div>
+    <div class="script">I noticed that students choose between Social Work and Social Policy at the end of Year One. What helps students decide? Is there something specific you look for that tells you a student is better suited for one track versus the other?</div>
+    <div class="tip">This question shows she researched the programme structure (Common Year One → track selection). It's also self-interested (she'll need to make this choice). It invites the professors to talk about their expertise. Good closing question.</div>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 9: QUESTIONS TO ASK / NOT ASK        -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 9: Questions to Ask (and Not to Ask)</h2>
+
+  <div class="callout-teal">
+    <h3>Questions to Ask (pick ONE)</h3>
+    <ol>
+      <li><strong>"What helps students decide between Social Work and Social Policy at the end of Year One?"</strong>
+        <p><em>Why this works:</em> Shows you researched the programme. Self-interested (you'll face this choice). Invites professors to share their expertise.</p></li>
+      <li><strong>"I saw that the department recently co-hosted a symposium with Southeast University on digital transformation and well-being. Are undergraduates involved in these kinds of research events?"</strong>
+        <p><em>Why this works:</em> References recent department news (Nov 2026). Shows you follow the department. Connects to Vivian's digital skills.</p></li>
+      <li><strong>"The curriculum includes a Service-Learning component. What kinds of organizations do students typically work with?"</strong>
+        <p><em>Why this works:</em> Shows you read the curriculum. Practical question. The answer reveals the department's community connections. PolyU's Service-Learning is unique in HK &mdash; 40%+ of students go overseas (Rwanda, Yunnan) &mdash; so this question may reveal APSS-specific projects.</p></li>
+      <li><strong>"I noticed the department runs the Igniting Social Innovation Competition for secondary schools, using AI and immersive VR. Can APSS undergraduates get involved as mentors or helpers in that?"</strong>
+        <p><em>Why this works:</em> References a unique APSS programme no other HK university has. Shows genuine deep research. Connects to Vivian's tech experience (yueyuan.org). Also subtly signals she wants to contribute, not just consume.</p></li>
+    </ol>
+  </div>
+
+  <div class="callout-red">
+    <h3>Questions NOT to Ask</h3>
+    <ol>
+      <li><strong>"What IB score do I need to get in?"</strong> — You're already being interviewed. This signals insecurity.</li>
+      <li><strong>"How much is tuition for non-local students?"</strong> — Look this up yourself. Asking in the interview signals you haven't done basic research.</li>
+      <li><strong>"Will I be able to get a job after graduation?"</strong> — Too transactional. The programme's career prospects are publicly available.</li>
+      <li><strong>Anything about Cantonese being a problem.</strong> — Don't raise this yourself. If they raise it, handle it. Don't volunteer a weakness.</li>
+    </ol>
+  </div>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 10: CHINESE RESOURCES                -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 10: Chinese Internet Resources</h2>
+  <p>These are Chinese-language resources about PolyU APSS interviews. Vivian can review them for additional context, but should NOT memorize specific answers from them.</p>
+
+  <ul>
+    <li><strong><a href="https://www.polyu.edu.hk/study/ug/jee/2027/js3250" target="_blank">PolyU JS3250 Programme Page (高考生版)</a></strong> — Official programme page in Chinese. Contains curriculum, programme leaders, and application details.</li>
+    <li><strong><a href="https://www.polyu.edu.hk/study/ug/admissions/non-jupas-year-1/non-jupas-year-1-interview-arrangement?page=2" target="_blank">PolyU Non-JUPAS Interview Arrangement</a></strong> — Official interview format, duration, medium, and mode.</li>
+    <li><strong><a href="https://dse.bigexam.hk/en/pathway/progs/jupasProg/JS3250" target="_blank">BigExam JS3250 Profile</a></strong> — HKDSE applicant statistics, admission score index, and competition ratio (10.3:1 Band A).</li>
+    <li><strong><a href="https://www.polyu.edu.hk/apss/" target="_blank">APSS Department Homepage</a></strong> — Department news, faculty list, research areas.</li>
+    <li><strong><a href="https://www.polyu.edu.hk/apss/study/undergraduate-programmes/bachelor-of-arts-honours-scheme-in-applied-social-sciences/" target="_blank">APSS Undergraduate Programme Page</a></strong> — Programme introduction, curriculum, dual degree, recognition and prospects.</li>
+    <li><strong><a href="https://www.youtube.com/watch?v=ZPLBA_ZGdZo" target="_blank">APSS Programme Video (YouTube)</a></strong> — Official video about undergraduate programmes.</li>
+    <li><strong><a href="https://27771112.hk/2022/01/12/%E3%80%90-%E7%90%86%E5%A4%A7%EF%BD%9C%E6%87%89%E7%94%A8%E7%A4%BE%E6%9C%83%E7%A7%91%E5%AD%B8%E6%A6%AE%E8%AD%BD%E6%96%87%E5%AD%B8%E5%A3%AB%E7%B5%84%E5%90%88%E8%AA%B2%E7%A8%8Bjs3250-%E3%80%91%E5%88%86/" target="_blank">HKFYG Programme Talk (27771112.hk)</a></strong> — HK Federation of Youth Groups info session about JS3250, including interview tips and student sharing.</li>
+  </ul>
+
+  <!-- ═════════════════════════════════════════════════════ -->
+  <!--            SECTION 11: CHECKLIST & TIMELINE             -->
+  <!-- ═════════════════════════════════════════════════════ -->
+  <h2>Section 11: Preparation Checklist &amp; Countdown Timeline</h2>
+
+  <p class="countdown">Interview: 18 December 2026, 09:30 AM HKT</p>
+
+  <div class="callout-teal">
+    <h3>15-16 December (Mon-Tue) — Research &amp; Content</h3>
+    <ul class="checklist">
+      <li>Read this entire prep page carefully</li>
+      <li>Review the APSS department homepage and "What's New" section</li>
+      <li>Watch the APSS programme video on YouTube</li>
+      <li>Read the curriculum page — know the Year 1 common subjects</li>
+      <li>Read Vivian's own activity list — re-familiarize with WithMe and yueyuan.org details</li>
+      <li>Review the HK social issues table (Section 3b)</li>
+      <li>Choose ONE social issue to be ready to discuss (recommend: educational inequality)</li>
+    </ul>
+  </div>
+
+  <div class="callout-yellow">
+    <h3>16-17 December (Tue-Wed) — Practice &amp; Rehearsal</h3>
+    <ul class="checklist">
+      <li>Practice self-introduction out loud (30-60 seconds, time it)</li>
+      <li>Practice Q2 (why social work not teaching) — the WithMe student story</li>
+      <li>Practice Q5 (Cantonese question) — until it feels calm and natural</li>
+      <li>Practice the group discussion strategy: listen, reference others, invite in</li>
+      <li>Prepare ONE question to ask at the end</li>
+      <li>Have someone do a mock interview — ask you the questions from Section 8</li>
+      <li>Practice speaking English slowly and clearly (not fast — clear)</li>
+    </ul>
+  </div>
+
+  <div class="callout-red">
+    <h3>17 December (Wed Night) — Final Prep</h3>
+    <ul class="checklist">
+      <li>Test Zoom: install, login, test audio and video</li>
+      <li>Prepare the room: quiet, well-lit, plain background</li>
+      <li>Lay out clothes for the morning (smart casual, avoid white if using bright lighting)</li>
+      <li>Prepare ID document (passport, showing English name + photo)</li>
+      <li>Pen and paper ready for notes during group discussion</li>
+      <li>Water bottle within reach</li>
+      <li>Phone charged + backup internet ready</li>
+      <li>Sleep early. This is a morning interview.</li>
+    </ul>
+  </div>
+
+  <div class="callout-teal">
+    <h3>18 December (Thursday Morning) — Interview Day</h3>
+    <ul class="checklist">
+      <li>Wake up by 7:30 AM. Shower. Eat breakfast. Drink water.</li>
+      <li>Be at your desk by 8:45 AM. Open Zoom. Test audio + video one more time.</li>
+      <li>Join the waiting room by 9:15 AM (15 min early).</li>
+      <li>SMILE when you enter. Look at the camera, not the screen.</li>
+      <li>During self-introduction: speak slowly, clearly, with one specific story.</li>
+      <li>During group discussion: listen first, speak 2-3 times with substance, reference others.</li>
+      <li>If Cantonese comes up: handle it calmly per Section 2 strategy.</li>
+      <li>Ask your prepared question at the end.</li>
+      <li>Thank the professors sincerely before leaving.</li>
+    </ul>
+    <p style="margin-top:0.8rem; font-style:italic; color:#8b949e;">Remember: they invited you because your application showed potential. They WANT to like you. Be yourself — warm, thoughtful, genuine. That's what social work is about.</p>
+  </div>
+
+  <hr style="border:none; border-top:1px solid #21262d; margin:2.5rem 0;">
+
+  <p style="font-size:0.8rem; color:#8b949e; text-align:center;">
+    Interview prep page for Vivian (Yue Yuan) &middot; PolyU BA(Hons) Applied Social Sciences (JS3250) &middot; 18 December 2026<br>
+    Sources: <a href="https://www.polyu.edu.hk/study/ug/admissions/non-jupas-year-1/non-jupas-year-1-interview-arrangement?page=2" target="_blank">PolyU Non-JUPAS Interview Arrangement</a>,
+    <a href="https://www.polyu.edu.hk/apss/study/undergraduate-programmes/bachelor-of-arts-honours-scheme-in-applied-social-sciences/" target="_blank">APSS Programme Page</a>,
+    <a href="https://www.polyu.edu.hk/apss/people/academic-staff/" target="_blank">APSS Academic Staff</a>,
+    <a href="https://www.polyu.edu.hk/apss/" target="_blank">APSS Department Homepage</a>,
+    <a href="https://dse.bigexam.hk/en/pathway/progs/jupasProg/JS3250" target="_blank">BigExam JS3250 Statistics</a>,
+    <a href="https://www.polyu.edu.hk/apss/research/research-centres/" target="_blank">APSS Research Centres</a>,
+    <a href="https://www.polyu.edu.hk/apss/news-and-events/news/" target="_blank">APSS News</a>,
+    <a href="https://www.polyu.edu.hk/apss/news-and-events/newsletter/" target="_blank">APSS Newsletter</a>,
+    <a href="https://research.polyu.edu.hk/en/organisations/department-of-applied-social-sciences/" target="_blank">PolyU Scholars Hub &mdash; APSS</a>,
+    <a href="https://edurank.org/psychology/social-work/hong-kong/" target="_blank">EduRank: Social Work in Hong Kong</a>,
+    <a href="https://www.polyu.edu.hk/publications/pulse-polyu/issue/202508/spotlight-on/service-learning-empowers-students-with-social-responsibility-across-disciplines" target="_blank">PolyU Service-Learning</a>,
+    <a href="https://www.swrb.org.hk/en/hk.asp" target="_blank">HK Social Workers Registration Board</a>,
+    <a href="https://admission.cuhk.edu.hk/programme/sowkn/" target="_blank">CUHK Social Work</a>,
+    <a href="https://www.socialwork.hku.hk/bsw/" target="_blank">HKU BSW</a>,
+    <a href="https://www.cityu.edu.hk/admo/programmes/bsocsc-social-work" target="_blank">CityU BSocSc Social Work</a>
+  </p>
+
+</div>
+</body>
+</html>
