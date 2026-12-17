@@ -338,25 +338,24 @@
         <div class="time-display" id="timeDisplay">0:00 / 0:00</div>
       </div>
       <div class="player-controls">
-        <button class="ctrl-btn skip" id="rewindBtn" title="后退 10 秒">
+        <button class="ctrl-btn skip" id="rewindBtn" title="后退 5 秒">
           <div class="skip-label">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
-            <span class="skip-num">10</span>
+            <span class="skip-num">5</span>
           </div>
         </button>
         <button class="ctrl-btn play" id="playBtn" title="播放 / 暂停">
           <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
         </button>
-        <button class="ctrl-btn skip" id="forwardBtn" title="前进 10 秒">
+        <button class="ctrl-btn skip" id="forwardBtn" title="前进 5 秒">
           <div class="skip-label">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
-            <span class="skip-num">10</span>
+            <span class="skip-num">5</span>
           </div>
         </button>
       </div>
       <div class="speed-row">
-        <span class="speed-label">Speed</span>
         <button class="speed-btn" data-speed="0.5">0.5×</button>
         <button class="speed-btn active" data-speed="1">1.0×</button>
         <button class="speed-btn" data-speed="1.5">1.5×</button>
@@ -676,12 +675,12 @@
     playBtn.addEventListener('click', togglePlay);
     rewindBtn.addEventListener('click', () => {
       if (audio.duration) {
-        audio.currentTime = Math.max(0, audio.currentTime - 10);
+        audio.currentTime = Math.max(0, audio.currentTime - 5);
       }
     });
     forwardBtn.addEventListener('click', () => {
       if (audio.duration && isFinite(audio.duration)) {
-        audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+        audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
       }
     });
 
@@ -694,11 +693,11 @@
           togglePlay();
           break;
         case 'ArrowLeft':
-          if (audio.currentTime > 10) audio.currentTime -= 10;
+          if (audio.currentTime > 5) audio.currentTime -= 5;
           else audio.currentTime = 0;
           break;
         case 'ArrowRight':
-          if (audio.duration && audio.currentTime < audio.duration - 10) audio.currentTime += 10;
+          if (audio.duration && audio.currentTime < audio.duration - 5) audio.currentTime += 5;
           break;
       }
     });
